@@ -2,6 +2,19 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.5.2 — 2026-12-09
+
+- Fix the validator false positive: `Sinn machen` is colloquial and `Ich bin
+  heiß` is a false friend, not a calque. Only `bekomme müde` stays a calque
+  check; the false friends are documented in `craft.md`.
+- `craft.md` voice questions now ask what the character wants, what stops them
+  and what is at stake.
+- `review.md` caps the hand-back at three prioritized fixes.
+- `suno-workflows.md`: Voices replaced Personas in the Create menu (Style
+  Personas stay inside it); Suno MCP endpoint, sign-in without an API key,
+  Library storage and plan scope documented. Sources added.
+- HANDOVER tooling line corrected: CI has no secret scan, pre-commit does.
+
 ## 4.5.1 — 2026-12-09
 
 - Correct the German review traps: `Sinn machen` is colloquial, not a calque;

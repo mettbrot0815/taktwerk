@@ -69,19 +69,22 @@ composition.
 
 ## 4. Voices, Personas, Studio, MCP
 
-- **Persona** captures the style and vocal essence of one of your songs and
-  repopulates Style for new songs. Public by default; make it private if that
-  matters.
+- **Persona → Voices.** In the Create menu the **Voices** button has replaced
+  Personas; Style Personas still live inside the Voices menu. A Style Persona
+  captures the style and vocal essence of one of your songs and repopulates
+  Style for new songs. Public by default; make it private if that matters.
 - **Voice** uses your own voice. Upload or record 15 s–4 min, keep the best two,
   then read a verification phrase. Location-gated, 18+, and tied to the Voice
   model in the selector — check the UI before promising it on v6.
 - **Studio** is a DAW-like environment for Premier and up: stems, take lanes,
   effects, automation, MIDI. Studio downloads are exempt from the download
   allowance. It is not needed to write or validate a lyric.
-- **Suno MCP (beta)** connects Suno to Claude, ChatGPT, Claude Code and other MCP
-  clients. It creates songs from a chat and can cover, extend or remix; it uses
-  your credits. Keep the validated text as the source of truth and do not let
-  the client improvise the fields.
+- **Suno MCP** connects Suno to Claude, ChatGPT, Claude Code and other MCP
+  clients at `https://api.suno.com/mcp`: sign in and authorise the account, no
+  API key. It is available on all plans, some features need a paid plan, created
+  songs land in the Library, and every action uses your credits. It creates
+  songs from a chat and can cover, extend or remix. Keep the validated text as
+  the source of truth and do not let the client improvise the fields.
 
 ## 5. Pronunciation and performance copy
 

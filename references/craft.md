@@ -5,11 +5,14 @@ this file is about words.
 
 ## 1. Voice
 
-Decide three things before the first line and never drift:
+Decide four things before the first line and never drift:
 
 - **Who speaks.** A band, a character, a narrator, a dead man. Not "the
   songwriter".
 - **To whom.** A room, one person, a younger self, an enemy, nobody.
+- **What they want, what stops them, what is at stake.** A scene without a want
+  is a postcard. The obstacle is the song's pressure; the stake is why a
+  listener stays.
 - **What changes.** If nothing changes between verse 1 and the final chorus,
   it is a mood, not a song.
 
@@ -20,8 +23,11 @@ scene is allowed and useful: `Dubi sagt: „Ich hab nichts gesehen.“`
 
 **Write natively.** Do not draft in English and translate. Calques, stiff
 genitive chains, and verbs parked at the end to reach a rhyme are the three
-loudest tells. Watch the classic calques: `Das macht Sinn`, `Ich bin heiß`,
-`bekommen` for `become`, `Handy` for `handy`. German lines may keep English
+loudest tells. Classic calques: `Das ist, warum ich hier bin` → `Deshalb bin ich
+hier`; `Ich bin gut` as an answer to "how are you" → `Mir geht es gut`. False
+friends are a different trap: `bekommen` is receive (`werden` = become), `Handy`
+is a mobile phone, `Ich bin heiß` means aroused or enthusiastic (`Mir ist heiß`
+= warm). `Sinn machen` is colloquial, not wrong. German lines may keep English
 terms that players/speakers actually use (`First Blood`, `Build`, `Feed`); the
 official translation of those terms usually sounds dubbed.
 

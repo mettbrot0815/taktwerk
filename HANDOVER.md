@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.5.1, private beta
+- Version: 4.5.2, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -50,7 +50,8 @@ do not own it.
 - `examples/`: one German street-punk, one English indie-folk song. Both pass.
 - Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
   ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
-  `.editorconfig`, CI with full-history secret scan, Dependabot (majors off).
+  `.editorconfig`, Windows CI (ruff, validator, self-test, examples), Dependabot
+  (majors off). Secret scanning runs in pre-commit, not CI.
 - Installed locally as a junction:
   `~/.config/opencode/skills/songwriting-skill` → this folder. Edits are live
   without reinstalling.
@@ -64,8 +65,8 @@ python scripts/validate_skill.py .
 python scripts/check_song.py examples/example-de.txt examples/example-en.txt
 ```
 
-All pass. CI on `main` runs the same set. `gitleaks detect` over the full
-history is clean.
+All pass. CI on `main` runs the same set on Windows. Secret scanning runs in
+pre-commit, not CI.
 
 ## Decisions
 

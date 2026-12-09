@@ -34,6 +34,8 @@ Suno ships fast, so recheck anything that decides a purchase.
 | Users retain the rights to lyrics they write | https://help.suno.com/en/articles/2415873 | Official |
 | Edit Lyrics (web, Dec 2026) reopens Create in Advanced with the original settings, generates two new songs, is designed to keep melody/vocals/arrangement but other parts may differ, and saves a new version | https://help.suno.com/en/articles/15021953 ; https://suno.com/release-notes | Official |
 | Suno MCP (beta, Oct 2026) connects Suno to Claude, ChatGPT, Claude Code and other MCP clients; creates songs conversationally, covers/extend/remixes; all plans; uses credits | release notes, https://suno.com/release-notes | Official |
+| Suno MCP endpoint is `https://api.suno.com/mcp`; connect by signing in and authorising, no API key; all plans, some features need a paid plan; songs save to the Library | https://help.suno.com/en/articles/14551361 ; https://help.suno.com/en/articles/14551425 | Official |
+| The Voices button replaced Personas in the Create menu; Style Personas remain inside the Voices menu | https://help.suno.com/en/articles/11362433 | Official |
 
 ## Reported — independent tests, guides and pricing pages
 

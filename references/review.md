@@ -232,3 +232,5 @@ it.
 - Validator result. Use `check_song.py --lyrics-only` while the text has no
   title or style; run the full check once it does.
 - One line on what you did not change, and why.
+- At most three prioritized fixes. More than three and the writer cannot tell
+  which one matters; list the rest as optional.

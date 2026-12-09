@@ -134,7 +134,7 @@ TRANSLIT = (
     "grosse",
     "heisst",
 )
-CALQUES = ("macht sinn", "ich bin heiß", "ich bin heiss", "bekomme müde")
+CALQUES = ("bekomme müde",)
 EN_STOP = {"the", "you", "and", "i", "we", "my", "your", "is", "are", "to", "of", "was"}
 DE_STOP = {"ich", "du", "wir", "und", "nicht", "der", "die", "das", "ein", "eine", "mit", "für"}
 
@@ -606,7 +606,7 @@ def self_test() -> int:
             "close male vocal, live band\n"
             "EXCLUDE: pop\n\n"
             "[Verse 1]\nIch hab dich gesehen, du warst so schoen\n"
-            "Das macht Sinn, ich ruf dich an\n\n"
+            "Ich bekomme müde, ich ruf dich an\n\n"
             "[Chorus]\nWir gehen runter zum Fluss\nWir gehen runter zum Fluss\n\n"
             "[Verse 2]\nIm Jahr 1989 war alles anders\n"
             "The city never sleeps at night\nWe are young and we are free\n"
