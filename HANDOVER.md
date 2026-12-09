@@ -12,7 +12,7 @@ band, album, game or agency project. Projects consume it; they do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 2.1.0, first private beta
+- Version: 2.2.0, first private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -29,11 +29,12 @@ band, album, game or agency project. Projects consume it; they do not own it.
 
 - `SKILL.md`: seven-question brief, workflow, the bar, edit levels, pointers.
 - `references/craft.md`: voice, three gates, structure, rhyme, prosody,
-  anti-slop (German and English), revision protocol.
+  performance vs reader copy, anti-slop (German and English), revision protocol.
 - `references/genres.md`: style-prompt formula, descriptor vocabulary, 25 genre
   cards, BPM map, exclude strategy, adaptation procedure.
-- `references/suno.md`: v6 models and limits, directed section headers,
-  bracket/parenthesis rules, `[End]`, iteration loop, render packages.
+- `references/suno.md`: v6 models and limits, Simple vs Custom mode, slider
+  values, directed section headers, bracket/parenthesis rules, `[End]`,
+  iteration loop, render packages.
 - `references/sources.md`: evidence register, official vs reported vs data.
 - `scripts/check_song.py`: stdlib validator with `--self-test` (limits,
   structure, chorus consistency, line length, number density, filler/slop,

@@ -2,6 +2,21 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 2.2.0 — 2026-12-09
+
+- `references/suno.md`: Simple vs Custom mode, and a slider table (Variety,
+  Weirdness, Style Influence, Max Mode) with defaults and confidence labels.
+  Simple mode is the right path for a vibe or a reference; Custom mode is the
+  only one that controls lines and pronunciation.
+- `references/craft.md`: performance copy vs reader copy. Respell one word,
+  write sung numbers as words, space acronyms, hyphenate for syllables only in
+  the performance copy.
+- `README.md`: install with `npx skills add` (local checkout or private-repo
+  access), then the per-agent clone paths.
+- `references/sources.md`: rows for the v6 FAQ reference inputs, the 10-take
+  slider test, Style Influence practice, and the pronunciation practice; removed
+  the stale "Style Influence unknown" row.
+
 ## 2.1.0 — 2026-12-09
 
 - `check_song.py` warns when a lyric line carries a stage direction in

@@ -26,8 +26,15 @@ It is not a prompt-collection. It is a method plus a checker:
 
 ## Install
 
-The skill is a folder with a `SKILL.md`. Copy it into your agent's skills
-directory.
+The skill is a folder with a `SKILL.md`. Install it with the open Skills CLI, or
+copy it into your agent's skills directory.
+
+```sh
+npx skills add mettbrot0815/songwriting-skill --skill songwriting-skill
+```
+
+The repo is private: the CLI needs a GitHub account that already has access, and
+a local checkout works too with `npx skills add . --skill songwriting-skill`.
 
 **OpenCode**
 

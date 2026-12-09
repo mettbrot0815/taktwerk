@@ -25,15 +25,37 @@ As of late 2026 the v6 family replaced every older model for new generations:
   one lucky one.
 - Old songs stay playable; any new iteration renders on v6.
 
-## 2. The four control systems
+## 2. Modes, control systems, sliders
+
+**Simple mode** takes a plain-language request and can reference Suno songs,
+playlists, audio uploads, images and video; v6 then picks the workflow (cover,
+remix, extend) itself. Use it for a vibe, a reference, or a mashup where the user
+does not want to write words. **Custom mode** is the two-field form this skill
+writes for: style text, lyrics, model, sliders. You cannot control lines or
+pronunciation in Simple mode, so do not send a finished lyric there.
+
+The four control systems:
 
 1. **Style field** — genre, tempo, instruments, voice, production, mood.
 2. **Lyrics field** — words plus `[bracketed]` section headers and cues.
-3. **Model + sliders** — v6/v6-wild/v6-mini, Variety, Style Influence, Max Mode.
+3. **Model + sliders** — v6/v6-wild/v6-mini, Variety, Weirdness, Style Influence,
+   Max Mode.
 4. **Edits** — plain-language fixes to one section or line.
 
 A great style with flat headers underperforms; great lyrics with a vague style
 underperform. Address all four.
+
+### Slider values that hold up
+
+| Control | Default | Use | Confidence |
+|---|---|---|---|
+| Variety | Normal | 0 / Off keeps the style text as written; use it for A/B tests | Official; default reported |
+| Weirdness | 50 ("normal") | 50 unless the user asks for risk; lower is safer, higher explores | Reported, 10 takes |
+| Style Influence | 50 | 40–60 with a detailed style prompt; higher obeys the text more strictly | Reported, practice |
+| Max Mode | Off | Songs over two minutes, covers, style transfer, voice consistency | Official |
+
+Change one slider per comparison. Two changed at once and the take tells you
+nothing.
 
 ## 3. Field limits
 
@@ -119,7 +141,8 @@ Rules that keep cues working:
 **Pronunciation and umlauts:** write standard `öäüß`. If a word is sung wrong,
 respell only that word (`schön` → `schoen`) and add `authentic German
 pronunciation, umlauts and CH correct` to the style prompt. Never rewrite the
-whole lyric for one bad vowel.
+whole lyric for one bad vowel. Numbers, acronyms and forced syllables follow the
+same rule; see the performance-copy section in `craft.md`.
 
 ## 8. Render packages for someone else's account
 

@@ -13,6 +13,7 @@ change a claim, change its row.
 | Variety adjusts/updates style prompts; 0 = full control | same | Official |
 | Max Mode: longer songs, covers, style transfer, voice consistency | same | Official |
 | In-place editing of a section or a lyric line | same | Official |
+| Simple mode accepts references (songs, playlists, audio, images, video) and multi-step plain-language requests; v6 picks the workflow | same | Official |
 | Users retain rights to their own lyrics | https://help.suno.com/en/articles/2415873 | Official |
 
 ## Reported — independent tests and guides
@@ -30,7 +31,8 @@ change a claim, change its row.
 | Artist names are filtered or rewritten; describe the sound | MusicPrompt; Songsmith | Medium-high |
 | Take variance on v6 can exceed a prompt change | HookGenius, cited by MusicPrompt | Medium; single experiment |
 | v4.5 rewarded comma tags, v5+ narrative prose — no controlled test | MusicPrompt explicitly labels this untested | Low; do not rely on it |
-| Style Influence optimum unknown | MusicPrompt | Unknown |
+| Weirdness default 50 is "normal"; Style Influence default 50; Variety Off keeps the text as written | RaoMusic, 10 v6 takes, Oct 2026, https://raomusic.com/blog/suno-v6-prompts | Medium; single test |
+| Style Influence ~40–60 with a detailed prompt | suno-song-craft, https://github.com/wpowen/suno-song-craft | Medium-low; practice, not tested |
 
 ## Data — public catalog analysis
 
@@ -62,6 +64,7 @@ it as proof.
 - Rhyme by sound, multisyllabic and internal rhyme — Vocaler `rhyme-checker` skill, MIT, same repo
 - German AI slop patterns — iplaw.lol, https://www.iplaw.lol/ki-floskeln/ ; Korrektureule, https://www.korrektureule.de/ki-texte-erkennen/
 - Stock "specific" details as the newer AI tell — Suno Songsmith `anti-ai-cliches.md`, MIT, https://github.com/RealBombi/suno-songsmith
+- Performance copy vs reader copy, numbers as words, spaced acronyms — suno-song-craft, https://github.com/wpowen/suno-song-craft ; skill-suno-premium, https://github.com/cassiomc1/skill-suno-premium (practice, not tested)
 
 ## Format — Agent Skills
 

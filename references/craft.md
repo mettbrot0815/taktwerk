@@ -130,6 +130,19 @@ backwards from the rhyme.
 - Genre conventions override rules: rap and some pop deliberately displace
   stress. Flag it; do not "fix" it.
 
+**Performance copy vs reader copy.** Keep two versions when spelling has to
+change: the performance copy is what goes in the lyrics field, the reader copy is
+clean text for the user. They should differ only in words that actually fail.
+
+- **Respell one word, not the line.** `schoen` for `schön`; `ree-lax` only if the
+  model splits it wrong. Standard spelling first, always.
+- **Numbers as words when they are sung.** `twenty-five`, not `25`; digits are
+  read inconsistently (as a list, a date, or skipped).
+- **Space or hyphenate acronyms** so they are spelled: `F B I`, `U-S-A`.
+- **Hyphens force syllables** (`ev-er-y`) — last resort, performance copy only;
+  they look wrong to a reader.
+- Read the performance copy aloud once. If you stumble, the singer will.
+
 ## 6. Anti-slop
 
 ### English
