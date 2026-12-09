@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.0.0, private beta
+- Version: 5.1.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -119,6 +119,11 @@ pre-commit, not CI.
   text format; every job lyric runs through the same `check_song.py` rules.
   Unknown keys are errors so a typo cannot silently drop a field.
 - **No API calls from the skill.** It produces text; the caller sends it.
+- **No lyric-corpus pipeline.** The German corpus (Songkorpus, 15k+,
+  copyright-protected) and the hit-lyric studies exist; both describe the
+  average, which is what anti-slop resists. Cite them, do not calibrate to them.
+  A scraper would add copyright risk and optimise for the mean. Revisit only if a
+  German-specific question cannot be answered from the literature.
 - **Private repo, beta by invitation.** No public link.
 
 ## Open questions

@@ -181,6 +181,15 @@ it as proof.
   evidence is that it names what the sources describe and produces a rewrite a
   German reader can check.
 
+## Research — lyrics and popularity
+
+| Claim | Source | Confidence |
+|---|---|---|
+| More lexical repetition in a song's lyrics increases processing fluency and market success: in an analysis of #1 hits, more repetition meant less time to reach #1 and better odds of debuting in the Top 40 | Nunes, Ordanini & Valsesia (2015), *Journal of Consumer Psychology*, https://doi.org/10.1016/j.jcps.2014.12.004 | Peer-reviewed; chart correlation, one market, not a causal law |
+| English lyrics 1970–2020 (353,320 songs, five genres) became simpler and more repetitive, more personal and more negative; the repeated-line ratio is a top descriptor in pop, rock, rap and R&B | Parada-Cabaleiro et al. (2024), *Scientific Reports*, https://www.nature.com/articles/s41598-024-55742-x | Peer-reviewed; English-language Western pop only |
+| Concreteness of popular lyrics fell from the mid-1960s to the 1990s and rose afterwards | Choi & Downie (2019), DLfM, https://doi.org/10.1145/3358664.3358673 | Peer-reviewed; English, trend not monotonic |
+| Songkorpus: more than 15,000 contemporary German pop lyrics, POS/lemma/NER annotated, public research portal and KorAP instance; copyright-protected, not redistributable | Schneider (2020), LREC, https://aclanthology.org/2020.lrec-1.105 ; https://songkorpus.de/ | Academic corpus; available for future calibration, not used in the skill |
+
 ## Format — Agent Skills
 
 - Directory layout, frontmatter constraints, progressive disclosure —

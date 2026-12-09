@@ -2,6 +2,24 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.1.0 - 2026-12-09
+
+Research pass on lyric analysis, after the question of whether we should measure
+German hits ourselves.
+
+- **No pipeline.** The German corpus exists (Songkorpus, 15,000+ annotated lyrics,
+  copyright-protected) and the hit-lyric research is already large (353,320
+  English lyrics). Both describe the average; anti-slop exists to resist it.
+  Decision recorded in `HANDOVER.md`.
+- **`anti-slop.md` §4** gains "The average is not the target": the 1970–2020
+  simplification trend (Parada-Cabaleiro et al., 2024), the concreteness curve
+  (Choi & Downie, 2019) and the Songkorpus as a future tool, not a source.
+- **Repetition rule sharpened:** lexical repetition is a success factor in #1
+  hits (Nunes et al., 2015), so the target is *semantic* repetition, not the hook.
+  The checker's "identical chorus" warning stays a craft rule, not a market claim.
+- **`sources.md`**: new "Research — lyrics and popularity" table with four rows
+  and confidence labels. No lyrics from any corpus are stored or shipped.
+
 ## 5.0.0 - 2026-12-09
 
 The skill has a name. **Taktwerk**: `Takt` is the bar you count and the tact you

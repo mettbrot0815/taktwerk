@@ -239,7 +239,11 @@ a list of objects with no argument.
 - **Plain words are not slop.** `Haus`, `Regen`, `Montag` are concrete.
   Abstraction is the problem, not simplicity.
 - **Repetition is not slop** when it is the hook or the form. A chorus repeats by
-  design.
+  design, and repetition is not a concession to the market: in an analysis of #1
+  hits, more lexical repetition meant a faster climb to the top and better odds
+  of a Top 40 debut (Nunes et al., 2015). What the checker flags is *semantic*
+  repetition — the same meaning in new words — which is a machine tell, not a
+  hook.
 - **A cliché can be furniture** if the song knows it is one — in irony, in a
   character's mouth, or in a genre that runs on them.
 - **Genre conventions are not slop.** Schlager is direct address, big feeling,
@@ -249,6 +253,23 @@ a list of objects with no argument.
   line of a song may name the feeling; the first may not.
 - **Dialect and error are not slop.** A wrong word that belongs to the speaker
   beats a right word that belongs to no one.
+
+### The average is not the target
+
+English-language lyrics got simpler and more repetitive between 1970 and 2020
+across five genres, measured on 353,320 songs (Parada-Cabaleiro et al., 2024).
+That is a description of the market, not a recipe. If you optimise for the
+average you get the average, and the average is what this file exists to avoid.
+
+Use the trend for one thing: knowing what a listener expects, so a deviation
+lands. And copy the one trend that agrees with the three gates — concreteness in
+popular lyrics fell from the mid-1960s to the 1990s and rose again afterwards
+(Choi & Downie, 2019).
+
+German has its own corpus, the Songkorpus: more than 15,000 German pop lyrics,
+annotated, public for research and copyright-protected. It is the right tool if
+we ever need German benchmarks; it is not a source of lines, and nothing from it
+ships here.
 
 ## 5. The usual suspects — examples, not a ban
 
