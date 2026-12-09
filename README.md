@@ -32,7 +32,8 @@ It is not a prompt-collection. It is a method plus a checker:
 - **A validator** that measures limits, structure, chorus consistency, line
   length, number density, filler and slop, flags negations in Style, repeat
   shorthand, overlong section cues and directions sung inside parentheses, and
-  prints the rhyme scheme. `--lyrics-only` reviews a bare draft without
+  prints the rhyme scheme. It also reports title mentions, the hook, chorus
+  shape and section order. `--lyrics-only` reviews a bare draft without
   `TITLE` / `STYLE` / `EXCLUDE`.
 - **Render packages** — a `jobs.json` schema and a runbook for handing work to
   someone else's Suno account without burning their credits.

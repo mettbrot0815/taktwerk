@@ -2,6 +2,15 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.3.0 — 2026-12-09
+
+- `check_song.py` reports the hook: title mentions, the most repeated line and
+  its count, chorus line count and average syllables, the final-chorus delta and
+  section order.
+- New warnings: no line repeats (the hook may be buried) and the most repeated
+  line sits outside the chorus.
+- Self-test covers the title warning and the outside-chorus hook.
+
 ## 4.2.1 — 2026-12-09
 
 - Fixed `[Chorus 1]` / `[Chorus 2]`: the number is no longer read as part of the

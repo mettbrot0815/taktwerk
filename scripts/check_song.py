@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 V6 = {"title": 80, "style": 1000, "exclude": 1000, "lyrics": 5000}
@@ -176,6 +177,34 @@ def section_kind(name: str) -> str:
     return re.sub(r"\s+\d+$", "", base_section(name))
 
 
+def norm_line(line: str) -> str:
+    return re.sub(r"[^\wäöüß]+", " ", line.lower()).strip()
+
+
+def body_lines(secs: list[tuple[str, list[str]]]) -> list[str]:
+    return [
+        line.strip()
+        for _, lines in secs
+        for line in lines
+        if line.strip() and not line.startswith(("(", "["))
+    ]
+
+
+def hook_of(secs: list[tuple[str, list[str]]]) -> tuple[str, int, str]:
+    pairs = [(norm_line(line), line) for line in body_lines(secs)]
+    if not pairs:
+        return "", 0, ""
+    norm, count = Counter(n for n, _ in pairs).most_common(1)[0]
+    return next(line for n, line in pairs if n == norm), count, norm
+
+
+def title_hits(title: str, secs: list[tuple[str, list[str]]]) -> int:
+    target = norm_line(title)
+    if not target:
+        return 0
+    return sum(norm_line(line).count(target) for line in body_lines(secs))
+
+
 def syllables(line: str) -> int:
     total = 0
     for word in re.findall(r"[A-Za-zÄÖÜäöüß]+", line):
@@ -326,6 +355,15 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
         warnings.append(
             "[Final Chorus] is identical to the first chorus; change one line so it pays"
         )
+    hook, hook_count, hook_norm = hook_of(secs)
+    if hook_norm and hook_count == 1:
+        warnings.append("no line repeats; the hook may be buried")
+    elif hook_norm and choruses:
+        in_chorus = any(hook_norm in [norm_line(line) for line in lines] for lines in choruses)
+        if not in_chorus:
+            warnings.append(f"most repeated line sits outside the chorus: {hook!r}")
+    if title and title_hits(title, secs) == 0:
+        warnings.append("title never appears in the lyric; fine if deliberate")
 
     seen: set[str] = set()
     for name, lines in secs:
@@ -394,6 +432,27 @@ def report(path: Path, lyrics_only: bool = False) -> int:
             f"  syllables avg {sum(counts) / len(counts):.1f} "
             f"max {max(counts)} | number tokens {len(number_tokens(lyrics.splitlines()))}"
         )
+    hook, hook_count, _ = hook_of(secs)
+    hits = title_hits(song["title"], secs)
+    if song["title"]:
+        print(f"  title mentions {hits} | hook x{hook_count}: {hook[:60]}")
+    elif hook:
+        print(f"  hook x{hook_count}: {hook[:60]}")
+    choruses = [lines for n, lines in secs if section_kind(n) == "chorus"]
+    finals = [lines for n, lines in secs if section_kind(n) == "final chorus"]
+    if choruses:
+        first = [line for line in choruses[0] if line and not line.startswith(("(", "["))]
+        average = sum(syllables(line) for line in first) / len(first) if first else 0
+        print(f"  chorus {len(first)} lines x{len(choruses)}, avg {average:.1f} syllables")
+    if finals and choruses:
+        first = [norm_line(line) for line in choruses[0] if line.strip()]
+        last = [norm_line(line) for line in finals[0] if line.strip()]
+        delta = sum(1 for a, b in zip(first, last) if a != b) + abs(len(first) - len(last))
+        print(f"  final chorus delta {delta} line(s)")
+    print(
+        "  order: "
+        + " > ".join(re.split(r"[:|]", name)[0].strip() or "(untagged)" for name, _ in secs)
+    )
     for name, lines in secs:
         text = [line for line in lines if line and not line.startswith(("(", "["))]
         if text:
@@ -487,6 +546,13 @@ def self_test() -> int:
         numbered = good.replace("[Chorus]", "[Chorus 1]", 1).replace("[Chorus]", "[Chorus 2]", 1)
         p.write_text(numbered, encoding="utf-8")
         assert not any("no [Chorus]" in e for e in check(p)[0]), numbered
+        assert any("title never appears" in w for w in warns_for(good))
+        verse_repeat = good.replace(
+            "The door is open and the room is cold\nA chair still holds your coat",
+            "Same line again\nSame line again\nSame line again\nSame line again\nSame line again",
+            1,
+        )
+        assert any("outside the chorus" in w for w in warns_for(verse_repeat))
     assert syllables("We go down to the river") == 7
     assert rhyme_key("river") == rhyme_key("river")
     assert rhyme_key("coat") != rhyme_key("cold")
