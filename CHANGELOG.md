@@ -2,7 +2,14 @@
 
 All notable changes to this skill. Version follows semver.
 
-## 4.7.1 — 2026-12-09
+## 4.7.2 - 2026-12-09
+
+- `check_song.py`: `[Final Chorus]` now counts as a chorus repeat, so a song
+  that ends on a final chorus no longer gets "only one [Chorus]". One changed
+  line in the final chorus is accepted, matching the craft rule; a verbatim
+  repeat still warns, and a two-line rewrite warns with the new wording.
+
+## 4.7.1 - 2026-12-09
 
 - `check_jobs.py`: skip the lyric check when a job field is malformed (a newline
   in title, style or negative_style, or a `TITLE:`/`STYLE:`/`EXCLUDE:` line in

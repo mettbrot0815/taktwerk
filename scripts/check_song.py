@@ -354,11 +354,13 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     missing = errors if not lyrics_only else warnings
     if not any(n.startswith("verse") for n in names):
         missing.append("no [Verse] section")
-    choruses = [lines for n, lines in secs if section_kind(n) == "chorus"]
-    finals = [lines for n, lines in secs if section_kind(n) == "final chorus"]
-    if not choruses:
+    chorus_sections = [
+        (name, lines) for name, lines in secs if section_kind(name) in ("chorus", "final chorus")
+    ]
+    finals = [lines for name, lines in chorus_sections if section_kind(name) == "final chorus"]
+    if not chorus_sections:
         missing.append("no [Chorus] section")
-    elif len(choruses) < 2:
+    elif len(chorus_sections) < 2:
         warnings.append("only one [Chorus]; a song usually needs a repeat")
     if not any(n == "end" for n in names):
         warnings.append("no [End]; the model may add a fade or a bonus chorus")
@@ -366,25 +368,29 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     def norm(lines):
         return [line.strip().lower() for line in lines if line.strip() and not line.startswith("(")]
 
-    if len(choruses) > 1:
-        first = norm(choruses[0])
-        for i, other in enumerate(choruses[1:], 2):
-            diff = sum(1 for a, b in zip(first, norm(other), strict=False) if a != b)
-            diff += abs(len(first) - len(norm(other)))
+    if len(chorus_sections) > 1:
+        first = norm(chorus_sections[0][1])
+        for i, (name, lines) in enumerate(chorus_sections[1:], 2):
+            other = norm(lines)
+            diff = sum(1 for a, b in zip(first, other, strict=False) if a != b)
+            diff += abs(len(first) - len(other))
             if diff > 1:
+                label = "final chorus" if section_kind(name) == "final chorus" else f"chorus {i}"
                 warnings.append(
-                    f"chorus {i} differs from chorus 1 by {diff} lines; "
-                    "keep it verbatim to lock the melody"
+                    f"{label} differs from chorus 1 by {diff} lines; "
+                    "keep repeats verbatim and change one line in the final"
                 )
-    if finals and choruses and norm(finals[0]) == norm(choruses[0]):
+    if finals and chorus_sections and norm(finals[-1]) == norm(chorus_sections[0][1]):
         warnings.append(
             "[Final Chorus] is identical to the first chorus; change one line so it pays"
         )
     hook, hook_count, hook_norm = hook_of(secs)
     if hook_norm and hook_count == 1:
         warnings.append("no line repeats; the hook may be buried")
-    elif hook_norm and choruses:
-        in_chorus = any(hook_norm in [norm_line(line) for line in lines] for lines in choruses)
+    elif hook_norm and chorus_sections:
+        in_chorus = any(
+            hook_norm in [norm_line(line) for line in lines] for _, lines in chorus_sections
+        )
         if not in_chorus:
             warnings.append(f"most repeated line sits outside the chorus: {hook!r}")
     if title and title_hits(title, secs) == 0:
@@ -593,6 +599,26 @@ def self_test() -> int:
         numbered = good.replace("[Chorus]", "[Chorus 1]", 1).replace("[Chorus]", "[Chorus 2]", 1)
         p.write_text(numbered, encoding="utf-8")
         assert not any("no [Chorus]" in e for e in check(p)[0]), numbered
+        single = good.replace(
+            "[Chorus]\nWe go down to the river\nWe go down to the river\n\n[End]",
+            "[Final Chorus]\nWe go down to the river\nWe go down to the river\n\n[End]",
+        )
+        assert not any("only one [Chorus]" in w for w in warns_for(single))
+        assert any("identical to the first chorus" in w for w in warns_for(single))
+        one_off = single.replace(
+            "[Final Chorus]\nWe go down to the river\nWe go down to the river",
+            "[Final Chorus]\nWe go down to the river\nWe go down to the river\n"
+            "We go down to the river",
+        )
+        one_warns = warns_for(one_off)
+        assert not any("final chorus differs" in w for w in one_warns), one_warns
+        assert not any("identical" in w for w in one_warns), one_warns
+        two_off = single.replace(
+            "[Final Chorus]\nWe go down to the river\nWe go down to the river",
+            "[Final Chorus]\nWe go down to the river\nWe go down to the river\n"
+            "We go down to the river\nWe go down to the river",
+        )
+        assert any("final chorus differs" in w for w in warns_for(two_off))
         assert any("title never appears" in w for w in warns_for(good))
         verse_repeat = good.replace(
             "The door is open and the room is cold\nA chair still holds your coat",
