@@ -46,6 +46,7 @@ SECTIONS = {
 DE_FILLER = ("irgendwie", "eigentlich", "vielleicht", "wirklich", "ganz")
 EN_FILLER = ("really", "somehow", "very", "truly")
 DE_TAGS = {"strophe", "refrain", "brücke", "bruecke"}
+DE_TAG_MAP = {"strophe": "verse", "refrain": "chorus", "brücke": "bridge", "bruecke": "bridge"}
 SLOP = (
     "in der heutigen",
     "es ist wichtig zu beachten",
@@ -188,8 +189,17 @@ def base_section(name: str) -> str:
     return re.split(r"[:|]", name)[0].strip().lower()
 
 
+def en_section(name: str) -> str:
+    base = base_section(name)
+    head, _, rest = base.partition(" ")
+    mapped = DE_TAG_MAP.get(head)
+    if not mapped:
+        return base
+    return f"{mapped} {rest}".strip()
+
+
 def section_kind(name: str) -> str:
-    return re.sub(r"\s+\d+$", "", base_section(name))
+    return re.sub(r"\s+\d+$", "", en_section(name))
 
 
 def norm_line(line: str) -> str:
@@ -330,7 +340,8 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
         warnings.append(f"lyrics only {len(lyrics)} chars; enough for a full song?")
 
     secs = sections(lyrics)
-    names = [base_section(n) for n, _ in secs]
+    raw_names = [base_section(n) for n, _ in secs]
+    names = [en_section(n) for n, _ in secs]
     for name, _ in secs:
         parts = re.split(r"[:|]", name, maxsplit=1)
         if SHORTHAND.search(parts[0]):
@@ -343,7 +354,7 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     unknown = sorted(
         {
             n
-            for n in names
+            for n in raw_names
             if n
             and n not in SECTIONS
             and n.split(" ")[0] not in SECTIONS
@@ -592,6 +603,14 @@ def self_test() -> int:
             "German section tag" in w
             for w in warns_for(good.replace("[End]", "[Strophe]\nEin letztes Wort\n\n[End]"))
         )
+        german = (
+            good.replace("[Verse 1]", "[Strophe 1]")
+            .replace("[Verse 2]", "[Strophe 2]")
+            .replace("[Chorus]", "[Refrain]")
+        )
+        german_warns = warns_for(german)
+        assert any("German section tag" in w for w in german_warns), german_warns
+        assert not any("no [Verse]" in w or "no [Chorus]" in w for w in german_warns), german_warns
 
         bare = (
             "[Verse 1]\nThe door is open and the room is cold\n"

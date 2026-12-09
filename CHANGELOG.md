@@ -2,6 +2,15 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.9.5 - 2026-12-09
+
+- The checker now treats `[Strophe]`, `[Refrain]` and `[Brücke]` as valid
+  verse/chorus/bridge structure and only warns to translate them, instead of
+  also failing with `no [Verse]` / `no [Chorus]`. A German-tagged draft is no
+  longer called structurally broken; the self-test covers it.
+- The T6 draft that exposed the double error now exits 0 with five warnings.
+  T6 rerun on the new checker: diagnosis only, warnings named, no rewrite.
+
 ## 4.9.4 - 2026-12-09
 
 - A check request is diagnosis plus validator output, not an unsolicited

@@ -71,6 +71,11 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
   the next model.
 - B11 rewrote the lyric at L2 while fixing the package. The user said "fix what
   is broken", the level was stated, and the story was kept, so it is in scope.
+- Post-run fix (4.9.5): the T6 draft's German tags produced two hard errors
+  (`no [Verse]`, `no [Chorus]`) plus the translation warnings. German tags now
+  count as structure and only warn. The same draft exits 0 with five warnings.
+  T6 rerun on 4.9.5: "Keine Fehler. 5 Warnungen", every tag named, no line
+  changed, L2 offered as a one-line option.
 - Only one host and one model. Triggering and review behaviour are model- and
   host-dependent; a pass here does not prove a pass on Claude Code or Codex.
 
