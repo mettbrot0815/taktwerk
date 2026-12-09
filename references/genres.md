@@ -144,12 +144,16 @@ Tempos are the centre of the range, not a law.
 ### Schlager
 `ironic Schlager at 128 BPM, brass section, cheesy synth strings, four-on-the-floor, cheerful male lead, big backing choir, key change before the last chorus, radio-clean`
 - The joke is playing it straight. Never wink in the arrangement.
+- One note per syllable, open vowels, simple pure rhymes. A dense rap flow
+  fights the genre.
 - Exclude: `metal, punk, autotune, sadness`
 
 ### Deutschrap
 `German rap at 88 BPM, boom-bap drums, deep 808 sub bass, dark sampled piano loop, gritty male rap vocals with clear German diction, ad-libs, dry punchy mix, confident`
 - Language and tradition go first: `sung in German, Deutschrap`. Rap lives on
   multisyllabic rhyme, so German compounds are an asset, not a problem.
+- Build multisyllabic and split rhymes, not only line ends: `Straßenbahn` /
+  `Straßenrand`, `Hausaufgaben` / `aufgeben`, on the beat.
 - Exclude: `english accent, autotune, EDM, pop`
 
 ### Piano ballad

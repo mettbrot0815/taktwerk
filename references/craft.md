@@ -20,9 +20,10 @@ scene is allowed and useful: `Dubi sagt: „Ich hab nichts gesehen.“`
 
 **Write natively.** Do not draft in English and translate. Calques, stiff
 genitive chains, and verbs parked at the end to reach a rhyme are the three
-loudest tells. German lines may keep English terms that players/speakers
-actually use (`First Blood`, `Build`, `Feed`); the official translation of those
-terms usually sounds dubbed.
+loudest tells. Watch the classic calques: `Das macht Sinn`, `Ich bin heiß`,
+`bekommen` for `become`, `Handy` for `handy`. German lines may keep English
+terms that players/speakers actually use (`First Blood`, `Build`, `Feed`); the
+official translation of those terms usually sounds dubbed.
 
 ## 2. The three gates
 
@@ -152,29 +153,36 @@ clean text for the user. They should differ only in words that actually fail.
 German is not English with umlauts. If the stress is wrong, the line sounds like
 a translated prompt read by a learner, and no amount of imagery fixes it.
 
-- **One main stress per word.** Native stems usually stress the first syllable
-  (`ÁRbeit`, `FÉNster`). The prefixes `be-`, `ent-`, `er-`, `ver-`, `zer-` are
-  unstressed (`verLÍEren`); separable prefixes are stressed (`ÁNfangen`,
-  `EÍNsteigen`). The suffixes `-chen`, `-e`, `-en`, `-end`, `-er`, `-lein` carry
-  no stress; `-ung`, `-heit`, `-keit`, `-lich`, `-isch`, `-bar`, `-sam`,
-  `-schaft`, `-tum` only a secondary one (`FRÉUNDlichkeit`, not
-  `freundLÍCHkeit`). Copulative compounds (`schwarz-rot-gold`) are the exception:
-  each part keeps its own main stress.
-- **Compounds stress the first element**, with a secondary stress on the second:
-  `HÁUStür`, `STRÁSSENbahn`. Moving the stress changes the word: `ÜBERsetzen`
-  (translate) vs `überSÉTZen` (cross over).
-- **Sentence stress lands on the last content word**, or on the contrast:
-  `Ich hab das NICHT gesagt`. Articles, prepositions, auxiliaries and case
-  endings are weak. Never put a long or high note on `der`, `ein`, `zu`, `und`
-  or `-en`.
+- **One main stress per word.** Native stems usually stress the first heavy
+  syllable (`ÁRbeit`, `FÉNster`), but `Holunder`, `Forelle` and `lebendig` keep it
+  later, and loanwords follow their own rules (`ComPUter`, `UniversiTÄT`). The
+  prefixes `be-`, `ent-`, `er-`, `ver-`, `zer-` are unstressed (`verLÍEren`);
+  separable prefixes are stressed (`ÁNfangen`, `EÍNsteigen`). The suffixes
+  `-chen`, `-e`, `-en`, `-end`, `-er`, `-lein` carry no stress; `-ung`, `-heit`,
+  `-keit`, `-lich`, `-isch`, `-bar`, `-haft`, `-ig`, `-ler`, `-ling`, `-ner`,
+  `-nis`, `-sal`, `-sam`, `-schaft`, `-tum` only a secondary one
+  (`FRÉUNDlichkeit`, not `freundLÍCHkeit`). Copulative compounds
+  (`schwarz-rot-gold`) are the exception: each part keeps its own main stress.
+- **Compound stress changes meaning.** Determinative compounds, the normal case,
+  stress the first element with a secondary stress on the second (`HÁUStür`,
+  `STRÁSSENbahn`). Moving the stress can change the word: `ÜBERsetzen` (ferry
+  across) vs `überSÉTZen` (translate), `ÚMfahren` (knock down) vs `umFÁHren`
+  (drive around).
+- **Sentence stress marks the focus**, not simply the last word. A neutral
+  declarative puts a topic accent early and the focus accent on what the line
+  answers: `ICH hab das nicht gesagt` vs `Ich hab das NICHT gesagt`. Articles,
+  prepositions, auxiliaries and case endings are weak by default, but contrast
+  can land anywhere. Keep the melody's peak off `der`, `ein`, `zu`, `und` and
+  case endings; a feminine cadence may end on `-en`, but not on the peak.
 - **Separable prefixes want the beat.** `Ich STEIG hier EIN` works; parking the
-  prefix after the beat turns the verb into mumble.
+  prefix after the beat buries the verb.
 - **Case endings pile up.** Nested genitives (`die Tochter des Freundes meiner
-  Mutter`) are unsingable; use a preposition or a verb. A compound past four
-  syllables on fast notes is a rhythm problem: unpack it into a phrase or break
-  it at the line.
-- **Elision is a performance choice, not spelling.** `hab`, `is`, `ne`, `aufm`
-  are fine to sing; write the standard form first, then decide.
+  Mutter`) are clumsy and hard to sing; use a preposition or a verb. A compound
+  past four syllables on fast notes is a rhythm problem: unpack it into a phrase
+  or break it at the line.
+- **Elision is a performance choice.** German lyric spelling marks it (`hab'`,
+  `gehn`, `auf'm`); `is` is regional, not neutral. Write the standard form first,
+  then decide.
 - **The sounds are not mistakes.** `ch` is two sounds (ich-Laut after front
   vowels, ach-Laut after back) and the model picks the right one from the word.
   Final devoicing is correct German (`Tag` sounds like `Tak`, `und` like `unt`),
@@ -195,8 +203,9 @@ a translated prompt read by a learner, and no amount of imagery fixes it.
 - Match the ending type inside a rhyme pair. A feminine line rhymed with a
   masculine one arrives late.
 - A pure German rhyme repeats the stressed vowel and everything after it
-  (`Haus/Maus`, `gehen/sehen`). German spelling lies: `lieben/bleiben` looks
-  like a rhyme and is not. Read the vowel, not the letters.
+  (`Haus/Maus`, `gehen/sehen`). Quantity counts: `Stadt/Staat` and `Hase/Hasse`
+  are not pure rhymes. German spelling also lies: `lieben/bleiben` looks like a
+  rhyme and is not. Read the sound, not the letters.
 - `Herz/Schmerz`, `Pein/allein`, `Feuer/teuer` are pure and exhausted. Keep
   them for irony or cabaret, not for a hook.
 
@@ -250,7 +259,9 @@ written by an English speaker.
 - The source file is the only truth. If the analyzer/story/document does not
   contain the kill, the date, the amount, the song does not claim it.
 - **One number per song**, on the punchline. Word numbers, not digits. Decimal
-  comma in German (`3,7k` = `drei Komma sieben k`).
+  comma in German (`3,7k` = `drei Komma sieben k`). German years: `1989` is
+  `neunzehnhundertneunundachtzig` (eight syllables), `2010` is `zweitausendzehn`,
+  not `zwanzigzehn`.
 - No timestamps as line openers, no slash KDAs, no score recitals. If the number
   needs a paragraph of context to land, it is not a punchline.
 - `check_song.py` counts number lines so you can see the density before a

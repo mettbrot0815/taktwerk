@@ -2,6 +2,21 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.1.3 — 2026-12-09
+
+- Fixed a reversed example: `ÜBERsetzen` is ferry across, `überSÉTZen` is
+  translate. Added the `ÚMfahren` / `umFÁHren` pair.
+- German stress corrected and completed: first heavy syllable (with `Holunder`,
+  `Forelle`, `lebendig` and loanwords as exceptions), the full IDS suffix list,
+  and compound stress as meaning-changing rather than a fixed first-element rule.
+- Sentence stress now describes topic and focus instead of "last content word";
+  the `-en` note allows a feminine cadence but keeps it off the peak.
+- Added vowel-quantity rhyme pairs (`Stadt/Staat`, `Hase/Hasse`), German year
+  forms, classic calques/false friends, and elision as marked spelling.
+- Schlager and Deutschrap cards get one technique line each.
+- `sources.md`: Grammis 2344/2347/2348/4893, Reim, Duden numbers, and standard
+  metre references.
+
 ## 4.1.2 — 2026-12-09
 
 - Corrected official mechanics: Replace Section needs a 10–30 s region (not one

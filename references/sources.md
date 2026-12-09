@@ -84,9 +84,21 @@ it as proof.
 - Rock anthem structure, riff first, quiet-loud — Melodara rock edition, https://melodara.app/guides/how-to-write-a-rock-song
 - Song structure as storytelling — Rexius Records, https://www.rexiusrecords.com/song-structures/
 - Rhyme types, masculine/feminine, forced rhyme (German) — Zoundroom, https://zoundroom.com/de/blog/reimarten-im-songtext
-- German word stress, unstressed prefixes and suffixes, compound stress — IDS Grammis, https://grammis.ids-mannheim.de/systematische-grammatik/2346
-- German sounds: ich/ach, final devoicing, `-en` reduction, r-vocalisation — Wikipedia, Aussprache der deutschen Sprache, https://de.wikipedia.org/wiki/Aussprache_der_deutschen_Sprache
-- Masculine (stumpf), feminine (klingend) and rich (gleitend) line endings — Wikipedia, Kadenz (Verslehre), https://de.wikipedia.org/wiki/Kadenz_(Verslehre)
+- German word stress, unstressed affixes, compound stress and the stress minimal
+  pair — IDS Grammis 2346, 2347, 2348, 2344,
+  https://grammis.ids-mannheim.de/systematische-grammatik/2346
+- German sentence accent (topic/focus) — IDS Grammis 4893,
+  https://grammis.ids-mannheim.de/kontrastive-grammatik/4893
+- German sounds: ich/ach, final devoicing, `-en` reduction, r-vocalisation —
+  Wikipedia, Aussprache der deutschen Sprache,
+  https://de.wikipedia.org/wiki/Aussprache_der_deutschen_Sprache
+- Masculine (stumpf), feminine (klingend) and rich (gleitend) cadence; pure and
+  eye rhyme — Wikipedia, Kadenz (Verslehre) and Reim,
+  https://de.wikipedia.org/wiki/Kadenz_(Verslehre) ;
+  https://de.wikipedia.org/wiki/Reim ; standard accounts: Ivo Braak, *Poetik in
+  Stichworten*, pp. 111–114; Otto Paul / Ingeborg Glier, *Deutsche Metrik*.
+- German years in words, number spelling — Duden,
+  https://www.duden.de/sprachwissen/sprachratgeber/Schreibung-von-Zahlen
 - Stress on strong beats, open vowels on long notes, breath — Vocaler `prosody-checker` skill, MIT, https://github.com/Vocaler-AI/music-skills
 - Rhyme by sound, multisyllabic and internal rhyme — Vocaler `rhyme-checker` skill, MIT, same repo
 - German AI slop patterns — iplaw.lol, https://www.iplaw.lol/ki-floskeln/ ; Korrektureule, https://www.korrektureule.de/ki-texte-erkennen/
