@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.10.1 - 2026-12-09
+
+- Scope the 4.11.0 ideation path in `HANDOVER.md`: a case inside the new-song
+  route, three extraction moves, and a should-load eval case before it ships.
+  No behaviour change.
+
 ## 4.10.0 - 2026-12-09
 
 German-first craft pass, after reviewing German songwriting providers (Celler

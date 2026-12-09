@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.10.0, private beta
+- Version: 4.10.1, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -121,14 +121,23 @@ pre-commit, not CI.
 
 ## Next moves
 
-1. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
+1. **Ideation path (4.11.0).** The one situation the method cannot answer:
+   "ich hab keine Idee". Add it as a case inside the new-song path, not a third
+   entry path — two ways in stays the mental model. Three cheap moves only
+   (`craft.md`): five objects within reach and the story in one of them; start
+   the song 30 seconds before the obvious event; one sentence someone actually
+   said, then who answers it. Then the normal brief. No list of ten prompts, no
+   journaling exercise, no "write about your feelings". Eval: a should-load case
+   for `Ich hab keine Idee`, checking it asks at most one question and offers
+   three concrete starts. Do not ship it without that case run.
+2. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
    Codex, Gemini). Ask for the issue-template fields, not "was it good". Their
    reports cover clients we do not install here.
-2. Run one real render per genre card and fix the cards that drift. Do not burn
+3. Run one real render per genre card and fix the cards that drift. Do not burn
    credits on tests; use v6-mini, which still reports tags.
-3. Turn the recurring beta complaints into reference edits, one commit each,
+4. Turn the recurring beta complaints into reference edits, one commit each,
    bumping `metadata.version` and `CHANGELOG.md`.
-4. Decide the product name before any public announcement.
+5. Decide the product name before any public announcement.
 
 ## Known limits
 
