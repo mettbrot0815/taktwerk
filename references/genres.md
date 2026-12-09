@@ -1,0 +1,261 @@
+# Genres and style prompts
+
+Load this when you need a sound, a tempo, or a style prompt. Craft of the words
+lives in `craft.md`; Suno field mechanics live in `suno.md`.
+
+## 1. The style prompt formula
+
+A style prompt is a recording brief, not a mood board. Fill these six slots in
+this order; order matters less than coverage:
+
+1. **Language + who sings** — `German vocals`, `English male lead`, `no vocals`
+2. **Genre + tempo** — one lead genre, then a BPM. `Oi! street punk at 168 BPM`
+3. **Three to five instruments, with a role** — `distorted power chords`,
+   `D-beat drums`, `picked bass`
+4. **Vocal character and delivery** — `shouted male lead`, `gang backing
+   vocals`, `nasal, snotty`
+5. **Production / era** — `raw live mix`, `tape saturation`, `1980s gated snare`
+6. **Mood or stance** — `belligerent and sarcastic`, `mournful, black humour`
+
+Rules that survive contact with real models:
+
+- **One lead genre.** Two is a blend; three is mush. Name the hybrid
+  (`folk-electronica`) instead of listing parents.
+- **Concrete production beats evaluative adjectives.** `dry close-mic drums`
+  steers; `amazing production` does not. Mood words (`dark`, `euphoric`) work;
+  judgements (`beautiful`, `high quality`) do not.
+- **No artist names.** They are filtered or rewritten, and they get baked into
+  the public prompt metadata. Describe era + instrument + vocal texture instead.
+- **Negatives belong in the Exclude field**, not as "no reverb" inside Style.
+- **Keep it tight.** In a public catalog of 21k Suno tracks, the median style
+  prompt was 9 descriptors / ~185 characters; high-traction tracks were shorter
+  than low-traction ones. 120–300 characters, 6–12 descriptors, is the working
+  range. Fill to 400 only when each descriptor genuinely constrains something.
+- **Repeat the section cue** you care about most in both the style prompt and the
+  section header. Two signals land; one is a suggestion.
+- **Write style vocabulary in English**, even for non-English songs; keep
+  language/movement names that only exist in that language (`Oi!`, `Schlager`,
+  `Chanson`) and state the language explicitly. Models are trained on English
+  music description, and a German-only style prompt is a lottery.
+- **BPM as words or digits both work**; `168 BPM` is unambiguous.
+- **For instrumentals**, say `instrumental` in Style and put `vocals, singing`
+  in Exclude.
+
+## 2. Descriptor vocabulary
+
+Pull from these instead of inventing adjectives. Frequency in the catalog is in
+brackets where it was high.
+
+**Voice:** male/female lead, baritone, tenor, alto, raspy, breathy, nasal,
+gravelly, boyish, deadpan, shouted, belted, whispered, half-spoken,
+talk-singing, gang vocals, choir, layered harmonies, call-and-response,
+double-tracked.
+
+**Guitar:** distorted power chords, downtuned riffs, tremolo picking, palm-muted
+chugs, clean arpeggios, jangly chords, twangy lead, slide guitar, feedback,
+harmonised twin guitars, fingerpicked nylon.
+
+**Keys:** felt piano, upright piano, Rhodes, clavinet, Wurlitzer, church organ,
+music-box piano, analog monosynth, supersaw chords, synth pads, gated reverb.
+
+**Rhythm:** D-beat, blast beat, double-kick, four-on-the-floor, boom-bap,
+brushed snare, gated snare, marching toms, half-time feel, swung/shuffle,
+breakbeat, 808 slides, handclaps, tambourine.
+
+**Bass:** picked punk bass, walking upright bass, Reese bass, sub bass,
+distorted saw bass, sine bass.
+
+**Production:** raw live mix, dry close mix, tape saturation, vinyl crackle,
+room mics, plate reverb, cathedral reverb, mono drums, brickwall compression,
+lo-fi, hi-fi glossy, 1980s, mid-1990s, modern radio.
+
+## 3. Genre cards
+
+Each card gives a proven descriptor string you can adapt, plus what to exclude.
+Tempos are the centre of the range, not a law.
+
+### Oi! / street punk
+`German vocals, Oi! street punk at 168 BPM, distorted power chords, driving punk drums, shouted male lead, gang vocals, terrace-chant chorus, raw live mix, belligerent`
+- Lead: one guitar riff that survives being hummed without an amp.
+- Chorus: narrow range, repeated notes, fifty drunk people on the second listen.
+- Exclude: `pop, autotune, ballad, clean vocals, EDM`
+
+### Hardcore punk / D-beat
+`hardcore punk at 190 BPM, D-beat drums, distorted power chords, barked male lead, gang shouts, short brutal lines, no melody, dry punchy mix`
+- Lines are one idea, 8–10 syllables. Nothing decorative.
+- Exclude: `metalcore, clean vocals, chorus, pop`
+
+### Pop-punk / emo
+`pop-punk at 172 BPM, clean arpeggio verses into distorted chorus, driving drums, nasal male lead, gang backing vocals, 2000s Warped Tour mix, bitter and sarcastic`
+- Quiet-loud dynamics are the genre. Verse half-power, chorus full.
+- Exclude: `autotune, EDM, ballad, country`
+
+### Arena rock / stadium anthem
+`stadium rock at 120 BPM, wide distorted guitars, big tom-driven drums, raspy male lead, crowd gang vocals, huge room reverb, triumphant`
+- Chorus must be shoutable; the riff answers the vocal, not the other way round.
+- Exclude: `lo-fi, indie, rap, autotune`
+
+### Thrash / speed metal
+`speed metal at 205 BPM, tremolo-picked riffs, frantic double-kick, high shouted male lead, one short shredding solo, raw mid-1980s mix, unhinged`
+- At this tempo extra syllables vanish. Short lines, hard consonants on the beat.
+- Exclude: `slow, ballad, clean vocals, pop`
+
+### Nu-metal
+`nu-metal at 100 BPM, downtuned palm-muted riffs, DJ scratches, heavy drums, short rapped verses, shouted chorus, pounding bass, dry mix`
+- The verse is rhythmic speech, the chorus is a release. Do not sing the verse.
+- Exclude: `autotune, synthpop, clean vocals, ballad`
+
+### Doom / funeral doom
+`funeral doom at 52 BPM, down-tuned guitars, church organ, tolling bells, cavernous drums, deep spoken-sung male lead, slow funeral choir, cathedral reverb`
+- Nothing hurries. Lines can be long and bare; silence is an instrument.
+- Exclude: `fast, punk, pop, upbeat`
+
+### Post-rock
+`cinematic post-rock at 76 BPM, clean delayed guitars, slow layered build, cello, sparse drums, spoken-word verses, huge distorted climax, long quiet outro`
+- Structure is the lyric: quiet, quieter, wall, silence.
+- Exclude: `rap, EDM, dense vocals, pop`
+
+### Industrial / NDH
+`industrial rock at 108 BPM, downtuned marching riffs, mechanical drums, cold synth layers, deep shouted male lead, gang shouts, dry heavy mix, black humour`
+- Repetition is the point; vary the text, not the riff.
+- Exclude: `pop, funk, autotune, acoustic`
+
+### Synth-pop / new wave
+`synth-pop at 118 BPM, analog polysynth, gated snare, bright arpeggios, cool female lead, double-tracked chorus, 1980s glossy production, wistful`
+- One hook line, one synth motif, one drum machine. Keep the arrangement clean.
+- Exclude: `metal, punk, autotune-trap, lo-fi`
+
+### Eurodance / rave
+`90s Eurodance at 144 BPM, four-on-the-floor kick, supersaw chords, rave stabs, euphoric rap verses, big female hook, festival chorus, glossy club production`
+- Verse = spoken/rapped energy, chorus = hands up. Count-in works.
+- Exclude: `ballad, acoustic, metal, lo-fi`
+
+### Schlager
+`ironic Schlager at 128 BPM, brass section, cheesy synth strings, four-on-the-floor, cheerful male lead, big backing choir, key change before the last chorus, radio-clean`
+- The joke is playing it straight. Never wink in the arrangement.
+- Exclude: `metal, punk, autotune, sadness`
+
+### Piano ballad
+`piano ballad at 72 BPM, felt piano, soft string swell, intimate close-mic vocal, no drums until the last chorus, restrained production, aching`
+- The lyric carries it. Do not add a drum kit early.
+- Exclude: `EDM, rock band, autotune, upbeat`
+
+### Boom-bap
+`boom-bap at 90 BPM, dusty sampled drums, upright bass loop, vinyl crackle, laid-back male rap lead, internal rhymes, dry close mix, 1990s`
+- Rap needs multis and internal rhyme, not just line ends.
+- Exclude: `trap, autotune, EDM, clean vocals`
+
+### Trap
+`trap at 140 BPM half-time, rolling 808 bass, rapid hi-hats, dark synth bells, melodic rapped lead, ad-libs, wide sub-heavy mix`
+- Space in the vocal is part of the beat. Leave gaps.
+- Exclude: `boom-bap, live drums, rock, ballad`
+
+### G-funk
+`West Coast G-funk at 92 BPM, whiny synth lead, talkbox hook, deep sub bass, boom-bap drums, vinyl crackle, laid-back menacing delivery`
+- The synth is the hook; the vocal rides behind the beat.
+- Exclude: `trap, drill, autotune, EDM`
+
+### Horrorcore
+`Memphis horrorcore at 84 BPM, whispered call-and-response hook, nursery-rhyme piano, distorted 808s, church bells, chainsaw bass, tape hiss, horror samples, dark comedy`
+- Whisper for menace; the hook is a chant, not a melody.
+- Exclude: `trap, autotune, pop, cheerful`
+
+### Drum'n'bass
+`drum and bass at 174 BPM, chopped amen breaks, distorted Reese bass, cold synth pads, rapid-fire male lead, shouted hook, stark minimal mix`
+- Half-time vocal against double-time drums is the tension.
+- Exclude: `trap, dubstep, guitars, ballad`
+
+### House / techno
+`deep house at 124 BPM, four-on-the-floor, warm Rhodes chords, filtered pads, dry soulful female vocal, sidechained bass, club mix`
+- Few words, repeated well. The drop is structural, not a lyric event.
+- Exclude: `rock, rap, ballad, lo-fi`
+
+### Gabber / hardstyle
+`gabber at 180 BPM, distorted kick drum, relentless snare, shouted male lead, gang shouts, industrial noise stabs, no melody, brutal and short`
+- Everything is percussion, including the vocal.
+- Exclude: `melodic, ballad, pop, clean vocals`
+
+### Synthwave
+`synthwave at 100 BPM, gated reverb drums, analog arpeggios, wide pads, breathy male lead, nostalgic 1980s production, neon-night drive`
+- One arpeggio, one pad, one snare. Restraint keeps it from becoming parody.
+- Exclude: `modern pop, trap, acoustic, metal`
+
+### Lo-fi / bedroom pop
+`lo-fi bedroom pop at 78 BPM, dusty drum loop, detuned guitar, soft double-tracked vocal, tape hiss, intimate room mix, shy`
+- Imperfection is the production: keep noise, keep the breath.
+- Exclude: `hi-fi, EDM, autotune, stadium`
+
+### Outlaw country
+`outlaw country at 112 BPM, acoustic guitar, banjo, slide guitar, honky-tonk piano, upright bass, male lead with campfire gang vocals, warm room, tragicomic`
+- Story first; the chorus is a refrain the room can join.
+- Exclude: `pop-country, EDM, autotune, metal`
+
+### Folk / singer-songwriter
+`indie folk at 84 BPM, fingerpicked acoustic guitar, upright bass, brushed drums, close-mic vocal, room noise, plain-spoken`
+- One voice, one guitar, one room. Any more must earn its place.
+- Exclude: `EDM, autotune, arena, rap`
+
+### Blues / swing
+`jump blues at 132 BPM, shuffle drums, walking bass, honking sax, raspy male lead, live room, wry`
+- The groove is the joke; keep the band audible and the vocal conversational.
+- Exclude: `rock, EDM, autotune, ballad`
+
+### Ska / reggae
+`ska-punk at 168 BPM, upstroke guitar, punchy brass, walking bass, snotty male lead, gang chorus, horn break, dry live mix`
+- The offbeat is the engine. Leave room for the horns.
+- Exclude: `metal, EDM, autotune, ballad`
+
+### Dark cabaret / waltz
+`dark cabaret waltz in 3/4 at 132 BPM, accordion, tuba, brushed drums, muted trumpet, snarling male lead, gang answers, smoky room, gallows humour`
+- The 3/4 lilt against ugly words is the whole effect.
+- Exclude: `metal, rap, EDM, pop`
+
+### Cinematic / orchestral
+`cinematic orchestral rock at 96 BPM, war drums, low strings, full choir, brass, grim male lead, long build, massive final chorus, wide hall`
+- Energy is architecture: build for 60 seconds before the first full chorus.
+- Exclude: `lo-fi, rap, autotune, pop`
+
+## 4. Choosing a BPM
+
+| Feel | Range |
+|---|---|
+| Funeral, doom, ballad | 50–76 |
+| Downtempo, lo-fi, horrorcore | 76–92 |
+| Hip-hop, funk, G-funk | 84–100 |
+| Rock, pop, country | 100–140 |
+| Dance, Schlager, house | 120–132 |
+| Punk, ska, synth-pop | 150–180 |
+| DnB, gabber, thrash | 170–210 |
+
+Half-time and double-time are separate instructions: `140 BPM half-time` feels
+like 70; `174 BPM with half-time vocal` keeps the drums fast and the voice slow.
+
+## 5. Exclude field
+
+Use it for the two to four things this genre *actually drifts into*, in the
+model's own vocabulary:
+
+- Rock/punk: `pop, autotune, ballad, clean vocals`
+- Metal: `metalcore, clean vocals, synthwave, ballad`
+- Rap: `trap, autotune, EDM, melodic chorus`
+- Schlager/cabaret: `metal, punk, autotune, EDM`
+- Cinematic: `lo-fi, rap, pop, autotune`
+
+Negations inside the Style field are unreliable — a "no reverb" test across 585
+generations was not honored and sometimes produced the opposite. Put the
+negative in Exclude instead.
+
+## 6. Adapting an existing song to another genre
+
+Keep the lyric, change the arrangement, and re-check the staging:
+
+1. Replace the style string with the target genre card.
+2. Fix **stage directions** that belonged to the old arrangement: clavinet cues
+   under a guitar genre, accordion cues under punk, "beat drops out" under a
+   rock band. These are part of the arrangement, not the poem.
+3. Keep the line lengths. A fast genre punishes long lines; a slow one exposes
+   short, empty ones.
+4. Re-run `scripts/check_song.py` — the structure rules do not change, but the
+   syllable warnings matter more at 190 BPM than at 70.
+5. If the original was written for a different voice, decide whether the lyric
+   still belongs in that mouth before changing a single word.

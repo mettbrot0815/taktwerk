@@ -1,0 +1,68 @@
+name: Beta feedback
+description: Report what the Songwriting skill did well or badly in a real session
+title: "[beta] "
+labels: ["beta-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Specific feedback beats "it was good". Paste the request, the text it
+        produced, and what the render actually did.
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      description: Which client loaded the skill, and which model wrote the lyric?
+      placeholder: OpenCode + Claude Sonnet, Claude Code + Opus, Codex...
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Music engine
+      description: Suno v6 / v6-mini / v6-wild / Udio / ACE-Step / other
+      placeholder: Suno v6-mini
+  - type: input
+    id: genre
+    attributes:
+      label: Genre, language and brief
+      placeholder: German street punk, night-shift song, 2 verses + chorus + bridge
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What it produced
+      description: Paste the TITLE / STYLE / EXCLUDE / lyrics block, or the relevant part.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: failure
+    attributes:
+      label: Where did it fall short?
+      multiple: true
+      options:
+        - Hook / chorus not memorable
+        - Abstract or generic imagery
+        - Translated-sounding language (calques)
+        - Stat recitals or too many numbers
+        - Prosody / stress / line length
+        - Rhyme forced or boring
+        - Style prompt ignored or drifted
+        - Section tags ignored or sung
+        - Structure wrong for the genre
+        - Validator false positive / false negative
+        - Nothing — it worked
+  - type: textarea
+    id: render
+    attributes:
+      label: What the render did
+      description: If you generated audio — which tags landed, what the voice did, chorus drift, pronunciation.
+      render: text
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What the skill should say instead
+      description: One concrete rule, card or check you would add.
+      render: text

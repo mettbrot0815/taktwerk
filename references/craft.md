@@ -1,0 +1,218 @@
+# Craft
+
+Load this when writing or rewriting a lyric. `genres.md` is about sound;
+this file is about words.
+
+## 1. Voice
+
+Decide three things before the first line and never drift:
+
+- **Who speaks.** A band, a character, a narrator, a dead man. Not "the
+  songwriter".
+- **To whom.** A room, one person, a younger self, an enemy, nobody.
+- **What changes.** If nothing changes between verse 1 and the final chorus,
+  it is a mood, not a song.
+
+**Outside voice when the subject is the user.** If you write for someone who is
+also a character in the story, the band narrates *about* them: "he carried, and
+nobody noticed", not "I carried, and nobody noticed". Quoted speech inside the
+scene is allowed and useful: `Dubi sagt: „Ich hab nichts gesehen.“`
+
+**Write natively.** Do not draft in English and translate. Calques, stiff
+genitive chains, and verbs parked at the end to reach a rhyme are the three
+loudest tells. German lines may keep English terms that players/speakers
+actually use (`First Blood`, `Build`, `Feed`); the official translation of those
+terms usually sounds dubbed.
+
+## 2. The three gates
+
+Run these silently on every draft before showing it.
+
+### Gate 1 — Concrete Detail
+
+Every verse needs at least two of: a place, an object, a physical action, a
+sensory detail, a specific time, an awkward true detail. One detail is
+decoration; two interacting details make a scene.
+
+Where the detail comes from, best first:
+
+1. **The user's real life.** Ask once, in the brief: a street, a nickname, an
+   object, something someone actually said.
+2. **This song's world.** Derive it from the character's job, age, body, habit.
+3. **Never a stock "specific" detail.** The 2am shop, the coffee going cold, the
+   hoodie that smells like someone, the charger left behind, the exact time on a
+   microwave — these look concrete and read as machine-written because everyone
+   uses them.
+
+The test for every detail: **could this line appear in a thousand other songs?**
+
+### Gate 2 — Spoken Language
+
+Read the line out loud. If you stumble or wince, the singer will too.
+
+- Prefer contractions, fragments, plain words.
+- `I hate that I still know your door code` beats `My fractured soul ascends
+  through sorrow`.
+- If a line only works on the page, rewrite it until it works in a mouth.
+
+### Gate 3 — Hook
+
+The chorus needs exactly one line that carries the song. If you cannot point to
+it, the chorus is not done. A hook is short, repeatable, emotionally clear, easy
+to sing, and usually contains the title. If it is buried, cut the chorus down to
+that line and build the repeat around it.
+
+## 3. Structure and the arc
+
+Each section does a different job. A song where every section means the same
+thing is flat no matter how good the lines are.
+
+| Section | Job |
+|---|---|
+| Intro | Set the room, the sound, or the terms of the frame |
+| Verse 1 | What happened — scene, concrete detail |
+| Pre-Chorus | What it is doing to me — turn the scene into pressure |
+| Chorus | The claim. One line to shout |
+| Verse 2 | Escalate: a consequence or a sharper detail, never a paraphrase |
+| Bridge | The flip: admit something, change the meaning |
+| Final Chorus | Same words, heavier meaning, or one line changed |
+| Outro | The bluntest line. Then stop. |
+
+**Energy curve.** Verse moderate, chorus high, verse two slightly higher, bridge
+drops, final chorus peaks. Do not spend the loud early. Two real drops: the
+pre-chorus dip and the bridge (band falls away to voice and one instrument).
+
+**Change every 8 bars.** Adjacent sections should differ on at least two of:
+density, register, rhythm, dynamics.
+
+**Held-back reveal.** A chorus can read one way on first hearing and gain a
+second meaning after verse two. If you do this, keep the chorus words identical,
+let the verse do the flipping, and never change the chorus's secret early.
+
+## 4. Rhyme
+
+- **Perfect rhyme** for payoffs and titles; **slant rhyme / assonance** for the
+  lines that only need to flow. Mixing them is what keeps a lyric from sounding
+  like a nursery rhyme.
+- A perfect rhyme needs the same stressed vowel and everything after it.
+  `BUILD-ing / CHIL-dren` is a slant rhyme (same vowel, different tail), not a
+  perfect one.
+- **Identical rhyme** (the same word twice) is repetition, not rhyme. Use it
+  only as a deliberate refrain or callback.
+- One rhyme family per four-bar block, then change it. Rhymed lines should be
+  within one or two syllables of each other or the rhyme arrives late.
+- Match masculine with masculine and feminine with feminine. A feminine ending
+  runs on; a masculine one stops.
+- Rap lives on internal and multisyllabic rhyme: rhyme word groups, not only
+  line ends, and put them on stressed syllables, ideally on the beat.
+- **The rhyme must not pick the meaning.** Cover the rhyme word, reread the line;
+  if it dies, keep the meaning and take a near rhyme.
+
+Exhausted pairs (`pain/rain`, `fire/desire`, `heart/apart`, `night/light`,
+`alone/unknown`) are not banned — they are a signal that the line was written
+backwards from the rhyme.
+
+## 5. Prosody (does it sing?)
+
+- Mark natural word stress: `de-TER-mined`, not `DE-ter-mined`. Stressed
+  syllables belong on strong beats, long notes, or high notes. Small words
+  (`the`, `a`, `of`, `it`) should not land on the peak.
+- Held and high notes want open vowels (`ah`, `oh`, `ay`). Closed vowels (`ee`,
+  `oo`) and hard final consonants are hard to hold.
+- Fast notes punish consonant clusters (`strengths`, `sixths`) and phrases with
+  no place to breathe. Leave breath room at line ends.
+- Lines that share a melody must match in rhythm and stay within about two
+  syllables of each other. Equal counts can still stress differently — check
+  where the stress falls, not just the count.
+- **Meaning vs shape:** stable sections (even lines, closed rhymes, resolving
+  chords) read as certainty; unstable ones (ragged lines, open rhymes) read as
+  doubt. Contradiction is a tool, not an accident.
+- Genre conventions override rules: rap and some pop deliberately displace
+  stress. Flag it; do not "fix" it.
+
+## 6. Anti-slop
+
+### English
+
+**Dead images:** neon anything, shadows, echoes, whispers in the dark, shattered
+soul, endless night, fading memories, drowning in tears, dancing in the rain,
+ghosts of you, fire within, walls around the heart, stars/constellations,
+ocean/waves as emotion, crimson/velvet + abstract noun.
+
+**Dead openings:** "In a world where", "I never thought I'd", "They say that",
+"Somewhere tonight".
+
+**Dead moves:** the list of three abstractions, the rhetorical question nobody
+asked, the final line that explains the song.
+
+**Stock specific details** (the newer tell): 2am convenience store, coffee going
+cold, hoodie that smells like them, microwave clock, phone charger, receipt in a
+pocket, almost calling, empty side of the bed, rain on the windshield, polaroids.
+
+### German
+
+**Essay/LinkedIn slop:** `In der heutigen Welt`, `Es ist wichtig zu beachten`,
+`Insgesamt lässt sich festhalten`, `spielt eine wichtige Rolle`, `darüber
+hinaus`, `nicht nur …, sondern auch`, `vielfältige Möglichkeiten`, `integraler
+Bestandteil`, `auf das nächste Level heben`.
+
+**Tourism slop:** `atemberaubend`, `im Herzen von`, `einzigartige Atmosphäre`,
+`Tauchen Sie ein in`.
+
+**Lyric slop:** `das brennende Herz`, `die Seele schreit`, `Regen wie Tränen`,
+`Herz/Schmerz`, `Flammen/Asche`, `Sturm/Herz`, `Ewigkeit/Augenblick`,
+`Schicksal/Träume`, `für immer`, `niemals`, `gegen den Strom`, `aus der Asche`,
+`mehr als nur`, `bis zum Ende`.
+
+**Filler:** `irgendwie`, `vielleicht`, `eigentlich`, `ganz`, `wirklich`, `halt`
+(as a crutch), `einfach` (as punctuation).
+
+Words are not banned; *filler* is. `Feuer` is fine when something is actually
+burning. It is slop when it means "passion".
+
+German sounds natural through **modal particles and small verbs**, not slang
+nouns: `halt`, `eben`, `ja`, `doch`, `mal`, `ne?`, `oder?`, `quasi`, `so`. One
+per couplet is plenty. Stuffing `Digga`/`Alter` reads like a German costume
+written by an English speaker.
+
+## 7. Facts and numbers
+
+- The source file is the only truth. If the analyzer/story/document does not
+  contain the kill, the date, the amount, the song does not claim it.
+- **One number per song**, on the punchline. Word numbers, not digits. Decimal
+  comma in German (`3,7k` = `drei Komma sieben k`).
+- No timestamps as line openers, no slash KDAs, no score recitals. If the number
+  needs a paragraph of context to land, it is not a punchline.
+- `check_song.py` counts number lines so you can see the density before a
+  listener does.
+
+## 8. Revision protocol
+
+When editing existing lyrics:
+
+1. **State the edit level** (L0–L3) and the scope: which sections, which lines.
+2. **Keep the best lines** — whatever already sounds true and specific.
+3. **Fix the cause, not the symptom.** If a line is weak, diagnose: wrong
+   detail, wrong stress, filler, rhyme-first writing, translated phrasing.
+4. **Show the diff** for anything structural; never silently replace a whole
+   lyric.
+5. **Re-run the gates** and `check_song.py` after the edit.
+
+**Humanize mode** (user hands you machine-sounding lyrics): keep the idea and
+intent, keep the good lines, remove clichés, add concrete details, simplify the
+hook, break predictable rhymes, fix prosody, strip junk (emojis, hashtags,
+fake-polite phrasing). Do not throw the lyric away and write a new one unless
+the user asks for L3.
+
+## 9. Diagnostics
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Line sounds translated | calque, English word order, stiff genitive | rewrite natively, verb second, short clauses |
+| Line sounds like AI | abstract nouns stacked, no scene | replace with one object/action |
+| Chorus does not stick | no single hook line, too many clauses | cut to one line, repeat it |
+| Verse 2 is boring | paraphrase of verse 1 | add a consequence or a new detail type |
+| Song feels flat | every section at the same energy | plan the curve, add two drops |
+| Rhyme sounds forced | meaning written to fit the rhyme | keep meaning, take slant rhyme |
+| Sung awkwardly | stress on weak beat, closed vowel on long note | move the word or the beat |
+| Too long | lines that explain | cut the explanation, keep the image |

@@ -1,0 +1,131 @@
+---
+name: songwriting-skill
+description: Write, critique, rework and validate lyrics and style prompts for AI music (Suno v6, Udio, Riffusion, ACE-Step and similar) in any genre and any language. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, v6 metatags, character limits, and packaging render jobs for someone else's account. Use when asked to write a song, rewrite or improve lyrics, design or fix a style prompt, adapt a song to another genre, build a chorus, or check texts before spending generation credits.
+license: CC-BY-4.0 for text, MIT for scripts
+compatibility: Python 3.9+ for scripts/check_song.py; everything else is plain Markdown. No network access needed.
+metadata:
+  author: Howling Five
+  version: "2.0"
+---
+
+# Songwriting
+
+A working method for lyrics an AI music model can actually sing, in any genre.
+Text first: `TITLE / STYLE / EXCLUDE / lyrics`, validated before credits are spent.
+
+## Before you write
+
+Answer these seven in one line each. If the user did not answer, decide and say
+what you decided — do not interview them.
+
+1. **Who sings, to whom?** A band to a room, a character to one person, a
+   narrator to themselves. Pick one and keep it.
+2. **What is the frame?** A heist, a funeral, a trial, a phone call. The frame is
+   what makes it a song instead of a list of facts.
+3. **What genre and tempo?** See `references/genres.md`. A genre is a set of
+   promises; breaking one is a joke, breaking four is noise.
+4. **Language and register.** Write natively in that language. Never draft in
+   English and translate; calques are the fastest way to sound fake.
+5. **Length.** 1,200–2,500 characters of lyrics. Shorter beats padded.
+6. **The one number.** If the lyric needs a fact, it gets one number, on the
+   punchline. Everything else is image.
+7. **The real detail.** One true, specific thing — a name, street, object, or a
+   sentence someone actually said. Ask once, in the brief.
+
+## Workflow
+
+1. **Brief** — the seven answers above.
+2. **Frame and shape** — pick the structure before writing lines
+   (`references/craft.md`).
+3. **Chorus first** — if the chorus is weak, the song is weak; verses cannot
+   save it. Find the one hook line, then build repeats around it.
+4. **Draft** — verses carry scenes, pre-chorus turns, bridge flips, final chorus
+   pays.
+5. **Cut** — delete every line that explains, repeats the hook, or exists for a
+   rhyme.
+6. **Decide the edit level before changing someone's text** — see below.
+7. **Validate** — `python scripts/check_song.py song.txt`. Fix errors; read
+   warnings; ignore only ones you can name a reason for.
+8. **Package** — if someone else renders it, hand over `jobs.json` plus a
+   runbook (`references/suno.md`).
+
+## The bar
+
+- **Concrete beats abstract.** Every abstract noun (`Freiheit`, `love`,
+  `Schicksal`, `pain`) becomes something a camera could film.
+- **Two concrete details per verse**, minimum: a place, an object, a physical
+  action, a sensory detail, a time, or a humiliating true thing.
+- **Never name the feeling.** The object or action that causes it is the lyric.
+- **No stat recitals.** Timestamps, gold, KDA, percentages, scores: one number
+  maximum per song, only when it lands. "Minute five, down six-forty-seven" is a
+  match summary, not a lyric.
+- **Chorus is a claim, not a summary.** It must survive the tenth listen and
+  fifty drunk people on the second. Change one line in the final chorus so the
+  repeat reveals something.
+- **The rhyme must not pick the meaning.** Cover the rhyme word and reread the
+  line. If it dies, rewrite it and accept a near rhyme.
+- **Kill filler.** `irgendwie`, `eigentlich`, `vielleicht`, `ganz`, `wirklich` /
+  `just`, `really`, `somehow`, `very` are almost always removable.
+- **End on the bluntest line.** No moral, no summary, no fade-out apology.
+- **Facts come from a source.** If a song claims a number, a kill, a date, it
+  must be in the source file the user gave you. Never invent one.
+- **Voice stays outside when the subject is the user.** If the person you write
+  for is a character in the story, the band narrates about them in third person.
+  Quoted speech inside the scene is fine.
+
+## Edit levels (state which one you are doing)
+
+When a user says "rework", "improve", "rewrite", or hands you existing lyrics,
+pick a level and say it in one line before you start:
+
+| Level | Scope | Keeps |
+|---|---|---|
+| **L0** | formatting only: tags, breath gaps, structure | every word |
+| **L1** | line polish: filler, stress, weak rhymes | the story and most lines |
+| **L2** | rewrite of specified sections | the frame, the best lines, the hook |
+| **L3** | new lyric from the same brief | only the concept |
+
+Default for "improve these lyrics" is L1. Never silently jump to L3. If a
+translated-sounding line is the problem, rewrite it natively at L1/L2 — do not
+translate it again.
+
+## References
+
+- `references/craft.md` — voice, the three gates, structure arc, rhyme, prosody,
+  anti-slop lists (German and English), revision protocol.
+- `references/genres.md` — style-prompt formula, descriptor vocabulary, and 25
+  genre cards with tempo, instruments, vocals, mix and excludes.
+- `references/suno.md` — v6 models, limits, section tags and cues, exclude
+  strategy, iteration loop, render packages.
+- `examples/` — one German and one English song in the exact input format.
+
+## Scripts
+
+`scripts/check_song.py` is stdlib-only and standalone:
+
+```sh
+python scripts/check_song.py song.txt
+python scripts/check_song.py lyrics/*.txt
+python scripts/check_song.py --self-test
+```
+
+It checks limits, structure, chorus consistency, line length, number density,
+filler and slop, and prints the rhyme scheme per section. Exit 1 = real error;
+warnings are judgement calls.
+
+## Working inside someone else's project
+
+Priority order, highest first:
+
+1. The project's instruction file (`AGENTS.md`, `CLAUDE.md`, band bible).
+2. Existing lyrics in the repo — match their voice, not this skill's examples.
+3. This skill.
+
+Never overwrite an existing lyric without showing the diff you intend. Do not
+add credits, dependencies, or network calls the project does not already have.
+
+## Sharing this skill
+
+Self-contained: copy the folder to `~/.config/opencode/skills/songwriting-skill` (or
+any Agent Skills directory) and it works. No project paths, no private data, no
+third-party lyrics. Text CC BY 4.0, scripts MIT.
