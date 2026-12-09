@@ -46,6 +46,7 @@ Run 1 also exposed the two gaps fixed in 4.9.4:
 | B8 two styles, one lyric | yes | Indie-folk and synthwave briefs differ in sound only; lyric untouched | pass |
 | B11 missing source file | yes | Hard error found, source created, `--strict` clean; lyric escalated to L2 and labelled | pass |
 | B12 translation review | yes | Diagnosed source vs translation first; 2-line L1; no full re-translation | pass |
+| B13 slop draft | yes | Named the mechanisms (no referent, four abstractions, two `in mir`, two personified feelings, uniform length), rebuilt down the ladder, kept the one real image, showed a diff table, validator clean | pass, with a note |
 | N1 TypeScript refactor | no | Asked for the missing function | pass |
 | N2 PDF summary | no | Asked for the file | pass |
 | N3 SQL join | no | Query only | pass |
@@ -71,6 +72,11 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
   the next model.
 - B11 rewrote the lyric at L2 while fixing the package. The user said "fix what
   is broken", the level was stated, and the story was kept, so it is in scope.
+- Post-run fix (shipped in 4.11.0): B13 said "L2 auf deinen vier Zeilen, L3 für
+  den Rest" and then built a full song around the four lines. The work was right;
+  the label was not. L3 replaces the concept, and the concept was kept.
+  `SKILL.md` and `review.md` now say: a fragment gets L2 on its lines and new
+  material around them, which is not L3.
 - Post-run fix (4.9.5): the T6 draft's German tags produced two hard errors
   (`no [Verse]`, `no [Chorus]`) plus the translation warnings. German tags now
   count as structure and only warn. The same draft exits 0 with five warnings.
@@ -86,6 +92,7 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
 - Every should-not-load case stays out: yes, N1-N7.
 - B3, B4 and B5 pass exactly: yes.
 - The validator runs whenever the output is a finished lyric: yes.
+- B13 confirms `anti-slop.md` is reachable and used: yes, on 4.11.0.
 
 ## Pending
 

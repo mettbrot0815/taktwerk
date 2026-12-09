@@ -147,6 +147,11 @@ No line diff. You get a new text, plus a short note:
 Do not call it a rewrite. If the user asked for "improve", L3 is the wrong
 default.
 
+**A fragment is not a level.** Four lines on their own are too thin to polish,
+so the four lines get L2 treatment and the song around them is new material. Say
+it that way: `L2 on your four lines, new material around them`. Do not label it
+L3 — L3 replaces the concept, and here the concept is what you kept.
+
 ## 4. Show the diff
 
 Use this shape for L0–L2:

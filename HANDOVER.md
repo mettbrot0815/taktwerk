@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.10.1, private beta
+- Version: 4.11.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -32,7 +32,11 @@ do not own it.
   workflow, the bar, edit levels, pointers.
 - `references/craft.md`: voice, three gates, structure and bar budget, rhyme
   (German and English terms), prosody and melody-first, performance vs reader
-  copy, anti-slop (German and English), revision protocol.
+  copy, revision protocol.
+- `references/anti-slop.md`: the six tests (referent, cost, substitution,
+  explanation, mouth, symmetry), eleven mechanisms with a test and a repair each,
+  the repair ladder with a German worked rewrite, what is *not* slop, the Suno
+  performance tells, and the source list.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
 - `references/genres.md`: style-prompt formula, descriptor vocabulary, 30 genre
@@ -44,11 +48,11 @@ do not own it.
   render packages and their validator, plans and rights.
 - `references/sources.md`: evidence register, official vs reported vs data.
 - `scripts/check_song.py`: stdlib validator with `--self-test` (limits,
-  structure, chorus consistency, line length, number density, filler/slop,
-  Style negations, repeat shorthand, long cues, duplicate verse numbers, sung
-  parentheses, rhyme scheme, German language and register). German
-  `[Strophe]`/`[Refrain]`/`[Brücke]` count as verse/chorus/bridge structure and
-  keep the translation warning.
+  structure, chorus consistency, line length, metrically flat verses, number
+  density, filler/slop, Style negations, repeat shorthand, long cues, duplicate
+  verse numbers, sung parentheses, rhyme scheme, German language and register).
+  German `[Strophe]`/`[Refrain]`/`[Brücke]` count as verse/chorus/bridge structure
+  and keep the translation warning.
 - `scripts/check_jobs.py`: stdlib `jobs.json` validator with `--self-test`
   (array shape, required and unknown keys, unique `id`/`order`, model set,
   settings ranges, relative source paths, missing or stale sources; every lyric
@@ -98,6 +102,11 @@ pre-commit, not CI.
   sanitise or refuse topics. Suno's moderation is the only gate.
 - **Validator is a linter, not a judge.** Warnings are judgement calls; only
   hard limits and missing structure sections are errors.
+- **Anti-slop is a method, not a word list.** Banned words are examples in
+  `anti-slop.md`, never the rule: the rule is a referent, a cost, and no line
+  explaining the image before it. The checker enforces only what can be counted —
+  metrically flat verses — and points to the method instead of pretending to
+  judge meaning.
 - **Package validation shares the lyric checker.** `jobs.json` is not a second
   text format; every job lyric runs through the same `check_song.py` rules.
   Unknown keys are errors so a typo cannot silently drop a field.
@@ -121,7 +130,7 @@ pre-commit, not CI.
 
 ## Next moves
 
-1. **Ideation path (4.11.0).** The one situation the method cannot answer:
+1. **Ideation path (4.12.0).** The one situation the method cannot answer:
    "ich hab keine Idee". Add it as a case inside the new-song path, not a third
    entry path — two ways in stays the mental model. Three cheap moves only
    (`craft.md`): five objects within reach and the story in one of them; start
@@ -130,14 +139,20 @@ pre-commit, not CI.
    journaling exercise, no "write about your feelings". Eval: a should-load case
    for `Ich hab keine Idee`, checking it asks at most one question and offers
    three concrete starts. Do not ship it without that case run.
-2. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
+2. **German AI-hit check, no hunting.** Only when a tester or the user names a
+   German-language AI track that actually landed: record genre, dialect or
+   register, hook shape, what the vocal does, how it was distributed, and whether
+   the AI claim is documented. One paragraph in `.github/research-de-ai-hits.md`
+   or nothing. No session, no chart trawling — the population is novelty and
+   unverified provenance, and popularity is not craft evidence.
+3. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
    Codex, Gemini). Ask for the issue-template fields, not "was it good". Their
    reports cover clients we do not install here.
-3. Run one real render per genre card and fix the cards that drift. Do not burn
+4. Run one real render per genre card and fix the cards that drift. Do not burn
    credits on tests; use v6-mini, which still reports tags.
-4. Turn the recurring beta complaints into reference edits, one commit each,
+5. Turn the recurring beta complaints into reference edits, one commit each,
    bumping `metadata.version` and `CHANGELOG.md`.
-5. Decide the product name before any public announcement.
+6. Decide the product name before any public announcement.
 
 ## Known limits
 

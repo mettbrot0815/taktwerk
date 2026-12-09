@@ -315,43 +315,14 @@ a translated prompt read by a learner, and no amount of imagery fixes it.
 
 ## 7. Anti-slop
 
-### English
+The method lives in `references/anti-slop.md`: six tests, the mechanisms that
+produce the symptoms, a repair ladder and a worked example. Load it before any
+L1–L3 pass, and whenever a draft "sounds like AI" but you cannot say why.
 
-**Dead images:** neon anything, shadows, echoes, whispers in the dark, shattered
-soul, endless night, fading memories, drowning in tears, dancing in the rain,
-ghosts of you, fire within, walls around the heart, stars/constellations,
-ocean/waves as emotion, crimson/velvet + abstract noun.
-
-**Dead openings:** "In a world where", "I never thought I'd", "They say that",
-"Somewhere tonight".
-
-**Dead moves:** the list of three abstractions, the rhetorical question nobody
-asked, the final line that explains the song.
-
-**Stock specific details** (the newer tell): 2am convenience store, coffee going
-cold, hoodie that smells like them, microwave clock, phone charger, receipt in a
-pocket, almost calling, empty side of the bed, rain on the windshield, polaroids.
-
-### German
-
-**Essay/LinkedIn slop:** `In der heutigen Welt`, `Es ist wichtig zu beachten`,
-`Insgesamt lässt sich festhalten`, `spielt eine wichtige Rolle`, `darüber
-hinaus`, `nicht nur …, sondern auch`, `vielfältige Möglichkeiten`, `integraler
-Bestandteil`, `auf das nächste Level heben`.
-
-**Tourism slop:** `atemberaubend`, `im Herzen von`, `einzigartige Atmosphäre`,
-`Tauchen Sie ein in`.
-
-**Lyric slop:** `das brennende Herz`, `die Seele schreit`, `Regen wie Tränen`,
-`Herz/Schmerz`, `Flammen/Asche`, `Sturm/Herz`, `Ewigkeit/Augenblick`,
-`Schicksal/Träume`, `für immer`, `niemals`, `gegen den Strom`, `aus der Asche`,
-`mehr als nur`, `bis zum Ende`.
-
-**Filler:** `irgendwie`, `vielleicht`, `eigentlich`, `ganz`, `wirklich`, `halt`
-(as a crutch), `einfach` (as punctuation).
-
-Words are not banned; *filler* is. `Feuer` is fine when something is actually
-burning. It is slop when it means "passion".
+The short version: point at what the line names, name what the singer loses,
+then delete the line that explains the image. Word lists are examples there, not
+a ban — `Feuer` is fine when something is burning, and slop when it means
+"passion".
 
 German sounds natural through **modal particles and small verbs**, not slang
 nouns: `halt`, `eben`, `ja`, `doch`, `mal`, `ne?`, `oder?`, `quasi`, `so`. One
@@ -397,6 +368,9 @@ the user asks for L3.
 |---|---|---|
 | Line sounds translated | calque, English word order, stiff genitive | rewrite natively, verb second, short clauses |
 | Line sounds like AI | abstract nouns stacked, no scene | replace with one object/action |
+| Metaphor sounds deep, means nothing | genitive metaphor (`das Feuer der Sehnsucht`) | turn it into a sentence with a verb, keep the physical noun |
+| Every line is the same length | machine symmetry | break one line where the meaning turns |
+| A line explains the line before it | the explaining line | delete it; keep the image |
 | Chorus does not stick | no single hook line, too many clauses | cut to one line, repeat it |
 | Verse 2 is boring | paraphrase of verse 1 | add a consequence or a new detail type |
 | Song feels flat | every section at the same energy | plan the curve, add two drops |

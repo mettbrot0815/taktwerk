@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.10.1"
+  version: "4.11.0"
 ---
 
 # Songwriting
@@ -55,7 +55,7 @@ and say what you decided. Interview when it helps; never interrogate.
 4. **Draft** — verses carry scenes, pre-chorus turns, bridge flips, final chorus
    pays.
 5. **Cut** — delete every line that explains, repeats the hook, or exists for a
-   rhyme.
+   rhyme. `references/anti-slop.md` is the method for this, not a word list.
 6. **Decide the edit level before changing someone's text** — see below.
 7. **Validate** — `python scripts/check_song.py song.txt`. Fix errors; read
    warnings; ignore only ones you can name a reason for.
@@ -131,14 +131,18 @@ pick a level and say it in one line before you start:
 
 Default for "improve these lyrics" is L1. If the draft has nothing concrete to
 polish — four lines that only name feelings — say why and start at L2. Never
-silently jump to L3. If a translated-sounding line is the problem, rewrite it
-natively at L1/L2 — do not translate it again.
+silently jump to L3. A fragment gets L2 on its lines and new material around
+them; that is still not L3. If a translated-sounding line is the problem, rewrite
+it natively at L1/L2 — do not translate it again.
 
 ## References
 
 - `references/craft.md` — voice, the three gates, structure arc and bar budget,
   rhyme (German and English terms), prosody and melody-first, German stress and
-  cadence, anti-slop lists (German and English), revision protocol.
+  cadence, revision protocol.
+- `references/anti-slop.md` — the six tests, the mechanisms behind AI-sounding
+  German (genitive metaphor, `in mir`, personified abstraction, machine
+  symmetry), the repair ladder with a worked rewrite, and what is *not* slop.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
 - `references/genres.md` — style-prompt formula, descriptor vocabulary, and 30

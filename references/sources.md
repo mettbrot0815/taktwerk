@@ -135,6 +135,45 @@ it as proof.
   respelling — ki-musik-erstellen.de, *Songtexte mit KI schreiben*,
   https://ki-musik-erstellen.de/songtext-ki . Reported practice, one German
   guide, no controlled test.
+- AI text is uniform, semantically repetitive, explains instead of showing, and
+  "not chaotic enough"; uniform paragraph length is a tell — Korrektureule,
+  *KI-Texte erkennen*, https://www.korrektureule.de/ki-texte-erkennen/ .
+  Practitioner checklist, not a study.
+- AI lyrics are strung-together phrases; AI describes what people do, while
+  professionally written lyrics tell stories and use metaphors — NWZ, *Chart-Hit
+  "Movin' To The Sun"*,
+  https://nwzonline.de/digital/chart-hit-movin-to-the-sun-wie-ki-musik-eine-branche-spaltet-X2GQPM73SVFYNFMFWRC3TGIYRM.html .
+  One case, journalistic.
+- Instapoesie criticism: banal, generalising, sentimental, built on simple and
+  widespread metaphors — Wikipedia, https://de.wikipedia.org/wiki/Instapoesie .
+  Summary of the reception, not an experiment.
+- Standardisation and seriality make lyric texts computable; the "form" reading
+  of Instapoetry — N. Penke, *Form und Formular. Über eine Differenz der
+  Formularisierung lyrischer Texte am Beispiel der Instapoetry*,
+  https://doi.org/10.1007/978-3-662-64084-5_18 . Academic, single chapter.
+- The Schlager "Wortkiste" (`Herz`, `Schmerz`, `Sehnsucht`, `für immer`,
+  `Ewigkeit`, `Meer`, `Sternenhimmel`), and the rule to keep the feeling but
+  change the image rather than intellectualise the genre — Evelin Vordermeier,
+  https://evelinvordermeier.com/de/2025/12/03/die-kunst-schlagertexte-zu-schreiben-ohne-in-die-klischeefalle-zu-tappen/
+  . Working texter, opinion.
+- Schlager conventions: `Herz`, `Sterne`, `Sonne`, `Meer`, direct `Du` address,
+  title in the chorus, paired rhymes, repetition — starnewsfabrik,
+  https://starnewsfabrik.de/schlager-geschichte/schlagertexte-verstehen .
+  Genre description, secondary.
+- Genitive metaphor and personification as school-grammar categories, with
+  `der Strom des Lebens` as the stock example —
+  https://zum.de/Faecher/D/BW/gym/interpretation/index_3.htm . Textbook
+  definition; the "kitsch engine" reading is ours.
+- Strong verbs over adjectives, sensory detail, flip a cliché instead of avoiding
+  it — Songwriting Coach Fabian,
+  https://songwriting-coach.de/bessere-songtexte-schreiben . Practice.
+- A precise situation beats a general claim — Lala Music,
+  https://www.lala-music.at/beitrag/emotionale-deutsche-songtexte-ohne-klischees-schreiben .
+  Practice.
+- The anti-slop method in `references/anti-slop.md` (six tests, mechanisms,
+  repair ladder) is our synthesis of the rows above. No study tests it; the
+  evidence is that it names what the sources describe and produces a rewrite a
+  German reader can check.
 
 ## Format — Agent Skills
 

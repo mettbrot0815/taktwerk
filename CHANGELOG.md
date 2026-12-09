@@ -2,6 +2,39 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.11.0 - 2026-12-09
+
+The anti-slop section was a banned-word list, which is the weakest form of the
+advice: it catches `Herz` and misses a lyric built entirely from genitive
+metaphors. Rebuilt as a method.
+
+- **`references/anti-slop.md`** (new): why word lists fail; the principle that
+  unsteered model output is the mean of its corpus, so a good line is a
+  deviation that is still true; six tests (referent, cost, substitution,
+  explanation, mouth, symmetry); eleven mechanisms with a German example, a test
+  and a repair each — abstraction stacking, the genitive metaphor, the `in mir`
+  reflex, personified abstraction, machine symmetry, the explaining line, pathos
+  inflation, the universal address, the adjective as payload, register collision,
+  stock specifics; the six-step repair ladder with a worked German rewrite; what
+  is *not* slop, so the fix is not over-correction; the Suno performance tells.
+- **`craft.md` §7** is now a pointer: one home for anti-slop, not two lists.
+  Diagnostics gained three rows (genitive metaphor, flat lines, explaining line).
+- **`check_song.py`** warns on a metrically flat verse (four or more lines within
+  one syllable) — the one mechanism that can be counted — and the slop-phrase
+  warning now asks for the referent. Self-test covers both; both examples and
+  `jobs-example.json --strict` stay clean.
+- **`SKILL.md`**: the Cut step and the reference index point at the new file.
+- **Sources**: Korrektureule, NWZ on an AI chart hit, Wikipedia Instapoesie,
+  Penke on formulaic lyric, Vordermeier on the Schlager "Wortkiste",
+  starnewsfabrik on Schlager conventions, school grammar on the genitive
+  metaphor, two German practice guides. The method is labelled as our synthesis,
+  not as measured fact.
+
+Research decision: the German AI-hit session was dropped as a standing task. No
+documented German AI act has a real chart run, so it would return novelty and
+unverified provenance. It stays as a one-paragraph check when a named track
+actually lands.
+
 ## 4.10.1 - 2026-12-09
 
 - Scope the 4.11.0 ideation path in `HANDOVER.md`: a case inside the new-song

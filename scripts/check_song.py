@@ -424,19 +424,28 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
                         f"in [{name}]; move it into the section header"
                     )
 
-    longs, odd = [], []
+    longs, odd, flat = [], [], []
     for name, lines in secs:
         base = base_section(name)
+        kind = section_kind(name)
+        counts = []
         for line in lines:
             if not line or line.startswith("[") or line.startswith("("):
                 continue
             count = syllables(line)
+            counts.append(count)
             if count > 16 and base not in ("intro", "outro"):
                 longs.append(f"{count} syllables in [{name}]: {line}")
             if len(line) > 90:
                 odd.append(f"{len(line)} chars in [{name}]: {line}")
+        if kind.startswith("verse") and len(counts) >= 4 and max(counts) - min(counts) <= 1:
+            flat.append(
+                f"verse [{name}] is metrically flat ({min(counts)}-{max(counts)} syllables "
+                f"on every line); break one line where the meaning turns"
+            )
     warnings.extend(longs)
     warnings.extend(odd)
+    warnings.extend(flat)
 
     nums = number_tokens(lyrics.splitlines())
     if len(nums) > 2:
@@ -450,7 +459,7 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     low = lyrics.lower()
     for phrase in SLOP:
         if phrase in low:
-            warnings.append(f"slop phrase: {phrase!r}")
+            warnings.append(f"slop phrase: {phrase!r}; name the referent or cut it")
     for fill in DE_FILLER + EN_FILLER:
         if re.search(rf"\b{re.escape(fill)}\b", low):
             warnings.append(f"filler: {fill!r}")
@@ -585,6 +594,13 @@ def self_test() -> int:
         assert any(
             "repeat shorthand" in w for w in warns_for(good.replace("[Verse 2]", "[Verse 2 x2]", 1))
         )
+        flat = (
+            "[Verse 1]\nOne two three four five six\nOne two three four five six\n"
+            "One two three four five six\nOne two three four five six\n\n"
+            "[Chorus]\nWe go down to the river\nWe go down to the river\n\n[End]\n"
+        )
+        assert any("metrically flat" in w for w in warns_for(good.split("[Verse 1]")[0] + flat))
+        assert not any("metrically flat" in w for w in warns_for(good))
         assert any(
             "long cue" in w
             for w in warns_for(

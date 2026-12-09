@@ -24,18 +24,23 @@ It is not a prompt-collection. It is a method plus a checker:
 - **Three gates** every draft must pass: concrete detail, spoken language, hook.
 - **German craft** — word and compound stress, sentence stress, cadence, rhyme
   traps, and the pronunciation failures Suno actually makes.
+- **Anti-slop as a method** — six tests and a repair ladder, not a banned-word
+  list: the genitive metaphor, the `in mir` reflex, personified abstraction,
+  machine symmetry and the line that explains the image it follows. With a
+  worked German rewrite.
 - **Genre recipes** — 30 cards with tempo, instruments, vocals, production and
   what to exclude, plus the descriptor vocabulary.
 - **Suno v6 field guide** — model choice, Simple vs Custom, sliders, field
   limits, directed section headers, bracket vs parenthesis, `[End]`, chorus
   locking, Exclude.
 - **A validator** that measures limits, structure, chorus consistency, line
-  length, number density, filler and slop, flags negations in Style, repeat
-  shorthand, overlong section cues and directions sung inside parentheses, and
-  prints the rhyme scheme. It also reports title mentions, the hook, chorus
-  shape and section order. For German it warns on transliterated umlauts, mixed
-  German/English lines, a STYLE that never says `German vocals`, German section
-  tags, `du`/`Sie` mixing, calques and years as digits.
+  length, metrically flat verses, number density, filler and slop, flags
+  negations in Style, repeat shorthand, overlong section cues and directions sung
+  inside parentheses, and prints the rhyme scheme. It also reports title
+  mentions, the hook, chorus shape and section order. For German it warns on
+  transliterated umlauts, mixed German/English lines, a STYLE that never says
+  `German vocals`, German section tags, `du`/`Sie` mixing, calques and years as
+  digits.
   `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`.
 - **Take judging** — a fixed listening order, one change per generation, and a
   take log, so a session ends with a keeper instead of forty maybes.
@@ -144,7 +149,8 @@ songwriting-skill/
 ├── SKILL.md                 # the method, edit levels, the bar (loaded on use)
 ├── HANDOVER.md              # state, decisions, next moves
 ├── references/
-│   ├── craft.md             # voice, gates, structure, rhyme, prosody, anti-slop
+│   ├── craft.md             # voice, gates, structure, rhyme, prosody
+│   ├── anti-slop.md         # six tests, mechanisms, repair ladder
 │   ├── review.md            # L0-L3 review, diagnosis, worked diffs
 │   ├── genres.md            # style formula, vocabulary, 30 genre cards
 │   ├── suno.md              # models, modes, limits, sliders, tags, exclude

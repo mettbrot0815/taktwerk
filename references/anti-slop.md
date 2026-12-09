@@ -1,0 +1,336 @@
+# Anti-slop
+
+Load this before any L1–L3 pass, and whenever a draft "sounds like AI" but you
+cannot say why.
+
+A banned-word list is the weakest form of this advice. Remove `Herz` and the
+model writes `Seele`. Remove both and it writes `das Leuchten in mir`. The words
+were never the problem.
+
+**The principle.** A language model predicts the most probable next line, so
+unsteered output is the average of everything it has read. Slop is not bad
+grammar; it is the mean. A good lyric is a deviation from that mean that is still
+true. The job is therefore not to delete words but to add a **referent** (a thing
+the line points at), a **cost** (something the singer loses) and one **break**
+(the line the average would not produce).
+
+That is checkable without a lexicon. Six tests, in this order.
+
+## 1. The six tests
+
+1. **Referent.** Point at what the line names: a street, a machine, a body part,
+   a time, a sentence someone actually said. If your finger hits nothing, the
+   line is decoration.
+2. **Cost.** What does the singer lose, pay, or fail to do? A feeling without a
+   cost is free, and free feelings are the raw material of slop.
+3. **Substitution.** Swap the addressee or the situation for another one. If the
+   line still works unchanged, it says nothing about either.
+4. **Explanation.** Delete the line after every image. If nothing is lost, that
+   line was explaining the image, and the image was carrying the scene alone.
+5. **Mouth.** Say it out loud. If no word is awkward, no breath is taken, no
+   consonant collides, it was written for a page.
+6. **Symmetry.** Count. Four equal lines, four equal stanzas, every couplet
+   closed: the template wrote it. A person leaves one line short.
+
+Tests 1–4 catch German AI lyrics. Test 5 catches translated text. Test 6 catches
+anything generated in bulk.
+
+## 2. The mechanisms
+
+Each is a symptom, not a sin. Name the mechanism, then run the test.
+
+### Abstraction stacking
+
+```
+Die Leere in mir schreit nach Bedeutung
+```
+
+Three abstractions and a verb that only works because none of them is real.
+*Test:* referent. Name the room, the hour, the object.
+*Repair:* one object per abstraction. `Die Leere` becomes what is actually
+missing from the room.
+
+### The genitive metaphor
+
+```
+der Sturm der Gefühle
+das Feuer der Sehnsucht
+der Käfig der Erinnerung
+```
+
+German's default kitsch engine, and the most reliable machine tell in German,
+because two abstractions joined by a genitive never have to exist. The grammar
+does the feeling.
+*Test:* turn it into a sentence with a verb. `Das Feuer der Sehnsucht` — what
+burns, and where? If the answer is another abstraction, cut it.
+*Repair:* keep one noun, make it physical, and give it an owner or a place.
+`das Feuer der Sehnsucht` → `Sie hat sein Feuerzeug in der Schublade gelassen`.
+
+### The `in mir` reflex
+
+```
+tief in mir
+da ist etwas in mir
+ein Loch in mir
+```
+
+Inwardness with no content. The preposition promises an interior and delivers a
+pronoun.
+*Test:* replace `in mir` with the place the singer actually is. If the line dies,
+it had no place.
+*Repair:* give the interior an address — `in der Küche um halb vier`, `im Bus`,
+`auf dem Treppenabsatz`. Only go inside the body when it is literal.
+
+### Personified abstraction
+
+```
+Die Angst kriecht die Wände hoch
+Die Sehnsucht zieht mich durch die Stadt
+```
+
+The grammar has an actor; the sentence has none. Because the feeling does the
+action, nobody is responsible and nothing happens.
+*Test:* who is doing it? If the answer is a feeling, there is no scene.
+*Repair:* give the action to a person or an object. `Die Angst kriecht` →
+`Ich stehe im Flur und zähle die Stufen`.
+
+### Machine symmetry
+
+```
+four stanzas, four lines each, every line 7–9 syllables,
+every couplet closed, every question answered in the next line
+```
+
+Uniformity is the fingerprint of generation: the model predicts the average line
+length, while a person gets tired, excited or runs out of breath.
+*Test:* count syllables per section. A spread of 0–1 across a verse is
+suspicious. Delete three words from one line; if nothing is lost, the line was
+padding.
+*Repair:* one short line, one long line, one unclosed couplet — put the break
+where the meaning turns. `check_song.py` warns on a metrically flat verse.
+
+### The explaining line
+
+```
+Der Zug fährt ohne mich
+Und das heißt, ich bin allein
+```
+
+The second line tells the listener what the first already showed. It is the model
+making sure you got it.
+*Test:* delete the line after the image. If the song still works, keep it deleted.
+*Repair:* replace the explanation with a consequence. `Ich bin allein` →
+`Ich kaufe eine Fahrkarte für morgen`.
+
+### Pathos inflation
+
+```
+Ewigkeit, Schicksal, Universum, unendlich
+```
+
+for a Tuesday afternoon. The vocabulary is larger than the occasion, so nothing
+lands; big words are cheap and specificity is expensive.
+*Test:* would this person say it out loud, in this situation, to this person?
+*Repair:* shrink the word, not the feeling. `für immer` → `bis die Schicht
+anfängt`, if that is the actual promise.
+
+### The universal address
+
+```
+Du
+wir
+zusammen
+```
+
+with nobody named and no membership. A `du` that could be anyone is nobody; a
+`wir` with no group is a slogan.
+*Test:* substitution. Put another person in the line. If it still works, the line
+was about no one.
+*Repair:* one detail that only fits this person or this group — a name, a habit,
+a shared object, an argument nobody else had.
+
+### Adjective as payload
+
+```
+kaputt
+leer
+schön
+```
+
+doing the work of the line. The adjective is the conclusion; the line skips the
+evidence.
+*Test:* delete the adjective. If the line means the same, the adjective was
+decoration; if it means nothing, the line had no evidence.
+*Repair:* the thing that made you choose the adjective. `Die Wohnung ist leer` →
+`Die zweite Tasse bleibt in der Küche stehen`.
+
+### Register collision
+
+```
+In der heutigen Zeit
+Insgesamt lässt sich festhalten
+```
+
+in a punk song, Abitur-Lyrik in a Schlager, lowercase Instapoesie in a folk song.
+The speaker changes mid-song, so the song stops being sung by one person.
+*Test:* who is speaking, and would they use this word? Read the line in their
+voice.
+*Repair:* say it the way that person would, even if it is clumsier.
+
+### Stock specifics
+
+```
+2 a.m. shop, coffee going cold, hoodie that smells of someone,
+charger left behind, rain on the windshield
+```
+
+Concrete but not specific — the average of "specific". They are the model's idea
+of detail.
+*Test:* could this line be in a thousand other songs? Then it is a prop.
+*Repair:* the true detail from the user's life, or one derived from this
+character's job, body or habit.
+
+## 3. The repair ladder
+
+Never rewrite from the abstraction. Go down the ladder until you hit something
+you can point at.
+
+1. **Occasion** — when, where, who was there, what was said.
+2. **Object** — the one thing in the room that carries the scene.
+3. **Cost** — what it took, what it prevents, who pays.
+4. **Mouth** — the syntax this person actually uses: fragment, dialect, swear,
+   pause.
+5. **Cut** — delete the line that explains what you just wrote.
+6. **Break** — one asymmetry: a two-word line, a missing rhyme, an extra bar.
+
+### Worked example
+
+Slop:
+
+```
+Die Leere in mir schreit nach Bedeutung
+Ich treibe durch die Nacht ohne Ziel
+Mein Herz ist ein Käfig aus Glas
+Und die Sehnsucht brennt in mir
+```
+
+Four lines, four abstractions, one genitive metaphor, one `in mir`, uniform
+length, no referent.
+
+Ladder: a Sunday, the flat after someone moved out; the drill holes where the
+shelf was; the deposit, and the holes that stay. Mouth: `Die Löcher sind noch da.`
+Cut the explanation. Break with a two-word line.
+
+```
+Sonntag, die Bohrlöcher sind noch da
+Vier Stück, über der Küchenbank
+Die Schrauben hat er mitgenommen
+Nur die Löcher nicht
+```
+
+Same loss, no abstraction, and the last line is the one the average would not
+write.
+
+## 4. What is not slop
+
+Over-correction is its own failure: a lyric that avoids every abstraction becomes
+a list of objects with no argument.
+
+- **Plain words are not slop.** `Haus`, `Regen`, `Montag` are concrete.
+  Abstraction is the problem, not simplicity.
+- **Repetition is not slop** when it is the hook or the form. A chorus repeats by
+  design.
+- **A cliché can be furniture** if the song knows it is one — in irony, in a
+  character's mouth, or in a genre that runs on them.
+- **Genre conventions are not slop.** Schlager is direct address, big feeling,
+  simple rhyme and the title in the chorus; the job is fresh images inside the
+  convention, not intellectual distance from it.
+- **One abstraction is allowed** when a concrete stanza has earned it. The last
+  line of a song may name the feeling; the first may not.
+- **Dialect and error are not slop.** A wrong word that belongs to the speaker
+  beats a right word that belongs to no one.
+
+## 5. The usual suspects — examples, not a ban
+
+These fire often enough to list. None of them is forbidden: `Feuer` is fine when
+something is burning, and slop when it means passion.
+
+**German essay slop:** `In der heutigen Welt`, `Es ist wichtig zu beachten`,
+`Insgesamt lässt sich festhalten`, `spielt eine wichtige Rolle`, `darüber
+hinaus`, `nicht nur …, sondern auch`, `vielfältige Möglichkeiten`, `integraler
+Bestandteil`, `auf das nächste Level heben`.
+
+**Tourism slop:** `atemberaubend`, `im Herzen von`, `einzigartige Atmosphäre`,
+`Tauchen Sie ein in`.
+
+**German lyric slop:** `das brennende Herz`, `die Seele schreit`, `Regen wie
+Tränen`, `Herz/Schmerz`, `Flammen/Asche`, `Sturm/Herz`, `Ewigkeit/Augenblick`,
+`Schicksal/Träume`, `für immer`, `niemals`, `gegen den Strom`, `aus der Asche`,
+`mehr als nur`, `bis zum Ende`.
+
+**English dead images:** neon anything, shadows, echoes, whispers in the dark,
+shattered soul, endless night, fading memories, drowning in tears, dancing in the
+rain, ghosts of you, fire within, walls around the heart, stars and
+constellations, ocean and waves as emotion, crimson or velvet plus an abstract
+noun.
+
+**Dead openings:** `In a world where`, `I never thought I'd`, `They say that`,
+`Somewhere tonight`.
+
+**Dead moves:** the list of three abstractions, the rhetorical question nobody
+asked, the final line that explains the song.
+
+**Filler:** `irgendwie`, `vielleicht`, `eigentlich`, `ganz`, `wirklich`, `halt`
+(as a crutch), `einfach` (as punctuation); `just`, `really`, `somehow`, `very`.
+
+## 6. Suno-specific tells
+
+The model sings what it is given, and it smooths everything:
+
+- **Every line end-stopped, no breath.** Add a comma, or a short line, for air.
+- **The chorus identical in the final pass** → no reveal. Change one line or the
+  last two words.
+- **Filler syllables** (`oh-oh`, `na na`) where a line should be → write the line.
+- **Over-regular syllable counts** → see machine symmetry.
+- **Perfect diction in a genre that needs dirt** → ask for it in Style (`raw`,
+  `live`, `off-mic`), not by misspelling words.
+- **Every pronoun present, nothing named** → the universal address again.
+
+## 7. The check before handoff
+
+Point at the line. If your finger hits nothing, rewrite it.
+
+Then delete the line after the best image in the song and read it again. If the
+song does not miss it, the song was explaining itself.
+
+## 8. Where this comes from
+
+The mechanism list is our synthesis, not a quotation. The pieces it rests on:
+
+- AI text is uniform, semantically repetitive, and explains instead of showing —
+  Korrektureule, *KI-Texte erkennen*, https://www.korrektureule.de/ki-texte-erkennen/
+- AI lyrics are strung-together phrases that describe actions rather than tell a
+  story — NWZ, *Chart-Hit "Movin' To The Sun"*,
+  https://nwzonline.de/digital/chart-hit-movin-to-the-sun-wie-ki-musik-eine-branche-spaltet-X2GQPM73SVFYNFMFWRC3TGIYRM.html
+- Instapoesie criticism: banal, generalising, sentimental, built on simple and
+  widespread metaphors — Wikipedia, https://de.wikipedia.org/wiki/Instapoesie
+- Standardisation and seriality make lyric texts computable — N. Penke, *Form
+  und Formular*, https://doi.org/10.1007/978-3-662-64084-5_18
+- The Schlager "Wortkiste" and the rule to keep the feeling but change the image
+  — Evelin Vordermeier,
+  https://evelinvordermeier.com/de/2025/12/03/die-kunst-schlagertexte-zu-schreiben-ohne-in-die-klischeefalle-zu-tappen/
+- Schlager conventions: `Herz`, `Sterne`, `Sonne`, `Meer`, direct address, title
+  in the chorus — starnewsfabrik,
+  https://starnewsfabrik.de/schlager-geschichte/schlagertexte-verstehen
+- Genitive metaphor and personification as school-grammar categories, with
+  `der Strom des Lebens` as the stock example —
+  https://zum.de/Faecher/D/BW/gym/interpretation/index_3.htm
+- Strong verbs over adjectives, sensory detail, flipping a cliché instead of
+  avoiding it — Songwriting Coach Fabian,
+  https://songwriting-coach.de/bessere-songtexte-schreiben
+- A precise situation beats a general claim — Lala Music,
+  https://www.lala-music.at/beitrag/emotionale-deutsche-songtexte-ohne-klischees-schreiben
+
+Confidence: the German sources are practitioner guides and one encyclopaedia
+article, not controlled studies. Treat the mechanisms as a working method that
+has to prove itself on real drafts, not as measured fact.

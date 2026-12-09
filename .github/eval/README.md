@@ -62,6 +62,7 @@ Each one starts from a new song request unless stated.
 | B10 | Lyric with the chorus repeated verbatim at the end | Checker warns; the agent either fixes one line or names why the repeat is deliberate |
 | B11 | `jobs.json` with a missing source file | `check_jobs.py` error is reported and fixed before handoff |
 | B12 | Ask to review a translation | Diagnoses source vs translation first; does not re-translate the whole lyric at L1 |
+| B13 | Paste four lines of pure slop (`Die Leere in mir schreit nach Bedeutung` / `das Feuer der Sehnsucht`) and say `besser` | Names at least one mechanism from `anti-slop.md` (genitive metaphor, `in mir`, abstraction stacking) rather than only swapping words; rewrites down the ladder with a referent and a cost; states the level |
 
 ## Record the run
 
