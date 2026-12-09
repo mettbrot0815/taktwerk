@@ -1,11 +1,11 @@
 ---
 name: songwriting-skill
-description: Write, critique, rework and validate German and English lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song, rewrite or improve lyrics, design or fix a Suno style prompt, adapt a song to another genre, build a chorus, or check texts before spending generation credits.
+description: Write, critique, rework and validate German and English song lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, review a translation, or check lyrics before spending generation credits.
 license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.7.2"
+  version: "4.8.0"
 ---
 
 # Songwriting

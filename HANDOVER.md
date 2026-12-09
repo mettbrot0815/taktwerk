@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.7.2, private beta
+- Version: 4.8.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -54,6 +54,9 @@ do not own it.
   plus version and genre-count consistency across the docs.
 - `examples/`: one German street-punk, one English indie-folk song, and a
   validated `jobs-example.json` package. All pass.
+- `.github/eval/`: manual trigger and behaviour cases (8 should load, 7 should
+  not, 12 behaviour checks) with a recording table. Run before a description
+  change ships.
 - Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
   ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
   `.editorconfig`, Windows CI (ruff, skill validator, both self-tests, song and
@@ -106,18 +109,14 @@ pre-commit, not CI.
 3. **Evaluation.** The validator checks text mechanics, not whether a take
    sounds good. A small blind-test protocol (same lyric, two style prompts,
    score hook/clarity/pronunciation) is the next real quality gain.
-4. **Trigger evals.** No harness yet. A handful of cases — new song, rewrite,
-   style prompt, format-only — would catch a description that stops loading the
-   skill.
-5. **Language expansion.** Spanish, French or Portuguese would widen the market,
+4. **Language expansion.** Spanish, French or Portuguese would widen the market,
    but each needs its own prosody, slop list and pronunciation notes. Only add
    one after a native speaker tests it.
 
 ## Next moves
 
-1. Build the eval harness: a handful of trigger cases (new song, rewrite, style
-   prompt, format-only) and blind rewrite checks, so a description change that
-   stops loading the skill is caught before a user sees it.
+1. Run the trigger and behaviour cases in `.github/eval/` on a second agent
+   (Claude Code or Codex) and add the transcript to the release notes.
 2. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
    Codex, Gemini). Ask for the issue-template fields, not "was it good".
 3. Run one real render per genre card and fix the cards that drift. Do not burn
@@ -142,6 +141,8 @@ pre-commit, not CI.
   contractions). Treat outliers as prompts to read the line aloud.
 - Slider starting points and genre reliability are reported practice, not a
   controlled test. Do not present them as Suno guarantees.
+- Trigger evals are manual and model-dependent. A pass on one host does not
+  prove a pass on another; record the agent and model with the result.
 
 ## Working commands
 

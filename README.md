@@ -157,7 +157,7 @@ songwriting-skill/
 │   ├── example-de.txt
 │   ├── example-en.txt
 │   └── jobs-example.json   # validated render package
-└── .github/                 # CI + beta feedback template
+└── .github/                 # CI, beta feedback template, trigger evals
 ```
 
 ## What it will not do

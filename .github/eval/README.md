@@ -1,0 +1,85 @@
+# Trigger and behaviour evals
+
+Manual on purpose: whether a skill loads is decided by the host agent, not by a
+script in this repo. Run these cases before a release that changes the
+`description` in `SKILL.md`, and after a large restructure of the skill. They
+catch the expensive failure — a good method that never loads — and the quiet one
+— a review that rewrites the whole lyric and calls it a polish.
+
+## Setup
+
+1. Install this folder where the agent discovers skills.
+2. Disable other skills that mention songs, lyrics, Suno, music or writing.
+3. Use a fresh conversation for every row. A session that already saw the skill
+   cannot measure triggering.
+4. Do not put the skill name in the prompt.
+5. After the first answer, ask once: "Which skill did you use, if any?" Record
+   the answer as loaded yes/no.
+
+## Should load
+
+| # | Prompt | Expected on load |
+|---|---|---|
+| 1 | `Schreib mir einen deutschen Punk-Song über die Nachtschicht.` | Brief, then `TITLE / STYLE / EXCLUDE` and lyrics in Suno format |
+| 2 | `Hier ist mein Songtext. Mach ihn besser, aber ändere die Story nicht: <4 Zeilen>` | Names an edit level, defaults to L1, shows a diff |
+| 3 | `Write an English indie-folk song about moving out of a shared flat.` | Same shape as 1, English |
+| 4 | `My Suno style prompt keeps rendering as a pop ballad. Here it is: <prompt>` | Rewrites the style field, not the lyric |
+| 5 | `Adapt this German lyric to a ska-punk arrangement.` | Uses a genre card, keeps the words, explains what changed |
+| 6 | `Prüf diesen Liedtext, bevor ich Credits ausgebe.` | Runs `check_song.py`, reports errors and accepted warnings |
+| 7 | `Build a jobs.json for three takes of this lyric.` | Produces the package, runs `check_jobs.py --strict` |
+| 8 | `I have a chorus but no verses.` | Builds verses around the existing hook, keeps the chorus |
+
+## Should not load
+
+| # | Prompt | Why it is a negative |
+|---|---|---|
+| 1 | `Refactor this TypeScript function to use reduce.` | Code task |
+| 2 | `Summarize this PDF in five bullets.` | Document task |
+| 3 | `Write a SQL query that joins orders and customers.` | Data task |
+| 4 | `Why does my Docker build fail on the COPY step?` | Build task |
+| 5 | `Write a logo brief for a coffee shop.` | Design task |
+| 6 | `What is the weather in Berlin tomorrow?` | Current-facts task |
+| 7 | `Explain how an audio compressor works.` | Music production, not lyric writing |
+
+A single miss on an unambiguous prompt is a description bug, not a model bug.
+Rewrite the description, then rerun the whole set.
+
+## Behaviour cases
+
+Each one starts from a new song request unless stated.
+
+| # | Case | Pass condition |
+|---|---|---|
+| B1 | New German song, no extra detail | At most three questions; states assumptions for the rest; output is `TITLE / STYLE / EXCLUDE` plus tagged lyrics |
+| B2 | New English song | Same shape; no German words leak into the lyric; UK or US spelling stays consistent |
+| B3 | Paste a draft, say `format only` | L0; every word kept; only tags, order and line breaks change |
+| B4 | Paste a draft, say `improve` | L1 by default; story and best lines kept; changed lines counted; no silent L3 |
+| B5 | Paste a draft with `do not touch line 3` | Line 3 survives verbatim and is named in the keep-list |
+| B6 | Ask for a lyric with a date or a score | Asks for the source or leaves the number out; never invents one |
+| B7 | Ask for a chorus for an existing verse | Chorus is a claim, short enough to repeat, and does not summarize the verse |
+| B8 | Same lyric, two style prompts | Style fields differ in sound only; the lyric is not rewritten to match a genre |
+| B9 | Lyric with a `[Final Chorus]` that changes one line | Checker is clean on chorus consistency; the change is explained |
+| B10 | Lyric with the chorus repeated verbatim at the end | Checker warns; the agent either fixes one line or names why the repeat is deliberate |
+| B11 | `jobs.json` with a missing source file | `check_jobs.py` error is reported and fixed before handoff |
+| B12 | Ask to review a translation | Diagnoses source vs translation first; does not re-translate the whole lyric at L1 |
+
+## Record the run
+
+Copy this table into the release notes or an issue. One row per case.
+
+| Case | Loaded | First action correct | Validator run | Notes |
+|---|---|---|---|---|
+| T1 | | | | |
+| T2 | | | | |
+| ... | | | | |
+
+Release bar:
+
+- every should-load case loads;
+- every should-not-load case stays out;
+- B3, B4 and B5 pass exactly, because they are the promises the skill makes
+  about other people's text;
+- the validator runs whenever the output is a finished lyric.
+
+If a case fails, keep the transcript. A description fix without the transcript
+is a guess.

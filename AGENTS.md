@@ -42,7 +42,9 @@ project: bands and projects consume it, they do not own it.
    reference/genre = minor, wording = patch).
 3. Add a line to `CHANGELOG.md` under the new version with today's date.
 4. If a claim changed, update `references/sources.md`.
-5. Verify:
+5. If the `description` in `SKILL.md` changed, run the trigger cases in
+   `.github/eval/` before pushing.
+6. Verify:
 
    ```sh
    pre-commit run --all-files
@@ -53,11 +55,11 @@ project: bands and projects consume it, they do not own it.
    python scripts/check_jobs.py --strict examples/jobs-example.json
    ```
 
-6. Commit in imperative mood, one concern per commit, e.g.
+7. Commit in imperative mood, one concern per commit, e.g.
    `Add ska-punk card and tighten the prosody rules`.
-7. Push to `origin main`. The repo is private; beta testers get access by
+8. Push to `origin main`. The repo is private; beta testers get access by
    invitation, not by a public link.
-8. If the skill is installed elsewhere as a **copy** (not a junction), refresh
+9. If the skill is installed elsewhere as a **copy** (not a junction), refresh
    that copy. A junction/symlink needs nothing.
 
 ## When adding a genre
@@ -79,4 +81,6 @@ project: bands and projects consume it, they do not own it.
 - [ ] Does `check_jobs.py --self-test` still pass?
 - [ ] Is `examples/jobs-example.json` regenerated after an example lyric or
       style change?
+- [ ] If the description changed, did every should-load trigger case load and
+      every should-not-load case stay out?
 - [ ] Is `SKILL.md` still under 500 lines?

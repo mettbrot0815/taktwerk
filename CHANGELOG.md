@@ -2,6 +2,17 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.8.0 - 2026-12-09
+
+- New `.github/eval/`: eight should-load prompts, seven should-not-load prompts
+  and twelve behaviour cases, with a recording table and a release bar. Trigger
+  testing is manual because the host agent decides what loads.
+- Sharpen the `description`: German trigger nouns (`Songtext`, `Liedtext`,
+  `Refrain`) and "review a translation" so German requests match as reliably as
+  English ones.
+- AGENTS: trigger cases are now part of the update protocol and the review
+  checklist.
+
 ## 4.7.2 - 2026-12-09
 
 - `check_song.py`: `[Final Chorus]` now counts as a chorus repeat, so a song
