@@ -2,6 +2,15 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.13.1 - 2026-12-09
+
+- **`BETA.md`** (new): the tester kit that removes the setup call. Install check,
+  a 15-minute first session (new song, own text with a check request, one
+  unstated choice, optional v6-mini render), the paste-back report, what happens
+  to a report, what is out of scope, privacy, and a forwardable German/English
+  invitation. Linked from `README.md`; the recruitment next move now points at it.
+- No behaviour change.
+
 ## 4.13.0 - 2026-12-09
 
 German first means the German mainstream, not only punk, metal and rap. The card

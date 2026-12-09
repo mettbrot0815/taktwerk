@@ -191,6 +191,9 @@ Useful feedback is specific:
 
 Open an issue with the template in `.github/ISSUE_TEMPLATE/`.
 
+**Beta testers:** `BETA.md` has the install check, a 15-minute first session and
+the paste-back report. Forward it instead of explaining the setup.
+
 ## Evidence and honesty
 
 Model names, credit math, plans, sliders and editing features come from Suno's

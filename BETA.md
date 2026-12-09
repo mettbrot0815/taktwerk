@@ -1,0 +1,106 @@
+# Beta test
+
+Private, by invitation. You are testing a method and a checker, not a prompt
+pack. Nothing here is public, and the repo link is not for sharing.
+
+## What you need
+
+- An agent that reads Agent Skills: OpenCode, Claude Code, Codex, Gemini CLI,
+  Cursor, GitHub Copilot, Cline, Windsurf or any other client that reads the
+  [Agent Skills](https://agentskills.io) format.
+- Python 3.12 if you want the validator. No packages to install; it is stdlib
+  only.
+- A Suno account only if you want to render. The skill writes text; it never
+  calls the API.
+
+## Install
+
+Copy the folder into your agent's skills directory. OpenCode:
+
+```
+~/.config/opencode/skills/songwriting-skill
+```
+
+Other hosts: use whatever directory that host scans for skills, and keep the
+folder name. If you already have an older copy, replace it; do not merge.
+
+Check it loaded: ask your agent `Which skill did you use?` after the first task.
+If the answer is "none", the folder is in the wrong place.
+
+## First session, 15 minutes
+
+1. **New song.** Ask for one in a genre you actually listen to, in German. Note
+   whether it asks questions or just writes, and whether the result sounds like
+   something you would sing.
+2. **Your own text.** Paste four lines you wrote and say `prüf das` (or `check
+   this`). It should diagnose and run the checker, not rewrite. If it rewrites,
+   that is a bug worth reporting.
+3. **One unstated choice.** Ask for "a bigger chorus" without saying how. Note
+   whether it asks or decides and tells you what it decided.
+4. **Optional: one render.** v6-mini is enough. We care about pronunciation,
+   timing and whether the take is usable, not whether you like the song.
+
+## What to send back
+
+Paste this and fill it in. Short is fine.
+
+```
+Agent + model:
+Host + OS:
+Prompt (verbatim):
+Output (paste, or the file path):
+What I expected instead:
+Asked before rewriting? yes/no
+Ran the checker? yes/no
+Render: pronunciation / timing / take quality
+One thing that would make me use it again:
+```
+
+A failure report is worth more than praise. "It was good" cannot be fixed; "it
+rhymed `Herz` with `Schmerz` and I asked for punk" can.
+
+## What happens with it
+
+A recurring complaint becomes one commit: the reference edited, the version
+bumped, a line in `CHANGELOG.md`. A single preference does not. The skill cannot
+be everyone's taste, and it should not try.
+
+Two results are especially useful:
+
+- **A false positive**: the checker or the skill complains about something that
+  is correct. Name the line and why it is right.
+- **A silent rewrite**: it changed your words without saying at which level.
+  That breaks the one promise the skill makes loudest.
+
+## What we will not add
+
+Other languages, other music engines, content restrictions. Suno's v6 family is
+the target; German is the first language and English the second. Everything else
+is out of scope until someone native tests it.
+
+## Privacy
+
+Your lyrics stay yours. Do not paste other people's lyrics into a report; one
+line you wrote is enough to show the problem. Do not send your Suno login, API
+keys or downloads.
+
+## Invite someone
+
+Forward this, or paste one of these:
+
+**Deutsch**
+
+> Ich teste gerade einen Songwriting-Skill für Coding-Agents (OpenCode, Claude
+> Code, Codex …). Er schreibt und prüft deutsche Songtexte und macht daraus
+> fertige Suno-Prompts. Würdest du eine Session damit machen, 15 Minuten, und mir
+> sagen, was passiert? Ich schicke dir den Ordner und die Anleitung.
+
+**English**
+
+> I am testing a songwriting skill for coding agents (OpenCode, Claude Code,
+> Codex …). It writes and checks German lyrics and turns them into Suno-ready
+> prompts. Would you run one 15-minute session and tell me what happened? I will
+> send the folder and the instructions.
+
+Testers with a different host than yours are the most useful ones: triggering and
+review behaviour are host- and model-dependent.

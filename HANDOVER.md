@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.13.0, private beta
+- Version: 4.13.1, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -48,6 +48,8 @@ do not own it.
   rules and take log, repair without rerolling, Voices/Studio, troubleshooting,
   render packages and their validator, plans and rights.
 - `references/sources.md`: evidence register, official vs reported vs data.
+- `BETA.md`: install check, a 15-minute first session, the paste-back report and
+  a forwardable invitation, so recruitment does not depend on a setup call.
 - `scripts/check_song.py`: stdlib validator with `--self-test` (limits,
   structure, chorus consistency, line length, metrically flat verses, number
   density, filler/slop, Style negations, repeat shorthand, long cues, duplicate
@@ -141,8 +143,8 @@ pre-commit, not CI.
    or nothing. No session, no chart trawling — the population is novelty and
    unverified provenance, and popularity is not craft evidence.
 2. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
-   Codex, Gemini). Ask for the issue-template fields, not "was it good". Their
-   reports cover clients we do not install here.
+   Codex, Gemini). Send `BETA.md`, ask for the filled report, not "was it good".
+   Their reports cover clients we do not install here.
 3. Run one real render per genre card and fix the cards that drift. Do not burn
    credits on tests; use v6-mini, which still reports tags.
 4. Turn the recurring beta complaints into reference edits, one commit each,
