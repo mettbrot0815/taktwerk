@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.11.0, private beta
+- Version: 4.12.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -30,9 +30,9 @@ do not own it.
 
 - `SKILL.md`: two entry paths (new song, your own text), seven-question brief,
   workflow, the bar, edit levels, pointers.
-- `references/craft.md`: voice, three gates, structure and bar budget, rhyme
-  (German and English terms), prosody and melody-first, performance vs reader
-  copy, revision protocol.
+- `references/craft.md`: voice (with the three no-idea moves), three gates,
+  structure and bar budget, rhyme (German and English terms), prosody and
+  melody-first, performance vs reader copy, revision protocol.
 - `references/anti-slop.md`: the six tests (referent, cost, substitution,
   explanation, mouth, symmetry), eleven mechanisms with a test and a repair each,
   the repair ladder with a German worked rewrite, what is *not* slop, the Suno
@@ -107,6 +107,9 @@ pre-commit, not CI.
   explaining the image before it. The checker enforces only what can be counted —
   metrically flat verses — and points to the method instead of pretending to
   judge meaning.
+- **Ideation is a case, not a third entry path.** "Ich hab keine Idee" runs one
+  of three moves inside the new-song route. Two ways in stays the mental model;
+  a menu of ten titles is the interrogation in disguise.
 - **Package validation shares the lyric checker.** `jobs.json` is not a second
   text format; every job lyric runs through the same `check_song.py` rules.
   Unknown keys are errors so a typo cannot silently drop a field.
@@ -130,29 +133,20 @@ pre-commit, not CI.
 
 ## Next moves
 
-1. **Ideation path (4.12.0).** The one situation the method cannot answer:
-   "ich hab keine Idee". Add it as a case inside the new-song path, not a third
-   entry path — two ways in stays the mental model. Three cheap moves only
-   (`craft.md`): five objects within reach and the story in one of them; start
-   the song 30 seconds before the obvious event; one sentence someone actually
-   said, then who answers it. Then the normal brief. No list of ten prompts, no
-   journaling exercise, no "write about your feelings". Eval: a should-load case
-   for `Ich hab keine Idee`, checking it asks at most one question and offers
-   three concrete starts. Do not ship it without that case run.
-2. **German AI-hit check, no hunting.** Only when a tester or the user names a
+1. **German AI-hit check, no hunting.** Only when a tester or the user names a
    German-language AI track that actually landed: record genre, dialect or
    register, hook shape, what the vocal does, how it was distributed, and whether
    the AI claim is documented. One paragraph in `.github/research-de-ai-hits.md`
    or nothing. No session, no chart trawling — the population is novelty and
    unverified provenance, and popularity is not craft evidence.
-3. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
+2. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
    Codex, Gemini). Ask for the issue-template fields, not "was it good". Their
    reports cover clients we do not install here.
-4. Run one real render per genre card and fix the cards that drift. Do not burn
+3. Run one real render per genre card and fix the cards that drift. Do not burn
    credits on tests; use v6-mini, which still reports tags.
-5. Turn the recurring beta complaints into reference edits, one commit each,
+4. Turn the recurring beta complaints into reference edits, one commit each,
    bumping `metadata.version` and `CHANGELOG.md`.
-6. Decide the product name before any public announcement.
+5. Decide the product name before any public announcement.
 
 ## Known limits
 

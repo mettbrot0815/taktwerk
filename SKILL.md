@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.11.0"
+  version: "4.12.0"
 ---
 
 # Songwriting
@@ -29,6 +29,10 @@ spent.
 Answer these seven in one line each. If the user did not answer, ask at most
 three questions at once when the answer would change the song; otherwise decide
 and say what you decided. Interview when it helps; never interrogate.
+
+**No material at all?** If the request is "I have no idea", run one of the three
+moves in `references/craft.md` §1 first — five objects, thirty seconds before,
+one quoted sentence. Then ask only what is still missing.
 
 1. **Who sings, to whom?** A band to a room, a character to one person, a
    narrator to themselves. Pick one and keep it.

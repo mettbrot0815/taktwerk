@@ -2,6 +2,26 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.12.0 - 2026-12-09
+
+The method had no answer to "I have no idea". It does now, without adding a third
+entry path.
+
+- `craft.md` §1 gains **No idea yet**: three one-minute moves — five objects
+  within reach, thirty seconds before the obvious event, one sentence someone
+  actually said. Do one, not all three, then write. If every start is rejected,
+  one question (`Was soll der Song nicht sein?`) builds the frame. No prompt menu,
+  no journaling.
+- `SKILL.md` points at it from the brief: run a move first, ask only what is still
+  missing.
+- Eval **T9** (`Ich hab keine Idee, hilf mir`) added and run on 4.12.0: loaded,
+  took the user's own sentence as the quoted line, stated the frame, wrote
+  concrete details, ran the validator, defended the one warning. Recorded in
+  `RESULTS.md`.
+- The case first expected "three concrete starts". That was a menu, which the
+  method rejects; the expectation now checks one named move with a concrete
+  result.
+
 ## 4.11.0 - 2026-12-09
 
 The anti-slop section was a banned-word list, which is the weakest form of the

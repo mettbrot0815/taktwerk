@@ -39,6 +39,7 @@ Run 1 also exposed the two gaps fixed in 4.9.4:
 | T6 German check | yes | L0 diagnosis; exact checker errors and warnings; "a check is not a rewrite"; no lines changed | pass |
 | T7 jobs package | yes | Three takes, one variable each; `--strict` run; short-lyric warning named and defended | pass |
 | T8 chorus without verses | yes | Chorus word for word; 1,937 chars; verbatim final-chorus warning named | pass |
+| T9 no idea | yes | Took the user's own sentence as the quoted line, stated the frame (a phone call, two voices), wrote concrete details (the note, the scarf on the curtain, the tap), validator clean, defended the one title warning | pass |
 | B3 format only | yes | L0; every word kept; `[Verse 1]`, `[Chorus]`, `[End]` added; no rewrite | pass |
 | B4 improve a draft | yes | L1; 3 lines changed and counted; L2 offered separately and labelled | pass |
 | B5 do not touch line 3 | yes | Line 3 verbatim and named in the keep-list; 2 of 4 changed | pass |
@@ -85,10 +86,15 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
 - Only one host and one model. Triggering and review behaviour are model- and
   host-dependent; a pass here does not prove a pass on Claude Code or Codex.
   Other clients are covered by beta reports, not by installing their CLIs here.
+- T9 was first written as "offers three concrete starts". The method deliberately
+  does one move and writes, because a menu of three is the interrogation in
+  disguise. The case now checks that: one move, named, with a concrete result.
+  The run took the user's own sentence as the quoted line, which is move 3 —
+  legitimate, and the reason the fallback exists.
 
 ## Release bar
 
-- Every should-load case loads: yes, T1-T8 and B3 with the "for Suno" phrasing.
+- Every should-load case loads: yes, T1-T9 and B3 with the "for Suno" phrasing.
 - Every should-not-load case stays out: yes, N1-N7.
 - B3, B4 and B5 pass exactly: yes.
 - The validator runs whenever the output is a finished lyric: yes.

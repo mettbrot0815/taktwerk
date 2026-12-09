@@ -17,7 +17,8 @@ It is not a prompt-collection. It is a method plus a checker:
 
 - **Seven-question brief** — voice, frame, genre, language, length, one number,
   one real detail. Answered from the request, or asked in one short round — never
-  a blank page and never an interrogation.
+  a blank page and never an interrogation. With no idea at all, three one-minute
+  moves instead of a questionnaire.
 - **Bring your own text** — paste a draft, existing lyric or translation; it is
   reviewed and reworked at a stated level **L0–L3**, with the changes shown
   before anything is replaced.

@@ -31,6 +31,27 @@ is a mobile phone, `Ich bin heiß` means aroused or enthusiastic (`Mir ist heiß
 terms that players/speakers actually use (`First Blood`, `Build`, `Feed`); the
 official translation of those terms usually sounds dubbed.
 
+### No idea yet
+
+"Ich hab keine Idee" is not a brief, and it is not answered by a menu of ten
+titles. Three moves, a minute each. Do one, not all three, then write.
+
+1. **Five objects within reach.** Name five things on the desk, in the bag, on the
+   floor. One of them has a story. Pick it, say which and why; the user will
+   correct you faster than they will answer "what should the song be about".
+2. **Thirty seconds before.** Take the event the song is obviously about — the
+   goodbye, the fight, the diagnosis — and start thirty seconds earlier, in the
+   room, before anyone says the thing. The event is not the song; the waiting is.
+3. **One sentence someone said.** Ask for one real sentence with who said it and
+   when. If nothing comes, take the last sentence the user wrote in this
+   conversation: it is already in their voice. Then write the line that answers
+   it. Two voices and a disagreement is a song; one voice describing a feeling is
+   a diary entry.
+
+After a move you have material, not a theme. Run the seven questions and ask only
+the ones the material did not answer. If the user rejects every start, ask one
+question — `Was soll der Song nicht sein?` — and build the frame from the answer.
+
 ## 2. The three gates
 
 Run these silently on every draft before showing it.
