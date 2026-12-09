@@ -445,6 +445,10 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     de_lines, en_lines = language_mix(secs)
     if de_lines >= 2 and de_lines > en_lines:
         text = "\n".join(body_lines(secs))
+        if style and re.search(r"\benglish vocals\b", style, re.I):
+            warnings.append("German lyric but STYLE says English vocals; state the language once")
+        elif style and not re.search(r"\b(?:german|deutsch)\b", style, re.I):
+            warnings.append("German lyric but STYLE never names the language; add 'German vocals'")
         if en_lines >= 2 and en_lines * 5 >= de_lines + en_lines:
             if not re.search(r"\[[^\]]*\b(?:DE|EN)\b[^\]]*\]", lyrics):
                 warnings.append(
@@ -649,6 +653,10 @@ def self_test() -> int:
             "English lines among",
         ):
             assert any(expected in w for w in german_warnings), (expected, german_warnings)
+        missing_lang = german.replace("STYLE: German vocals,", "STYLE: ", 1)
+        assert any("never names the language" in w for w in warns_for(missing_lang))
+        wrong_lang = german.replace("German vocals,", "English vocals,", 1)
+        assert any("says English vocals" in w for w in warns_for(wrong_lang))
     assert syllables("We go down to the river") == 7
     assert rhyme_key("river") == rhyme_key("river")
     assert rhyme_key("coat") != rhyme_key("cold")

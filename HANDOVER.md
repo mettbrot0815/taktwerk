@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.8.0, private beta
+- Version: 4.9.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -45,7 +45,7 @@ do not own it.
 - `scripts/check_song.py`: stdlib validator with `--self-test` (limits,
   structure, chorus consistency, line length, number density, filler/slop,
   Style negations, repeat shorthand, long cues, duplicate verse numbers, sung
-  parentheses, rhyme scheme).
+  parentheses, rhyme scheme, German language and register).
 - `scripts/check_jobs.py`: stdlib `jobs.json` validator with `--self-test`
   (array shape, required and unknown keys, unique `id`/`order`, model set,
   settings ranges, relative source paths, missing or stale sources; every lyric

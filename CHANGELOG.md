@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.9.0 - 2026-12-09
+
+- `check_song.py` warns when a German lyric's STYLE never names the language, or
+  names English vocals. Suno defaults to English, so a missing `German vocals`
+  is a real failure, not a style opinion. Self-test covers both cases.
+
 ## 4.8.0 - 2026-12-09
 
 - New `.github/eval/`: eight should-load prompts, seven should-not-load prompts
