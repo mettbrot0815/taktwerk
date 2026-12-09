@@ -2,6 +2,21 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.1.0 — 2026-12-09
+
+- `craft.md`: a German section that generic advice skips — word stress
+  (unstressed `be-/ent-/er-/ver-/zer-`, stressed separable prefixes, weak case
+  endings), compound stress, sentence stress, elision, and masculine/feminine/
+  rich cadence with German rhyme traps.
+- `suno-workflows.md`: German pronunciation under Suno — full German to hold the
+  accent, language + tradition in Style, English-looking trigger words,
+  abbreviations and numbers, one spelling per respelling, Replace Section for a
+  single line.
+- `genres.md`: Deutschrap and Neue Deutsche Welle cards; `sung in German` plus
+  the tradition as the lead; `english accent` in the German Exclude row.
+- `sources.md`: German stress and cadence references, plus the German Suno
+  practice guides, all labelled.
+
 ## 4.0.0 — 2026-12-09
 
 - **Language scope: German and English only, German first.** The description,

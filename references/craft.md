@@ -143,7 +143,51 @@ clean text for the user. They should differ only in words that actually fail.
   they look wrong to a reader.
 - Read the performance copy aloud once. If you stumble, the singer will.
 
-## 6. Anti-slop
+## 6. German: stress, compounds, cadence
+
+German is not English with umlauts. If the stress is wrong, the line sounds like
+a translated prompt read by a learner, and no amount of imagery fixes it.
+
+- **One main stress per word.** Native stems usually stress the first syllable
+  (`ÁRbeit`, `FÉNster`). The prefixes `be-`, `ent-`, `er-`, `ver-`, `zer-` are
+  unstressed (`verLÍEren`); separable prefixes are stressed (`ÁNfangen`,
+  `EÍNsteigen`). The suffixes `-chen`, `-e`, `-en`, `-end`, `-er`, `-lein` carry
+  no stress; `-ung`, `-heit`, `-keit`, `-lich`, `-isch`, `-bar`, `-sam`,
+  `-schaft`, `-tum` only a secondary one (`FRÉUNDlichkeit`, not
+  `freundLÍCHkeit`).
+- **Compounds stress the first element**, with a secondary stress on the second:
+  `HÁUStür`, `STRÁSSENbahn`. Moving the stress changes the word: `ÜBERsetzen`
+  (translate) vs `überSÉTZen` (cross over).
+- **Sentence stress lands on the last content word**, or on the contrast:
+  `Ich hab das NICHT gesagt`. Articles, prepositions, auxiliaries and case
+  endings are weak. Never put a long or high note on `der`, `ein`, `zu`, `und`
+  or `-en`.
+- **Separable prefixes want the beat.** `Ich STEIG hier EIN` works; parking the
+  prefix after the beat turns the verb into mumble.
+- **Case endings pile up.** Two genitives in a row (`des Mannes seines Bruders`)
+  are unsingable; use a preposition or a verb. A compound past four syllables on
+  fast notes is a rhythm problem: unpack it into a phrase or break it at the
+  line.
+- **Elision is a performance choice, not spelling.** `hab`, `is`, `ne`, `aufm`
+  are fine to sing; write the standard form first, then decide.
+
+**Cadence** — how the line ends:
+
+| Ending | Shape | Use |
+|---|---|---|
+| Masculine (stumpf) | stress on the last syllable: `Bahn`, `gehn` | punchlines, titles, hard stops |
+| Feminine (klingend) | one unstressed syllable after: `MÁUer`, `TRÁUer` | softer, runs on |
+| Rich (gleitend) | two unstressed syllables after: `SÍNGende` | rare as an end rhyme |
+
+- Match the ending type inside a rhyme pair. A feminine line rhymed with a
+  masculine one arrives late.
+- A pure German rhyme repeats the stressed vowel and everything after it
+  (`Haus/Maus`, `gehen/sehen`). German spelling lies: `lieben/bleiben` looks
+  like a rhyme and is not. Read the vowel, not the letters.
+- `Herz/Schmerz`, `Pein/allein`, `Feuer/teuer` are pure and exhausted. Keep
+  them for irony or cabaret, not for a hook.
+
+## 7. Anti-slop
 
 ### English
 
@@ -188,7 +232,7 @@ nouns: `halt`, `eben`, `ja`, `doch`, `mal`, `ne?`, `oder?`, `quasi`, `so`. One
 per couplet is plenty. Stuffing `Digga`/`Alter` reads like a German costume
 written by an English speaker.
 
-## 7. Facts and numbers
+## 8. Facts and numbers
 
 - The source file is the only truth. If the analyzer/story/document does not
   contain the kill, the date, the amount, the song does not claim it.
@@ -199,7 +243,7 @@ written by an English speaker.
 - `check_song.py` counts number lines so you can see the density before a
   listener does.
 
-## 8. Revision protocol
+## 9. Revision protocol
 
 When editing existing lyrics:
 
@@ -217,7 +261,7 @@ hook, break predictable rhymes, fix prosody, strip junk (emojis, hashtags,
 fake-polite phrasing). Do not throw the lyric away and write a new one unless
 the user asks for L3.
 
-## 9. Diagnostics
+## 10. Diagnostics
 
 | Symptom | Likely cause | Fix |
 |---|---|---|

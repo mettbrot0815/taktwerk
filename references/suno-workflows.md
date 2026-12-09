@@ -89,11 +89,30 @@ Write standard spelling first. When a word is consistently wrong:
 2. **Hyphenate syllables** only in the performance copy: `ev-er-y`.
 3. **Keep a clean reader copy** beside it. The performance copy goes to Suno;
    the user reads the clean one.
-4. Add `authentic German pronunciation, umlauts and CH correct` to Style if the
-   whole language is being mangled.
 
 Numbers sung as words (`twenty-five`, not `25`), spaced acronyms (`F B I`), and
-one-word fixes are covered in `craft.md` §7.
+one-word fixes are covered in `craft.md` §8.
+
+**German under Suno** — reported practice, not guarantees:
+
+- **Keep umlauts and ß.** `schön`, `Straße`. `schoen` / `Strasse` is a one-word
+  repair, never house style.
+- **Write full German.** Mixed German/English lines tend to flip the accent to
+  English mid-song. If the song is bilingual by design, tag the sections
+  (`[Verse – DE]`, `[Chorus – EN]`) and expect more takes.
+- **Lead Style with language and tradition:** `sung in German, Deutschrap, …`.
+  Name the vocal (`German male rap vocals`), not only the genre.
+- **English-looking words are triggers:** `Handy`, `cool`, `Spirit`, `Kids`.
+  Expect German pronunciation; if the accent flips, respell that word, replace
+  it, or isolate it in a tagged section.
+- **Abbreviations are read as words.** Write how they are spoken: `Ka-I` for KI,
+  `Di-Dschei` for DJ.
+- **One spelling everywhere.** Respell a word the same way in every repeat, or
+  the second chorus will sound different from the first.
+- **Fix the word, not the song.** If one line slips, use Replace Section (Pro and
+  up). Editing the displayed lyrics alone does not change the audio.
+- **`english accent` in Exclude** is reported to help on German songs; treat it
+  as a nudge, not a switch.
 
 ## 6. Troubleshooting
 

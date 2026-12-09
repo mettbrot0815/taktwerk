@@ -53,6 +53,9 @@ Suno ships fast, so recheck anything that decides a purchase.
 | Weirdness default 50 is "normal"; Style Influence default 50; Variety Off keeps the text as written | RaoMusic, 10 v6 takes, Oct 2026, https://raomusic.com/blog/suno-v6-prompts | Medium; single test |
 | Style Influence ~40–60 with a detailed prompt | suno-song-craft, https://github.com/wpowen/suno-song-craft | Medium-low; practice, not tested |
 | Genre reliability ordering (pop/rock/hip-hop strongest; avant-garde and non-Western weakest) | Synthesis of community reports; no controlled test | Low; a starting expectation |
+| Language comes from the lyrics; `German vocals` in Style steadies the accent; abbreviations read as words; write numbers out; hyphenate long words; keep one spelling; Replace Section fixes one word; editing displayed lyrics does not change audio | Skyloop Records, Aussprache & Sprache, 21 Oct 2026, https://skylooprecords.com/suno/aussprache | Medium; German practice guide |
+| `sung in German` + regional tradition at the front of Style; tags in English; `english accent` in Exclude | music2prompt, 24 Nov 2026, https://music2prompt.app/de/blog/suno-prompts-auf-deutsch | Medium |
+| Mixed German/English flips the accent; `[DE]`/`[EN]` tags helped some users; English-looking words trigger switches; naming the vocal helps; Replace Section for one line | r/SunoAI, Dec 2026, https://www.reddit.com/r/SunoAI/comments/1y1bewp/ | Low; anecdotes |
 
 ## Data — public catalog analysis
 
@@ -80,6 +83,8 @@ it as proof.
 - Rock anthem structure, riff first, quiet-loud — Melodara rock edition, https://melodara.app/guides/how-to-write-a-rock-song
 - Song structure as storytelling — Rexius Records, https://www.rexiusrecords.com/song-structures/
 - Rhyme types, masculine/feminine, forced rhyme (German) — Zoundroom, https://zoundroom.com/de/blog/reimarten-im-songtext
+- German word stress, unstressed prefixes and suffixes, compound stress — IDS Grammis, https://grammis.ids-mannheim.de/systematische-grammatik/2346
+- Masculine (stumpf), feminine (klingend) and rich (gleitend) line endings — Wikipedia, Kadenz (Verslehre), https://de.wikipedia.org/wiki/Kadenz_(Verslehre)
 - Stress on strong beats, open vowels on long notes, breath — Vocaler `prosody-checker` skill, MIT, https://github.com/Vocaler-AI/music-skills
 - Rhyme by sound, multisyllabic and internal rhyme — Vocaler `rhyme-checker` skill, MIT, same repo
 - German AI slop patterns — iplaw.lol, https://www.iplaw.lol/ki-floskeln/ ; Korrektureule, https://www.korrektureule.de/ki-texte-erkennen/

@@ -22,7 +22,9 @@ It is not a prompt-collection. It is a method plus a checker:
   reviewed and reworked at a stated level **L0–L3**, with the changes shown
   before anything is replaced.
 - **Three gates** every draft must pass: concrete detail, spoken language, hook.
-- **Genre recipes** — 25 cards with tempo, instruments, vocals, production and
+- **German craft** — word and compound stress, sentence stress, cadence, rhyme
+  traps, and the pronunciation failures Suno actually makes.
+- **Genre recipes** — 27 cards with tempo, instruments, vocals, production and
   what to exclude, plus the descriptor vocabulary.
 - **Suno v6 field guide** — model choice, Simple vs Custom, sliders, field
   limits, directed section headers, bracket vs parenthesis, `[End]`, chorus

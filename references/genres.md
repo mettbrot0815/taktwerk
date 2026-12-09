@@ -8,7 +8,8 @@ lives in `craft.md`; Suno field mechanics live in `suno.md`.
 A style prompt is a recording brief, not a mood board. Fill these six slots in
 this order; order matters less than coverage:
 
-1. **Language + who sings** — `German vocals`, `English male lead`, `no vocals`
+1. **Language + who sings** — `sung in German, Deutschrap`, `English male lead`,
+   `no vocals`
 2. **Genre + tempo** — one lead genre, then a BPM. `Oi! street punk at 168 BPM`
 3. **Three to five instruments, with a role** — `distorted power chords`,
    `D-beat drums`, `picked bass`
@@ -38,6 +39,9 @@ Rules that hold in Suno:
   language/movement names that only exist in that language (`Oi!`, `Schlager`,
   `Chanson`) and state the language explicitly. The working style vocabulary is
   English, and a German-only style prompt is a lottery.
+- **For German, name the tradition.** `sung in German, Schlager` /
+  `Deutschrap` / `Neue Deutsche Welle`. Reported to steady the accent better
+  than the language tag alone.
 - **BPM as words or digits both work**; `168 BPM` is unambiguous.
 - **For instrumentals**, say `instrumental` in Style and put `vocals, singing`
   in Exclude.
@@ -126,6 +130,12 @@ Tempos are the centre of the range, not a law.
 - One hook line, one synth motif, one drum machine. Keep the arrangement clean.
 - Exclude: `metal, punk, autotune-trap, lo-fi`
 
+### Neue Deutsche Welle
+`Neue Deutsche Welle at 132 BPM, driving drum machine, bouncy synth bass, bright analog synth lead, deadpan German male vocals, early 1980s production, playful`
+- Play it straight and deadpan; the joke dies if the vocal winks. German lyrics
+  carry it, and English lines break the accent.
+- Exclude: `modern EDM drop, metal, autotune, ballad`
+
 ### Eurodance / rave
 `90s Eurodance at 144 BPM, four-on-the-floor kick, supersaw chords, rave stabs, euphoric rap verses, big female hook, festival chorus, glossy club production`
 - Verse = spoken/rapped energy, chorus = hands up. Count-in works.
@@ -135,6 +145,12 @@ Tempos are the centre of the range, not a law.
 `ironic Schlager at 128 BPM, brass section, cheesy synth strings, four-on-the-floor, cheerful male lead, big backing choir, key change before the last chorus, radio-clean`
 - The joke is playing it straight. Never wink in the arrangement.
 - Exclude: `metal, punk, autotune, sadness`
+
+### Deutschrap
+`German rap at 88 BPM, boom-bap drums, deep 808 sub bass, dark sampled piano loop, gritty male rap vocals with clear German diction, ad-libs, dry punchy mix, confident`
+- Language and tradition go first: `sung in German, Deutschrap`. Rap lives on
+  multisyllabic rhyme, so German compounds are an asset, not a problem.
+- Exclude: `english accent, autotune, EDM, pop`
 
 ### Piano ballad
 `piano ballad at 72 BPM, felt piano, soft string swell, intimate close-mic vocal, no drums until the last chorus, restrained production, aching`
@@ -222,7 +238,7 @@ Tempos are the centre of the range, not a law.
 |---|---|
 | Funeral, doom, ballad | 50–76 |
 | Downtempo, lo-fi, horrorcore | 76–92 |
-| Hip-hop, funk, G-funk | 84–100 |
+| Hip-hop, funk, G-funk, Deutschrap | 84–100 |
 | Rock, pop, country | 100–140 |
 | Dance, Schlager, house | 120–132 |
 | Punk, ska, synth-pop | 150–180 |
@@ -239,6 +255,7 @@ model's own vocabulary:
 - Rock/punk: `pop, autotune, ballad, clean vocals`
 - Metal: `metalcore, clean vocals, synthwave, ballad`
 - Rap: `trap, autotune, EDM, melodic chorus`
+- German vocals: `english accent, autotune`
 - Schlager/cabaret: `metal, punk, autotune, EDM`
 - Cinematic: `lo-fi, rap, pop, autotune`
 
