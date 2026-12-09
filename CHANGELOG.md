@@ -2,6 +2,14 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.9.3 - 2026-12-09
+
+- T4 passes: a pop-ballad drift is diagnosed from soft cues, Style is rewritten
+  without touching lyrics, and Exclude plus settings are added. Recorded in
+  `.github/eval/RESULTS.md` with the model that ran it.
+- Note the first T4 attempt hit the free-provider limit mid-run; rerun on a
+  second free model. The limit is not a skill failure.
+
 ## 4.9.2 - 2026-12-09
 
 - First trigger eval run recorded in `.github/eval/RESULTS.md`: OpenCode with
