@@ -117,6 +117,24 @@ it as proof.
   https://www.annika-lamer.de/lehnubersetzungen-anglizismen-im-deutschen-gewand/ ;
   NZZ, https://www.nzz.ch/international/sinn-und-unsinn-ld.1292586 . Duden
   label reported by Lamer; origin disputed.
+- Rap bars: one bar carries one line, the 16-bar verse, 8-bar hook, bar/second
+  lengths at 90 BPM, punchline on the last bar of a 4- or 8-bar block, cut every
+  word you have to rush — Zoundroom, *Rap-Text schreiben*,
+  https://zoundroom.com/de/blog/rap-text-schreiben . Practice guide, not a study;
+  the bar counts are arithmetic, the punchline rule is convention.
+- `Vers` = one line, `Strophe` = the block; `Refrain` = the section, `Hook` = the
+  memorable element; `Prosodie` = how melody and text interlock — Zoundroom
+  glossary, https://zoundroom.com/de/blog/songwriting-glossar ; the prosody
+  wording follows SAT1, *1x1 des Songwritings*,
+  https://sat1.de/serien/the-voice-kids/news/das1x1-des-songwritings-mit-diesem-musik-wissen-bist-du-bereit-deinen-ersten-eigenen-song-zu-schreiben-345157 .
+  Terminology, not a tested claim.
+- `Tonbeugung` (stress against the metre) and `schwebende Betonung` as the
+  deliberate form — Wikipedia, https://de.wikipedia.org/wiki/Tonbeugung ;
+  standard accounts: Gero von Wilpert, *Sachwörterbuch der Literatur*, 7th ed.
+- German `sch`/`tsch` density renders poorly in AI vocals; swap a word before
+  respelling — ki-musik-erstellen.de, *Songtexte mit KI schreiben*,
+  https://ki-musik-erstellen.de/songtext-ki . Reported practice, one German
+  guide, no controlled test.
 
 ## Format — Agent Skills
 

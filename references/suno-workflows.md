@@ -147,6 +147,10 @@ one-word fixes are covered in `craft.md` §8.
   `Strasse`) is a last-resort repair for one failing word, never house style; it
   invites English vowels back. Do not fake umlauts with macrons or swap scripts
   (`ā ō ū`, Cyrillic) — it shifts the whole voice.
+- **`sch` and `tsch` are expensive.** German packs a lot of them, and an AI vocal
+  can smear them into a hiss on fast notes. Two or three in a line are fine; a
+  line built on them is not. If a take sounds spitty, swap one `sch` word for a
+  synonym before you respell anything.
 - **Keep section tags in English.** `[Strophe]`, `[Refrain]` are reported to be
   sung as words, and English tags also help hold the German accent.
 - **Write full German.** Mixed German/English lines tend to flip the accent to

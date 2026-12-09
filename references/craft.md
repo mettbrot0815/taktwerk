@@ -85,6 +85,13 @@ thing is flat no matter how good the lines are.
 | Final Chorus | Same words, heavier meaning, or one line changed |
 | Outro | The bluntest line. Then stop. |
 
+**German word check.** `Vers` is one line, `Strophe` is the block — Suno's
+`[Verse]` is a Strophe. A German user asking for "einen Vers" usually means one
+line, so say which one you wrote. `Refrain` is the section; `Hook` is the one
+thing people remember, which can be a line inside the refrain, the title phrase,
+or the riff. "Mach den Refrain zur Hook" means the refrain has to contain the
+memorable line, not that the word has to appear.
+
 **Energy curve.** Verse moderate, chorus high, verse two slightly higher, bridge
 drops, final chorus peaks. Do not spend the loud early. Two real drops: the
 pre-chorus dip and the bridge (band falls away to voice and one instrument).
@@ -95,6 +102,37 @@ density, register, rhythm, dynamics.
 **Held-back reveal.** A chorus can read one way on first hearing and gain a
 second meaning after verse two. If you do this, keep the chorus words identical,
 let the verse do the flipping, and never change the chorus's secret early.
+
+### Bars, not just characters
+
+Characters tell you what fits the page. Bars (`Takte`) tell you what fits the
+music. A bar of 4/4 is four beats; at 90 BPM that is about 2.7 seconds.
+
+In rap, one bar carries one line — that is why a verse is called a **16er**. Work
+in bars first, then check the character count:
+
+| Part | Bars | Rough length at 90 BPM |
+|---|---|---|
+| Intro | 4 | 11 s |
+| Hook / Chorus | 8 | 21 s |
+| Verse (16er) | 16 | 43 s |
+| Bridge | 4–8 | 11–21 s |
+| Outro | 4 | 11 s |
+
+The standard rap shape — intro, hook, verse, hook, verse, hook, outro — is 64
+bars, about 2:51 at 90 BPM. A sung song with two verses, three choruses and a
+bridge is the same length. If the user names a target ("drei Minuten", "radio
+edit"), convert it to bars before writing and count as you go. The
+`1,200–2,500 characters` in `SKILL.md` is that budget seen from the page side,
+not a second target.
+
+Hooks and choruses are usually 8 bars; a 4-bar chorus reads as a chant. In sung
+genres a line can be half a bar and a long line can straddle two — count the
+melody phrase, not the text line.
+
+**Punchline placement.** In rap the punchline lands on the last bar of a 4- or
+8-bar block, on the rhyme. A punchline in bar 3 of 4 has nowhere to land, and a
+block that ends on filler spends the bar that carries the most weight.
 
 ## 4. Rhyme
 
@@ -119,6 +157,26 @@ Exhausted pairs (`pain/rain`, `fire/desire`, `heart/apart`, `night/light`,
 `alone/unknown`) are not banned — they are a signal that the line was written
 backwards from the rhyme.
 
+### The German names
+
+German coaching and every Reimlexikon use these words. Use them when the lyric is
+German: the diagnosis lands, and the user can look the term up.
+
+| German | English | Test |
+|---|---|---|
+| reiner Reim | perfect rhyme | stressed vowel and everything after it match: `Haus/Maus` |
+| unreiner Reim | slant rhyme | same vowel, wrong quantity or tail: `Stadt/Staat` |
+| Assonanz | assonance | only the vowels carry it: `Haus/Laub`; often used loosely for an unreiner Reim |
+| Binnenreim | internal rhyme | the rhyme sits inside the line, not at its end |
+| mehrsilbiger Reim | multisyllabic rhyme | a whole word group rhymes: `Hausaufgaben/aufgeben` |
+| Paarreim | couplet | AABB |
+| Kreuzreim | alternating rhyme | ABAB |
+| umarmender Reim | enclosing rhyme | ABBA |
+
+Spelling is not sound, and a Reimlexikon gives you candidates, not decisions: the
+pair has to mean something. Take the ordinary word that rhymes over the exotic
+one that does not.
+
 ## 5. Prosody (does it sing?)
 
 - Mark natural word stress: `de-TER-mined`, not `DE-ter-mined`. Stressed
@@ -137,6 +195,20 @@ backwards from the rhyme.
 - Genre conventions override rules: rap and some pop deliberately displace
   stress. Flag it; do not "fix" it.
 
+**Tonbeugung** is the German name for the fault: the word's natural stress
+collides with the metre, `verGESSen` pushed into `VERgessen`. One deliberate
+clash can be a gesture; two in a line is a stumble, and a wrong stress on the
+hook word is enough to sink the take. A clash you keep is carried by
+`schwebende Betonung` — a suspended stress that belongs cleanly to neither
+syllable. That works in rap, cabaret and pointed sarcasm, and only when the rest
+of the line is strict. Name it when you flag it: `Tonbeugung in Zeile 2` is
+actionable, "the stress feels off" is not.
+
+The metre has its own words: `Hebung` is the stressed position, `Senkung` the
+unstressed one, and a line that starts before the first full bar has an
+`Auftakt`. On a pickup, the first stressed syllable still belongs on beat 1; the
+`Auftakt` carries only weak syllables.
+
 **Performance copy vs reader copy.** Keep two versions when spelling has to
 change: the performance copy is what goes in the lyrics field, the reader copy is
 clean text for the user. They should differ only in words that actually fail.
@@ -153,6 +225,28 @@ clean text for the user. They should differ only in words that actually fail.
   performance copy only; they look wrong to a reader. If the hyphen does not fix
   a German compound, the line is too full: shorten it.
 - Read the performance copy aloud once. If you stumble, the singer will.
+
+### Melody first (Topline)
+
+German `Prosodie` is not only stress inside the text; it is how melody and text
+interlock. When the user brings a melody, a hummed phrase or a finished beat, the
+words get fitted to it. Ask them to tap the rhythm or mark the stressed
+syllables, then:
+
+- **Follow the contour.** A rising phrase wants its stressed word higher, not
+  lower; a falling phrase wants the resolution, not a new question.
+- **Count per phrase, not per line.** One sentence can span two phrases; the
+  count that matters is the one under each note group.
+- **Put the remembered word on the long or high note.** A title that lands on a
+  passing 16th is not the hook.
+- **Hold an open vowel where the note is held** (`ah`, `oh`, `ei`), and keep a
+  hard final consonant off a sustained note.
+- **Write to the breath.** If the phrase has no gap, the singer steals one from
+  the next word.
+
+Words plus a vocal melody over an existing track is called **Topline** in German
+studios. If someone asks for a Topline, they want a singable melody line and its
+text — not a poem and not a full production brief.
 
 ## 6. German: stress, compounds, cadence
 
@@ -287,7 +381,9 @@ When editing existing lyrics:
    detail, wrong stress, filler, rhyme-first writing, translated phrasing.
 4. **Show the diff** for anything structural; never silently replace a whole
    lyric.
-5. **Re-run the gates** and `check_song.py` after the edit.
+5. **Perform it.** Sung: read it aloud once more. Rap: run it over the beat and
+   cut every word you have to rush — the bar does not stretch for the text.
+6. **Re-run the gates** and `check_song.py` after the edit.
 
 **Humanize mode** (user hands you machine-sounding lyrics): keep the idea and
 intent, keep the good lines, remove clichés, add concrete details, simplify the
@@ -307,3 +403,5 @@ the user asks for L3.
 | Rhyme sounds forced | meaning written to fit the rhyme | keep meaning, take slant rhyme |
 | Sung awkwardly | stress on weak beat, closed vowel on long note | move the word or the beat |
 | Too long | lines that explain | cut the explanation, keep the image |
+| Rap sounds crammed | more syllables than the bar holds | cut to one line per bar, keep the punchline on the last bar |
+| Stress lands wrong | Tonbeugung, or a pickup carrying the stress | move the word to beat 1, or rewrite the line |

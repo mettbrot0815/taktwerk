@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.9.7"
+  version: "4.10.0"
 ---
 
 # Songwriting
@@ -38,7 +38,8 @@ and say what you decided. Interview when it helps; never interrogate.
    promises; breaking one is a joke, breaking four is noise.
 4. **Language and register.** German or English. Write natively in that language.
    Never draft in one and translate; calques are the fastest way to sound fake.
-5. **Length.** 1,200–2,500 characters of lyrics. Shorter beats padded.
+5. **Length.** 1,200–2,500 characters of lyrics, or the bar count if the user
+   named a time. Shorter beats padded.
 6. **The one number.** If the lyric needs a fact, it gets one number, on the
    punchline. Everything else is image.
 7. **The real detail.** One true, specific thing — a name, street, object, or a
@@ -100,6 +101,9 @@ one-line offer.
 - **Chorus is a claim, not a summary.** It must survive the tenth listen and
   fifty drunk people on the second. Change one line in the final chorus so the
   repeat reveals something.
+- **Count in bars, not characters.** In rap one bar carries one line, so a 16-bar
+  verse is about 43 seconds at 90 BPM; a punchline belongs on the last bar of a
+  4- or 8-bar block. If the user names a length, convert it to bars first.
 - **The rhyme must not pick the meaning.** Cover the rhyme word and reread the
   line. If it dies, rewrite it and accept a near rhyme.
 - **Kill filler.** `irgendwie`, `eigentlich`, `vielleicht`, `ganz`, `wirklich` /
@@ -132,9 +136,9 @@ natively at L1/L2 — do not translate it again.
 
 ## References
 
-- `references/craft.md` — voice, the three gates, structure arc, rhyme, prosody,
-  German stress and cadence, anti-slop lists (German and English), revision
-  protocol.
+- `references/craft.md` — voice, the three gates, structure arc and bar budget,
+  rhyme (German and English terms), prosody and melody-first, German stress and
+  cadence, anti-slop lists (German and English), revision protocol.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
 - `references/genres.md` — style-prompt formula, descriptor vocabulary, and 30

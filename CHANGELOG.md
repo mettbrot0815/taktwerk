@@ -2,6 +2,33 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.10.0 - 2026-12-09
+
+German-first craft pass, after reviewing German songwriting providers (Celler
+Schule, Boraud/Matz coaching, zoundroom, delamar, the Reimlexika, German AI-lyric
+tools). Their methods exposed five gaps; none of them ships a checker, so the
+validator and L0–L3 review stay the differentiator.
+
+- **Bars, not just characters** (`craft.md` §3): bar and second budget, one line
+  per bar in rap, the 16er, punchline on the last bar of a 4- or 8-bar block. The
+  1,200–2,500 character target is now framed as the same budget from the page
+  side, not a second one. `SKILL.md` gets one bar bullet.
+- **German rhyme and metre names** (`craft.md` §4–5): reiner/unreiner Reim,
+  Assonanz, Binnenreim, mehrsilbiger Reim, Paar-/Kreuz-/umarmender Reim;
+  `Tonbeugung` named as the fault and `schwebende Betonung` as the deliberate
+  form, with `Hebung`, `Senkung`, `Auftakt`.
+- **Melody first / Topline** (`craft.md` §5): what to do when the user brings a
+  melody or a beat, and the German studio word for it.
+- **Words we blurred:** `Vers` vs `Strophe`, `Refrain` vs `Hook`, one paragraph
+  with the Suno mapping.
+- **Rap revision test:** run it over the beat and cut every word you rush.
+- **`sch`/`tsch` density** in `suno-workflows.md`: swap a word before respelling.
+- Sources: zoundroom rap guide and glossary, Wikipedia Tonbeugung, one German AI
+  lyric guide (reported practice).
+
+Left out on purpose: GEMA and lyric rights, ghostwriting prices, and the
+Boraud/Matz five-step method (not published, not guessed).
+
 ## 4.9.7 - 2026-12-09
 
 - Scope: cross-host verification is not a release task. The eval runs on the

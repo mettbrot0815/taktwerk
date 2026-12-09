@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.9.7, private beta
+- Version: 4.10.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -30,8 +30,9 @@ do not own it.
 
 - `SKILL.md`: two entry paths (new song, your own text), seven-question brief,
   workflow, the bar, edit levels, pointers.
-- `references/craft.md`: voice, three gates, structure, rhyme, prosody,
-  performance vs reader copy, anti-slop (German and English), revision protocol.
+- `references/craft.md`: voice, three gates, structure and bar budget, rhyme
+  (German and English terms), prosody and melody-first, performance vs reader
+  copy, anti-slop (German and English), revision protocol.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
 - `references/genres.md`: style-prompt formula, descriptor vocabulary, 30 genre
@@ -90,7 +91,9 @@ pre-commit, not CI.
 - **Suno only.** The v6 family is the target; there is no portability layer and
   no second engine. Other tools change; a v6 field guide stays useful.
 - **German and English only, German first.** Other languages are out of scope
-  until someone actually tests them; do not promise "any language".
+  until someone actually tests them; do not promise "any language". German
+  terminology leads where it exists (`Tonbeugung`, `reiner Reim`, `Binnenreim`,
+  `Takte`); English stays the working language for Suno's Style vocabulary.
 - **No content restrictions.** The skill writes the brief as asked; it does not
   sanitise or refuse topics. Suno's moderation is the only gate.
 - **Validator is a linter, not a judge.** Warnings are judgement calls; only
