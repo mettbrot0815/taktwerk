@@ -32,6 +32,17 @@ Run these before the checker.
 
 If one fails, the line is paper, not rap.
 
+### The first four bars
+
+By bar 4 the listener must be able to answer two questions:
+
+- **What does the speaker want?** One objective: get paid, get out, get even, keep
+  the job, hide the mistake. Not four.
+- **Who is he talking to?** The foreman, the rival, the buyer, himself.
+
+A verse with twelve details and no objective is a scene report. A verse with no
+addressee is a monologue to the room. Neither is a rap yet.
+
 ## 2. The bar
 
 - One bar usually carries one line; a **16er** is 16 lines, about 43 seconds at
@@ -81,6 +92,11 @@ Every verse needs at least one rung above the end rhyme. *(Judgement)*
 Colloquially, *unrein* is often used for all three. We have not surveyed enough
 working rappers to call that a scene standard; treat the loose usage as
 observed, not established. *(Unverified)*
+
+**Vary the scheme.** Eight uninterrupted AABB couplets are the sound of a rhyme
+scheme, not a verse. Move between couplets, a chain, an isolated punchline and an
+unrhymed transition. If every second line exists to close the one before it, the
+rhyme is writing the verse. *(Judgement)*
 
 ## 4. What actually rhymes
 
@@ -234,6 +250,13 @@ A default exercise, not a scene law. *(Judgement)*
 
 A storyteller may delay the payoff for 8 or 16 bars; a battle rapper may land
 several inside four. Both are valid.
+
+### Draft 8 before 16
+
+Write eight bars first. Read them aloud in natural German. If the objective and
+the addressee are not clear by bar 4, rewrite before expanding. A 16 that has not
+survived the read is not ready for a beat, and it is certainly not ready for
+credits. The 16 is the delivery format, not the first draft.
 
 **Hooks.** Two models: the title phrase repeated as a chant, or a separate
 melodic hook with its own identity. Rap hooks often favour rhythmic consonants

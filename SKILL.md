@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "5.7.0"
+  version: "5.7.1"
 ---
 
 # Taktwerk
@@ -35,8 +35,9 @@ moves in `references/craft.md` §1 first — five objects, thirty seconds before
 one quoted sentence. Then ask only what is still missing.
 
 **Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md`:
-one bar carries one line, the rhyme ladder starts at the end rhyme, and the
-punchline owns the last bar of a block.
+one bar usually carries one line, the rhyme ladder starts at the end rhyme, and
+the punchline owns the last bar of a block. Draft eight bars first; by bar 4 the
+speaker needs one objective and one addressee.
 
 1. **Who sings, to whom?** A band to a room, a character to one person, a
    narrator to themselves. Pick one and keep it.

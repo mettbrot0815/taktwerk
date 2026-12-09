@@ -8,6 +8,25 @@ All notable changes to this skill. Version follows semver.
 - `sources.md` records that the calibration tracks are listening references, not
   evidence that a named technique occurs in them.
 
+## 5.7.1 - 2026-12-09
+
+The example was teaching the pattern the critique named, so the rule and the
+example both changed.
+
+- **`anti-slop.md`:** new mechanism, *the rhyme-driven metaphor* — a personified
+  action invented to finish a rhyme (`bis der Morgen es wagt`). Test: remove the
+  rhyme word and ask what the image means. Repair: keep the action, drop the
+  metaphor.
+- **`rap.md`:** *The first four bars* (one objective, one addressee, or it is a
+  scene report); *Draft 8 before 16* (read aloud, then expand, then render);
+  *Vary the scheme* against eight uninterrupted AABB couplets.
+- **`examples/example-de-rap-16.txt`:** rewritten around the line a native reader
+  kept (`Ich hab geschwiegen, als die Maschine Funken schlug`). The objective —
+  not signing the report — is clear by bar 4; the foreman is the addressee; the
+  pseudo-profound ending and the unidiomatic `niemand hat's geschaut` are gone;
+  the scheme moves between couplets, a near rhyme and an unrhymed dialogue block.
+- **`SKILL.md`:** the rap paragraph now carries the 8-bar and objective rule.
+
 ## 5.7.0 - 2026-12-09
 
 First Suno evidence, from the Free plan's 50 credits.

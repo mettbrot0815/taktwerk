@@ -126,6 +126,20 @@ making sure you got it.
 *Repair:* replace the explanation with a consequence. `Ich bin allein` →
 `Ich kaufe eine Fahrkarte für morgen`.
 
+### The rhyme-driven metaphor
+
+```
+Und zähl die Paletten, bis der Morgen es wagt
+```
+
+The morning is personified to finish a rhyme with `Plan sagt`. Nothing is at
+stake, nothing follows, and the image has no referent: the rhyme chose the line.
+It is the most common way a draft looks poetic and says nothing.
+*Test:* remove the rhyme word and ask what the image means. If the answer is
+"nothing, it sounded good", cut it.
+*Repair:* keep the action, drop the metaphor: `Und zähl die Paletten, bis die
+Frühschicht kommt`.
+
 ### Pathos inflation
 
 ```
