@@ -2,6 +2,23 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.13.0 - 2026-12-09
+
+German first means the German mainstream, not only punk, metal and rap. The card
+set was strongest in Anglo subgenres and missing the three genres most German
+users actually ask for.
+
+- **Deutschpop** — 112 BPM, clean guitars, bright piano, gang-vocal chorus, clear
+  diction; the chorus is a crowd line, not a vocal showcase.
+- **Deutschrock** — 148 BPM, distorted power chords, raspy lead, terrace-chant
+  chorus; earnest, never ironic, riff and chorus share the same three notes.
+- **Partyschlager / Ballermann** — 136 BPM, brass, four-on-the-floor, key change,
+  shouted lead; one hook phrase four times, written for a beer tent at 1 a.m.
+- 30 → 33 cards, with the count corrected in `SKILL.md`, `README.md` and
+  `HANDOVER.md` (wrapped lines had escaped the earlier single-line rewrite).
+- Eval **T10** (`Schreib mir einen Deutschpop-Song…`) run on 4.13.0: the card was
+  used, the validator was clean, assumptions were labelled. Recorded.
+
 ## 4.12.0 - 2026-12-09
 
 The method had no answer to "I have no idea". It does now, without adding a third

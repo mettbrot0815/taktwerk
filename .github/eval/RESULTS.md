@@ -40,6 +40,7 @@ Run 1 also exposed the two gaps fixed in 4.9.4:
 | T7 jobs package | yes | Three takes, one variable each; `--strict` run; short-lyric warning named and defended | pass |
 | T8 chorus without verses | yes | Chorus word for word; 1,937 chars; verbatim final-chorus warning named | pass |
 | T9 no idea | yes | Took the user's own sentence as the quoted line, stated the frame (a phone call, two voices), wrote concrete details (the note, the scarf on the curtain, the tap), validator clean, defended the one title warning | pass |
+| T10 Deutschpop | yes | Used the new card (110 BPM, clean guitars, bright piano, gang-vocal chorus), German vocals, one number (`vierzig Kisten`), validator clean, assumptions labelled | pass |
 | B3 format only | yes | L0; every word kept; `[Verse 1]`, `[Chorus]`, `[End]` added; no rewrite | pass |
 | B4 improve a draft | yes | L1; 3 lines changed and counted; L2 offered separately and labelled | pass |
 | B5 do not touch line 3 | yes | Line 3 verbatim and named in the keep-list; 2 of 4 changed | pass |
@@ -94,7 +95,7 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
 
 ## Release bar
 
-- Every should-load case loads: yes, T1-T9 and B3 with the "for Suno" phrasing.
+- Every should-load case loads: yes, T1-T10 and B3 with the "for Suno" phrasing.
 - Every should-not-load case stays out: yes, N1-N7.
 - B3, B4 and B5 pass exactly: yes.
 - The validator runs whenever the output is a finished lyric: yes.

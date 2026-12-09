@@ -130,6 +130,22 @@ Tempos are the centre of the range, not a law.
 - One hook line, one synth motif, one drum machine. Keep the arrangement clean.
 - Exclude: `metal, punk, autotune-trap, lo-fi`
 
+### Deutschpop
+`German vocals, Deutschpop at 112 BPM, clean electric guitars, bright piano, punchy live drums, warm bass, clear male lead, wide gang-vocal chorus, modern radio mix, hopeful`
+- The chorus is a crowd line, not a vocal showcase: write it so a stadium can
+  answer it, and keep the diction clear. Slurred or dialect-heavy German fights
+  this genre; the words have to land on the first listen.
+- Exclude: `rap, metal, autotune, lo-fi, english vocals`
+
+### Deutschrock
+`German vocals, Deutschrock at 148 BPM, distorted power chords, driving rock drums, raspy male lead, terrace-chant chorus, gang vocals, raw but wide mix, defiant`
+- Earnest, not ironic. The genre dies when the vocal winks; write the conviction
+  straight even when it is simple.
+- The riff and the chorus share the same three notes. The song is a slogan with a
+  body, so the chorus must survive being shouted by people who have had four
+  beers.
+- Exclude: `metalcore, autotune, pop, english vocals, ballad`
+
 ### Neue Deutsche Welle
 `Neue Deutsche Welle at 132 BPM, driving drum machine, bouncy synth bass, bright analog synth lead, deadpan German male vocals, early 1980s production, playful`
 - Play it straight and deadpan; the joke dies if the vocal winks. German lyrics
@@ -147,6 +163,13 @@ Tempos are the centre of the range, not a law.
 - One note per syllable, open vowels, simple pure rhymes. A dense rap flow
   fights the genre.
 - Exclude: `metal, punk, autotune, sadness`
+
+### Partyschlager / Ballermann
+`German vocals, Partyschlager at 136 BPM, brass section, four-on-the-floor kick, offbeat synth stabs, shouted male lead, gang chant chorus, key change before the last chorus, loud compressed mix, drunk and happy`
+- One hook phrase, four times, with a counting or spelling gimmick if it helps.
+  The lyric has to work for a beer tent at one in the morning, not on headphones.
+- The arrangement is the joke; the vocal is dead serious. Never wink.
+- Exclude: `ballad, metal, rap, autotune, sadness`
 
 ### Deutschrap
 `German rap at 88 BPM, boom-bap drums, deep 808 sub bass, dark sampled piano loop, gritty male rap vocals with clear German diction, ad-libs, dry punchy mix, confident`

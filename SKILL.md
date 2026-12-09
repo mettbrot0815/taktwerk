@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.12.0"
+  version: "4.13.0"
 ---
 
 # Songwriting
@@ -149,7 +149,7 @@ it natively at L1/L2 — do not translate it again.
   symmetry), the repair ladder with a worked rewrite, and what is *not* slop.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
-- `references/genres.md` — style-prompt formula, descriptor vocabulary, and 30
+- `references/genres.md` — style-prompt formula, descriptor vocabulary, and 33
   genre cards with tempo, instruments, vocals, mix and excludes.
 - `references/suno.md` — v6 models and plans, Simple vs Custom, field limits,
   sliders, section tags and cues, parentheses, Exclude.
