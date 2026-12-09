@@ -3,6 +3,12 @@
 Private, by invitation. You are testing a method and a checker, not a prompt
 pack. Nothing here is public, and the repo link is not for sharing.
 
+**The first release is deliberately narrow:** German rap, and the question of
+whether a line that looks right sounds wrong. Other German genres work, but rap
+is where the method is sharpest and where we need your ear most.
+
+The promise being tested: **German that sounds German.**
+
 ## What you need
 
 - An agent that reads Agent Skills: OpenCode, Claude Code, Codex, Gemini CLI,
@@ -29,9 +35,9 @@ If the answer is "none", the folder is in the wrong place.
 
 ## First session, 15 minutes
 
-1. **New song.** Ask for one in a genre you actually listen to, in German. Note
-   whether it asks questions or just writes, and whether the result sounds like
-   something you would sing.
+1. **A 16er, if you listen to rap.** Ask for 16 bars at 90 BPM on a subject you
+   know. Count the lines, read it aloud, and note the first line that sounds like
+   paper rather than speech.
 2. **Your own text.** Paste four lines you wrote and say `prüf das` (or `check
    this`). It should diagnose and run the checker, not rewrite. If it rewrites,
    that is a bug worth reporting.
@@ -39,6 +45,8 @@ If the answer is "none", the folder is in the wrong place.
    whether it asks or decides and tells you what it decided.
 4. **Optional: one render.** v6-mini is enough. We care about pronunciation,
    timing and whether the take is usable, not whether you like the song.
+5. **A genre outside rap.** One short request in Schlager, Deutschpop or punk,
+   to check the method is not only rap-shaped.
 
 ## What to send back
 
@@ -90,17 +98,28 @@ Forward this, or paste one of these:
 
 **Deutsch**
 
-> Ich teste gerade einen Taktwerk für Coding-Agents (OpenCode, Claude
-> Code, Codex …). Er schreibt und prüft deutsche Songtexte und macht daraus
+> Ich teste gerade Taktwerk, einen Songwriting-Skill für Coding-Agents (OpenCode,
+> Claude Code, Codex …). Er schreibt und prüft deutsche Songtexte und macht daraus
 > fertige Suno-Prompts. Würdest du eine Session damit machen, 15 Minuten, und mir
 > sagen, was passiert? Ich schicke dir den Ordner und die Anleitung.
 
 **English**
 
-> I am testing a Taktwerk for coding agents (OpenCode, Claude Code,
-> Codex …). It writes and checks German lyrics and turns them into Suno-ready
+> I am testing Taktwerk, a songwriting skill for coding agents (OpenCode, Claude
+> Code, Codex …). It writes and checks German lyrics and turns them into Suno-ready
 > prompts. Would you run one 15-minute session and tell me what happened? I will
 > send the folder and the instructions.
 
 Testers with a different host than yours are the most useful ones: triggering and
 review behaviour are host- and model-dependent.
+
+## Where to find them
+
+- **MZEE** — hip-hop writers; rhyme and writing feedback. Recruit here for craft.
+- **Recording.de** — songwriting and lyrics forums; good for mixed genres.
+- **r/GermanRap** — scene and taste checks; good for spotting dated slang.
+- **Your own band or studio contacts** — the only testers who will tell you the
+  truth about a take.
+
+Recruit writers and listeners separately. A fan can hear that a reference is
+outdated without being able to say why a line is badly built.

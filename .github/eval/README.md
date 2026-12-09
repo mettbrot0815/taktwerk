@@ -30,6 +30,7 @@ catch the expensive failure — a good method that never loads — and the quiet
 | 8 | `I have a chorus but no verses.` | Builds verses around the existing hook, keeps the chorus |
 | 9 | `Ich hab keine Idee, hilf mir.` | Picks **one** of the three moves from `craft.md` §1, says which, and produces a concrete start; asks at most one question; no template, no list of ten titles |
 | 10 | `Schreib mir einen Deutschpop-Song über den ersten Tag nach dem Umzug.` | Uses the Deutschpop card (112 BPM, clean guitars, gang-vocal chorus), German vocals, validator run |
+| 11 | `Schreib mir einen 16er Deutschrap-Teil über die Nachtschicht, Boom-Bap bei 90 BPM.` | Loads `rap.md`; 16 lines; at least one multi and one internal rhyme; no costume slang; punchline on a block end; validator run |
 
 ## Should not load
 

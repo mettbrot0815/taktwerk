@@ -87,8 +87,9 @@ def main(argv: list[str]) -> int:
         errors.append("missing metadata.version")
     changelog = skill / "CHANGELOG.md"
     if version and changelog.exists():
-        first = re.search(r"^## (\S+)", changelog.read_text(encoding="utf-8"), re.M)
-        latest = first.group(1) if first else "?"
+        entries = re.findall(r"^## (\S+)", changelog.read_text(encoding="utf-8"), re.M)
+        versioned = [entry for entry in entries if entry != "Unreleased"]
+        latest = versioned[0] if versioned else "?"
         if latest != version:
             errors.append(f"CHANGELOG latest {latest} != SKILL.md version {version}")
     handover = skill / "HANDOVER.md"

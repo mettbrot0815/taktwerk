@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.5.0, private beta
+- Version: 5.5.1, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -150,21 +150,47 @@ pre-commit, not CI.
 
 ## Next moves
 
-1. **German AI-hit check, no hunting.** One documented case: Butterbro's
-   `Verknallt in einen Talahon` (Udio, 1960s/70s Schlager pastiche, #48 for two
-   weeks in August 2024, racist-stereotype controversy). It worked as meme plus
-   pastiche plus a fictional singer, not as craft. Record the next named case the
-   same way — genre, hook, distribution, AI provenance — but do not trawl charts:
-   the population is novelty, and since 30 July 2026 the Official German Charts
-   require substantial human creation anyway.
-2. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
+1. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
    Codex, Gemini). Send `BETA.md`, ask for the filled report, not "was it good".
    Their reports cover clients we do not install here.
+2. Run the 16-bar Suno baseline in "Pending Suno tests" when credits exist.
+   Do not turn the thirteen questions into claims before then.
 3. Run one real render per genre card and fix the cards that drift. Do not burn
    credits on tests; use v6-mini, which still reports tags.
 4. Turn the recurring beta complaints into reference edits, one commit each,
    bumping `metadata.version` and `CHANGELOG.md`.
-5. Decide the product name before any public announcement.
+5. German AI-hit check, no hunting: one documented case (Butterbro, Udio, #48,
+   August 2024). Record the next named case the same way; no chart trawling.
+
+## Pending Suno tests
+
+No German rap render has been listened to. Everything below is **PENDING**; a
+track's existence or a model name is not evidence about bar adherence.
+
+**Baseline (one take, v6-mini, 90 BPM, 16 numbered bars):** at least three long
+compounds, three short/long vowel contrasts, two English loanwords, one
+parenthetical ad-lib, one final-devoicing wordplay. Score:
+
+| Measurement | Result |
+|---|---|
+| Lines delivered / omitted / compressed | pending |
+| Rushing | pending |
+| Pronunciation errors (word + timestamp) | pending |
+| Ad-libs handled | pending |
+| Final duration | pending |
+
+**Thirteen open questions:** 16-bar adherence; compound rushing; `ch`, `r` and
+final devoicing; parenthetical ad-libs; `[Verse]` vs `[Strophe]`; dialect tags;
+three verses at 90 BPM; era names in Style; `[End]` and `[Final Chorus]`; 8-bar
+hook repetition; length at which German rushes; v6-wild vs v6; numbers and years.
+
+**Pronunciation sheet:** stress inside compounds, short/long vowels, ich- vs
+ach-Laut, German `r`, final devoicing, endings not swallowed, ad-libs not
+covering the lead. Score intelligibility, phonetics and prosody separately; do
+not reduce them to "sounds native".
+
+**Rule:** same lyrics and beat conditions for any model comparison. Different
+conditions produce an anecdote, not a result.
 
 ## Known limits
 

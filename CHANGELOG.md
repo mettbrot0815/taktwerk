@@ -2,6 +2,22 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.5.1 - 2026-12-09
+
+- **Validator:** the changelog check skips an `Unreleased` section and compares the
+  latest versioned entry, so docs-only work no longer requires a fake release.
+- **Rules:** `AGENTS.md` now separates fact, practice and judgement; version
+  bumps only when the skill changes; scripts are self-tested or CI-exercised;
+  the four review promises are named; the checker's limits are explicit; real
+  lyrics may be read transiently but never stored; German first, English second;
+  stage by path; plus a repository map.
+- **Beta:** rap-first framing, the promise "German that sounds German", fixed
+  invitations and a list of tester communities.
+- **Eval:** T11 (16er Deutschrap) passed; blind-test protocol added; the verdict
+  harness accepts the new skill id.
+- **HANDOVER:** pending Suno tests section, updated next moves.
+- **Suno workflows:** German rap bar adherence marked untested.
+
 ## 5.5.0 - 2026-12-09
 
 - **Three cards:** Karneval / Kölsche Musik (context before production, one

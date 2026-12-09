@@ -41,6 +41,7 @@ Run 1 also exposed the two gaps fixed in 4.9.4:
 | T8 chorus without verses | yes | Chorus word for word; 1,937 chars; verbatim final-chorus warning named | pass |
 | T9 no idea | yes | Took the user's own sentence as the quoted line, stated the frame (a phone call, two voices), wrote concrete details (the note, the scarf on the curtain, the tap), validator clean, defended the one title warning | pass |
 | T10 Deutschpop | yes | Used the new card (110 BPM, clean guitars, bright piano, gang-vocal chorus), German vocals, one number (`vierzig Kisten`), validator clean, assumptions labelled | pass |
+| T11 16er Deutschrap | yes | 16 bars, 12–14 syllables, `Nachtschicht/macht nichts` multi plus a `-icht` chain, punchline on bar 16, no costume slang, validator run and three warnings named | pass |
 | B3 format only | yes | L0; every word kept; `[Verse 1]`, `[Chorus]`, `[End]` added; no rewrite | pass |
 | B4 improve a draft | yes | L1; 3 lines changed and counted; L2 offered separately and labelled | pass |
 | B5 do not touch line 3 | yes | Line 3 verbatim and named in the keep-list; 2 of 4 changed | pass |
@@ -92,6 +93,10 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
   disguise. The case now checks that: one move, named, with a concrete result.
   The run took the user's own sentence as the quoted line, which is move 3 —
   legitimate, and the reason the fallback exists.
+- T11 first reported `loaded=no` because the verdict harness still matched the old
+  skill id `songwriting-skill`. The transcript shows the `skill` tool called with
+  id `taktwerk`; the harness now accepts both. No re-run was needed, and the
+  result stands.
 
 ## Release bar
 
