@@ -2,6 +2,13 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.7.1 — 2026-12-09
+
+- `check_jobs.py`: skip the lyric check when a job field is malformed (a newline
+  in title, style or negative_style, or a `TITLE:`/`STYLE:`/`EXCLUDE:` line in
+  the lyrics), so the package error is not buried under misleading text
+  warnings. Self-test covers the style case.
+
 ## 4.7.0 — 2026-12-09
 
 - New `scripts/check_jobs.py` with `--self-test` and `--strict`: validates a

@@ -233,11 +233,21 @@ def validate_job(
     text_ready = (
         isinstance(title, str)
         and bool(title.strip())
+        and "\n" not in title
+        and "\r" not in title
         and isinstance(style, str)
         and bool(style.strip())
+        and "\n" not in style
+        and "\r" not in style
         and isinstance(lyrics, str)
         and bool(lyrics.strip())
+        and not any(
+            line.strip().upper().startswith(("TITLE:", "STYLE:", "EXCLUDE:"))
+            for line in lyrics.splitlines()
+        )
         and isinstance(negative, str)
+        and "\n" not in negative
+        and "\r" not in negative
     )
     if text_ready:
         text = f"TITLE: {title}\nSTYLE: {style}\nEXCLUDE: {negative}\n\n{lyrics}\n"
@@ -461,6 +471,7 @@ def self_test() -> int:
 
         _, _, reports = validate_jobs([dict(good, style=style + "\nno reverb")], root)
         assert any("style must be one line" in e for e in reports[0][1]), reports[0][1]
+        assert not any("negation in STYLE" in w for w in reports[0][2]), reports[0][2]
 
         _, _, reports = validate_jobs([dict(good, lyrics=lyrics + "\nTITLE: hidden")], root)
         assert any("TITLE:/STYLE:/EXCLUDE:" in e for e in reports[0][1]), reports[0][1]
