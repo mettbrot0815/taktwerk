@@ -2,6 +2,13 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.4.2 — 2026-12-09
+
+- CI compatibility legs are pinned per runner: Python 3.9 on `ubuntu-24.04`
+  (26.04 no longer ships it), 3.13 on Linux, and 3.12 on Windows — the version
+  used locally. Windows is now tested because the skill is authored and used
+  there.
+
 ## 4.4.1 — 2026-12-09
 
 - CI now runs the scripts on Python 3.9 and 3.13; lint and secret scanning stay

@@ -37,11 +37,17 @@ jobs:
         run: python scripts/check_song.py examples/example-de.txt examples/example-en.txt
 
   compatibility:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.13"]
+        include:
+          - python-version: "3.9"
+            os: ubuntu-24.04
+          - python-version: "3.13"
+            os: ubuntu-latest
+          - python-version: "3.12"
+            os: windows-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
