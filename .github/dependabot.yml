@@ -4,3 +4,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Majors change action inputs; review those by hand, not on a timer.
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]

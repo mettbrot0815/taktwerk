@@ -1,8 +1,13 @@
-# Songwriting — an Agent Skill for AI music
+# Songwriting Skill
 
-A portable skill that turns any coding agent into a songwriting partner for
-**lyrics and style prompts**, in any genre and any language, for Suno v6 and
-similar engines (Udio, Riffusion, ACE-Step).
+The standalone songwriting project: a portable Agent Skill that turns any
+coding agent into a songwriting partner for **lyrics and style prompts**, in
+any genre and any language, for Suno v6 and similar engines (Udio, Riffusion,
+ACE-Step).
+
+**Independent by design.** It knows nothing about any band, album, game or
+fandom. No project data, private paths or real people's names ship here. The
+examples are written for this repo.
 
 It is not a prompt-collection. It is a method plus a checker:
 
@@ -74,6 +79,7 @@ Expected: no errors; a few warnings are normal and are judgement calls.
 ```
 songwriting-skill/
 ├── SKILL.md                 # the method, edit levels, the bar (loaded on use)
+├── HANDOVER.md              # state, decisions, next moves
 ├── references/
 │   ├── craft.md             # voice, gates, structure, rhyme, prosody, anti-slop
 │   ├── genres.md            # style formula, vocabulary, 25 genre cards

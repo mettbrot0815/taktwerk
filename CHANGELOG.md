@@ -6,8 +6,10 @@ All notable changes to this skill. Version follows semver.
 
 First private beta.
 
-- Rewritten as a standalone, genre-agnostic Agent Skill (was a project-bound
-  skill for one band).
+- Rewritten as a standalone, genre-agnostic Agent Skill. It was previously
+  bound to a single project and is now a separate product.
+- Removed the last project branding from frontmatter, license attribution and
+  docs; added `HANDOVER.md`.
 - `SKILL.md`: seven-question brief, workflow, the bar, edit levels L0–L3,
   pointer-based progressive disclosure.
 - `references/craft.md`: voice, three gates, structure arc, rhyme, prosody,

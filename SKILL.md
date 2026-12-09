@@ -4,8 +4,8 @@ description: Write, critique, rework and validate lyrics and style prompts for A
 license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.9+ for scripts/check_song.py; everything else is plain Markdown. No network access needed.
 metadata:
-  author: Howling Five
-  version: "2.0"
+  author: mettbrot0815
+  version: "2.0.0"
 ---
 
 # Songwriting
