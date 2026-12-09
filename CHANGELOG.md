@@ -9,6 +9,8 @@ All notable changes to this skill. Version follows semver.
   `from __future__` imports are gone.
 - `zip()` calls now pass `strict=False` explicitly (ruff B905 under py312).
 - CI is a single Windows job on Python 3.12. No matrix, no Linux legs.
+- gitleaks runs from the official Windows zip; the action's asset naming only
+  serves Linux/macOS tarballs.
 - `pyproject.toml` version and description now match the skill (was 2.0.0,
   "any genre").
 

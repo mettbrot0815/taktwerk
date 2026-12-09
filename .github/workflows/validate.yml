@@ -25,10 +25,15 @@ jobs:
         run: ruff check .
       - name: Ruff format
         run: ruff format --check .
+      - name: Install gitleaks
+        shell: pwsh
+        run: |
+          $version = "8.24.3"
+          $url = "https://github.com/gitleaks/gitleaks/releases/download/v$version/gitleaks_${version}_windows_x64.zip"
+          Invoke-WebRequest -Uri $url -OutFile gitleaks.zip
+          Expand-Archive gitleaks.zip -DestinationPath .
       - name: Scan history for secrets
-        uses: gitleaks/gitleaks-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .\gitleaks.exe detect --source . --redact --verbose
       - name: Validate skill folder
         run: python scripts/validate_skill.py .
       - name: Validator self-test
