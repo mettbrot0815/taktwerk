@@ -172,6 +172,10 @@ def base_section(name: str) -> str:
     return re.split(r"[:|]", name)[0].strip().lower()
 
 
+def section_kind(name: str) -> str:
+    return re.sub(r"\s+\d+$", "", base_section(name))
+
+
 def syllables(line: str) -> int:
     total = 0
     for word in re.findall(r"[A-Za-zÄÖÜäöüß]+", line):
@@ -296,8 +300,8 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     missing = errors if not lyrics_only else warnings
     if not any(n.startswith("verse") for n in names):
         missing.append("no [Verse] section")
-    choruses = [lines for n, lines in secs if base_section(n) == "chorus"]
-    finals = [lines for n, lines in secs if base_section(n) == "final chorus"]
+    choruses = [lines for n, lines in secs if section_kind(n) == "chorus"]
+    finals = [lines for n, lines in secs if section_kind(n) == "final chorus"]
     if not choruses:
         missing.append("no [Chorus] section")
     elif len(choruses) < 2:
@@ -480,6 +484,9 @@ def self_test() -> int:
         errors, warnings = check(unchecked, lyrics_only=True)
         assert not errors, errors
         assert any("Verse" in w for w in warnings), warnings
+        numbered = good.replace("[Chorus]", "[Chorus 1]", 1).replace("[Chorus]", "[Chorus 2]", 1)
+        p.write_text(numbered, encoding="utf-8")
+        assert not any("no [Chorus]" in e for e in check(p)[0]), numbered
     assert syllables("We go down to the river") == 7
     assert rhyme_key("river") == rhyme_key("river")
     assert rhyme_key("coat") != rhyme_key("cold")

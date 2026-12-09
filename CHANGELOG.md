@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.2.1 — 2026-12-09
+
+- Fixed `[Chorus 1]` / `[Chorus 2]`: the number is no longer read as part of the
+  section kind, so numbered choruses count as choruses.
+- Self-test covers numbered chorus tags.
+
 ## 4.2.0 — 2026-12-09
 
 - `check_song.py --lyrics-only` (or `-l`): reviews a pasted lyric without
