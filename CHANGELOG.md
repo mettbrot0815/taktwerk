@@ -2,6 +2,14 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.9.2 - 2026-12-09
+
+- First trigger eval run recorded in `.github/eval/RESULTS.md`: OpenCode with
+  DeepSeek V4.1 Flash Free loaded the skill for German and English new-song
+  requests and for a German L1 review, and stayed out of a TypeScript refactor.
+- The run also notes one L1 edge case (`leer` → `zu groß`) and the optional L2
+  upsell, both worth watching in later runs.
+
 ## 4.9.1 - 2026-12-09
 
 - `check_song.py`: German section tags (`[Strophe]`, `[Refrain]`, `[Brücke]`)
