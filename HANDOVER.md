@@ -12,7 +12,7 @@ band, album, game or agency project. Projects consume it; they do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 2.2.0, first private beta
+- Version: 2.2.1, first private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules

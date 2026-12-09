@@ -2,6 +2,15 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 2.2.1 — 2026-12-09
+
+- `README.md` now leads with what the repo is: an Agent Skill for coding agents,
+  not a standalone app. Adds the agent workflow (ask → load → draft → validate →
+  paste-ready text) and a one-command install with the Skills CLI.
+- Per-agent install table (OpenCode, Hermes Agent, Codex, Claude Code, Cursor,
+  Gemini CLI, GitHub Copilot, Cline, Windsurf) with project and global paths;
+  corrected the Codex path to `.agents/skills/`.
+
 ## 2.2.0 — 2026-12-09
 
 - `references/suno.md`: Simple vs Custom mode, and a slider table (Variety,

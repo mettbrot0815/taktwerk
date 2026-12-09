@@ -1,9 +1,12 @@
 # Songwriting Skill
 
-The standalone songwriting project: a portable Agent Skill that turns any
-coding agent into a songwriting partner for **lyrics and style prompts**, in
-any genre and any language, for Suno v6 and similar engines (Udio, Riffusion,
-ACE-Step).
+An **Agent Skill for coding agents**: OpenCode, Hermes Agent, Codex, Claude Code,
+Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf and any other client that
+reads the open [Agent Skills](https://agentskills.io) format.
+
+Install it once, then ask your agent for a song. The agent loads the method,
+writes the lyrics and the style prompt, runs the validator, and hands back text
+you can paste into Suno v6 or a similar engine (Udio, Riffusion, ACE-Step).
 
 **Independent by design.** It knows nothing about any band, album, game or
 fandom. No project data, private paths or real people's names ship here. The
@@ -24,43 +27,64 @@ It is not a prompt-collection. It is a method plus a checker:
 - **Render packages** — a `jobs.json` schema and a runbook for handing work to
   someone else's Suno account without burning their credits.
 
+## How it works with your agent
+
+You do not run a separate app. The skill is a folder your agent reads; the work
+happens in the conversation.
+
+1. **Ask.** "German street-punk song about a night shift, two verses, chorus,
+   bridge."
+2. **The agent loads `SKILL.md`** and answers the seven-question brief itself —
+   voice, frame, genre, language, length, one number, one real detail.
+3. **It drafts** `TITLE / STYLE / EXCLUDE / lyrics`, saves the text to a file,
+   and runs `scripts/check_song.py` on it.
+4. **It fixes what the checker calls an error** and says which warnings it
+   accepted and why. It does not silently rewrite your lines; edits are stated
+   at level L0–L3.
+5. **You get paste-ready text**, plus an optional `jobs.json` if someone else
+   will render it.
+
 ## Install
 
-The skill is a folder with a `SKILL.md`. Install it with the open Skills CLI, or
-copy it into your agent's skills directory.
+Requirements: an Agent Skills-compatible agent. Python 3.9+ only if the
+validator should run. No network, API key or music account is used.
+
+**One command** with the [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add mettbrot0815/songwriting-skill --skill songwriting-skill
+npx skills add mettbrot0815/songwriting-skill
 ```
 
-The repo is private: the CLI needs a GitHub account that already has access, and
-a local checkout works too with `npx skills add . --skill songwriting-skill`.
-
-**OpenCode**
+It detects your agents and asks where to install. Skip the prompts with
+`--agent opencode --global` (or `hermes-agent`, `codex`, `claude-code`,
+`cursor`, `gemini-cli`, `github-copilot`, `cline`, `windsurf`). The repo is
+private: your GitHub account needs access first. From a local checkout:
 
 ```sh
-git clone git@github.com:mettbrot0815/songwriting-skill.git ~/.config/opencode/skills/songwriting-skill
+npx skills add . --agent opencode --global
 ```
 
-**Claude Code / Claude Agent SDK**
+**Manual install** — clone into the agent's skills folder. Project paths apply
+to one repo; global paths apply everywhere.
+
+| Agent | Project | Global |
+|---|---|---|
+| OpenCode | `.agents/skills/songwriting-skill` | `~/.config/opencode/skills/songwriting-skill` |
+| Hermes Agent | `.hermes/skills/songwriting-skill` | `~/.hermes/skills/songwriting-skill` |
+| Codex | `.agents/skills/songwriting-skill` | `~/.agents/skills/songwriting-skill` |
+| Claude Code | `.claude/skills/songwriting-skill` | `~/.claude/skills/songwriting-skill` |
+| Cursor | `.agents/skills/songwriting-skill` | `~/.cursor/skills/songwriting-skill` |
+| Gemini CLI | `.agents/skills/songwriting-skill` | `~/.gemini/skills/songwriting-skill` |
+| GitHub Copilot | `.agents/skills/songwriting-skill` | `~/.copilot/skills/songwriting-skill` |
+| Cline | `.agents/skills/songwriting-skill` | `~/.agents/skills/songwriting-skill` |
+| Windsurf | `.windsurf/skills/songwriting-skill` | `~/.codeium/windsurf/skills/songwriting-skill` |
 
 ```sh
-git clone git@github.com:mettbrot0815/songwriting-skill.git ~/.claude/skills/songwriting-skill
+git clone git@github.com:mettbrot0815/songwriting-skill.git ~/.hermes/skills/songwriting-skill
 ```
 
-**Codex CLI** (project-scoped)
-
-```sh
-git clone git@github.com:mettbrot0815/songwriting-skill.git .codex/skills/songwriting-skill
-```
-
-**Gemini CLI**
-
-```sh
-git clone git@github.com:mettbrot0815/songwriting-skill.git ~/.gemini/skills/songwriting-skill
-```
-
-**ChatGPT Skills (beta)** — attach the unzipped folder in the workspace UI.
+Full agent list: [vercel-labs/skills/docs/agents.md](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+ChatGPT Skills (beta): attach the folder in the workspace UI.
 
 The format is the open [Agent Skills](https://agentskills.io) standard, so any
 compatible client can read it. If your client does not auto-load skills, tell it
