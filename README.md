@@ -32,7 +32,7 @@ It is not a prompt-collection. It is a method plus a checker:
   list: the genitive metaphor, the `in mir` reflex, personified abstraction,
   machine symmetry and the line that explains the image it follows. With a
   worked German rewrite.
-- **Genre recipes** — 33 cards with tempo, instruments, vocals, production and
+- **Genre recipes** — 36 cards with tempo, instruments, vocals, production and
   what to exclude, plus the descriptor vocabulary.
 - **Suno v6 field guide** — model choice, Simple vs Custom, sliders, field
   limits, directed section headers, bracket vs parenthesis, `[End]`, chorus
@@ -156,7 +156,7 @@ taktwerk/
 │   ├── craft.md             # voice, gates, structure, rhyme, prosody
 │   ├── anti-slop.md         # six tests, mechanisms, repair ladder
 │   ├── review.md            # L0-L3 review, diagnosis, worked diffs
-│   ├── genres.md            # style formula, vocabulary, 33 genre cards
+│   ├── genres.md            # style formula, vocabulary, 36 genre cards
 │   ├── suno.md              # models, modes, limits, sliders, tags, exclude
 │   ├── suno-workflows.md    # generate/fix loop, Voices, package validator
 │   └── sources.md           # what is verified, what is community knowledge
