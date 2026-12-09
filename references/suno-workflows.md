@@ -170,9 +170,9 @@ one-word fixes are covered in `craft.md` §8.
   Changing the text shown on an existing song does not re-sing it.
 - **`english accent` in Exclude** is reported to help on German songs; treat it
   as a nudge, not a switch.
-- **German rap bar adherence is untested.** Do not promise that a 16-line verse
-  survives intact. Test 16 numbered bars at 90 BPM first, and score lines
-  delivered, omissions and rushing before claiming the count.
+- **German rap bar adherence is take-dependent.** First baseline (v6-mini, 90
+  BPM, 16 lines, 2026-12-09): one of two takes dropped lines 5–8 and rushed 9,
+  10, 12; the other held all 16. Judge two takes and do not promise 16/16.
 
 **English heteronyms.** `live`, `read`, `wind`, `lead`, `tear` and many names
 have two pronunciations. If the wrong one is sung, respell that word only:

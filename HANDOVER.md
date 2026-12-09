@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.6.2, private beta
+- Version: 5.7.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -165,27 +165,38 @@ pre-commit, not CI.
 5. German AI-hit check, no hunting: one documented case (Butterbro, Udio, #48,
    August 2024). Record the next named case the same way; no chart trawling.
 
-## Pending Suno tests
+## Suno evidence
 
-No German rap render has been listened to. Everything below is **PENDING**; a
-track's existence or a model name is not evidence about bar adherence.
+First baseline, 2026-12-09, Free plan, `v6-mini`, 90 BPM, the 16-line German rap
+verse in `examples/example-de-rap-16.txt`, two takes from one generation
+(10 credits). Judged by Suno's own listening agent, not a native ear.
 
-**Baseline (one take, v6-mini, 90 BPM, 16 numbered bars):** at least three long
-compounds, three short/long vowel contrasts, two English loanwords, one
-parenthetical ad-lib, one final-devoicing wordplay. Score:
+| Take | Duration | Lines | Rushing | German | BPM | Ad-libs |
+|---|---|---|---|---|---|---|
+| A | 53.6 s | 16 delivered but lines 5–8 missing | 9, 10, 12 | native | 92.4 | no |
+| B | 65.6 s | all 16 | none | native | 91.9 | yes |
 
-| Measurement | Result |
-|---|---|
-| Lines delivered / omitted / compressed | pending |
-| Rushing | pending |
-| Pronunciation errors (word + timestamp) | pending |
-| Ad-libs handled | pending |
-| Final duration | pending |
+**Verdict: bar adherence is take-dependent.** One take held all 16, the other
+dropped four and rushed three. Judge two takes and never promise 16/16.
 
-**Thirteen open questions:** 16-bar adherence; compound rushing; `ch`, `r` and
-final devoicing; parenthetical ad-libs; `[Verse]` vs `[Strophe]`; dialect tags;
-three verses at 90 BPM; era names in Style; `[End]` and `[Final Chorus]`; 8-bar
-hook repetition; length at which German rushes; v6-wild vs v6; numbers and years.
+Keeper links (stream only; the Free plan has 0 download credits):
+`https://suno.com/song/d6e1d063-621f-4540-90ea-19cb9ca51562` (rap B) and
+`https://suno.com/song/09382aeb-48bc-480c-b273-f94daf3e1108` (Deutschpop A).
+30 credits left after both generations.
+
+**Deutschpop cross-check,** same day, 112 BPM, full song, two takes (143 s /
+139 s). Take A, by the listening agent: hook 5/5, verse scene 5/5, chorus lift
+5/5, native German, structure followed, final chorus lands around 2:00. Take B
+not listened to.
+
+**Free-plan finding:** the MCP rejects `negative_style` with
+`feature_not_on_plan` on the Free plan. Retry without it; the style prompt has
+to carry the exclusions.
+
+**Still pending:** compound rushing under stress; `ch`, `r` and final devoicing;
+parenthetical ad-libs; `[Verse]` vs `[Strophe]`; dialect tags; three verses at
+90 BPM; era names in Style; `[End]` and `[Final Chorus]`; 8-bar hook repetition;
+the length at which German rushes; v6-wild vs v6; numbers and years.
 
 **Pronunciation sheet:** stress inside compounds, short/long vowels, ich- vs
 ach-Laut, German `r`, final devoicing, endings not swallowed, ad-libs not

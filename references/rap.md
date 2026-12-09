@@ -377,9 +377,13 @@ the performer collapses.
 
 ## 16. Suno
 
-Bar adherence and German rap diction are **unverified**. Before promising that a
-16-line verse survives, run the controlled baseline: 16 numbered bars, 90 BPM,
-v6-mini, at least three long compounds, three short/long vowel contrasts, two
-English loanwords, one parenthetical ad-lib and one final-devoicing wordplay.
-Score lines delivered, omissions, compression, rushing, pronunciation, ad-libs
-and duration. *(Unverified — do not claim otherwise until a render exists.)*
+**First baseline, 2026-12-09, v6-mini, 90 BPM, 16 lines, two takes:** one take
+delivered all 16 without rushing; the other dropped lines 5–8 and rushed 9, 10,
+12. Both were judged native German by Suno's listening agent. Bar adherence is
+take-dependent: judge two takes, and never promise that a 16-line verse survives
+intact. A native ear still has to confirm the result.
+
+To re-run when the model or prompt changes: 16 numbered bars, at least three long
+compounds, three short/long vowel contrasts, two English loanwords, one
+parenthetical ad-lib and one final-devoicing wordplay. Score lines delivered,
+omissions, compression, rushing, pronunciation, ad-libs and duration.

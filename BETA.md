@@ -79,8 +79,8 @@ Tell us if the skill pretends otherwise.
   cannot know every pronunciation.
 - **It does not analyse rhyme.** No multis, no stress, no vowel length. That is an
   ear task.
-- **No German rap render has been verified.** Bar adherence and diction are
-  unknown until someone listens to a take.
+- **Bar adherence is take-dependent.** First baseline, two takes: one held all 16
+  lines, one dropped four and rushed three. Judge two takes.
 - **It cannot tell you the line sounds native.** Only a German speaker can.
 
 ## What happens with it

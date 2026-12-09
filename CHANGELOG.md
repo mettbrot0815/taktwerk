@@ -8,6 +8,23 @@ All notable changes to this skill. Version follows semver.
 - `sources.md` records that the calibration tracks are listening references, not
   evidence that a named technique occurs in them.
 
+## 5.7.0 - 2026-12-09
+
+First Suno evidence, from the Free plan's 50 credits.
+
+- **German rap baseline** (`v6-mini`, 90 BPM, 16 lines, two takes): one take
+  delivered all 16 without rushing; the other dropped lines 5–8 and rushed 9,
+  10, 12. Both judged native German by Suno's listening agent. Bar adherence is
+  **take-dependent**; the skill now says so instead of calling it unverified.
+- **Deutschpop cross-check** (112 BPM, full song, 143 s): hook 5/5, verse scene
+  5/5, chorus lift 5/5, native German, structure followed, final chorus lands
+  around 2:00.
+- **Free-plan finding:** the MCP rejects `negative_style` with
+  `feature_not_on_plan`; retry without it and let Style carry the exclusions.
+- Updated `rap.md` §16, `suno-workflows.md`, `BETA.md` and `HANDOVER.md` with the
+  result and the keeper links. The listening agent is not a native ear; the
+  native-listener caveat stays.
+
 ## 5.6.2 - 2026-12-09
 
 Weekend hardening, before testers touch it.
