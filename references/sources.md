@@ -25,15 +25,15 @@ Suno ships fast, so recheck anything that decides a purchase.
 | Exclude sits under Advanced Options and takes instruments, genres, etc. | https://help.suno.com/en/articles/3161921 | Official |
 | Remaster variation strength: Subtle, Normal (default), High; not for new lyrics or a new style | https://help.suno.com/en/articles/8105281 | Official |
 | Song Editor: replace section, edit lyrics, extend, crop, fade, move sections | https://help.suno.com/en/articles/6141505 | Official |
-| Replace Section is Pro and up | https://help.suno.com/en/articles/3271873 | Official |
+| Replace Section is Pro and up; the highlighted region must be 10–30 seconds; two versions are generated | https://help.suno.com/en/articles/3271873 ; release note 10 Oct 2024, https://suno.com/release-notes | Official |
 | Extend then Get Whole Song stitches the new part | https://help.suno.com/en/articles/2409601 | Official |
 | Inspire takes a playlist of your own songs; 3–5 works best | https://help.suno.com/en/articles/6882753 | Official |
 | Personas are public by default | https://help.suno.com/en/articles/3484161 | Official |
 | Voices: 15 s–4 min source, pick the best two minutes, spoken verification, 18+, location-gated, Voice model in the selector | https://help.suno.com/en/articles/11362369 ; https://help.suno.com/en/articles/11362433 | Official |
-| Audio uploads: 60 s free, 8 min on Pro/Premier | https://help.suno.com/en/articles/6141569 | Official |
+| Audio uploads: free up to 8 min; Pro and up up to 30 min | https://suno.com/pricing | Official; current pricing page |
 | Users retain the rights to lyrics they write | https://help.suno.com/en/articles/2415873 | Official |
-| Edit Lyrics (web, Dec 2026) keeps melody, vocals and arrangement, and saves a new version | Suno release notes, https://suno.com/release-notes | Official |
-| Suno MCP (beta, Oct 2026) connects Suno to Claude, ChatGPT, Claude Code and other MCP clients; creates from style and lyrics; all plans; uses credits | same | Official |
+| Edit Lyrics (web, Dec 2026) reopens Create in Advanced with the original settings, generates two new songs, is designed to keep melody/vocals/arrangement but other parts may differ, and saves a new version | https://help.suno.com/en/articles/15021953 ; https://suno.com/release-notes | Official |
+| Suno MCP (beta, Oct 2026) connects Suno to Claude, ChatGPT, Claude Code and other MCP clients; creates songs conversationally, covers/extend/remixes; all plans; uses credits | release notes, https://suno.com/release-notes | Official |
 
 ## Reported — independent tests, guides and pricing pages
 
@@ -53,9 +53,10 @@ Suno ships fast, so recheck anything that decides a purchase.
 | Weirdness default 50 is "normal"; Style Influence default 50; Variety Off keeps the text as written | RaoMusic, 10 v6 takes, Oct 2026, https://raomusic.com/blog/suno-v6-prompts | Medium; single test |
 | Style Influence ~40–60 with a detailed prompt | suno-song-craft, https://github.com/wpowen/suno-song-craft | Medium-low; practice, not tested |
 | Genre reliability ordering (pop/rock/hip-hop strongest; avant-garde and non-Western weakest) | Synthesis of community reports; no controlled test | Low; a starting expectation |
-| Language comes from the lyrics; `German vocals` in Style steadies the accent; abbreviations read as words; write numbers out; hyphenate long words; keep one spelling; Replace Section fixes one word; editing displayed lyrics does not change audio | Skyloop Records, Aussprache & Sprache, 21 Oct 2026, https://skylooprecords.com/suno/aussprache | Medium; German practice guide |
-| `sung in German` + regional tradition at the front of Style; tags in English; `english accent` in Exclude | music2prompt, 24 Nov 2026, https://music2prompt.app/de/blog/suno-prompts-auf-deutsch | Medium |
-| Mixed German/English flips the accent; `[DE]`/`[EN]` tags helped some users; English-looking words trigger switches; naming the vocal helps; Replace Section for one line | r/SunoAI, Dec 2026, https://www.reddit.com/r/SunoAI/comments/1y1bewp/ | Low; anecdotes |
+| Language comes from the lyrics; `German vocals` in Style can steady the accent; abbreviations are often read as words; write numbers out; hyphenate long words as a last resort; keep one spelling; editing displayed lyrics does not change audio | Skyloop Records, Aussprache & Sprache, 21 Oct 2026, https://skylooprecords.com/suno/aussprache | Medium; German practice guide |
+| `sung in German` + regional tradition at the front of Style; tags in English; `english accent` in Exclude | music2prompt, 24 Nov 2026, https://music2prompt.app/de/blog/suno-prompts-auf-deutsch | Low for the Exclude claim: undocumented, worth trying |
+| Mixed German/English flips the accent; `[DE]`/`[EN]` tags helped some users; English-looking words trigger switches; naming the vocal helps | r/SunoAI, 20 Nov 2026, https://www.reddit.com/r/SunoAI/comments/1y1bewp/ | Low; anecdotes |
+| Translated section tags (`[Strophe]`, `[Refrain]`) are sung as words; English tags help hold the accent | Suno glossary, https://brahmstorm.com/blog/glossary ; r/SunoAI, https://www.reddit.com/r/SunoAI/comments/1pap675 | Low–medium; two reports |
 
 ## Data — public catalog analysis
 

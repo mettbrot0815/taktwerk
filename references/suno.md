@@ -31,7 +31,10 @@ Pick the model before writing the prompt: v6 rewards precision, v6-wild wants a
 shorter prompt and supplies the surprise, v6-mini is for testing whether a lyric
 sings before spending Pro credits.
 
-## 2. Simple mode vs Custom mode
+## 2. Simple mode vs Custom (Advanced) mode
+
+Custom mode is labelled **Advanced** in the current UI; both names mean the
+two-field form.
 
 **Simple mode** takes a plain-language request. v6 can reference Suno songs,
 playlists, audio uploads, images and video, combine several inputs, and choose
@@ -45,7 +48,7 @@ line-level control.
 
 Decision rule: lyrics that must be sung exactly → Custom. A reference, a mood,
 or "make something like this" → Simple first, then Custom once the direction is
-clear.
+clear. Accent repair lives in Style Influence and Exclude, so it needs Advanced.
 
 ### Writing a Simple-mode request
 
@@ -158,13 +161,15 @@ Suno does not publish a tag grammar; the behaviour below is community-reported.
 
 | Kind | Tags |
 |---|---|
-| Structural | `[Intro]`, `[Verse]`, `[Verse 1]`, `[Pre-Chorus]`, `[Chorus]`, `[Post-Chorus]`, `[Hook]`, `[Bridge]`, `[Break]`, `[Breakdown]`, `[Build]`, `[Drop]`, `[Interlude]`, `[Instrumental]`, `[Refrain]`, `[Part]`, `[Movement]`, `[Outro]`, `[End]` |
+| Structural | `[Intro]`, `[Verse]`, `[Verse 1]`, `[Pre-Chorus]`, `[Chorus]`, `[Post-Chorus]`, `[Hook]`, `[Bridge]`, `[Break]`, `[Breakdown]`, `[Build]`, `[Drop]`, `[Interlude]`, `[Instrumental]`, `[Part]`, `[Movement]`, `[Outro]`, `[End]` |
 | Vocal | `[Male Vocal]`, `[Female Vocal]`, `[Duet]`, `[Harmony]`, `[Backing Vocals]`, `[Choir]`, `[Rap]`, `[Spoken Word]`, `[Whisper]`, `[Belted]`, `[Scream]`, `[Ad-lib]`, `[Humming]` |
 | Instrumental | `[Guitar Solo]`, `[Piano Solo]`, `[Bass Solo]`, `[Drum Solo]`, `[Saxophone Solo]`, `[Synth Solo]`, `[Instrumental Break]` |
 | Dynamic | `[Fade In]`, `[Fade Out]`, `[Crescendo]`, `[Decrescendo]`, `[Silence]`, `[Key Change]`, `[Tempo: slow]` |
 
 These are community-observed, not an official list. Unknown or overlong tags
-are ignored or sung, which is worse than leaving them out.
+are ignored or sung, which is worse than leaving them out. **Keep tags in
+English:** translated tags (`[Strophe]`, `[Refrain]`) are reported to be sung as
+words, and English tags also help hold a German accent.
 
 ### Directed headers
 

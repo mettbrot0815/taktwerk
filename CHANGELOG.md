@@ -2,6 +2,22 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.1.2 — 2026-12-09
+
+- Corrected official mechanics: Replace Section needs a 10–30 s region (not one
+  word); Edit Lyrics reopens Advanced, generates two songs (10 credits) and may
+  change other parts; uploads are free up to 8 min and paid up to 30 min;
+  Custom is labelled Advanced in the current UI.
+- `suno.md`: dropped `[Refrain]` from the structural tags; translated tags are
+  reported to be sung, so tags stay English.
+- `suno-workflows.md`: pronunciation varies between takes — judge two
+  generations before respelling; German tags troubleshooting row; MCP described
+  as conversational creation, not field parity.
+- `craft.md`: removed `schoen` as a respelling example (it teaches the
+  anti-pattern); umlauts stay standard; German compound hyphenation added.
+- `sources.md`: confidence for `english accent` lowered, thread date corrected,
+  German-tag row added, Edit Lyrics and upload rows updated.
+
 ## 4.1.1 — 2026-12-09
 
 - Corrected the genre count everywhere: the repo has 30 cards, not 25 or 27.

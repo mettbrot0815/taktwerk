@@ -8,12 +8,12 @@ official facts were checked on 2026-12-09 and are marked where they matter.
 
 | Situation | Path |
 |---|---|
-| New song, exact words | Custom mode, Style + Lyrics, v6 |
-| Vibe or reference, no words yet | Simple mode, then move to Custom |
-| Only the words need to change | Edit Lyrics (web), then Replace Section if a line still misses |
+| New song, exact words | Custom (Advanced) mode, Style + Lyrics, v6 |
+| Vibe or reference, no words yet | Simple mode, then move to Custom (Advanced) |
+| Only the words need to change | Edit Lyrics (web); Replace Section if a 10–30 s phrase still misses |
 | An existing Suno song to keep | Extend, Replace Section, Remaster, Cover |
-| The agent has Suno MCP (beta) | Create from the same Style + Lyrics fields; the text stays the source of truth |
-| A melody or voice memo to keep | Upload audio (60 s free, 8 min paid), then Cover |
+| The agent has Suno MCP (beta) | Create from chat, cover/extend; keep the validated text as the source of truth |
+| A melody or voice memo to keep | Upload audio (free up to 8 min, paid up to 30 min), then Cover |
 | Same voice across songs | Persona (style) or Voice (your voice) |
 | Production, stems, MIDI, mixing | Studio (Premier and up) |
 
@@ -32,9 +32,11 @@ official facts were checked on 2026-12-09 and are marked where they matter.
 
 ## 3. Fix without rerolling
 
-**Edit Lyrics** (web, Dec 2026): the dedicated path for changing words. It keeps
-the melody, vocals and arrangement and saves the result as a new version. Use it
-before anything that rebuilds a section.
+**Edit Lyrics** (web, Dec 2026): the dedicated path for changing words. It
+reopens Create in Advanced with the original settings and lyrics, and is
+designed to keep melody, vocals and arrangement — other parts may still sound a
+little different. It generates two new songs, so it costs a generation (10
+credits).
 
 **In-place edits** (v6, plain language): change one section or one lyric line
 without rebuilding the song. Say what to keep, not only what to change.
@@ -51,9 +53,9 @@ part is wrong.
 lyrics or style for the new part, then **Get Whole Song** to stitch it. Use it
 for a missing section or a new ending.
 
-**Replace Section** (Pro and up): highlight a region, write the new lyrics or a
-prompt, audition two versions, confirm. The new whole song is tagged separately,
-so nothing is lost.
+**Replace Section** (Pro and up): highlight a region of **10–30 seconds** —
+not a single word — write the new lyrics or a prompt, audition two versions,
+confirm. The new whole song is tagged separately, so nothing is lost.
 
 **Remaster** (Create menu): subtle variations. Variation strength **Subtle**
 cleans the mix or pronunciation; **Normal** keeps duration and style; **High**
@@ -77,15 +79,17 @@ composition.
   effects, automation, MIDI. Studio downloads are exempt from the download
   allowance. It is not needed to write or validate a lyric.
 - **Suno MCP (beta)** connects Suno to Claude, ChatGPT, Claude Code and other MCP
-  clients. It creates from the same Style + Lyrics fields and uses your credits;
-  keep the validated text as the source of truth and do not let the client
-  improvise the fields.
+  clients. It creates songs from a chat and can cover, extend or remix; it uses
+  your credits. Keep the validated text as the source of truth and do not let
+  the client improvise the fields.
 
 ## 5. Pronunciation and performance copy
 
-Write standard spelling first. When a word is consistently wrong:
+Pronunciation can differ between takes: the same word is right in one generation
+and wrong in the next. Judge across at least two generations before changing
+text. Write standard spelling first; when a word is consistently wrong:
 
-1. **Respell one word**, not the line: `schoen` for `schön`, `lyke` for `live`.
+1. **Respell one word**, not the line. Standard spelling first, always.
 2. **Hyphenate syllables** only in the performance copy: `ev-er-y`.
 3. **Keep a clean reader copy** beside it. The performance copy goes to Suno;
    the user reads the clean one.
@@ -95,8 +99,12 @@ one-word fixes are covered in `craft.md` §8.
 
 **German under Suno** — reported practice, not guarantees:
 
-- **Keep umlauts and ß.** `schön`, `Straße`. `schoen` / `Strasse` is a one-word
-  repair, never house style.
+- **Keep umlauts and ß.** `schön`, `Straße`. Transliteration (`schoen`,
+  `Strasse`) is a last-resort repair for one failing word, never house style; it
+  invites English vowels back. Do not fake umlauts with macrons or swap scripts
+  (`ā ō ū`, Cyrillic) — it shifts the whole voice.
+- **Keep section tags in English.** `[Strophe]`, `[Refrain]` are reported to be
+  sung as words, and English tags also help hold the German accent.
 - **Write full German.** Mixed German/English lines tend to flip the accent to
   English mid-song. If the song is bilingual by design, tag the sections
   (`[Verse – DE]`, `[Chorus – EN]`) and expect more takes.
@@ -109,9 +117,9 @@ one-word fixes are covered in `craft.md` §8.
   `Di-Dschei` for DJ.
 - **One spelling everywhere.** Respell a word the same way in every repeat, or
   the second chorus will sound different from the first.
-- **Fix the word, not the song.** If one line slips, use Replace Section (Pro and
-  up). Changing the text shown on an existing song does not re-sing it; Edit
-  Lyrics or Replace Section does.
+- **Fix the phrase, not the song.** If a phrase slips, Edit Lyrics re-sings it
+  as two new versions (10 credits); Replace Section needs a 10–30 s region.
+  Changing the text shown on an existing song does not re-sing it.
 - **`english accent` in Exclude** is reported to help on German songs; treat it
   as a nudge, not a switch.
 
@@ -136,6 +144,8 @@ have two pronunciations. If the wrong one is sung, respell that word only:
 | Mix muddy | Remove instruments, drop "wall of sound", simplify the low end |
 | Weak hook | Rewrite the chorus; no slider fixes a weak line |
 | Lyrics ignored | Check for stray capitals or lyric-like text in Style |
+| German tags are sung | Use English tags: `[Strophe]`, `[Refrain]` are read as words |
+| One German word is wrong | Check two takes first; respell that word, then Edit Lyrics or a 10–30 s Replace Section |
 
 ## 7. Render packages for someone else's account
 

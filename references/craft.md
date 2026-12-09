@@ -134,13 +134,17 @@ backwards from the rhyme.
 change: the performance copy is what goes in the lyrics field, the reader copy is
 clean text for the user. They should differ only in words that actually fail.
 
-- **Respell one word, not the line.** `schoen` for `schön`; `ree-lax` only if the
-  model splits it wrong. Standard spelling first, always.
+- **Respell one word, not the line.** `lyke` for the adjective `live`,
+  `ree-lax` only if the model splits it wrong. Standard spelling first, always.
+- **Do not transliterate umlauts as house style.** `schoen` for `schön` and
+  `Strasse` for `Straße` invite English vowels back; keep the standard form and
+  use transliteration only as a one-word repair when the model fails.
 - **Numbers as words when they are sung.** `twenty-five`, not `25`; digits are
   read inconsistently (as a list, a date, or skipped).
 - **Space or hyphenate acronyms** so they are spelled: `F B I`, `U-S-A`.
-- **Hyphens force syllables** (`ev-er-y`) — last resort, performance copy only;
-  they look wrong to a reader.
+- **Hyphens force syllables** (`ev-er-y`, `Sonnen-unter-gang`) — last resort,
+  performance copy only; they look wrong to a reader. If the hyphen does not fix
+  a German compound, the line is too full: shorten it.
 - Read the performance copy aloud once. If you stumble, the singer will.
 
 ## 6. German: stress, compounds, cadence
