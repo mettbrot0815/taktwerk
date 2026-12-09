@@ -25,6 +25,16 @@ project: bands and projects consume it, they do not own it.
   a fixture check.
 - Examples are complete, original, and validated by the checker.
 
+## Tooling
+
+- `pre-commit install` once per clone. Hooks: trailing whitespace, EOF, YAML,
+  large files, merge markers, line endings, ruff, ruff-format, gitleaks.
+- Python lint/format config lives in `pyproject.toml` (py39, 100 cols).
+- Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
+  allowlist entry to silence a finding; remove the secret and rotate it.
+- CI (`.github/workflows/validate.yml`) runs the same checks plus the skill
+  validator, the checker's self-test and both examples. No skipped steps.
+
 ## Update protocol — run on every change
 
 1. Make the edit.
@@ -35,6 +45,7 @@ project: bands and projects consume it, they do not own it.
 5. Verify:
 
    ```sh
+   pre-commit run --all-files
    python scripts/check_song.py --self-test
    python scripts/validate_skill.py .
    python scripts/check_song.py examples/example-de.txt examples/example-en.txt

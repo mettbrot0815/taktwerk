@@ -25,3 +25,6 @@ First private beta.
   Skills spec.
 - `examples/`: one German street-punk song, one English indie-folk song.
 - CI and a beta feedback issue template.
+- Repo hygiene: ruff (config in `pyproject.toml`), pre-commit (ruff, gitleaks,
+  whitespace, YAML, line endings), `.gitattributes`, `.editorconfig`,
+  full-history secret scan in CI, Dependabot for actions.

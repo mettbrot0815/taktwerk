@@ -32,7 +32,7 @@ def frontmatter(text: str) -> tuple[dict, str]:
         elif ":" in line:
             key, _, value = line.partition(":")
             data[key.strip()] = value.strip()
-    return data, text[end + 4:]
+    return data, text[end + 4 :]
 
 
 def main(argv: list[str]) -> int:

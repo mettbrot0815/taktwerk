@@ -1,0 +1,5 @@
+# Secret scanning. Run with: gitleaks detect --source . --redact
+# Pre-commit runs it on staged changes; CI scans the full history.
+
+[extend]
+useDefault = true

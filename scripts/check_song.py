@@ -20,26 +20,83 @@ V6 = {"title": 80, "style": 1000, "exclude": 1000, "lyrics": 5000}
 LEGACY = {"title": 80, "style": 200, "exclude": 200, "lyrics": 3000}
 
 SECTIONS = {
-    "intro", "verse", "pre-chorus", "chorus", "post-chorus", "hook", "bridge",
-    "break", "breakdown", "build", "drop", "interlude", "instrumental",
-    "final chorus", "outro", "end", "guitar solo", "solo", "rap", "spoken",
+    "intro",
+    "verse",
+    "pre-chorus",
+    "chorus",
+    "post-chorus",
+    "hook",
+    "bridge",
+    "break",
+    "breakdown",
+    "build",
+    "drop",
+    "interlude",
+    "instrumental",
+    "final chorus",
+    "outro",
+    "end",
+    "guitar solo",
+    "solo",
+    "rap",
+    "spoken",
 }
 
 DE_FILLER = ("irgendwie", "eigentlich", "vielleicht", "wirklich", "ganz")
 EN_FILLER = ("really", "somehow", "very", "truly")
 SLOP = (
-    "in der heutigen", "es ist wichtig zu beachten", "spielt eine wichtige rolle",
-    "nicht nur", "sondern auch", "im herzen von", "atemberaubend",
-    "das brennende herz", "die seele schreit", "regen wie tränen",
-    "für immer", "gegen den strom", "aus der asche", "mehr als nur",
-    "in a world where", "shattered soul", "endless night", "fading memories",
-    "drowning in", "ghosts of you", "fire within", "neon", "echoes",
+    "in der heutigen",
+    "es ist wichtig zu beachten",
+    "spielt eine wichtige rolle",
+    "nicht nur",
+    "sondern auch",
+    "im herzen von",
+    "atemberaubend",
+    "das brennende herz",
+    "die seele schreit",
+    "regen wie tränen",
+    "für immer",
+    "gegen den strom",
+    "aus der asche",
+    "mehr als nur",
+    "in a world where",
+    "shattered soul",
+    "endless night",
+    "fading memories",
+    "drowning in",
+    "ghosts of you",
+    "fire within",
+    "neon",
+    "echoes",
 )
 ABSTRACT = {
-    "liebe", "schmerz", "freiheit", "ewigkeit", "schicksal", "seele", "traum",
-    "träume", "hoffnung", "angst", "wahrheit", "zeit", "leben", "tod",
-    "love", "pain", "soul", "freedom", "destiny", "dream", "hope", "fear",
-    "truth", "eternity", "time", "life", "death",
+    "liebe",
+    "schmerz",
+    "freiheit",
+    "ewigkeit",
+    "schicksal",
+    "seele",
+    "traum",
+    "träume",
+    "hoffnung",
+    "angst",
+    "wahrheit",
+    "zeit",
+    "leben",
+    "tod",
+    "love",
+    "pain",
+    "soul",
+    "freedom",
+    "destiny",
+    "dream",
+    "hope",
+    "fear",
+    "truth",
+    "eternity",
+    "time",
+    "life",
+    "death",
 }
 
 NUM_WORDS = re.compile(
@@ -73,8 +130,12 @@ def parse(text: str) -> dict:
         else:
             started = True
             body.append(line)
-    return {"title": title, "style": style, "exclude": exclude,
-            "lyrics": "\n".join(body).strip()}
+    return {
+        "title": title,
+        "style": style,
+        "exclude": exclude,
+        "lyrics": "\n".join(body).strip(),
+    }
 
 
 def sections(lyrics: str) -> list[tuple[str, list[str]]]:
@@ -117,7 +178,7 @@ def rhyme_key(line: str) -> str:
         return ""
     word = words[-1].lower().translate(str.maketrans("äöü", "aou"))
     groups = list(VOWELS.finditer(word))
-    return word[groups[-1].start():] if groups else word
+    return word[groups[-1].start() :] if groups else word
 
 
 def scheme(lines: list[str]) -> str:
@@ -158,8 +219,12 @@ def check(path: Path, limits: dict) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     song = parse(path.read_text(encoding="utf-8-sig"))
-    title, style, exclude, lyrics = (song["title"], song["style"],
-                                     song["exclude"], song["lyrics"])
+    title, style, exclude, lyrics = (
+        song["title"],
+        song["style"],
+        song["exclude"],
+        song["lyrics"],
+    )
 
     if not title:
         errors.append("missing TITLE:")
@@ -189,7 +254,9 @@ def check(path: Path, limits: dict) -> tuple[list[str], list[str]]:
 
     secs = sections(lyrics)
     names = [base_section(n) for n, _ in secs]
-    unknown = sorted({n for n in names if n and n not in SECTIONS and n.split(" ")[0] not in SECTIONS})
+    unknown = sorted(
+        {n for n in names if n and n not in SECTIONS and n.split(" ")[0] not in SECTIONS}
+    )
     if unknown:
         warnings.append("unknown section tags: " + ", ".join(f"[{u}]" for u in unknown))
     if not any(n.startswith("verse") for n in names):
@@ -204,7 +271,7 @@ def check(path: Path, limits: dict) -> tuple[list[str], list[str]]:
         warnings.append("no [End]; the model may add a fade or a bonus chorus")
 
     def norm(lines):
-        return [l.strip().lower() for l in lines if l.strip() and not l.startswith("(")]
+        return [line.strip().lower() for line in lines if line.strip() and not line.startswith("(")]
 
     if len(choruses) > 1:
         first = norm(choruses[0])
@@ -212,9 +279,14 @@ def check(path: Path, limits: dict) -> tuple[list[str], list[str]]:
             diff = sum(1 for a, b in zip(first, norm(other)) if a != b)
             diff += abs(len(first) - len(norm(other)))
             if diff > 1:
-                warnings.append(f"chorus {i} differs from chorus 1 by {diff} lines; keep it verbatim to lock the melody")
+                warnings.append(
+                    f"chorus {i} differs from chorus 1 by {diff} lines; "
+                    "keep it verbatim to lock the melody"
+                )
     if finals and choruses and norm(finals[0]) == norm(choruses[0]):
-        warnings.append("[Final Chorus] is identical to the first chorus; change one line so it pays")
+        warnings.append(
+            "[Final Chorus] is identical to the first chorus; change one line so it pays"
+        )
 
     longs, odd = [], []
     for name, lines in secs:
@@ -233,7 +305,9 @@ def check(path: Path, limits: dict) -> tuple[list[str], list[str]]:
     nums = number_tokens(lyrics.splitlines())
     if len(nums) > 2:
         lines = number_lines(lyrics.splitlines())
-        warnings.append(f"{len(nums)} different numbers ({', '.join(sorted(nums))}); keep one, on the punchline")
+        warnings.append(
+            f"{len(nums)} different numbers ({', '.join(sorted(nums))}); keep one, on the punchline"
+        )
         for line in lines[:4]:
             warnings.append("  number: " + line)
 
@@ -256,16 +330,20 @@ def report(path: Path, limits: dict) -> int:
     song = parse(path.read_text(encoding="utf-8-sig"))
     lyrics = song["lyrics"]
     secs = sections(lyrics)
-    body = [l for _, lines in secs for l in lines if l and not l.startswith(("(", "["))]
-    counts = [syllables(l) for l in body]
+    body = [line for _, lines in secs for line in lines if line and not line.startswith(("(", "["))]
+    counts = [syllables(line) for line in body]
     print(f"{path}: {song['title'] or path.stem}")
-    print(f"  style {len(song['style'])} | exclude {len(song['exclude'])} | "
-          f"lyrics {len(lyrics)} | sections {len(secs)} | lines {len(body)}")
+    print(
+        f"  style {len(song['style'])} | exclude {len(song['exclude'])} | "
+        f"lyrics {len(lyrics)} | sections {len(secs)} | lines {len(body)}"
+    )
     if counts:
-        print(f"  syllables avg {sum(counts)/len(counts):.1f} "
-          f"max {max(counts)} | number tokens {len(number_tokens(lyrics.splitlines()))}")
+        print(
+            f"  syllables avg {sum(counts) / len(counts):.1f} "
+            f"max {max(counts)} | number tokens {len(number_tokens(lyrics.splitlines()))}"
+        )
     for name, lines in secs:
-        text = [l for l in lines if l and not l.startswith(("(", "["))]
+        text = [line for line in lines if line and not line.startswith(("(", "["))]
         if text:
             print(f"  {name or '(untagged)'}: {scheme(text)}")
     for e in errors:
@@ -290,9 +368,12 @@ def self_test() -> int:
         "[Chorus]\nWe go down to the river\nWe go down to the river\n\n"
         "[End]\n"
     )
-    bad = "\n".join(("STYLE:" if l.startswith("STYLE:") else l) for l in good.splitlines())
-    bad = "\n".join(l for l in bad.splitlines() if "[Chorus]" not in l and "river" not in l)
+    bad = "\n".join(("STYLE:" if line.startswith("STYLE:") else line) for line in good.splitlines())
+    bad = "\n".join(
+        line for line in bad.splitlines() if "[Chorus]" not in line and "river" not in line
+    )
     import tempfile
+
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / "good.txt"
         p.write_text(good, encoding="utf-8")
