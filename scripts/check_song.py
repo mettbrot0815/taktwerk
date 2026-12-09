@@ -3,7 +3,11 @@
 
 Usage:
   python check_song.py song.txt [more.txt ...]
+  python check_song.py --lyrics-only draft.txt
   python check_song.py --self-test
+
+--lyrics-only reviews a pasted lyric without requiring TITLE, STYLE or EXCLUDE;
+missing sections become warnings instead of errors.
 
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = bad usage.
 Stdlib only; Python 3.9+.
@@ -224,7 +228,7 @@ def number_tokens(lines: list[str]) -> set[str]:
     return tokens
 
 
-def check(path: Path) -> tuple[list[str], list[str]]:
+def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     limits = V6
@@ -236,21 +240,23 @@ def check(path: Path) -> tuple[list[str], list[str]]:
         song["lyrics"],
     )
 
-    if not title:
-        errors.append("missing TITLE:")
-    if not style:
-        errors.append("missing STYLE:")
+    if not lyrics_only:
+        if not title:
+            errors.append("missing TITLE:")
+        if not style:
+            errors.append("missing STYLE:")
     if not lyrics:
         errors.append("no lyrics")
 
     if len(title) > limits["title"]:
         errors.append(f"title {len(title)} chars > {limits['title']}")
-    if len(style) > limits["style"]:
-        errors.append(f"style {len(style)} chars > {limits['style']}")
-    elif len(style) < 120:
-        warnings.append(f"style only {len(style)} chars; 120-300 steers better")
-    elif len(style) > 400:
-        warnings.append(f"style {len(style)} chars; over 400 usually dilutes")
+    if style:
+        if len(style) > limits["style"]:
+            errors.append(f"style {len(style)} chars > {limits['style']}")
+        elif len(style) < 120:
+            warnings.append(f"style only {len(style)} chars; 120-300 steers better")
+        elif len(style) > 400:
+            warnings.append(f"style {len(style)} chars; over 400 usually dilutes")
     for phrase in sorted({m.group(0).lower() for m in NEGATION.finditer(style)} - {"no wave"}):
         warnings.append(f"negation in STYLE: {phrase!r}; put it in EXCLUDE")
     if len(exclude) > limits["exclude"]:
@@ -287,12 +293,13 @@ def check(path: Path) -> tuple[list[str], list[str]]:
     )
     if unknown:
         warnings.append("unknown section tags: " + ", ".join(f"[{u}]" for u in unknown))
+    missing = errors if not lyrics_only else warnings
     if not any(n.startswith("verse") for n in names):
-        errors.append("no [Verse] section")
+        missing.append("no [Verse] section")
     choruses = [lines for n, lines in secs if base_section(n) == "chorus"]
     finals = [lines for n, lines in secs if base_section(n) == "final chorus"]
     if not choruses:
-        errors.append("no [Chorus] section")
+        missing.append("no [Chorus] section")
     elif len(choruses) < 2:
         warnings.append("only one [Chorus]; a song usually needs a repeat")
     if not any(n == "end" for n in names):
@@ -365,14 +372,15 @@ def check(path: Path) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def report(path: Path) -> int:
-    errors, warnings = check(path)
+def report(path: Path, lyrics_only: bool = False) -> int:
+    errors, warnings = check(path, lyrics_only)
     song = parse(path.read_text(encoding="utf-8-sig"))
     lyrics = song["lyrics"]
     secs = sections(lyrics)
     body = [line for _, lines in secs for line in lines if line and not line.startswith(("(", "["))]
     counts = [syllables(line) for line in body]
-    print(f"{path}: {song['title'] or path.stem}")
+    suffix = " [lyrics only]" if lyrics_only else ""
+    print(f"{path}: {song['title'] or path.stem}{suffix}")
     print(
         f"  style {len(song['style'])} | exclude {len(song['exclude'])} | "
         f"lyrics {len(lyrics)} | sections {len(secs)} | lines {len(body)}"
@@ -455,6 +463,23 @@ def self_test() -> int:
         assert any(
             "used 2 times" in w for w in warns_for(good.replace("[Verse 2]", "[Verse 1]", 1))
         )
+
+        bare = (
+            "[Verse 1]\nThe door is open and the room is cold\n"
+            "A chair still holds your coat\n\n"
+            "[Chorus]\nWe go down to the river\nWe go down to the river\n\n"
+            "[End]\n"
+        )
+        p.write_text(bare, encoding="utf-8")
+        errors, _ = check(p, lyrics_only=True)
+        assert not errors, errors
+        errors, _ = check(p)
+        assert any("TITLE" in e for e in errors), errors
+        unchecked = Path(tmp) / "bare.txt"
+        unchecked.write_text("just one line with no tags\n", encoding="utf-8")
+        errors, warnings = check(unchecked, lyrics_only=True)
+        assert not errors, errors
+        assert any("Verse" in w for w in warnings), warnings
     assert syllables("We go down to the river") == 7
     assert rhyme_key("river") == rhyme_key("river")
     assert rhyme_key("coat") != rhyme_key("cold")
@@ -466,9 +491,13 @@ def main(argv: list[str]) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     paths = []
+    lyrics_only = False
     for arg in argv:
         if arg == "--self-test":
             return self_test()
+        if arg in ("--lyrics-only", "-l"):
+            lyrics_only = True
+            continue
         paths.append(arg)
     if not paths:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
@@ -477,7 +506,7 @@ def main(argv: list[str]) -> int:
     if missing:
         print("not found: " + ", ".join(missing), file=sys.stderr)
         return 2
-    return max(report(Path(p)) for p in paths)
+    return max(report(Path(p), lyrics_only) for p in paths)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,15 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.2.0 — 2026-12-09
+
+- `check_song.py --lyrics-only` (or `-l`): reviews a pasted lyric without
+  requiring `TITLE`, `STYLE` or `EXCLUDE`. Missing verse and chorus become
+  warnings instead of errors; normal mode is unchanged.
+- Self-test covers a bare draft, the same draft failing in normal mode, and a
+  tagless fragment.
+- `SKILL.md` and `README.md` document the review flag.
+
 ## 4.1.3 — 2026-12-09
 
 - Fixed a reversed example: `ÜBERsetzen` is ferry across, `überSÉTZen` is

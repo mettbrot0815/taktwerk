@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.9+ for scripts/check_song.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.1.3"
+  version: "4.2.0"
 ---
 
 # Songwriting
@@ -141,13 +141,16 @@ translate it again.
 ```sh
 python scripts/check_song.py song.txt
 python scripts/check_song.py lyrics/*.txt
+python scripts/check_song.py --lyrics-only draft.txt
 python scripts/check_song.py --self-test
 ```
 
 It checks limits, structure, chorus consistency, line length, number density,
 filler and slop, negations in Style, repeat shorthand and overlong section cues,
 stage directions sung inside parentheses, and prints the rhyme scheme per
-section. Exit 1 = real error; warnings are judgement calls.
+section. `--lyrics-only` reviews a pasted draft without requiring `TITLE`,
+`STYLE` or `EXCLUDE`; missing sections become warnings. Exit 1 = real error;
+warnings are judgement calls.
 
 ## Working inside someone else's project
 
