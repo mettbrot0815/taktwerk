@@ -45,6 +45,7 @@ SECTIONS = {
 
 DE_FILLER = ("irgendwie", "eigentlich", "vielleicht", "wirklich", "ganz")
 EN_FILLER = ("really", "somehow", "very", "truly")
+DE_TAGS = {"strophe", "refrain", "brücke", "bruecke"}
 SLOP = (
     "in der heutigen",
     "es ist wichtig zu beachten",
@@ -349,6 +350,10 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
             and not SHORTHAND.search(n)
         }
     )
+    for name in sorted(unknown):
+        if name.split(" ")[0] in DE_TAGS:
+            warnings.append(f"German section tag [{name}] is often sung; use the English tag")
+    unknown = [name for name in unknown if name.split(" ")[0] not in DE_TAGS]
     if unknown:
         warnings.append("unknown section tags: " + ", ".join(f"[{u}]" for u in unknown))
     missing = errors if not lyrics_only else warnings
@@ -582,6 +587,10 @@ def self_test() -> int:
         )
         assert any(
             "used 2 times" in w for w in warns_for(good.replace("[Verse 2]", "[Verse 1]", 1))
+        )
+        assert any(
+            "German section tag" in w
+            for w in warns_for(good.replace("[End]", "[Strophe]\nEin letztes Wort\n\n[End]"))
         )
 
         bare = (

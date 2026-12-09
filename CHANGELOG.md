@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.9.1 - 2026-12-09
+
+- `check_song.py`: German section tags (`[Strophe]`, `[Refrain]`, `[Brücke]`)
+  get a targeted warning with the replacement tag instead of the generic unknown
+  tag. They are reported to be sung as words. Self-test covers it.
+
 ## 4.9.0 - 2026-12-09
 
 - `check_song.py` warns when a German lyric's STYLE never names the language, or

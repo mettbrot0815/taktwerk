@@ -34,8 +34,8 @@ It is not a prompt-collection. It is a method plus a checker:
   shorthand, overlong section cues and directions sung inside parentheses, and
   prints the rhyme scheme. It also reports title mentions, the hook, chorus
   shape and section order. For German it warns on transliterated umlauts, mixed
-  German/English lines, a STYLE that never says `German vocals`, `du`/`Sie`
-  mixing, calques and years as digits.
+  German/English lines, a STYLE that never says `German vocals`, German section
+  tags, `du`/`Sie` mixing, calques and years as digits.
   `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`.
 - **Take judging** — a fixed listening order, one change per generation, and a
   take log, so a session ends with a keeper instead of forty maybes.
