@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.9.6 - 2026-12-09
+
+- "Improve" still defaults to L1, but a draft with no concrete image to polish
+  may start at L2 when the reason is stated. This matches the T2 eval and the
+  diagnosis order in `references/review.md`; the old wording forbade it.
+
 ## 4.9.5 - 2026-12-09
 
 - The checker now treats `[Strophe]`, `[Refrain]` and `[Brücke]` as valid

@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.9.5"
+  version: "4.9.6"
 ---
 
 # Songwriting
@@ -125,9 +125,10 @@ pick a level and say it in one line before you start:
 | **L2** | rewrite of specified sections | the frame, the best lines, the hook |
 | **L3** | new lyric from the same brief | only the concept |
 
-Default for "improve these lyrics" is L1. Never silently jump to L3. If a
-translated-sounding line is the problem, rewrite it natively at L1/L2 — do not
-translate it again.
+Default for "improve these lyrics" is L1. If the draft has nothing concrete to
+polish — four lines that only name feelings — say why and start at L2. Never
+silently jump to L3. If a translated-sounding line is the problem, rewrite it
+natively at L1/L2 — do not translate it again.
 
 ## References
 
