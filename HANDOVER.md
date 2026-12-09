@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.5.2, private beta
+- Version: 4.6.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -38,8 +38,9 @@ do not own it.
   cards, BPM map, exclude strategy, adaptation procedure.
 - `references/suno.md`: v6 models and plans, Simple vs Custom, field limits,
   sliders, directed section headers, bracket/parenthesis rules, Exclude.
-- `references/suno-workflows.md`: generate/judge loop, repair without rerolling,
-  Voice/Persona/Studio, troubleshooting, render packages, plans and rights.
+- `references/suno-workflows.md`: generate/judge loop, listening order, A/B
+  rules and take log, repair without rerolling, Voices/Studio, troubleshooting,
+  render packages, plans and rights.
 - `references/sources.md`: evidence register, official vs reported vs data.
 - `scripts/check_song.py`: stdlib validator with `--self-test` (limits,
   structure, chorus consistency, line length, number density, filler/slop,

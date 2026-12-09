@@ -198,6 +198,10 @@ a translated prompt read by a learner, and no amount of imagery fixes it.
   in Style (`Bavarian folk`, `Berlin punk`). Respelling every word into dialect
   reads as a costume.
 
+- **Verbs, not noun stacks.** Nominalstil is the written-German tell: `wegen der
+  Schließung des Betriebs` → `weil der Betrieb zugemacht hat`. One verb beats
+  three nouns, and it gives the singer something to stress.
+
 **Cadence** — how the line ends:
 
 | Ending | Shape | Use |

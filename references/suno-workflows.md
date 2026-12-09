@@ -30,6 +30,47 @@ official facts were checked on 2026-12-09 and are marked where they matter.
 4. **Stop generating when the takes agree.** If most takes miss the same way,
    the prompt is the problem. If one is close, the prompt is fine.
 
+### Listen in this order
+
+One pass per take, same order every time:
+
+1. **Hook.** Can you sing the chorus after one listen? If not, stop: a better
+   mix will not save it.
+2. **Vocal.** Does the lead sound like a person, and is the accent right?
+3. **Pronunciation.** Names, numbers, umlauts, English words inside German.
+4. **Arrangement.** Does the section arc match the headers you wrote?
+5. **Emotional effect.** Does it land without reading the lyric?
+
+First listen at low volume for the hook; second on headphones for pronunciation
+and mix. That is the order ears actually work in.
+
+### A/B without fooling yourself
+
+- **Change one thing per generation.** Two changes and the take proves nothing
+  about either.
+- **Compare the same section**, not two whole songs, when the difference is
+  local.
+- **Write your verdict before reading the other take's notes.** Otherwise you
+  hear the description, not the audio.
+- **Newer is not better, and spent credits are not a reason.** Sunk cost is not
+  a listening criterion.
+- **Keep one take per generation at most.** "I'll decide later" is how a folder
+  of forty takes becomes a session that never ships.
+
+### Take log
+
+Keep it next to the lyric: one row per take, five words per reason.
+
+| Take | Model / mode | One change | Hook | Vocal / accent | Pronunciation | Arrangement | Keep |
+|---|---|---|---|---|---|---|---|
+| A1 | v6, Custom | first pass | sticks | close, German holds | clean | chorus lifts | yes |
+| A2 | v6, Custom | same prompt | weak | thin | clean | chorus flat | no |
+| B1 | v6, Custom | gang vocals in chorus | sticks harder | strong | clean | chorus lifts | yes |
+
+Words, not scores: a word survives the next session, a number invites a
+comparison that was never measured. The column that matters is "one change" —
+if it is empty, the generation taught you nothing.
+
 ## 3. Fix without rerolling
 
 **Edit Lyrics** (web, Dec 2026): the dedicated path for changing words. It

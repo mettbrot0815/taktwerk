@@ -2,6 +2,14 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.6.0 — 2026-12-09
+
+- `suno-workflows.md`: a fixed listening order, A/B rules that keep one variable,
+  and a take log with words instead of scores. Judging takes is now a procedure,
+  not a feeling.
+- `craft.md`: Nominalstil added to the German traps — verbs, not noun stacks.
+- README and HANDOVER describe the take-judging loop.
+
 ## 4.5.2 — 2026-12-09
 
 - Fix the validator false positive: `Sinn machen` is colloquial and `Ich bin

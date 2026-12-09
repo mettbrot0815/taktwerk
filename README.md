@@ -36,6 +36,8 @@ It is not a prompt-collection. It is a method plus a checker:
   shape and section order. For German it warns on transliterated umlauts, mixed
   German/English lines, `du`/`Sie` mixing, calques and years as digits.
   `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`.
+- **Take judging** — a fixed listening order, one change per generation, and a
+  take log, so a session ends with a keeper instead of forty maybes.
 - **Render packages** — a `jobs.json` schema and a runbook for handing work to
   someone else's Suno account without burning their credits.
 - **Direct handoff** — the same fields can go to Suno MCP (beta) when your agent

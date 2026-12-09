@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.5.2"
+  version: "4.6.0"
 ---
 
 # Songwriting
@@ -132,8 +132,9 @@ translate it again.
   genre cards with tempo, instruments, vocals, mix and excludes.
 - `references/suno.md` — v6 models and plans, Simple vs Custom, field limits,
   sliders, section tags and cues, parentheses, Exclude.
-- `references/suno-workflows.md` — generate and judge, repair without rerolling,
-  Voice/Persona/Studio, troubleshooting, render packages, rights.
+- `references/suno-workflows.md` — generate and judge, listening order and take
+  log, repair without rerolling, Voices/Studio, troubleshooting, render packages,
+  rights.
 - `references/sources.md` — every number, its source, and its confidence.
 - `examples/` — one German and one English song in the exact input format.
 
