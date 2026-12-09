@@ -75,9 +75,9 @@ German:
 + Ich hab oft an dich gedacht
   (filler; the line scans without it)
 
-- Das macht Sinn, ich bleib noch hier
-+ Das ergibt Sinn, ich bleib noch hier
-  (calque; native verb)
+- Das ist, warum ich noch hier bleib
++ Deshalb bleib ich noch hier
+  (calque; German wants the adverb, not "Das ist, warum")
 ```
 
 English:
@@ -180,8 +180,16 @@ singable and in character may be the best line in the song.
 
 - **Transliterated umlauts as house style.** Restore `schön`, `Straße`, `für`.
   Keep transliteration only as a one-word performance repair.
-- **Calques.** `Das macht Sinn`, `Ich bin heiß`, `bekommen` for `become`,
-  `Handy` for `handy`. Rewrite the phrase, not the whole verse.
+- **Calques.** `Das ist, warum ich hier bin` → `Deshalb bin ich hier`;
+  `Ich bin gut` as an answer to "how are you" → `Mir geht es gut`. Rewrite the
+  phrase, not the whole verse.
+- **False friends.** `bekommen` is receive, not become (`werden`); `Handy` is a
+  mobile phone, not handy (`praktisch`); `Ich bin heiß` means sexually aroused
+  or enthusiastic, not warm (`Mir ist heiß`). Check the meaning before you fix
+  the grammar.
+- **`Sinn machen`.** Colloquial, not wrong; `Sinn ergeben` or `sinnvoll sein` is
+  the written form. Its Anglicism status is disputed, so do not mark it as an
+  error in dialogue.
 - **English word order.** The verb does not wait at the end unless the clause is
   subordinate. If it is there for the rhyme, rewrite the line.
 - **`du`/`Sie` mixing.** Pick one register unless the switch is a deliberate

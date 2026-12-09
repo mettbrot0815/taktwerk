@@ -104,6 +104,16 @@ it as proof.
 - German AI slop patterns — iplaw.lol, https://www.iplaw.lol/ki-floskeln/ ; Korrektureule, https://www.korrektureule.de/ki-texte-erkennen/
 - Stock "specific" details as the newer AI tell — Suno Songsmith `anti-ai-cliches.md`, MIT, https://github.com/RealBombi/suno-songsmith
 - Performance copy vs reader copy, numbers as words, spaced acronyms — suno-song-craft, https://github.com/wpowen/suno-song-craft ; skill-suno-premium, https://github.com/cassiomc1/skill-suno-premium (practice, not tested)
+- German false friends: `bekommen` = receive, `Handy` = mobile phone, `heiß` =
+  sexually aroused or enthusiastic — Duden entries,
+  https://www.duden.de/rechtschreibung/bekommen ;
+  https://www.duden.de/rechtschreibung/Handy ;
+  https://www.duden.de/rechtschreibung/heisz . Verified.
+- `Sinn machen` is colloquial, not wrong; `Sinn ergeben` / `sinnvoll sein` is
+  the written form; the Anglicism claim is disputed — Duden via Annika Lamer,
+  https://www.annika-lamer.de/lehnubersetzungen-anglizismen-im-deutschen-gewand/ ;
+  NZZ, https://www.nzz.ch/international/sinn-und-unsinn-ld.1292586 . Duden
+  label reported by Lamer; origin disputed.
 
 ## Format — Agent Skills
 

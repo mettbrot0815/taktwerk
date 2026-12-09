@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.5.1 — 2026-12-09
+
+- Correct the German review traps: `Sinn machen` is colloquial, not a calque;
+  `bekommen`, `Handy` and `heiß` are false friends; the L1 example now uses a
+  real calque. Sources added.
+
 ## 4.5.0 — 2026-12-09
 
 - New `references/review.md`: the diagnosis order, L0–L3 worked examples in
