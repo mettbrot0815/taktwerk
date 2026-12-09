@@ -2,6 +2,15 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.4.0 — 2026-12-09
+
+- German checks in `check_song.py`, warnings only and only when German is the
+  dominant lyric language: transliterated umlauts (`schoen`, `Strasse`), mixed
+  German/English lines (suppressed when `[DE]`/`[EN]` tags are present),
+  `du`/`Sie` mixing, classic calques, and years written as digits.
+- Self-test covers all five German warnings; both examples stay clean.
+- `SKILL.md` and `README.md` document the new warnings.
+
 ## 4.3.0 — 2026-12-09
 
 - `check_song.py` reports the hook: title mentions, the most repeated line and

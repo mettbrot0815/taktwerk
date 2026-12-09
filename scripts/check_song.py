@@ -123,6 +123,22 @@ DIRECTION = re.compile(
 )
 NEGATION = re.compile(r"\b(?:no|without|avoid|don['’]?t|not)\s+[\w'’-]+", re.I)
 SHORTHAND = re.compile(r"\b(?:x\s?\d+|\d+\s?x|twice|repeat)\b", re.I)
+TRANSLIT = (
+    "schoen",
+    "koennen",
+    "moechte",
+    "fuer",
+    "ueber",
+    "gruen",
+    "waehrend",
+    "moeglich",
+    "strasse",
+    "grosse",
+    "heisst",
+)
+CALQUES = ("macht sinn", "ich bin heiß", "ich bin heiss", "bekomme müde")
+EN_STOP = {"the", "you", "and", "i", "we", "my", "your", "is", "are", "to", "of", "was"}
+DE_STOP = {"ich", "du", "wir", "und", "nicht", "der", "die", "das", "ein", "eine", "mit", "für"}
 
 
 def parse(text: str) -> dict:
@@ -203,6 +219,17 @@ def title_hits(title: str, secs: list[tuple[str, list[str]]]) -> int:
     if not target:
         return 0
     return sum(norm_line(line).count(target) for line in body_lines(secs))
+
+
+def language_mix(secs: list[tuple[str, list[str]]]) -> tuple[int, int]:
+    de = en = 0
+    for line in body_lines(secs):
+        words = set(re.findall(r"[a-zäöüß]+", line.lower()))
+        if words & DE_STOP:
+            de += 1
+        elif words & EN_STOP:
+            en += 1
+    return de, en
 
 
 def syllables(line: str) -> int:
@@ -411,6 +438,26 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     if len(abstract) >= 3:
         warnings.append("abstract nouns: " + ", ".join(abstract))
 
+    de_lines, en_lines = language_mix(secs)
+    if de_lines >= 2 and de_lines > en_lines:
+        text = "\n".join(body_lines(secs))
+        if en_lines >= 2 and en_lines * 5 >= de_lines + en_lines:
+            if not re.search(r"\[[^\]]*\b(?:DE|EN)\b[^\]]*\]", lyrics):
+                warnings.append(
+                    f"{en_lines} English lines among {de_lines + en_lines}; "
+                    "mixed lines can flip the accent: tag sections or keep one language"
+                )
+        for word in TRANSLIT:
+            if re.search(rf"\b{word}\b", text, re.I):
+                warnings.append(f"transliterated umlaut: {word!r}; keep the standard spelling")
+        for phrase in CALQUES:
+            if phrase in text.lower():
+                warnings.append(f"calque: {phrase!r}; write the German phrase")
+        if re.search(r"\b(?:du|dich|dir|dein\w*)\b", text, re.I) and re.search(r"\bIhnen\b", text):
+            warnings.append("mixes du and Sie (`Ihnen`); pick one register")
+        for m in re.finditer(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", text):
+            warnings.append(f"year as digits: {m.group(0)}; write it out")
+
     return errors, warnings
 
 
@@ -553,6 +600,29 @@ def self_test() -> int:
             1,
         )
         assert any("outside the chorus" in w for w in warns_for(verse_repeat))
+        german = (
+            "TITLE: Test\n"
+            "STYLE: German vocals, indie rock at 120 BPM, clean guitars, dry drums, "
+            "close male vocal, live band\n"
+            "EXCLUDE: pop\n\n"
+            "[Verse 1]\nIch hab dich gesehen, du warst so schoen\n"
+            "Das macht Sinn, ich ruf dich an\n\n"
+            "[Chorus]\nWir gehen runter zum Fluss\nWir gehen runter zum Fluss\n\n"
+            "[Verse 2]\nIm Jahr 1989 war alles anders\n"
+            "The city never sleeps at night\nWe are young and we are free\n"
+            "Ihnen gehört die Stadt, du weißt es noch\n\n"
+            "[Chorus]\nWir gehen runter zum Fluss\nWir gehen runter zum Fluss\n\n"
+            "[End]\n"
+        )
+        german_warnings = warns_for(german)
+        for expected in (
+            "transliterated umlaut",
+            "calque",
+            "mixes du and Sie",
+            "year as digits",
+            "English lines among",
+        ):
+            assert any(expected in w for w in german_warnings), (expected, german_warnings)
     assert syllables("We go down to the river") == 7
     assert rhyme_key("river") == rhyme_key("river")
     assert rhyme_key("coat") != rhyme_key("cold")

@@ -33,8 +33,9 @@ It is not a prompt-collection. It is a method plus a checker:
   length, number density, filler and slop, flags negations in Style, repeat
   shorthand, overlong section cues and directions sung inside parentheses, and
   prints the rhyme scheme. It also reports title mentions, the hook, chorus
-  shape and section order. `--lyrics-only` reviews a bare draft without
-  `TITLE` / `STYLE` / `EXCLUDE`.
+  shape and section order. For German it warns on transliterated umlauts, mixed
+  German/English lines, `du`/`Sie` mixing, calques and years as digits.
+  `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`.
 - **Render packages** — a `jobs.json` schema and a runbook for handing work to
   someone else's Suno account without burning their credits.
 - **Direct handoff** — the same fields can go to Suno MCP (beta) when your agent

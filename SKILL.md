@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.9+ for scripts/check_song.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 
 # Songwriting
@@ -150,7 +150,9 @@ filler and slop, negations in Style, repeat shorthand and overlong section cues,
 stage directions sung inside parentheses, and prints the rhyme scheme per
 section. It also reports title mentions, the repeated hook, chorus shape, the
 final-chorus delta and section order, and warns when no line repeats or the most
-repeated line sits outside the chorus. `--lyrics-only` reviews a pasted draft
+repeated line sits outside the chorus. For German lyrics it warns on
+transliterated umlauts, mixed German/English lines, `du`/`Sie` mixing, common
+calques and years written as digits. `--lyrics-only` reviews a pasted draft
 without requiring `TITLE`, `STYLE` or `EXCLUDE`; missing sections become
 warnings. Exit 1 = real error; warnings are judgement calls.
 
