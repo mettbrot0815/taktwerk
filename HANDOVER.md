@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.2.0, private beta
+- Version: 5.3.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules

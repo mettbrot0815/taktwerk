@@ -2,6 +2,36 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.3.0 - 2026-12-09
+
+Second research pass integrated into the rap reference. The corrections matter
+more than the additions.
+
+- **`Doppelreim` corrected:** two corresponding syllables, not three. The umbrella
+  is `mehrsilbiger Reim`; `Dreifachreim` is three, `Vierfachreim` four. Writers
+  usually just say *Multis*.
+- **Near rhymes split into four groups:** safe perfect pairs, performance-dependent
+  near rhymes, non-rhymes and homophones. `Tag/Takt` is not a rhyme; `Rat/Rad` is
+  a homophone; `Stadt/Staat` is an imperfect rhyme by quantity. Ten near-rhyme
+  candidates are labelled as needing delivery, not approved.
+- **`-en` is guidance, not a scene rule.** 2 lines normal, 3 fine if the pattern
+  develops, 4 needs complexity, 8 needs a reason. No invented example of a
+  respected deliberate chain.
+- **No universal snare rule.** Boom-bap often aligns stress with the snare; trap is
+  freer; `vor dem Beat` and `hinter dem Beat` are descriptive, not fixed terms.
+- **The five tests** now open the file: say it without the beat, stress, vowel
+  length, cover the rhyme word, syntax. The thesis is explicit: tell when a line
+  looks right and sounds wrong.
+- **Scene:** era guidance, subgenre fingerprints, regions (Berlin/Hamburg/Ruhr
+  first; Vienna/Zurich separate), code-switching with a reason, gangsta vs street,
+  rap vs Schlager hooks, observed vs manufactured imagery, the portrait rule, and
+  the 2026 cliché list.
+- **Calibration tracks:** Kollegah, OG Keemo, Morlockk Dilemma, plus SSIO and a
+  current scene set. Tracks are named as listening references; no technique is
+  claimed to occur in them without analysis.
+- Sources: Kollegah case study (Cambridge), LMU dissertation, tagesschau youth
+  language. Ranges, thresholds and slang currency stay labelled judgement.
+
 ## 5.2.0 - 2026-12-09
 
 German rap gets its own reference — the lead wedge for the beta.
