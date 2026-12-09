@@ -231,6 +231,25 @@ unstressed one, and a line that starts before the first full bar has an
 `Auftakt`. On a pickup, the first stressed syllable still belongs on beat 1; the
 `Auftakt` carries only weak syllables.
 
+**Three accents, not one.** Word stress (`verLIEsen`), sentence focus (`Ich hab
+das NICHT gesagt`) and beat accent (the note the bar lands on) can disagree. A
+line is only singable when at least two of them agree; when all three collide,
+the singer sounds foreign even with perfect grammar.
+
+**Hold the vowel, release the consonant.** German words like `Herbst`, `jetzt`,
+`höchst`, `Angst`, `kämpfst`, `Pflicht`, `sprichst` and `zwölf` are not
+unsingable, but they are poor on a sustained note. Put them on a short note or
+before a breath, never on the held note.
+
+**High notes want open vowels.** `a`, `ä`, `o` and `e` are easier to shape;
+`i`, `ü` and `u` are possible but usually need vowel modification. Do not put a
+closed vowel on the highest note unless the singer can shape it.
+
+**`-en` is a performance choice.** In rap and fast pop the schwa reduces
+(`machen` → `mach'n`); in sustained singing it may return. Write the standard
+form first, then let the performance decide. Never delete the vowel just to force
+a syllable count.
+
 **Performance copy vs reader copy.** Keep two versions when spelling has to
 change: the performance copy is what goes in the lyrics field, the reader copy is
 clean text for the user. They should differ only in words that actually fail.
@@ -313,10 +332,46 @@ a translated prompt read by a learner, and no amount of imagery fixes it.
 - **Dialect is style, not spelling.** Write standard German and name the colour
   in Style (`Bavarian folk`, `Berlin punk`). Respelling every word into dialect
   reads as a costume.
+- **Austrian and Swiss German are not decoration.** Choose one variety and keep
+  it: `Jänner`/`Januar`, `Marille`/`Aprikose`, `Erdäpfel`/`Kartoffel`,
+  `Sackerl`/`Tüte`, `Velo`/`Fahrrad`. Swiss orthography uses `ss` for `ß`, and
+  Swiss German is a group of dialects, not one standard. Do not mix Vienna,
+  Zurich and Berlin in one song to reach a rhyme.
+- **Loanwords keep their local pronunciation.** Decide how the audience says the
+  word before you rhyme it: `Flow/so` works Germanized, `Bit/fit` works,
+  `Bit/Lied` does not. Never switch to an American pronunciation just to rescue a
+  line.
+- **Gender-neutral language sings.** Prefer plural forms, neutral nouns
+  (`Leute`, `Team`, `Menschen`) or a rephrased sentence. Punctuation forms such as
+  `Kolleg*innen` do not sing and break the syllable count; choose a wording that
+  needs neither the star nor an apology.
+- **Calques that survive translation:** `Am Ende des Tages`, `Ich fühle dich`,
+  `Einen Punkt machen`, `Das ist eine Sache`. Each is understandable and each
+  sounds translated. Say what a German speaker would say instead.
 
 - **Verbs, not noun stacks.** Nominalstil is the written-German tell: `wegen der
   Schließung des Betriebs` → `weil der Betrieb zugemacht hat`. One verb beats
   three nouns, and it gives the singer something to stress.
+
+### Registers
+
+German has a register for almost every institution, and each one is a word bank
+the average lyric never opens. Use a register where it creates a believable
+metaphor or a character — not as jargon decoration.
+
+| Register | Words to build with |
+|---|---|
+| Bureaucratic | `Aktenlage`, `Frist`, `Bescheid`, `Antrag`, `Vorgang` |
+| Legal | `Einspruch`, `Urteil`, `Auflage`, `Vertrag`, `Klage` |
+| Medical | `Diagnose`, `Nebenwirkung`, `Befund`, `Narbe`, `Station` |
+| Technical | `Spannung`, `Widerstand`, `Schaltkreis`, `Ventil`, `Druck` |
+| Financial | `Mahnung`, `Sollzins`, `Rücklage`, `Abschlag`, `Konto` |
+| Architectural | `Fundament`, `Fassade`, `Grundriss`, `Decke`, `Fuge` |
+| Scientific | `Messwert`, `Reibung`, `Hypothese`, `Probe`, `Abweichung` |
+
+The test: would this character know the word, and would they use it here? A
+`Frist` in a love song works if the love is being administered. It fails if the
+word is there to sound clever.
 
 **Cadence** — how the line ends:
 

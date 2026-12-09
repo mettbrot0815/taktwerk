@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.3.0, private beta
+- Version: 5.4.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -32,7 +32,8 @@ do not own it.
   workflow, the bar, edit levels, pointers.
 - `references/craft.md`: voice (with the three no-idea moves), three gates,
   structure and bar budget, rhyme (German and English terms), prosody and
-  melody-first, performance vs reader copy, revision protocol.
+  melody-first, phonetics (held notes, vowels, `-en`), German varieties, registers,
+  performance vs reader copy, revision protocol.
 - `references/anti-slop.md`: the six tests (referent, cost, substitution,
   explanation, mouth, symmetry), eleven mechanisms with a test and a repair each,
   the repair ladder with a German worked rewrite, what is *not* slop, the Suno

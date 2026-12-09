@@ -2,6 +2,19 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.4.0 - 2026-12-09
+
+- **`craft.md` prosody:** three accents (word stress, sentence focus, beat
+  accent) must not all collide; hold the vowel and release the consonant;
+  high notes want open vowels; `-en` is a performance choice, not a spelling
+  rule.
+- **`craft.md` German:** Austrian and Swiss vocabulary kept as one consistent
+  variety; loanwords keep their local pronunciation; gender-neutral wording that
+  sings; four calques that survive translation.
+- **Register library:** bureaucratic, legal, medical, technical, financial,
+  architectural and scientific word banks, with the test that the character must
+  know the word and have a reason to use it.
+
 ## 5.3.0 - 2026-12-09
 
 Second research pass integrated into the rap reference. The corrections matter
