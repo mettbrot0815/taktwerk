@@ -193,6 +193,9 @@ it as proof.
 - Rap bar/flow/syllable ranges, the `-en` threshold, punchline distribution and
   the slang ranking in `rap.md` are **editorial judgement**, not measured scene
   standards. The file labels them; do not promote them to facts in `sources.md`.
+- Calibration tracks in `rap.md` are listening references named from current
+  release coverage (2025–2026). Their existence is not evidence that a named
+  technique occurs in them, and no timestamps are invented.
 - Kollegah case study: two-, three-, four- and five-syllable end rhymes,
   doubletime and double-rhyme rapping, analysed as virtuosity — *Popular Music*
   (2019), https://cambridge.org/core/journals/popular-music/article/kollegah-the-boss-a-case-study-of-persona-types-of-capital-and-virtuosity-in-german-gangsta-rap/AB0B18BF98A43B9B60E55D8AE9819F0D .

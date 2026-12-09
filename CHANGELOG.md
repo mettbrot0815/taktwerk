@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Version follows semver.
 
+## Unreleased
+
+- `CLAUDE.md` imports `AGENTS.md` so Claude Code contributors load the same rules.
+- `sources.md` records that the calibration tracks are listening references, not
+  evidence that a named technique occurs in them.
+
 ## 5.5.1 - 2026-12-09
 
 - **Validator:** the changelog check skips an `Unreleased` section and compares the
