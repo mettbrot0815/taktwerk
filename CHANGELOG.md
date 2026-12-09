@@ -2,6 +2,30 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 3.0.0 — 2026-12-09
+
+- **Suno only.** Removed Udio, Riffusion and ACE-Step from the description,
+  docs and feedback template. The v6 family is the target; there is no
+  portability layer.
+- `references/suno.md`: rewritten against Suno's help centre — plans and credits,
+  feature gates, Simple-mode requests, field limits, sliders, tag vocabulary,
+  directed headers, parentheses, Exclude, pre-flight.
+- `references/suno-workflows.md`: new. Generate and judge, repair without
+  rerolling (in-place edit, Song Editor, Extend, Replace Section, Remaster,
+  Cover, Inspire), Voice/Persona/Studio, pronunciation, troubleshooting, render
+  packages, plans and rights.
+- `SKILL.md`: two entry paths — new song, or your own text for review and
+  rework — plus an optional short interview, an output contract, and no
+  topic-sanitising.
+- `check_song.py`: v6-only limits (removed the pre-v6 profile); new warnings for
+  negations in Style, repeat shorthand, overlong section cues and duplicate verse
+  numbers; UTF-8 console output on Windows; self-test extended.
+- Artist names are allowed as style touchstones, paired with concrete traits;
+  the blanket prohibition and its source row are gone.
+- `sources.md`: rebuilt around official help-centre rows, with reported and
+  catalog evidence separated.
+- `README.md`, `HANDOVER.md`, `AGENTS.md`: refocused on Suno.
+
 ## 2.2.1 — 2026-12-09
 
 - `README.md` now leads with what the repo is: an Agent Skill for coding agents,

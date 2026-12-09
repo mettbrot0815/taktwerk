@@ -4,7 +4,6 @@
 Usage:
   python check_song.py song.txt [more.txt ...]
   python check_song.py --self-test
-  python check_song.py --model legacy song.txt
 
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = bad usage.
 Stdlib only; Python 3.9+.
@@ -17,7 +16,6 @@ import sys
 from pathlib import Path
 
 V6 = {"title": 80, "style": 1000, "exclude": 1000, "lyrics": 5000}
-LEGACY = {"title": 80, "style": 200, "exclude": 200, "lyrics": 3000}
 
 SECTIONS = {
     "intro",
@@ -118,6 +116,8 @@ DIRECTION = re.compile(
     r"x\s?\d+|\d+\s?x)\b",
     re.I,
 )
+NEGATION = re.compile(r"\b(?:no|without|avoid|don['’]?t|not)\s+[\w'’-]+", re.I)
+SHORTHAND = re.compile(r"\b(?:x\s?\d+|\d+\s?x|twice|repeat)\b", re.I)
 
 
 def parse(text: str) -> dict:
@@ -224,9 +224,10 @@ def number_tokens(lines: list[str]) -> set[str]:
     return tokens
 
 
-def check(path: Path, limits: dict) -> tuple[list[str], list[str]]:
+def check(path: Path) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
+    limits = V6
     song = parse(path.read_text(encoding="utf-8-sig"))
     title, style, exclude, lyrics = (
         song["title"],
@@ -250,6 +251,8 @@ def check(path: Path, limits: dict) -> tuple[list[str], list[str]]:
         warnings.append(f"style only {len(style)} chars; 120-300 steers better")
     elif len(style) > 400:
         warnings.append(f"style {len(style)} chars; over 400 usually dilutes")
+    for phrase in sorted({m.group(0).lower() for m in NEGATION.finditer(style)} - {"no wave"}):
+        warnings.append(f"negation in STYLE: {phrase!r}; put it in EXCLUDE")
     if len(exclude) > limits["exclude"]:
         errors.append(f"exclude {len(exclude)} chars > {limits['exclude']}")
     elif len(exclude) > 200:
@@ -263,8 +266,24 @@ def check(path: Path, limits: dict) -> tuple[list[str], list[str]]:
 
     secs = sections(lyrics)
     names = [base_section(n) for n, _ in secs]
+    for name, _ in secs:
+        parts = re.split(r"[:|]", name, maxsplit=1)
+        if SHORTHAND.search(parts[0]):
+            warnings.append(f"repeat shorthand in [{name}]; paste the full section")
+        if len(parts) > 1 and len(re.findall(r"[\w'’-]+", parts[1])) > 12:
+            warnings.append(f"long cue in [{name}]; keep it under 12 words")
+    verses = [n for n in names if re.fullmatch(r"verse\s*\d+", n)]
+    for v in sorted({v for v in verses if verses.count(v) > 1}):
+        warnings.append(f"[{v.title()}] used {verses.count(v)} times; number verses in order")
     unknown = sorted(
-        {n for n in names if n and n not in SECTIONS and n.split(" ")[0] not in SECTIONS}
+        {
+            n
+            for n in names
+            if n
+            and n not in SECTIONS
+            and n.split(" ")[0] not in SECTIONS
+            and not SHORTHAND.search(n)
+        }
     )
     if unknown:
         warnings.append("unknown section tags: " + ", ".join(f"[{u}]" for u in unknown))
@@ -346,8 +365,8 @@ def check(path: Path, limits: dict) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def report(path: Path, limits: dict) -> int:
-    errors, warnings = check(path, limits)
+def report(path: Path) -> int:
+    errors, warnings = check(path)
     song = parse(path.read_text(encoding="utf-8-sig"))
     lyrics = song["lyrics"]
     secs = sections(lyrics)
@@ -398,20 +417,44 @@ def self_test() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / "good.txt"
         p.write_text(good, encoding="utf-8")
-        errors, warnings = check(p, V6)
+        errors, warnings = check(p)
         assert not errors, errors
         assert len(warnings) <= 2, warnings
+
+        def warns_for(text: str) -> list[str]:
+            p.write_text(text, encoding="utf-8")
+            errors, warnings = check(p)
+            assert not errors, errors
+            return warnings
+
         q = Path(tmp) / "bad.txt"
         q.write_text(bad, encoding="utf-8")
-        errors, _ = check(q, V6)
+        errors, _ = check(q)
         assert any("STYLE" in e for e in errors), errors
         assert any("Chorus" in e for e in errors), errors
         stage = good.replace("[End]", "[Bridge]\n(whispered) one more time\n\n[End]")
-        s = Path(tmp) / "stage.txt"
-        s.write_text(stage, encoding="utf-8")
-        errors, warnings = check(s, V6)
-        assert not errors, errors
-        assert any("parentheses are sung" in w for w in warnings), warnings
+        assert any("parentheses are sung" in w for w in warns_for(stage))
+        assert any(
+            "negation in STYLE" in w
+            for w in warns_for(good.replace("English vocals,", "no autotune, English vocals,", 1))
+        )
+        assert any(
+            "repeat shorthand" in w for w in warns_for(good.replace("[Verse 2]", "[Verse 2 x2]", 1))
+        )
+        assert any(
+            "long cue" in w
+            for w in warns_for(
+                good.replace(
+                    "[Chorus]",
+                    "[Chorus: kick, snare, hats, bass, guitar, keys, pads, gang vocals, "
+                    "key change, double time, stop, go, end]",
+                    1,
+                )
+            )
+        )
+        assert any(
+            "used 2 times" in w for w in warns_for(good.replace("[Verse 2]", "[Verse 1]", 1))
+        )
     assert syllables("We go down to the river") == 7
     assert rhyme_key("river") == rhyme_key("river")
     assert rhyme_key("coat") != rhyme_key("cold")
@@ -420,23 +463,13 @@ def self_test() -> int:
 
 
 def main(argv: list[str]) -> int:
-    limits = V6
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     paths = []
     for arg in argv:
         if arg == "--self-test":
             return self_test()
-        if arg == "--model" or arg.startswith("--model="):
-            continue
-        if arg == "legacy":
-            continue
         paths.append(arg)
-    if "--model" in argv:
-        idx = argv.index("--model")
-        if idx + 1 < len(argv) and argv[idx + 1] == "legacy":
-            limits = LEGACY
-    if "--model=legacy" in argv:
-        limits = LEGACY
-    paths = [p for p in paths if p not in ("--model", "legacy")]
     if not paths:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
         return 2
@@ -444,7 +477,7 @@ def main(argv: list[str]) -> int:
     if missing:
         print("not found: " + ", ".join(missing), file=sys.stderr)
         return 2
-    return max(report(Path(p), limits) for p in paths)
+    return max(report(Path(p)) for p in paths)
 
 
 if __name__ == "__main__":

@@ -5,11 +5,10 @@ project: bands and projects consume it, they do not own it.
 
 ## Hard rules
 
-- **Generic only.** No project paths, no private data, no real people's names,
-  no lyrics from existing songs, no scraped artist catalogues.
-- **No engine lock-in.** Suno is the reference implementation because its
-  behaviour is documented; keep advice transferable to Udio, Riffusion,
-  ACE-Step.
+- **Generic only.** No project paths, no private data, no lyrics from existing
+  songs, no scraped artist catalogues.
+- **Suno only.** The skill targets the Suno v6 family. Do not add other engines,
+  portability claims, or generic "AI music" wording.
 - **No invented facts.** A claim about a model, a limit or a tag needs a source
   in `references/sources.md` and a confidence label.
 - **No silent behaviour change.** Edit levels (L0–L3) and "show the diff" are

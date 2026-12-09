@@ -1,0 +1,174 @@
+# Suno workflows: generate, fix, hand over
+
+Load this after the text is written and validated, when the job is to get a
+finished take without burning credits. Field mechanics live in `suno.md`;
+official facts were checked on 2026-12-09 and are marked where they matter.
+
+## 1. Pick the path before generating
+
+| Situation | Path |
+|---|---|
+| New song, exact words | Custom mode, Style + Lyrics, v6 |
+| Vibe or reference, no words yet | Simple mode, then move to Custom |
+| An existing Suno song to keep | Extend, Replace Section, Remaster, Cover |
+| A melody or voice memo to keep | Upload audio (60 s free, 8 min paid), then Cover |
+| Same voice across songs | Persona (style) or Voice (your voice) |
+| Production, stems, MIDI, mixing | Studio (Premier and up) |
+
+## 2. Generate and judge
+
+1. **Write both fields, validate the lyric, then generate.** Do not use
+   generations to discover what a checklist can catch.
+2. **Judge across at least two generations (four takes).** Two takes from one
+   generation can differ more than a deliberate prompt change does; one lucky
+   take proves nothing.
+3. **Pick by the hardest thing to fix:** the chorus melody and the overall
+   sound. Lyrics, single words and arrangement details can be edited later; a
+   weak hook usually cannot.
+4. **Stop generating when the takes agree.** If most takes miss the same way,
+   the prompt is the problem. If one is close, the prompt is fine.
+
+## 3. Fix without rerolling
+
+**In-place edits** (v6, plain language): change one section or one lyric line
+without rebuilding the song. Say what to keep, not only what to change.
+
+- `Change the chorus so it's sung by a gospel choir, keep the melody.`
+- `Replace "word" in verse 2 with "simpler word", keep everything else.`
+- `End the song cleanly after the last chorus with one held note, no fade.`
+
+**Song Editor** (Pro and up): replace a section, edit lyrics in place, extend,
+crop, fade in/out, move sections. Valuable when the structure is right and one
+part is wrong.
+
+**Extend** (Remix/Edit → Extend): choose how much of the original to keep, add
+lyrics or style for the new part, then **Get Whole Song** to stitch it. Use it
+for a missing section or a new ending.
+
+**Replace Section** (Pro and up): highlight a region, write the new lyrics or a
+prompt, audition two versions, confirm. The new whole song is tagged separately,
+so nothing is lost.
+
+**Remaster** (Create menu): subtle variations. Variation strength **Subtle**
+cleans the mix or pronunciation; **Normal** keeps duration and style; **High**
+changes musical details or vocals. Not for new lyrics or a different genre —
+that is Cover territory.
+
+**Cover:** significant transformation — new vocalist, style, timing or
+instrumentation. **Inspo/Inspire:** point at a playlist of your own songs (3–5
+works best) and let Suno extract mood, tempo and instrumentation for an original
+composition.
+
+## 4. Voices, Personas, Studio
+
+- **Persona** captures the style and vocal essence of one of your songs and
+  repopulates Style for new songs. Public by default; make it private if that
+  matters.
+- **Voice** uses your own voice. Upload or record 15 s–4 min, keep the best two,
+  then read a verification phrase. Location-gated, 18+, and tied to the Voice
+  model in the selector — check the UI before promising it on v6.
+- **Studio** is a DAW-like environment for Premier and up: stems, take lanes,
+  effects, automation, MIDI. Studio downloads are exempt from the download
+  allowance. It is not needed to write or validate a lyric.
+
+## 5. Pronunciation and performance copy
+
+Write standard spelling first. When a word is consistently wrong:
+
+1. **Respell one word**, not the line: `schoen` for `schön`, `lyke` for `live`.
+2. **Hyphenate syllables** only in the performance copy: `ev-er-y`.
+3. **Keep a clean reader copy** beside it. The performance copy goes to Suno;
+   the user reads the clean one.
+4. Add `authentic German pronunciation, umlauts and CH correct` to Style if the
+   whole language is being mangled.
+
+Numbers sung as words (`twenty-five`, not `25`), spaced acronyms (`F B I`), and
+one-word fixes are covered in `craft.md` §7.
+
+## 6. Troubleshooting
+
+| Symptom | First fix |
+|---|---|
+| Genre drifts to pop | Lead with the genre, add `pop` to Exclude, raise Style Influence |
+| Style ignored | Shorten it, raise Style Influence, remove contradictions |
+| Tags ignored | Shorten the header, keep two cues, repeat the key cue in Style |
+| Tag words are sung | Move the direction into a bracket header; never use parentheses |
+| Chorus melody changes | Paste the chorus verbatim, same tag and cue every time |
+| Lines rushed or cut | Cut lyrics toward 1,500 characters; over 3,000 gets rushed |
+| Song fades or adds a chorus | Add `[End]`; extend with a clean new ending |
+| Vocal too clean or sterile | Add performance detail and room noise, try Max Mode |
+| Takes too similar | Raise Weirdness or Variety one step, or switch to v6-wild |
+| Takes too chaotic | Lower Weirdness, raise Style Influence, return to v6 |
+| Mix muddy | Remove instruments, drop "wall of sound", simplify the low end |
+| Weak hook | Rewrite the chorus; no slider fixes a weak line |
+| Lyrics ignored | Check for stray capitals or lyric-like text in Style |
+
+## 7. Render packages for someone else's account
+
+Downloads belong to the account that generated the song. A friend renders on
+their own account and the files stay there, so hand over **text plus a runbook**,
+never audio you expect them to fetch.
+
+### `jobs.json`
+
+```json
+[
+  {
+    "order": 1,
+    "id": "song-slug",
+    "title": "Song Title",
+    "style": "German vocals, Oi! street punk at 168 BPM, ...",
+    "negative_style": "pop, autotune, ballad",
+    "lyrics": "[Verse 1]\n...",
+    "source": "lyrics/song-slug.txt",
+    "model": "v6",
+    "settings": {
+      "variety": 0,
+      "weirdness": 50,
+      "style_influence": 60,
+      "max_mode": false
+    },
+    "optional": false
+  }
+]
+```
+
+- `id` is stable and unique; reuse it in the idempotency key.
+- `negative_style` may be rejected on free plans (403). Retry once without it,
+  change nothing else.
+- Keep optional work (alternate genres, experiments) in separate job files so a
+  tired agent cannot burn the budget on comparisons.
+
+### Runbook rules
+
+1. Check the credit balance first; one job = 2 takes = 10 credits.
+2. `idempotency_key: "<project>-<id>-v1"`. Reuse it on timeout; a new key means a
+   real new attempt.
+3. Create → wait for all clip ids → judge → download only the chosen take.
+4. Downloads consume the monthly allowance (Pro 20, Premier 60, Platinum 120;
+   one song counts once, stems included). Ask the owner before confirming.
+5. Save `out/<order>_<id>_take<A|B>.wav` and write ids, chosen take, model and
+   settings to `out/manifest.json`.
+6. Never re-render released songs; never publish; do not switch model, enable
+   Max Mode or spend download credits without the owner.
+7. Report back: songs done, credits left, downloads used, failures.
+
+## 8. Plans, downloads, rights
+
+- **Free:** 50 credits/day, v6-mini, 7 lifetime trial downloads, personal and
+  non-commercial only.
+- **Pro:** 2,500 credits and 20 downloads a month. **Premier:** 10,000 and 60,
+  plus Studio. **Platinum:** larger allowances and visual credits.
+- **Commercial use:** songs made on any paid plan are granted commercial use.
+  Copyright is still decided by your country's copyright office, not by Suno.
+- **Remixes:** a remix of someone else's song is not eligible for commercial
+  use; a remix of your own paid-plan song can be, using a paid download credit.
+- **Lyrics you write are yours**, on any plan.
+
+## 9. Free-plan realities
+
+- v6-mini only; `negative_style` may be rejected by API wrappers.
+- 7 trial downloads for the life of the account, not licensed for commercial use.
+- Expect more artifacts: quantized drums, heavy compression, a stacked
+  mechanical lead, little room spill. Judge realism with that in mind, and keep
+  the best take rather than the loudest.

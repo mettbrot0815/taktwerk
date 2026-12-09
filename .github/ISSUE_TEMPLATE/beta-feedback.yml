@@ -19,9 +19,9 @@ body:
   - type: input
     id: engine
     attributes:
-      label: Music engine
-      description: Suno v6 / v6-mini / v6-wild / Udio / ACE-Step / other
-      placeholder: Suno v6-mini
+      label: Suno model and mode
+      description: v6 / v6-wild / v6-mini / Voice; Simple or Custom
+      placeholder: Suno v6-mini, Custom
   - type: input
     id: genre
     attributes:

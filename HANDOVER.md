@@ -7,12 +7,13 @@ memory of the previous one.
 ## What this is
 
 A standalone songwriting product, packaged as an Agent Skill: a method, genre
-recipes, a Suno v6 reference and a text validator. It is not a feature of any
-band, album, game or agency project. Projects consume it; they do not own it.
+recipes, Suno v6 references and a text validator. Suno only, by design. It is not
+a feature of any band, album, game or agency project. Projects consume it; they
+do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 2.2.1, first private beta
+- Version: 3.0.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -27,18 +28,21 @@ band, album, game or agency project. Projects consume it; they do not own it.
 
 ## Current state
 
-- `SKILL.md`: seven-question brief, workflow, the bar, edit levels, pointers.
+- `SKILL.md`: two entry paths (new song, your own text), seven-question brief,
+  workflow, the bar, edit levels, pointers.
 - `references/craft.md`: voice, three gates, structure, rhyme, prosody,
   performance vs reader copy, anti-slop (German and English), revision protocol.
 - `references/genres.md`: style-prompt formula, descriptor vocabulary, 25 genre
   cards, BPM map, exclude strategy, adaptation procedure.
-- `references/suno.md`: v6 models and limits, Simple vs Custom mode, slider
-  values, directed section headers, bracket/parenthesis rules, `[End]`,
-  iteration loop, render packages.
+- `references/suno.md`: v6 models and plans, Simple vs Custom, field limits,
+  sliders, directed section headers, bracket/parenthesis rules, Exclude.
+- `references/suno-workflows.md`: generate/judge loop, repair without rerolling,
+  Voice/Persona/Studio, troubleshooting, render packages, plans and rights.
 - `references/sources.md`: evidence register, official vs reported vs data.
 - `scripts/check_song.py`: stdlib validator with `--self-test` (limits,
   structure, chorus consistency, line length, number density, filler/slop,
-  sung parentheses, rhyme scheme).
+  Style negations, repeat shorthand, long cues, duplicate verse numbers, sung
+  parentheses, rhyme scheme).
 - `scripts/validate_skill.py`: checks the folder against the Agent Skills spec.
 - `examples/`: one German street-punk, one English indie-folk song. Both pass.
 - Tooling: `pyproject.toml` (ruff, py39, 100 cols), pre-commit (ruff,
@@ -64,8 +68,10 @@ history is clean.
 
 - **Skill name `songwriting-skill`** so the folder, frontmatter and repo agree.
   It describes the format, not the product; a product rename is still open.
-- **Suno v6 as reference, not as lock-in.** Advice must stay portable to Udio,
-  Riffusion and ACE-Step.
+- **Suno only.** The v6 family is the target; there is no portability layer and
+  no second engine. Other tools change; a v6 field guide stays useful.
+- **No content restrictions.** The skill writes the brief as asked; it does not
+  sanitise or refuse topics. Suno's moderation is the only gate.
 - **Validator is a linter, not a judge.** Warnings are judgement calls; only
   hard limits and missing structure sections are errors.
 - **No API calls from the skill.** It produces text; the caller sends it.
@@ -76,29 +82,30 @@ history is clean.
 1. **Product name.** `songwriting-skill` is descriptive but not a product name.
    If it is renamed, the frontmatter `name`, the install folder and the repo
    must move together, and the band project's pointer must be updated.
-2. **Depth vs portability.** More genre cards help writers; each card is also a
+2. **Depth vs maintenance.** More genre cards help writers; each card is also a
    maintenance and accuracy liability. Add only genres that can be described in
    six concrete production terms.
 3. **Evaluation.** The validator checks text mechanics, not whether a take
    sounds good. A small blind-test protocol (same lyric, two style prompts,
    score hook/clarity/pronunciation) is the next real quality gain.
-4. **Second engine.** Udio/Riffusion sections are thinner than the v6 section.
-   Only expand when someone actually tests it.
+4. **Trigger evals.** No harness yet. A handful of cases — new song, rewrite,
+   style prompt, format-only — would catch a description that stops loading the
+   skill.
 
 ## Next moves
 
 1. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
    Codex, Gemini). Ask for the issue-template fields, not "was it good".
 2. Run one real render per genre card and fix the cards that drift. Do not burn
-   credits on tests; use the cheapest model that still obeys tags.
+   credits on tests; use v6-mini, which still reports tags.
 3. Turn the recurring beta complaints into reference edits, one commit each,
    bumping `metadata.version` and `CHANGELOG.md`.
 4. Decide the product name before any public announcement.
 
 ## Known limits
 
-- Suno ships fast; the UI wins over this repo. Recheck the FAQ before trusting
-  a limit.
+- Suno ships fast; the UI wins over this repo. The help centre was checked on
+  2026-12-09; recheck plans, gates and limits before trusting them.
 - The 21k-track catalog evidence is engagement metadata, not a controlled
   study. Keep it labelled as a starting range.
 - The parenthesis check is a keyword heuristic (`spoken`, `guitar solo`, `x2`).
@@ -106,6 +113,8 @@ history is clean.
   vocal that contains one of them gets a false warning. Read the line aloud.
 - The checker's syllable count is heuristic (German compounds, English
   contractions). Treat outliers as prompts to read the line aloud.
+- Slider starting points and genre reliability are reported practice, not a
+  controlled test. Do not present them as Suno guarantees.
 
 ## Working commands
 

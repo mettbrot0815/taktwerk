@@ -6,24 +6,30 @@ reads the open [Agent Skills](https://agentskills.io) format.
 
 Install it once, then ask your agent for a song. The agent loads the method,
 writes the lyrics and the style prompt, runs the validator, and hands back text
-you can paste into Suno v6 or a similar engine (Udio, Riffusion, ACE-Step).
+you can paste into Suno.
 
 **Independent by design.** It knows nothing about any band, album, game or
-fandom. No project data, private paths or real people's names ship here. The
-examples are written for this repo.
+fandom. No project data or private paths ship here. The examples are written for
+this repo.
 
 It is not a prompt-collection. It is a method plus a checker:
 
 - **Seven-question brief** — voice, frame, genre, language, length, one number,
-  one real detail. No interview, no blank page.
+  one real detail. Answered from the request, or asked in one short round — never
+  a blank page and never an interrogation.
+- **Bring your own text** — paste a draft, existing lyric or translation; it is
+  reviewed and reworked at a stated level **L0–L3**, with the changes shown
+  before anything is replaced.
 - **Three gates** every draft must pass: concrete detail, spoken language, hook.
 - **Genre recipes** — 25 cards with tempo, instruments, vocals, production and
   what to exclude, plus the descriptor vocabulary.
-- **v6 metatags** — directed section headers, bracket vs parenthesis, `[End]`,
-  chorus locking, exclude strategy.
+- **Suno v6 field guide** — model choice, Simple vs Custom, sliders, field
+  limits, directed section headers, bracket vs parenthesis, `[End]`, chorus
+  locking, Exclude.
 - **A validator** that measures limits, structure, chorus consistency, line
-  length, number density, filler and slop, flags directions sung inside
-  parentheses, and prints the rhyme scheme.
+  length, number density, filler and slop, flags negations in Style, repeat
+  shorthand, overlong section cues and directions sung inside parentheses, and
+  prints the rhyme scheme.
 - **Render packages** — a `jobs.json` schema and a runbook for handing work to
   someone else's Suno account without burning their credits.
 
@@ -34,8 +40,8 @@ happens in the conversation.
 
 1. **Ask.** "German street-punk song about a night shift, two verses, chorus,
    bridge."
-2. **The agent loads `SKILL.md`** and answers the seven-question brief itself —
-   voice, frame, genre, language, length, one number, one real detail.
+2. **The agent loads `SKILL.md`** and fills the seven-question brief — from your
+   request, or by asking a short round of questions.
 3. **It drafts** `TITLE / STYLE / EXCLUDE / lyrics`, saves the text to a file,
    and runs `scripts/check_song.py` on it.
 4. **It fixes what the checker calls an error** and says which warnings it
@@ -43,6 +49,9 @@ happens in the conversation.
    at level L0–L3.
 5. **You get paste-ready text**, plus an optional `jobs.json` if someone else
    will render it.
+
+Paste your own lyrics instead and the loop starts at review: the agent names the
+edit level, keeps what works, and shows the changes before replacing anything.
 
 ## Install
 
@@ -96,6 +105,13 @@ to read `SKILL.md` at the start of a songwriting session.
 Write a German street-punk song about a night shift, 2 verses, chorus, bridge.
 ```
 
+Or hand it your own words:
+
+```
+Tighten these lyrics without changing the story:
+<paste your draft>
+```
+
 The agent loads the skill, writes `TITLE / STYLE / EXCLUDE / lyrics`, validates
 it, and reports what it decided. To validate by hand:
 
@@ -115,7 +131,8 @@ songwriting-skill/
 ├── references/
 │   ├── craft.md             # voice, gates, structure, rhyme, prosody, anti-slop
 │   ├── genres.md            # style formula, vocabulary, 25 genre cards
-│   ├── suno.md              # v6 models, limits, tags, exclude, render packages
+│   ├── suno.md              # models, modes, limits, sliders, tags, exclude
+│   ├── suno-workflows.md    # generate/fix loop, Voices, Studio, render packages
 │   └── sources.md           # what is verified, what is community knowledge
 ├── scripts/
 │   ├── check_song.py        # stdlib validator, with --self-test
@@ -142,18 +159,20 @@ Useful feedback is specific:
 1. Which agent and model loaded it (OpenCode, Claude Code, Codex, Gemini…).
 2. The request you gave and the text it produced.
 3. Which rule failed: hook, concreteness, prosody, tags, style prompt.
-4. Which engine rendered it (v6, v6-mini, Udio, ACE-Step…) and what the take
-   actually did — tags ignored, cues sung, chorus drift, pronunciation.
+4. Which Suno model and mode rendered it (v6, v6-wild, v6-mini, Voice; Simple
+   or Custom) and what the take actually did — tags ignored, cues sung, chorus
+   drift, pronunciation.
 
 Open an issue with the template in `.github/ISSUE_TEMPLATE/`.
 
 ## Evidence and honesty
 
-The v6 model names, credit math and field behaviour come from Suno's own FAQ.
-Tag behaviour, exclude strategy and slider effects come from independent tests
-and are labelled as such in `references/sources.md`. Style-prompt length guidance
-is informed by a public catalog of 21k Suno tracks, not by a controlled study —
-treat it as a starting range, not a law.
+Model names, credit math, plans, sliders and editing features come from Suno's
+help centre, checked 2026-12-09. Tag behaviour, exclude strategy and slider
+starting points come from independent tests and are labelled in
+`references/sources.md`. Character limits are read off the live form, not
+published by Suno. Style-prompt length guidance comes from a public catalog of
+21k Suno tracks, not a controlled study — a starting range, not a law.
 
 Suno ships fast. If the UI disagrees with this skill, the UI wins; open an issue
 and the reference gets updated.

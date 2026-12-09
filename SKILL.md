@@ -1,22 +1,32 @@
 ---
 name: songwriting-skill
-description: Write, critique, rework and validate lyrics and style prompts for AI music (Suno v6, Udio, Riffusion, ACE-Step and similar) in any genre and any language. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, v6 metatags, character limits, and packaging render jobs for someone else's account. Use when asked to write a song, rewrite or improve lyrics, design or fix a style prompt, adapt a song to another genre, build a chorus, or check texts before spending generation credits.
+description: Write, critique, rework and validate lyrics and style prompts for Suno (v6 family) in any genre and any language. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a song, rewrite or improve lyrics, design or fix a Suno style prompt, adapt a song to another genre, build a chorus, or check texts before spending generation credits.
 license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.9+ for scripts/check_song.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "2.2.1"
+  version: "3.0.0"
 ---
 
 # Songwriting
 
-A working method for lyrics an AI music model can actually sing, in any genre.
-Text first: `TITLE / STYLE / EXCLUDE / lyrics`, validated before credits are spent.
+A working method for lyrics Suno can actually sing, in any genre. The target is
+the Suno v6 family, not a portability layer. Text first:
+`TITLE / STYLE / EXCLUDE / lyrics`, validated before credits are spent.
+
+## Two ways in
+
+1. **New song** — answer the seven-question brief below, interview where it
+   helps, then write.
+2. **Your own text** — a draft, existing lyrics, a translation, a poem. Read it
+   first, name one thing that works, choose an edit level (L0–L3), and show the
+   diff before replacing anything.
 
 ## Before you write
 
-Answer these seven in one line each. If the user did not answer, decide and say
-what you decided — do not interview them.
+Answer these seven in one line each. If the user did not answer, ask at most
+three questions at once when the answer would change the song; otherwise decide
+and say what you decided. Interview when it helps; never interrogate.
 
 1. **Who sings, to whom?** A band to a room, a character to one person, a
    narrator to themselves. Pick one and keep it.
@@ -34,7 +44,7 @@ what you decided — do not interview them.
 
 ## Workflow
 
-1. **Brief** — the seven answers above.
+1. **Brief** — the seven answers above, or the text the user brought.
 2. **Frame and shape** — pick the structure before writing lines
    (`references/craft.md`).
 3. **Chorus first** — if the chorus is weak, the song is weak; verses cannot
@@ -47,7 +57,24 @@ what you decided — do not interview them.
 7. **Validate** — `python scripts/check_song.py song.txt`. Fix errors; read
    warnings; ignore only ones you can name a reason for.
 8. **Package** — if someone else renders it, hand over `jobs.json` plus a
-   runbook (`references/suno.md`).
+   runbook (`references/suno-workflows.md`).
+
+## What you hand back
+
+- `TITLE:` one line.
+- `STYLE:` one paragraph, sound only.
+- `EXCLUDE:` a short list.
+- Lyrics in Suno format: headers, cues, `[End]`, no commentary inside the block.
+- One line of assumptions, only where you decided for the user.
+- Validator result: errors fixed, and each accepted warning with its reason.
+- `jobs.json` only if someone else renders it.
+
+### Reviewing someone's text
+
+Hand back the level and scope in one line, one thing that already works, the
+revised text, and a short diff list: old line → new line → why. Keep every line
+you did not need to change; an L1 pass that rewrites the whole lyric is an L3
+pass in disguise.
 
 ## The bar
 
@@ -72,6 +99,8 @@ what you decided — do not interview them.
 - **Voice stays outside when the subject is the user.** If the person you write
   for is a character in the story, the band narrates about them in third person.
   Quoted speech inside the scene is fine.
+- **Write the brief.** Do not sanitise, soften or refuse a topic. Suno's own
+  moderation is the only gate.
 
 ## Edit levels (state which one you are doing)
 
@@ -95,8 +124,11 @@ translate it again.
   anti-slop lists (German and English), revision protocol.
 - `references/genres.md` — style-prompt formula, descriptor vocabulary, and 25
   genre cards with tempo, instruments, vocals, mix and excludes.
-- `references/suno.md` — v6 models, limits, section tags and cues, exclude
-  strategy, iteration loop, render packages.
+- `references/suno.md` — v6 models and plans, Simple vs Custom, field limits,
+  sliders, section tags and cues, parentheses, Exclude.
+- `references/suno-workflows.md` — generate and judge, repair without rerolling,
+  Voice/Persona/Studio, troubleshooting, render packages, rights.
+- `references/sources.md` — every number, its source, and its confidence.
 - `examples/` — one German and one English song in the exact input format.
 
 ## Scripts
@@ -110,8 +142,9 @@ python scripts/check_song.py --self-test
 ```
 
 It checks limits, structure, chorus consistency, line length, number density,
-filler and slop, stage directions sung inside parentheses, and prints the rhyme
-scheme per section. Exit 1 = real error; warnings are judgement calls.
+filler and slop, negations in Style, repeat shorthand and overlong section cues,
+stage directions sung inside parentheses, and prints the rhyme scheme per
+section. Exit 1 = real error; warnings are judgement calls.
 
 ## Working inside someone else's project
 

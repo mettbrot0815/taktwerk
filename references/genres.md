@@ -17,15 +17,16 @@ this order; order matters less than coverage:
 5. **Production / era** — `raw live mix`, `tape saturation`, `1980s gated snare`
 6. **Mood or stance** — `belligerent and sarcastic`, `mournful, black humour`
 
-Rules that survive contact with real models:
+Rules that hold in Suno:
 
 - **One lead genre.** Two is a blend; three is mush. Name the hybrid
   (`folk-electronica`) instead of listing parents.
 - **Concrete production beats evaluative adjectives.** `dry close-mic drums`
   steers; `amazing production` does not. Mood words (`dark`, `euphoric`) work;
   judgements (`beautiful`, `high quality`) do not.
-- **No artist names.** They are filtered or rewritten, and they get baked into
-  the public prompt metadata. Describe era + instrument + vocal texture instead.
+- **Artist names are allowed as touchstones.** One or two names pin a sound fast;
+  add the era, instrument and vocal trait you mean, so the descriptors do the
+  work and the name does not carry the whole prompt.
 - **Negatives belong in the Exclude field**, not as "no reverb" inside Style.
 - **Keep it tight.** In a public catalog of 21k Suno tracks, the median style
   prompt was 9 descriptors / ~185 characters; high-traction tracks were shorter
@@ -35,8 +36,8 @@ Rules that survive contact with real models:
   section header. Two signals land; one is a suggestion.
 - **Write style vocabulary in English**, even for non-English songs; keep
   language/movement names that only exist in that language (`Oi!`, `Schlager`,
-  `Chanson`) and state the language explicitly. Models are trained on English
-  music description, and a German-only style prompt is a lottery.
+  `Chanson`) and state the language explicitly. The working style vocabulary is
+  English, and a German-only style prompt is a lottery.
 - **BPM as words or digits both work**; `168 BPM` is unambiguous.
 - **For instrumentals**, say `instrumental` in Style and put `vocals, singing`
   in Exclude.

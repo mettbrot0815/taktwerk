@@ -1,38 +1,56 @@
 # Sources and confidence
 
 What this skill claims, where it comes from, and how much to trust it. When you
-change a claim, change its row.
+change a claim, change its row. Help-centre pages were checked on 2026-12-09;
+Suno ships fast, so recheck anything that decides a purchase.
 
-## Verified — official documentation
+## Verified — Suno's own documentation
 
 | Claim | Source | Notes |
 |---|---|---|
-| v6 family: `v6`, `v6-wild` (Pro/Premier), `v6-mini` (all plans) | Suno v6 FAQ, https://help.suno.com/en/articles/13924481 | Official |
-| All models before v6 are retired for new generations | same | Official |
-| One generation = 2 songs = 10 credits | same | Official |
-| Variety adjusts/updates style prompts; 0 = full control | same | Official |
-| Max Mode: longer songs, covers, style transfer, voice consistency | same | Official |
-| In-place editing of a section or a lyric line | same | Official |
-| Simple mode accepts references (songs, playlists, audio, images, video) and multi-step plain-language requests; v6 picks the workflow | same | Official |
-| Users retain rights to their own lyrics | https://help.suno.com/en/articles/2415873 | Official |
+| `v6` and `v6-wild` on Pro and up; `v6-mini` on all plans | v6 FAQ, https://help.suno.com/en/articles/13924481 | Official |
+| Models before v6 are retired for new generations; old songs stay playable, remixable, coverable, remasterable | same | Official |
+| One generation = 2 takes = 10 credits; v6 costs the same as previous models; Max Mode and many image/video references cost more | same | Official |
+| Variety adjusts the style prompt; 0 keeps it as written | same | Official |
+| Max Mode: songs over two minutes, close covers, style transfer, voice consistency | same | Official |
+| Plain-language in-place editing of a section or one lyric line | same | Official |
+| Simple mode accepts songs, playlists, audio, images and video as references and can pick the workflow | same | Official |
+| Three paid plans — Pro, Premier, Platinum — all with commercial use; Studio is Premier and up | https://help.suno.com/en/articles/14617153 | Official |
+| Free plan: 50 credits/day, personal non-commercial use, Suno retains ownership | https://help.suno.com/en/articles/9601601 ; https://help.suno.com/en/articles/2416769 | Official |
+| Pro 2,500 credits/month; Premier 10,000/month | https://help.suno.com/en/articles/2417089 | Official; page predates Platinum |
+| Downloads: free 7 lifetime; Pro 20/month; Premier 60/month; one song counts once, stems included; unused downloads do not roll over; Studio downloads are exempt; extra downloads can be bought | https://help.suno.com/en/articles/13614785 ; https://help.suno.com/en/articles/13876865 | Official |
+| Paid plans grant commercial use; free is non-commercial | https://help.suno.com/en/articles/9601985 | Official |
+| A remix of another creator's song is not eligible for commercial use; your own paid-plan song can be | https://help.suno.com/en/articles/5663873 ; https://help.suno.com/en/articles/9604993 | Official |
+| Weirdness is Safe ↔ Chaos with 50% normal; Style Influence is Loose ↔ Strong; Audio Influence appears with an upload | https://help.suno.com/en/articles/6141377 | Official |
+| Exclude sits under Advanced Options and takes instruments, genres, etc. | https://help.suno.com/en/articles/3161921 | Official |
+| Remaster variation strength: Subtle, Normal (default), High; not for new lyrics or a new style | https://help.suno.com/en/articles/8105281 | Official |
+| Song Editor: replace section, edit lyrics, extend, crop, fade, move sections | https://help.suno.com/en/articles/6141505 | Official |
+| Replace Section is Pro and up | https://help.suno.com/en/articles/3271873 | Official |
+| Extend then Get Whole Song stitches the new part | https://help.suno.com/en/articles/2409601 | Official |
+| Inspire takes a playlist of your own songs; 3–5 works best | https://help.suno.com/en/articles/6882753 | Official |
+| Personas are public by default | https://help.suno.com/en/articles/3484161 | Official |
+| Voices: 15 s–4 min source, pick the best two minutes, spoken verification, 18+, location-gated, Voice model in the selector | https://help.suno.com/en/articles/11362369 ; https://help.suno.com/en/articles/11362433 | Official |
+| Audio uploads: 60 s free, 8 min on Pro/Premier | https://help.suno.com/en/articles/6141569 | Official |
+| Users retain the rights to lyrics they write | https://help.suno.com/en/articles/2415873 | Official |
 
-## Reported — independent tests and guides
+## Reported — independent tests, guides and pricing pages
 
 | Claim | Source | Confidence |
 |---|---|---|
 | Style ~1,000 / lyrics ~5,000 / exclude ~1,000 chars; title 80 safe | MusicPrompt v6 guide (limits read off the live form, Sep 2026), https://www.musicprompt.ai/guides/suno-v6-prompt-guide | Medium-high |
-| Some APIs cap `negative_style` at 200 | AI Music API limits page, https://api.sunoapi.com/en/blog/suno-ai-prompt-character-limits | Medium (third-party API, not Suno) |
-| Negatives in Style are unreliable; move to Exclude | 585-generation test reported by MusicPrompt / HookGenius | Medium |
+| Platinum: 15,000 song credits, 120 downloads, visual credits, $120/month | https://suno.com/pricing ; price tracker, https://usagepricing.com/blueprint/activity/suno-2026-11-23-platinum-plan-launch | Medium-high |
+| Some API wrappers cap `negative_style` at 200 and reject it on free accounts | AI Music API limits, https://api.sunoapi.com/en/blog/suno-ai-prompt-character-limits | Medium (third-party, not Suno) |
+| Negatives in Style are unreliable; move them to Exclude | 585-generation test reported by MusicPrompt / HookGenius | Medium |
 | Section headers with a direction are the main v6 lever | Session Sheet, https://sessionsheet.com/blog/suno-v6-meta-tags | Medium-high |
 | `[End]` prevents a fade or a bonus chorus | same | Medium |
 | Parentheses are sung (backing/ad-lib), not instructions | Session Sheet; Suno Songsmith metatag reference | Medium-high (two independent sources agree) |
 | Repeat shorthand (`[Chorus x2]`) is unreliable; paste the chorus | Session Sheet | Medium |
 | Chorus words identical across repeats lock the melody | Session Sheet; Suno Songsmith | Medium |
-| Artist names are filtered or rewritten; describe the sound | MusicPrompt; Songsmith | Medium-high |
+| Artist names work as style touchstones when paired with concrete traits | Community practice; Songsmith and the field guide | Low; no controlled test |
 | Take variance on v6 can exceed a prompt change | HookGenius, cited by MusicPrompt | Medium; single experiment |
-| v4.5 rewarded comma tags, v5+ narrative prose — no controlled test | MusicPrompt explicitly labels this untested | Low; do not rely on it |
 | Weirdness default 50 is "normal"; Style Influence default 50; Variety Off keeps the text as written | RaoMusic, 10 v6 takes, Oct 2026, https://raomusic.com/blog/suno-v6-prompts | Medium; single test |
 | Style Influence ~40–60 with a detailed prompt | suno-song-craft, https://github.com/wpowen/suno-song-craft | Medium-low; practice, not tested |
+| Genre reliability ordering (pop/rock/hip-hop strongest; avant-garde and non-Western weakest) | Synthesis of community reports; no controlled test | Low; a starting expectation |
 
 ## Data — public catalog analysis
 
