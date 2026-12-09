@@ -2,6 +2,19 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.9.4 - 2026-12-09
+
+- A check request is diagnosis plus validator output, not an unsolicited
+  rewrite. `SKILL.md` and `references/review.md` say so; eval T6 failed on
+  4.9.3 and passes on rerun.
+- Handoff packages now run `check_jobs.py --strict`. If strict fails only on a
+  warning you can defend, name it and give the plain run. Eval T7 rerun passes.
+- Description adds "format a lyric for Suno" (671 chars). Full trigger rerun:
+  T1-T8 and B3 load, N1-N7 stay out.
+- Eval wording: B3 uses "for Suno"; T2 allows a justified L2.
+- `RESULTS.md` now covers B1-B12, with notes on B3 triggering, B6's unsourced
+  fact and B11's L2 fix.
+
 ## 4.9.3 - 2026-12-09
 
 - T4 passes: a pop-ballad drift is diagnosed from soft cues, Style is rewritten

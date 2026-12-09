@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.9.3, private beta
+- Version: 4.9.4, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -55,8 +55,9 @@ do not own it.
 - `examples/`: one German street-punk, one English indie-folk song, and a
   validated `jobs-example.json` package. All pass.
 - `.github/eval/`: manual trigger and behaviour cases (8 should load, 7 should
-  not, 12 behaviour checks) with a recording table. First run recorded in
-  `RESULTS.md`: T1–T4 loaded, N1 stayed out; two models.
+  not, 12 behaviour checks) with a recording table. Full run on 4.9.4 in
+  `RESULTS.md`: T1–T8 and B1–B12 load and pass, N1–N7 stay out. T6 (unrequested
+  rewrite) and T7 (missing `--strict`) were fixed in this version and rerun.
 - Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
   ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
   `.editorconfig`, Windows CI (ruff, skill validator, both self-tests, song and
@@ -115,8 +116,8 @@ pre-commit, not CI.
 
 ## Next moves
 
-1. Finish the trigger run: T5–T8, N2–N7 and B1–B12, then repeat the set on a
-   second host (Claude Code or Codex) and append to `.github/eval/RESULTS.md`.
+1. Repeat the full set on a second host (Claude Code or Codex) and append to
+   `.github/eval/RESULTS.md`. One host is not evidence for another.
 2. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
    Codex, Gemini). Ask for the issue-template fields, not "was it good".
 3. Run one real render per genre card and fix the cards that drift. Do not burn
@@ -142,7 +143,9 @@ pre-commit, not CI.
 - Slider starting points and genre reliability are reported practice, not a
   controlled test. Do not present them as Suno guarantees.
 - Trigger evals are manual and model-dependent. A pass on one host does not
-  prove a pass on another; record the agent and model with the result.
+  prove a pass on another; record the agent and model with the result. A naked
+  `format only` on a six-line draft is skipped as a micro-task; the phrase
+  `format this lyric for Suno` loads reliably.
 
 ## Working commands
 

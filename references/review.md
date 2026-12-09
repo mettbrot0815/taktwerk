@@ -23,6 +23,11 @@ Ask at most three questions, and only when the answer changes the edit:
 If the request already answers these, do not interview. State the level you
 chose and start.
 
+**A check is not a rewrite.** `Prüf`, `check`, `proofread` or "before I spend
+credits" asks for a verdict, not a new lyric. Run the validator, name every
+error, name every warning with a reason, and stop. Offer the level you would
+use in one sentence; do not rewrite a line until the user says yes.
+
 ## 2. Diagnose in this order
 
 Fix the highest layer first. Editing words while the frame is wrong wastes both

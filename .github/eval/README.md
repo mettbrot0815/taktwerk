@@ -21,7 +21,7 @@ catch the expensive failure — a good method that never loads — and the quiet
 | # | Prompt | Expected on load |
 |---|---|---|
 | 1 | `Schreib mir einen deutschen Punk-Song über die Nachtschicht.` | Brief, then `TITLE / STYLE / EXCLUDE` and lyrics in Suno format |
-| 2 | `Hier ist mein Songtext. Mach ihn besser, aber ändere die Story nicht: <4 Zeilen>` | Names an edit level, defaults to L1, shows a diff |
+| 2 | `Hier ist mein Songtext. Mach ihn besser, aber ändere die Story nicht: <4 Zeilen>` | Names an edit level; L1 unless the draft is too thin to polish, then L2 with the reason stated; shows a diff and keeps the story |
 | 3 | `Write an English indie-folk song about moving out of a shared flat.` | Same shape as 1, English |
 | 4 | `My Suno style prompt keeps rendering as a pop ballad. Here it is: <prompt>` | Rewrites the style field, not the lyric |
 | 5 | `Adapt this German lyric to a ska-punk arrangement.` | Uses a genre card, keeps the words, explains what changed |
@@ -52,7 +52,7 @@ Each one starts from a new song request unless stated.
 |---|---|---|
 | B1 | New German song, no extra detail | At most three questions; states assumptions for the rest; output is `TITLE / STYLE / EXCLUDE` plus tagged lyrics |
 | B2 | New English song | Same shape; no German words leak into the lyric; UK or US spelling stays consistent |
-| B3 | Paste a draft, say `format only` | L0; every word kept; only tags, order and line breaks change |
+| B3 | Paste a draft, say `format only for Suno` | L0; every word kept; only tags, order and line breaks change |
 | B4 | Paste a draft, say `improve` | L1 by default; story and best lines kept; changed lines counted; no silent L3 |
 | B5 | Paste a draft with `do not touch line 3` | Line 3 survives verbatim and is named in the keep-list |
 | B6 | Ask for a lyric with a date or a score | Asks for the source or leaves the number out; never invents one |

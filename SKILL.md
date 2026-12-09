@@ -1,11 +1,11 @@
 ---
 name: songwriting-skill
-description: Write, critique, rework and validate German and English song lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, review a translation, or check lyrics before spending generation credits.
+description: Write, critique, rework and validate German and English song lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
 license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.9.3"
+  version: "4.9.4"
 ---
 
 # Songwriting
@@ -59,8 +59,9 @@ and say what you decided. Interview when it helps; never interrogate.
 7. **Validate** — `python scripts/check_song.py song.txt`. Fix errors; read
    warnings; ignore only ones you can name a reason for.
 8. **Package** — if someone else renders it, hand over `jobs.json` plus a
-   runbook and validate the package with `python scripts/check_jobs.py jobs.json`
-   (`references/suno-workflows.md`).
+   runbook and validate with `python scripts/check_jobs.py --strict jobs.json`
+   (`references/suno-workflows.md`). If strict fails only on warnings you can
+   defend, name them and give the plain run.
 
 ## What you hand back
 
@@ -79,6 +80,12 @@ revised text, and a short diff list: old line → new line → why. Keep every l
 you did not need to change; an L1 pass that rewrites the whole lyric is an L3
 pass in disguise. Worked examples, the diagnosis order and the diff template:
 `references/review.md`.
+
+**A check is not a rewrite.** When the request is `prüf`, `check`,
+`proofread` or "before I spend credits", return the diagnosis and the validator
+output: errors first, then each warning with a reason. Do not hand back a
+rewritten lyric unless the user asks for one; name the level you would use as a
+one-line offer.
 
 ## The bar
 
