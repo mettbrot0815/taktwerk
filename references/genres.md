@@ -83,6 +83,8 @@ Tempos are the centre of the range, not a law.
 `German vocals, Oi! street punk at 168 BPM, distorted power chords, driving punk drums, shouted male lead, gang vocals, terrace-chant chorus, raw live mix, belligerent`
 - Lead: one guitar riff that survives being hummed without an amp.
 - Chorus: narrow range, repeated notes, fifty drunk people on the second listen.
+- Syllable density sits closer to folk than rap. The exception is hardcore, not
+  punk in general.
 - Exclude: `pop, autotune, ballad, clean vocals, EDM`
 
 ### Hardcore punk / D-beat
@@ -144,12 +146,25 @@ Tempos are the centre of the range, not a law.
 - The riff and the chorus share the same three notes. The song is a slogan with a
   body, so the chorus must survive being shouted by people who have had four
   beers.
+- Deutschrock is a broad label, not a test: a German-language rock song is not
+  automatically Deutschrock.
 - Exclude: `metalcore, autotune, pop, english vocals, ballad`
+
+### Hamburger Schule
+`German vocals, Hamburger Schule at 128 BPM, jangly electric guitars, organ, melodic bass, dry drums, deadpan male lead, 1990s indie mix, wry`
+- Intellectually playful and socially observant, with everyday imagery and
+  self-questioning. The references are Tocotronic, Blumfeld and Die Sterne:
+  study their sentence construction, not their lines.
+- The lyric is the point, but it still has to sing. Unusual syntax is welcome;
+  an essay with a backbeat is not.
+- Exclude: `metal, rap, autotune, stadium rock, english vocals`
 
 ### Neue Deutsche Welle
 `Neue Deutsche Welle at 132 BPM, driving drum machine, bouncy synth bass, bright analog synth lead, deadpan German male vocals, early 1980s production, playful`
 - Play it straight and deadpan; the joke dies if the vocal winks. German lyrics
   carry it, and English lines break the accent.
+- Use it as a compositional influence — dry analog synths, deadpan delivery,
+  minimal repetition — not as 1980s fancy dress.
 - Exclude: `modern EDM drop, metal, autotune, ballad`
 
 ### Eurodance / rave
@@ -162,6 +177,9 @@ Tempos are the centre of the range, not a law.
 - The joke is playing it straight. Never wink in the arrangement.
 - One note per syllable, open vowels, simple pure rhymes. A dense rap flow
   fights the genre.
+- Modern Schlager borrows dance-pop, drops and processed vocal fragments; the
+  lyric still runs on love, longing, memory and belonging. Change the production,
+  not the subject.
 - Exclude: `metal, punk, autotune, sadness`
 
 ### Partyschlager / Ballermann
@@ -170,6 +188,15 @@ Tempos are the centre of the range, not a law.
   The lyric has to work for a beer tent at one in the morning, not on headphones.
 - The arrangement is the joke; the vocal is dead serious. Never wink.
 - Exclude: `ballad, metal, rap, autotune, sadness`
+
+### Karneval / Kölsche Musik
+`German vocals, Karneval at 132 BPM, brass section, marching snare, accordion, gang vocals, dialect-coloured lead, live hall mix, celebratory`
+- Karneval is a context before it is a production: it borrows from Schlager,
+  brass-band pop and the local dialect song. The crowd sings the chorus, so one
+  line, repeated, beats a clever one.
+- Name the region in Style (`Kölsch`, `Mainzerisch`) and use its vocabulary, not
+  a generic carnival accent spelled into the words.
+- Exclude: `metal, rap, autotune, ballad, english vocals`
 
 ### Deutschrap
 `German rap at 88 BPM, boom-bap drums, deep 808 sub bass, dark sampled piano loop, gritty male rap vocals with clear German diction, ad-libs, dry punchy mix, confident`
@@ -237,6 +264,8 @@ Tempos are the centre of the range, not a law.
 ### Folk / singer-songwriter
 `indie folk at 84 BPM, fingerpicked acoustic guitar, upright bass, brushed drums, close-mic vocal, room noise, plain-spoken`
 - One voice, one guitar, one room. Any more must earn its place.
+- German references: Dota Kehr, Gisbert zu Knyphausen, Niels Frevert. Study the
+  observation and the restraint, not the lines.
 - Exclude: `EDM, autotune, arena, rap`
 
 ### Blues / swing
@@ -258,6 +287,13 @@ Tempos are the centre of the range, not a law.
 `cinematic orchestral rock at 96 BPM, war drums, low strings, full choir, brass, grim male lead, long build, massive final chorus, wide hall`
 - Energy is architecture: build for 60 seconds before the first full chorus.
 - Exclude: `lo-fi, rap, autotune, pop`
+
+### Mittelalter-Rock
+`German vocals, Mittelalter-Rock at 136 BPM, bagpipes, hurdy-gurdy, distorted guitars, double-kick drums, chant-like male lead, gang shouts, big hall reverb, theatrical`
+- The folk instruments carry the melody and the guitars carry the weight. One
+  concrete scene beats a list of archaic nouns; "medieval" is a setting, not a
+  vocabulary.
+- Exclude: `pop, rap, autotune, ballad, electronic`
 
 ## 4. Choosing a BPM
 

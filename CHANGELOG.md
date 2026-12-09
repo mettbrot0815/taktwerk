@@ -2,6 +2,19 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.5.0 - 2026-12-09
+
+- **Three cards:** Karneval / Kölsche Musik (context before production, one
+  repeatable line, dialect named in Style), Hamburger Schule (Tocotronic,
+  Blumfeld, Die Sterne; unusual syntax that still sings), Mittelalter-Rock
+  (bagpipes, hurdy-gurdy, double-kick; a setting, not a vocabulary).
+- **Refreshed:** Schlager now notes modern dance-pop production with unchanged
+  lyrical subjects; NDW is a compositional influence, not 1980s fancy dress;
+  Deutschrock gets the "not every German rock song" caveat; punk density is
+  closer to folk than rap, hardcore excepted; folk names Dota Kehr, Gisbert zu
+  Knyphausen and Niels Frevert as writing references.
+- 33 → 36 cards, counts corrected in `SKILL.md`, `README.md` and `HANDOVER.md`.
+
 ## 5.4.0 - 2026-12-09
 
 - **`craft.md` prosody:** three accents (word stress, sentence focus, beat

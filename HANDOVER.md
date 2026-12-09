@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.4.0, private beta
+- Version: 5.5.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -44,9 +44,9 @@ do not own it.
   calibration tracks. Claims are labelled established / convention / judgement.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
-- `references/genres.md`: style-prompt formula, descriptor vocabulary, 33 genre
-  cards (including Deutschpop, Deutschrock and Partyschlager), BPM map, exclude
-  strategy, adaptation procedure.
+- `references/genres.md`: style-prompt formula, descriptor vocabulary, 36 genre
+  cards (including Deutschpop, Deutschrock, Partyschlager, Karneval, Hamburger
+  Schule and Mittelalter-Rock), BPM map, exclude strategy, adaptation procedure.
 - `references/suno.md`: v6 models and plans, Simple vs Custom, field limits,
   sliders, directed section headers, bracket/parenthesis rules, Exclude.
 - `references/suno-workflows.md`: generate/judge loop, listening order, A/B

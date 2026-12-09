@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "5.4.0"
+  version: "5.5.0"
 ---
 
 # Taktwerk
@@ -156,7 +156,7 @@ it natively at L1/L2 — do not translate it again.
   and the German rap costumes.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
-- `references/genres.md` — style-prompt formula, descriptor vocabulary, and 33
+- `references/genres.md` — style-prompt formula, descriptor vocabulary, and 36
   genre cards with tempo, instruments, vocals, mix and excludes.
 - `references/suno.md` — v6 models and plans, Simple vs Custom, field limits,
   sliders, section tags and cues, parentheses, Exclude.
