@@ -32,7 +32,7 @@ project: bands and projects consume it, they do not own it.
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
   allowlist entry to silence a finding; remove the secret and rotate it.
 - CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, the
-  checker's self-test and both examples on Windows. Secret scanning stays in
+  checker's self-test and all three examples on Windows. Secret scanning stays in
   pre-commit. No skipped steps.
 
 ## Update protocol — run on every change
@@ -51,7 +51,7 @@ project: bands and projects consume it, they do not own it.
    python scripts/check_song.py --self-test
    python scripts/check_jobs.py --self-test
    python scripts/validate_skill.py .
-   python scripts/check_song.py examples/example-de.txt examples/example-en.txt
+   python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
    python scripts/check_jobs.py --strict examples/jobs-example.json
    ```
 
@@ -76,7 +76,7 @@ project: bands and projects consume it, they do not own it.
 - [ ] Would this help someone writing in a genre I did not think about?
 - [ ] Does it still work if the user speaks no English?
 - [ ] Are all numbers/limits labelled as reported or verified?
-- [ ] Does `check_song.py` still exit 0 on both examples and 1 on the self-test
+- [ ] Does `check_song.py` still exit 0 on all three examples and 1 on the self-test
       failure case?
 - [ ] Does `check_jobs.py --self-test` still pass?
 - [ ] Is `examples/jobs-example.json` regenerated after an example lyric or

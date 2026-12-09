@@ -165,8 +165,9 @@ taktwerk/
 │   ├── check_jobs.py        # jobs.json package validator, with --self-test
 │   └── validate_skill.py    # checks the skill folder against the spec
 ├── examples/
-│   ├── example-de.txt
-│   ├── example-en.txt
+│   ├── example-de.txt       # street punk
+│   ├── example-de-pop.txt   # Deutschpop
+│   ├── example-en.txt       # indie folk
 │   └── jobs-example.json   # validated render package
 └── .github/                 # CI, beta feedback template, trigger evals
 ```

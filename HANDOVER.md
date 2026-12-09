@@ -62,8 +62,8 @@ do not own it.
   runs through `check_song.py`).
 - `scripts/validate_skill.py`: checks the folder against the Agent Skills spec,
   plus version and genre-count consistency across the docs.
-- `examples/`: one German street-punk, one English indie-folk song, and a
-  validated `jobs-example.json` package. All pass.
+- `examples/`: a German street-punk song, a German Deutschpop song, an English
+  indie-folk song, and a validated `jobs-example.json` package. All pass.
 - `.github/eval/`: manual trigger and behaviour cases (8 should load, 7 should
   not, 12 behaviour checks) with a recording table. Full run on 4.9.4 in
   `RESULTS.md`: T1–T8 and B1–B12 load and pass, N1–N7 stay out. T6 (unrequested
@@ -84,7 +84,7 @@ pre-commit run --all-files
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
 python scripts/validate_skill.py .
-python scripts/check_song.py examples/example-de.txt examples/example-en.txt
+python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
 python scripts/check_jobs.py --strict examples/jobs-example.json
 ```
 

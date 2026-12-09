@@ -32,4 +32,4 @@ jobs:
       - name: Validate example package
         run: python scripts/check_jobs.py --strict examples/jobs-example.json
       - name: Validate examples
-        run: python scripts/check_song.py examples/example-de.txt examples/example-en.txt
+        run: python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt

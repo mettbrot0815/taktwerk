@@ -17,6 +17,9 @@ German hits ourselves.
 - **Repetition rule sharpened:** lexical repetition is a success factor in #1
   hits (Nunes et al., 2015), so the target is *semantic* repetition, not the hook.
   The checker's "identical chorus" warning stays a craft rule, not a market claim.
+- **`examples/example-de-pop.txt`** (new): a Deutschpop song at 112 BPM, clean on
+  the checker, next to the street-punk example so the German mainstream has a
+  reference. CI, `AGENTS.md`, `README.md` and the handover now check all three.
 - **`sources.md`**: new "Research — lyrics and popularity" table with four rows
   and confidence labels. No lyrics from any corpus are stored or shipped.
 
