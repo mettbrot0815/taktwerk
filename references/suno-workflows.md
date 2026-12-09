@@ -278,6 +278,11 @@ package lives in `examples/jobs-example.json`.
 - **Remixes:** a remix of someone else's song is not eligible for commercial
   use; a remix of your own paid-plan song can be, using a paid download credit.
 - **Lyrics you write are yours**, on any plan.
+- **German charts (GfK), since 30 July 2026:** the work must be *substantially
+  human-created*; AI may only support the creative process, and its use has to be
+  disclosed. A pure Suno generation is therefore very likely ineligible for the
+  Official German Charts. Say this before someone plans a release around a chart
+  position.
 
 ## 9. Free-plan realities
 

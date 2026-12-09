@@ -2,6 +2,24 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.13.2 - 2026-12-09
+
+Correction, after a challenge to a claim I had stated too confidently.
+
+- **Wrong claim:** 4.11.0 and `HANDOVER.md` said no German AI act had a real chart
+  run. That is false. Butterbro's `Verknallt in einen Talahon` — made with Udio, a
+  1960s/70s Schlager pastiche sung by the fictional La Chaya — entered the German
+  singles chart at #48 in August 2024 and stayed two weeks. It is the first
+  AI-generated song in the German charts, and it was criticised for racist
+  stereotypes.
+- **New fact for users:** since 30 July 2026 the BVMI principles for the Official
+  German Charts require a work to be substantially human-created, with AI only
+  supporting the creative process and its use disclosed. A pure Suno generation is
+  therefore very likely ineligible. Added to `suno-workflows.md` §8 and sourced.
+- **Decision unchanged:** no chart trawling. The documented case is meme plus
+  pastiche plus a fictional singer; that is novelty, not a craft model. The next
+  named case gets one paragraph, not a research session.
+
 ## 4.13.1 - 2026-12-09
 
 - **`BETA.md`** (new): the tester kit that removes the setup call. Install check,
@@ -76,10 +94,10 @@ metaphors. Rebuilt as a method.
   metaphor, two German practice guides. The method is labelled as our synthesis,
   not as measured fact.
 
-Research decision: the German AI-hit session was dropped as a standing task. No
-documented German AI act has a real chart run, so it would return novelty and
-unverified provenance. It stays as a one-paragraph check when a named track
-actually lands.
+Research decision: the German AI-hit session was dropped as a standing task. The
+reason given at the time — "no documented German AI act has a real chart run" —
+was wrong and is corrected in 4.13.2. The decision stands because the one
+documented case is novelty pastiche, not a craft model.
 
 ## 4.10.1 - 2026-12-09
 

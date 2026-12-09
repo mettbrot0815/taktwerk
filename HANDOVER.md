@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.13.1, private beta
+- Version: 4.13.2, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -136,12 +136,13 @@ pre-commit, not CI.
 
 ## Next moves
 
-1. **German AI-hit check, no hunting.** Only when a tester or the user names a
-   German-language AI track that actually landed: record genre, dialect or
-   register, hook shape, what the vocal does, how it was distributed, and whether
-   the AI claim is documented. One paragraph in `.github/research-de-ai-hits.md`
-   or nothing. No session, no chart trawling — the population is novelty and
-   unverified provenance, and popularity is not craft evidence.
+1. **German AI-hit check, no hunting.** One documented case: Butterbro's
+   `Verknallt in einen Talahon` (Udio, 1960s/70s Schlager pastiche, #48 for two
+   weeks in August 2024, racist-stereotype controversy). It worked as meme plus
+   pastiche plus a fictional singer, not as craft. Record the next named case the
+   same way — genre, hook, distribution, AI provenance — but do not trawl charts:
+   the population is novelty, and since 30 July 2026 the Official German Charts
+   require substantial human creation anyway.
 2. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
    Codex, Gemini). Send `BETA.md`, ask for the filled report, not "was it good".
    Their reports cover clients we do not install here.
