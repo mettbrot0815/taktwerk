@@ -8,6 +8,22 @@ All notable changes to this skill. Version follows semver.
 - `sources.md` records that the calibration tracks are listening references, not
   evidence that a named technique occurs in them.
 
+## 5.7.2 - 2026-12-09
+
+Calibration changes from the review of the revised rap example.
+
+- **Anti-slop test refined:** replace the rhyme word with a natural non-rhyming
+  alternative instead of deleting it. Deletion breaks the grammar of almost any
+  sentence; replacement tests whether the image has a reason to exist.
+- **`rap.md`:** *objective* and *scene counterpart* are now separate from the
+  *lyric addressee*. A verse can be narrated to the listener while the foreman
+  stands in front of the speaker. An observational opening may delay the
+  objective, but not past bar 8.
+- **`craft.md` / `SKILL.md`:** concrete details must have narrative function. A
+  cable, a form, a signature are props until the character acts on them, refuses
+  them, or pays for them.
+- No example or render change; the next eight bars await approval.
+
 ## 5.7.1 - 2026-12-09
 
 The example was teaching the pattern the critique named, so the rule and the

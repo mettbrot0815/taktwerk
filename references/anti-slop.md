@@ -135,8 +135,10 @@ Und zähl die Paletten, bis der Morgen es wagt
 The morning is personified to finish a rhyme with `Plan sagt`. Nothing is at
 stake, nothing follows, and the image has no referent: the rhyme chose the line.
 It is the most common way a draft looks poetic and says nothing.
-*Test:* remove the rhyme word and ask what the image means. If the answer is
-"nothing, it sounded good", cut it.
+*Test:* replace the rhyme word with a natural, non-rhyming alternative. If the
+image no longer has a reason to exist — nothing is observed, revealed or changed
+— the rhyme was writing the line. Do not just delete the word; that breaks the
+grammar of almost any sentence.
 *Repair:* keep the action, drop the metaphor: `Und zähl die Paletten, bis die
 Frühschicht kommt`.
 

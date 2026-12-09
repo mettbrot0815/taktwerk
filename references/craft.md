@@ -63,6 +63,11 @@ Every verse needs at least two of: a place, an object, a physical action, a
 sensory detail, a specific time, an awkward true detail. One detail is
 decoration; two interacting details make a scene.
 
+**A detail is not good because it is specific. It is good because the character
+has to do something with it.** A cable, a form, a signature: props. A cable he is
+afraid to touch, a form he refuses to sign: scene. If the character cannot act on
+it, it is set dressing, however precise the noun.
+
 Where the detail comes from, best first:
 
 1. **The user's real life.** Ask once, in the brief: a street, a nickname, an

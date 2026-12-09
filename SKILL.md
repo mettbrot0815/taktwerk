@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "5.7.1"
+  version: "5.7.2"
 ---
 
 # Taktwerk
@@ -108,6 +108,8 @@ one-line offer.
 - **Two concrete details per verse** is a diagnostic, not a pass/fail gate: a
   place, an object, a physical action, a sensory detail, a time, or a humiliating
   true thing. One detail is decoration; two interacting details make a scene.
+- **Details must do something.** A specific noun is a prop until a character acts
+  on it, refuses it, or pays for it.
 - **Chorus is a claim, not a summary.** It must survive the tenth listen and
   fifty drunk people on the second. Change one line in the final chorus so the
   repeat reveals something.

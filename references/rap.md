@@ -34,14 +34,20 @@ If one fails, the line is paper, not rap.
 
 ### The first four bars
 
-By bar 4 the listener must be able to answer two questions:
+By bar 4, establish two different things:
 
-- **What does the speaker want?** One objective: get paid, get out, get even, keep
-  the job, hide the mistake. Not four.
-- **Who is he talking to?** The foreman, the rival, the buyer, himself.
+- **Objective** — what the speaker wants: get paid, get out, get even, keep the
+  job, hide the mistake. One, not four.
+- **Scene counterpart** — the person he is dealing with: the foreman, the rival,
+  the buyer.
 
-A verse with twelve details and no objective is a scene report. A verse with no
-addressee is a monologue to the room. Neither is a rap yet.
+The **lyric addressee** is who he is speaking to: the listener, the counterpart,
+himself. It is not the same as the scene counterpart. A verse can be narrated to
+the listener while the foreman stands in front of him.
+
+**Exception:** an observational or scene-setting opening may delay the objective,
+but it must earn the delay with a voice or an image that holds. If neither the
+objective nor the counterpart is clear by bar 8, it is a scene report, not a rap.
 
 ## 2. The bar
 
