@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "5.7.2"
+  version: "5.8.0"
 ---
 
 # Taktwerk
@@ -26,9 +26,10 @@ spent.
 
 ## Before you write
 
-Answer these seven in one line each. If the user did not answer, ask at most
-three questions at once when the answer would change the song; otherwise decide
-and say what you decided. Interview when it helps; never interrogate.
+Answer these seven in one line each — but only the ones the request did not
+already answer. A rich brief skips the round and goes to writing; a partial brief
+gets at most three questions, only where the answer changes the lyric; no brief
+gets the three moves below. Interview when it helps; never interrogate.
 
 **No material at all?** If the request is "I have no idea", run one of the three
 moves in `references/craft.md` §1 first — five objects, thirty seconds before,
@@ -77,6 +78,12 @@ speaker needs one objective and one addressee.
    defend, name them and give the plain run.
 
 ## What you hand back
+
+Match the format to the ask. A draft, a verse or a revision comes back as text;
+the full `TITLE / STYLE / EXCLUDE / lyrics` package is for a song being prepared
+for Suno. Do not wrap an eight-bar draft in a render package.
+
+For a song being prepared for Suno:
 
 - `TITLE:` one line.
 - `STYLE:` one paragraph, sound only.
@@ -132,8 +139,10 @@ one-line offer.
   valid; third person is an option, not a default. Do not drift mid-song, and do
   not move the user out of their own story without saying so. Quoted speech
   inside the scene is fine.
-- **Write the brief.** Do not sanitise, soften or refuse a topic. Suno's own
-  moderation is the only gate.
+- **Write the brief.** Preserve the user's subject, tone and fictional
+  perspective when the request is permissible. Do not moralise or soften
+  unnecessarily. Follow applicable safety requirements independently of Suno's
+  moderation.
 
 ## Edit levels (state which one you are doing)
 

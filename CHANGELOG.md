@@ -8,6 +8,34 @@ All notable changes to this skill. Version follows semver.
 - `sources.md` records that the calibration tracks are listening references, not
   evidence that a named technique occurs in them.
 
+## 5.8.0 - 2026-12-09
+
+Release candidate for the weekend. P0 fixes and consistency, no new genre cards.
+
+- **Safety instruction replaced.** The skill no longer says Suno moderation is the
+  only gate. It preserves the user's subject, tone and fictional perspective when
+  the request is permissible, and follows applicable safety requirements
+  independently of the platform.
+- **Adaptive brief and conditional output.** A rich brief goes straight to
+  writing; a partial one gets only the missing decisions. A draft or verse comes
+  back as text; only a render preparation gets `TITLE / STYLE / EXCLUDE / lyrics`.
+- **Consistency:** two concrete details are a diagnostic, not a gate; the
+  multi-rhyme rung is a recommendation for technical rap; eight AABB couplets are
+  allowed when the isometry is deliberate; battle, narrative and technical modes
+  are separated before block rules apply.
+- **New rap example, `Zeugenzeile`,** replaces the rejected `Nachtschicht`:
+  objective by bar 4, the foreman as scene counterpart, a clear form layout
+  (checker line vs witness line), the refusal's cost is bureaucratic rather than
+  violent, and the exit no longer references an unestablished "diesmal".
+- **Checker:** `--help` on both scripts; long-lyrics warning no longer claims a
+  universal 3,000-character rush threshold; number warning asks whether each
+  number earns its place.
+- **Suno facts:** free trial downloads split by account creation date (before/on
+  or after 3 Sep 2026); commercial rights attach to songs downloaded while
+  subscribed, not to every song merely made on a paid plan.
+- **Packaging:** `BETA-README.md` is the tester-facing README, so the package no
+  longer advertises maintainer files or a private clone command.
+
 ## 5.7.2 - 2026-12-09
 
 Calibration changes from the review of the revised rap example.

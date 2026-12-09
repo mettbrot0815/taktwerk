@@ -334,7 +334,10 @@ def check(
     if len(lyrics) > limits["lyrics"]:
         errors.append(f"lyrics {len(lyrics)} chars > {limits['lyrics']}")
     elif len(lyrics) > 3000:
-        warnings.append(f"lyrics {len(lyrics)} chars; over 3000 gets rushed")
+        warnings.append(
+            f"long lyric input ({len(lyrics)} chars); review syllable density, "
+            "section length and tempo - compression is model- and take-dependent"
+        )
     elif len(lyrics) < 600:
         warnings.append(f"lyrics only {len(lyrics)} chars; enough for a full song?")
 
@@ -459,7 +462,7 @@ def check(
     if len(nums) > 2:
         lines = number_lines(lyrics.splitlines())
         warnings.append(
-            f"{len(nums)} different numbers ({', '.join(sorted(nums))}); keep one, on the punchline"
+            f"{len(nums)} different numbers ({', '.join(sorted(nums))}); check each earns its place"
         )
         for line in lines[:4]:
             warnings.append("  number: " + line)
@@ -747,6 +750,9 @@ def main(argv: list[str]) -> int:
     lyrics_only = False
     verse_only = False
     for arg in argv:
+        if arg in ("--help", "-h"):
+            print(__doc__.strip())
+            return 0
         if arg == "--self-test":
             return self_test()
         if arg in ("--lyrics-only", "-l"):

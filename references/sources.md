@@ -4,6 +4,10 @@ What this skill claims, where it comes from, and how much to trust it. When you
 change a claim, change its row. Help-centre pages were checked on 2026-12-09;
 Suno ships fast, so recheck anything that decides a purchase.
 
+Time-sensitive rows — models, plans, downloads, rights — carry the date checked
+and are rechecked when Suno changes a model, a plan or the terms. When two help
+pages disagree, record both rather than choosing the convenient one.
+
 ## Verified — Suno's own documentation
 
 | Claim | Source | Notes |
@@ -18,8 +22,8 @@ Suno ships fast, so recheck anything that decides a purchase.
 | Three paid plans — Pro, Premier, Platinum — all with commercial use; Studio is Premier and up | https://help.suno.com/en/articles/14617153 | Official |
 | Free plan: 50 credits/day, personal non-commercial use, Suno retains ownership | https://help.suno.com/en/articles/9601601 ; https://help.suno.com/en/articles/2416769 | Official |
 | Pro 2,500 credits/month; Premier 10,000/month | https://help.suno.com/en/articles/2417089 | Official; page predates Platinum |
-| Downloads: free 7 lifetime; Pro 20/month; Premier 60/month; one song counts once, stems included; unused downloads do not roll over; Studio downloads are exempt; extra downloads can be bought | https://help.suno.com/en/articles/13614785 ; https://help.suno.com/en/articles/13876865 | Official |
-| Paid plans grant commercial use; free is non-commercial | https://help.suno.com/en/articles/9601985 | Official |
+| Downloads: Pro 20/month; Premier 60/month; free accounts created before 3 Sep 2026 get up to 7 lifetime trial downloads, later accounts may occasionally receive trials; trial downloads are not commercial; one song counts once, stems included; unused downloads do not roll over; Studio downloads are exempt; extra downloads can be bought | https://help.suno.com/en/articles/13614785 ; https://help.suno.com/en/articles/13876865 | Official |
+| Songs **downloaded while subscribed** are granted commercial-use rights; that does not guarantee copyright, which is determined by the user's copyright office | https://help.suno.com/en/articles/9601665 ; https://help.suno.com/en/articles/9601985 | Official |
 | A remix of another creator's song is not eligible for commercial use; your own paid-plan song can be | https://help.suno.com/en/articles/5663873 ; https://help.suno.com/en/articles/9604993 | Official |
 | Weirdness is Safe ↔ Chaos with 50% normal; Style Influence is Loose ↔ Strong; Audio Influence appears with an upload | https://help.suno.com/en/articles/6141377 | Official |
 | Exclude sits under Advanced Options and takes instruments, genres, etc. | https://help.suno.com/en/articles/3161921 | Official |

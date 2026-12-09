@@ -532,6 +532,9 @@ def main(argv: list[str]) -> int:
     paths: list[str] = []
     strict = False
     for arg in argv:
+        if arg in ("--help", "-h"):
+            print(__doc__.strip())
+            return 0
         if arg == "--self-test":
             return self_test()
         if arg == "--strict":

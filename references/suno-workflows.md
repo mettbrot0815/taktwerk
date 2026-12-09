@@ -272,12 +272,15 @@ package lives in `examples/jobs-example.json`.
 
 ## 8. Plans, downloads, rights
 
-- **Free:** 50 credits/day, v6-mini, 7 lifetime trial downloads, personal and
-  non-commercial only.
+- **Free:** 50 credits/day, v6-mini; personal and non-commercial only. Trial
+  downloads: accounts created **before 3 September 2026** get up to 7 lifetime;
+  accounts created **on or after** may occasionally receive trials. Trial
+  downloads are not eligible for commercial use; extra downloads can be bought.
 - **Pro:** 2,500 credits and 20 downloads a month. **Premier:** 10,000 and 60,
   plus Studio. **Platinum:** larger allowances and visual credits.
-- **Commercial use:** songs made on any paid plan are granted commercial use.
-  Copyright is still decided by your country's copyright office, not by Suno.
+- **Commercial use:** songs **downloaded while subscribed** are granted
+  commercial-use rights. That is not a copyright: copyright is decided by your
+  country's copyright office, not by Suno.
 - **Remixes:** a remix of someone else's song is not eligible for commercial
   use; a remix of your own paid-plan song can be, using a paid download credit.
 - **Lyrics you write are yours**, on any plan.

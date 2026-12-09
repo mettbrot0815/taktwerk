@@ -1,23 +1,23 @@
-TITLE: Nachtschicht
+TITLE: Zeugenzeile
 STYLE: German vocals, Deutschrap at 90 BPM, boom-bap drums, dusty sampled piano, warm upright bass, clear male rap vocal, dry punchy mix, 1990s
 EXCLUDE: trap, drill, autotune, sung chorus
 
 [Verse 1]
-Der Meister zählt die Stunden, ich zähl Sicherungen
-Zwei Kabel, ein Prüfgerät, keine Erklärungen
-Mein Name auf dem Zettel, darunter ein Fragezeichen
-Er will meine Unterschrift, ich will hier raus
+Der Meister zählt die Stunden, ich zähl die Sicherungen
+Ein Kabel liegt frei, und das Prüfgerät ist stumm
+Mein Name steht als Prüfer da, die Zeugenzeile ist leer
+Er will meine Unterschrift. Ich geb sie nicht her.
 Ich hab geschwiegen, als die Maschine Funken schlug
-Und den Kopf gesenkt, als wär das Strafe genug
-Jetzt hält er mir das Formular hin, als wär die Sache klar
+Sie lief weiter, bis der Meister wiederkam
+Jetzt hält er mir das Formular hin und tippt auf die Zeile
 „Das mit den Funken“, sagt er, „war doch gar nichts“
-Ich sag: „Dann schreib es selbst, du warst der Erste, der es sah“
+Ich sag: „Du warst der Erste, der es melden sollte“
 Er sagt: „Du warst dabei, und du hast nichts gesagt“
-Ich sag: „Ich hab geschwiegen, und das war nicht klug“
-„Doch unterschreiben für dich, das mach ich nicht, genug“
-Er wird laut, die Halle hallt, die Frühschicht kommt rein
-Ich leg den Stift hin, und ich sag nur: „Nein“
-Die Weste hängt am Haken, sie riecht nach der Nachtschicht
-Ich geh raus, und diesmal warte ich nicht
+Ich sag: „Dann schreib es selbst, ich unterschreib es nicht“
+Er zuckt mit den Schultern und nimmt den Stift
+Er schreibt meinen Namen auch in die Zeugenzeile
+Seine Unterschrift darunter, klein und sauber
+Ich lass die Weste hängen, sie riecht nach der Schicht
+Ich geh raus und dreh mich nicht
 
 [End]

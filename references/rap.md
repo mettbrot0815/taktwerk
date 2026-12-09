@@ -73,7 +73,8 @@ objective nor the counterpart is clear by bar 8, it is a scene report, not a rap
 
 ## 3. The rhyme ladder
 
-Every verse needs at least one rung above the end rhyme. *(Judgement)*
+Technical rap usually benefits from at least one rung above the end rhyme. A
+plain narrative verse can live on end rhymes if the story carries it. *(Judgement)*
 
 1. **Endreim** — `Haus/Maus`. The floor, not the goal.
 2. **Mehrsilbiger Reim / Multi** — the umbrella. `Doppelreim`, `Dreifachreim` and
@@ -100,9 +101,15 @@ working rappers to call that a scene standard; treat the loose usage as
 observed, not established. *(Unverified)*
 
 **Vary the scheme.** Eight uninterrupted AABB couplets are the sound of a rhyme
-scheme, not a verse. Move between couplets, a chain, an isolated punchline and an
-unrhymed transition. If every second line exists to close the one before it, the
-rhyme is writing the verse. *(Judgement)*
+scheme, not a verse — unless the isometry is a deliberate effect. Move between
+couplets, a chain, an isolated punchline and an unrhymed transition. If every
+second line exists to close the one before it, the rhyme is writing the verse.
+*(Judgement)*
+
+**Do not call a rhyme perfect by habit.** `hat/gesagt` is imperfect (vowel
+quantity and coda), `nicht/Stift` shares a vowel but not the coda, and
+`Nachtschicht/nicht` depends on the compound's secondary stress. Say what the
+rhyme sacrifices; do not upgrade a near rhyme to close a paragraph.
 
 ## 4. What actually rhymes
 
@@ -244,6 +251,16 @@ One per bar is a useful exercise, not a universal requirement. *(Judgement)*
 ## 9. The 16
 
 A default exercise, not a scene law. *(Judgement)*
+
+### Three modes
+
+- **Battle / punchline:** setup, escalation, payoff. Punchlines on block ends.
+- **Narrative / scene:** event, conflict, consequence. The payoff can wait; a
+  punchline every four bars makes it sound like a battle verse.
+- **Technical / multis:** rhyme architecture first. The story can be thin, but
+  the meaning still has to survive the rhyme.
+
+Identify the mode before applying the block rules.
 
 | Bars | Job |
 |---|---|

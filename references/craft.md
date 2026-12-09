@@ -60,8 +60,8 @@ Run these silently on every draft before showing it.
 ### Gate 1 — Concrete Detail
 
 Every verse needs at least two of: a place, an object, a physical action, a
-sensory detail, a specific time, an awkward true detail. One detail is
-decoration; two interacting details make a scene.
+sensory detail, a specific time, an awkward true detail — as a diagnostic, not a
+pass/fail gate. One detail is decoration; two interacting details make a scene.
 
 **A detail is not good because it is specific. It is good because the character
 has to do something with it.** A cable, a form, a signature: props. A cable he is
