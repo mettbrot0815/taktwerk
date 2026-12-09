@@ -64,8 +64,9 @@ edit level, keeps what works, and shows the changes before replacing anything.
 
 ## Install
 
-Requirements: an Agent Skills-compatible agent. Python 3.9+ only if the
-validator should run. No network, API key or music account is used.
+Requirements: an Agent Skills-compatible agent. Python 3.12+ only if the
+validator should run; Windows is the only tested platform for the scripts. No
+network, API key or music account is used.
 
 **One command** with the [Skills CLI](https://github.com/vercel-labs/skills):
 

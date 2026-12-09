@@ -35,25 +35,3 @@ jobs:
         run: python scripts/check_song.py --self-test
       - name: Validate examples
         run: python scripts/check_song.py examples/example-de.txt examples/example-en.txt
-
-  compatibility:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - python-version: "3.9"
-            os: windows-2022
-          - python-version: "3.12"
-            os: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: Validate skill folder
-        run: python scripts/validate_skill.py .
-      - name: Validator self-test
-        run: python scripts/check_song.py --self-test
-      - name: Validate examples
-        run: python scripts/check_song.py examples/example-de.txt examples/example-en.txt

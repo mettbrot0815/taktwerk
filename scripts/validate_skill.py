@@ -4,10 +4,8 @@
 Usage:
   python validate_skill.py [skill_dir]
 
-Stdlib only. Exit 0 = valid, 1 = problem, 2 = nothing to validate.
+Stdlib only; Python 3.12+. Exit 0 = valid, 1 = problem, 2 = nothing to validate.
 """
-
-from __future__ import annotations
 
 import re
 import sys

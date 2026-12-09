@@ -2,15 +2,22 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.4.3 — 2026-12-09
+
+- Python 3.12 is now the supported baseline: `requires-python`, the ruff target,
+  the skill's compatibility metadata and the docs say 3.12; the per-file
+  `from __future__` imports are gone.
+- `zip()` calls now pass `strict=False` explicitly (ruff B905 under py312).
+- CI is a single Windows job on Python 3.12. No matrix, no Linux legs.
+- `pyproject.toml` version and description now match the skill (was 2.0.0,
+  "any genre").
+
 ## 4.4.2 — 2026-12-09
 
-- CI runs on Windows only for now: lint, secret scan and validation on Python
-  3.12; compatibility on 3.9 (`windows-2022`) and 3.12.
+- CI moved to Windows only.
 
 ## 4.4.1 — 2026-12-09
 
-- CI now runs the scripts on Python 3.9 and 3.13; lint and secret scanning stay
-  on one runner.
 - `validate_skill.py` fails when `SKILL.md`, `HANDOVER.md` and the latest
   `CHANGELOG.md` heading disagree on version, or when a doc states a genre-card
   count that differs from `genres.md`.

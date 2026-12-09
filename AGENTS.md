@@ -20,7 +20,7 @@ project: bands and projects consume it, they do not own it.
   `references/` and is loaded on demand.
 - References stay one level deep, focused, and named for the question they
   answer.
-- Scripts are stdlib-only, Python 3.9+, and every script has a `--self-test` or
+- Scripts are stdlib-only, Python 3.12+, and every script has a `--self-test` or
   a fixture check.
 - Examples are complete, original, and validated by the checker.
 
@@ -28,7 +28,7 @@ project: bands and projects consume it, they do not own it.
 
 - `pre-commit install` once per clone. Hooks: trailing whitespace, EOF, YAML,
   large files, merge markers, line endings, ruff, ruff-format, gitleaks.
-- Python lint/format config lives in `pyproject.toml` (py39, 100 cols).
+- Python lint/format config lives in `pyproject.toml` (py312, 100 cols).
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
   allowlist entry to silence a finding; remove the secret and rotate it.
 - CI (`.github/workflows/validate.yml`) runs the same checks plus the skill

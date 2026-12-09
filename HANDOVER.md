@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.4.2, private beta
+- Version: 4.4.3, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -43,9 +43,10 @@ do not own it.
   structure, chorus consistency, line length, number density, filler/slop,
   Style negations, repeat shorthand, long cues, duplicate verse numbers, sung
   parentheses, rhyme scheme).
-- `scripts/validate_skill.py`: checks the folder against the Agent Skills spec.
+- `scripts/validate_skill.py`: checks the folder against the Agent Skills spec,
+  plus version and genre-count consistency across the docs.
 - `examples/`: one German street-punk, one English indie-folk song. Both pass.
-- Tooling: `pyproject.toml` (ruff, py39, 100 cols), pre-commit (ruff,
+- Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
   ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
   `.editorconfig`, CI with full-history secret scan, Dependabot (majors off).
 - Installed locally as a junction:

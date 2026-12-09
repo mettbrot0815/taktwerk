@@ -10,10 +10,8 @@ Usage:
 missing sections become warnings instead of errors.
 
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = bad usage.
-Stdlib only; Python 3.9+.
+Stdlib only; Python 3.12+.
 """
-
-from __future__ import annotations
 
 import re
 import sys
@@ -371,7 +369,7 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     if len(choruses) > 1:
         first = norm(choruses[0])
         for i, other in enumerate(choruses[1:], 2):
-            diff = sum(1 for a, b in zip(first, norm(other)) if a != b)
+            diff = sum(1 for a, b in zip(first, norm(other), strict=False) if a != b)
             diff += abs(len(first) - len(norm(other)))
             if diff > 1:
                 warnings.append(
@@ -494,7 +492,9 @@ def report(path: Path, lyrics_only: bool = False) -> int:
     if finals and choruses:
         first = [norm_line(line) for line in choruses[0] if line.strip()]
         last = [norm_line(line) for line in finals[0] if line.strip()]
-        delta = sum(1 for a, b in zip(first, last) if a != b) + abs(len(first) - len(last))
+        delta = sum(1 for a, b in zip(first, last, strict=False) if a != b) + abs(
+            len(first) - len(last)
+        )
         print(f"  final chorus delta {delta} line(s)")
     print(
         "  order: "
