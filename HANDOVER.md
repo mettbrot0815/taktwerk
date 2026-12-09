@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.1.0, private beta
+- Version: 5.2.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -37,6 +37,10 @@ do not own it.
   explanation, mouth, symmetry), eleven mechanisms with a test and a repair each,
   the repair ladder with a German worked rewrite, what is *not* slop, the Suno
   performance tells, and the source list.
+- `references/rap.md`: the bar and syllables per style, the rhyme ladder with
+  `Doppelreim`/`Dreifachreim` and the near-rhyme verdicts, Binnenreim density,
+  flow and stress, the 16, the German rap costumes, regional markers and three
+  calibration tracks. Claims are labelled established / convention / judgement.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
 - `references/genres.md`: style-prompt formula, descriptor vocabulary, 33 genre
@@ -119,6 +123,11 @@ pre-commit, not CI.
   text format; every job lyric runs through the same `check_song.py` rules.
   Unknown keys are errors so a typo cannot silently drop a field.
 - **No API calls from the skill.** It produces text; the caller sends it.
+- **German rap is the lead wedge.** The skill stays broad, but the beta promise
+  leads with rap and rhyme technique: highest request volume, and rhyme is the
+  one craft marker a listener can judge without hearing the track. `rap.md`
+  labels every claim established / convention / judgement so scene advice does
+  not turn into fake fact.
 - **No lyric-corpus pipeline.** The German corpus (Songkorpus, 15k+,
   copyright-protected) and the hit-lyric studies exist; both describe the
   average, which is what anti-slop resists. Cite them, do not calibrate to them.

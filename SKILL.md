@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "5.1.0"
+  version: "5.2.0"
 ---
 
 # Taktwerk
@@ -33,6 +33,10 @@ and say what you decided. Interview when it helps; never interrogate.
 **No material at all?** If the request is "I have no idea", run one of the three
 moves in `references/craft.md` §1 first — five objects, thirty seconds before,
 one quoted sentence. Then ask only what is still missing.
+
+**Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md`:
+one bar carries one line, the rhyme ladder starts at the end rhyme, and the
+punchline owns the last bar of a block.
 
 1. **Who sings, to whom?** A band to a room, a character to one person, a
    narrator to themselves. Pick one and keep it.
@@ -147,6 +151,9 @@ it natively at L1/L2 — do not translate it again.
 - `references/anti-slop.md` — the six tests, the mechanisms behind AI-sounding
   German (genitive metaphor, `in mir`, personified abstraction, machine
   symmetry), the repair ladder with a worked rewrite, and what is *not* slop.
+- `references/rap.md` — the bar, the rhyme ladder (`Doppelreim`,
+  `Dreifachreim`, `Reimkette`), near rhymes that work, flow and stress, the 16,
+  and the German rap costumes.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
 - `references/genres.md` — style-prompt formula, descriptor vocabulary, and 33

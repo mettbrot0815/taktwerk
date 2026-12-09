@@ -2,6 +2,25 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.2.0 - 2026-12-09
+
+German rap gets its own reference — the lead wedge for the beta.
+
+- **`references/rap.md`** (new): the bar and syllables per style; the rhyme
+  ladder with `Doppelreim` (two syllables), `Dreifachreim`, `Reimkette` and
+  `Wortspaltung`; a near-rhyme verdict table; the `-en` threshold; Binnenreim
+  density by verse type; flow and stress; the 16; German rap costumes and AI
+  tells; regional markers; three calibration tracks.
+- **Corrections from scene research:** `Doppelreim` is two syllables, not three;
+  `Tag/Takt` is not a rhyme; there is no universal snare-placement rule; the
+  syllable ranges are writing practice, not industry standards. The file labels
+  every claim established / convention / judgement.
+- `SKILL.md` loads the file for rap requests; `craft.md` points to it from the
+  rhyme section; `HANDOVER.md` records rap as the lead wedge.
+- Sources: the Cambridge Kollegah case study, the LMU dissertation on German rap
+  and the tagesschau youth-language report. Ranges and thresholds are marked as
+  judgement, not sourced as fact.
+
 ## 5.1.0 - 2026-12-09
 
 Research pass on lyric analysis, after the question of whether we should measure

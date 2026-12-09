@@ -196,7 +196,8 @@ German: the diagnosis lands, and the user can look the term up.
 
 Spelling is not sound, and a Reimlexikon gives you candidates, not decisions: the
 pair has to mean something. Take the ordinary word that rhymes over the exotic
-one that does not.
+one that does not. For rap, the rhyme ladder, the near-rhyme verdicts and the
+bar budget are in `rap.md`.
 
 ## 5. Prosody (does it sing?)
 
