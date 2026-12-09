@@ -2,6 +2,13 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.9.7 - 2026-12-09
+
+- Scope: cross-host verification is not a release task. The eval runs on the
+  host installed here; other clients are covered by beta reports, not by
+  installing Claude Code, Codex, Gemini or Cursor. Removed the second-host item
+  from next moves and pending.
+
 ## 4.9.6 - 2026-12-09
 
 - "Improve" still defaults to L1, but a draft with no concrete image to polish

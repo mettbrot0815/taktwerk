@@ -78,6 +78,7 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
   changed, L2 offered as a one-line option.
 - Only one host and one model. Triggering and review behaviour are model- and
   host-dependent; a pass here does not prove a pass on Claude Code or Codex.
+  Other clients are covered by beta reports, not by installing their CLIs here.
 
 ## Release bar
 
@@ -88,6 +89,5 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
 
 ## Pending
 
-- A run on a second host (Claude Code or Codex).
 - Render-based pronunciation and take quality: needs Suno credits and a native
   German ear.

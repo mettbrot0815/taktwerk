@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.9.6, private beta
+- Version: 4.9.7, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -118,15 +118,14 @@ pre-commit, not CI.
 
 ## Next moves
 
-1. Repeat the full set on a second host (Claude Code or Codex) and append to
-   `.github/eval/RESULTS.md`. One host is not evidence for another.
-2. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
-   Codex, Gemini). Ask for the issue-template fields, not "was it good".
-3. Run one real render per genre card and fix the cards that drift. Do not burn
+1. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
+   Codex, Gemini). Ask for the issue-template fields, not "was it good". Their
+   reports cover clients we do not install here.
+2. Run one real render per genre card and fix the cards that drift. Do not burn
    credits on tests; use v6-mini, which still reports tags.
-4. Turn the recurring beta complaints into reference edits, one commit each,
+3. Turn the recurring beta complaints into reference edits, one commit each,
    bumping `metadata.version` and `CHANGELOG.md`.
-5. Decide the product name before any public announcement.
+4. Decide the product name before any public announcement.
 
 ## Known limits
 
@@ -144,10 +143,11 @@ pre-commit, not CI.
   contractions). Treat outliers as prompts to read the line aloud.
 - Slider starting points and genre reliability are reported practice, not a
   controlled test. Do not present them as Suno guarantees.
-- Trigger evals are manual and model-dependent. A pass on one host does not
-  prove a pass on another; record the agent and model with the result. A naked
-  `format only` on a six-line draft is skipped as a micro-task; the phrase
-  `format this lyric for Suno` loads reliably.
+- Trigger evals are manual and model-dependent. We verify on the host installed
+  here; other clients are beta testers' reports, not a release gate. Record the
+  agent and model with every result. A naked `format only` on a six-line draft
+  is skipped as a micro-task; the phrase `format this lyric for Suno` loads
+  reliably.
 
 ## Working commands
 
