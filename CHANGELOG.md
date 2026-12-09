@@ -2,6 +2,13 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.5.0 — 2026-12-09
+
+- New `references/review.md`: the diagnosis order, L0–L3 worked examples in
+  German and English, the old → new → why diff format, the keep-list, and how
+  to handle translations and machine-written text.
+- `SKILL.md`, README and HANDOVER point to it.
+
 ## 4.4.3 — 2026-12-09
 
 - Python 3.12 is now the supported baseline: `requires-python`, the ruff target,
@@ -9,8 +16,8 @@ All notable changes to this skill. Version follows semver.
   `from __future__` imports are gone.
 - `zip()` calls now pass `strict=False` explicitly (ruff B905 under py312).
 - CI is a single Windows job on Python 3.12. No matrix, no Linux legs.
-- gitleaks runs from the official Windows zip; the action's asset naming only
-  serves Linux/macOS tarballs.
+- gitleaks stays in pre-commit. The action has no working Windows asset path,
+  so CI does not run it.
 - `pyproject.toml` version and description now match the skill (was 2.0.0,
   "any genre").
 

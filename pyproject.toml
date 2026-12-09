@@ -1,6 +1,6 @@
 [project]
 name = "songwriting-skill"
-version = "4.4.3"
+version = "4.5.0"
 description = "Suno-only Agent Skill for German and English lyrics and v6 style prompts"
 requires-python = ">=3.12"
 license = "CC-BY-4.0"

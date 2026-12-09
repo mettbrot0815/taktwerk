@@ -31,8 +31,9 @@ project: bands and projects consume it, they do not own it.
 - Python lint/format config lives in `pyproject.toml` (py312, 100 cols).
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
   allowlist entry to silence a finding; remove the secret and rotate it.
-- CI (`.github/workflows/validate.yml`) runs the same checks plus the skill
-  validator, the checker's self-test and both examples. No skipped steps.
+- CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, the
+  checker's self-test and both examples on Windows. Secret scanning stays in
+  pre-commit. No skipped steps.
 
 ## Update protocol — run on every change
 

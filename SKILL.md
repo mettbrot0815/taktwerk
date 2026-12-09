@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.4.3"
+  version: "4.5.0"
 ---
 
 # Songwriting
@@ -76,7 +76,8 @@ and say what you decided. Interview when it helps; never interrogate.
 Hand back the level and scope in one line, one thing that already works, the
 revised text, and a short diff list: old line → new line → why. Keep every line
 you did not need to change; an L1 pass that rewrites the whole lyric is an L3
-pass in disguise.
+pass in disguise. Worked examples, the diagnosis order and the diff template:
+`references/review.md`.
 
 ## The bar
 
@@ -125,6 +126,8 @@ translate it again.
 - `references/craft.md` — voice, the three gates, structure arc, rhyme, prosody,
   German stress and cadence, anti-slop lists (German and English), revision
   protocol.
+- `references/review.md` — diagnosis order, L0–L3 worked examples in German and
+  English, the diff format and the keep-list.
 - `references/genres.md` — style-prompt formula, descriptor vocabulary, and 30
   genre cards with tempo, instruments, vocals, mix and excludes.
 - `references/suno.md` — v6 models and plans, Simple vs Custom, field limits,

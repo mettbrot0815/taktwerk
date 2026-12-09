@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.4.3, private beta
+- Version: 4.5.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -32,6 +32,8 @@ do not own it.
   workflow, the bar, edit levels, pointers.
 - `references/craft.md`: voice, three gates, structure, rhyme, prosody,
   performance vs reader copy, anti-slop (German and English), revision protocol.
+- `references/review.md`: diagnosis order, L0–L3 worked examples in German and
+  English, diff format, keep-list, translation and machine-text handling.
 - `references/genres.md`: style-prompt formula, descriptor vocabulary, 30 genre
   cards, BPM map, exclude strategy, adaptation procedure.
 - `references/suno.md`: v6 models and plans, Simple vs Custom, field limits,

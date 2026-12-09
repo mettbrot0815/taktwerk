@@ -140,6 +140,7 @@ songwriting-skill/
 ├── HANDOVER.md              # state, decisions, next moves
 ├── references/
 │   ├── craft.md             # voice, gates, structure, rhyme, prosody, anti-slop
+│   ├── review.md            # L0-L3 review, diagnosis, worked diffs
 │   ├── genres.md            # style formula, vocabulary, 30 genre cards
 │   ├── suno.md              # models, modes, limits, sliders, tags, exclude
 │   ├── suno-workflows.md    # generate/fix loop, Voices, Studio, render packages

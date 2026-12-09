@@ -1,0 +1,226 @@
+# Reviewing and reworking text
+
+Use this when the user hands you lyrics, a draft, a translation or a finished
+song. The job is diagnosis first, then the smallest edit that fixes the cause.
+Never replace a lyric silently, and never pass a rewrite off as a polish.
+
+## 1. Read once without editing
+
+Read the whole text before touching a line. Note:
+
+- **The song job:** story, toast, rant, character piece, joke, lament?
+- **The frame:** who sings, to whom, in what room, at what hour?
+- **The best line:** the one that already sounds true. It anchors the rewrite.
+- **The first break:** structure, hook, concreteness, prosody, language,
+  mechanics — in that order.
+
+Ask at most three questions, and only when the answer changes the edit:
+
+1. Which lines are off-limits, or must survive verbatim?
+2. Is the story true, or is it a character?
+3. Is this a polish (L1), a section rewrite (L2), or a new lyric (L3)?
+
+If the request already answers these, do not interview. State the level you
+chose and start.
+
+## 2. Diagnose in this order
+
+Fix the highest layer first. Editing words while the frame is wrong wastes both
+passes.
+
+1. **Song job and frame.** A chorus cannot fix a song that does not know what it
+   is for.
+2. **Structure.** Verse/chorus contrast, hook placement, final-chorus payoff,
+   total length, `[End]`.
+3. **Hook.** One repeatable claim, title landing, chorus short enough to join.
+4. **Concreteness.** Abstract nouns become filmable objects and actions.
+5. **Prosody.** Stress against the beat, open vowels on long notes, line length,
+   breath.
+6. **Language.** Calques, false friends, register, dialect, `du`/`Sie`, mixed
+   German/English.
+7. **Suno mechanics.** Tags, cues, parentheses, limits, `[End]`.
+
+`craft.md` §9–10 has the revision protocol and the symptom table. This file is
+the worked version.
+
+## 3. Levels in practice
+
+| Level | You may change | You must keep |
+|---|---|---|
+| **L0** | tags, order, breath gaps, line breaks | every word |
+| **L1** | filler, grammar, stress, weak rhyme, calque | story, images, most lines |
+| **L2** | whole specified sections | frame, best lines, hook concept |
+| **L3** | everything | the brief, and only the brief |
+
+### L0 — formatting only
+
+```text
+- [Refrain]
++ [Chorus]
+  Ich hab das Licht noch brennen sehen
+```
+
+Every word kept. L0 also covers: removing `(whispered)` directions, numbering
+verses, adding `[End]`, splitting a wall of text into sections, and moving a
+cue out of the lyric into the header.
+
+Say what you touched: `L0 — tags and line breaks only. Words unchanged.`
+
+### L1 — line polish, story intact
+
+German:
+
+```text
+- Ich hab wirklich oft an dich gedacht
++ Ich hab oft an dich gedacht
+  (filler; the line scans without it)
+
+- Das macht Sinn, ich bleib noch hier
++ Das ergibt Sinn, ich bleib noch hier
+  (calque; native verb)
+```
+
+English:
+
+```text
+- Never have I felt this way before
++ I never felt like this before
+  (stiff inversion; spoken order)
+
+- I really don't know what I'm supposed to do
++ I don't know what I'm supposed to do
+  (filler out; the line still scans)
+```
+
+An L1 pass that rewrites every line is an L3 pass in disguise. Count the lines
+you changed and say the number.
+
+### L2 — rewrite a named section
+
+Keep the frame, the best lines and the hook idea. Rewrite only the sections the
+user named, or the one section the diagnosis proved is broken.
+
+German, verse 1 — same absence, concrete scene:
+
+```text
+before
+Die Wohnung ist so leer ohne dich
+Ich fühl mich kalt und ganz allein
+
+after
+Dein Becher steht noch auf dem Tisch
+Der Kaffee trocknet ein, ein brauner Rand
+Ich zieh die Jacke von der Tür
+Und häng sie auf, als wärst du da
+```
+
+English, chorus — same claim, no abstract summary:
+
+```text
+before
+I feel so empty without you
+I don't know what I'm gonna do
+
+after
+I keep your chair pushed in
+And the light on in the hall
+I don't know what I'm doing
+But I'm doing it without you
+```
+
+L2 keeps the hook concept but may change the hook wording. Say so explicitly if
+it does.
+
+### L3 — new lyric from the same brief
+
+No line diff. You get a new text, plus a short note:
+
+- what survived: title, frame, one image, one fact;
+- what you dropped and why;
+- the brief you wrote from.
+
+Do not call it a rewrite. If the user asked for "improve", L3 is the wrong
+default.
+
+## 4. Show the diff
+
+Use this shape for L0–L2:
+
+```text
+L1 — verse 1 and chorus. Story kept; 5 of 16 lines changed.
+KEPT: "Die Wohnung bleibt zu still" — best line, untouched.
+- old line
++ new line
+  (why: filler / stress / calque / rhyme-first / image)
+WHY NOT MORE: verse 2 already has two concrete details and a clean turn.
+```
+
+Rules:
+
+- One `old → new → why` per changed line. No unexplained edits.
+- Mark deletions and additions; do not paste a whole new lyric and call it a diff.
+- Name the lines you kept, especially the best one.
+- If you changed the hook, the level is at least L2. Say it.
+- If you fixed grammar but kept an intentional roughness, say that too.
+
+## 5. Keep-list
+
+Never change without asking:
+
+- names, dates, places and facts the user supplied;
+- dialect, slang and deliberate misspellings that carry voice;
+- a hook or title the user is attached to;
+- lines marked off-limits;
+- the ending, if the user wrote it as a punchline.
+
+Roughness is not automatically a defect. A line that is grammatically wrong but
+singable and in character may be the best line in the song.
+
+## 6. German review traps
+
+- **Transliterated umlauts as house style.** Restore `schön`, `Straße`, `für`.
+  Keep transliteration only as a one-word performance repair.
+- **Calques.** `Das macht Sinn`, `Ich bin heiß`, `bekommen` for `become`,
+  `Handy` for `handy`. Rewrite the phrase, not the whole verse.
+- **English word order.** The verb does not wait at the end unless the clause is
+  subordinate. If it is there for the rhyme, rewrite the line.
+- **`du`/`Sie` mixing.** Pick one register unless the switch is a deliberate
+  insult or distance.
+- **Dialect as costume.** One regional word can land; a whole verse of it needs
+  a reason and a native ear.
+- **Stress.** Separable prefixes want the beat (`ich STEIG hier EIN`); `-ung`,
+  `-heit`, `-keit` do not take the peak.
+- **Compounds.** A four-syllable compound on fast notes is a rhythm problem.
+  Unpack it, or break the line.
+
+## 7. English review traps
+
+- Filler adverbs: `really`, `very`, `truly`, `somehow`, `just`.
+- Abstract summaries where a scene belongs: `empty`, `lost`, `broken`.
+- Inversions written only for the rhyme: `Never have I...`, `Dark was the...`.
+- Slop pairs: `neon/echoes/ghosts`, `fire/desire`, `heart/start`.
+- Mixed spelling: pick UK or US and keep it.
+- Contractions that fight the meter; expand only where the stress needs it.
+
+## 8. Translation and machine-written text
+
+**A translation** can fail in two places: the source is weak, or the translation
+is literal. Diagnose which before editing. At L1, fix calques and word order; do
+not re-translate the whole lyric. If it reads like a translation of a
+translation, rewrite natively at L2 and keep the meaning, not the syntax.
+
+**Machine-written text** gets the humanize pass in `craft.md` §9: keep the idea,
+keep the good lines, remove clichés, add concrete detail, simplify the hook,
+break predictable rhymes, fix prosody, strip junk. L3 only if the user asks for
+it.
+
+## 9. Hand back
+
+- Level and scope in one line.
+- The best line that survived.
+- The diff list, or the L3 keep/drop note.
+- The revised text in paste-ready `TITLE / STYLE / EXCLUDE / lyrics` form if it
+  is going to Suno; clean reader copy otherwise.
+- Validator result. Use `check_song.py --lyrics-only` while the text has no
+  title or style; run the full check once it does.
+- One line on what you did not change, and why.
