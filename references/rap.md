@@ -78,8 +78,9 @@ Every verse needs at least one rung above the end rhyme. *(Judgement)*
 - **Assonanz** — the vowels match, the consonants do not.
 - **Konsonanz** — the consonants match, the vowels do not.
 
-Colloquially, rappers use *unrein* for all three. Use the precise word when you
-diagnose, the loose one when you talk.
+Colloquially, *unrein* is often used for all three. We have not surveyed enough
+working rappers to call that a scene standard; treat the loose usage as
+observed, not established. *(Unverified)*
 
 ## 4. What actually rhymes
 
@@ -185,8 +186,10 @@ One per bar is a useful exercise, not a universal requirement. *(Judgement)*
   are descriptive, not fixed technical definitions)*
 - Do not force every end rhyme onto the snare. Predictable placement sounds
   mechanical. *(Judgement)*
-- **Stress the meaning.** Articles, prepositions, auxiliaries and case endings
-  are weak; the verb or noun that carries the line goes on the beat.
+- **Stress the meaning by default.** Articles, prepositions, auxiliaries and case
+  endings are weak; the verb or noun that carries the line usually goes on the
+  beat. A deliberate emphasis on a normally weak word can be the point — check
+  that the line still sounds like spoken German.
 - **Enjambment is allowed; the rhyme is not.** A sentence can cross the bar line,
   but the rhyme must stay perceptible.
 - **Triplets, doubletime, half-time** are established techniques; use varies by

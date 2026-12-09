@@ -8,6 +8,12 @@ All notable changes to this skill. Version follows semver.
 - `sources.md` records that the calibration tracks are listening references, not
   evidence that a named technique occurs in them.
 
+## 5.6.1 - 2026-12-09
+
+- `rap.md`: the colloquial use of *unrein* for all imperfect rhymes is marked
+  unverified; the stress rule is a default with a deliberate-emphasis exception,
+  not an absolute.
+
 ## 5.6.0 - 2026-12-09
 
 Correctness release after an external audit of the beta package. The audit's
