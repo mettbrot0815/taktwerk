@@ -37,7 +37,7 @@ band, album, game or agency project. Projects consume it; they do not own it.
 - `references/sources.md`: evidence register, official vs reported vs data.
 - `scripts/check_song.py`: stdlib validator with `--self-test` (limits,
   structure, chorus consistency, line length, number density, filler/slop,
-  rhyme scheme).
+  sung parentheses, rhyme scheme).
 - `scripts/validate_skill.py`: checks the folder against the Agent Skills spec.
 - `examples/`: one German street-punk, one English indie-folk song. Both pass.
 - Tooling: `pyproject.toml` (ruff, py39, 100 cols), pre-commit (ruff,
@@ -100,8 +100,9 @@ history is clean.
   a limit.
 - The 21k-track catalog evidence is engagement metadata, not a controlled
   study. Keep it labelled as a starting range.
-- Parentheses are sung by v6, so stage directions must be bracket headers.
-  The validator flags this only indirectly; a dedicated check is a candidate.
+- The parenthesis check is a keyword heuristic (`spoken`, `guitar solo`, `x2`).
+  A direction phrased with words outside the list gets through; a backing
+  vocal that contains one of them gets a false warning. Read the line aloud.
 - The checker's syllable count is heuristic (German compounds, English
   contractions). Treat outliers as prompts to read the line aloud.
 

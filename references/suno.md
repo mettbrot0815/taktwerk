@@ -80,7 +80,8 @@ Rules that keep cues working:
 - `[brackets]` are **silent instructions**: section, arrangement, voice, ending.
 - `(parentheses)` are **sung**: backing vocals, echoes, ad-libs, call-and-response.
   `(softly)` becomes a backing singer singing "softly". Never put stage
-  directions in parentheses.
+  directions in parentheses. `check_song.py` warns when a parenthetical looks
+  like a direction (`spoken`, `guitar solo`, `x2`), so catch it before a render.
 - **Title case of the tag is irrelevant**; `[CHORUS]` = `[chorus]`.
 - **Formatting as delivery:** CAPS reads as louder/more intense (use once or
   twice); `...` reads as a pause or a trailing note; `—` as a break; line breaks

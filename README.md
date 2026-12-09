@@ -19,7 +19,8 @@ It is not a prompt-collection. It is a method plus a checker:
 - **v6 metatags** — directed section headers, bracket vs parenthesis, `[End]`,
   chorus locking, exclude strategy.
 - **A validator** that measures limits, structure, chorus consistency, line
-  length, number density, filler and slop, and prints the rhyme scheme.
+  length, number density, filler and slop, flags directions sung inside
+  parentheses, and prints the rhyme scheme.
 - **Render packages** — a `jobs.json` schema and a runbook for handing work to
   someone else's Suno account without burning their credits.
 

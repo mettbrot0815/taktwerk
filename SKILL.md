@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.9+ for scripts/check_song.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Songwriting
@@ -110,8 +110,8 @@ python scripts/check_song.py --self-test
 ```
 
 It checks limits, structure, chorus consistency, line length, number density,
-filler and slop, and prints the rhyme scheme per section. Exit 1 = real error;
-warnings are judgement calls.
+filler and slop, stage directions sung inside parentheses, and prints the rhyme
+scheme per section. Exit 1 = real error; warnings are judgement calls.
 
 ## Working inside someone else's project
 

@@ -2,6 +2,15 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 2.1.0 — 2026-12-09
+
+- `check_song.py` warns when a lyric line carries a stage direction in
+  parentheses (`(whispered)`, `(guitar solo)`, `(x2)`) instead of a bracket
+  header; v6 sings parentheses, so the words would land as backing vocals.
+  Self-test covers it. Backing vocals like `(all night long)` stay clean.
+- `references/suno.md`, `SKILL.md` and `README.md` list the new check;
+  `HANDOVER.md` records the heuristic's limits.
+
 ## 2.0.0 — 2026-12-09
 
 First private beta.

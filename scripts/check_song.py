@@ -109,6 +109,15 @@ NUM_WORDS = re.compile(
 )
 SECTION_RE = re.compile(r"^\[([^\]]+)\]\s*$")
 VOWELS = re.compile(r"[aeiouyäöü]+")
+PAREN = re.compile(r"\(([^)]*)\)")
+# v6 sings parentheses, so these read as backing vocals instead of directions.
+DIRECTION = re.compile(
+    r"\b(?:spoken|whispered|whisper|shouted|screamed|scream|sung|sing|"
+    r"instrumental|solo|guitar|drums?|bass|build[ -]?up|drop|fade|pause|"
+    r"repeat|twice|laughs?|ad ?libs?|gang vocals?|no vocals|"
+    r"x\s?\d+|\d+\s?x)\b",
+    re.I,
+)
 
 
 def parse(text: str) -> dict:
@@ -288,6 +297,18 @@ def check(path: Path, limits: dict) -> tuple[list[str], list[str]]:
             "[Final Chorus] is identical to the first chorus; change one line so it pays"
         )
 
+    seen: set[str] = set()
+    for name, lines in secs:
+        for line in lines:
+            for inner in PAREN.findall(line):
+                key = inner.strip().lower()
+                if key and key not in seen and DIRECTION.search(inner):
+                    seen.add(key)
+                    warnings.append(
+                        f"parentheses are sung, not directions: ({inner.strip()}) "
+                        f"in [{name}]; move it into the section header"
+                    )
+
     longs, odd = [], []
     for name, lines in secs:
         base = base_section(name)
@@ -385,6 +406,12 @@ def self_test() -> int:
         errors, _ = check(q, V6)
         assert any("STYLE" in e for e in errors), errors
         assert any("Chorus" in e for e in errors), errors
+        stage = good.replace("[End]", "[Bridge]\n(whispered) one more time\n\n[End]")
+        s = Path(tmp) / "stage.txt"
+        s.write_text(stage, encoding="utf-8")
+        errors, warnings = check(s, V6)
+        assert not errors, errors
+        assert any("parentheses are sung" in w for w in warnings), warnings
     assert syllables("We go down to the river") == 7
     assert rhyme_key("river") == rhyme_key("river")
     assert rhyme_key("coat") != rhyme_key("cold")
