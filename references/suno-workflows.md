@@ -110,9 +110,14 @@ one-word fixes are covered in `craft.md` §8.
 - **One spelling everywhere.** Respell a word the same way in every repeat, or
   the second chorus will sound different from the first.
 - **Fix the word, not the song.** If one line slips, use Replace Section (Pro and
-  up). Editing the displayed lyrics alone does not change the audio.
+  up). Changing the text shown on an existing song does not re-sing it; Edit
+  Lyrics or Replace Section does.
 - **`english accent` in Exclude** is reported to help on German songs; treat it
   as a nudge, not a switch.
+
+**English heteronyms.** `live`, `read`, `wind`, `lead`, `tear` and many names
+have two pronunciations. If the wrong one is sung, respell that word only:
+`lyke` for the adjective `live`, `red` for the past tense of `read`.
 
 ## 6. Troubleshooting
 

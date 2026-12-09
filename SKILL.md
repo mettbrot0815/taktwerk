@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.9+ for scripts/check_song.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.1.0"
+  version: "4.1.1"
 ---
 
 # Songwriting
@@ -125,7 +125,7 @@ translate it again.
 - `references/craft.md` — voice, the three gates, structure arc, rhyme, prosody,
   German stress and cadence, anti-slop lists (German and English), revision
   protocol.
-- `references/genres.md` — style-prompt formula, descriptor vocabulary, and 27
+- `references/genres.md` — style-prompt formula, descriptor vocabulary, and 30
   genre cards with tempo, instruments, vocals, mix and excludes.
 - `references/suno.md` — v6 models and plans, Simple vs Custom, field limits,
   sliders, section tags and cues, parentheses, Exclude.

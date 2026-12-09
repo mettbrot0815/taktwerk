@@ -24,7 +24,7 @@ It is not a prompt-collection. It is a method plus a checker:
 - **Three gates** every draft must pass: concrete detail, spoken language, hook.
 - **German craft** — word and compound stress, sentence stress, cadence, rhyme
   traps, and the pronunciation failures Suno actually makes.
-- **Genre recipes** — 27 cards with tempo, instruments, vocals, production and
+- **Genre recipes** — 30 cards with tempo, instruments, vocals, production and
   what to exclude, plus the descriptor vocabulary.
 - **Suno v6 field guide** — model choice, Simple vs Custom, sliders, field
   limits, directed section headers, bracket vs parenthesis, `[End]`, chorus
@@ -136,7 +136,7 @@ songwriting-skill/
 ├── HANDOVER.md              # state, decisions, next moves
 ├── references/
 │   ├── craft.md             # voice, gates, structure, rhyme, prosody, anti-slop
-│   ├── genres.md            # style formula, vocabulary, 25 genre cards
+│   ├── genres.md            # style formula, vocabulary, 30 genre cards
 │   ├── suno.md              # models, modes, limits, sliders, tags, exclude
 │   ├── suno-workflows.md    # generate/fix loop, Voices, Studio, render packages
 │   └── sources.md           # what is verified, what is community knowledge

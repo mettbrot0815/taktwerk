@@ -2,6 +2,18 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.1.1 — 2026-12-09
+
+- Corrected the genre count everywhere: the repo has 30 cards, not 25 or 27.
+  `HANDOVER.md` also caught up from 3.0.0 to the current version.
+- `craft.md`: copulative compounds (`schwarz-rot-gold`) noted as the one
+  multi-stress exception; replaced an ungrammatical nested-genitive example;
+  added ich/ach, final devoicing, `-en` reduction, r-vocalisation and dialect
+  as style rather than spelling.
+- `suno-workflows.md`: clarified that changing displayed lyrics does not re-sing
+  a song — Edit Lyrics or Replace Section does; added English heteronyms.
+- `sources.md`: German phonology reference.
+
 ## 4.1.0 — 2026-12-09
 
 - `craft.md`: a German section that generic advice skips — word stress

@@ -154,7 +154,8 @@ a translated prompt read by a learner, and no amount of imagery fixes it.
   `EÍNsteigen`). The suffixes `-chen`, `-e`, `-en`, `-end`, `-er`, `-lein` carry
   no stress; `-ung`, `-heit`, `-keit`, `-lich`, `-isch`, `-bar`, `-sam`,
   `-schaft`, `-tum` only a secondary one (`FRÉUNDlichkeit`, not
-  `freundLÍCHkeit`).
+  `freundLÍCHkeit`). Copulative compounds (`schwarz-rot-gold`) are the exception:
+  each part keeps its own main stress.
 - **Compounds stress the first element**, with a secondary stress on the second:
   `HÁUStür`, `STRÁSSENbahn`. Moving the stress changes the word: `ÜBERsetzen`
   (translate) vs `überSÉTZen` (cross over).
@@ -164,12 +165,20 @@ a translated prompt read by a learner, and no amount of imagery fixes it.
   or `-en`.
 - **Separable prefixes want the beat.** `Ich STEIG hier EIN` works; parking the
   prefix after the beat turns the verb into mumble.
-- **Case endings pile up.** Two genitives in a row (`des Mannes seines Bruders`)
-  are unsingable; use a preposition or a verb. A compound past four syllables on
-  fast notes is a rhythm problem: unpack it into a phrase or break it at the
-  line.
+- **Case endings pile up.** Nested genitives (`die Tochter des Freundes meiner
+  Mutter`) are unsingable; use a preposition or a verb. A compound past four
+  syllables on fast notes is a rhythm problem: unpack it into a phrase or break
+  it at the line.
 - **Elision is a performance choice, not spelling.** `hab`, `is`, `ne`, `aufm`
   are fine to sing; write the standard form first, then decide.
+- **The sounds are not mistakes.** `ch` is two sounds (ich-Laut after front
+  vowels, ach-Laut after back) and the model picks the right one from the word.
+  Final devoicing is correct German (`Tag` sounds like `Tak`, `und` like `unt`),
+  `-en` collapses to a schwa (`laufen` → `laufn`), and `r` after a long vowel
+  vocalises (`Bier` → `Bia`). Do not respell any of it.
+- **Dialect is style, not spelling.** Write standard German and name the colour
+  in Style (`Bavarian folk`, `Berlin punk`). Respelling every word into dialect
+  reads as a costume.
 
 **Cadence** — how the line ends:
 

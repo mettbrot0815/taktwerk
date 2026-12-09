@@ -84,6 +84,7 @@ it as proof.
 - Song structure as storytelling — Rexius Records, https://www.rexiusrecords.com/song-structures/
 - Rhyme types, masculine/feminine, forced rhyme (German) — Zoundroom, https://zoundroom.com/de/blog/reimarten-im-songtext
 - German word stress, unstressed prefixes and suffixes, compound stress — IDS Grammis, https://grammis.ids-mannheim.de/systematische-grammatik/2346
+- German sounds: ich/ach, final devoicing, `-en` reduction, r-vocalisation — Wikipedia, Aussprache der deutschen Sprache, https://de.wikipedia.org/wiki/Aussprache_der_deutschen_Sprache
 - Masculine (stumpf), feminine (klingend) and rich (gleitend) line endings — Wikipedia, Kadenz (Verslehre), https://de.wikipedia.org/wiki/Kadenz_(Verslehre)
 - Stress on strong beats, open vowels on long notes, breath — Vocaler `prosody-checker` skill, MIT, https://github.com/Vocaler-AI/music-skills
 - Rhyme by sound, multisyllabic and internal rhyme — Vocaler `rhyme-checker` skill, MIT, same repo
