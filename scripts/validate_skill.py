@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Check this skill folder against the Agent Skills specification.
+"""Check a skill folder against the Agent Skills specification.
 
 Usage:
-  python validate_skill.py [skill_dir]
+  python validate_skill.py [skill_dir] [--project]
+
+Without --project, only the format is checked: SKILL.md, frontmatter, name and
+folder agreement, description, referenced files and the line limit. With
+--project, Taktwerk's own release hygiene is checked too: README, LICENSE,
+CHANGELOG, AGENTS, version consistency and the genre count.
 
 Stdlib only; Python 3.12+. Exit 0 = valid, 1 = problem, 2 = nothing to validate.
 """
@@ -34,7 +39,9 @@ def frontmatter(text: str) -> tuple[dict, str]:
 
 
 def main(argv: list[str]) -> int:
-    root = Path(argv[0] if argv else ".").resolve()
+    project = "--project" in argv
+    args = [arg for arg in argv if arg != "--project"]
+    root = Path(args[0] if args else ".").resolve()
     skill = root if root.name != "SKILL.md" else root.parent
     path = skill / "SKILL.md"
     if not path.exists():
@@ -76,40 +83,43 @@ def main(argv: list[str]) -> int:
         if not (skill / ref).exists():
             errors.append(f"referenced file missing: {ref}")
 
-    for required in ("README.md", "LICENSE", "CHANGELOG.md", "AGENTS.md"):
-        if not (skill / required).exists():
-            errors.append(f"missing {required}")
-
     fm = text[3:].split("\n---", 1)[0]
     m = re.search(r'^\s+version:\s*"?([^\s"]+)', fm, re.M)
     version = m.group(1) if m else ""
     if not version:
         errors.append("missing metadata.version")
-    changelog = skill / "CHANGELOG.md"
-    if version and changelog.exists():
-        entries = re.findall(r"^## (\S+)", changelog.read_text(encoding="utf-8"), re.M)
-        versioned = [entry for entry in entries if entry != "Unreleased"]
-        latest = versioned[0] if versioned else "?"
-        if latest != version:
-            errors.append(f"CHANGELOG latest {latest} != SKILL.md version {version}")
-    handover = skill / "HANDOVER.md"
-    if version and handover.exists():
-        current = re.search(r"Version:\s*(\S+?),", handover.read_text(encoding="utf-8"))
-        if not current or current.group(1) != version:
-            errors.append(f"HANDOVER version != SKILL.md version {version}")
 
-    genres = skill / "references" / "genres.md"
-    if genres.exists():
-        cards = len(re.findall(r"^### ", genres.read_text(encoding="utf-8"), re.M))
-        for doc in ("README.md", "SKILL.md", "HANDOVER.md"):
-            p = skill / doc
-            if not p.exists():
-                continue
-            for hit in re.finditer(
-                r"\b(\d+)\s+(?:genre\s+)?cards\b", p.read_text(encoding="utf-8")
-            ):
-                if int(hit.group(1)) != cards:
-                    errors.append(f"{doc} says {hit.group(1)} genre cards; genres.md has {cards}")
+    if project:
+        for required in ("README.md", "LICENSE", "CHANGELOG.md", "AGENTS.md"):
+            if not (skill / required).exists():
+                errors.append(f"missing {required}")
+        changelog = skill / "CHANGELOG.md"
+        if version and changelog.exists():
+            entries = re.findall(r"^## (\S+)", changelog.read_text(encoding="utf-8"), re.M)
+            versioned = [entry for entry in entries if entry != "Unreleased"]
+            latest = versioned[0] if versioned else "?"
+            if latest != version:
+                errors.append(f"CHANGELOG latest {latest} != SKILL.md version {version}")
+        handover = skill / "HANDOVER.md"
+        if version and handover.exists():
+            current = re.search(r"Version:\s*(\S+?),", handover.read_text(encoding="utf-8"))
+            if not current or current.group(1) != version:
+                errors.append(f"HANDOVER version != SKILL.md version {version}")
+
+        genres = skill / "references" / "genres.md"
+        if genres.exists():
+            cards = len(re.findall(r"^### ", genres.read_text(encoding="utf-8"), re.M))
+            for doc in ("README.md", "SKILL.md", "HANDOVER.md"):
+                p = skill / doc
+                if not p.exists():
+                    continue
+                for hit in re.finditer(
+                    r"\b(\d+)\s+(?:genre\s+)?cards\b", p.read_text(encoding="utf-8")
+                ):
+                    if int(hit.group(1)) != cards:
+                        errors.append(
+                            f"{doc} says {hit.group(1)} genre cards; genres.md has {cards}"
+                        )
 
     if errors:
         for error in errors:

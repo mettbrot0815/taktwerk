@@ -103,15 +103,18 @@ ABSTRACT = {
 }
 
 NUM_WORDS = re.compile(
-    r"\b(zwei|drei|vier|fünf|sechs|sieben|acht|neun|"
+    r"\b(eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|"
     r"zehn|elf|zwölf|zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|"
-    r"neunzig|hundert|tausend|million|minute|minuten|sekunden|prozent|kills|"
-    r"tode|gold|one|two|three|four|five|six|seven|eight|nine|ten|twenty|"
-    r"hundred|thousand|minute|minutes|seconds|percent|kills|deaths|gold)\b",
+    r"neunzig|hundert|tausend|million|"
+    r"one|two|three|four|five|six|seven|eight|nine|ten|twenty|"
+    r"hundred|thousand)\b",
     re.I,
 )
 SECTION_RE = re.compile(r"^\[([^\]]+)\]\s*$")
 VOWELS = re.compile(r"[aeiouyäöü]+")
+DIPHTHONGS = {"ei", "ai", "au", "äu", "eu", "ie", "ou", "oi", "ui"}
+LONG_VOWELS = {"aa", "ee", "oo", "uu"}
+RAP_STYLE = re.compile(r"\b(rap|hip[- ]?hop|trap|drill|boom[- ]?bap|grime|phonk)\b", re.I)
 PAREN = re.compile(r"\(([^)]*)\)")
 # v6 sings parentheses, so these read as backing vocals instead of directions.
 DIRECTION = re.compile(
@@ -241,40 +244,32 @@ def language_mix(secs: list[tuple[str, list[str]]]) -> tuple[int, int]:
     return de, en
 
 
+def syllable_nuclei(run: str) -> int:
+    """Approximate the nuclei in a written vowel run.
+
+    A diphthong or a doubled long vowel counts once; a hiatus counts each vowel.
+    This is a spelling heuristic, not a pronunciation dictionary.
+    """
+    if run in LONG_VOWELS:
+        return 1
+    count = 0
+    i = 0
+    while i < len(run):
+        if run[i : i + 2] in DIPHTHONGS:
+            count += 1
+            i += 2
+        else:
+            count += 1
+            i += 1
+    return count
+
+
 def syllables(line: str) -> int:
     total = 0
     for word in re.findall(r"[A-Za-zÄÖÜäöüß]+", line):
-        groups = VOWELS.findall(word.lower())
-        merged = 0
-        for group in groups:
-            if merged and group in ("i", "u") and "ie" in word.lower():
-                continue
-            merged += 1
-        total += merged
+        cleaned = word.lower().replace("qu", "q")
+        total += sum(syllable_nuclei(run) for run in VOWELS.findall(cleaned))
     return total
-
-
-def rhyme_key(line: str) -> str:
-    words = re.findall(r"[A-Za-zÄÖÜäöüß]+", line)
-    if not words:
-        return ""
-    word = words[-1].lower().translate(str.maketrans("äöü", "aou"))
-    groups = list(VOWELS.finditer(word))
-    return word[groups[-1].start() :] if groups else word
-
-
-def scheme(lines: list[str]) -> str:
-    letters, keys = [], []
-    for line in lines:
-        key = rhyme_key(line)
-        if not key:
-            continue
-        if key not in keys:
-            keys.append(key)
-            letters.append(chr(65 + len(keys) - 1))
-        else:
-            letters.append(chr(65 + keys.index(key)))
-    return "".join(letters)
 
 
 def number_lines(lines: list[str]) -> list[str]:
@@ -297,7 +292,9 @@ def number_tokens(lines: list[str]) -> set[str]:
     return tokens
 
 
-def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
+def check(
+    path: Path, lyrics_only: bool = False, verse_only: bool = False
+) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     limits = V6
@@ -371,12 +368,14 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     if not any(n.startswith("verse") for n in names):
         missing.append("no [Verse] section")
     chorus_sections = [
-        (name, lines) for name, lines in secs if section_kind(name) in ("chorus", "final chorus")
+        (name, lines)
+        for name, lines in secs
+        if section_kind(name) in ("chorus", "final chorus", "hook")
     ]
     finals = [lines for name, lines in chorus_sections if section_kind(name) == "final chorus"]
-    if not chorus_sections:
+    if not chorus_sections and not verse_only:
         missing.append("no [Chorus] section")
-    elif len(chorus_sections) < 2:
+    elif len(chorus_sections) < 2 and not verse_only:
         warnings.append("only one [Chorus]; a song usually needs a repeat")
     if not any(n == "end" for n in names):
         warnings.append("no [End]; the model may add a fade or a bonus chorus")
@@ -401,7 +400,7 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
             "[Final Chorus] is identical to the first chorus; change one line so it pays"
         )
     hook, hook_count, hook_norm = hook_of(secs)
-    if hook_norm and hook_count == 1:
+    if hook_norm and hook_count == 1 and not verse_only:
         warnings.append("no line repeats; the hook may be buried")
     elif hook_norm and chorus_sections:
         in_chorus = any(
@@ -425,6 +424,8 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
                     )
 
     longs, odd, flat = [], [], []
+    rap = bool(style and RAP_STYLE.search(style))
+    long_limit = 24 if rap else 16
     for name, lines in secs:
         base = base_section(name)
         kind = section_kind(name)
@@ -434,14 +435,19 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
                 continue
             count = syllables(line)
             counts.append(count)
-            if count > 16 and base not in ("intro", "outro"):
-                longs.append(f"{count} syllables in [{name}]: {line}")
+            if count > long_limit and base not in ("intro", "outro"):
+                longs.append(f"{count} syllables (approx.) in [{name}]: {line}")
             if len(line) > 90:
                 odd.append(f"{len(line)} chars in [{name}]: {line}")
-        if kind.startswith("verse") and len(counts) >= 4 and max(counts) - min(counts) <= 1:
+        if (
+            not rap
+            and kind.startswith("verse")
+            and len(counts) >= 4
+            and max(counts) - min(counts) <= 1
+        ):
             flat.append(
                 f"verse [{name}] is metrically flat ({min(counts)}-{max(counts)} syllables "
-                f"on every line); break one line where the meaning turns"
+                f"approx.); break one line where the meaning turns"
             )
     warnings.extend(longs)
     warnings.extend(odd)
@@ -459,7 +465,9 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     low = lyrics.lower()
     for phrase in SLOP:
         if phrase in low:
-            warnings.append(f"slop phrase: {phrase!r}; name the referent or cut it")
+            warnings.append(
+                f"possible stock phrase: {phrase!r}; check whether it has a function here"
+            )
     for fill in DE_FILLER + EN_FILLER:
         if re.search(rf"\b{re.escape(fill)}\b", low):
             warnings.append(f"filler: {fill!r}")
@@ -494,14 +502,14 @@ def check(path: Path, lyrics_only: bool = False) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def report(path: Path, lyrics_only: bool = False) -> int:
-    errors, warnings = check(path, lyrics_only)
+def report(path: Path, lyrics_only: bool = False, verse_only: bool = False) -> int:
+    errors, warnings = check(path, lyrics_only, verse_only)
     song = parse(path.read_text(encoding="utf-8-sig"))
     lyrics = song["lyrics"]
     secs = sections(lyrics)
     body = [line for _, lines in secs for line in lines if line and not line.startswith(("(", "["))]
     counts = [syllables(line) for line in body]
-    suffix = " [lyrics only]" if lyrics_only else ""
+    suffix = " [lyrics only]" if lyrics_only else " [verse only]" if verse_only else ""
     print(f"{path}: {song['title'] or path.stem}{suffix}")
     print(
         f"  style {len(song['style'])} | exclude {len(song['exclude'])} | "
@@ -509,7 +517,7 @@ def report(path: Path, lyrics_only: bool = False) -> int:
     )
     if counts:
         print(
-            f"  syllables avg {sum(counts) / len(counts):.1f} "
+            f"  syllables approx avg {sum(counts) / len(counts):.1f} "
             f"max {max(counts)} | number tokens {len(number_tokens(lyrics.splitlines()))}"
         )
     hook, hook_count, _ = hook_of(secs)
@@ -535,10 +543,6 @@ def report(path: Path, lyrics_only: bool = False) -> int:
         "  order: "
         + " > ".join(re.split(r"[:|]", name)[0].strip() or "(untagged)" for name, _ in secs)
     )
-    for name, lines in secs:
-        text = [line for line in lines if line and not line.startswith(("(", "["))]
-        if text:
-            print(f"  {name or '(untagged)'}: {scheme(text)}")
     for e in errors:
         print(f"  ERROR {e}")
     for w in warnings:
@@ -701,9 +705,35 @@ def self_test() -> int:
         assert any("never names the language" in w for w in warns_for(missing_lang))
         wrong_lang = german.replace("German vocals,", "English vocals,", 1)
         assert any("says English vocals" in w for w in warns_for(wrong_lang))
+
+        verse_only = (
+            "TITLE: Test\n"
+            "STYLE: German vocals, Deutschrap at 90 BPM, boom-bap drums, rap vocals\n"
+            "EXCLUDE: pop\n\n"
+            "[Verse 1]\nZeile hier\nZeile hier\nZeile hier\nZeile hier\n\n[End]\n"
+        )
+        p.write_text(verse_only, encoding="utf-8")
+        errors, _ = check(p)
+        assert any("no [Chorus]" in e for e in errors), errors
+        errors, _ = check(p, verse_only=True)
+        assert not errors, errors
     assert syllables("We go down to the river") == 7
-    assert rhyme_key("river") == rhyme_key("river")
-    assert rhyme_key("coat") != rhyme_key("cold")
+    for word, count in {
+        "Feuer": 2,
+        "Treue": 2,
+        "Bauer": 2,
+        "Chaos": 2,
+        "Familie": 3,
+        "Theater": 3,
+        "Quelle": 2,
+        "Miete": 2,
+        "Knie": 1,
+        "See": 1,
+        "Boot": 1,
+    }.items():
+        assert syllables(word) == count, (word, syllables(word))
+    assert number_tokens(["Gold liegt auf dem Tisch"]) == set()
+    assert number_tokens(["zwei Ideen und drei Fragen"]) == {"zwei", "drei"}
     print("self-test ok")
     return 0
 
@@ -713,11 +743,15 @@ def main(argv: list[str]) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     paths = []
     lyrics_only = False
+    verse_only = False
     for arg in argv:
         if arg == "--self-test":
             return self_test()
         if arg in ("--lyrics-only", "-l"):
             lyrics_only = True
+            continue
+        if arg in ("--verse-only", "-v"):
+            verse_only = True
             continue
         paths.append(arg)
     if not paths:
@@ -727,7 +761,7 @@ def main(argv: list[str]) -> int:
     if missing:
         print("not found: " + ", ".join(missing), file=sys.stderr)
         return 2
-    return max(report(Path(p), lyrics_only) for p in paths)
+    return max(report(Path(p), lyrics_only, verse_only) for p in paths)
 
 
 if __name__ == "__main__":

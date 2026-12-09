@@ -76,8 +76,9 @@ lo-fi, hi-fi glossy, 1980s, mid-1990s, modern radio.
 
 ## 3. Genre cards
 
-Each card gives a proven descriptor string you can adapt, plus what to exclude.
-Tempos are the centre of the range, not a law.
+Each card is a recipe, not a validated genre competency: a descriptor string you
+can adapt, plus what to exclude. Tempos are the centre of the range, not a law.
+A card stays experimental until a render and a native ear confirm it.
 
 ### Oi! / street punk
 `German vocals, Oi! street punk at 168 BPM, distorted power chords, driving punk drums, shouted male lead, gang vocals, terrace-chant chorus, raw live mix, belligerent`

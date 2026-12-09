@@ -14,6 +14,10 @@ true. The job is therefore not to delete words but to add a **referent** (a thin
 the line points at), a **cost** (something the singer loses) and one **break**
 (the line the average would not produce).
 
+**These are low-specificity patterns, not proof of AI authorship.** A human can
+write every one of them, and a model can write a good line with a familiar
+metaphor. The question is whether the line does its job, not who typed it.
+
 That is checkable without a lexicon. Six tests, in this order.
 
 ## 1. The six tests

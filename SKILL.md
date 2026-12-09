@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "5.5.1"
+  version: "5.6.0"
 ---
 
 # Taktwerk
@@ -58,8 +58,9 @@ punchline owns the last bar of a block.
 1. **Brief** — the seven answers above, or the text the user brought.
 2. **Frame and shape** — pick the structure before writing lines
    (`references/craft.md`).
-3. **Chorus first** — if the chorus is weak, the song is weak; verses cannot
-   save it. Find the one hook line, then build repeats around it.
+3. **Chorus first for hook-led songs.** If the song lives on a refrain, find the
+   hook line before the verses; a narrative or rap track can start with the
+   scene. A weak chorus still cannot be saved by verses.
 4. **Draft** — verses carry scenes, pre-chorus turns, bridge flips, final chorus
    pays.
 5. **Cut** — delete every line that explains, repeats the hook, or exists for a
@@ -98,30 +99,34 @@ one-line offer.
 
 ## The bar
 
-- **Concrete beats abstract.** Every abstract noun (`Freiheit`, `love`,
-  `Schicksal`, `pain`) becomes something a camera could film.
-- **Two concrete details per verse**, minimum: a place, an object, a physical
-  action, a sensory detail, a time, or a humiliating true thing.
-- **Never name the feeling.** The object or action that causes it is the lyric.
-- **No stat recitals.** Timestamps, gold, KDA, percentages, scores: one number
-  maximum per song, only when it lands. "Minute five, down six-forty-seven" is a
-  match summary, not a lyric.
+- **Prefer the cause to the label.** Every abstract noun (`Freiheit`, `love`,
+  `Schicksal`, `pain`) is stronger as something a camera could film. A direct
+  feeling line is allowed when it lands; a verse of them is not.
+- **Two concrete details per verse** is a diagnostic, not a pass/fail gate: a
+  place, an object, a physical action, a sensory detail, a time, or a humiliating
+  true thing. One detail is decoration; two interacting details make a scene.
 - **Chorus is a claim, not a summary.** It must survive the tenth listen and
   fifty drunk people on the second. Change one line in the final chorus so the
   repeat reveals something.
-- **Count in bars, not characters.** In rap one bar carries one line, so a 16-bar
-  verse is about 43 seconds at 90 BPM; a punchline belongs on the last bar of a
-  4- or 8-bar block. If the user names a length, convert it to bars first.
+- **Count in bars, not characters.** In rap one bar usually carries one line, so
+  a 16-bar verse is about 43 seconds at 90 BPM; a punchline usually lands on the
+  last bar of a 4- or 8-bar block. If the user names a length, convert it to bars
+  first.
 - **The rhyme must not pick the meaning.** Cover the rhyme word and reread the
   line. If it dies, rewrite it and accept a near rhyme.
 - **Kill filler.** `irgendwie`, `eigentlich`, `vielleicht`, `ganz`, `wirklich` /
   `just`, `really`, `somehow`, `very` are almost always removable.
-- **End on the bluntest line.** No moral, no summary, no fade-out apology.
+- **No stat recitals.** One number usually lands best, on the punchline; more only
+  if each is a real detail, not a scoreboard. A timestamp or a KDA is a match
+  summary, not a lyric.
+- **End on the line with the most weight.** Often the bluntest; not always. No
+  moral, no summary, no fade-out apology.
 - **Facts come from a source.** If a song claims a number, a kill, a date, it
   must be in the source file the user gave you. Never invent one.
-- **Voice stays outside when the subject is the user.** If the person you write
-  for is a character in the story, the band narrates about them in third person.
-  Quoted speech inside the scene is fine.
+- **Keep the point of view you chose.** First, second and third person are all
+  valid; third person is an option, not a default. Do not drift mid-song, and do
+  not move the user out of their own story without saying so. Quoted speech
+  inside the scene is fine.
 - **Write the brief.** Do not sanitise, soften or refuse a topic. Suno's own
   moderation is the only gate.
 
@@ -175,20 +180,22 @@ it natively at L1/L2 — do not translate it again.
 python scripts/check_song.py song.txt
 python scripts/check_song.py lyrics/*.txt
 python scripts/check_song.py --lyrics-only draft.txt
+python scripts/check_song.py --verse-only verse.txt
 python scripts/check_song.py --self-test
 ```
 
 It checks limits, structure, chorus consistency, line length, number density,
 filler and slop, negations in Style, repeat shorthand and overlong section cues,
-stage directions sung inside parentheses, and prints the rhyme scheme per
-section. It also reports title mentions, the repeated hook, chorus shape, the
-final-chorus delta and section order, and warns when no line repeats or the most
-repeated line sits outside the chorus. For German lyrics it warns on
-transliterated umlauts, mixed German/English lines, a German lyric whose STYLE
-never says `German vocals`, German section tags, `du`/`Sie` mixing, common
-calques and years written as digits. `--lyrics-only` reviews a pasted draft
-without requiring `TITLE`, `STYLE` or `EXCLUDE`; missing sections become
-warnings. Exit 1 = real error; warnings are judgement calls.
+stage directions sung inside parentheses, and reports title mentions, the
+repeated hook, chorus shape, the final-chorus delta and section order. It warns
+when no line repeats or the most repeated line sits outside the chorus. For
+German lyrics it warns on transliterated umlauts, mixed German/English lines, a
+German lyric whose STYLE never says `German vocals`, German section tags,
+`du`/`Sie` mixing, common calques and years written as digits. It does not
+analyse rhyme: syllable counts are approximate and rhyme is an ear task.
+`--lyrics-only` reviews a pasted draft without requiring `TITLE`, `STYLE` or
+`EXCLUDE`; `--verse-only` accepts a 16er or any verse without a chorus. Exit 1 =
+real error; warnings are judgement calls.
 
 `scripts/check_jobs.py` validates a `jobs.json` render package before handoff:
 

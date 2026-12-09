@@ -24,7 +24,7 @@ jobs:
       - name: Ruff format
         run: ruff format --check .
       - name: Validate skill folder
-        run: python scripts/validate_skill.py .
+        run: python scripts/validate_skill.py . --project
       - name: Validator self-test
         run: python scripts/check_song.py --self-test
       - name: Jobs validator self-test
@@ -33,3 +33,5 @@ jobs:
         run: python scripts/check_jobs.py --strict examples/jobs-example.json
       - name: Validate examples
         run: python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
+      - name: Validate rap example
+        run: python scripts/check_song.py --verse-only examples/example-de-rap-16.txt

@@ -8,6 +8,49 @@ All notable changes to this skill. Version follows semver.
 - `sources.md` records that the calibration tracks are listening references, not
   evidence that a named technique occurs in them.
 
+## 5.6.0 - 2026-12-09
+
+Correctness release after an external audit of the beta package. The audit's
+code findings reproduced; the claims that mattered most were about the checker,
+not the prose.
+
+- **Syllable counter fixed.** It now understands diphthongs (`ei`, `au`, `eu`,
+  `ie`), doubled long vowels (`See`, `Boot`), hiatus (`Feuer`, `Familie`,
+  `Chaos`) and `qu` (`Quelle`). `Feuer` was 1, now 2; `Familie` 2, now 3. Every
+  count is printed as `approx.`, because a spelling heuristic is not a
+  pronunciation dictionary.
+- **Rhyme scheme removed.** The old key reduced `Miete`, `Liebe`, `Hase` and
+  `Hasse` to the same `e`. Calling that a rhyme scheme was false authority; the
+  report no longer pretends to hear rhyme.
+- **Number detector fixed.** `Gold`, `Kills`, `Tode`, `Minuten` and similar stat
+  words no longer count as numbers. Actual number words and digits do.
+- **Verse-only profile.** `--verse-only` accepts a 16er without a chorus;
+  `[Hook]` now counts as a chorus for repeat checks. A verse-only request no
+  longer fails with `no [Chorus]`.
+- **Rap thresholds.** Long-line warnings use 24 syllables for rap styles instead
+  of 16, matching `rap.md`; the flat-verse warning is skipped for rap, where
+  isometric bars can be deliberate.
+- **Validator split.** `validate_skill.py` checks the Agent Skills format by
+  default and Taktwerk's release hygiene only with `--project`. CI uses
+  `--project`; a beta zip no longer fails for missing `AGENTS.md`.
+- **Editorial overreach softened.** POV is the user's choice, not third person by
+  default; "never name the feeling" is now "prefer the cause"; two details is a
+  diagnostic; chorus-first is for hook-led songs; one number is a default, not a
+  law; the blunt ending is an option; punchline and bar placement are
+  conventions.
+- **`Doppelreim` softened.** The taxonomy is used inconsistently; the file now
+  asks for "how many syllables or words correspond" instead of asserting one
+  count as the scene standard. The worked example is labelled illustrative, not
+  validated.
+- **Anti-slop framing.** Added: these are low-specificity patterns, not proof of
+  AI authorship. The checker says "possible stock phrase", not "slop".
+- **Genre cards** are labelled recipes, not validated genre competencies.
+- **New `examples/example-de-rap-16.txt`**: a 16-bar German rap verse, checked
+  with `--verse-only` in CI — the gap the audit named.
+- **Suno facts rechecked:** the help centre still says 7 lifetime free downloads
+  and commercial use on paid plans. No change needed; the audit's correction was
+  wrong there.
+
 ## 5.5.1 - 2026-12-09
 
 - **Validator:** the changelog check skips an `Unreleased` section and compares the

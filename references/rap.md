@@ -34,8 +34,8 @@ If one fails, the line is paper, not rap.
 
 ## 2. The bar
 
-- One bar carries one line; a **16er** is 16 lines, about 43 seconds at 90 BPM.
-  *(Established)*
+- One bar usually carries one line; a **16er** is 16 lines, about 43 seconds at
+  90 BPM. This is a formatting convention, not a musical law. *(Convention)*
 - Syllables per bar are a writing range, not an industry standard. *(Judgement)*
 
   | Style | BPM | Syllables per bar |
@@ -59,10 +59,11 @@ If one fails, the line is paper, not rap.
 Every verse needs at least one rung above the end rhyme. *(Judgement)*
 
 1. **Endreim** — `Haus/Maus`. The floor, not the goal.
-2. **Mehrsilbiger Reim** — the umbrella. Analysts subdivide it:
-   **Doppelreim** is two corresponding syllables, **Dreifachreim** three,
-   **Vierfachreim** four. In conversation, writers usually just say *Multis*.
-   *(Established terminology; the strict count is analyst usage)*
+2. **Mehrsilbiger Reim / Multi** — the umbrella. `Doppelreim`, `Dreifachreim` and
+   `Vierfachreim` are used inconsistently: some count rhyming syllables, some
+   count rhyming words, some count lines. Describe how many syllables or words
+   correspond; do not present one count as the scene standard. *(Terminology
+   exists; definitions vary)*
 3. **Binnenreim** — a rhyme inside the line, not only at its end.
 4. **Reimkette** — a chain of different rhyme words. A **durchgezogener Reim**
    carries one rhyme across several consecutive lines. *(Established)*
@@ -233,13 +234,18 @@ Jetzt hängt der Zettel im Spind, ich les ihn jeden Morgen
 Wer nichts sagt, bleibt sicher — und wird nie geborgen
 ```
 
-- Bars 1–2: **Doppelreim** on `-rungen` (two syllables, not three).
+- Bars 1–2: a **two-syllable ending rhyme** on `-rungen`. The ending is
+  unstressed, so the pair is carried by those syllables, not the whole word;
+  whether it lands depends on delivery.
 - Bars 3–4: **near rhyme**, `Zeichen` against `zeigen` (ç against ɡ), buying the
   right word.
 - Bars 5–6: end rhyme on `-ug`.
-- Bars 7–8: **Doppelreim** on `-borgen`, with the turn and the punchline on bar 8.
+- Bars 7–8: a **two-syllable ending rhyme** on `-borgen`, with the turn and the
+  punchline on bar 8.
 - One scene, one turn, no borrowed slang, no brand names.
 - The last line still works without the beat. That is the test.
+- This is an illustrative passage, not a validated scene example. A native rapper
+  still has to say whether it sounds natural at tempo.
 
 ## 11. Scene
 
@@ -338,11 +344,16 @@ evidence that a specific technique occurs in it.
 
 ## 15. What the checker can and cannot hear
 
-`check_song.py` prints a rhyme scheme from the last word of each line. It is an
-end-sound map, not a rhyme verdict: it cannot hear a Binnenreim, a stress
-displacement, a vowel-length collapse or a split rhyme, and a whole verse of
-`-en` looks fully rhymed to it. Use the scheme to spot a verse where nothing
-meets, and your ear for the rest. Never let the checker certify a rhyme.
+`check_song.py` does not analyse rhyme. It used to print an ending pattern built
+from the last written vowel, but that is orthography, not sound: `Miete`, `Liebe`,
+`Hase` and `Hasse` all collapsed to the same key. It was removed rather than
+renamed. Rhyme is an ear task, and in rap it is the main one.
+
+Syllable counts are approximate. The checker understands diphthongs (`ei`, `au`,
+`eu`, `ie`), doubled long vowels (`See`, `Boot`) and hiatus (`Feuer`, `Familie`,
+`Chaos`), but it cannot know every pronunciation. Treat `approx.` as a warning
+about the warning. It also does not hear stress, split rhymes or a vowel length
+the performer collapses.
 
 ## 16. Suno
 
@@ -351,4 +362,4 @@ Bar adherence and German rap diction are **unverified**. Before promising that a
 v6-mini, at least three long compounds, three short/long vowel contrasts, two
 English loanwords, one parenthetical ad-lib and one final-devoicing wordplay.
 Score lines delivered, omissions, compression, rushing, pronunciation, ad-libs
-and duration. *(Unverified — see `HANDOVER.md` pending tests)*
+and duration. *(Unverified — do not claim otherwise until a render exists.)*

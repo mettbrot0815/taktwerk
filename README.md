@@ -32,20 +32,22 @@ It is not a prompt-collection. It is a method plus a checker:
   list: the genitive metaphor, the `in mir` reflex, personified abstraction,
   machine symmetry and the line that explains the image it follows. With a
   worked German rewrite.
-- **Genre recipes** — 36 cards with tempo, instruments, vocals, production and
-  what to exclude, plus the descriptor vocabulary.
+- **Genre recipes** — 36 experimental recipes with tempo, instruments, vocals,
+  production and what to exclude, plus the descriptor vocabulary. A recipe is a
+  starting point, not a validated genre competency.
 - **Suno v6 field guide** — model choice, Simple vs Custom, sliders, field
   limits, directed section headers, bracket vs parenthesis, `[End]`, chorus
   locking, Exclude.
 - **A validator** that measures limits, structure, chorus consistency, line
   length, metrically flat verses, number density, filler and slop, flags
   negations in Style, repeat shorthand, overlong section cues and directions sung
-  inside parentheses, and prints the rhyme scheme. It also reports title
-  mentions, the hook, chorus shape and section order. For German it warns on
-  transliterated umlauts, mixed German/English lines, a STYLE that never says
-  `German vocals`, German section tags, `du`/`Sie` mixing, calques and years as
-  digits.
-  `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`.
+  inside parentheses. It also reports title mentions, the hook, chorus shape and
+  section order. Syllable counts are approximate; it does not analyse rhyme. For
+  German it warns on transliterated umlauts, mixed German/English lines, a STYLE
+  that never says `German vocals`, German section tags, `du`/`Sie` mixing,
+  calques and years as digits.
+  `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`;
+  `--verse-only` accepts a verse without a chorus.
 - **Take judging** — a fixed listening order, one change per generation, and a
   take log, so a session ends with a keeper instead of forty maybes.
 - **Render packages** — a `jobs.json` schema, a runbook and a validator for
@@ -167,6 +169,7 @@ taktwerk/
 ├── examples/
 │   ├── example-de.txt       # street punk
 │   ├── example-de-pop.txt   # Deutschpop
+│   ├── example-de-rap-16.txt # 16-bar rap verse (verse-only check)
 │   ├── example-en.txt       # indie folk
 │   └── jobs-example.json   # validated render package
 └── .github/                 # CI, beta feedback template, trigger evals

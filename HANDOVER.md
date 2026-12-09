@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.5.1, private beta
+- Version: 5.6.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -55,20 +55,23 @@ do not own it.
 - `references/sources.md`: evidence register, official vs reported vs data.
 - `BETA.md`: install check, a 15-minute first session, the paste-back report and
   a forwardable invitation, so recruitment does not depend on a setup call.
-- `scripts/check_song.py`: stdlib validator with `--self-test` (limits,
-  structure, chorus consistency, line length, metrically flat verses, number
-  density, filler/slop, Style negations, repeat shorthand, long cues, duplicate
-  verse numbers, sung parentheses, rhyme scheme, German language and register).
-  German `[Strophe]`/`[Refrain]`/`[Brücke]` count as verse/chorus/bridge structure
-  and keep the translation warning.
+- `scripts/check_song.py`: stdlib lyric linter with `--self-test` (limits,
+  structure, chorus consistency, line length, approximate syllable counts,
+  metrically flat verses, number density, filler/slop, Style negations, repeat
+  shorthand, long cues, duplicate verse numbers, sung parentheses, German
+  language and register). It does not analyse rhyme. `--lyrics-only` and
+  `--verse-only` relax the structural requirements. German
+  `[Strophe]`/`[Refrain]`/`[Brücke]` count as verse/chorus/bridge structure and
+  keep the translation warning.
 - `scripts/check_jobs.py`: stdlib `jobs.json` validator with `--self-test`
   (array shape, required and unknown keys, unique `id`/`order`, model set,
   settings ranges, relative source paths, missing or stale sources; every lyric
   runs through `check_song.py`).
 - `scripts/validate_skill.py`: checks the folder against the Agent Skills spec,
   plus version and genre-count consistency across the docs.
-- `examples/`: a German street-punk song, a German Deutschpop song, an English
-  indie-folk song, and a validated `jobs-example.json` package. All pass.
+- `examples/`: a German street-punk song, a German Deutschpop song, a 16-bar
+  German rap verse (checked with `--verse-only`), an English indie-folk song, and
+  a validated `jobs-example.json` package. All pass.
 - `.github/eval/`: manual trigger and behaviour cases (8 should load, 7 should
   not, 12 behaviour checks) with a recording table. Full run on 4.9.4 in
   `RESULTS.md`: T1–T8 and B1–B12 load and pass, N1–N7 stay out. T6 (unrequested

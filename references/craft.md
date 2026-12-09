@@ -16,10 +16,11 @@ Decide four things before the first line and never drift:
 - **What changes.** If nothing changes between verse 1 and the final chorus,
   it is a mood, not a song.
 
-**Outside voice when the subject is the user.** If you write for someone who is
-also a character in the story, the band narrates *about* them: "he carried, and
-nobody noticed", not "I carried, and nobody noticed". Quoted speech inside the
-scene is allowed and useful: `Dubi sagt: „Ich hab nichts gesehen.“`
+**Choose the point of view, then keep it.** First person, second person, third
+person and a deliberate switch are all valid. Third person is one option, not a
+default: if the user is also the subject, do not move them out of their own story
+without saying so. What is not allowed is an accidental drift. Quoted speech
+inside the scene is allowed and useful: `Dubi sagt: „Ich hab nichts gesehen.“`
 
 **Write natively.** Do not draft in English and translate. Calques, stiff
 genitive chains, and verbs parked at the end to reach a rhyme are the three
@@ -410,7 +411,8 @@ written by an English speaker.
 
 - The source file is the only truth. If the analyzer/story/document does not
   contain the kill, the date, the amount, the song does not claim it.
-- **One number per song**, on the punchline. Word numbers, not digits. Decimal
+- **One number usually lands best**, on the punchline; more only if each is a real
+  detail, not a scoreboard. Word numbers, not digits. Decimal
   comma in German (`3,7k` = `drei Komma sieben k`). German years: `1989` is
   `neunzehnhundertneunundachtzig` (eight syllables), `2010` is `zweitausendzehn`,
   not `zwanzigzehn`.

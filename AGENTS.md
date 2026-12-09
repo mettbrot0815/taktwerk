@@ -35,9 +35,9 @@ project: bands and projects consume it, they do not own it.
   show the diff before replacing anything; a check is not a rewrite; never
   silently replace a whole lyric.
 - **The checker reports mechanics, not quality.** Warnings are judgement calls;
-  the rhyme scheme is an end-sound map and cannot hear multis, stress or split
-  rhymes. Never present a warning as a rule without a reason, and never let the
-  checker certify a rhyme.
+  the checker does not analyse rhyme, and syllable counts are a spelling
+  heuristic. Never present a warning as a rule without a reason, and never let
+  the checker certify a rhyme.
 
 ## Layout rules
 
@@ -80,8 +80,9 @@ project: bands and projects consume it, they do not own it.
    pre-commit run --all-files
    python scripts/check_song.py --self-test
    python scripts/check_jobs.py --self-test
-   python scripts/validate_skill.py .
+   python scripts/validate_skill.py . --project
    python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
+   python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
    python scripts/check_jobs.py --strict examples/jobs-example.json
    ```
 
