@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 3.0.1 — 2026-12-09
+
+- CI: `actions/checkout` v7, `actions/setup-python` v7 and
+  `gitleaks/gitleaks-action` v3, all on the Node 24 runtime. No workflow
+  behaviour change.
+
 ## 3.0.0 — 2026-12-09
 
 - **Suno only.** Removed Udio, Riffusion and ACE-Step from the description,
