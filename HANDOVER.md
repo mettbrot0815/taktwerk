@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.13.2, private beta
+- Version: 4.13.3, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules

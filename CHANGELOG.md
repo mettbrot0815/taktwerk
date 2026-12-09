@@ -2,6 +2,13 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.13.3 - 2026-12-09
+
+- Scope: chart eligibility is not songwriting. The BVMI/GfK rule checked during
+  the 4.13.2 correction is documented in `CHANGELOG.md` and nowhere in the skill;
+  an earlier draft put it in `suno-workflows.md` §8 and was wrong to. No
+  behaviour change.
+
 ## 4.13.2 - 2026-12-09
 
 Correction, after a challenge to a claim I had stated too confidently.
@@ -12,10 +19,10 @@ Correction, after a challenge to a claim I had stated too confidently.
   singles chart at #48 in August 2024 and stayed two weeks. It is the first
   AI-generated song in the German charts, and it was criticised for racist
   stereotypes.
-- **New fact for users:** since 30 July 2026 the BVMI principles for the Official
-  German Charts require a work to be substantially human-created, with AI only
-  supporting the creative process and its use disclosed. A pure Suno generation is
-  therefore very likely ineligible. Added to `suno-workflows.md` §8 and sourced.
+- **Checked, then left out:** the BVMI/GfK rule of 30 July 2026 (AI music in the
+  Official German Charts must be substantially human-created) surfaced while
+  correcting the claim. Chart eligibility is release strategy, not songwriting;
+  it is not in the skill. Sources keep the one documented chart case only.
 - **Decision unchanged:** no chart trawling. The documented case is meme plus
   pastiche plus a fictional singer; that is novelty, not a craft model. The next
   named case gets one paragraph, not a research session.

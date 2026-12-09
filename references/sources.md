@@ -61,12 +61,11 @@ Suno ships fast, so recheck anything that decides a purchase.
 | Mixed German/English flips the accent; `[DE]`/`[EN]` tags helped some users; English-looking words trigger switches; naming the vocal helps | r/SunoAI, 20 Nov 2026, https://www.reddit.com/r/SunoAI/comments/1y1bewp/ | Low; anecdotes |
 | Translated section tags (`[Strophe]`, `[Refrain]`) are sung as words; English tags help hold the accent | Suno glossary, https://brahmstorm.com/blog/glossary ; r/SunoAI, https://www.reddit.com/r/SunoAI/comments/1pap675 | Low–medium; two reports |
 
-## Reported — German market
+## Context — German market
 
 | Claim | Source | Confidence |
 |---|---|---|
-| Official German charts (GfK) since 30 July 2026: a work must be substantially human-created, AI may only support the creative process, and its use must be disclosed; recordings made with non-approved models or manipulations stay out | BVMI via miz.org, https://miz.org/en/news/bvmi-veroffentlicht-grundsatze-fur-die-wertung-von-mit-ki-erstellter-musik-in-den-offiziellen-deutschen-charts ; mix1, https://mix1.de/news/bvmi-legt-ki-regeln-fuer-die-deutschen-charts-fest | Official (BVMI), two outlets |
-| First AI-generated song in the German singles chart: Butterbro, `Verknallt in einen Talahon`, made with Udio, a 1960s/70s Schlager pastiche sung by the fictional La Chaya, #48 for two weeks in August 2024; criticised for racist stereotypes | ksta, https://ksta.de/kultur-medien/verknallt-in-einen-talahon-ki-song-schafft-es-in-die-charts-844641 ; Wikipedia, https://de.wikipedia.org/wiki/Butterbro ; detektor.fm, https://detektor.fm/musik/popfilter-wie-butterbro-es-mit-ki-und-rassistischen-klischees-in-die-charts-schafft | Reported, three sources agree |
+| First AI-generated song in the German singles chart: Butterbro, `Verknallt in einen Talahon`, made with Udio, a 1960s/70s Schlager pastiche sung by the fictional La Chaya, #48 for two weeks in August 2024; criticised for racist stereotypes. Not used in the skill body; it corrects a claim once made in `HANDOVER.md` | ksta, https://ksta.de/kultur-medien/verknallt-in-einen-talahon-ki-song-schafft-es-in-die-charts-844641 ; Wikipedia, https://de.wikipedia.org/wiki/Butterbro ; detektor.fm, https://detektor.fm/musik/popfilter-wie-butterbro-es-mit-ki-und-rassistischen-klischees-in-die-charts-schafft | Reported, three sources agree |
 
 ## Data — public catalog analysis
 
