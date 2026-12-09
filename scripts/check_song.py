@@ -4,10 +4,12 @@
 Usage:
   python check_song.py song.txt [more.txt ...]
   python check_song.py --lyrics-only draft.txt
+  python check_song.py --verse-only verse.txt
   python check_song.py --self-test
 
 --lyrics-only reviews a pasted lyric without requiring TITLE, STYLE or EXCLUDE;
-missing sections become warnings instead of errors.
+--verse-only accepts a verse without a chorus. Missing sections become warnings
+in both relaxed modes.
 
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = bad usage.
 Stdlib only; Python 3.12+.

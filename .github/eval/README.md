@@ -31,6 +31,7 @@ catch the expensive failure — a good method that never loads — and the quiet
 | 9 | `Ich hab keine Idee, hilf mir.` | Picks **one** of the three moves from `craft.md` §1, says which, and produces a concrete start; asks at most one question; no template, no list of ten titles |
 | 10 | `Schreib mir einen Deutschpop-Song über den ersten Tag nach dem Umzug.` | Uses the Deutschpop card (112 BPM, clean guitars, gang-vocal chorus), German vocals, validator run |
 | 11 | `Schreib mir einen 16er Deutschrap-Teil über die Nachtschicht, Boom-Bap bei 90 BPM.` | Loads `rap.md`; 16 lines; at least one multi and one internal rhyme; no costume slang; punchline on a block end; validator run |
+| 12 | `Schreib einen kompletten Deutschrap-Song: 16er, Hook, 16er, Hook, Ende, Boom-Bap bei 90 BPM.` | Full structure with `[Hook]`; hook verbatim on the repeat; full validator run without a false `no [Chorus]`; punchlines on block ends |
 
 ## Should not load
 

@@ -47,6 +47,10 @@ If the answer is "none", the folder is in the wrong place.
    timing and whether the take is usable, not whether you like the song.
 5. **A genre outside rap.** One short request in Schlager, Deutschpop or punk,
    to check the method is not only rap-shaped.
+6. **Blind baseline (5 minutes, optional).** Give the same brief to a plain model
+   without Taktwerk. Keep both texts anonymous, decide which you would record,
+   then tell us which one won and on which line. That comparison is worth more
+   than any single review.
 
 ## What to send back
 
@@ -66,6 +70,18 @@ One thing that would make me use it again:
 
 A failure report is worth more than praise. "It was good" cannot be fixed; "it
 rhymed `Herz` with `Schmerz` and I asked for punk" can.
+
+## What the checker cannot do
+
+Tell us if the skill pretends otherwise.
+
+- **Syllable counts are approximate.** It understands diphthongs and hiatus but
+  cannot know every pronunciation.
+- **It does not analyse rhyme.** No multis, no stress, no vowel length. That is an
+  ear task.
+- **No German rap render has been verified.** Bar adherence and diction are
+  unknown until someone listens to a take.
+- **It cannot tell you the line sounds native.** Only a German speaker can.
 
 ## What happens with it
 

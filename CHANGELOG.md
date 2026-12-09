@@ -8,6 +8,22 @@ All notable changes to this skill. Version follows semver.
 - `sources.md` records that the calibration tracks are listening references, not
   evidence that a named technique occurs in them.
 
+## 5.6.2 - 2026-12-09
+
+Weekend hardening, before testers touch it.
+
+- **Workflow:** the validate step now names `--verse-only` and `--lyrics-only`,
+  so a 16er is not "fixed" by adding a chorus nobody asked for.
+- **`BETA.md`:** a "What the checker cannot do" section (approximate syllables,
+  no rhyme analysis, no verified render, no native ear) and a five-minute blind
+  baseline task.
+- **`rap.md`:** two "one line that looks right" examples — `Stadt/Staat` as a
+  quantity near-rhyme and `Maschine` as a stress clash — so the promise is
+  visible in ten seconds.
+- **Eval T12:** a full Deutschrap song (16er, Hook, 16er, Hook, Ende) added to
+  the case list.
+- **`check_song.py`:** usage text includes `--verse-only`.
+
 ## 5.6.1 - 2026-12-09
 
 - `rap.md`: the colloquial use of *unrein* for all imperfect rhymes is marked

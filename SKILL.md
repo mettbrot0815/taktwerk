@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "5.6.1"
+  version: "5.6.2"
 ---
 
 # Taktwerk
@@ -66,8 +66,10 @@ punchline owns the last bar of a block.
 5. **Cut** — delete every line that explains, repeats the hook, or exists for a
    rhyme. `references/anti-slop.md` is the method for this, not a word list.
 6. **Decide the edit level before changing someone's text** — see below.
-7. **Validate** — `python scripts/check_song.py song.txt`. Fix errors; read
-   warnings; ignore only ones you can name a reason for.
+7. **Validate** — `python scripts/check_song.py song.txt`. A verse-only request
+   uses `--verse-only`; a pasted draft without `TITLE`/`STYLE` uses
+   `--lyrics-only`. Fix errors; read warnings; ignore only ones you can name a
+   reason for.
 8. **Package** — if someone else renders it, hand over `jobs.json` plus a
    runbook and validate with `python scripts/check_jobs.py --strict jobs.json`
    (`references/suno-workflows.md`). If strict fails only on warnings you can

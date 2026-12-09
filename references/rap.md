@@ -128,6 +128,23 @@ miss them, and a rapper who collapses them sounds careless. *(Established)*
 `Mitte/Miete`, `bitten/bieten`, `Kamm/kam`, `offen/Ofen`, `Hölle/Höhle`,
 `füllen/fühlen`, `Lippe/Liebe`, `Hütte/Hüte`, `Stadt/Staat`, `Hase/Hasse`.
 
+### One line that looks right
+
+```
+Ich hab die Stadt satt und tausch sie gegen den Staat
+```
+
+It reads as a rhyme and is not one: `Stadt` has a short /a/, `Staat` a long /aː/.
+It can work as a deliberate near rhyme if the delivery says so; it cannot be
+presented as a perfect one.
+
+```
+Die Maschine läuft, ich steh daneben
+```
+
+Nothing wrong on paper. The word wants `ma-SCHI-ne`; if the bar lands on `MA`,
+the stress is wrong and the line sounds dubbed. The bar decides, not the page.
+
 ### Rules
 
 - **Sound beats spelling.**
