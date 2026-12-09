@@ -2,6 +2,21 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.7.0 — 2026-12-09
+
+- New `scripts/check_jobs.py` with `--self-test` and `--strict`: validates a
+  `jobs.json` render package before handoff. Checks the array shape, required
+  and unknown keys, unique `id` and `order`, the v6 model set, settings ranges
+  and types, relative source paths and missing or stale sources; every lyric
+  runs through `check_song.py`.
+- New `examples/jobs-example.json`: a two-song package built from the existing
+  examples and validated in CI with `--strict`.
+- `suno-workflows.md` §7 documents the package validator, the source-relative
+  rule and the exact settings ranges.
+- `suno.md`: Variety is five stops (0–4), not a 0–100 slider; Weirdness and
+  Style Influence are 0–100. Sources updated.
+- CI runs the new self-test. SKILL, README, HANDOVER and AGENTS point to it.
+
 ## 4.6.0 — 2026-12-09
 
 - `suno-workflows.md`: a fixed listening order, A/B rules that keep one variable,

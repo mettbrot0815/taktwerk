@@ -227,6 +227,28 @@ never audio you expect them to fetch.
 - Keep optional work (alternate genres, experiments) in separate job files so a
   tired agent cannot burn the budget on comparisons.
 
+Validate the package before handing it over:
+
+```sh
+python scripts/check_jobs.py jobs.json
+```
+
+`--strict` makes warnings fail; use it when accepting a handoff. An example
+package lives in `examples/jobs-example.json`.
+
+- `order` is a positive integer and unique in the file. `id` is unique lowercase
+  kebab-case, so it survives a filename and an idempotency key.
+- `settings.variety` is 0–4 (Off, Normal, High, Extra, Max; reported);
+  `weirdness` and `style_influence` are 0–100; `max_mode` is a boolean. All four
+  are required, so a take can be reproduced.
+- `source` is relative to `jobs.json`. A job without it gets a warning: the
+  package has no provenance. If the source contains `TITLE:`, `STYLE:` or
+  `EXCLUDE:`, the validator warns when the source and the job disagree, so a
+  stale lyric cannot ride along.
+- Unknown keys are errors: a typo must not silently drop a field.
+- The lyric is checked with the same rules as `check_song.py`; a package that
+  fails that check is not ready to render.
+
 ### Runbook rules
 
 1. Check the credit balance first; one job = 2 takes = 10 credits.

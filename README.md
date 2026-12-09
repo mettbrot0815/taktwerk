@@ -38,8 +38,8 @@ It is not a prompt-collection. It is a method plus a checker:
   `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`.
 - **Take judging** — a fixed listening order, one change per generation, and a
   take log, so a session ends with a keeper instead of forty maybes.
-- **Render packages** — a `jobs.json` schema and a runbook for handing work to
-  someone else's Suno account without burning their credits.
+- **Render packages** — a `jobs.json` schema, a runbook and a validator for
+  handing work to someone else's Suno account without burning their credits.
 - **Direct handoff** — the same fields can go to Suno MCP (beta) when your agent
   has it; otherwise you paste.
 
@@ -58,8 +58,9 @@ happens in the conversation.
    accepted and why. It does not silently rewrite your lines; edits are stated
    at level L0–L3.
 5. **You get paste-ready text**, plus an optional `jobs.json` if someone else
-   will render it. If your agent has Suno MCP (beta), it can create from the same
-   fields directly.
+   will render it. Validate it with
+   `python scripts/check_jobs.py --strict jobs.json`. If your agent has Suno MCP
+   (beta), it can create from the same fields directly.
 
 Paste your own lyrics instead and the loop starts at review: the agent names the
 edit level, keeps what works, and shows the changes before replacing anything.
@@ -67,7 +68,7 @@ edit level, keeps what works, and shows the changes before replacing anything.
 ## Install
 
 Requirements: an Agent Skills-compatible agent. Python 3.12+ only if the
-validator should run; Windows is the only tested platform for the scripts. No
+validators should run; Windows is the only tested platform for the scripts. No
 network, API key or music account is used.
 
 **One command** with the [Skills CLI](https://github.com/vercel-labs/skills):
@@ -130,6 +131,7 @@ it, and reports what it decided. To validate by hand:
 ```sh
 python scripts/check_song.py examples/example-de.txt
 python scripts/check_song.py --self-test
+python scripts/check_jobs.py --strict examples/jobs-example.json
 ```
 
 Expected: no errors; a few warnings are normal and are judgement calls.
@@ -145,14 +147,16 @@ songwriting-skill/
 │   ├── review.md            # L0-L3 review, diagnosis, worked diffs
 │   ├── genres.md            # style formula, vocabulary, 30 genre cards
 │   ├── suno.md              # models, modes, limits, sliders, tags, exclude
-│   ├── suno-workflows.md    # generate/fix loop, Voices, Studio, render packages
+│   ├── suno-workflows.md    # generate/fix loop, Voices, package validator
 │   └── sources.md           # what is verified, what is community knowledge
 ├── scripts/
 │   ├── check_song.py        # stdlib validator, with --self-test
+│   ├── check_jobs.py        # jobs.json package validator, with --self-test
 │   └── validate_skill.py    # checks the skill folder against the spec
 ├── examples/
 │   ├── example-de.txt
-│   └── example-en.txt
+│   ├── example-en.txt
+│   └── jobs-example.json   # validated render package
 └── .github/                 # CI + beta feedback template
 ```
 

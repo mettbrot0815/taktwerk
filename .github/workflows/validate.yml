@@ -27,5 +27,9 @@ jobs:
         run: python scripts/validate_skill.py .
       - name: Validator self-test
         run: python scripts/check_song.py --self-test
+      - name: Jobs validator self-test
+        run: python scripts/check_jobs.py --self-test
+      - name: Validate example package
+        run: python scripts/check_jobs.py --strict examples/jobs-example.json
       - name: Validate examples
         run: python scripts/check_song.py examples/example-de.txt examples/example-en.txt

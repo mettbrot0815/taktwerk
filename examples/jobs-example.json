@@ -1,0 +1,36 @@
+[
+  {
+    "order": 1,
+    "id": "fuenf-nach-vier",
+    "title": "Fünf nach vier",
+    "style": "German vocals, Oi! street punk at 168 BPM, distorted power chords, driving punk drums, shouted male lead, gang vocals, raw live mix, tired and belligerent",
+    "negative_style": "pop, autotune, ballad, clean vocals",
+    "lyrics": "[Intro: one guitar, room hum, no drums]\n[Verse 1: dry close vocal, bass only]\nDie Halle riecht nach Öl und kaltem Kaffee\nmein Schlüssel passt noch ins Schloss\nAuf dem Band läuft dieselbe Störung\nseit der Schicht davor\n[Pre-Chorus: kick enters, vocal climbs]\nUnd der Meister sagt: gleich ist gleich\nund ich sag: für wen\n[Chorus: full band, gang vocals]\nFünf nach vier, die Tore auf\nFünf nach vier, wir gehen raus\nFünf nach vier, kein Dank, kein Plan\nnur der Bus, der noch fährt\n[Verse 2: bass and light drums, vocal tired]\nDraußen zählt jemand Flaschen in Kisten\nein Hund bellt die Rampe an\nIch hab die Jacke falsch zugeknöpft\nund merke es erst am Tor\n[Pre-Chorus: kick enters, vocal climbs]\nUnd der Meister sagt: bis morgen\nund ich sag: bis dann\n[Chorus: full band, gang vocals]\nFünf nach vier, die Tore auf\nFünf nach vier, wir gehen raus\nFünf nach vier, kein Dank, kein Plan\nnur der Bus, der noch fährt\n[Bridge: guitar only, half spoken]\nMeine Hände sind noch warm vom Griff\nder Rest von mir ist es nicht\n[Final Chorus: full band, doubled vocal, everything in]\nFünf nach vier, die Tore auf\nFünf nach vier, wir gehen raus\nFünf nach vier, kein Dank, kein Plan\nnur der Bus, der noch fährt\nund ich fahr mit\n[End: clean ending]",
+    "source": "example-de.txt",
+    "model": "v6",
+    "settings": {
+      "variety": 0,
+      "weirdness": 50,
+      "style_influence": 60,
+      "max_mode": false
+    },
+    "optional": false
+  },
+  {
+    "order": 2,
+    "id": "the-long-way-home",
+    "title": "The Long Way Home",
+    "style": "English vocals, indie folk at 84 BPM, fingerpicked nylon guitar, upright bass, brushed drums, close-mic male lead, room noise, plain-spoken and wry",
+    "negative_style": "EDM, autotune, arena, rap",
+    "lyrics": "[Intro: guitar and room, no vocal]\n[Verse 1: close and conversational]\nThe shop on the corner still sells your tea\nThe woman there asks where you've been\nI say: around, and buy the small tin\nso the shelf at home stays even\n[Pre-Chorus: upright bass enters]\nAnd I take the long way past the lights\nso I don't have to pass your door\n[Chorus: full band, soft but firm]\nThe long way home is fine by me\nThe long way home is fine\nI know every crack in the pavement now\nI've had the time to learn them\n[Verse 2: bass and brushed drums, drier]\nYour brother waves from across the street\nHe doesn't stop, and that's all right\nI count the dogs that pull their leads\nand let the evening do the rest\n[Pre-Chorus: upright bass enters]\nAnd I take the long way past the lights\nso I don't have to pass your door\n[Chorus: full band, soft but firm]\nThe long way home is fine by me\nThe long way home is fine\nI know every crack in the pavement now\nI've had the time to learn them\n[Bridge: guitar only, half spoken]\nNobody's waiting up\nThe porch light's just a light\n[Final Chorus: fuller band, harmony]\nThe long way home is fine by me\nThe long way home is fine\nI know every crack in the pavement now\nand one of them is mine\n[End: clean ending]",
+    "source": "example-en.txt",
+    "model": "v6",
+    "settings": {
+      "variety": 0,
+      "weirdness": 50,
+      "style_influence": 60,
+      "max_mode": false
+    },
+    "optional": false
+  }
+]

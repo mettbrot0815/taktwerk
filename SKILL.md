@@ -2,10 +2,10 @@
 name: songwriting-skill
 description: Write, critique, rework and validate German and English lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song, rewrite or improve lyrics, design or fix a Suno style prompt, adapt a song to another genre, build a chorus, or check texts before spending generation credits.
 license: CC-BY-4.0 for text, MIT for scripts
-compatibility: Python 3.12+ on Windows for scripts/check_song.py; everything else is plain Markdown. No network access needed.
+compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "4.6.0"
+  version: "4.7.0"
 ---
 
 # Songwriting
@@ -59,7 +59,8 @@ and say what you decided. Interview when it helps; never interrogate.
 7. **Validate** — `python scripts/check_song.py song.txt`. Fix errors; read
    warnings; ignore only ones you can name a reason for.
 8. **Package** — if someone else renders it, hand over `jobs.json` plus a
-   runbook (`references/suno-workflows.md`).
+   runbook and validate the package with `python scripts/check_jobs.py jobs.json`
+   (`references/suno-workflows.md`).
 
 ## What you hand back
 
@@ -133,10 +134,11 @@ translate it again.
 - `references/suno.md` — v6 models and plans, Simple vs Custom, field limits,
   sliders, section tags and cues, parentheses, Exclude.
 - `references/suno-workflows.md` — generate and judge, listening order and take
-  log, repair without rerolling, Voices/Studio, troubleshooting, render packages,
-  rights.
+  log, repair without rerolling, Voices/Studio, troubleshooting, render packages
+  and their validator, rights.
 - `references/sources.md` — every number, its source, and its confidence.
-- `examples/` — one German and one English song in the exact input format.
+- `examples/` — one German and one English song in the exact input format, plus
+  a validated `jobs-example.json` render package.
 
 ## Scripts
 
@@ -159,6 +161,20 @@ transliterated umlauts, mixed German/English lines, `du`/`Sie` mixing, common
 calques and years written as digits. `--lyrics-only` reviews a pasted draft
 without requiring `TITLE`, `STYLE` or `EXCLUDE`; missing sections become
 warnings. Exit 1 = real error; warnings are judgement calls.
+
+`scripts/check_jobs.py` validates a `jobs.json` render package before handoff:
+
+```sh
+python scripts/check_jobs.py jobs.json
+python scripts/check_jobs.py --strict jobs.json
+python scripts/check_jobs.py --self-test
+```
+
+It checks the array shape, required and unknown keys, unique `id` and `order`,
+the model set, settings ranges and types, relative source paths, and missing or
+stale sources. Each lyric is checked with `check_song.py`, so one validator
+cannot pass what the other fails. `--strict` makes warnings fail, for accepting
+a handoff.
 
 ## Working inside someone else's project
 

@@ -47,8 +47,10 @@ project: bands and projects consume it, they do not own it.
    ```sh
    pre-commit run --all-files
    python scripts/check_song.py --self-test
+   python scripts/check_jobs.py --self-test
    python scripts/validate_skill.py .
    python scripts/check_song.py examples/example-de.txt examples/example-en.txt
+   python scripts/check_jobs.py --strict examples/jobs-example.json
    ```
 
 6. Commit in imperative mood, one concern per commit, e.g.
@@ -74,4 +76,7 @@ project: bands and projects consume it, they do not own it.
 - [ ] Are all numbers/limits labelled as reported or verified?
 - [ ] Does `check_song.py` still exit 0 on both examples and 1 on the self-test
       failure case?
+- [ ] Does `check_jobs.py --self-test` still pass?
+- [ ] Is `examples/jobs-example.json` regenerated after an example lyric or
+      style change?
 - [ ] Is `SKILL.md` still under 500 lines?

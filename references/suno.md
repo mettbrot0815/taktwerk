@@ -128,13 +128,18 @@ character, production, mood — lives in `genres.md` §1. Suno-specific rules:
 
 | Control | What it does | Use |
 |---|---|---|
-| Variety | Adjusts and updates your style prompt; 0 keeps it exactly as written | Keep 0 for A/B tests and exact style text |
+| Variety | Adjusts and updates your style prompt; 0 keeps it exactly as written | 0–4: Off, Normal, High, Extra, Max. Keep 0 for A/B tests and exact style text |
 | Weirdness | Safe ↔ Chaos; 50 is "normal" | Lower for consistency, higher to explore. Raise it before writing a longer prompt |
 | Style Influence | Loose ↔ Strong | Raise it when the prompt is precise; leave it mid to let Suno interpret |
 | Audio Influence | Appears with an audio upload; higher stays closer to it | Covering a demo while keeping its feel |
 | Audio Strength | Add Vocals; how close the result stays to the uploaded instrumental | Adding vocals without losing the backing |
 | Max Mode | Spends more credits on one generation | Songs over two minutes, close covers, style transfer, voice consistency |
 | Vocal Gender | Off / Male / Female | A nudge, not a guarantee; reinforce in Style |
+
+Variety is a five-stop control, not a percentage: 0 Off, 1 Normal, 2 High,
+3 Extra, 4 Max. Weirdness and Style Influence are 0–100 sliders; 50 is the
+midpoint. The v6 FAQ only names 0 as the exact-style setting; the five stops
+come from the form and API guides **(reported)**.
 
 Starting points by intent **(reported practice)**:
 

@@ -13,7 +13,7 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/songwriting-skill
 - Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.6.0, private beta
+- Version: 4.7.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -40,19 +40,25 @@ do not own it.
   sliders, directed section headers, bracket/parenthesis rules, Exclude.
 - `references/suno-workflows.md`: generate/judge loop, listening order, A/B
   rules and take log, repair without rerolling, Voices/Studio, troubleshooting,
-  render packages, plans and rights.
+  render packages and their validator, plans and rights.
 - `references/sources.md`: evidence register, official vs reported vs data.
 - `scripts/check_song.py`: stdlib validator with `--self-test` (limits,
   structure, chorus consistency, line length, number density, filler/slop,
   Style negations, repeat shorthand, long cues, duplicate verse numbers, sung
   parentheses, rhyme scheme).
+- `scripts/check_jobs.py`: stdlib `jobs.json` validator with `--self-test`
+  (array shape, required and unknown keys, unique `id`/`order`, model set,
+  settings ranges, relative source paths, missing or stale sources; every lyric
+  runs through `check_song.py`).
 - `scripts/validate_skill.py`: checks the folder against the Agent Skills spec,
   plus version and genre-count consistency across the docs.
-- `examples/`: one German street-punk, one English indie-folk song. Both pass.
+- `examples/`: one German street-punk, one English indie-folk song, and a
+  validated `jobs-example.json` package. All pass.
 - Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
   ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
-  `.editorconfig`, Windows CI (ruff, validator, self-test, examples), Dependabot
-  (majors off). Secret scanning runs in pre-commit, not CI.
+  `.editorconfig`, Windows CI (ruff, skill validator, both self-tests, song and
+  package examples), Dependabot (majors off). Secret scanning runs in
+  pre-commit, not CI.
 - Installed locally as a junction:
   `~/.config/opencode/skills/songwriting-skill` → this folder. Edits are live
   without reinstalling.
@@ -62,8 +68,10 @@ do not own it.
 ```sh
 pre-commit run --all-files
 python scripts/check_song.py --self-test
+python scripts/check_jobs.py --self-test
 python scripts/validate_skill.py .
 python scripts/check_song.py examples/example-de.txt examples/example-en.txt
+python scripts/check_jobs.py --strict examples/jobs-example.json
 ```
 
 All pass. CI on `main` runs the same set on Windows. Secret scanning runs in
@@ -81,6 +89,9 @@ pre-commit, not CI.
   sanitise or refuse topics. Suno's moderation is the only gate.
 - **Validator is a linter, not a judge.** Warnings are judgement calls; only
   hard limits and missing structure sections are errors.
+- **Package validation shares the lyric checker.** `jobs.json` is not a second
+  text format; every job lyric runs through the same `check_song.py` rules.
+  Unknown keys are errors so a typo cannot silently drop a field.
 - **No API calls from the skill.** It produces text; the caller sends it.
 - **Private repo, beta by invitation.** No public link.
 
@@ -104,13 +115,16 @@ pre-commit, not CI.
 
 ## Next moves
 
-1. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
+1. Build the eval harness: a handful of trigger cases (new song, rewrite, style
+   prompt, format-only) and blind rewrite checks, so a description change that
+   stops loading the skill is caught before a user sees it.
+2. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
    Codex, Gemini). Ask for the issue-template fields, not "was it good".
-2. Run one real render per genre card and fix the cards that drift. Do not burn
+3. Run one real render per genre card and fix the cards that drift. Do not burn
    credits on tests; use v6-mini, which still reports tags.
-3. Turn the recurring beta complaints into reference edits, one commit each,
+4. Turn the recurring beta complaints into reference edits, one commit each,
    bumping `metadata.version` and `CHANGELOG.md`.
-4. Decide the product name before any public announcement.
+5. Decide the product name before any public announcement.
 
 ## Known limits
 
@@ -121,6 +135,9 @@ pre-commit, not CI.
 - The parenthesis check is a keyword heuristic (`spoken`, `guitar solo`, `x2`).
   A direction phrased with words outside the list gets through; a backing
   vocal that contains one of them gets a false warning. Read the line aloud.
+- The `jobs.json` validator checks package consistency and lyric mechanics. It
+  cannot verify that a source file's claims are true or that a style prompt will
+  render as written.
 - The checker's syllable count is heuristic (German compounds, English
   contractions). Treat outliers as prompts to read the line aloud.
 - Slider starting points and genre reliability are reported practice, not a
@@ -132,6 +149,8 @@ pre-commit, not CI.
 git clone git@github.com:mettbrot0815/songwriting-skill.git
 pre-commit install
 python scripts/check_song.py --self-test
+python scripts/check_jobs.py --self-test
+python scripts/check_jobs.py --strict examples/jobs-example.json
 python scripts/validate_skill.py .
 ```
 
