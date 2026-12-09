@@ -1,4 +1,7 @@
-# Songwriting Skill
+# Taktwerk
+
+**German songwriting for Suno, with a checker.** `Takt` is the bar you count and
+the tact you review with; `Werk` is the work.
 
 An **Agent Skill for coding agents**: OpenCode, Hermes Agent, Codex, Claude Code,
 Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf and any other client that
@@ -81,7 +84,7 @@ network, API key or music account is used.
 **One command** with the [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add mettbrot0815/songwriting-skill
+npx skills add mettbrot0815/taktwerk
 ```
 
 It detects your agents and asks where to install. Skip the prompts with
@@ -98,18 +101,18 @@ to one repo; global paths apply everywhere.
 
 | Agent | Project | Global |
 |---|---|---|
-| OpenCode | `.agents/skills/songwriting-skill` | `~/.config/opencode/skills/songwriting-skill` |
-| Hermes Agent | `.hermes/skills/songwriting-skill` | `~/.hermes/skills/songwriting-skill` |
-| Codex | `.agents/skills/songwriting-skill` | `~/.agents/skills/songwriting-skill` |
-| Claude Code | `.claude/skills/songwriting-skill` | `~/.claude/skills/songwriting-skill` |
-| Cursor | `.agents/skills/songwriting-skill` | `~/.cursor/skills/songwriting-skill` |
-| Gemini CLI | `.agents/skills/songwriting-skill` | `~/.gemini/skills/songwriting-skill` |
-| GitHub Copilot | `.agents/skills/songwriting-skill` | `~/.copilot/skills/songwriting-skill` |
-| Cline | `.agents/skills/songwriting-skill` | `~/.agents/skills/songwriting-skill` |
-| Windsurf | `.windsurf/skills/songwriting-skill` | `~/.codeium/windsurf/skills/songwriting-skill` |
+| OpenCode | `.agents/skills/taktwerk` | `~/.config/opencode/skills/taktwerk` |
+| Hermes Agent | `.hermes/skills/taktwerk` | `~/.hermes/skills/taktwerk` |
+| Codex | `.agents/skills/taktwerk` | `~/.agents/skills/taktwerk` |
+| Claude Code | `.claude/skills/taktwerk` | `~/.claude/skills/taktwerk` |
+| Cursor | `.agents/skills/taktwerk` | `~/.cursor/skills/taktwerk` |
+| Gemini CLI | `.agents/skills/taktwerk` | `~/.gemini/skills/taktwerk` |
+| GitHub Copilot | `.agents/skills/taktwerk` | `~/.copilot/skills/taktwerk` |
+| Cline | `.agents/skills/taktwerk` | `~/.agents/skills/taktwerk` |
+| Windsurf | `.windsurf/skills/taktwerk` | `~/.codeium/windsurf/skills/taktwerk` |
 
 ```sh
-git clone git@github.com:mettbrot0815/songwriting-skill.git ~/.hermes/skills/songwriting-skill
+git clone git@github.com:mettbrot0815/taktwerk.git ~/.hermes/skills/taktwerk
 ```
 
 Full agent list: [vercel-labs/skills/docs/agents.md](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
@@ -146,7 +149,7 @@ Expected: no errors; a few warnings are normal and are judgement calls.
 ## What is inside
 
 ```
-songwriting-skill/
+taktwerk/
 ├── SKILL.md                 # the method, edit levels, the bar (loaded on use)
 ├── HANDOVER.md              # state, decisions, next moves
 ├── references/

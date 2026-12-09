@@ -18,7 +18,7 @@ pack. Nothing here is public, and the repo link is not for sharing.
 Copy the folder into your agent's skills directory. OpenCode:
 
 ```
-~/.config/opencode/skills/songwriting-skill
+~/.config/opencode/skills/taktwerk
 ```
 
 Other hosts: use whatever directory that host scans for skills, and keep the
@@ -90,14 +90,14 @@ Forward this, or paste one of these:
 
 **Deutsch**
 
-> Ich teste gerade einen Songwriting-Skill für Coding-Agents (OpenCode, Claude
+> Ich teste gerade einen Taktwerk für Coding-Agents (OpenCode, Claude
 > Code, Codex …). Er schreibt und prüft deutsche Songtexte und macht daraus
 > fertige Suno-Prompts. Würdest du eine Session damit machen, 15 Minuten, und mir
 > sagen, was passiert? Ich schicke dir den Ordner und die Anleitung.
 
 **English**
 
-> I am testing a songwriting skill for coding agents (OpenCode, Claude Code,
+> I am testing a Taktwerk for coding agents (OpenCode, Claude Code,
 > Codex …). It writes and checks German lyrics and turns them into Suno-ready
 > prompts. Would you run one 15-minute session and tell me what happened? I will
 > send the folder and the instructions.

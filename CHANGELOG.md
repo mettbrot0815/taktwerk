@@ -2,6 +2,21 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.0.0 - 2026-12-09
+
+The skill has a name. **Taktwerk**: `Takt` is the bar you count and the tact you
+review with, `Werk` is the work. It replaces the descriptive `songwriting-skill`,
+which read like a file name.
+
+- Breaking: the skill id, folder, repo and local junction change from
+  `songwriting-skill` to `taktwerk`. Reinstall the junction; a copied install has
+  to be replaced, not merged. Old GitHub URLs redirect.
+- Renamed in `SKILL.md` (frontmatter `name`, H1), `README.md` (title, tagline,
+  install table, clone URL, tree), `BETA.md` (install path and both invitations),
+  `HANDOVER.md` (repo, entry point, junction, decisions), `pyproject.toml`,
+  `LICENSE` attribution and the issue template.
+- No content change: every validator, example and package check stays green.
+
 ## 4.13.3 - 2026-12-09
 
 - Scope: chart eligibility is not songwriting. The BVMI/GfK rule checked during

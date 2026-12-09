@@ -11,9 +11,9 @@ recipes, Suno v6 references and a text validator. Suno only, by design. It is no
 a feature of any band, album, game or agency project. Projects consume it; they
 do not own it.
 
-- Repo (private): https://github.com/mettbrot0815/songwriting-skill
-- Skill entry point: `SKILL.md` (folder name must stay `songwriting-skill`)
-- Version: 4.13.3, private beta
+- Repo (private): https://github.com/mettbrot0815/taktwerk
+- Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
+- Version: 5.0.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -74,7 +74,7 @@ do not own it.
   package examples), Dependabot (majors off). Secret scanning runs in
   pre-commit, not CI.
 - Installed locally as a junction:
-  `~/.config/opencode/skills/songwriting-skill` → this folder. Edits are live
+  `~/.config/opencode/skills/taktwerk` → this folder. Edits are live
   without reinstalling.
 
 ## Verified before handover
@@ -93,8 +93,10 @@ pre-commit, not CI.
 
 ## Decisions
 
-- **Skill name `songwriting-skill`** so the folder, frontmatter and repo agree.
-  It describes the format, not the product; a product rename is still open.
+- **Name `Taktwerk`** (id `taktwerk`, 2026-12-09). `Takt` is the bar you count and
+  the tact you review with; `Werk` is the work. It replaces the descriptive
+  `songwriting-skill`, which read like a file name. Folder, frontmatter, repo and
+  junction move together; old GitHub URLs redirect.
 - **Suno only.** The v6 family is the target; there is no portability layer and
   no second engine. Other tools change; a v6 field guide stays useful.
 - **German and English only, German first.** Other languages are out of scope
@@ -121,16 +123,13 @@ pre-commit, not CI.
 
 ## Open questions
 
-1. **Product name.** `songwriting-skill` is descriptive but not a product name.
-   If it is renamed, the frontmatter `name`, the install folder and the repo
-   must move together, and the band project's pointer must be updated.
-2. **Depth vs maintenance.** More genre cards help writers; each card is also a
+1. **Depth vs maintenance.** More genre cards help writers; each card is also a
    maintenance and accuracy liability. Add only genres that can be described in
    six concrete production terms.
-3. **Evaluation.** The validator checks text mechanics, not whether a take
+2. **Evaluation.** The validator checks text mechanics, not whether a take
    sounds good. A small blind-test protocol (same lyric, two style prompts,
    score hook/clarity/pronunciation) is the next real quality gain.
-4. **Language expansion.** Spanish, French or Portuguese would widen the market,
+3. **Language expansion.** Spanish, French or Portuguese would widen the market,
    but each needs its own prosody, slop list and pronunciation notes. Only add
    one after a native speaker tests it.
 
@@ -177,7 +176,7 @@ pre-commit, not CI.
 ## Working commands
 
 ```sh
-git clone git@github.com:mettbrot0815/songwriting-skill.git
+git clone git@github.com:mettbrot0815/taktwerk.git
 pre-commit install
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
