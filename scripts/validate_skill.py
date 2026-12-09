@@ -82,6 +82,36 @@ def main(argv: list[str]) -> int:
         if not (skill / required).exists():
             errors.append(f"missing {required}")
 
+    fm = text[3:].split("\n---", 1)[0]
+    m = re.search(r'^\s+version:\s*"?([^\s"]+)', fm, re.M)
+    version = m.group(1) if m else ""
+    if not version:
+        errors.append("missing metadata.version")
+    changelog = skill / "CHANGELOG.md"
+    if version and changelog.exists():
+        first = re.search(r"^## (\S+)", changelog.read_text(encoding="utf-8"), re.M)
+        latest = first.group(1) if first else "?"
+        if latest != version:
+            errors.append(f"CHANGELOG latest {latest} != SKILL.md version {version}")
+    handover = skill / "HANDOVER.md"
+    if version and handover.exists():
+        current = re.search(r"Version:\s*(\S+?),", handover.read_text(encoding="utf-8"))
+        if not current or current.group(1) != version:
+            errors.append(f"HANDOVER version != SKILL.md version {version}")
+
+    genres = skill / "references" / "genres.md"
+    if genres.exists():
+        cards = len(re.findall(r"^### ", genres.read_text(encoding="utf-8"), re.M))
+        for doc in ("README.md", "SKILL.md", "HANDOVER.md"):
+            p = skill / doc
+            if not p.exists():
+                continue
+            for hit in re.finditer(
+                r"\b(\d+)\s+(?:genre\s+)?cards\b", p.read_text(encoding="utf-8")
+            ):
+                if int(hit.group(1)) != cards:
+                    errors.append(f"{doc} says {hit.group(1)} genre cards; genres.md has {cards}")
+
     if errors:
         for error in errors:
             print(f"ERROR {error}")

@@ -2,6 +2,14 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.4.1 — 2026-12-09
+
+- CI now runs the scripts on Python 3.9 and 3.13; lint and secret scanning stay
+  on one runner.
+- `validate_skill.py` fails when `SKILL.md`, `HANDOVER.md` and the latest
+  `CHANGELOG.md` heading disagree on version, or when a doc states a genre-card
+  count that differs from `genres.md`.
+
 ## 4.4.0 — 2026-12-09
 
 - German checks in `check_song.py`, warnings only and only when German is the
