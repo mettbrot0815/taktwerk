@@ -32,6 +32,8 @@ Suno ships fast, so recheck anything that decides a purchase.
 | Voices: 15 s–4 min source, pick the best two minutes, spoken verification, 18+, location-gated, Voice model in the selector | https://help.suno.com/en/articles/11362369 ; https://help.suno.com/en/articles/11362433 | Official |
 | Audio uploads: 60 s free, 8 min on Pro/Premier | https://help.suno.com/en/articles/6141569 | Official |
 | Users retain the rights to lyrics they write | https://help.suno.com/en/articles/2415873 | Official |
+| Edit Lyrics (web, Dec 2026) keeps melody, vocals and arrangement, and saves a new version | Suno release notes, https://suno.com/release-notes | Official |
+| Suno MCP (beta, Oct 2026) connects Suno to Claude, ChatGPT, Claude Code and other MCP clients; creates from style and lyrics; all plans; uses credits | same | Official |
 
 ## Reported — independent tests, guides and pricing pages
 

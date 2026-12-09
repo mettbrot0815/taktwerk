@@ -10,7 +10,9 @@ official facts were checked on 2026-12-09 and are marked where they matter.
 |---|---|
 | New song, exact words | Custom mode, Style + Lyrics, v6 |
 | Vibe or reference, no words yet | Simple mode, then move to Custom |
+| Only the words need to change | Edit Lyrics (web), then Replace Section if a line still misses |
 | An existing Suno song to keep | Extend, Replace Section, Remaster, Cover |
+| The agent has Suno MCP (beta) | Create from the same Style + Lyrics fields; the text stays the source of truth |
 | A melody or voice memo to keep | Upload audio (60 s free, 8 min paid), then Cover |
 | Same voice across songs | Persona (style) or Voice (your voice) |
 | Production, stems, MIDI, mixing | Studio (Premier and up) |
@@ -29,6 +31,10 @@ official facts were checked on 2026-12-09 and are marked where they matter.
    the prompt is the problem. If one is close, the prompt is fine.
 
 ## 3. Fix without rerolling
+
+**Edit Lyrics** (web, Dec 2026): the dedicated path for changing words. It keeps
+the melody, vocals and arrangement and saves the result as a new version. Use it
+before anything that rebuilds a section.
 
 **In-place edits** (v6, plain language): change one section or one lyric line
 without rebuilding the song. Say what to keep, not only what to change.
@@ -59,7 +65,7 @@ instrumentation. **Inspo/Inspire:** point at a playlist of your own songs (3–5
 works best) and let Suno extract mood, tempo and instrumentation for an original
 composition.
 
-## 4. Voices, Personas, Studio
+## 4. Voices, Personas, Studio, MCP
 
 - **Persona** captures the style and vocal essence of one of your songs and
   repopulates Style for new songs. Public by default; make it private if that
@@ -70,6 +76,10 @@ composition.
 - **Studio** is a DAW-like environment for Premier and up: stems, take lanes,
   effects, automation, MIDI. Studio downloads are exempt from the download
   allowance. It is not needed to write or validate a lyric.
+- **Suno MCP (beta)** connects Suno to Claude, ChatGPT, Claude Code and other MCP
+  clients. It creates from the same Style + Lyrics fields and uses your credits;
+  keep the validated text as the source of truth and do not let the client
+  improvise the fields.
 
 ## 5. Pronunciation and performance copy
 

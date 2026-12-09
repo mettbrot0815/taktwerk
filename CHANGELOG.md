@@ -2,6 +2,16 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 4.0.0 — 2026-12-09
+
+- **Language scope: German and English only, German first.** The description,
+  intro and handover no longer promise "any language"; other languages come back
+  only after a native speaker tests them.
+- `suno-workflows.md`: Edit Lyrics (web, Dec 2026) as the dedicated way to change
+  words without rebuilding, and Suno MCP beta (Oct 2026) as a handoff path.
+- `README.md`: MCP handoff and the corrected "no API client" wording.
+- `sources.md`: official rows for Edit Lyrics and Suno MCP.
+
 ## 3.0.1 — 2026-12-09
 
 - CI: `actions/checkout` v7, `actions/setup-python` v7 and

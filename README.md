@@ -4,9 +4,10 @@ An **Agent Skill for coding agents**: OpenCode, Hermes Agent, Codex, Claude Code
 Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf and any other client that
 reads the open [Agent Skills](https://agentskills.io) format.
 
-Install it once, then ask your agent for a song. The agent loads the method,
-writes the lyrics and the style prompt, runs the validator, and hands back text
-you can paste into Suno.
+Install it once, then ask your agent for a German or English song. German is the
+first language; English is supported. The agent loads the method, writes the
+lyrics and the style prompt, runs the validator, and hands back text you can
+paste into Suno.
 
 **Independent by design.** It knows nothing about any band, album, game or
 fandom. No project data or private paths ship here. The examples are written for
@@ -32,6 +33,8 @@ It is not a prompt-collection. It is a method plus a checker:
   prints the rhyme scheme.
 - **Render packages** — a `jobs.json` schema and a runbook for handing work to
   someone else's Suno account without burning their credits.
+- **Direct handoff** — the same fields can go to Suno MCP (beta) when your agent
+  has it; otherwise you paste.
 
 ## How it works with your agent
 
@@ -48,7 +51,8 @@ happens in the conversation.
    accepted and why. It does not silently rewrite your lines; edits are stated
    at level L0–L3.
 5. **You get paste-ready text**, plus an optional `jobs.json` if someone else
-   will render it.
+   will render it. If your agent has Suno MCP (beta), it can create from the same
+   fields directly.
 
 Paste your own lyrics instead and the loop starts at review: the agent names the
 edit level, keeps what works, and shows the changes before replacing anything.
@@ -145,7 +149,8 @@ songwriting-skill/
 
 ## What it will not do
 
-- It does not call a music API. It produces text; you paste or your agent sends.
+- It does not ship an API client. It produces text; you paste, your agent sends,
+  or Suno MCP (beta) creates from the same fields.
 - It does not promise that a tag will be obeyed. v6 controls are probabilistic.
 - It does not invent facts. Numbers in a lyric must trace to a source you gave
   it; the validator counts them so a stat sheet does not slip through.

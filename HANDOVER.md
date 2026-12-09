@@ -70,6 +70,8 @@ history is clean.
   It describes the format, not the product; a product rename is still open.
 - **Suno only.** The v6 family is the target; there is no portability layer and
   no second engine. Other tools change; a v6 field guide stays useful.
+- **German and English only, German first.** Other languages are out of scope
+  until someone actually tests them; do not promise "any language".
 - **No content restrictions.** The skill writes the brief as asked; it does not
   sanitise or refuse topics. Suno's moderation is the only gate.
 - **Validator is a linter, not a judge.** Warnings are judgement calls; only
@@ -91,6 +93,9 @@ history is clean.
 4. **Trigger evals.** No harness yet. A handful of cases — new song, rewrite,
    style prompt, format-only — would catch a description that stops loading the
    skill.
+5. **Language expansion.** Spanish, French or Portuguese would widen the market,
+   but each needs its own prosody, slop list and pronunciation notes. Only add
+   one after a native speaker tests it.
 
 ## Next moves
 

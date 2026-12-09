@@ -1,18 +1,20 @@
 ---
 name: songwriting-skill
-description: Write, critique, rework and validate lyrics and style prompts for Suno (v6 family) in any genre and any language. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a song, rewrite or improve lyrics, design or fix a Suno style prompt, adapt a song to another genre, build a chorus, or check texts before spending generation credits.
+description: Write, critique, rework and validate German and English lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song, rewrite or improve lyrics, design or fix a Suno style prompt, adapt a song to another genre, build a chorus, or check texts before spending generation credits.
 license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.9+ for scripts/check_song.py; everything else is plain Markdown. No network access needed.
 metadata:
   author: mettbrot0815
-  version: "3.0.1"
+  version: "4.0.0"
 ---
 
 # Songwriting
 
-A working method for lyrics Suno can actually sing, in any genre. The target is
-the Suno v6 family, not a portability layer. Text first:
-`TITLE / STYLE / EXCLUDE / lyrics`, validated before credits are spent.
+A working method for German and English lyrics Suno can actually sing. German
+first: its compounds, umlauts and stress patterns are where generic advice
+fails. English second. The target is the Suno v6 family, not a portability layer.
+Text first: `TITLE / STYLE / EXCLUDE / lyrics`, validated before credits are
+spent.
 
 ## Two ways in
 
@@ -34,8 +36,8 @@ and say what you decided. Interview when it helps; never interrogate.
    what makes it a song instead of a list of facts.
 3. **What genre and tempo?** See `references/genres.md`. A genre is a set of
    promises; breaking one is a joke, breaking four is noise.
-4. **Language and register.** Write natively in that language. Never draft in
-   English and translate; calques are the fastest way to sound fake.
+4. **Language and register.** German or English. Write natively in that language.
+   Never draft in one and translate; calques are the fastest way to sound fake.
 5. **Length.** 1,200–2,500 characters of lyrics. Shorter beats padded.
 6. **The one number.** If the lyric needs a fact, it gets one number, on the
    punchline. Everything else is image.
