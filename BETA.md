@@ -59,11 +59,14 @@ never touches your system Python. On Windows use
 
 ## First session, 15 minutes
 
-1. **A 16er, if you listen to rap.** Ask for 16 bars at 90 BPM on a subject you
-   know. Count the lines, read it aloud, and note the first line that sounds like
-   paper rather than speech.
+1. **A 16er, if you listen to rap.** Ask for 16 bars at 90 BPM about a scene you
+   actually know — a room, an argument, one object you cannot throw away. Count
+   the lines, read it aloud, and note the first line that sounds like paper
+   rather than speech.
 2. **Your own text.** Paste four lines you wrote and say `prüf das` (or `check
-   this`). It should diagnose and run the checker, not rewrite. If it rewrites,
+   this`). It should diagnose and run the checker, not rewrite. If your agent
+   supports subagents, it should also run a fresh-context second reader; the
+   reviewer gives a verdict and line numbers, not a rewrite. If it rewrites,
    that is a bug worth reporting.
 3. **One unstated choice.** Ask for "a bigger chorus" without saying how. Note
    whether it asks or decides and tells you what it decided.
@@ -90,6 +93,7 @@ Output (paste, or the file path):
 What I expected instead:
 Asked before rewriting? yes/no
 Ran the checker? yes/no
+Second reader? yes/no
 Render: pronunciation / timing / take quality
 One thing that would make me use it again:
 ```
@@ -111,6 +115,8 @@ Tell us if the skill pretends otherwise.
 - **The take check is an estimate.** Tempo and beat tracking can double or halve;
   the transcript is a model output and can mishear. It picks a take worth
   listening to, not a winner.
+- **A second reader is not a native ear.** A fresh subagent catches
+  over-explanation and stock detail; it does not hear stress or a take.
 - **It cannot tell you the line sounds native.** Only a German speaker can.
 
 ## What happens with it
@@ -129,9 +135,10 @@ Two results are especially useful:
 ## What we will not add
 
 Other languages, other music engines, moralising or extra restrictions beyond
-applicable safety requirements. Suno's v6 family is the target; German is the
-first language and English the second. Everything else is out of scope until
-someone native tests it.
+applicable safety requirements. We also do not sand off profanity that belongs
+to a character. Suno's v6 family is the target; German is the first language and
+English the second. Everything else is out of scope until someone native tests
+it.
 
 ## Privacy
 

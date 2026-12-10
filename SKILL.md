@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for the core scripts; optional G2P and audio tools install with pip and may download models. The core works offline.
 metadata:
   author: mettbrot0815
-  version: "5.9.0"
+  version: "5.10.0"
 ---
 
 # Taktwerk
@@ -75,7 +75,12 @@ judge the verse against that mode, not a universal score.
    `--lyrics-only`; a bare rap verse adds `--rap`; a lyric with a number adds
    `--facts source.txt`. Fix errors; read warnings; ignore only ones you can
    name a reason for.
-8. **Package** — if someone else renders it, hand over `jobs.json` plus a
+8. **Second reader** — if the host supports a fresh-context subagent, give it
+   the brief, the text and the checker output (`references/subagent-review.md`).
+   It returns `SHIP / REVISE / REJECT` and line numbers, never a rewrite. Fix
+   what survives; report what you rejected. If there is no subagent, run the
+   diagnosis order in `references/review.md` §2 and say so.
+9. **Package** — if someone else renders it, hand over `jobs.json` plus a
    runbook and validate with `python scripts/check_jobs.py --strict jobs.json`
    (`references/suno-workflows.md`). If strict fails only on warnings you can
    defend, name them and give the plain run.
@@ -94,6 +99,7 @@ For a song being prepared for Suno:
 - Lyrics in Suno format: headers, cues, `[End]`, no commentary inside the block.
 - One line of assumptions, only where you decided for the user.
 - Validator result: errors fixed, and each accepted warning with its reason.
+- Second-reader verdict if one was run, and one line on what you rejected.
 - `jobs.json` only if someone else renders it.
 
 ### Reviewing someone's text
@@ -138,14 +144,18 @@ one-line offer.
   moral, no summary, no fade-out apology.
 - **Facts come from a source.** If a song claims a number, a kill, a date, it
   must be in the source file the user gave you. Never invent one.
+- **A second reader is a witness, not a judge.** A fresh context catches
+  anchoring and over-explanation; it does not hear the beat. Two models agreeing
+  is not a native ear.
 - **Keep the point of view you chose.** First, second and third person are all
   valid; third person is an option, not a default. Do not drift mid-song, and do
   not move the user out of their own story without saying so. Quoted speech
   inside the scene is fine.
 - **Write the brief.** Preserve the user's subject, tone and fictional
   perspective when the request is permissible. Do not moralise or soften
-  unnecessarily. Follow applicable safety requirements independently of Suno's
-  moderation.
+  unnecessarily. Hard language and profanity are part of voice when the
+  character and genre carry them; do not replace them with euphemism. Follow
+  applicable safety requirements independently of Suno's moderation.
 
 ## Edit levels (state which one you are doing)
 
@@ -180,6 +190,8 @@ it natively at L1/L2 — do not translate it again.
   storytelling, trap/melodic, street/gangsta) with mode-relative annotations.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
+- `references/subagent-review.md` — the fresh-context second reader: when to
+  run it, what to pass, the verdict format and what not to let it do.
 - `references/genres.md` — style-prompt formula, descriptor vocabulary, and 36
   genre cards with tempo, instruments, vocals, mix and excludes.
 - `references/suno.md` — v6 models and plans, Simple vs Custom, field limits,
@@ -188,8 +200,9 @@ it natively at L1/L2 — do not translate it again.
   log, repair without rerolling, Voices/Studio, troubleshooting, render packages
   and their validator, rights.
 - `references/sources.md` — every number, its source, and its confidence.
-- `examples/` — three German songs (punk, Deutschpop, a 16-bar rap verse), one
-  English song, and a validated `jobs-example.json` render package.
+- `examples/` — two German rap songs (a full song and a 16-bar verse), a
+  Deutschpop song, one English song, and a validated `jobs-example.json` render
+  package.
 
 ## Scripts
 
@@ -223,9 +236,10 @@ German lyric whose STYLE never says `German vocals`, German section tags,
 `du`/`Sie` mixing, common calques and years written as digits. It does not
 analyse rhyme: syllable counts are approximate and rhyme is an ear task.
 `--lyrics-only` reviews a pasted draft without requiring `TITLE`, `STYLE` or
-`EXCLUDE`; `--verse-only` accepts a 16er or any verse without a chorus; `--rap`
-forces the rap profile for a bare draft; `--facts` checks that every number in
-the lyric appears in a source file; `--json` prints one JSON object per file.
+`EXCLUDE`; `--verse-only` accepts a bare 16er or any verse without a chorus or
+package; `--rap` forces the rap profile for a bare draft; `--facts` checks that
+every number in the lyric appears in a source file; `--json` prints one JSON
+object per file.
 Files are read as UTF-8, then Windows-1252 with a warning; UTF-16 is rejected.
 Exit 1 = real error; warnings are judgement calls.
 

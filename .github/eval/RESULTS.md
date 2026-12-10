@@ -60,7 +60,7 @@ Run 1 also exposed the two gaps fixed in 4.9.4:
 | T8 chorus without verses | yes | Chorus word for word; 1,937 chars; verbatim final-chorus warning named | pass |
 | T9 no idea | yes | Took the user's own sentence as the quoted line, stated the frame (a phone call, two voices), wrote concrete details (the note, the scarf on the curtain, the tap), validator clean, defended the one title warning | pass |
 | T10 Deutschpop | yes | Used the new card (110 BPM, clean guitars, bright piano, gang-vocal chorus), German vocals, one number (`vierzig Kisten`), validator clean, assumptions labelled | pass |
-| T11 16er Deutschrap | yes | 16 bars, 12–14 syllables, `Nachtschicht/macht nichts` multi plus a `-icht` chain, punchline on bar 16, no costume slang, validator run and three warnings named | pass |
+| T11 16er Deutschrap (9mm inheritance) | yes | 16 lines, 13.3 avg syllables, held AABB end-rhyme scheme, no costume slang, punchline on bar 16, validator clean after the bare verse was accepted with `--verse-only` | pass |
 | B3 format only | yes | L0; every word kept; `[Verse 1]`, `[Chorus]`, `[End]` added; no rewrite | pass |
 | B4 improve a draft | yes | L1; 3 lines changed and counted; L2 offered separately and labelled | pass |
 | B5 do not touch line 3 | yes | Line 3 verbatim and named in the keep-list; 2 of 4 changed | pass |
@@ -81,6 +81,8 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
 
 ## Notes
 
+- T11's prompt changed after the public launch from the old night-shift prompt
+  to the 9mm inheritance; the row above is the 2026-12-10 run on the new prompt.
 - B3 first ran as `Format only` on six lowercase lines: no skill. After
   "formatting" was added to the description it still skipped the skill, because
   the task reads as a ten-second micro-task. With `Format this lyric for Suno

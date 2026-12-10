@@ -6,7 +6,7 @@ EXCLUDE: trap, drill, autotune, sung chorus
 Der Meister zählt die Stunden, ich zähl die Sicherungen
 Ein Kabel liegt frei, und das Prüfgerät ist stumm
 Mein Name steht als Prüfer da, die Zeugenzeile ist leer
-Er will meine Unterschrift. Ich geb sie nicht her.
+Scheiß auf die Zeugenzeile, ich geb sie nicht her
 Ich hab geschwiegen, als die Maschine Funken schlug
 Sie lief weiter, bis der Meister wiederkam
 Jetzt hält er mir das Formular hin und tippt auf die Zeile

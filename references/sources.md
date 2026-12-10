@@ -216,6 +216,10 @@ it as proof.
   repair ladder) is our synthesis of the rows above. No study tests it; the
   evidence is that it names what the sources describe and produces a rewrite a
   German reader can check.
+- The fresh-context second reader in `references/subagent-review.md` is our
+  practice, not a measured quality gain. It catches anchoring, over-explanation
+  and stock detail better than stress or pronunciation; two model passes can
+  share blind spots. No controlled study.
 
 ## Research — lyrics and popularity
 
