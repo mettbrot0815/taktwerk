@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for the core scripts; optional G2P and audio tools install with pip and may download models. The core works offline.
 metadata:
   author: mettbrot0815
-  version: "5.10.3"
+  version: "5.10.4"
 ---
 
 # Taktwerk
@@ -29,11 +29,14 @@ spent.
 Answer these seven in one line each — but only the ones the request did not
 already answer. A rich brief skips the round and goes to writing; a partial brief
 gets at most three questions, only where the answer changes the lyric; no brief
-gets the three moves below. Interview when it helps; never interrogate.
+gets the short wizard: ask the seven in one line each, then write. Interview when
+it helps; never interrogate.
 
-**No material at all?** If the request is "I have no idea", run one of the three
-moves in `references/craft.md` §1 first — five objects, thirty seconds before,
-one quoted sentence. Then ask only what is still missing.
+**No material at all?** If the request is "I have no idea" or asks you to invent
+the subject, run one of the three moves in `references/craft.md` §1 first — five
+objects, thirty seconds before, one quoted sentence. Then ask only what is still
+missing. Do not use the moves to avoid the wizard when the user wants to define
+the song.
 
 **Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md`:
 one bar usually carries one line, the rhyme ladder starts at the end rhyme, and
