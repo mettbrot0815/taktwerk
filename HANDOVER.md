@@ -11,9 +11,9 @@ recipes, Suno v6 references and a text validator. Suno only, by design. It is no
 a feature of any band, album, game or agency project. Projects consume it; they
 do not own it.
 
-- Repo (private): https://github.com/mettbrot0815/taktwerk
+- Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.9.0, private beta
+- Version: 5.9.0, public beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -58,8 +58,8 @@ do not own it.
   rules and take log, repair without rerolling, Voices/Studio, troubleshooting,
   render packages and their validator, plans and rights.
 - `references/sources.md`: evidence register, official vs reported vs data.
-- `BETA.md`: install check, a 15-minute first session, the paste-back report and
-  a forwardable invitation, so recruitment does not depend on a setup call.
+- `BETA.md`: install check, a 15-minute first session and the paste-back report
+  for public testers.
 - `scripts/check_song.py`: stdlib lyric linter with `--self-test` (limits,
   structure, chorus consistency, line length, approximate syllable counts,
   metrically flat verses, number density, filler/slop, Style negations, repeat
@@ -188,7 +188,8 @@ tests in `optional-tools`. Secret scanning runs in pre-commit, not CI.
   `study/` folder is allowed for local analysis only; it is gitignored and never
   distributed. Revisit only if a German-specific question cannot be answered
   from the literature.
-- **Private repo, beta by invitation.** No public link.
+- **Public repo, beta in the open.** The link is the tester package: install
+  with `npx skills add mettbrot0815/taktwerk --agent opencode --global`.
 - **The whole project is the beta.** There is no separate beta build, launch date
   or release candidate. Every version is a beta version; a tester session is the
   test. Version numbers track the work, not a launch.
@@ -236,10 +237,10 @@ tests in `optional-tools`. Secret scanning runs in pre-commit, not CI.
 
 ## Next moves
 
-1. Invite 3–5 testers with different agents (OpenCode, Claude Code, Codex,
-   Gemini). Send `BETA.md`, ask for the filled report, not "was it good". The
-   project is in beta; there is no separate launch. Their reports cover clients
-   we do not install here.
+1. Share the public link with 3–5 testers on different agents (OpenCode, Claude
+   Code, Codex, Gemini). Point them at `BETA.md`, ask for the filled report, not
+   "was it good". The project is in beta; there is no separate launch. Their
+   reports cover clients we do not install here.
 2. Re-run the 16-bar baseline when the prompt or model changes; the first
    baseline is recorded above. Do not turn the twelve pending questions into
    claims before then.
@@ -266,10 +267,8 @@ verse in `examples/example-de-rap-16.txt`, two takes from one generation
 **Verdict: bar adherence is take-dependent.** One take held all 16, the other
 dropped four and rushed three. Judge two takes and never promise 16/16.
 
-Keeper links (stream only; no trial downloads were used):
-`https://suno.com/song/d6e1d063-621f-4540-90ea-19cb9ca51562` (rap B) and
-`https://suno.com/song/09382aeb-48bc-480c-b273-f94daf3e1108` (Deutschpop A).
-30 credits left after both generations.
+Keeper takes were streamed from the Free plan; no trial downloads were used.
+The take links stay in the local working notes, not in this public repo.
 
 **Deutschpop cross-check,** same day, 112 BPM, full song, two takes (143 s /
 139 s). Take A, by the listening agent: hook 5/5, verse scene 5/5, chorus lift
@@ -335,7 +334,7 @@ conditions produce an anecdote, not a result.
 ## Working commands
 
 ```sh
-git clone git@github.com:mettbrot0815/taktwerk.git
+git clone https://github.com/mettbrot0815/taktwerk.git
 pre-commit install
 python scripts/doctor.py
 python scripts/setup_tools.py --dry-run --all

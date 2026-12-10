@@ -23,8 +23,8 @@ project: bands and projects consume it, they do not own it.
   analysis; a reference may quote up to two bars of a work for criticism, with
   the source and a third-party notice, and those bars stay outside the CC BY
   grant. A private study corpus lives in `study/` (gitignored) and is never
-  distributed. Beta reports stay private: quote at most one line, never a whole
-  lyric.
+  distributed. Beta reports are public issues: quote at most one line of your
+  own lyric, never a whole lyric, and never anyone else's.
 - **Suno only, German first.** English is the second language; no third language
   without a native tester. No other engines, no portability claims, no generic
   "AI music" wording.
@@ -108,8 +108,7 @@ project: bands and projects consume it, they do not own it.
 7. Stage by path and commit in imperative mood, one concern per commit, e.g.
    `Add ska-punk card and tighten the prosody rules`. Never `git add -A` while
    the tree holds unrelated work.
-8. Push to `origin main`. The repo is private; beta testers get access by
-   invitation, not by a public link.
+8. Push to `origin main`. The repo is public; testers install from the link.
 9. If the skill is installed elsewhere as a **copy** (not a junction), refresh
    that copy. A junction/symlink needs nothing.
 

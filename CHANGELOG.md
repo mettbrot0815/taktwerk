@@ -45,6 +45,9 @@ checker grows a rap profile, a facts check and JSON output.
   a third-party work may be quoted for criticism with source and notice; a
   private `study/` corpus is gitignored and never distributed. `THIRD-PARTY.md`
   records quotations; the LICENSE excludes them from CC BY.
+- **Public beta.** The repository is public and testers install from the link;
+  no invitation and no separate build. `BETA.md` is the 15-minute guide, and
+  `CONTRIBUTING.md` carries the pull-request checks.
 - **Docs:** HANDOVER truth pass (mechanism count, eval counts, baseline row,
   commands, safety rule), genres BPM table and Deutschrap card lead, Suno
   free-trial wording, README provenance, BETA Python 3.12+, LICENSE scope,

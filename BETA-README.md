@@ -2,21 +2,30 @@
 
 German lyrics that sound like a person, checked before you spend credits.
 
-This is the tester package. It contains the skill and its checker, not the
-maintainer files. The repository README is not included; this one is.
+This is the tester package. It contains the skill, its references, the checkers
+and the optional tools; the maintainer handover and CI are not included.
+
+Repository: <https://github.com/mettbrot0815/taktwerk>
 
 ## Install
 
-1. Unzip. You get one folder named `taktwerk`.
-2. Move it into the skills directory your agent reads.
+From the public repo, one command:
+
+```sh
+npx skills add mettbrot0815/taktwerk --agent opencode --global
+```
+
+Or unzip this package. You get one folder named `taktwerk`.
+
+1. Move it into the skills directory your agent reads:
    OpenCode:    `~/.config/opencode/skills/taktwerk`
    Claude Code: `~/.claude/skills/taktwerk`
    Codex:       `~/.agents/skills/taktwerk`
    Cursor:      `~/.cursor/skills/taktwerk`
    Gemini CLI:  `~/.gemini/skills/taktwerk`
-3. Restart the agent and ask: `Which skill did you use?`
+2. Reload or restart the agent and ask: `Which skill did you use?`
    If the answer is `none`, the folder is in the wrong place.
-4. Read `BETA.md` for the 15-minute session and the report form.
+3. Read `BETA.md` for the 15-minute session and the report form.
 
 Python 3.12+ is needed only for the checker. The core needs no packages.
 Optional G2P and audio tools install into `tools/.venv`:

@@ -1,8 +1,8 @@
 # Testing Taktwerk
 
-Private, by invitation. Taktwerk is in beta; you are testing a method and a
-checker, not a prompt pack. Nothing here is public, and the repo link is not for
-sharing.
+Taktwerk is in beta. The repository is public; install it from the link below.
+
+You are testing a method and a checker, not a prompt pack.
 
 **The beta is deliberately narrow:** German rap, and the question of whether a
 line that looks right sounds wrong. Other German genres work, but rap is where
@@ -26,14 +26,25 @@ The promise being tested: **German that sounds German.**
 
 ## Install
 
-Copy the folder into your agent's skills directory. OpenCode:
+Use the public repo: <https://github.com/mettbrot0815/taktwerk>
 
+OpenCode, one command:
+
+```sh
+npx skills add mettbrot0815/taktwerk --agent opencode --global
 ```
-~/.config/opencode/skills/taktwerk
+
+Or clone it into the skills folder:
+
+```sh
+git clone https://github.com/mettbrot0815/taktwerk.git ~/.config/opencode/skills/taktwerk
 ```
 
 Other hosts: use whatever directory that host scans for skills, and keep the
 folder name. If you already have an older copy, replace it; do not merge.
+
+Reload OpenCode (or restart it). Then ask your agent `Which skill did you use?`
+after the first task. If the answer is `none`, the folder is in the wrong place.
 
 Optional, from inside the folder:
 
@@ -45,9 +56,6 @@ That creates `tools/.venv` and installs the optional G2P/audio tools there. It
 never touches your system Python. On Windows use
 `tools/.venv/Scripts/python.exe` for `rhyme_lab.py --g2p gruut` and
 `tools/audio/take_check.py`; on macOS/Linux use `tools/.venv/bin/python`.
-
-Check it loaded: ask your agent `Which skill did you use?` after the first task.
-If the answer is "none", the folder is in the wrong place.
 
 ## First session, 15 minutes
 
@@ -70,9 +78,11 @@ If the answer is "none", the folder is in the wrong place.
 
 ## What to send back
 
+Open an issue: <https://github.com/mettbrot0815/taktwerk/issues>
+
 Paste this and fill it in. Short is fine.
 
-```
+```text
 Agent + model:
 Host + OS:
 Prompt (verbatim):
@@ -125,38 +135,18 @@ someone native tests it.
 
 ## Privacy
 
-Your lyrics stay yours. Do not paste other people's lyrics into a report; one
-line you wrote is enough to show the problem. Do not send your Suno login, API
-keys or downloads.
+Your lyrics stay yours. Issues are public: do not paste a whole lyric, anyone
+else's lyrics, your Suno login, API keys or downloads. One line you wrote is
+enough to show the problem.
 
-## Invite someone
+## Share
 
-Forward this, or paste one of these:
+Send the link, not a zip:
 
-**Deutsch**
+> I am testing Taktwerk, an open Agent Skill for German and English lyrics and
+> Suno prompts. You install it with `npx skills add mettbrot0815/taktwerk
+> --agent opencode --global` and run a 15-minute session. The guide is in
+> `BETA.md`: <https://github.com/mettbrot0815/taktwerk>
 
-> Ich teste gerade Taktwerk, einen Songwriting-Skill für Coding-Agents (OpenCode,
-> Claude Code, Codex …). Er schreibt und prüft deutsche Songtexte und macht daraus
-> fertige Suno-Prompts. Würdest du eine Session damit machen, 15 Minuten, und mir
-> sagen, was passiert? Ich schicke dir den Ordner und die Anleitung.
-
-**English**
-
-> I am testing Taktwerk, a songwriting skill for coding agents (OpenCode, Claude
-> Code, Codex …). It writes and checks German lyrics and turns them into Suno-ready
-> prompts. Would you run one 15-minute session and tell me what happened? I will
-> send the folder and the instructions.
-
-Testers with a different host than yours are the most useful ones: triggering and
-review behaviour are host- and model-dependent.
-
-## Where to find them
-
-- **MZEE** — hip-hop writers; rhyme and writing feedback. Recruit here for craft.
-- **Recording.de** — songwriting and lyrics forums; good for mixed genres.
-- **r/GermanRap** — scene and taste checks; good for spotting dated slang.
-- **Your own band or studio contacts** — the only testers who will tell you the
-  truth about a take.
-
-Recruit writers and listeners separately. A fan can hear that a reference is
-outdated without being able to say why a line is badly built.
+Testers with a different host than yours are the most useful ones: triggering
+and review behaviour are host- and model-dependent.
