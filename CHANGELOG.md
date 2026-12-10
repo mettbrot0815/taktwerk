@@ -2,6 +2,17 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.10.4 - 2026-12-11
+
+The first session tests the brief wizard, not a preset scene.
+
+- **Wizard first.** `SKILL.md` sends a no-brief request to the seven-question
+  wizard; the three no-idea moves are only for "I have no idea" or an explicit
+  request to invent the subject.
+- **BETA.** The first session says only "I want a German rap song"; the tester
+  defines the song through the wizard. German rap only; the outside-genre test is
+  replaced by another rap mode.
+
 ## 5.10.3 - 2026-12-11
 
 The beta's first session tests free ideation: no scene supplied.

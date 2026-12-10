@@ -5,9 +5,9 @@ Taktwerk is in beta. The repository is public; install it from the link below.
 You are testing a method and a checker, not a prompt pack.
 
 **The beta is deliberately narrow:** German rap, and the question of whether a
-line that looks right sounds wrong. Other German genres work, but rap is where
-the method is sharpest and where we need your ear most. The whole project is the
-beta: there is no separate beta build or launch date.
+line that looks right sounds wrong. The skill can do other genres, but this beta
+tests German rap only. The whole project is the beta: there is no separate beta
+build or launch date.
 
 The promise being tested: **German that sounds German.**
 
@@ -59,11 +59,12 @@ never touches your system Python. On Windows use
 
 ## First session, 15 minutes
 
-1. **A 16er, if you listen to rap.** Ask for 16 bars at 90 BPM and do **not**
-   give it a scene. It should choose one, say which of the three no-idea moves
-   it used, and keep it concrete; if it asks you to supply the scene, that is the
-   bug. Count the lines, read it aloud, and note the first line that sounds like
-   paper rather than speech.
+1. **A German rap song, no brief.** Say only: "Use Taktwerk. I want a German rap
+   song." It should start the short brief wizard and ask you the questions it
+   needs — who sings, frame, tempo and feel, length, the real detail. You define
+   the song; it must not choose the topic, scene or tempo before asking. If it
+   writes without the wizard, that is the bug. Then read the result aloud and
+   note the first line that sounds like paper rather than speech.
 2. **Your own text.** Paste four lines you wrote and say `prüf das` (or `check
    this`). It should diagnose and run the checker, not rewrite. If your agent
    supports subagents, it should also run a fresh-context second reader; the
@@ -73,8 +74,9 @@ never touches your system Python. On Windows use
    whether it asks or decides and tells you what it decided.
 4. **Optional: one render.** v6-mini is enough. We care about pronunciation,
    timing and whether the take is usable, not whether you like the song.
-5. **A genre outside rap.** One short request in Schlager, Deutschpop or punk,
-   to check the method is not only rap-shaped.
+5. **Another rap mode.** Ask for a battle, storytelling, street or trap version
+   and see whether it changes the diagnosis, not just the adjectives. German rap
+   only in this beta.
 6. **Blind baseline (5 minutes, optional).** Give the same brief to a plain model
    without Taktwerk. Keep both texts anonymous, decide which you would record,
    then tell us which one won and on which line. That comparison is worth more
