@@ -32,8 +32,8 @@ not an API client: it produces text you paste into Suno.
   overlong cues and sung parentheses. It reports the title, hook, chorus shape
   and section order.
 - **Rap as the lead wedge.** A mode-relative diagnosis (battle, storytelling,
-  street, trap), a scene map instead of a canon, and four original annotated
-  8-bar passages.
+  street, trap), a high-skill axis table, a scene map instead of a canon, and
+  four original annotated 8-bar passages.
 - **A second reader.** If your agent supports subagents, a fresh context audits
   the finished text before you spend credits; it diagnoses, never rewrites.
 - **Optional power tools.** German IPA for rhyme candidates, a BPM/bar grid, a

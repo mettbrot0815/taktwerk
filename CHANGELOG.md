@@ -2,6 +2,20 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.10.2 - 2026-12-10
+
+A high-skill axis table and a user-nominated German rap benchmark, without a
+canon.
+
+- **High skill is four axes.** `rap.md` §14 names rhyme architecture, flow and
+  breath, diction, and long-form construction; a track can be strong on one and
+  weak on another.
+- **Listening benchmark.** Kollegah — "Armageddon" (2013 freetrack) is recorded
+  as a user nomination for the four axes, with the caveat that its conspiracy
+  persona is not a model. `sources.md` records the release context and labels it
+  judgement.
+- **Docs:** README and HANDOVER point at the axis table.
+
 ## 5.10.1 - 2026-12-10
 
 The Kaliber hook stops explaining the plot; the Deutschrap card gets a cold,

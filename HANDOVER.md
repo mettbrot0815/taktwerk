@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.10.1, public beta
+- Version: 5.10.2, public beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -41,9 +41,10 @@ do not own it.
   performance tells, and the source list.
 - `references/rap.md`: the bar and syllables per style, the rhyme ladder with
   `Doppelreim`/`Dreifachreim` and the near-rhyme verdicts, Binnenreim density,
-  flow and stress, the 16, the battle/storytelling/street/trap diagnosis, the
-  German rap costumes, regional markers and a five-era listening shelf with no
-  canon. Claims are labelled established / convention / judgement.
+  flow and stress, the 16, the battle/storytelling/street/trap diagnosis, a
+  high-skill axis table, the German rap costumes, regional markers and a five-era
+  listening shelf with no canon. Claims are labelled established / convention /
+  judgement.
 - `references/rap-examples.md`: four original 8-bar passages (battle,
   storytelling, trap/melodic, street/gangsta), each annotated by mode and
   checked with `--verse-only`.

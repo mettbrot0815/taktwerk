@@ -462,6 +462,27 @@ Tac Toe in the 1990s; Big Zis and Steff La Cheffe in Switzerland; Mieze Medusa
 in Austria; Badmómzjay, Shirin David, Haiyti and Paula Hartmann in the
 streaming era. Add them to the shelf, not to a separate "women's rap" folder.
 
+### What "high skill" means
+
+"High skill" is not one sound. Judge it on four axes and name the one the track
+is actually strong in:
+
+| Axis | Listen for | Not the same as |
+|---|---|---|
+| Rhyme architecture | multis and internal rhymes on stressed syllables, split rhymes, a scheme that changes with the argument | a pile of end rhymes, forced compounds |
+| Flow and breath | stress against the pocket, deliberate shifts, pauses, clear consonants at speed | louder, faster, denser |
+| Diction | consonants audible, compounds intact, endings not swallowed | an accent or a gimmick |
+| Long-form construction | a scene or argument that develops, payoffs placed, a reason to keep going | a list of punchlines with no spine |
+
+A track can be high skill on one axis and weak on another. Do not turn one
+benchmark into a canon.
+
+**Listening benchmark (user-nominated):** Kollegah — "Armageddon" (2013
+freetrack, prod. Phil Fanatic, Hookbeats & Sadikbeatz). Use it as a test: does
+the rhyme architecture hold at speed, does the breath control survive the long
+run, does the long-form construction earn the length? The content is a
+conspiracy persona, not a model. Verify by ear before repeating a claim.
+
 The era labels are ours; the dates and the local-scene list follow the sources
 in `sources.md`. The map is rough by design: it exists to stop one lineage from
 becoming the default, not to settle a canon.
