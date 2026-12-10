@@ -37,7 +37,9 @@ passes.
    is for.
 2. **Structure.** Verse/chorus contrast, hook placement, final-chorus payoff,
    total length, `[End]`.
-3. **Hook.** One repeatable claim, title landing, chorus short enough to join.
+3. **Hook.** One repeatable claim, title landing, chorus short enough to join;
+   not a plot summary, and the last line leaves an image or a cost, not a
+   receipt.
 4. **Concreteness.** Abstract nouns become filmable objects and actions.
 5. **Prosody.** Stress against the beat, open vowels on long notes, line length,
    breath.

@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.10.0, public beta
+- Version: 5.10.1, public beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -284,9 +284,19 @@ The take links stay in the local working notes, not in this public repo.
 5/5, native German, structure followed, final chorus lands around 2:00. Take B
 not listened to.
 
+**Full-song render, 2026-12-10, Free, `v6-mini`, `Kaliber`, two pairs (20
+credits):** the first pair turned the four-line hook into a sung chorus. Free
+rejected the advanced package (`negative_style`, sliders, forced vocal gender)
+with `feature_not_on_plan`; the plain retry worked. The second pair, with
+`[Hook: spoken, full beat]` and `spoken hook` in Style, kept one dry male voice
+but the hook stayed restrained. The writing fix was the oil-on-hands image and
+`Sein Zettel bleibt hier`, not another render. Free is a sketch; v6 plus Exclude
+is the test. Links stay in the local working notes.
+
 **Free-plan finding:** the MCP rejects `negative_style` with
-`feature_not_on_plan` on the Free plan. Retry without it; the style prompt has
-to carry the exclusions.
+`feature_not_on_plan` on the Free plan; sending it with sliders and forced vocal
+gender gets the same refusal. Retry plain; the style prompt and header have to
+carry the exclusions.
 
 **Still pending:** compound rushing under stress; `ch`, `r` and final devoicing;
 parenthetical ad-libs; `[Verse]` vs `[Strophe]`; dialect tags; three verses at

@@ -229,8 +229,10 @@ never audio you expect them to fetch.
 ```
 
 - `id` is stable and unique; reuse it in the idempotency key.
-- `negative_style` may be rejected on free plans (403). Retry once without it,
-  change nothing else.
+- On Free plans, the advanced package (`negative_style`, sliders, forced vocal
+  gender) can return `feature_not_on_plan` (403). Retry plain — title, style,
+  lyrics, model — and treat the render as a sketch; v6 plus Exclude is the
+  finished test.
 - Keep optional work (alternate genres, experiments) in separate job files so a
   tired agent cannot burn the budget on comparisons.
 
