@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Report what this host can run for Taktwerk.
+
+Usage:
+  python doctor.py
+  python doctor.py --json
+  python doctor.py --self-test
+
+Checks Python 3.12+, the core files, optional packages in the host and in
+tools/.venv, and the system binaries ffmpeg and eSpeak NG. It installs nothing
+and uses no network. The host decides whether the agent may run shell commands
+at all; this script only reports what is present.
+
+Exit 0 = core ready, 1 = Python too old or core files missing, 2 = bad usage.
+"""
+
+import importlib.util
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+CORE = (
+    "SKILL.md",
+    "scripts/check_song.py",
+    "scripts/check_jobs.py",
+    "scripts/rhyme_lab.py",
+    "scripts/flow_check.py",
+    "scripts/pronunciation_sheet.py",
+    "scripts/setup_tools.py",
+    "scripts/validate_skill.py",
+)
+OPTIONAL = {
+    "g2p": ("gruut", "gruut_lang_de", "phonemizer", "epitran"),
+    "audio": ("librosa", "soundfile", "numpy", "faster_whisper", "whisper"),
+}
+SYSTEM = ("ffmpeg", "espeak-ng", "espeak-portable")
+OPTIONAL_NAMES = tuple(name for group in OPTIONAL.values() for name in group)
+
+
+def root() -> Path:
+    return Path(__file__).resolve().parent.parent
+
+
+def skill_version() -> str:
+    text = (root() / "SKILL.md").read_text(encoding="utf-8")
+    match = re.search(r'^\s+version:\s*"?([^\s"]+)', text, re.M)
+    return match.group(1) if match else "?"
+
+
+def core_missing() -> list[str]:
+    return [name for name in CORE if not (root() / name).is_file()]
+
+
+def has_module(name: str) -> bool:
+    try:
+        return importlib.util.find_spec(name) is not None
+    except (ImportError, ValueError):
+        return False
+
+
+def optional_tools() -> dict[str, dict[str, bool]]:
+    return {group: {name: has_module(name) for name in names} for group, names in OPTIONAL.items()}
+
+
+def system_tools() -> dict[str, bool]:
+    portable = root() / "tools" / "espeak" / "eSpeak NG" / "libespeak-ng.dll"
+    return {
+        "ffmpeg": shutil.which("ffmpeg") is not None,
+        "espeak-ng": shutil.which("espeak-ng") is not None,
+        "espeak-portable": portable.is_file(),
+    }
+
+
+def venv_python(venv: Path) -> Path:
+    if sys.platform == "win32":
+        return venv / "Scripts" / "python.exe"
+    return venv / "bin" / "python"
+
+
+def venv_probe() -> dict:
+    venv = root() / "tools" / ".venv"
+    python = venv_python(venv)
+    if not python.exists():
+        return {"path": str(venv), "exists": False, "packages": {}, "error": ""}
+    code = (
+        "import importlib.util as u, json; "
+        f"print(json.dumps({{n: bool(u.find_spec(n)) for n in {OPTIONAL_NAMES!r}}}))"
+    )
+    try:
+        result = subprocess.run(
+            [str(python), "-c", code],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+        packages = json.loads(result.stdout) if result.returncode == 0 else {}
+        error = result.stderr.strip() if result.returncode else ""
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
+        packages = {}
+        error = str(exc)
+    return {
+        "path": str(venv),
+        "python": str(python),
+        "exists": True,
+        "packages": packages,
+        "error": error,
+    }
+
+
+def report() -> dict:
+    missing = core_missing()
+    return {
+        "skill": "taktwerk",
+        "version": skill_version(),
+        "python": sys.version.split()[0],
+        "python_ok": sys.version_info >= (3, 12),
+        "core_ok": not missing,
+        "core_missing": missing,
+        "optional": optional_tools(),
+        "system": system_tools(),
+        "venv": venv_probe(),
+        "host_note": "The host agent decides whether shell commands may run; "
+        "the skill only reports what is installed.",
+        "commands": [
+            "python scripts/setup_tools.py --all",
+            "python scripts/check_song.py --self-test",
+            "python scripts/check_jobs.py --self-test",
+            "python scripts/rhyme_lab.py --self-test",
+            "python scripts/flow_check.py --self-test",
+            "python scripts/pronunciation_sheet.py --self-test",
+            "python scripts/package_beta.py --self-test",
+        ],
+    }
+
+
+def self_test() -> int:
+    data = report()
+    assert data["skill"] == "taktwerk"
+    assert isinstance(data["version"], str) and data["version"]
+    assert isinstance(data["python_ok"], bool)
+    assert isinstance(data["core_missing"], list)
+    assert set(data["optional"]) == set(OPTIONAL)
+    assert all(isinstance(value, bool) for value in data["system"].values())
+    assert set(data["venv"]) >= {"path", "exists", "packages"}
+    assert json.dumps(data)
+    print("self-test ok")
+    return 0
+
+
+def print_human(data: dict) -> None:
+    print(f"{data['skill']} {data['version']}")
+    print(f"  python {data['python']}  {'OK' if data['python_ok'] else 'needs 3.12+'}")
+    print(
+        f"  core files: {'OK' if data['core_ok'] else 'missing ' + ', '.join(data['core_missing'])}"
+    )
+    for group, tools in data["optional"].items():
+        rendered = ", ".join(
+            f"{name} {'yes' if present else 'no'}" for name, present in tools.items()
+        )
+        print(f"  {group} (host): {rendered}")
+    system = ", ".join(
+        f"{name} {'yes' if present else 'no'}" for name, present in data["system"].items()
+    )
+    print(f"  system: {system}")
+    venv = data["venv"]
+    if not venv["exists"]:
+        print(f"  venv: {venv['path']}  none (run python scripts/setup_tools.py --all)")
+    else:
+        print(f"  venv: {venv['path']}  OK")
+        packages = ", ".join(
+            f"{name} {'yes' if present else 'no'}" for name, present in venv["packages"].items()
+        )
+        print(f"    {packages}" if packages else "    no package probe")
+        if venv["error"]:
+            print(f"    probe error: {venv['error']}")
+    print(f"  {data['host_note']}")
+    print("  next: " + data["commands"][0])
+
+
+def main(argv: list[str]) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if any(arg in ("--help", "-h") for arg in argv):
+        print(__doc__.strip())
+        return 0
+    if "--self-test" in argv:
+        return self_test()
+    if any(arg != "--json" for arg in argv):
+        print(__doc__.strip().splitlines()[-1], file=sys.stderr)
+        return 2
+    data = report()
+    if "--json" in argv:
+        print(json.dumps(data, ensure_ascii=False))
+    else:
+        print_human(data)
+    return 0 if data["python_ok"] and data["core_ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

@@ -1,9 +1,9 @@
 [project]
 name = "taktwerk"
-version = "5.8.0"
+version = "5.9.0"
 description = "Suno-only Agent Skill for German and English lyrics and v6 style prompts"
 requires-python = ">=3.12"
-license = "CC-BY-4.0"
+license = "CC-BY-4.0"  # text; scripts are MIT, see LICENSE
 
 [tool.ruff]
 target-version = "py312"

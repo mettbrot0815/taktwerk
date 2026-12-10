@@ -2,15 +2,60 @@
 
 All notable changes to this skill. Version follows semver.
 
-## Unreleased
+## 5.9.0 - 2026-12-10
 
-- `CLAUDE.md` imports `AGENTS.md` so Claude Code contributors load the same rules.
-- `sources.md` records that the calibration tracks are listening references, not
-  evidence that a named technique occurs in them.
+The rap reference becomes a mode-relative diagnosis and a scene map; the
+checker grows a rap profile, a facts check and JSON output.
+
+- **No canon.** `rap.md` §14 is now a five-era listening shelf with local
+  scenes, women and the DACH scene, not a four-track calibration list. The old
+  list is gone, including the wrong Morlockk entry.
+- **Diagnosis by mode.** `rap.md` §1 adds a battle/storytelling/street/trap
+  table and a strong/adequate/weak matrix with space and pause as a dimension.
+  Words, not scores.
+- **Four original passages.** `references/rap-examples.md` annotates battle,
+  storytelling, trap/melodic and street/gangsta; no borrowed lyrics; each is
+  checked with `--verse-only`.
+- **Eval T12 recorded.** A full Deutschrap song (16er, Hook, 16er, Hook, Ende,
+  boom-bap 90 BPM) loaded the skill, ran the checker, rhyme lab, flow grid and
+  pronunciation sheet, and explained its one warning.
+- **Checker:** `Deutschrap` now triggers the rap profile (24-syllable line cap,
+  no flat-verse warning); valid Suno tags (`[Male Vocal]`, `[Whisper]`,
+  `[Ad-lib]`, `[Piano Solo]`, ...) are accepted; UTF-8 falls back to
+  Windows-1252 with a warning and rejects UTF-16; title matching is
+  word-boundary aware; a final chorus is only compared with an earlier chorus;
+  `--rap` forces the profile; `--facts` traces numbers to a source; `--json`
+  prints one object per file; `--verse-only` missing structure is a warning.
+- **Tools:** `rhyme_lab.py` (candidate rhymes, optional IPA), `flow_check.py`
+  (BPM/bar grid, `--bars` per verse), `pronunciation_sheet.py` (hard words for a
+  take), `doctor.py` (what the host can run), `package_beta.py` (reproducible
+  tester zip with `INSTALL.txt`).
+- **Optional install:** `setup_tools.py --all` creates `tools/.venv` with
+  `gruut` + `gruut-lang-de` (German IPA, pure Python, no eSpeak binary),
+  `librosa`/`soundfile` and `faster-whisper`; `av` is pinned below 19 because
+  faster-whisper 1.2.1 still passes `metadata_errors`. eSpeak NG is only needed
+  for `--g2p phonemizer`; the wizard prints the platform command and never runs
+  a system installer. On Windows, `--espeak-portable` downloads the official MSI,
+  verifies its SHA-256, extracts it into `tools/espeak/` with `msiexec /a` (no
+  admin), and `rhyme_lab.py` finds the DLL and data path.
+  `tools/audio/take_check.py` reports duration, tempo, beat grid and an optional
+  transcript.
+- **Policy:** the blanket lyric ban is replaced by a workable one: committed
+  lyrics are original, user-owned, public domain or licensed; up to two bars of
+  a third-party work may be quoted for criticism with source and notice; a
+  private `study/` corpus is gitignored and never distributed. `THIRD-PARTY.md`
+  records quotations; the LICENSE excludes them from CC BY.
+- **Docs:** HANDOVER truth pass (mechanism count, eval counts, baseline row,
+  commands, safety rule), genres BPM table and Deutschrap card lead, Suno
+  free-trial wording, README provenance, BETA Python 3.12+, LICENSE scope,
+  gitleaks comment, `dist/`, `out/`, `study/` and `tools/.venv/` ignored,
+  `CLAUDE.md` imports `AGENTS.md`. New `tools/g2p` and `tools/audio` docs.
+- **Validator:** `--help`, accurate line count, pyproject and HANDOVER version
+  checks, recipe-count regex, reusable `check_skill()`.
 
 ## 5.8.0 - 2026-12-09
 
-Release candidate for the weekend. P0 fixes and consistency, no new genre cards.
+Consistency pass for the beta. P0 fixes and consistency, no new genre cards.
 
 - **Safety instruction replaced.** The skill no longer says Suno moderation is the
   only gate. It preserves the user's subject, tone and fictional perspective when

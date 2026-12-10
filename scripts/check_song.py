@@ -5,16 +5,24 @@ Usage:
   python check_song.py song.txt [more.txt ...]
   python check_song.py --lyrics-only draft.txt
   python check_song.py --verse-only verse.txt
+  python check_song.py --rap verse.txt
+  python check_song.py --facts source.txt song.txt
+  python check_song.py --json song.txt
   python check_song.py --self-test
 
 --lyrics-only reviews a pasted lyric without requiring TITLE, STYLE or EXCLUDE;
---verse-only accepts a verse without a chorus. Missing sections become warnings
-in both relaxed modes.
+--verse-only accepts a verse without a chorus; --rap forces the rap profile for
+a bare draft; --facts checks that every number in the lyric appears in a source
+file; --json prints one JSON object per file. Missing sections become warnings
+in both relaxed modes. Files are read as UTF-8, then Windows-1252 with a warning;
+UTF-16 is rejected.
 
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = bad usage.
 Stdlib only; Python 3.12+.
 """
 
+import codecs
+import json
 import re
 import sys
 from collections import Counter
@@ -23,6 +31,7 @@ from pathlib import Path
 V6 = {"title": 80, "style": 1000, "exclude": 1000, "lyrics": 5000}
 
 SECTIONS = {
+    # structural
     "intro",
     "verse",
     "pre-chorus",
@@ -36,13 +45,43 @@ SECTIONS = {
     "drop",
     "interlude",
     "instrumental",
+    "part",
+    "movement",
     "final chorus",
     "outro",
     "end",
-    "guitar solo",
-    "solo",
+    # vocal directions
+    "male vocal",
+    "female vocal",
+    "duet",
+    "harmony",
+    "backing vocals",
+    "choir",
     "rap",
     "spoken",
+    "spoken word",
+    "whisper",
+    "belted",
+    "scream",
+    "ad-lib",
+    "adlib",
+    "humming",
+    # instrumental and dynamic directions
+    "guitar solo",
+    "piano solo",
+    "bass solo",
+    "drum solo",
+    "saxophone solo",
+    "synth solo",
+    "solo",
+    "instrumental break",
+    "fade in",
+    "fade out",
+    "crescendo",
+    "decrescendo",
+    "silence",
+    "key change",
+    "tempo",
 }
 
 DE_FILLER = ("irgendwie", "eigentlich", "vielleicht", "wirklich", "ganz")
@@ -116,7 +155,11 @@ SECTION_RE = re.compile(r"^\[([^\]]+)\]\s*$")
 VOWELS = re.compile(r"[aeiouyäöü]+")
 DIPHTHONGS = {"ei", "ai", "au", "äu", "eu", "ie", "ou", "oi", "ui"}
 LONG_VOWELS = {"aa", "ee", "oo", "uu"}
-RAP_STYLE = re.compile(r"\b(rap|hip[- ]?hop|trap|drill|boom[- ]?bap|grime|phonk)\b", re.I)
+RAP_STYLE = re.compile(
+    r"\b(?:rap|deutschrap|hip[- ]?hop|trap|drill|boom[- ]?bap|grime|phonk|"
+    r"g-funk|horrorcore)\b",
+    re.I,
+)
 PAREN = re.compile(r"\(([^)]*)\)")
 # v6 sings parentheses, so these read as backing vocals instead of directions.
 DIRECTION = re.compile(
@@ -137,13 +180,47 @@ TRANSLIT = (
     "gruen",
     "waehrend",
     "moeglich",
-    "strasse",
-    "grosse",
-    "heisst",
 )
+# Correct in Swiss German; only warn when the style does not name the variety.
+TRANSLIT_SS = ("strasse", "grosse", "heisst")
 CALQUES = ("bekomme müde",)
 EN_STOP = {"the", "you", "and", "i", "we", "my", "your", "is", "are", "to", "of", "was"}
 DE_STOP = {"ich", "du", "wir", "und", "nicht", "der", "die", "das", "ein", "eine", "mit", "für"}
+UTF32_BOMS = (codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)
+UTF16_BOMS = (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)
+
+
+def read_text(path: Path) -> tuple[str | None, str | None]:
+    """Read a lyric file with a Windows-friendly fallback.
+
+    Returns (text, note). A note of "Windows-1252" means the file was not UTF-8
+    and was decoded with the usual German Windows code page; the caller should
+    ask for UTF-8. Returns (None, reason) when the file cannot be read.
+    """
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        return None, f"cannot read: {exc}"
+    if data.startswith(UTF32_BOMS):
+        return None, "UTF-32 file; save it as UTF-8"
+    if data.startswith(UTF16_BOMS):
+        return None, "UTF-16 file; save it as UTF-8"
+    if b"\x00" in data:
+        return None, "binary or UTF-16 file; save it as UTF-8"
+    try:
+        return data.decode("utf-8-sig"), None
+    except UnicodeDecodeError:
+        try:
+            return data.decode("cp1252"), "Windows-1252"
+        except UnicodeDecodeError as exc:
+            return None, f"not UTF-8 or Windows-1252 ({exc}); save it as UTF-8"
+
+
+def load_song(path: Path) -> tuple[dict | None, str | None]:
+    text, note = read_text(path)
+    if text is None:
+        return None, note
+    return parse(text), note
 
 
 def parse(text: str) -> dict:
@@ -232,7 +309,8 @@ def title_hits(title: str, secs: list[tuple[str, list[str]]]) -> int:
     target = norm_line(title)
     if not target:
         return 0
-    return sum(norm_line(line).count(target) for line in body_lines(secs))
+    pattern = re.compile(rf"(?<!\w){re.escape(target)}(?!\w)")
+    return sum(len(pattern.findall(norm_line(line))) for line in body_lines(secs))
 
 
 def language_mix(secs: list[tuple[str, list[str]]]) -> tuple[int, int]:
@@ -294,13 +372,27 @@ def number_tokens(lines: list[str]) -> set[str]:
     return tokens
 
 
+def number_tokens_any(text: str) -> set[str]:
+    tokens: set[str] = set(re.findall(r"\d+", text))
+    tokens.update(t.lower() for t in NUM_WORDS.findall(text))
+    return tokens
+
+
 def check(
-    path: Path, lyrics_only: bool = False, verse_only: bool = False
+    path: Path,
+    lyrics_only: bool = False,
+    verse_only: bool = False,
+    rap_profile: bool = False,
+    facts: tuple[Path, ...] = (),
 ) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     limits = V6
-    song = parse(path.read_text(encoding="utf-8-sig"))
+    song, note = load_song(path)
+    if song is None:
+        return [note or "cannot read"], []
+    if note:
+        warnings.append(f"read as {note}; re-save the file as UTF-8")
     title, style, exclude, lyrics = (
         song["title"],
         song["style"],
@@ -369,7 +461,7 @@ def check(
     unknown = [name for name in unknown if name.split(" ")[0] not in DE_TAGS]
     if unknown:
         warnings.append("unknown section tags: " + ", ".join(f"[{u}]" for u in unknown))
-    missing = errors if not lyrics_only else warnings
+    missing = errors if not (lyrics_only or verse_only) else warnings
     if not any(n.startswith("verse") for n in names):
         missing.append("no [Verse] section")
     chorus_sections = [
@@ -388,9 +480,12 @@ def check(
     def norm(lines):
         return [line.strip().lower() for line in lines if line.strip() and not line.startswith("(")]
 
-    if len(chorus_sections) > 1:
-        first = norm(chorus_sections[0][1])
-        for i, (name, lines) in enumerate(chorus_sections[1:], 2):
+    repeatable = [
+        (name, lines) for name, lines in secs if section_kind(name) in ("chorus", "final chorus")
+    ]
+    if len(repeatable) > 1:
+        first = norm(repeatable[0][1])
+        for i, (name, lines) in enumerate(repeatable[1:], 2):
             other = norm(lines)
             diff = sum(1 for a, b in zip(first, other, strict=False) if a != b)
             diff += abs(len(first) - len(other))
@@ -400,7 +495,10 @@ def check(
                     f"{label} differs from chorus 1 by {diff} lines; "
                     "keep repeats verbatim and change one line in the final"
                 )
-    if finals and chorus_sections and norm(finals[-1]) == norm(chorus_sections[0][1]):
+    first_chorus = next(
+        (lines for name, lines in repeatable if section_kind(name) == "chorus"), None
+    )
+    if finals and first_chorus is not None and norm(finals[-1]) == norm(first_chorus):
         warnings.append(
             "[Final Chorus] is identical to the first chorus; change one line so it pays"
         )
@@ -429,7 +527,7 @@ def check(
                     )
 
     longs, odd, flat = [], [], []
-    rap = bool(style and RAP_STYLE.search(style))
+    rap = rap_profile or bool(style and RAP_STYLE.search(style))
     long_limit = 24 if rap else 16
     for name, lines in secs:
         base = base_section(name)
@@ -493,9 +591,18 @@ def check(
                     f"{en_lines} English lines among {de_lines + en_lines}; "
                     "mixed lines can flip the accent: tag sections or keep one language"
                 )
+        swiss = bool(
+            style and re.search(r"\b(?:swiss|schweiz|schwyz|schweizerdeutsch)\b", style, re.I)
+        )
         for word in TRANSLIT:
             if re.search(rf"\b{word}\b", text, re.I):
                 warnings.append(f"transliterated umlaut: {word!r}; keep the standard spelling")
+        for word in TRANSLIT_SS:
+            if not swiss and re.search(rf"\b{word}\b", text, re.I):
+                warnings.append(
+                    f"transliterated umlaut: {word!r}; keep the standard spelling "
+                    "(ss is correct in Swiss German)"
+                )
         for phrase in CALQUES:
             if phrase in text.lower():
                 warnings.append(f"calque: {phrase!r}; write the German phrase")
@@ -504,50 +611,135 @@ def check(
         for m in re.finditer(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", text):
             warnings.append(f"year as digits: {m.group(0)}; write it out")
 
+    if facts:
+        source = ""
+        for fact_path in facts:
+            fact_text, fact_note = read_text(fact_path)
+            if fact_text is None:
+                errors.append(f"facts source unreadable: {fact_path} ({fact_note})")
+            else:
+                source += "\n" + fact_text
+        if source:
+            available = number_tokens_any(source)
+            for token in sorted(number_tokens(lyrics.splitlines())):
+                if token not in available:
+                    warnings.append(
+                        f"number {token!r} not in the facts source; check it or remove it"
+                    )
+
     return errors, warnings
 
 
-def report(path: Path, lyrics_only: bool = False, verse_only: bool = False) -> int:
-    errors, warnings = check(path, lyrics_only, verse_only)
-    song = parse(path.read_text(encoding="utf-8-sig"))
+def analyze(
+    path: Path,
+    lyrics_only: bool = False,
+    verse_only: bool = False,
+    rap_profile: bool = False,
+    facts: tuple[Path, ...] = (),
+) -> tuple[dict | None, list[str], list[str]]:
+    song, note = load_song(path)
+    if song is None:
+        return None, [note or "cannot read"], []
+    errors, warnings = check(path, lyrics_only, verse_only, rap_profile, facts)
     lyrics = song["lyrics"]
     secs = sections(lyrics)
     body = [line for _, lines in secs for line in lines if line and not line.startswith(("(", "["))]
     counts = [syllables(line) for line in body]
-    suffix = " [lyrics only]" if lyrics_only else " [verse only]" if verse_only else ""
-    print(f"{path}: {song['title'] or path.stem}{suffix}")
-    print(
-        f"  style {len(song['style'])} | exclude {len(song['exclude'])} | "
-        f"lyrics {len(lyrics)} | sections {len(secs)} | lines {len(body)}"
-    )
-    if counts:
-        print(
-            f"  syllables approx avg {sum(counts) / len(counts):.1f} "
-            f"max {max(counts)} | number tokens {len(number_tokens(lyrics.splitlines()))}"
-        )
     hook, hook_count, _ = hook_of(secs)
     hits = title_hits(song["title"], secs)
-    if song["title"]:
-        print(f"  title mentions {hits} | hook x{hook_count}: {hook[:60]}")
-    elif hook:
-        print(f"  hook x{hook_count}: {hook[:60]}")
     choruses = [lines for n, lines in secs if section_kind(n) == "chorus"]
     finals = [lines for n, lines in secs if section_kind(n) == "final chorus"]
+    chorus_lines = 0
+    chorus_avg = 0.0
     if choruses:
         first = [line for line in choruses[0] if line and not line.startswith(("(", "["))]
-        average = sum(syllables(line) for line in first) / len(first) if first else 0
-        print(f"  chorus {len(first)} lines x{len(choruses)}, avg {average:.1f} syllables")
+        chorus_lines = len(first)
+        chorus_avg = sum(syllables(line) for line in first) / len(first) if first else 0.0
+    delta = None
     if finals and choruses:
         first = [norm_line(line) for line in choruses[0] if line.strip()]
         last = [norm_line(line) for line in finals[0] if line.strip()]
         delta = sum(1 for a, b in zip(first, last, strict=False) if a != b) + abs(
             len(first) - len(last)
         )
-        print(f"  final chorus delta {delta} line(s)")
+    data = {
+        "path": str(path),
+        "title": song["title"] or path.stem,
+        "has_title": bool(song["title"]),
+        "mode": "lyrics-only" if lyrics_only else "verse-only" if verse_only else "song",
+        "style_chars": len(song["style"]),
+        "exclude_chars": len(song["exclude"]),
+        "lyrics_chars": len(lyrics),
+        "sections": len(secs),
+        "lines": len(body),
+        "syllables_avg": round(sum(counts) / len(counts), 1) if counts else 0.0,
+        "syllables_max": max(counts) if counts else 0,
+        "number_tokens": len(number_tokens(lyrics.splitlines())),
+        "title_mentions": hits,
+        "hook": hook,
+        "hook_count": hook_count,
+        "chorus_lines": chorus_lines,
+        "chorus_repeats": len(choruses),
+        "chorus_syllables_avg": round(chorus_avg, 1),
+        "final_chorus_delta": delta,
+        "order": [re.split(r"[:|]", name)[0].strip() or "(untagged)" for name, _ in secs],
+        "rap_profile": rap_profile or bool(song["style"] and RAP_STYLE.search(song["style"])),
+        "encoding_note": note,
+        "errors": errors,
+        "warnings": warnings,
+    }
+    return data, errors, warnings
+
+
+def report(
+    path: Path,
+    lyrics_only: bool = False,
+    verse_only: bool = False,
+    rap_profile: bool = False,
+    facts: tuple[Path, ...] = (),
+    as_json: bool = False,
+) -> int:
+    data, errors, warnings = analyze(path, lyrics_only, verse_only, rap_profile, facts)
+    if data is None:
+        if as_json:
+            print(
+                json.dumps(
+                    {"path": str(path), "errors": errors, "warnings": []},
+                    ensure_ascii=False,
+                )
+            )
+        else:
+            print(f"{path}: ERROR {errors[0]}")
+        return 1
+    if as_json:
+        print(json.dumps(data, ensure_ascii=False))
+        return 1 if errors else 0
+    suffix = " [lyrics only]" if lyrics_only else " [verse only]" if verse_only else ""
+    print(f"{path}: {data['title']}{suffix}")
     print(
-        "  order: "
-        + " > ".join(re.split(r"[:|]", name)[0].strip() or "(untagged)" for name, _ in secs)
+        f"  style {data['style_chars']} | exclude {data['exclude_chars']} | "
+        f"lyrics {data['lyrics_chars']} | sections {data['sections']} | lines {data['lines']}"
     )
+    if data["lines"]:
+        print(
+            f"  syllables approx avg {data['syllables_avg']:.1f} "
+            f"max {data['syllables_max']} | number tokens {data['number_tokens']}"
+        )
+    if data["has_title"]:
+        print(
+            f"  title mentions {data['title_mentions']} | "
+            f"hook x{data['hook_count']}: {data['hook'][:60]}"
+        )
+    elif data["hook"]:
+        print(f"  hook x{data['hook_count']}: {data['hook'][:60]}")
+    if data["chorus_lines"]:
+        print(
+            f"  chorus {data['chorus_lines']} lines x{data['chorus_repeats']}, "
+            f"avg {data['chorus_syllables_avg']:.1f} syllables"
+        )
+    if data["final_chorus_delta"] is not None:
+        print(f"  final chorus delta {data['final_chorus_delta']} line(s)")
+    print("  order: " + " > ".join(data["order"]))
     for e in errors:
         print(f"  ERROR {e}")
     for w in warnings:
@@ -583,11 +775,16 @@ def self_test() -> int:
         assert not errors, errors
         assert len(warnings) <= 2, warnings
 
-        def warns_for(text: str) -> list[str]:
+        def warns_for(text: str, **kwargs) -> list[str]:
             p.write_text(text, encoding="utf-8")
-            errors, warnings = check(p)
+            errors, warnings = check(p, **kwargs)
             assert not errors, errors
             return warnings
+
+        def errors_for(text: str, **kwargs) -> list[str]:
+            p.write_text(text, encoding="utf-8")
+            errors, _ = check(p, **kwargs)
+            return errors
 
         q = Path(tmp) / "bad.txt"
         q.write_text(bad, encoding="utf-8")
@@ -722,6 +919,158 @@ def self_test() -> int:
         assert any("no [Chorus]" in e for e in errors), errors
         errors, _ = check(p, verse_only=True)
         assert not errors, errors
+
+        tagged = good.replace(
+            "[End]",
+            "[Male Vocal]\noh oh\n\n[Whisper]\npsst\n\n[Ad-lib]\nyeah\n\n[Piano Solo]\n\n[End]",
+        )
+        tag_warns = warns_for(tagged)
+        assert not any("unknown section tags" in w for w in tag_warns), tag_warns
+
+        final_only = (
+            "TITLE: Final Only\n"
+            "STYLE: German vocals, pop at 112 BPM, bright piano, warm bass, live drums, "
+            "clear male lead, wide chorus, modern radio mix, hopeful\n"
+            "EXCLUDE: metal, rap\n\n"
+            "[Verse 1]\nDer Kiosk macht die Rolläden hoch\nDie Straße ist noch leer\n\n"
+            "[Final Chorus]\nWir sind endlich da\nWir sind endlich da\n\n[End]\n"
+        )
+        final_warns = warns_for(final_only)
+        assert not any("identical to the first chorus" in w for w in final_warns), final_warns
+
+        mixed = (
+            "TITLE: Mixed\n"
+            "STYLE: English vocals, pop at 112 BPM, bright piano, warm bass, live drums, "
+            "clear lead, wide chorus, modern radio mix, hopeful\n"
+            "EXCLUDE: metal\n\n"
+            "[Verse 1]\nI walk into the room\nThe window is open wide\n\n"
+            "[Hook]\nKeep it up\nKeep it up\n\n"
+            "[Chorus]\nWe go down to the river\nWe go down to the river\n\n"
+            "[Final Chorus]\nWe go down to the river\nWe go down to the river\nOne more time\n\n"
+            "[End]\n"
+        )
+        mixed_warns = warns_for(mixed)
+        assert not any("differs from chorus 1" in w for w in mixed_warns), mixed_warns
+
+        flat_rap = (
+            "TITLE: Flat Rap\n"
+            "STYLE: German vocals, Deutschrap at 90 BPM, boom-bap drums, warm bass, "
+            "clear male rap vocal, dry punchy mix, 1990s\n"
+            "EXCLUDE: trap\n\n"
+            "[Verse 1]\n"
+            "Ich zähl die Stunden bis der Morgen kommt\n"
+            "Ich zähl die Stunden bis der Morgen kommt\n"
+            "Ich zähl die Stunden bis der Morgen kommt\n"
+            "Ich zähl die Stunden bis der Morgen kommt\n\n"
+            "[End]\n"
+        )
+        flat_rap_warns = warns_for(flat_rap, verse_only=True)
+        assert not any("metrically flat" in w for w in flat_rap_warns), flat_rap_warns
+        flat_pop = flat_rap.replace(
+            "German vocals, Deutschrap at 90 BPM, boom-bap drums, warm bass, "
+            "clear male rap vocal, dry punchy mix, 1990s",
+            "German vocals, pop at 112 BPM, bright piano, warm bass, live drums, "
+            "clear male lead, modern radio mix, hopeful",
+        )
+        assert any("metrically flat" in w for w in warns_for(flat_pop, verse_only=True))
+        assert not any(
+            "metrically flat" in w for w in warns_for(flat_pop, verse_only=True, rap_profile=True)
+        )
+
+        substring = (
+            "TITLE: Fünf\n"
+            "STYLE: German vocals, punk at 168 BPM, distorted power chords, D-beat drums, "
+            "shouted male lead, gang vocals, raw live mix, belligerent\n"
+            "EXCLUDE: pop\n\n"
+            "[Verse 1]\nFünfzig Laternen brennen noch\nDie Straße ist leer\n\n"
+            "[Chorus]\nFünfzig Laternen brennen noch\nFünfzig Laternen brennen noch\n\n"
+            "[End]\n"
+        )
+        substring_warns = warns_for(substring)
+        assert any("title never appears" in w for w in substring_warns), substring_warns
+
+        untagged = Path(tmp) / "untagged.txt"
+        untagged.write_text(
+            "TITLE: Untagged\n"
+            "STYLE: German vocals, Deutschrap at 90 BPM, boom-bap drums, warm bass, "
+            "clear male rap vocal, dry punchy mix\n"
+            "EXCLUDE: trap\n\n"
+            "Eine Zeile ohne Tag\nNoch eine Zeile\n",
+            encoding="utf-8",
+        )
+        errors, warnings = check(untagged, verse_only=True)
+        assert not errors, errors
+        assert any("no [Verse]" in w for w in warnings), warnings
+
+        swiss = (
+            "TITLE: Swiss\n"
+            "STYLE: Swiss German vocals, indie rock at 120 BPM, clean guitars, dry drums, "
+            "close male vocal, live band, warm room\n"
+            "EXCLUDE: pop\n\n"
+            "[Verse 1]\nDie Strasse ist leer und die Grosse Halle auch\n"
+            "Ich geh nach Hause und mach das Licht nicht an\n\n"
+            "[Chorus]\nDie Strasse ist leer\nDie Strasse ist leer\n\n"
+            "[End]\n"
+        )
+        swiss_warns = warns_for(swiss)
+        assert not any("'strasse'" in w or "'grosse'" in w for w in swiss_warns), swiss_warns
+        plain_warns = warns_for(swiss.replace("Swiss German vocals", "German vocals"))
+        assert any("'strasse'" in w for w in plain_warns), plain_warns
+        assert any("'grosse'" in w for w in plain_warns), plain_warns
+
+        cp = Path(tmp) / "cp1252.txt"
+        cp.write_bytes(good.replace("Test Song", "Öl").encode("cp1252"))
+        errors, warnings = check(cp)
+        assert not errors, errors
+        assert any("Windows-1252" in w for w in warnings), warnings
+        utf16 = Path(tmp) / "utf16.txt"
+        utf16.write_bytes(good.encode("utf-16"))
+        errors, _ = check(utf16)
+        assert any("UTF-16" in e for e in errors), errors
+        errors, _ = check(Path(tmp))
+        assert any("cannot read" in e for e in errors), errors
+        bom = Path(tmp) / "bom.txt"
+        bom.write_bytes(good.encode("utf-8-sig"))
+        errors, warnings = check(bom)
+        assert not errors, errors
+        assert not any("Windows-1252" in w or "UTF-16" in w for w in warnings), warnings
+
+        slop = good.replace(
+            "The door is open and the room is cold\nA chair still holds your coat",
+            "In der heutigen Welt ist irgendwie Liebe, Schmerz und Freiheit",
+        )
+        slop_warns = warns_for(slop)
+        assert any("stock phrase" in w for w in slop_warns), slop_warns
+        assert any("filler" in w for w in slop_warns), slop_warns
+        assert any("abstract nouns" in w for w in slop_warns), slop_warns
+
+        facts_file = Path(tmp) / "facts.txt"
+        facts_file.write_text("Coventry won the 1987 FA Cup final 3-2.", encoding="utf-8")
+        sourced = good.replace(
+            "The door is open and the room is cold",
+            "In 1987 the door was open",
+        )
+        assert not any("facts source" in w for w in warns_for(sourced, facts=(facts_file,)))
+        unsourced = good.replace(
+            "The door is open and the room is cold",
+            "In 1999 the door was open",
+        )
+        assert any(
+            "1999" in w and "facts source" in w for w in warns_for(unsourced, facts=(facts_file,))
+        )
+        missing_facts = Path(tmp) / "missing-facts.txt"
+        assert any("facts source unreadable" in e for e in errors_for(good, facts=(missing_facts,)))
+
+        p.write_text(good, encoding="utf-8")
+        data, errors, warnings = analyze(p)
+        assert data is not None and data["title"] == "Test Song", data
+        assert data["mode"] == "song"
+        assert json.dumps(data)
+
+        long_title = good.replace("TITLE: Test Song", "TITLE: " + "x" * 81)
+        assert any("title 81 chars" in e for e in errors_for(long_title))
+        long_lyrics = good.replace("[End]", "x" * 5001 + "\n[End]")
+        assert any("lyrics 5" in e for e in errors_for(long_lyrics))
     assert syllables("We go down to the river") == 7
     for word, count in {
         "Feuer": 2,
@@ -749,7 +1098,12 @@ def main(argv: list[str]) -> int:
     paths = []
     lyrics_only = False
     verse_only = False
-    for arg in argv:
+    rap_profile = False
+    as_json = False
+    facts: list[Path] = []
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
         if arg in ("--help", "-h"):
             print(__doc__.strip())
             return 0
@@ -757,11 +1111,32 @@ def main(argv: list[str]) -> int:
             return self_test()
         if arg in ("--lyrics-only", "-l"):
             lyrics_only = True
+            i += 1
             continue
         if arg in ("--verse-only", "-v"):
             verse_only = True
+            i += 1
             continue
+        if arg in ("--rap", "-r"):
+            rap_profile = True
+            i += 1
+            continue
+        if arg == "--json":
+            as_json = True
+            i += 1
+            continue
+        if arg == "--facts":
+            if i + 1 >= len(argv):
+                print("--facts needs a path", file=sys.stderr)
+                return 2
+            facts.append(Path(argv[i + 1]))
+            i += 2
+            continue
+        if arg.startswith("-"):
+            print(f"unknown option {arg!r}; see --help", file=sys.stderr)
+            return 2
         paths.append(arg)
+        i += 1
     if not paths:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
         return 2
@@ -769,7 +1144,9 @@ def main(argv: list[str]) -> int:
     if missing:
         print("not found: " + ", ".join(missing), file=sys.stderr)
         return 2
-    return max(report(Path(p), lyrics_only, verse_only) for p in paths)
+    return max(
+        report(Path(p), lyrics_only, verse_only, rap_profile, tuple(facts), as_json) for p in paths
+    )
 
 
 if __name__ == "__main__":

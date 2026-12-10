@@ -13,13 +13,14 @@ do not own it.
 
 - Repo (private): https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.8.0, private beta
+- Version: 5.9.0, private beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
 
-- No project-specific content. No private paths, band names, match data,
-  customer names or lyrics from existing songs.
+- No project-specific content. No private paths, band names, match data or
+  customer names. Committed lyrics are original, user-owned, public domain or
+  licensed; short third-party quotations follow the policy in `AGENTS.md`.
 - Examples are original and validated by the checker.
 - Claims about models, limits and tags need a row in `references/sources.md`
   with a confidence label. Unverified stay unverified.
@@ -35,13 +36,17 @@ do not own it.
   melody-first, phonetics (held notes, vowels, `-en`), German varieties, registers,
   performance vs reader copy, revision protocol.
 - `references/anti-slop.md`: the six tests (referent, cost, substitution,
-  explanation, mouth, symmetry), eleven mechanisms with a test and a repair each,
+  explanation, mouth, symmetry), twelve mechanisms with a test and a repair each,
   the repair ladder with a German worked rewrite, what is *not* slop, the Suno
   performance tells, and the source list.
 - `references/rap.md`: the bar and syllables per style, the rhyme ladder with
   `Doppelreim`/`Dreifachreim` and the near-rhyme verdicts, Binnenreim density,
-  flow and stress, the 16, the German rap costumes, regional markers and three
-  calibration tracks. Claims are labelled established / convention / judgement.
+  flow and stress, the 16, the battle/storytelling/street/trap diagnosis, the
+  German rap costumes, regional markers and a five-era listening shelf with no
+  canon. Claims are labelled established / convention / judgement.
+- `references/rap-examples.md`: four original 8-bar passages (battle,
+  storytelling, trap/melodic, street/gangsta), each annotated by mode and
+  checked with `--verse-only`.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
 - `references/genres.md`: style-prompt formula, descriptor vocabulary, 36 genre
@@ -59,28 +64,60 @@ do not own it.
   structure, chorus consistency, line length, approximate syllable counts,
   metrically flat verses, number density, filler/slop, Style negations, repeat
   shorthand, long cues, duplicate verse numbers, sung parentheses, German
-  language and register). It does not analyse rhyme. `--lyrics-only` and
-  `--verse-only` relax the structural requirements. German
+  language and register). `--rap` forces the rap profile; `--facts` traces
+  numbers to a source; `--json` prints one object per file; `--lyrics-only` and
+  `--verse-only` relax the structural requirements. Tags from the Suno
+  vocabulary (`[Male Vocal]`, `[Whisper]`, `[Ad-lib]`, `[Piano Solo]`, ...) are
+  accepted; UTF-8 falls back to Windows-1252 with a warning and UTF-16 is
+  rejected; title matching is word-boundary aware; a final chorus is only
+  compared with an earlier chorus. It does not analyse rhyme. German
   `[Strophe]`/`[Refrain]`/`[Brücke]` count as verse/chorus/bridge structure and
   keep the translation warning.
+- `scripts/rhyme_lab.py`: candidate rhyme groups by written vowel and quantity,
+  with codas that differ and `--internal`; orthographic by default, optional IPA
+  with `--g2p gruut|phonemizer|epitran`; a candidate finder, never a verdict.
+- `scripts/flow_check.py`: BPM/bar grid, syllables per line and `--bars` for a
+  per-verse bar target; arithmetic, not audio.
+- `scripts/pronunciation_sheet.py`: hard words for a take (sch/tsch, clusters,
+  umlauts, English-looking words, abbreviations, numbers); checklist, not a
+  prediction.
 - `scripts/check_jobs.py`: stdlib `jobs.json` validator with `--self-test`
   (array shape, required and unknown keys, unique `id`/`order`, model set,
   settings ranges, relative source paths, missing or stale sources; every lyric
   runs through `check_song.py`).
 - `scripts/validate_skill.py`: checks the folder against the Agent Skills spec,
-  plus version and genre-count consistency across the docs.
+  plus version, pyproject and genre-count consistency across the docs.
+- `scripts/package_beta.py`: builds the tester zip from an allowlist, with a
+  generated `INSTALL.txt` and `BETA-README.md` as the package README; the
+  self-test extracts and validates the result.
+- `scripts/setup_tools.py`: creates `tools/.venv` and installs the optional G2P
+  (`gruut` + `gruut-lang-de` by default), audio (`librosa`, `soundfile`,
+  `numpy`) and transcription (`faster-whisper`, `av>=18,<19`); checks ffmpeg and
+  eSpeak NG, prints the platform command, and can extract a portable eSpeak into
+  `tools/espeak/` with `--espeak-portable` (hash-verified, no admin). Never
+  touches the host Python.
+- `scripts/doctor.py`: reports Python version, core files, optional packages in
+  the host and in `tools/.venv`, and ffmpeg, eSpeak NG and portable eSpeak;
+  `--json` for agents.
+- `tools/g2p/README.md` and `tools/audio/README.md`: optional backends and the
+  take checker. `tools/audio/take_check.py` reports duration, tempo, beat grid
+  and an optional faster-whisper transcript.
+- `tools/.venv` is installed on this host (gruut, phonemizer, librosa,
+  faster-whisper, `av==18.1.1`); `tools/espeak/` holds the portable eSpeak DLL.
+  Both are gitignored and not part of the package.
 - `examples/`: a German street-punk song, a German Deutschpop song, a 16-bar
   German rap verse (checked with `--verse-only`), an English indie-folk song, and
   a validated `jobs-example.json` package. All pass.
-- `.github/eval/`: manual trigger and behaviour cases (8 should load, 7 should
-  not, 12 behaviour checks) with a recording table. Full run on 4.9.4 in
-  `RESULTS.md`: T1–T8 and B1–B12 load and pass, N1–N7 stay out. T6 (unrequested
-  rewrite) and T7 (missing `--strict`) were fixed in this version and rerun.
+- `.github/eval/`: manual trigger and behaviour cases (12 should load, 7 should
+  not, 13 behaviour checks) with a recording table. `RESULTS.md` records T1–T12
+  and B1–B13 on 2026-12-09/10; T12 (full Deutschrap song) passes on 5.9.0.
+  N1–N7 stay out.
 - Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
   ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
-  `.editorconfig`, Windows CI (ruff, skill validator, both self-tests, song and
-  package examples), Dependabot (majors off). Secret scanning runs in
-  pre-commit, not CI.
+  `.editorconfig`, Windows CI in two jobs: `checks` (ruff, skill validator, all
+  core self-tests, song, rap and package examples) and `optional-tools` (gruut,
+  librosa, faster-whisper; G2P and audio smoke tests), Dependabot (majors off).
+  Secret scanning runs in pre-commit, not CI.
 - Installed locally as a junction:
   `~/.config/opencode/skills/taktwerk` → this folder. Edits are live
   without reinstalling.
@@ -89,15 +126,23 @@ do not own it.
 
 ```sh
 pre-commit run --all-files
+python scripts/doctor.py
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
-python scripts/validate_skill.py .
+python scripts/rhyme_lab.py --self-test
+python scripts/flow_check.py --self-test
+python scripts/pronunciation_sheet.py --self-test
+python scripts/setup_tools.py --self-test
+python scripts/package_beta.py --self-test
+python scripts/validate_skill.py . --project
 python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
+python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
 python scripts/check_jobs.py --strict examples/jobs-example.json
+python tools/audio/take_check.py --self-test
 ```
 
-All pass. CI on `main` runs the same set on Windows. Secret scanning runs in
-pre-commit, not CI.
+All pass. CI on `main` runs the core set in `checks` and the G2P/audio smoke
+tests in `optional-tools`. Secret scanning runs in pre-commit, not CI.
 
 ## Decisions
 
@@ -111,8 +156,10 @@ pre-commit, not CI.
   until someone actually tests them; do not promise "any language". German
   terminology leads where it exists (`Tonbeugung`, `reiner Reim`, `Binnenreim`,
   `Takte`); English stays the working language for Suno's Style vocabulary.
-- **No content restrictions.** The skill writes the brief as asked; it does not
-  sanitise or refuse topics. Suno's moderation is the only gate.
+- **No content restrictions, but not no responsibility.** The skill writes the
+  brief as asked when the request is permissible; it does not sanitise or refuse
+  a topic for taste. It follows applicable safety requirements independently of
+  Suno's moderation, which is a platform gate, not the only gate.
 - **Validator is a linter, not a judge.** Warnings are judgement calls; only
   hard limits and missing structure sections are errors.
 - **Anti-slop is a method, not a word list.** Banned words are examples in
@@ -131,13 +178,49 @@ pre-commit, not CI.
   leads with rap and rhyme technique: highest request volume, and rhyme is the
   one craft marker a listener can judge without hearing the track. `rap.md`
   labels every claim established / convention / judgement so scene advice does
-  not turn into fake fact.
-- **No lyric-corpus pipeline.** The German corpus (Songkorpus, 15k+,
+  not turn into fake fact. There is no canon: the reference maps five eras and
+  several lineages, and judges a verse against its mode (battle, storytelling,
+  street, trap), not a universal score.
+- **No shipped lyric-corpus pipeline.** The German corpus (Songkorpus, 15k+,
   copyright-protected) and the hit-lyric studies exist; both describe the
   average, which is what anti-slop resists. Cite them, do not calibrate to them.
-  A scraper would add copyright risk and optimise for the mean. Revisit only if a
-  German-specific question cannot be answered from the literature.
+  A scraper would add copyright risk and optimise for the mean. A private
+  `study/` folder is allowed for local analysis only; it is gitignored and never
+  distributed. Revisit only if a German-specific question cannot be answered
+  from the literature.
 - **Private repo, beta by invitation.** No public link.
+- **The whole project is the beta.** There is no separate beta build, launch date
+  or release candidate. Every version is a beta version; a tester session is the
+  test. Version numbers track the work, not a launch.
+- **Tool model: zero-setup core, one-command extras.** The host agent decides
+  whether it may run shell commands; the skill cannot grant itself access. Every
+  script in `scripts/` is stdlib-only so a host with Python 3.12+ needs no
+  install. `scripts/setup_tools.py --all` creates `tools/.venv` and installs the
+  optional tools there: `gruut` + `gruut-lang-de` for German IPA, `librosa` +
+  `soundfile` for take analysis, and `faster-whisper` for transcription. The
+  host Python stays clean. If the host blocks Python, the method still works as
+  text, and validation is reported as skipped.
+- **G2P default is gruut, not eSpeak.** `gruut` is pure Python and has a German
+  lexicon/G2P model; `phonemizer` needs the eSpeak NG system binary. The wizard
+  installs `gruut` by default, prints the `winget`/`brew`/`apt` command for
+  eSpeak only when `--g2p phonemizer` is chosen, and never runs a system
+  installer silently. On Windows, `--espeak-portable` downloads the official MSI
+  and extracts it into `tools/espeak/` with `msiexec /a`, no admin; `rhyme_lab.py`
+  sets the DLL and data path automatically. The MSI install via winget needs an
+  interactive elevation prompt; a silent install returns 1602.
+- **Transcription pins PyAV below 19.** faster-whisper 1.2.1 passes
+  `metadata_errors` to `av.open`; PyAV 19 removed it. The wizard installs
+  `av>=18,<19`. Upstream fix is merged but not released; relax the pin when a
+  fixed faster-whisper ships.
+- **Audio is a measurement, not a verdict.** `take_check.py` reports duration,
+  tempo, beat count and the difference from the written grid, and can transcribe
+  a take. Beat tracking is an estimate and the transcript is a model output; the
+  ear still decides.
+- **Lyrics policy: short quotes plus a private corpus.** Committed lyrics are
+  original, user-owned, public domain or licensed. A reference may quote up to
+  two bars of a third-party work for criticism with source and notice; those
+  bars are excluded from the CC BY grant in `THIRD-PARTY.md`. A private `study/`
+  corpus holds full texts, is gitignored and is never distributed.
 
 ## Open questions
 
@@ -153,16 +236,20 @@ pre-commit, not CI.
 
 ## Next moves
 
-1. Recruit 3–5 beta testers with different agents (OpenCode, Claude Code,
-   Codex, Gemini). Send `BETA.md`, ask for the filled report, not "was it good".
-   Their reports cover clients we do not install here.
-2. Run the 16-bar Suno baseline in "Pending Suno tests" when credits exist.
-   Do not turn the thirteen questions into claims before then.
-3. Run one real render per genre card and fix the cards that drift. Do not burn
+1. Invite 3–5 testers with different agents (OpenCode, Claude Code, Codex,
+   Gemini). Send `BETA.md`, ask for the filled report, not "was it good". The
+   project is in beta; there is no separate launch. Their reports cover clients
+   we do not install here.
+2. Re-run the 16-bar baseline when the prompt or model changes; the first
+   baseline is recorded above. Do not turn the twelve pending questions into
+   claims before then.
+3. Re-run T12 when the rap reference or the checker changes; the 2026-12-10 run
+   is recorded in `RESULTS.md`.
+4. Run one real render per genre card and fix the cards that drift. Do not burn
    credits on tests; use v6-mini, which still reports tags.
-4. Turn the recurring beta complaints into reference edits, one commit each,
-   bumping `metadata.version` and `CHANGELOG.md`.
-5. German AI-hit check, no hunting: one documented case (Butterbro, Udio, #48,
+5. Turn the recurring complaints into reference edits, one commit each, bumping
+   `metadata.version` and `CHANGELOG.md`.
+6. German AI-hit check, no hunting: one documented case (Butterbro, Udio, #48,
    August 2024). Record the next named case the same way; no chart trawling.
 
 ## Suno evidence
@@ -173,13 +260,13 @@ verse in `examples/example-de-rap-16.txt`, two takes from one generation
 
 | Take | Duration | Lines | Rushing | German | BPM | Ad-libs |
 |---|---|---|---|---|---|---|
-| A | 53.6 s | 16 delivered but lines 5–8 missing | 9, 10, 12 | native | 92.4 | no |
+| A | 53.6 s | 16 written; lines 5–8 dropped | 9, 10, 12 | native | 92.4 | no |
 | B | 65.6 s | all 16 | none | native | 91.9 | yes |
 
 **Verdict: bar adherence is take-dependent.** One take held all 16, the other
 dropped four and rushed three. Judge two takes and never promise 16/16.
 
-Keeper links (stream only; the Free plan has 0 download credits):
+Keeper links (stream only; no trial downloads were used):
 `https://suno.com/song/d6e1d063-621f-4540-90ea-19cb9ca51562` (rap B) and
 `https://suno.com/song/09382aeb-48bc-480c-b273-f94daf3e1108` (Deutschpop A).
 30 credits left after both generations.
@@ -209,7 +296,8 @@ conditions produce an anecdote, not a result.
 ## Known limits
 
 - Suno ships fast; the UI wins over this repo. The help centre was checked on
-  2026-12-09; recheck plans, gates and limits before trusting them.
+  2026-12-09 and key rows were rechecked on 2026-12-10; recheck plans, gates and
+  limits before trusting them.
 - The 21k-track catalog evidence is engagement metadata, not a controlled
   study. Keep it labelled as a starting range.
 - The parenthesis check is a keyword heuristic (`spoken`, `guitar solo`, `x2`).
@@ -220,12 +308,28 @@ conditions produce an anecdote, not a result.
   render as written.
 - The checker's syllable count is heuristic (German compounds, English
   contractions). Treat outliers as prompts to read the line aloud.
+- `rhyme_lab.py` is orthographic by default. It misses stress, final devoicing
+  and pairs whose spelling hides the rhyme (`klingeln`/`singen`); the IPA
+  backend is better but still cannot hear stress. It is a candidate finder,
+  never a verdict.
+- The checker reads UTF-8 and falls back to Windows-1252 with a warning; UTF-16
+  is rejected. Older Notepad files work, UTF-16 exports do not.
+- `doctor.py` reports what the host has, not what the host allows. The agent's
+  shell permission is decided by the client.
+- The audio take check is an estimate. Beat tracking can double or halve the
+  tempo; the transcript is a model output and can mishear a line. Use it to pick
+  a take, not to certify one.
+- eSpeak NG is a system binary, not a Python package. The wizard prints the
+  install command; the Windows MSI needs an interactive elevation prompt. The
+  portable `--espeak-portable` path extracts and hash-checks the MSI without
+  admin, but the extracted CLI is not used; only the DLL phonemizer path is
+  tested.
 - Slider starting points and genre reliability are reported practice, not a
   controlled test. Do not present them as Suno guarantees.
 - Trigger evals are manual and model-dependent. We verify on the host installed
-  here; other clients are beta testers' reports, not a release gate. Record the
-  agent and model with every result. A naked `format only` on a six-line draft
-  is skipped as a micro-task; the phrase `format this lyric for Suno` loads
+  here; other clients are testers' reports, not a quality gate. Record the agent
+  and model with every result. A naked `format only` on a six-line draft is
+  skipped as a micro-task; the phrase `format this lyric for Suno` loads
   reliably.
 
 ## Working commands
@@ -233,10 +337,18 @@ conditions produce an anecdote, not a result.
 ```sh
 git clone git@github.com:mettbrot0815/taktwerk.git
 pre-commit install
+python scripts/doctor.py
+python scripts/setup_tools.py --dry-run --all
+python scripts/setup_tools.py --all
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
+python scripts/rhyme_lab.py --self-test
+python scripts/flow_check.py --self-test
+python scripts/pronunciation_sheet.py --self-test
+python scripts/setup_tools.py --self-test
+python scripts/package_beta.py --self-test
 python scripts/check_jobs.py --strict examples/jobs-example.json
-python scripts/validate_skill.py .
+python scripts/validate_skill.py . --project
 ```
 
 Update protocol and review checklist: `AGENTS.md`.

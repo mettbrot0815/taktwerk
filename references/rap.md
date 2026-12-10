@@ -11,8 +11,8 @@ the rhyme; `anti-slop.md` governs the mechanisms.
 - **Judgement** — this skill's recommendation. A craft decision, not a fact.
 - **Unverified** — needs a render or a native listener. Do not state it as fact.
 
-German rap has no binding rulebook. The final test is phonetic: does it sound
-intentional over the beat?
+German rap has no binding rulebook and no single canon. The final test is
+phonetic: does it sound intentional over the beat?
 
 **The promise of this file:** tell when a line looks right and sounds wrong.
 
@@ -48,6 +48,33 @@ the listener while the foreman stands in front of him.
 **Exception:** an observational or scene-setting opening may delay the objective,
 but it must earn the delay with a voice or an image that holds. If neither the
 objective nor the counterpart is clear by bar 8, it is a scene report, not a rap.
+
+### Choose the mode first
+
+There is no universal "technically good" verse. A 16-bar battle verse and an
+8-bar melodic hook are judged on different scales. Name the mode before you
+judge:
+
+| Mode | Listen for | Avoid |
+|---|---|---|
+| Battle / punchline | a clear target, punchlines on block ends, multis that land on stressed syllables | multi display with no punch, forced compounds, explaining the punchline |
+| Storytelling | a scene, an objective, a turn, concrete detail, rhyme that carries the story | stock specifics, a punchline every four bars, a moral at the end |
+| Street / gangsta | a persona with a cost, local vocabulary, one object or place, a consequence | brand lists, empty threats, borrowed geography, a claim with no scene |
+| Trap / melodic | the 808 pocket, space, a singable hook, short phrases, ad-libs that answer the lead | cramming long lines into the pocket, a dense multi that fights the melody, forced end-rhyme chains |
+
+Then judge the dimensions, in the mode's order of priority:
+
+| Dimension | Strong | Adequate | Weak | The ear question |
+|---|---|---|---|---|
+| Rhyme | multis and internal rhyme on stressed syllables, varied scheme, near rhyme chosen for meaning | end rhyme plus one internal, some variety | only one-syllable end rhymes, identical rhymes, rhyme first | cover the rhyme word: does the line still mean something? |
+| Flow | stress lands where the word wants it, the pocket varies | on beat, few changes | monotone on-beat, rushed words | say it without the beat: is it speech? |
+| German phonetics | compounds intact, natural stress, open vowels on long notes | correct but stiff | English stress, torn compounds, closed vowels on peaks | would a German speaker say it this way? |
+| Delivery | breathable at density, energy fits the mode | clear but flat | gasping, clipped, shouted past the meaning | read it aloud: where do you breathe? |
+| Space | pauses, short lines, a gap before the punchline | some air | wall of syllables, no breath | is there a bar where nothing is said? |
+| Content service | technique makes the line land | technique is neutral | technique is the point, meaning is the excuse | what does the line lose if you remove the rhyme? |
+
+Use words, not scores. "The multis are dense but the punchline arrives a bar
+late" is actionable; "7/10" is not.
 
 ## 2. The bar
 
@@ -313,6 +340,10 @@ Wer nichts sagt, bleibt sicher — und wird nie geborgen
 - This is an illustrative passage, not a validated scene example. A native rapper
   still has to say whether it sounds natural at tempo.
 
+This is one mode, battle-adjacent. Three more original passages — storytelling,
+trap/melodic and street/gangsta — with the same annotation style, are in
+`rap-examples.md`.
+
 ## 11. Scene
 
 **Eras.** 2000s boom-bap is the safest technique reference; 2010s trap is useful
@@ -326,9 +357,10 @@ chopped kick patterns, repeated vocal samples), Afro-influenced rap (syncopated
 percussion, rolling bass). Afrobeat, Afrobeats and Amapiano are not
 interchangeable. *(Established as production description)*
 
-**Regions.** Berlin, Hamburg and the Ruhr are the first reference set; Vienna and
-Zurich are separate language variants, not subfolders of Standard German.
-*(Judgement)*
+**Regions.** Berlin, Hamburg, the Ruhr, Stuttgart, Cologne, Frankfurt and Munich
+are the first reference set; Vienna and Zurich are separate language variants,
+not subfolders of Standard German. *(Judgement; the local-scene list follows
+`sources.md`)*
 
 **Code-switching** needs a communicative reason: identity, intimacy, humour,
 emphasis, quotation, social positioning. Scattering Arabic or Turkish words as
@@ -394,19 +426,35 @@ syntax and conversational rhythm: Berlin `Kiez`, `Späti`, `Ringbahn`; Ruhr
 Vienna `Beisl`, `Hawara`. One recognisable regional feature is more convincing
 than five dialect spellings. *(Judgement)*
 
-## 14. Calibration tracks
+## 14. Listening across the scene
 
-Not templates; listen for technique, not lines. A track's existence is not
-evidence that a specific technique occurs in it.
+German rap is not one tradition and has no single canon. It has been a
+subculture since the early 1980s, with local scenes in Hamburg, Munich,
+Stuttgart, Heidelberg, Berlin, Düsseldorf, Cologne and the Ruhr, and with
+different lineages: old school and new school, battle and gangsta, conscious
+and party rap, dancehall and Afrotrap, trap, drill and pop crossover. A verse
+that sounds native in one lineage can sound borrowed in another.
 
-- **Kollegah — Veni Vidi Vici** (*Alphagene*, 2007): multisyllabic end rhymes,
-  internal patterns, doubletime. *(Analysed in the Cambridge case study)*
-- **OG Keemo — Malik** (*Mann beißt Hund*, 2022): long rhyme chains, phrasing.
-- **Morlockk Dilemma — Der Himmel kann warten**: dense writing, vocabulary.
-- **SSIO — Alles oder Nix** (2025): technical flow and humour in a current
-  release.
-- **Sosa La M, Lacazette, Celo & Abdi, Paula Hartmann** (2025–2026): a current
-  scene set for drill, boom-bap, street vocabulary and rap/pop crossover.
+Use this as a listening shelf, not a syllabus. The names are examples of eras
+and approaches, not a ranking. A track's existence is not evidence that a
+specific technique occurs in it; listen before you claim.
+
+| Era | Examples to listen to | What the era adds |
+|---|---|---|
+| 1980s roots | G.L.S. United — "Rapper's Deutsch" (1980); Die Toten Hosen — "Hip Hop Bommi Bop" (1983); Fresh Familee — "Ahmet Gündüz" (1989) | German on the mic before there was a market; parody, punk crossover, the first scene records |
+| 1990s establishment | Advanced Chemistry — "Fremd im eigenen Land" (1992); Die Fantastischen Vier — "Die da!?!" (1992); Freundeskreis, Absolute Beginner, Fettes Brot, Blumentopf, Torch | identity and language; local scenes; battle vs party vs conscious |
+| 2000s street and battle | Kool Savas, Azad, Aggro Berlin (Sido, Bushido, Fler), Bushido — *Vom Bordstein bis zur Skyline* (2003) | battle sharpness, gangsta persona, Berlin vs Hamburg |
+| 2010s internet and charts | Haftbefehl, Kollegah, Bonez MC & RAF Camora, Trettmann, Capital Bra, Apache 207, Bausa | streaming-era hooks, dancehall/Afrotrap, melody, hashtag flow |
+| 2020s | OG Keemo, Paula Hartmann, Pashanim, Sosa La M, Lacazette, Celo & Abdi | narrative, pop crossover, drill, melodic rap, regional slang |
+
+Women and the DACH scene are not a side note: Cora E., Sabrina Setlur and Tic
+Tac Toe in the 1990s; Big Zis and Steff La Cheffe in Switzerland; Mieze Medusa
+in Austria; Badmómzjay, Shirin David, Haiyti and Paula Hartmann in the
+streaming era. Add them to the shelf, not to a separate "women's rap" folder.
+
+The era labels are ours; the dates and the local-scene list follow the sources
+in `sources.md`. The map is rough by design: it exists to stop one lineage from
+becoming the default, not to settle a canon.
 
 ## 15. What the checker can and cannot hear
 
@@ -414,6 +462,14 @@ evidence that a specific technique occurs in it.
 from the last written vowel, but that is orthography, not sound: `Miete`, `Liebe`,
 `Hase` and `Hasse` all collapsed to the same key. It was removed rather than
 renamed. Rhyme is an ear task, and in rap it is the main one.
+
+`rhyme_lab.py` is the replacement for that pattern printer, and it is a
+candidate finder: it groups line endings by written vowel and quantity (or by
+IPA with `--g2p gruut`), marks a coda that differs, and prints the difference. It
+cannot hear stress, final devoicing or a vowel the performer collapses; treat
+every group as a question.
+`flow_check.py` is arithmetic on a bar grid, not audio. `pronunciation_sheet.py`
+is a checklist of hard words, not a prediction.
 
 Syllable counts are approximate. The checker understands diphthongs (`ei`, `au`,
 `eu`, `ie`), doubled long vowels (`See`, `Boot`) and hiatus (`Feuer`, `Familie`,

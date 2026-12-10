@@ -200,7 +200,7 @@ A card stays experimental until a render and a native ear confirm it.
 - Exclude: `metal, rap, autotune, ballad, english vocals`
 
 ### Deutschrap
-`German rap at 88 BPM, boom-bap drums, deep 808 sub bass, dark sampled piano loop, gritty male rap vocals with clear German diction, ad-libs, dry punchy mix, confident`
+`German vocals, Deutschrap at 88 BPM, boom-bap drums, deep 808 sub bass, dark sampled piano loop, gritty male rap vocals with clear German diction, ad-libs, dry punchy mix, confident`
 - Language and tradition go first: `sung in German, Deutschrap`. Rap lives on
   multisyllabic rhyme, so German compounds are an asset, not a problem.
 - Build multisyllabic and split rhymes, not only line ends: `Straßenbahn` /
@@ -303,9 +303,9 @@ A card stays experimental until a render and a native ear confirm it.
 | Funeral, doom, ballad | 50–76 |
 | Downtempo, lo-fi, horrorcore | 76–92 |
 | Hip-hop, funk, G-funk, Deutschrap | 84–100 |
-| Rock, pop, country | 100–140 |
-| Dance, Schlager, house | 120–132 |
-| Punk, ska, synth-pop | 150–180 |
+| Rock, pop, country, synth-pop, new wave, synthwave | 100–148 |
+| Dance, Schlager, house, Eurodance | 120–145 |
+| Punk, ska, hardcore | 150–190 |
 | DnB, gabber, thrash | 170–210 |
 
 Half-time and double-time are separate instructions: `140 BPM half-time` feels

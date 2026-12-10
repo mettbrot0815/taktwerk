@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""List the words a German Suno take is most likely to blur.
+
+Usage:
+  python pronunciation_sheet.py song.txt
+  python pronunciation_sheet.py --json song.txt
+  python pronunciation_sheet.py --self-test
+
+This is a checklist, not a verdict. It marks sch/tsch clusters, consonant
+clusters, umlauts and ß, English-looking words, abbreviations and numbers, and
+suggests the first fix to try. It cannot hear the render: judge two takes before
+respelling anything.
+
+Stdlib only; Python 3.12+.
+"""
+
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+from check_song import read_text
+
+ENGLISH_LOOKING = {
+    "handy",
+    "cool",
+    "spirit",
+    "kids",
+    "flow",
+    "beat",
+    "style",
+    "baby",
+    "girl",
+    "love",
+    "time",
+    "night",
+    "party",
+    "okay",
+    "sorry",
+    "nice",
+    "fake",
+    "real",
+    "vibe",
+    "hype",
+    "game",
+    "team",
+    "job",
+    "chill",
+}
+SUGGESTIONS = {
+    "sch": "two or three are fine; swap one word before respelling",
+    "cluster": "short note or before a breath; do not respell unless it fails twice",
+    "umlaut": "keep ä/ö/ü/ß; transliteration is a one-word repair, not house style",
+    "english": "expect German pronunciation; if it flips, respell that word once",
+    "abbreviation": "write it how it is spoken (Ka-I for KI, Di-Dschei for DJ)",
+    "number": "write it as words when it is sung (twenty-five, not 25)",
+}
+
+
+def content_lines(text: str) -> list[str]:
+    out = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith(("[", "(")):
+            continue
+        if line.upper().startswith(("TITLE:", "STYLE:", "EXCLUDE:")):
+            continue
+        out.append(line)
+    return out
+
+
+def tokens(text: str) -> list[str]:
+    return re.findall(r"[A-Za-zÄÖÜäöüß0-9]+", "\n".join(content_lines(text)))
+
+
+def reasons(word: str) -> list[str]:
+    lower = word.lower()
+    found = []
+    if "sch" in lower or "tsch" in lower:
+        found.append("sch")
+    elif re.search(r"[bcdfghjklmnpqrstvwxyzß]{3,}", lower):
+        found.append("cluster")
+    if re.search(r"[äöüß]", lower):
+        found.append("umlaut")
+    if lower in ENGLISH_LOOKING:
+        found.append("english")
+    if word.isupper() and len(word) >= 2 and word.isalpha():
+        found.append("abbreviation")
+    if any(char.isdigit() for char in word):
+        found.append("number")
+    return found
+
+
+def analyze(text: str) -> list[dict]:
+    raw = Counter(tokens(text))
+    counts: Counter[str] = Counter()
+    spelling: dict[str, str] = {}
+    for word, count in raw.items():
+        lower = word.lower()
+        counts[lower] += count
+        spelling.setdefault(lower, word)
+    why = {lower: reasons(word) for lower, word in spelling.items()}
+    rows = []
+    for lower, found in why.items():
+        if not found:
+            continue
+        rows.append(
+            {
+                "word": spelling[lower],
+                "count": counts[lower],
+                "reasons": found,
+                "suggestions": [SUGGESTIONS[reason] for reason in found],
+            }
+        )
+    return sorted(rows, key=lambda row: (-row["count"], row["word"].lower()))
+
+
+def report(text: str, label: str, as_json: bool) -> int:
+    rows = analyze(text)
+    if as_json:
+        print(json.dumps({"path": label, "words": rows}, ensure_ascii=False))
+        return 0
+    print(f"{label}: {len(rows)} word(s) to check")
+    print("  checklist, not a verdict; the take decides.")
+    for row in rows:
+        why = ", ".join(row["reasons"])
+        print(f"  {row['word']:<18} x{row['count']:<2} {why}")
+    if not rows:
+        print("  nothing flagged")
+    return 0
+
+
+def self_test() -> int:
+    text = (
+        "[Verse 1]\n"
+        "Der Herbst kommt, die Pflicht ruft, die Angst auch\n"
+        "schön und heiß, Handy und KI, 25 Grad\n"
+    )
+    rows = {row["word"].lower(): row for row in analyze(text)}
+    assert "cluster" in rows["herbst"]["reasons"], rows["herbst"]
+    assert "cluster" in rows["pflicht"]["reasons"], rows["pflicht"]
+    assert "cluster" in rows["angst"]["reasons"], rows["angst"]
+    assert "sch" in rows["schön"]["reasons"], rows["schön"]
+    assert "umlaut" in rows["schön"]["reasons"], rows["schön"]
+    assert "english" in rows["handy"]["reasons"], rows["handy"]
+    assert rows["herbst"]["count"] == 1, rows["herbst"]
+    assert "abbreviation" in rows["ki"]["reasons"], rows["ki"]
+    assert "number" in rows["25"]["reasons"], rows["25"]
+    assert "sch" in rows["heiß"]["reasons"] or "umlaut" in rows["heiß"]["reasons"]
+    print("self-test ok")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if any(arg in ("--help", "-h") for arg in argv):
+        print(__doc__.strip())
+        return 0
+    if "--self-test" in argv:
+        return self_test()
+    as_json = "--json" in argv
+    paths = [arg for arg in argv if arg != "--json"]
+    if not paths:
+        print(__doc__.strip().splitlines()[-1], file=sys.stderr)
+        return 2
+    for raw in paths:
+        path = Path(raw)
+        text, note = read_text(path)
+        if text is None:
+            print(f"{path}: ERROR {note}", file=sys.stderr)
+            continue
+        report(text, str(path), as_json)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

@@ -1,11 +1,13 @@
-# Beta test
+# Testing Taktwerk
 
-Private, by invitation. You are testing a method and a checker, not a prompt
-pack. Nothing here is public, and the repo link is not for sharing.
+Private, by invitation. Taktwerk is in beta; you are testing a method and a
+checker, not a prompt pack. Nothing here is public, and the repo link is not for
+sharing.
 
-**The first release is deliberately narrow:** German rap, and the question of
-whether a line that looks right sounds wrong. Other German genres work, but rap
-is where the method is sharpest and where we need your ear most.
+**The beta is deliberately narrow:** German rap, and the question of whether a
+line that looks right sounds wrong. Other German genres work, but rap is where
+the method is sharpest and where we need your ear most. The whole project is the
+beta: there is no separate beta build or launch date.
 
 The promise being tested: **German that sounds German.**
 
@@ -14,8 +16,11 @@ The promise being tested: **German that sounds German.**
 - An agent that reads Agent Skills: OpenCode, Claude Code, Codex, Gemini CLI,
   Cursor, GitHub Copilot, Cline, Windsurf or any other client that reads the
   [Agent Skills](https://agentskills.io) format.
-- Python 3.12 if you want the validator. No packages to install; it is stdlib
-  only.
+- Python 3.12+ if you want the validator. The core is stdlib only; no packages
+  to install.
+- Optional: `python scripts/setup_tools.py --all` creates `tools/.venv` with
+  German IPA (`gruut`), audio take analysis (`librosa`) and transcription
+  (`faster-whisper`). Skip it and the core still works.
 - A Suno account only if you want to render. The skill writes text; it never
   calls the API.
 
@@ -29,6 +34,17 @@ Copy the folder into your agent's skills directory. OpenCode:
 
 Other hosts: use whatever directory that host scans for skills, and keep the
 folder name. If you already have an older copy, replace it; do not merge.
+
+Optional, from inside the folder:
+
+```sh
+python scripts/setup_tools.py --all
+```
+
+That creates `tools/.venv` and installs the optional G2P/audio tools there. It
+never touches your system Python. On Windows use
+`tools/.venv/Scripts/python.exe` for `rhyme_lab.py --g2p gruut` and
+`tools/audio/take_check.py`; on macOS/Linux use `tools/.venv/bin/python`.
 
 Check it loaded: ask your agent `Which skill did you use?` after the first task.
 If the answer is "none", the folder is in the wrong place.
@@ -77,10 +93,14 @@ Tell us if the skill pretends otherwise.
 
 - **Syllable counts are approximate.** It understands diphthongs and hiatus but
   cannot know every pronunciation.
-- **It does not analyse rhyme.** No multis, no stress, no vowel length. That is an
-  ear task.
+- **It does not analyse rhyme.** `rhyme_lab.py` groups candidates by written
+  vowel and quantity, or by IPA with `--g2p gruut`; it still cannot hear stress,
+  final devoicing, or whether a near rhyme works. That is an ear task.
 - **Bar adherence is take-dependent.** First baseline, two takes: one held all 16
   lines, one dropped four and rushed three. Judge two takes.
+- **The take check is an estimate.** Tempo and beat tracking can double or halve;
+  the transcript is a model output and can mishear. It picks a take worth
+  listening to, not a winner.
 - **It cannot tell you the line sounds native.** Only a German speaker can.
 
 ## What happens with it
@@ -98,9 +118,10 @@ Two results are especially useful:
 
 ## What we will not add
 
-Other languages, other music engines, content restrictions. Suno's v6 family is
-the target; German is the first language and English the second. Everything else
-is out of scope until someone native tests it.
+Other languages, other music engines, moralising or extra restrictions beyond
+applicable safety requirements. Suno's v6 family is the target; German is the
+first language and English the second. Everything else is out of scope until
+someone native tests it.
 
 ## Privacy
 

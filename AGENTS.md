@@ -7,17 +7,24 @@ project: bands and projects consume it, they do not own it.
 
 - `SKILL.md` — the entry point an agent loads; keep it short.
 - `references/` — loaded on demand; one question per file.
-- `scripts/` — the only executable code; stdlib only.
+- `scripts/` — core tools; stdlib only, so the skill installs with zero setup.
+- `tools/` — optional extras (G2P, audio); may need packages, never required.
 - `examples/` — validated fixtures, not documentation.
 - `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`.
 - `BETA.md` — tester install, first session and report form.
+- `THIRD-PARTY.md` — quoted works and the quotation policy.
+- `study/` — private, gitignored corpus; never commit it.
 
 ## Hard rules
 
-- **Generic only.** No project paths, no private data, no lyrics from existing
-  songs, no scraped artist catalogues. Real lyrics may be read transiently for
-  analysis; keep aggregate findings, never the text. Beta reports are private:
-  quote at most one line, never a whole lyric.
+- **Generic only.** No project paths, no private data, no scraped artist
+  catalogues. Lyrics committed to the repo must be original, user-owned, public
+  domain, or explicitly licensed. Third-party lyrics may be read transiently for
+  analysis; a reference may quote up to two bars of a work for criticism, with
+  the source and a third-party notice, and those bars stay outside the CC BY
+  grant. A private study corpus lives in `study/` (gitignored) and is never
+  distributed. Beta reports stay private: quote at most one line, never a whole
+  lyric.
 - **Suno only, German first.** English is the second language; no third language
   without a native tester. No other engines, no portability claims, no generic
   "AI music" wording.
@@ -38,6 +45,11 @@ project: bands and projects consume it, they do not own it.
   the checker does not analyse rhyme, and syllable counts are a spelling
   heuristic. Never present a warning as a rule without a reason, and never let
   the checker certify a rhyme.
+- **Tools are the host's call.** The skill ships stdlib scripts and tells the
+  agent to run them; it cannot grant itself shell access. Core scripts are
+  stdlib-only. Optional packages live under `tools/` and must never be required
+  by the core. If the host blocks Python, validation is skipped and reported as
+  skipped, not faked.
 
 ## Layout rules
 
@@ -45,9 +57,9 @@ project: bands and projects consume it, they do not own it.
   `references/` and is loaded on demand.
 - References stay one level deep, focused, and named for the question they
   answer.
-- Scripts are stdlib-only, Python 3.12+. `check_song.py` and `check_jobs.py`
-  carry `--self-test`; `validate_skill.py` is exercised by CI on this repo. A new
-  script needs one of the two.
+- Scripts are stdlib-only, Python 3.12+. Every core script except
+  `validate_skill.py` carries `--self-test`; `validate_skill.py` is exercised by
+  CI on this repo. A new script needs one of the two.
 - Examples are complete, original, and validated by the checker. Adding one
   updates CI, `AGENTS.md` and `HANDOVER.md` in the same commit.
 
@@ -58,9 +70,10 @@ project: bands and projects consume it, they do not own it.
 - Python lint/format config lives in `pyproject.toml` (py312, 100 cols).
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
   allowlist entry to silence a finding; remove the secret and rotate it.
-- CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, both
-  self-tests and every example file on Windows. Secret scanning stays in
-  pre-commit. No skipped steps.
+- CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, all core
+  self-tests and every example file on Windows; a second `optional-tools` job
+  installs gruut/librosa/faster-whisper and runs the G2P and audio smoke tests.
+  Secret scanning stays in pre-commit. No skipped steps.
 
 ## Update protocol
 
@@ -78,8 +91,14 @@ project: bands and projects consume it, they do not own it.
 
    ```sh
    pre-commit run --all-files
+   python scripts/doctor.py
    python scripts/check_song.py --self-test
    python scripts/check_jobs.py --self-test
+   python scripts/rhyme_lab.py --self-test
+   python scripts/flow_check.py --self-test
+   python scripts/pronunciation_sheet.py --self-test
+   python scripts/setup_tools.py --self-test
+   python scripts/package_beta.py --self-test
    python scripts/validate_skill.py . --project
    python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
    python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
@@ -109,9 +128,13 @@ project: bands and projects consume it, they do not own it.
 - [ ] Does it still work if the user speaks no English?
 - [ ] Is every new claim labelled fact, practice or judgement?
 - [ ] Are all numbers/limits labelled as reported or verified?
-- [ ] Does `check_song.py` still exit 0 on all three examples and 1 on the
-      self-test failure case?
-- [ ] Does `check_jobs.py --self-test` still pass?
+- [ ] Does `check_song.py` still exit 0 on all four example lyrics and pass
+      `--self-test`?
+- [ ] Do `check_jobs`, `rhyme_lab`, `flow_check`, `pronunciation_sheet`,
+      `setup_tools` and `package_beta` still pass `--self-test`?
+- [ ] Does the optional CI job still pass `rhyme_lab --g2p gruut` and the audio
+      self-test?
+- [ ] Does `package_beta.py` produce a zip with no caches or git data?
 - [ ] Is `examples/jobs-example.json` regenerated after an example lyric or
       style change?
 - [ ] If the description changed, did every should-load trigger case load and

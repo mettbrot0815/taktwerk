@@ -2,10 +2,10 @@
 name: taktwerk
 description: Write, critique, rework and validate German and English song lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
 license: CC-BY-4.0 for text, MIT for scripts
-compatibility: Python 3.12+ on Windows for scripts/check_song.py and scripts/check_jobs.py; everything else is plain Markdown. No network access needed.
+compatibility: Python 3.12+ on Windows for the core scripts; optional G2P and audio tools install with pip and may download models. The core works offline.
 metadata:
   author: mettbrot0815
-  version: "5.8.0"
+  version: "5.9.0"
 ---
 
 # Taktwerk
@@ -38,7 +38,9 @@ one quoted sentence. Then ask only what is still missing.
 **Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md`:
 one bar usually carries one line, the rhyme ladder starts at the end rhyme, and
 the punchline owns the last bar of a block. Draft eight bars first; by bar 4 the
-speaker needs one objective and one addressee.
+speaker needs one objective and one scene counterpart, and the lyric needs to
+know who it addresses. Name the mode — battle, storytelling, street, trap — and
+judge the verse against that mode, not a universal score.
 
 1. **Who sings, to whom?** A band to a room, a character to one person, a
    narrator to themselves. Pick one and keep it.
@@ -70,8 +72,9 @@ speaker needs one objective and one addressee.
 6. **Decide the edit level before changing someone's text** — see below.
 7. **Validate** — `python scripts/check_song.py song.txt`. A verse-only request
    uses `--verse-only`; a pasted draft without `TITLE`/`STYLE` uses
-   `--lyrics-only`. Fix errors; read warnings; ignore only ones you can name a
-   reason for.
+   `--lyrics-only`; a bare rap verse adds `--rap`; a lyric with a number adds
+   `--facts source.txt`. Fix errors; read warnings; ignore only ones you can
+   name a reason for.
 8. **Package** — if someone else renders it, hand over `jobs.json` plus a
    runbook and validate with `python scripts/check_jobs.py --strict jobs.json`
    (`references/suno-workflows.md`). If strict fails only on warnings you can
@@ -172,7 +175,9 @@ it natively at L1/L2 — do not translate it again.
   symmetry), the repair ladder with a worked rewrite, and what is *not* slop.
 - `references/rap.md` — the bar, the rhyme ladder (`Doppelreim`,
   `Dreifachreim`, `Reimkette`), near rhymes that work, flow and stress, the 16,
-  and the German rap costumes.
+  the mode-relative diagnostic, the scene map, and the German rap costumes.
+- `references/rap-examples.md` — four original 8-bar passages (battle,
+  storytelling, trap/melodic, street/gangsta) with mode-relative annotations.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
 - `references/genres.md` — style-prompt formula, descriptor vocabulary, and 36
@@ -183,18 +188,28 @@ it natively at L1/L2 — do not translate it again.
   log, repair without rerolling, Voices/Studio, troubleshooting, render packages
   and their validator, rights.
 - `references/sources.md` — every number, its source, and its confidence.
-- `examples/` — one German and one English song in the exact input format, plus
-  a validated `jobs-example.json` render package.
+- `examples/` — three German songs (punk, Deutschpop, a 16-bar rap verse), one
+  English song, and a validated `jobs-example.json` render package.
 
 ## Scripts
+
+The scripts are tools the host agent may run; the skill does not grant itself
+shell access. Every core script is stdlib-only, so a host with Python 3.12+
+needs no install. If the host blocks Python, the method still works as text; say
+validation was skipped instead of pretending it ran. `python scripts/doctor.py`
+reports Python, core files and optional packages.
 
 `scripts/check_song.py` is stdlib-only and standalone:
 
 ```sh
+python scripts/doctor.py
 python scripts/check_song.py song.txt
 python scripts/check_song.py lyrics/*.txt
 python scripts/check_song.py --lyrics-only draft.txt
 python scripts/check_song.py --verse-only verse.txt
+python scripts/check_song.py --rap verse.txt
+python scripts/check_song.py --facts source.txt song.txt
+python scripts/check_song.py --json song.txt
 python scripts/check_song.py --self-test
 ```
 
@@ -208,8 +223,37 @@ German lyric whose STYLE never says `German vocals`, German section tags,
 `du`/`Sie` mixing, common calques and years written as digits. It does not
 analyse rhyme: syllable counts are approximate and rhyme is an ear task.
 `--lyrics-only` reviews a pasted draft without requiring `TITLE`, `STYLE` or
-`EXCLUDE`; `--verse-only` accepts a 16er or any verse without a chorus. Exit 1 =
-real error; warnings are judgement calls.
+`EXCLUDE`; `--verse-only` accepts a 16er or any verse without a chorus; `--rap`
+forces the rap profile for a bare draft; `--facts` checks that every number in
+the lyric appears in a source file; `--json` prints one JSON object per file.
+Files are read as UTF-8, then Windows-1252 with a warning; UTF-16 is rejected.
+Exit 1 = real error; warnings are judgement calls.
+
+`scripts/rhyme_lab.py` groups line endings by written vowel and quantity and
+marks exact, near and quantity candidates; `--g2p gruut` uses IPA. It is a
+candidate finder, not a verdict; `--internal` includes words inside the line.
+`scripts/flow_check.py` places lines on a BPM/bar grid, flags a line that needs
+more bars than the pocket gives it, and `--bars 16` checks each verse against
+16 bars. `scripts/pronunciation_sheet.py` lists the `sch`/`tsch` clusters,
+consonant clusters, umlauts, English-looking words, abbreviations and numbers a
+take is most likely to blur. All three are stdlib-only; the IPA backend needs
+`tools/.venv`.
+
+Optional tools live in `tools/` and install into `tools/.venv`:
+
+```sh
+python scripts/setup_tools.py --all
+python scripts/setup_tools.py --dry-run --all
+```
+
+Use that venv's Python for them: `tools/.venv/Scripts/python.exe` on Windows,
+`tools/.venv/bin/python` on macOS/Linux. `--g2p gruut` turns `rhyme_lab.py` into
+IPA candidates (pure Python; no eSpeak binary). `tools/audio/take_check.py`
+reads a rendered take, estimates tempo and beats against the written grid, and
+`--transcribe` uses faster-whisper. `--g2p phonemizer` is the alternative and
+needs eSpeak NG; on Windows `--espeak-portable` extracts it into `tools/espeak/`
+with `msiexec /a`, no admin. The wizard prints the platform command otherwise.
+System binaries are never installed silently.
 
 `scripts/check_jobs.py` validates a `jobs.json` render package before handoff:
 
@@ -239,5 +283,7 @@ add credits, dependencies, or network calls the project does not already have.
 ## Sharing this skill
 
 Self-contained: copy the folder to `~/.config/opencode/skills/taktwerk` (or
-any Agent Skills directory) and it works. No project paths, no private data, no
-third-party lyrics. Text CC BY 4.0, scripts MIT.
+any Agent Skills directory) and it works. No project paths, no private data.
+Lyrics are original, user-owned, public domain or licensed; short third-party
+quotations, where present, are marked and excluded from the CC BY grant. Text
+CC BY 4.0, scripts MIT.

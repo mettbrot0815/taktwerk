@@ -44,17 +44,16 @@ def no_duplicates(pairs: list[tuple[str, object]]) -> dict:
     return data
 
 
-def load(path: Path) -> tuple[object, str]:
+def load(path: Path) -> tuple[object, str, str]:
+    raw, note = check_song.read_text(path)
+    if raw is None:
+        return None, note or "cannot read", ""
     try:
-        raw = path.read_text(encoding="utf-8-sig")
-    except OSError as exc:
-        return None, f"cannot read: {exc}"
-    try:
-        return json.loads(raw, object_pairs_hook=no_duplicates), ""
+        return json.loads(raw, object_pairs_hook=no_duplicates), "", note or ""
     except json.JSONDecodeError as exc:
-        return None, f"invalid JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}"
+        return None, f"invalid JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}", ""
     except ValueError as exc:
-        return None, f"invalid JSON: {exc}"
+        return None, f"invalid JSON: {exc}", ""
 
 
 def looks_like_song(text: str) -> bool:
@@ -87,11 +86,12 @@ def check_source(job: dict, base: Path, errors: list[str], warnings: list[str]) 
     if not target.is_file():
         errors.append(f"source not found: {source}")
         return
-    try:
-        text = target.read_text(encoding="utf-8-sig")
-    except (OSError, UnicodeDecodeError) as exc:
-        errors.append(f"source unreadable: {source} ({exc})")
+    text, note = check_song.read_text(target)
+    if text is None:
+        errors.append(f"source unreadable: {source} ({note})")
         return
+    if note:
+        warnings.append(f"source {source!r} read as {note}; re-save it as UTF-8")
     if not text.strip():
         errors.append(f"source is empty: {source}")
         return
@@ -305,7 +305,7 @@ def validate_jobs(
 
 
 def report_file(path: Path) -> tuple[int, int]:
-    data, problem = load(path)
+    data, problem, note = load(path)
     if problem:
         print(f"{path}: ERROR {problem}")
         return 1, 0
@@ -314,11 +314,13 @@ def report_file(path: Path) -> tuple[int, int]:
     count = len(reports)
     print(f"{path}: {count} job{'s' if count != 1 else ''}")
     total_errors = len(file_errors)
-    total_warnings = len(file_warnings)
+    total_warnings = len(file_warnings) + (1 if note else 0)
     for error in file_errors:
         print(f"  ERROR {error}")
     for warning in file_warnings:
         print(f"  warn  {warning}")
+    if note:
+        print(f"  warn  read as {note}; re-save the file as UTF-8")
 
     for label, errors, warnings in reports:
         total_errors += len(errors)
@@ -516,19 +518,39 @@ def self_test() -> int:
 
         bad_json = root / "bad.json"
         bad_json.write_text("[", encoding="utf-8")
-        data, problem = load(bad_json)
+        data, problem, _ = load(bad_json)
         assert data is None and problem.startswith("invalid JSON"), problem
 
         dupe_json = root / "dupe.json"
         dupe_json.write_text('[{"id": "a", "id": "b"}]', encoding="utf-8")
-        data, problem = load(dupe_json)
+        data, problem, _ = load(dupe_json)
         assert data is None and "duplicate key" in problem, problem
+
+        cp_json = root / "cp1252.json"
+        cp_json.write_bytes(
+            json.dumps([dict(good, title="Öl")], ensure_ascii=False).encode("cp1252")
+        )
+        data, problem, note = load(cp_json)
+        assert not problem, problem
+        assert note == "Windows-1252", note
+
+        utf16_json = root / "utf16.json"
+        utf16_json.write_bytes(json.dumps(good).encode("utf-16"))
+        data, problem, _ = load(utf16_json)
+        assert data is None and "UTF-16" in problem, problem
+
+        cp_source = root / "lyrics" / "cp1252.txt"
+        cp_source.write_bytes(source_text.replace("Down to the River", "Öl").encode("cp1252"))
+        _, _, reports = validate_jobs([dict(good, source="lyrics/cp1252.txt")], root)
+        assert any("Windows-1252" in w for w in reports[0][2]), reports[0][2]
 
     print("self-test ok")
     return 0
 
 
 def main(argv: list[str]) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     paths: list[str] = []
     strict = False
     for arg in argv:
@@ -540,6 +562,9 @@ def main(argv: list[str]) -> int:
         if arg == "--strict":
             strict = True
             continue
+        if arg.startswith("-"):
+            print(f"unknown option {arg!r}; see --help", file=sys.stderr)
+            return 2
         paths.append(arg)
     if not paths:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)

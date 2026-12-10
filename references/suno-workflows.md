@@ -288,7 +288,9 @@ package lives in `examples/jobs-example.json`.
 ## 9. Free-plan realities
 
 - v6-mini only; `negative_style` may be rejected by API wrappers.
-- 7 trial downloads for the life of the account, not licensed for commercial use.
+- Trial downloads depend on when the account was created: before 3 September
+  2026, up to 7 lifetime; on or after, occasional trials. Neither is licensed for
+  commercial use.
 - Expect more artifacts: quantized drums, heavy compression, a stacked
   mechanical lead, little room spill. Judge realism with that in mind, and keep
   the best take rather than the loudest.

@@ -9,3 +9,8 @@ venv/
 Thumbs.db
 .idea/
 .vscode/
+study/
+dist/
+out/
+tools/.venv/
+tools/espeak/

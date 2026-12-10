@@ -4,9 +4,12 @@ This repository is dual-licensed by file type.
 
 ## Text and documentation — CC BY 4.0
 
-`SKILL.md`, `README.md`, `AGENTS.md`, `CHANGELOG.md`, everything under
-`references/`, and everything under `examples/` are licensed under the Creative
-Commons Attribution 4.0 International License.
+All Markdown files outside `.github/` — including `SKILL.md`, `README.md`,
+`AGENTS.md`, `CLAUDE.md`, `BETA.md`, `BETA-README.md`, `HANDOVER.md`,
+`CHANGELOG.md`, `THIRD-PARTY.md`, everything under `references/` and
+`examples/`, and the Markdown under `tools/` — are licensed under the Creative
+Commons Attribution 4.0 International License, except `LICENSE` itself and
+third-party quotations (see below).
 
 You may share and adapt the material for any purpose, including commercially,
 provided you give appropriate credit and indicate whether changes were made.
@@ -15,9 +18,18 @@ Full text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 Suggested attribution: *Taktwerk, CC BY 4.0.*
 
+### Third-party quotations
+
+Short quotations from third-party lyrics in `references/`, where present, are
+included for criticism and analysis. They remain the property of their authors
+and are not covered by the CC BY 4.0 grant. Sources and the exact bars quoted are
+listed in `THIRD-PARTY.md`.
+
 ## Code — MIT
 
-Everything under `scripts/` and `.github/` is licensed under the MIT License.
+Everything under `scripts/`, `.github/`, and the repository configuration files
+(`.editorconfig`, `.gitattributes`, `.gitignore`, `.gitleaks.toml`,
+`.pre-commit-config.yaml`, `pyproject.toml`) is licensed under the MIT License.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in

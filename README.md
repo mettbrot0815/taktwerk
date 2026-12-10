@@ -47,7 +47,13 @@ It is not a prompt-collection. It is a method plus a checker:
   that never says `German vocals`, German section tags, `du`/`Sie` mixing,
   calques and years as digits.
   `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`;
-  `--verse-only` accepts a verse without a chorus.
+  `--verse-only` accepts a verse without a chorus; `--rap` forces the rap
+  profile; `--facts source.txt` traces every number to a source; `--json` is for
+  agents.
+- **Optional power tools** — `scripts/setup_tools.py --all` creates
+  `tools/.venv` with German IPA (`gruut`), take analysis (`librosa`) and
+  transcription (`faster-whisper`). The core needs no packages; the wizard never
+  touches the host Python, and system installers are printed, not run.
 - **Take judging** — a fixed listening order, one change per generation, and a
   take log, so a session ends with a keeper instead of forty maybes.
 - **Render packages** — a `jobs.json` schema, a runbook and a validator for
@@ -79,9 +85,11 @@ edit level, keeps what works, and shows the changes before replacing anything.
 
 ## Install
 
-Requirements: an Agent Skills-compatible agent. Python 3.12+ only if the
-validators should run; Windows is the only tested platform for the scripts. No
-network, API key or music account is used.
+Requirements: an Agent Skills-compatible agent. Python 3.12+ for the checkers;
+the core uses no network, API key or music account. Windows is the only tested
+platform for the scripts. Optional G2P and audio tools install into
+`tools/.venv` with `python scripts/setup_tools.py --all`; the core still runs
+without them.
 
 **One command** with the [Skills CLI](https://github.com/vercel-labs/skills):
 
@@ -154,10 +162,15 @@ Expected: no errors; a few warnings are normal and are judgement calls.
 taktwerk/
 ├── SKILL.md                 # the method, edit levels, the bar (loaded on use)
 ├── HANDOVER.md              # state, decisions, next moves
+├── BETA.md                  # tester session and report form
+├── BETA-README.md           # the package README
+├── THIRD-PARTY.md           # quoted works and the quotation policy
 ├── references/
 │   ├── craft.md             # voice, gates, structure, rhyme, prosody
 │   ├── anti-slop.md         # six tests, mechanisms, repair ladder
 │   ├── review.md            # L0-L3 review, diagnosis, worked diffs
+│   ├── rap.md               # bar, rhyme ladder, mode diagnosis, scene map
+│   ├── rap-examples.md      # four original annotated passages
 │   ├── genres.md            # style formula, vocabulary, 36 genre cards
 │   ├── suno.md              # models, modes, limits, sliders, tags, exclude
 │   ├── suno-workflows.md    # generate/fix loop, Voices, package validator
@@ -165,7 +178,17 @@ taktwerk/
 ├── scripts/
 │   ├── check_song.py        # stdlib validator, with --self-test
 │   ├── check_jobs.py        # jobs.json package validator, with --self-test
+│   ├── rhyme_lab.py         # candidate rhymes, optional IPA backend
+│   ├── flow_check.py        # BPM/bar grid and syllables per line
+│   ├── pronunciation_sheet.py # hard words for a take
+│   ├── setup_tools.py       # optional G2P/audio installer into tools/.venv
+│   ├── doctor.py            # what the host and the venv can run
+│   ├── package_beta.py      # reproducible tester zip
 │   └── validate_skill.py    # checks the skill folder against the spec
+├── tools/
+│   ├── g2p/README.md        # gruut, phonemizer/eSpeak, epitran
+│   ├── audio/README.md      # take check and transcription
+│   └── audio/take_check.py  # duration, tempo, beat grid, transcript
 ├── examples/
 │   ├── example-de.txt       # street punk
 │   ├── example-de-pop.txt   # Deutschpop
@@ -181,7 +204,9 @@ taktwerk/
   or Suno MCP (beta) creates from the same fields.
 - It does not promise that a tag will be obeyed. v6 controls are probabilistic.
 - It does not invent facts. Numbers in a lyric must trace to a source you gave
-  it; the validator counts them so a stat sheet does not slip through.
+  it; `--facts` flags a number that is not in that source.
+- It does not grade a verse out of ten. The tools report mechanics and
+  candidates; the ear and the native listener decide.
 - It does not overwrite your lyric silently. Edits are stated at level
   **L0–L3** (format only → new lyric) before anything changes.
 
@@ -204,11 +229,12 @@ the paste-back report. Forward it instead of explaining the setup.
 ## Evidence and honesty
 
 Model names, credit math, plans, sliders and editing features come from Suno's
-help centre, checked 2026-12-09. Tag behaviour, exclude strategy and slider
-starting points come from independent tests and are labelled in
-`references/sources.md`. Character limits are read off the live form, not
-published by Suno. Style-prompt length guidance comes from a public catalog of
-21k Suno tracks, not a controlled study — a starting range, not a law.
+help centre, checked 2026-12-09 and key rows rechecked 2026-12-10. Tag behaviour,
+exclude strategy and slider starting points come from independent tests and are
+labelled in `references/sources.md`. Character limits are reported from the live
+form by a third-party guide, not published by Suno. Style-prompt length guidance
+comes from a public catalog of 21k Suno tracks, not a controlled study — a
+starting range, not a law.
 
 Suno ships fast. If the UI disagrees with this skill, the UI wins; open an issue
 and the reference gets updated.

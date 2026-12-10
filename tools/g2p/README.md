@@ -1,0 +1,85 @@
+# German G2P for the rhyme lab
+
+`scripts/rhyme_lab.py` is orthographic by default. With `--g2p`, it uses IPA:
+the vowel group and coda come from a pronunciation model instead of spelling.
+
+```sh
+python scripts/rhyme_lab.py song.txt
+python scripts/rhyme_lab.py --g2p gruut song.txt
+```
+
+## Default: gruut
+
+`gruut` + `gruut-lang-de` is the recommended backend on Windows: pure Python, a
+German lexicon and G2P model, no system binary.
+
+```sh
+python scripts/setup_tools.py --g2p gruut
+# or, into the venv:
+tools/.venv/Scripts/python.exe -m pip install gruut gruut-lang-de
+tools/.venv/Scripts/python.exe scripts/rhyme_lab.py --g2p gruut song.txt
+```
+
+## Alternative: phonemizer + eSpeak NG
+
+**eSpeak NG is a system speech synthesizer**, not a Python package.
+`phonemizer` uses it as a G2P backend. It is only needed for this alternative;
+`gruut` does not use it.
+
+Windows:
+
+```sh
+winget install --id=eSpeak-NG.eSpeak-NG -e
+python scripts/setup_tools.py --g2p phonemizer
+```
+
+macOS:
+
+```sh
+brew install espeak-ng
+```
+
+Debian/Ubuntu: `sudo apt install espeak-ng`; Fedora: `sudo dnf install
+espeak-ng`; Arch: `sudo pacman -S espeak-ng`.
+
+The wizard prints the system command but does not run it: the MSI needs an
+interactive elevation prompt, and a silent install fails with exit 1602 when
+Windows cannot show it.
+
+### Portable eSpeak on Windows (no admin)
+
+```sh
+python scripts/setup_tools.py --g2p phonemizer --espeak-portable
+```
+
+This downloads the official eSpeak NG 1.52.0 MSI, verifies its SHA-256, and
+extracts it to `tools/espeak/` with `msiexec /a`; no installer and no elevation.
+`rhyme_lab.py` auto-detects `tools/espeak/eSpeak NG/libespeak-ng.dll` and sets
+both the library and the data path. The extracted `espeak-ng.exe` is not used and
+may exit with an access violation in this layout; the phonemizer DLL path is
+tested.
+
+## Alternative: epitran
+
+```sh
+python scripts/setup_tools.py --g2p epitran
+tools/.venv/Scripts/python.exe scripts/rhyme_lab.py --g2p epitran song.txt
+```
+
+Epitran's German model is `deu-Latn`; some languages need Flite, but the wizard
+installs the Python package only. If the model is missing, the script says so.
+
+## What it improves
+
+- Diphthongs and vowel quantity are read from IPA, not spelling.
+- Codas that differ (`t` against `b`) are visible without guessing.
+- `Miete`/`Liebe` and `Stadt`/`Staat` separate by length and coda.
+
+## What it does not do
+
+- It cannot hear stress, final devoicing or a vowel the performer collapses.
+- It does not decide whether a rhyme works; it groups candidates.
+- It does not replace the native ear. Read the line aloud.
+
+Sources: gruut README and `gruut-lang-de` on PyPI; phonemizer installation docs;
+epitran README. All optional and outside the core.

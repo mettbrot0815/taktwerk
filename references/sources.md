@@ -2,7 +2,8 @@
 
 What this skill claims, where it comes from, and how much to trust it. When you
 change a claim, change its row. Help-centre pages were checked on 2026-12-09;
-Suno ships fast, so recheck anything that decides a purchase.
+the v6 FAQ, plans, downloads, free credits and rights rows were rechecked on
+2026-12-10. Suno ships fast, so recheck anything that decides a purchase.
 
 Time-sensitive rows — models, plans, downloads, rights — carry the date checked
 and are rechecked when Suno changes a model, a plan or the terms. When two help
@@ -71,6 +72,14 @@ pages disagree, record both rather than choosing the convenient one.
 |---|---|---|
 | First AI-generated song in the German singles chart: Butterbro, `Verknallt in einen Talahon`, made with Udio, a 1960s/70s Schlager pastiche sung by the fictional La Chaya, #48 for two weeks in August 2024; criticised for racist stereotypes. Not used in the skill body; it corrects a claim once made in `HANDOVER.md` | ksta, https://ksta.de/kultur-medien/verknallt-in-einen-talahon-ki-song-schafft-es-in-die-charts-844641 ; Wikipedia, https://de.wikipedia.org/wiki/Butterbro ; detektor.fm, https://detektor.fm/musik/popfilter-wie-butterbro-es-mit-ki-und-rassistischen-klischees-in-die-charts-schafft | Reported, three sources agree |
 
+## Context — German rap history
+
+| Claim | Source | Confidence |
+|---|---|---|
+| German rap has been a subculture since the early 1980s; local scenes in Hamburg, Munich, Stuttgart, Heidelberg, Berlin, Düsseldorf, Cologne and the Ruhr; 1990s establishment, 2000s battle/gangsta, 2010s internet/charts, 2020s drill/melodic/pop crossover | Wikipedia, "Deutscher Hip-Hop", https://de.wikipedia.org/wiki/Deutscher_Hip-Hop ; Deutschlandfunk, "Geschichte des Deutsch-Rap", https://www.deutschlandfunk.de/geschichte-des-deutsch-rap-wie-die-kuechenschabe-nach-dem-100.html ; Goethe-Institut, "Rap spricht", https://goethe.de/ins/in/de/kul/lak/glc/-/23474982.html | Secondary overviews; dates for named records checked against their entries |
+| 1980 G.L.S. United "Rapper's Deutsch"; 1983 Die Toten Hosen "Hip Hop Bommi Bop"; 1989 Fresh Familee "Ahmet Gündüz"; 1992 Advanced Chemistry "Fremd im eigenen Land" and Die Fantastischen Vier "Die da!?!"; 2001 Aggro Berlin; 2003 Bushido *Vom Bordstein bis zur Skyline* | German Wikipedia, "Deutscher Hip-Hop", and the named artist/track entries | Dates checked 2026-12-10; secondary |
+| Women and the DACH scene named in the shelf (Cora E., Sabrina Setlur, Tic Tac Toe, Big Zis, Steff La Cheffe, Mieze Medusa, Badmómzjay, Shirin David, Haiyti, Paula Hartmann) are listening references, not a ranking | Named artist entries and scene overviews | Names only; no technique claimed |
+
 ## Data — public catalog analysis
 
 Dataset: `wren11ws/suno_trends` catalog, Hugging Face, snapshot dated
@@ -89,6 +98,18 @@ its `tags` / `derived_*` fields, whose extraction method is not documented.
 
 Caveat: this is engagement metadata, not a quality study. Do not present any of
 it as proof.
+
+## Tooling — optional
+
+| Claim | Source | Confidence |
+|---|---|---|
+| `gruut` + `gruut-lang-de` provide German IPA from a lexicon and a G2P model in pure Python; no eSpeak binary | gruut README, https://github.com/rhasspy/gruut ; gruut-lang-de, https://pypi.org/project/gruut-lang-de/ | Tested on Windows/Python 3.12, 2026-12-10 |
+| `phonemizer` uses eSpeak NG; the Windows install is the eSpeak NG `.msi` | phonemizer install docs, https://bootphon.github.io/phonemizer/install.html ; eSpeak NG releases, https://github.com/espeak-ng/espeak-ng/releases | Official docs |
+| eSpeak NG winget id `eSpeak-NG.eSpeak-NG`; ffmpeg id `Gyan.FFmpeg` | winget package metadata, used in the wizard | Package IDs checked 2026-12-10 |
+| Portable eSpeak: `msiexec /a` extracts the official MSI without admin; phonemizer needs both `set_library` and `set_data_path`; the extracted `espeak-ng.exe` is not used; the MSI hash is verified | eSpeak NG release 1.52.0; local test with phonemizer 3.6.0 | Tested on Windows, 2026-12-10 |
+| faster-whisper 1.2.1 passes `metadata_errors` to `av.open`; PyAV 19 removed it; pin `av>=18,<19` | SYSTRAN/faster-whisper issue #1589 and fix #1495, https://github.com/SYSTRAN/faster-whisper/issues/1589 | Tested: av 18.1.1 transcribes, av 19.0.2 fails |
+| librosa beat tracking is an estimate, not a tempo measurement | librosa docs; local 90 BPM click-track test | Tooling note; not a songwriting claim |
+| faster-whisper output is model text, not a native ear | faster-whisper README, https://github.com/SYSTRAN/faster-whisper | Tooling note |
 
 ## Craft — songwriting and language
 
@@ -112,6 +133,17 @@ it as proof.
   Stichworten*, pp. 111–114; Otto Paul / Ingeborg Glier, *Deutsche Metrik*.
 - German years in words, number spelling — Duden,
   https://www.duden.de/sprachwissen/sprachratgeber/Schreibung-von-Zahlen
+- Swiss orthography uses `ss` for `ß`; the Bundeskanzlei Rechtschreibleitfaden is
+  the official guide —
+  https://bk.admin.ch/dam/de/sd-web/GApRW2tzdhqZ/rechtschreibleitfaden-2017.pdf ;
+  Wikipedia, ß, https://de.wikipedia.org/wiki/ß . Official guide plus
+  encyclopaedia.
+- Austrian/Swiss vocabulary (`Jänner`, `Marille`, `Erdäpfel`, `Sackerl`, `Velo`)
+  — Duden entries for `Marille` and `Erdapfel`,
+  https://www.duden.de/rechtschreibung/Marille ;
+  https://www.duden.de/rechtschreibung/Erdapfel ; DACH vocabulary list,
+  https://lingoda.com/blog/de/deutsche-dialekte-hauptunterschiede-des-vokabulars .
+  Dictionary and language-school sources, not a corpus study.
 - Stress on strong beats, open vowels on long notes, breath — Vocaler `prosody-checker` skill, MIT, https://github.com/Vocaler-AI/music-skills
 - Rhyme by sound, multisyllabic and internal rhyme — Vocaler `rhyme-checker` skill, MIT, same repo
 - German AI slop patterns — iplaw.lol, https://www.iplaw.lol/ki-floskeln/ ; Korrektureule, https://www.korrektureule.de/ki-texte-erkennen/
@@ -197,9 +229,12 @@ it as proof.
 - Rap bar/flow/syllable ranges, the `-en` threshold, punchline distribution and
   the slang ranking in `rap.md` are **editorial judgement**, not measured scene
   standards. The file labels them; do not promote them to facts in `sources.md`.
-- Calibration tracks in `rap.md` are listening references named from current
-  release coverage (2025–2026). Their existence is not evidence that a named
-  technique occurs in them, and no timestamps are invented.
+- The listening shelf in `rap.md` §14 spans 1980–2025 and several lineages; it
+  is an orientation, not a canon. A track's existence is not evidence that a
+  named technique occurs in it, and no timestamps are invented. Individual dates
+  follow the named artist's Wikipedia entry or the release listing; the overview
+  follows the German Wikipedia "Deutscher Hip-Hop" article and Deutschlandfunk's
+  oral-history review.
 - Kollegah case study: two-, three-, four- and five-syllable end rhymes,
   doubletime and double-rhyme rapping, analysed as virtuosity — *Popular Music*
   (2019), https://cambridge.org/core/journals/popular-music/article/kollegah-the-boss-a-case-study-of-persona-types-of-capital-and-virtuosity-in-german-gangsta-rap/AB0B18BF98A43B9B60E55D8AE9819F0D .

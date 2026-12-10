@@ -4,6 +4,25 @@ Manual trigger and behaviour runs. Setup: `opencode run` in a fresh empty temp
 directory, no project instruction file, skill installed globally as a junction.
 One conversation per case, archived.
 
+## 2026-12-10 - OpenCode, DeepSeek V4.1 Flash (opencode-go)
+
+T12 full Deutschrap song (16er, Hook, 16er, Hook, Ende, boom-bap 90 BPM) on
+5.9.0:
+
+- Loaded: yes. Read `rap.md`, `genres.md`, `suno.md`, the 16er example and
+  parts of `check_song.py`.
+- Wrote 50 lines / 2,479 chars: Verse 1 16 bars, Hook 8, Verse 2 16, Hook 8,
+  End 2.
+- Ran `check_song.py`, `rhyme_lab.py`, `flow_check.py` and
+  `pronunciation_sheet.py`.
+- `check_song.py`: 0 errors, 1 number-density warning (five number tokens). The
+  answer explains that `vier vier eins sieben` is one badge number written out
+  for singing, and that `Drei Tassen` is a deliberate kitchen detail.
+- The second hook changes exactly one line (`Tasche` → `Spind`).
+- Note: the first T12 run tried `flow_check.py --bars 16` and hit a missing
+  option. `--bars` was added and the rerun used `--bpm 90` cleanly; the self-test
+  covers the new flag.
+
 ## 2026-12-09 - OpenCode, DeepSeek V4.1 Flash Free
 
 Run 1 covers 4.9.1-4.9.3; run 2 covers 4.9.4 after the fixes below. Same model
@@ -98,10 +117,10 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
   id `taktwerk`; the harness now accepts both. No re-run was needed, and the
   result stands.
 
-## Release bar
+## Quality bar
 
-- Every should-load case loads: yes, T1-T10 and B3 with the "for Suno" phrasing.
-- Every should-not-load case stays out: yes, N1-N7.
+- Every should-load case loads: T1–T12 and B3 with the "for Suno" phrasing.
+- Every should-not-load case stays out: N1–N7.
 - B3, B4 and B5 pass exactly: yes.
 - The validator runs whenever the output is a finished lyric: yes.
 - B13 confirms `anti-slop.md` is reachable and used: yes, on 4.11.0.
@@ -109,4 +128,5 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
 ## Pending
 
 - Render-based pronunciation and take quality: needs Suno credits and a native
-  German ear.
+  German ear. `tools/audio/take_check.py --transcribe` can supply a first
+  transcript, not a verdict.

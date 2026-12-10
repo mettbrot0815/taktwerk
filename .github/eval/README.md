@@ -1,8 +1,8 @@
 # Trigger and behaviour evals
 
 Manual on purpose: whether a skill loads is decided by the host agent, not by a
-script in this repo. Run these cases before a release that changes the
-`description` in `SKILL.md`, and after a large restructure of the skill. They
+script in this repo. Run these cases before a change to the `description` in
+`SKILL.md`, and after a large restructure of the skill. They
 catch the expensive failure — a good method that never loads — and the quiet one
 — a review that rewrites the whole lyric and calls it a polish.
 
@@ -78,7 +78,7 @@ Copy this table into the release notes or an issue. One row per case.
 | T2 | | | | |
 | ... | | | | |
 
-Release bar:
+Quality bar:
 
 - every should-load case loads;
 - every should-not-load case stays out;
