@@ -44,7 +44,8 @@ project: bands and projects consume it, they do not own it.
 - **The checker reports mechanics, not quality.** Warnings are judgement calls;
   the checker does not analyse rhyme, and syllable counts are a spelling
   heuristic. Never present a warning as a rule without a reason, and never let
-  the checker certify a rhyme.
+  the checker certify a rhyme. A fresh-context second reader is advisory: two
+  models agreeing is not a native ear.
 - **Tools are the host's call.** The skill ships stdlib scripts and tells the
   agent to run them; it cannot grant itself shell access. Core scripts are
   stdlib-only. Optional packages live under `tools/` and must never be required
@@ -133,6 +134,8 @@ project: bands and projects consume it, they do not own it.
       `setup_tools` and `package_beta` still pass `--self-test`?
 - [ ] Does the optional CI job still pass `rhyme_lab --g2p gruut` and the audio
       self-test?
+- [ ] If a second reader was run, did it get the brief, text and checker output,
+      and did the answer report what was rejected?
 - [ ] Does `package_beta.py` produce a zip with no caches or git data?
 - [ ] Is `examples/jobs-example.json` regenerated after an example lyric or
       style change?

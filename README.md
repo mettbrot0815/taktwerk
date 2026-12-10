@@ -34,6 +34,8 @@ not an API client: it produces text you paste into Suno.
 - **Rap as the lead wedge.** A mode-relative diagnosis (battle, storytelling,
   street, trap), a scene map instead of a canon, and four original annotated
   8-bar passages.
+- **A second reader.** If your agent supports subagents, a fresh context audits
+  the finished text before you spend credits; it diagnoses, never rewrites.
 - **Optional power tools.** German IPA for rhyme candidates, a BPM/bar grid, a
   pronunciation sheet, and a take check with an optional Whisper transcript.
 
@@ -48,12 +50,14 @@ npx skills add mettbrot0815/taktwerk --agent opencode --global
 Then ask your agent:
 
 ```text
-Write a German street-punk song about a night shift, 2 verses, chorus, bridge.
+Write a German rap song about clearing out my father's flat and finding something I can't keep: 16er, hook, 16er, hook, end, boom-bap at 90 BPM.
 ```
 
 The agent loads `SKILL.md`, drafts `TITLE / STYLE / EXCLUDE / lyrics`, saves the
 text to a file, and runs `scripts/check_song.py`. It fixes errors, names the
-warnings it accepted, and hands back paste-ready text.
+warnings it accepted, and hands back paste-ready text. If your agent supports
+subagents, it also runs a fresh-context second reader before handoff; the reader
+gives a verdict and line numbers, not a rewrite.
 
 You can also hand it your own words:
 
@@ -118,9 +122,9 @@ python scripts/check_song.py --self-test
 ```
 
 `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`;
-`--verse-only` accepts a verse without a chorus; `--rap` forces the rap profile
-for a bare draft; `--facts` flags a number that is not in your source file;
-`--json` is for agents.
+`--verse-only` accepts a bare verse without a chorus or package; `--rap` forces
+the rap profile for a bare draft; `--facts` flags a number that is not in your
+source file; `--json` is for agents.
 
 Syllable counts are approximate. The checker does not analyse rhyme; that is an
 ear task. For German it warns on transliterated umlauts, mixed German/English
@@ -160,12 +164,12 @@ See `tools/README.md`, `tools/g2p/README.md` and `tools/audio/README.md`.
 ```text
 taktwerk/
 ├── SKILL.md                 # the method, loaded on use
-├── references/              # craft, anti-slop, rap, review, genres, Suno, sources
+├── references/              # craft, anti-slop, rap, review, second reader, genres, Suno, sources
 ├── scripts/                 # checkers, rhyme_lab, flow_check,
 │                            # pronunciation_sheet, setup_tools, doctor,
 │                            # package_beta, validate_skill
 ├── tools/                   # optional G2P and audio
-├── examples/                # punk, Deutschpop, 16-bar rap, English folk, jobs
+├── examples/                # full rap, Deutschpop, 16-bar rap, English folk, jobs
 ├── BETA.md                  # 15-minute tester session and report form
 ├── HANDOVER.md              # maintainer state, decisions, next moves
 ├── CONTRIBUTING.md          # pull-request checks and rules
@@ -189,6 +193,10 @@ or launch date. Interfaces and checks may change.
   are marked in `THIRD-PARTY.md` and excluded from the CC BY grant.
 - **No Suno API client.** It writes text; you paste, your agent sends, or Suno
   MCP (beta) creates from the same fields.
+- **No moralising.** Hard language and profanity stay when the character and
+  genre carry them; the skill does not sand them off or add them as decoration.
+- **A second reader is advisory.** Two models agreeing is not a native ear, and
+  a clean checker is not a hit.
 
 ## Beta feedback
 

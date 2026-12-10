@@ -135,7 +135,7 @@ second line exists to close the one before it, the rhyme is writing the verse.
 
 **Do not call a rhyme perfect by habit.** `hat/gesagt` is imperfect (vowel
 quantity and coda), `nicht/Stift` shares a vowel but not the coda, and
-`Nachtschicht/nicht` depends on the compound's secondary stress. Say what the
+`Stammtisch/nicht` depends on the compound's secondary stress. Say what the
 rhyme sacrifices; do not upgrade a near rhyme to close a paragraph.
 
 ## 4. What actually rhymes
@@ -393,6 +393,8 @@ The general mechanisms are in `anti-slop.md`. These are the rap costumes.
 - **The `-en` wall.**
 - **English ad-libs** on a German verse flip the accent. If the song is bilingual
   by design, tag the sections.
+- **Profanity as costume.** A curse is a register marker, not a punchline. If
+  every line has one, it says nothing; use it where the character loses control.
 - **Borrowed geography.** Traps, blocks and corners with no German referent. Use
   the place this speaker is actually from.
 

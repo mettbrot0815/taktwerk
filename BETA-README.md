@@ -44,7 +44,7 @@ taktwerk/
 ├── INSTALL.txt
 ├── SKILL.md              # the method, loaded on use
 ├── BETA.md               # first session and report form
-├── references/           # craft, rap, rap-examples, anti-slop, review, genres, Suno, sources
+├── references/           # craft, rap, rap-examples, anti-slop, review, second reader, genres, Suno, sources
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
 │                         # setup_tools, doctor, validate_skill
 ├── tools/                # optional G2P and audio; install into tools/.venv

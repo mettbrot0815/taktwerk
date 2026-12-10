@@ -57,9 +57,10 @@ feels, one or two references (a song of yours, a playlist, an image), genre and
 tempo, and what must survive.
 
 ```
-A tired German street-punk song about a night shift, shouted male lead with gang
-backing, 168 BPM, raw live mix. Take the feel from my playlist "Terrace Songs".
-Keep the chorus words I pasted.
+A grim German rap song about clearing out my father's flat and finding something
+I can't keep, clear male rap vocal, 90 BPM boom-bap, dark sampled piano, dry
+punchy mix. Take the feel from my playlist "Terrace Songs". Keep the hook words
+I pasted.
 ```
 
 - Name which part of a reference to take: vocals, drums, mood, tempo.

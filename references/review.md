@@ -178,7 +178,7 @@ Rules:
 Never change without asking:
 
 - names, dates, places and facts the user supplied;
-- dialect, slang and deliberate misspellings that carry voice;
+- dialect, slang, profanity and deliberate misspellings that carry voice;
 - a hook or title the user is attached to;
 - lines marked off-limits;
 - the ending, if the user wrote it as a punchline.
@@ -233,6 +233,11 @@ break predictable rhymes, fix prosody, strip junk. L3 only if the user asks for
 it.
 
 ## 9. Hand back
+
+Before handoff, run a fresh-context second reader if the host supports one
+(`subagent-review.md`). It returns a verdict and line numbers, not a rewrite.
+If there is no subagent, work through the diagnosis order in §2 and the keep-
+list in §5 yourself, and say so.
 
 - Level and scope in one line.
 - The best line that survived.

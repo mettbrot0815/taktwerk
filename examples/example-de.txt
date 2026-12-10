@@ -1,41 +1,54 @@
-TITLE: Fünf nach vier
-STYLE: German vocals, Oi! street punk at 168 BPM, distorted power chords, driving punk drums, shouted male lead, gang vocals, raw live mix, tired and belligerent
-EXCLUDE: pop, autotune, ballad, clean vocals
+TITLE: Kaliber
+STYLE: German vocals, Deutschrap at 90 BPM, boom-bap drums, dark sampled piano, warm upright bass, clear male rap vocal, dry punchy mix, 1990s
+EXCLUDE: trap, drill, autotune, sung chorus
 
-[Intro: one guitar, room hum, no drums]
-[Verse 1: dry close vocal, bass only]
-Die Halle riecht nach Öl und kaltem Kaffee
-mein Schlüssel passt noch ins Schloss
-Auf dem Band läuft dieselbe Störung
-seit der Schicht davor
-[Pre-Chorus: kick enters, vocal climbs]
-Und der Meister sagt: gleich ist gleich
-und ich sag: für wen
-[Chorus: full band, gang vocals]
-Fünf nach vier, die Tore auf
-Fünf nach vier, wir gehen raus
-Fünf nach vier, kein Dank, kein Plan
-nur der Bus, der noch fährt
-[Verse 2: bass and light drums, vocal tired]
-Draußen zählt jemand Flaschen in Kisten
-ein Hund bellt die Rampe an
-Ich hab die Jacke falsch zugeknöpft
-und merke es erst am Tor
-[Pre-Chorus: kick enters, vocal climbs]
-Und der Meister sagt: bis morgen
-und ich sag: bis dann
-[Chorus: full band, gang vocals]
-Fünf nach vier, die Tore auf
-Fünf nach vier, wir gehen raus
-Fünf nach vier, kein Dank, kein Plan
-nur der Bus, der noch fährt
-[Bridge: guitar only, half spoken]
-Meine Hände sind noch warm vom Griff
-der Rest von mir ist es nicht
-[Final Chorus: full band, doubled vocal, everything in]
-Fünf nach vier, die Tore auf
-Fünf nach vier, wir gehen raus
-Fünf nach vier, kein Dank, kein Plan
-nur der Bus, der noch fährt
-und ich fahr mit
-[End: clean ending]
+[Verse 1]
+Im Schuhkarton, tief unten, zwischen Fotos und Papier
+Ein Lappen, alt und grau, und darunter liegt sie hier
+Neun Millimeter, geölt und kalt, ein Magazin daneben
+Mein Vater hat nie davon erzählt, kein Wort in seinem Leben
+Nur ein Zettel, verwischt, in seiner Schrift, mit einem Satz
+„Nicht laden, Kind“ – der Zettel liegt noch da, an seinem Platz
+Was mach ich damit? Ich ruf meine Schwester an, sie geht ran
+Sie sagt: „Zur Polizei, du Idiot, und zwar sofort“
+Ich sag: „Ich weiß nicht.“ Sie sagt: „Dann bring sie hin“
+„Die nehmen das Ding, und du bist es los, verstehst du?“
+Ich halt die Scheißwaffe in der Hand, sie ist schwer und voller Öl
+Ich leg sie auf den Küchentisch, neben die Rechnung, auf den Fleck
+Draußen fährt der erste Bus, die Heizung tickt im Flur
+Ich zähl die Patronen nicht, ich zähl die Jahre nur
+Ich pack sie in eine Tasche, zieh den Reißverschluss zu
+Die Tasche schlägt an mein Bein, und ich geh zur Tür
+
+[Hook: full band]
+Du hast „nicht laden“ geschrieben
+Ich hab sie trotzdem genommen
+Das Kaliber steht im Protokoll
+Und ich hab sie noch nicht abgegeben
+
+[Verse 2]
+Das Revier hat Linoleum, ein Empfang, eine Uhr
+Ich klingel, und ein Beamter öffnet mir die Tür
+Die Frau am Empfang fragt mich: „Waffe oder Fund?“
+Ich sag: „Ein Erbstück.“ Sie sagt: „Dann füllen Sie das aus“
+Sie schiebt ein Formular herüber, drei Seiten, eng bedruckt
+Ich schreib den Namen meines Vaters, und ich schreib ihn falsch
+Sie fragt: „Wann haben Sie sie gefunden?“ Ich sag: „Heute Nacht“
+Sie fragt: „War sie geladen?“ Ich sag: „Ich hab sie nicht angefasst“
+Sie legt die Waffe in die Kiste
+Sie schaut auf meine Hände, auf das Öl, und nickt nur
+Ich unterschreib, und meine Unterschrift sieht aus wie seine
+Sie legt den Stift hin und sagt nichts
+Draußen wartet ein Bus, und ich steig nicht ein
+Ich geh zu Fuß nach Haus, der Karton liegt noch im Flur
+Ich räum die Fotos ein, den Lappen, den Zettel, das Papier
+Und ich lass die Schublade offen
+
+[Hook: full band, last line changed]
+Du hast „nicht laden“ geschrieben
+Ich hab sie trotzdem genommen
+Das Kaliber steht im Protokoll
+Jetzt hab ich sie abgegeben
+
+[End]
+Ich geh.

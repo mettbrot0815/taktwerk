@@ -11,9 +11,10 @@ Usage:
   python check_song.py --self-test
 
 --lyrics-only reviews a pasted lyric without requiring TITLE, STYLE or EXCLUDE;
---verse-only accepts a verse without a chorus; --rap forces the rap profile for
-a bare draft; --facts checks that every number in the lyric appears in a source
-file; --json prints one JSON object per file. Missing sections become warnings
+--verse-only accepts a bare verse without a chorus or package; --rap forces the
+rap profile for a bare draft; --facts checks that every number in the lyric
+appears in a source file; --json prints one JSON object per file. Missing
+sections become warnings
 in both relaxed modes. Files are read as UTF-8, then Windows-1252 with a warning;
 UTF-16 is rejected.
 
@@ -400,7 +401,7 @@ def check(
         song["lyrics"],
     )
 
-    if not lyrics_only:
+    if not (lyrics_only or verse_only):
         if not title:
             errors.append("missing TITLE:")
         if not style:
@@ -752,8 +753,8 @@ def report(
 def self_test() -> int:
     good = (
         "TITLE: Test Song\n"
-        "STYLE: English vocals, street punk at 168 BPM, distorted power chords, "
-        "D-beat drums, shouted male lead, gang vocals, raw live mix\n"
+        "STYLE: English vocals, indie rock at 120 BPM, clean guitars, live drums, "
+        "shouted male lead, gang vocals, raw live mix, bright room, 1990s\n"
         "EXCLUDE: pop, autotune, ballad\n\n"
         "[Verse 1]\nThe door is open and the room is cold\n"
         "A chair still holds your coat\n\n"
@@ -999,6 +1000,12 @@ def self_test() -> int:
             encoding="utf-8",
         )
         errors, warnings = check(untagged, verse_only=True)
+        assert not errors, errors
+        assert any("no [Verse]" in w for w in warnings), warnings
+
+        bare_verse = Path(tmp) / "bare-verse.txt"
+        bare_verse.write_text("Eine Zeile ohne Paket\nNoch eine Zeile\n", encoding="utf-8")
+        errors, warnings = check(bare_verse, verse_only=True, rap_profile=True)
         assert not errors, errors
         assert any("no [Verse]" in w for w in warnings), warnings
 

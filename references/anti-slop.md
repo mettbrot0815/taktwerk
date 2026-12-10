@@ -273,6 +273,8 @@ a list of objects with no argument.
   line of a song may name the feeling; the first may not.
 - **Dialect and error are not slop.** A wrong word that belongs to the speaker
   beats a right word that belongs to no one.
+- **Profanity is not slop** when it belongs to the speaker and carries a cost.
+  It is slop when it replaces the image or arrives on every line.
 
 ### The average is not the target
 

@@ -87,6 +87,9 @@ Read the line out loud. If you stumble or wince, the singer will too.
 - Prefer contractions, fragments, plain words.
 - `I hate that I still know your door code` beats `My fractured soul ascends
   through sorrow`.
+- **Profanity is register, not decoration.** If the character would swear, let
+  them; if the line swears to sound tough, cut it. A euphemism in the mouth of
+  someone who would not use one is the bigger lie.
 - If a line only works on the page, rewrite it until it works in a mouth.
 
 ### Gate 3 — Hook

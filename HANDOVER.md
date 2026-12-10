@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.9.0, public beta
+- Version: 5.10.0, public beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -49,6 +49,9 @@ do not own it.
   checked with `--verse-only`.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
+- `references/subagent-review.md`: the fresh-context second reader — when to run
+  it, what to pass, the `SHIP / REVISE / REJECT` prompt, sycophancy guards and
+  what it cannot judge.
 - `references/genres.md`: style-prompt formula, descriptor vocabulary, 36 genre
   cards (including Deutschpop, Deutschrock, Partyschlager, Karneval, Hamburger
   Schule and Mittelalter-Rock), BPM map, exclude strategy, adaptation procedure.
@@ -105,9 +108,9 @@ do not own it.
 - `tools/.venv` is installed on this host (gruut, phonemizer, librosa,
   faster-whisper, `av==18.1.1`); `tools/espeak/` holds the portable eSpeak DLL.
   Both are gitignored and not part of the package.
-- `examples/`: a German street-punk song, a German Deutschpop song, a 16-bar
-  German rap verse (checked with `--verse-only`), an English indie-folk song, and
-  a validated `jobs-example.json` package. All pass.
+- `examples/`: a full German rap song (`Kaliber`), a German Deutschpop song, a
+  16-bar German rap verse (checked with `--verse-only`), an English indie-folk
+  song, and a validated `jobs-example.json` package. All pass.
 - `.github/eval/`: manual trigger and behaviour cases (12 should load, 7 should
   not, 13 behaviour checks) with a recording table. `RESULTS.md` records T1–T12
   and B1–B13 on 2026-12-09/10; T12 (full Deutschrap song) passes on 5.9.0.
@@ -158,8 +161,10 @@ tests in `optional-tools`. Secret scanning runs in pre-commit, not CI.
   `Takte`); English stays the working language for Suno's Style vocabulary.
 - **No content restrictions, but not no responsibility.** The skill writes the
   brief as asked when the request is permissible; it does not sanitise or refuse
-  a topic for taste. It follows applicable safety requirements independently of
-  Suno's moderation, which is a platform gate, not the only gate.
+  a topic for taste. Hard language and profanity stay when the character and
+  genre carry them; do not replace them with euphemism. It follows applicable
+  safety requirements independently of Suno's moderation, which is a platform
+  gate, not the only gate.
 - **Validator is a linter, not a judge.** Warnings are judgement calls; only
   hard limits and missing structure sections are errors.
 - **Anti-slop is a method, not a word list.** Banned words are examples in
@@ -217,6 +222,10 @@ tests in `optional-tools`. Secret scanning runs in pre-commit, not CI.
   tempo, beat count and the difference from the written grid, and can transcribe
   a take. Beat tracking is an estimate and the transcript is a model output; the
   ear still decides.
+- **The second reader is advisory.** A fresh-context subagent gets the brief,
+  the text and the checker output and returns `SHIP / REVISE / REJECT` with line
+  numbers. It may not rewrite. Two model passes can share blind spots; two models
+  agreeing is not a native ear.
 - **Lyrics policy: short quotes plus a private corpus.** Committed lyrics are
   original, user-owned, public domain or licensed. A reference may quote up to
   two bars of a third-party work for criticism with source and notice; those
@@ -325,6 +334,9 @@ conditions produce an anecdote, not a result.
   tested.
 - Slider starting points and genre reliability are reported practice, not a
   controlled test. Do not present them as Suno guarantees.
+- The second reader can share the writer's blind spots, especially on stress,
+  rhyme and pronunciation. It catches over-explanation and stock detail, not a
+  take. Do not present two models agreeing as proof.
 - Trigger evals are manual and model-dependent. We verify on the host installed
   here; other clients are testers' reports, not a quality gate. Record the agent
   and model with every result. A naked `format only` on a six-line draft is

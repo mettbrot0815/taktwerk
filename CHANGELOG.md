@@ -2,6 +2,29 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.10.0 - 2026-12-10
+
+A rap flagship revised with two fresh-context reads, a second-reader protocol
+for every finished text, and hard language kept where the character carries it.
+
+- **Flagship example is rap.** `examples/example-de.txt` is now the full German
+  rap song `Kaliber` (a 9mm inherited in a shoebox, handed in), not the old
+  night-shift fixture. Hook answers the father's note, objective by bar 7,
+  oil on the hands, misspelled name, one drawer line. `jobs-example.json` is
+  regenerated. The Deutschpop and English examples stay for range.
+- **Hard language.** `Kaliber` and the 16er use profanity where the character is
+  angry; `SKILL.md`, `craft.md`, `anti-slop.md` and `review.md` now say not to
+  sand it off or add it as decoration.
+- **Second reader.** `references/subagent-review.md` gives the fresh-context
+  subagent protocol for the final text: brief, text and checker output in;
+  `SHIP / REVISE / REJECT` and line numbers out; no rewrite, no score. Host-
+  agnostic, with a checklist fallback. Labelled practice, not a measured quality
+  gain.
+- **Checker:** `--verse-only` accepts a bare verse without `TITLE`/`STYLE`, not
+  just a verse without a chorus.
+- **Docs:** README quick-start asks for a human situation, not the example's gun;
+  `suno.md` uses the same invite; BETA asks for a second-reader report line.
+
 ## 5.9.0 - 2026-12-10
 
 The rap reference becomes a mode-relative diagnosis and a scene map; the
@@ -71,7 +94,7 @@ Consistency pass for the beta. P0 fixes and consistency, no new genre cards.
   multi-rhyme rung is a recommendation for technical rap; eight AABB couplets are
   allowed when the isometry is deliberate; battle, narrative and technical modes
   are separated before block rules apply.
-- **New rap example, `Zeugenzeile`,** replaces the rejected `Nachtschicht`:
+- **New rap example, `Zeugenzeile`,** replaces the rejected factory draft:
   objective by bar 4, the foreman as scene counterpart, a clear form layout
   (checker line vs witness line), the refusal's cost is bureaucratic rather than
   violent, and the exit no longer references an unestablished "diesmal".
@@ -308,7 +331,7 @@ German hits ourselves.
   hits (Nunes et al., 2015), so the target is *semantic* repetition, not the hook.
   The checker's "identical chorus" warning stays a craft rule, not a market claim.
 - **`examples/example-de-pop.txt`** (new): a Deutschpop song at 112 BPM, clean on
-  the checker, next to the street-punk example so the German mainstream has a
+  the checker, next to the flagship German example so the German mainstream has a
   reference. CI, `AGENTS.md`, `README.md` and the handover now check all three.
 - **`sources.md`**: new "Research — lyrics and popularity" table with four rows
   and confidence labels. No lyrics from any corpus are stored or shipped.
@@ -811,7 +834,7 @@ First private beta.
   `--self-test`.
 - `scripts/validate_skill.py`: validates the skill folder against the Agent
   Skills spec.
-- `examples/`: one German street-punk song, one English indie-folk song.
+- `examples/`: one German example, one English indie-folk song.
 - CI and a beta feedback issue template.
 - Repo hygiene: ruff (config in `pyproject.toml`), pre-commit (ruff, gitleaks,
   whitespace, YAML, line endings), `.gitattributes`, `.editorconfig`,
