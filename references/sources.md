@@ -50,6 +50,7 @@ pages disagree, record both rather than choosing the convenient one.
 | Weirdness and Style Influence use a 0–100 range; Variety is a five-stop control (0 Off, 1 Normal, 2 High, 3 Extra, 4 Max) | MusicPrompt, https://musicprompt.ai/guides/suno-variety-slider ; suno-cli, https://www.npmjs.com/package/@usedhonda/suno-cli ; v6 FAQ names only 0, https://help.suno.com/en/articles/13924481 | Medium-high; two independent sources, matches the form |
 | Platinum: 15,000 song credits, 120 downloads, visual credits, $120/month | https://suno.com/pricing ; price tracker, https://usagepricing.com/blueprint/activity/suno-2026-11-23-platinum-plan-launch | Medium-high |
 | Some API wrappers cap `negative_style` at 200 and reject it on free accounts | AI Music API limits, https://api.sunoapi.com/en/blog/suno-ai-prompt-character-limits | Medium (third-party, not Suno) |
+| Free-plan render: a job sending `negative_style`, sliders and forced vocal gender was rejected with `feature_not_on_plan`; the plain title/style/lyrics/model retry worked; two `v6-mini` takes cost 10 credits | Our test, 2026-12-10 | Observed; one Free account |
 | Negatives in Style are unreliable; move them to Exclude | 585-generation test reported by MusicPrompt / HookGenius | Medium |
 | Section headers with a direction are the main v6 lever | Session Sheet, https://sessionsheet.com/blog/suno-v6-meta-tags | Medium-high |
 | `[End]` prevents a fade or a bonus chorus | same | Medium |
@@ -216,6 +217,11 @@ it as proof.
   repair ladder) is our synthesis of the rows above. No study tests it; the
   evidence is that it names what the sources describe and produces a rewrite a
   German reader can check.
+- The hook rule in `craft.md` §2 and `rap.md` §9 (not a plot summary; end on an
+  image or a cost; spoken hooks are valid) is our practice. It comes from the
+  Kaliber render on 2026-12-10: a four-line summary hook was sung, and a spoken
+  cue plus the oil image read better to Suno's listening agent. No controlled
+  test; a native ear still decides.
 - The fresh-context second reader in `references/subagent-review.md` is our
   practice, not a measured quality gain. It catches anchoring, over-explanation
   and stock detail better than stress or pronunciation; two model passes can

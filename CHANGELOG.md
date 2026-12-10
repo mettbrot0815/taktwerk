@@ -2,6 +2,23 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.10.1 - 2026-12-10
+
+The Kaliber hook stops explaining the plot; the Deutschrap card gets a cold,
+sparse variant for grim narratives.
+
+- **Hook fix.** `examples/example-de.txt` now ends the hook on `Kaliber, Öl auf
+  meinen Händen` / `Sie liegt noch da`, and the final hook on `Sein Zettel bleibt
+  hier`; `abgegeben` and the report line are gone. `jobs-example.json`
+  regenerated.
+- **Hook rule.** `craft.md`, `rap.md` and `review.md` say a hook is not a plot
+  summary or a receipt; end on an image or a cost, and spoken hooks are valid.
+- **Dark Deutschrap variant.** `genres.md` adds a cold, sparse boom-bap recipe
+  for grim narratives; `suno.md` adds the `[Hook: spoken, full beat]` cue and the
+  Free-plan feature gate.
+- **Evidence.** `HANDOVER.md` records the 2026-12-10 Free render; `sources.md`
+  records the observed Free-plan refusal and labels the hook rule as practice.
+
 ## 5.10.0 - 2026-12-10
 
 A rap flagship revised with two fresh-context reads, a second-reader protocol

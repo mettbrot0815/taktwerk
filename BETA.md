@@ -94,6 +94,7 @@ What I expected instead:
 Asked before rewriting? yes/no
 Ran the checker? yes/no
 Second reader? yes/no
+Hook: lands on an image / only explains / sung chorus
 Render: pronunciation / timing / take quality
 One thing that would make me use it again:
 ```

@@ -99,6 +99,12 @@ it, the chorus is not done. A hook is short, repeatable, emotionally clear, easy
 to sing, and usually contains the title. If it is buried, cut the chorus down to
 that line and build the repeat around it.
 
+A hook is not a plot summary. If the last line only confirms a transaction —
+"I handed it in" — it is a receipt, not a hook; leave an image or a cost that
+stays. The strongest hook is often a line already in the song, not a new
+explanation. In rap, "sing" can mean "say it on the beat"; a spoken hook is
+valid.
+
 ## 3. Structure and the arc
 
 Each section does a different job. A song where every section means the same

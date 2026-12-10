@@ -1,5 +1,5 @@
 TITLE: Kaliber
-STYLE: German vocals, Deutschrap at 90 BPM, boom-bap drums, dark sampled piano, warm upright bass, clear male rap vocal, dry punchy mix, 1990s
+STYLE: German vocals, dark 1990s underground Deutschrap at 90 BPM, hard boom-bap drums, dusty clipped snare, eerie minor-key sampled piano, cold upright bass, sparse arrangement, close dry male rap vocal, spoken hook, claustrophobic mix
 EXCLUDE: trap, drill, autotune, sung chorus
 
 [Verse 1]
@@ -20,11 +20,11 @@ Ich zähl die Patronen nicht, ich zähl die Jahre nur
 Ich pack sie in eine Tasche, zieh den Reißverschluss zu
 Die Tasche schlägt an mein Bein, und ich geh zur Tür
 
-[Hook: full band]
+[Hook: spoken, full beat]
 Du hast „nicht laden“ geschrieben
 Ich hab sie trotzdem genommen
-Das Kaliber steht im Protokoll
-Und ich hab sie noch nicht abgegeben
+Kaliber, Öl auf meinen Händen
+Sie liegt noch da
 
 [Verse 2]
 Das Revier hat Linoleum, ein Empfang, eine Uhr
@@ -44,11 +44,11 @@ Ich geh zu Fuß nach Haus, der Karton liegt noch im Flur
 Ich räum die Fotos ein, den Lappen, den Zettel, das Papier
 Und ich lass die Schublade offen
 
-[Hook: full band, last line changed]
+[Hook: spoken, full beat, last line changed]
 Du hast „nicht laden“ geschrieben
 Ich hab sie trotzdem genommen
-Das Kaliber steht im Protokoll
-Jetzt hab ich sie abgegeben
+Kaliber, Öl auf meinen Händen
+Sein Zettel bleibt hier
 
 [End]
 Ich geh.

@@ -206,6 +206,10 @@ A card stays experimental until a render and a native ear confirm it.
 - Build multisyllabic and split rhymes, not only line ends: `Straßenbahn` /
   `Straßenrand`, `Hausaufgaben` / `aufgeben`, on the beat.
 - Exclude: `english accent, autotune, EDM, pop`
+- **Dark narrative variant:** `German vocals, dark 1990s underground Deutschrap at 90 BPM, hard boom-bap drums, dusty clipped snare, eerie minor-key sampled piano, cold upright bass, sparse arrangement, close dry male rap vocal, spoken hook, claustrophobic mix`
+  - Use it when the subject is grim. `warm`, `clear` and `punchy` pull the same
+    lyric toward pop.
+  - Exclude: `trap, drill, autotune, sung chorus`
 
 ### Piano ballad
 `piano ballad at 72 BPM, felt piano, soft string swell, intimate close-mic vocal, no drums until the last chorus, restrained production, aching`

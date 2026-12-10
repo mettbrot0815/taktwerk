@@ -24,8 +24,10 @@ listed with its confidence in `sources.md`.
   (10,000/month), Platinum (the largest allowance plus visual credits). Monthly
   allowances reset; unused downloads do not carry over.
 - **Feature gates:** Studio is Premier and up. Replace Section is Pro and up.
-  Voices is location-gated and not available to under-18 accounts. Some API
-  wrappers reject `negative_style` on free accounts. **(reported)**
+  Voices is location-gated and not available to under-18 accounts. Free accounts
+  can reject the advanced package (`negative_style`, sliders, forced vocal
+  gender) with `feature_not_on_plan`; retry plain (title, style, lyrics, model)
+  and treat the result as a sketch. **(reported; our Free render, 2026-12-10)**
 
 Pick the model before writing the prompt: v6 rewards precision, v6-wild wants a
 shorter prompt and supplies the surprise, v6-mini is for testing whether a lyric
@@ -196,6 +198,10 @@ Rules that keep cues working:
   only" — not "emotional", "epic", "catchy".
 - **Two to four cues, under ~12 words.** Long headers get ignored or sung.
 - **Do not fight the Style field.** A header cannot turn a drill beat into folk.
+- **A hook cue chooses the delivery.** `[Chorus: full band]` can invite a sung
+  chorus. If the hook must stay spoken or rapped, write
+  `[Hook: spoken, full beat]` or `[Hook: dry rap vocal]`, and put `sung chorus`
+  in Exclude. **(reported)**
 - **Repeat the cue you care about most** in the style prompt too. Two signals
   land; one is a suggestion.
 - **Plan the arc before the headers**, so the quietest and loudest sections exist.
@@ -226,6 +232,9 @@ Community-reported behaviour:
 - **Two to four concrete drifts**, in the model's vocabulary: `pop, autotune,
   ballad, clean vocals`.
 - **For an instrumental:** `instrumental` in Style, `vocals, singing` in Exclude.
+- **For a spoken or rapped hook:** `sung chorus` is the first exclusion. If the
+  plan rejects Exclude, the header and Style have to carry it, and the render is
+  a sketch.
 - **Do not list everything you dislike.** A short list steers; a long one
   dilutes.
 - Exclude is a steer, not a guarantee. If the same element keeps returning,

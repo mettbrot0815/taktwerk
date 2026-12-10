@@ -308,11 +308,19 @@ the addressee are not clear by bar 4, rewrite before expanding. A 16 that has no
 survived the read is not ready for a beat, and it is certainly not ready for
 credits. The 16 is the delivery format, not the first draft.
 
-**Hooks.** Two models: the title phrase repeated as a chant, or a separate
-melodic hook with its own identity. Rap hooks often favour rhythmic consonants
-and short phrases; Schlager hooks favour sustained open vowels. The hook's job is
-memorability, not title repetition, so do not force the title into every chorus.
-*(Convention)*
+**Hooks.** Two common models: the title phrase repeated as a chant, or a
+separate melodic hook with its own identity. A third, common in narrative rap,
+is a spoken hook built from a line already in the scene. Rap hooks often favour
+rhythmic consonants and short phrases; Schlager hooks favour sustained open
+vowels. The hook's job is memorability, not title repetition, so do not force the
+title into every chorus. *(Convention)*
+
+A four-line narrative quatrain usually reads as a summary, not a hook. If the
+last line settles a transaction, it is a receipt; end on an image or a cost that
+stays. Use the strongest line already in the song — a quoted warning, a piece of
+evidence — instead of a new explanation. For a spoken hook, say so in the header
+(`[Hook: spoken, full beat]`) and keep `sung chorus` in Exclude; `[Hook: full
+band]` can invite a melody. *(Practice)*
 
 ## 10. Written example, 8 bars
 
@@ -486,6 +494,11 @@ delivered all 16 without rushing; the other dropped lines 5–8 and rushed 9, 10
 12. Both were judged native German by Suno's listening agent. Bar adherence is
 take-dependent: judge two takes, and never promise that a 16-line verse survives
 intact. A native ear still has to confirm the result.
+
+**Full-song render, 2026-12-10, `v6-mini`, Free:** a four-line narrative hook
+under `[Hook: full band]` came back sung. With `[Hook: spoken, full beat]` and
+`spoken hook` in Style, the lead stayed dry but the hook was restrained. Treat
+Free as a sketch; `v6` plus Exclude is the test. The hook rule is in §9.
 
 To re-run when the model or prompt changes: 16 numbered bars, at least three long
 compounds, three short/long vowel contrasts, two English loanwords, one
