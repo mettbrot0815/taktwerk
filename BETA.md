@@ -59,10 +59,11 @@ never touches your system Python. On Windows use
 
 ## First session, 15 minutes
 
-1. **A 16er, if you listen to rap.** Ask for 16 bars at 90 BPM about a scene you
-   actually know — a room, an argument, one object you cannot throw away. Count
-   the lines, read it aloud, and note the first line that sounds like paper
-   rather than speech.
+1. **A 16er, if you listen to rap.** Ask for 16 bars at 90 BPM and do **not**
+   give it a scene. It should choose one, say which of the three no-idea moves
+   it used, and keep it concrete; if it asks you to supply the scene, that is the
+   bug. Count the lines, read it aloud, and note the first line that sounds like
+   paper rather than speech.
 2. **Your own text.** Paste four lines you wrote and say `prüf das` (or `check
    this`). It should diagnose and run the checker, not rewrite. If your agent
    supports subagents, it should also run a fresh-context second reader; the
