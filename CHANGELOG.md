@@ -2,6 +2,15 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.10.3 - 2026-12-11
+
+The beta's first session tests free ideation: no scene supplied.
+
+- **BETA first session.** Ask for a 16er without a scene; the skill must choose
+  one, name the no-idea move it used, and keep it concrete. Asking the tester to
+  supply the scene is the bug.
+- **Install prompt.** The tester prompt no longer carries a scene placeholder.
+
 ## 5.10.2 - 2026-12-10
 
 A high-skill axis table and a user-nominated German rap benchmark, without a
