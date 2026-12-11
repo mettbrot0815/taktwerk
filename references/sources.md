@@ -148,6 +148,32 @@ it as proof.
   https://www.duden.de/rechtschreibung/Erdapfel ; DACH vocabulary list,
   https://lingoda.com/blog/de/deutsche-dialekte-hauptunterschiede-des-vokabulars .
   Dictionary and language-school sources, not a corpus study.
+- German rap as performed poetry: flow is treated as an individual rhythmic
+  shaping of rhymed language, with rhyme positions, on/off-beat accents and
+  internal rhyme interacting with the musical grid — Johannes Gruber (2016),
+  `Performative Lyrik und lyrische Performance: Profilbildung im deutschen Rap`,
+  https://doi.org/10.1515/9783839436202 . The book applies a flow-analysis
+  method to more than 600 German rap tracks; it is descriptive research, not a
+  universal rulebook.
+- Flow as rhythmic shaping of rhymed language: on-beat and off-beat accents,
+  rhyme placement across different positions in the bar and links between
+  internal rhyme and rhythm — FU Berlin, `Rhythmicalizer: Flows`,
+  https://www.geisteswissenschaften.fu-berlin.de/v/rhythmicalizer/erlaeuterungen/flows/index.html
+  (summarises Kautny 2009 and Pfleiderer 2006).
+- Reduction of unstressed German `-en`: the ending may surface with schwa or a
+  syllabic nasal; reduction varies with phonetic context and speaking style —
+  Bernd Pompino-Marschall (1996), `Articulatory reduction in fluent speech: A
+  pilot study on syllabic [n] in spoken Standard German`,
+  https://doi.org/10.21248/zaspil.7.1996.747 ; Ralph Degen (2022), `Häufigkeit
+  der Elision des Schwa in der en-Endung im Deutschen`, Keio University,
+  https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/download.php/AA12043414-20220000-0047.pdf .
+- Lexical word stress and phrase-level pitch accent are distinct in German;
+  focus can place a pitch accent on a syllable without primary lexical stress
+  when information structure requires it — Féry et al. (2009), `The tonal
+  structure of German`,
+  https://www.sfb632.uni-potsdam.de/downloads/publications/A1_fery_2009.pdf ;
+  IMS Stuttgart, `Word stress in German`,
+  https://www2.ims.uni-stuttgart.de/EGG/pagel2.htm .
 - German rap performance as an interaction of text rhythm, spoken delivery
   and musical beat; flow varies alignment and non-alignment, and pauses,
   breathing and tempo changes are integrated into the musical structure —

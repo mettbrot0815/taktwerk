@@ -236,10 +236,12 @@ filler and slop, negations in Style, repeat shorthand and overlong section cues,
 stage directions sung inside parentheses, and reports title mentions, the
 repeated hook, chorus shape, the final-chorus delta and section order. It warns
 when no line repeats or the most repeated line sits outside the chorus. For
-German lyrics it warns on transliterated umlauts, mixed German/English lines, a
-German lyric whose STYLE never says `German vocals`, German section tags,
-`du`/`Sie` mixing, common calques and years written as digits. It does not
-analyse rhyme: syllable counts are approximate and rhyme is an ear task.
+German lyrics it warns on transliterated umlauts, lines leaning English
+according to a small stop-word heuristic, a German lyric whose STYLE never says
+`German vocals`, German section tags, `du`/`Sie` mixing, selected calques and
+years written as digits. It cannot reliably detect word-level code-switching.
+It does not analyse rhyme: syllable counts are approximate and rhyme is an ear
+task.
 `--lyrics-only` reviews a pasted draft without requiring `TITLE`, `STYLE` or
 `EXCLUDE`; `--verse-only` accepts a bare 16er or any verse without a chorus or
 package; `--rap` forces the rap profile for a bare draft; `--facts` checks whether detected number tokens appear in a source file; it

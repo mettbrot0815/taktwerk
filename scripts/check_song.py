@@ -738,8 +738,9 @@ def check(
         if en_lines >= 2 and en_lines * 5 >= de_lines + en_lines:
             if not re.search(r"\[[^\]]*\b(?:DE|EN)\b[^\]]*\]", lyrics):
                 warnings.append(
-                    f"{en_lines} English lines among {de_lines + en_lines}; "
-                    "mixed lines can flip the accent: tag sections or keep one language"
+                    f"{en_lines} lines lean English by stop-word count among "
+                    f"{de_lines + en_lines} classifiable lines; review any intentional "
+                    "code-switching manually (this is not language identification)"
                 )
         swiss = bool(
             style and re.search(r"\b(?:swiss|schweiz|schwyz|schweizerdeutsch)\b", style, re.I)

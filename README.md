@@ -129,9 +129,11 @@ appear in a source file (it does not verify meaning or truth); `--json` is for
 agents.
 
 Syllable counts are approximate. The checker does not analyse rhyme; use
-`rhyme_lab.py` for candidates and the ear for the verdict. For German it warns on transliterated umlauts, mixed German/English
-lines, a Style that never says `German vocals`, German section tags, `du`/`Sie`
-mixing, calques and years written as digits.
+`rhyme_lab.py` for candidates and the ear for the verdict. For German it warns
+on transliterated umlauts, lines leaning English by a small stop-word heuristic,
+a Style that never says `German vocals`, German section tags, `du`/`Sie`
+mixing, selected calques and years as digits. It cannot reliably detect
+word-level code-switching.
 
 Validate a render package with:
 
@@ -169,8 +171,8 @@ taktwerk/
 ├── SKILL.md                 # the method, loaded on use
 ├── references/              # craft, anti-slop, rap, review, second reader, genres, Suno, sources
 ├── scripts/                 # checkers, rhyme_lab, flow_check,
-│                            # pronunciation_sheet, setup_tools, doctor,
-│                            # package_beta, validate_skill
+│                            # check_rap_examples, pronunciation_sheet,
+│                            # setup_tools, doctor, package_beta, validate_skill
 ├── tools/                   # optional G2P and audio
 ├── examples/                # full rap, Deutschpop, 16-bar rap, English folk, jobs
 ├── BETA.md                  # 15-minute tester session and report form
