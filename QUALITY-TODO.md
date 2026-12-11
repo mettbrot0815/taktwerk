@@ -30,21 +30,22 @@ are actually recorded — not that the whole quality problem is solved.
 
 Second milestone: the four existing passages have been audited and demoted to
 provisional diagnostic drafts; their old annotations are withdrawn. Thirteen
-fixed craft-evaluation cases are now authored. Full block rewrites, curated positive/negative teaching pairs, native
-review and actual evaluation runs are still open.
+fixed craft-evaluation cases are now authored. The four complete block rewrites are now in the repository as editorial candidates. Native review, spoken performance, curated technique pairs and actual evaluation runs remain open.
 
 First implementation milestone is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`:
-quality review method and entry-point integration are in place. The example corpus is not yet certified or rewritten; continue with complete
-block repairs, native review and evaluation runs.
+quality review method and entry-point integration are in place. The example corpus is not yet certified or rewritten; continue with native review, spoken performance checks and repeated evaluation runs.
 
 - [x] Audit every bar in `references/rap-examples.md` for spoken German,
   meaning, rhyme, stress, register and mode fit; record findings in
   `references/rap-examples-audit.md`. This is an editorial audit, not native-speaker certification.
-- [ ] Replace or remove forced, unclear or generic lines; do not defend a weak
-  line merely because it illustrates a named technique.
-- [x] Mark all four current examples as provisional diagnostic drafts, withdraw
-  overconfident rhyme/quality annotations, and state that mechanical validation
-  is not a native-ear verdict.
+- [x] Replace all four weak teaching passages as complete 8-bar blocks in
+  `references/rap-examples.md`; retain the old line-level audit as historical
+  diagnosis. The new passages are editorial candidates, not certified examples.
+- [ ] Native German listener review and read-aloud/rap performance check for
+  each replacement; revise any line that fails either test.
+- [x] Mark the four old drafts as provisional diagnostics and withdraw their
+  overconfident annotations; replace them with complete editorial candidates.
+  Mechanical validation is not a native-ear verdict.
 - [x] Re-read the full German rap fixtures in `examples/`, including
   `Kaliber` and the 16-bar example; record findings in
   `references/rap-fixture-audit.md`. Keep storytelling benchmarks separate
@@ -117,10 +118,9 @@ the work.
 - [x] GitHub Actions `checks` job passed: Ruff lint/format, skill-folder
   validation, validator self-test, jobs-validator self-test, example-package
   validation, example validation and rap-example validation.
-- [ ] Latest PR workflow for head `3d462c4` is running: Ruff lint/format and
-  skill-folder plus validator self-tests have passed so far; jobs/example checks
-  are still in progress. Optional-tools dependency installation is also running.
-  Local execution of the full suite has not been performed.
+- [ ] Workflow run `48693348815` was created for the example-rewrite commit and
+  is still `in_progress` at the time of this update. No job-level result is yet
+  recorded for this run. Local execution of the full suite has not been performed.
 
 ## Separate follow-up — Suno performance (not part of this pass)
 
