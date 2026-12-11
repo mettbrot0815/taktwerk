@@ -34,7 +34,7 @@ If one fails, the line is paper, not rap.
 
 ### The first four bars
 
-By bar 4, establish two different things:
+For battle and goal-driven verses, aim to establish two different things by bar 4:
 
 - **Objective** — what the speaker wants: get paid, get out, get even, keep the
   job, hide the mistake. One, not four.
