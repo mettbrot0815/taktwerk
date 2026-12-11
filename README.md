@@ -177,6 +177,7 @@ taktwerk/
 ├── examples/                # render fixtures, teaching drafts, review-status README
 ├── BETA.md                  # 15-minute tester session and report form
 ├── HANDOVER.md              # maintainer state, decisions, next moves
+├── QUALITY-TODO.md          # active German rap quality audit roadmap
 ├── CONTRIBUTING.md          # pull-request checks and rules
 ├── CHANGELOG.md
 ├── THIRD-PARTY.md
@@ -189,7 +190,9 @@ Taktwerk is in beta. The repository is public; there is no separate beta build
 or launch date. Interfaces and checks may change.
 
 - **The checker reports mechanics, not quality.** Warnings are judgement calls.
-  It cannot hear stress, rhyme or whether a line sounds native.
+  It cannot hear stress, rhyme or whether a line sounds native. The German rap
+  examples are editorial candidates until native-speaker and performance checks
+  are recorded.
 - **Suno controls are probabilistic.** A tag is a request, not a guarantee.
 - **No facts are invented.** Number claims must trace to a source you gave it.
   `--facts` checks whether detected number tokens occur in that source; it does
