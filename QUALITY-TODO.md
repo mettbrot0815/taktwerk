@@ -17,8 +17,8 @@ are actually recorded — not that the whole quality problem is solved.
   judging the quality of its own German rap output.
 - [x] Separate lyric-writing quality work from the later Suno/render audit.
 - [x] Review the four published 8-bar rap examples; identified several lines
-  that are not strong enough to teach as clean German phrasing. Full bar-by-bar
-  replacement/review remains open under P0.
+  that were not strong enough to teach as clean German phrasing. Complete
+  replacement candidates are now written under P0; human review remains open.
 - [x] Add `references/german-rap-quality.md` with a German mouth test, rap-specific
   review order, rhyme/flow diagnostics, mode-specific questions and honest
   performance-status labels.
@@ -29,7 +29,7 @@ are actually recorded — not that the whole quality problem is solved.
 ## P0 — Make the examples trustworthy
 
 Second milestone: the four existing passages have been audited and demoted to
-provisional diagnostic drafts; their old annotations are withdrawn. Thirteen
+provisional diagnostic drafts; their old annotations are withdrawn. Fourteen
 fixed craft-evaluation cases are now authored. The four complete block rewrites are now in the repository as editorial candidates. Native review, spoken performance, curated technique pairs and actual evaluation runs remain open.
 
 First implementation milestone is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`:
