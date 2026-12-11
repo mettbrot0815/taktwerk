@@ -23,7 +23,7 @@ are actually recorded — not that the whole quality problem is solved.
   review order, rhyme/flow diagnostics, mode-specific questions and honest
   performance-status labels.
 - [x] Wire the new reference into the rap entry path and update version metadata
-  to 5.11.0, changelog, README and handover.
+  to 5.11.7, changelog, README and handover.
 - [x] Keep Suno render tests explicitly separate from this lyric-quality pass.
 
 ## P0 — Make the examples trustworthy
@@ -33,7 +33,7 @@ complete editorial candidates. Fourteen fixed craft-evaluation cases and a run
 ledger are authored. Native review, spoken performance and actual evaluation
 runs remain open.
 
-Implementation is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`. Four full-block replacement candidates are written but not certified; their annotations were re-audited and corrected. Continue with native review, spoken performance checks and repeated evaluation runs.
+Implementation is consolidated in draft PR [#6](https://github.com/mettbrot0815/taktwerk/pull/6) on `integrate/5.11-unified`. The former parallel PRs #4 and #5 are closed. Four full-block replacement candidates are written but not certified; their annotations were re-audited and corrected. Continue with native review, spoken performance checks and repeated evaluation runs.
 
 - [x] Audit every bar in `references/rap-examples.md` for spoken German,
   meaning, rhyme, stress, register and mode fit; record findings in
@@ -116,7 +116,7 @@ the work.
   without making the brief or drafting workflow bureaucratic.
 - [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
-- [x] Update version metadata to 5.11.6 for the technical boom-bap example and stricter W02 criteria.
+- [x] Update version metadata to 5.11.7 after correcting the technical boom-bap stress/rhyme analysis and aligning W02.
 - [ ] Run the full repository verification and all example validators; record
   which checks are mechanical and which are human.
 - [ ] Review the final diff for scope creep and unsupported claims.
