@@ -310,8 +310,8 @@ runs in pre-commit, not CI.
 
 ## Next moves
 
-The release-readiness sequence is maintained in `RELEASE-READINESS.md` and
-`QUALITY-TODO.md`. Priority order:
+The release-readiness sequence is maintained in `QUALITY-TODO.md`, with the
+matched comparison protocol in `.github/eval/BLIND-TEST.md`. Priority order:
 
 1. Keep the QUICK writing path lean; do not add evaluation overhead to ordinary
    writing.
