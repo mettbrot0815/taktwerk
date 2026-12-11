@@ -233,9 +233,11 @@ bar budget are in `rap.md`.
   `oo`) and hard final consonants are hard to hold.
 - Fast notes punish consonant clusters (`strengths`, `sixths`) and phrases with
   no place to breathe. Leave breath room at line ends.
-- Lines that share a melody must match in rhythm and stay within about two
-  syllables of each other. Equal counts can still stress differently — check
-  where the stress falls, not just the count.
+- Lines that share a melody usually need a compatible phrase shape and a
+  similar syllable load. A difference of one or two syllables is a useful first
+  diagnostic, not a limit: pickups, melisma, syncopation and subdivisions can
+  carry wider differences. Equal counts can still stress differently — listen
+  for where the phrase's prominence falls, not just the count.
 - **Meaning vs shape:** stable sections (even lines, closed rhymes, resolving
   chords) read as certainty; unstable ones (ragged lines, open rhymes) read as
   doubt. Contradiction is a tool, not an accident.
@@ -492,4 +494,4 @@ the user asks for L3.
 | Sung awkwardly | stress on weak beat, closed vowel on long note | move the word or the beat |
 | Too long | lines that explain | cut the explanation, keep the image |
 | Rap sounds crammed | more syllables than the bar holds | cut to one line per bar, keep the punchline on the last bar |
-| Stress lands wrong | Tonbeugung, or a pickup carrying the stress | move the word to beat 1, or rewrite the line |
+| Stress feels forced | lexical stress is obscured, or a displacement sounds accidental | check the spoken phrase and the take; try a different subdivision, pickup or bar allocation before rewriting — do not move every stress to beat 1 |

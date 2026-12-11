@@ -58,7 +58,10 @@ taktwerk/
 
 - No API calls. It writes text; you paste it into Suno.
 - It does not promise that a tag will be obeyed.
-- Syllable counts are approximate, and it does not analyse rhyme.
+- Syllable counts are approximate. `check_song.py` does not analyse rhyme;
+  `rhyme_lab.py` finds spelling- or IPA-based candidates but cannot judge a
+  performed rhyme. `flow_check.py` estimates density against editorial
+  syllables/second presets; it cannot hear pocket, syncopation or breath.
 - Bar adherence in a German rap render is take-dependent; one of two baseline
   takes dropped lines.
 
@@ -68,6 +71,10 @@ taktwerk/
 python scripts/validate_skill.py .
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
+python scripts/rhyme_lab.py --self-test
+python scripts/flow_check.py --self-test
+python scripts/check_rap_examples.py
+python scripts/check_rap_examples.py --self-test
 python scripts/setup_tools.py --self-test
 python tools/audio/take_check.py --self-test
 ```

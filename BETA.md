@@ -111,9 +111,17 @@ Tell us if the skill pretends otherwise.
 
 - **Syllable counts are approximate.** It understands diphthongs and hiatus but
   cannot know every pronunciation.
-- **It does not analyse rhyme.** `rhyme_lab.py` groups candidates by written
-  vowel and quantity, or by IPA with `--g2p gruut`; it still cannot hear stress,
-  final devoicing, or whether a near rhyme works. That is an ear task.
+- **The main checker does not analyse or score rhyme.** `rhyme_lab.py` finds
+  candidates: orthographic mode uses spelling; `--g2p gruut` or
+  `--g2p phonemizer` uses IPA and anchors at a marked stress nucleus when the
+  backend supplies one. An unmarked stress is reported as unknown. It can
+  inspect a pronunciation model's stress marks, but cannot hear how a rapper
+  performs the word, final devoicing, accent, cadence or whether the rhyme
+  works in context. A native ear still decides.
+- **The flow checker is not a flow judge.** `flow_check.py` estimates
+  syllables/second against editable rap-pocket presets or a custom target. The
+  presets are editorial starting points, not genre standards; the tool cannot
+  hear syncopation, subdivisions, breath or delivery.
 - **Bar adherence is take-dependent.** First baseline, two takes: one held all 16
   lines, one dropped four and rushed three. Judge two takes.
 - **The take check is an estimate.** Tempo and beat tracking can double or halve;

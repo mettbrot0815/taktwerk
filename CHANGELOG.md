@@ -20,9 +20,9 @@ register, platform rules and teaching examples are corrected.
   `--facts` checks token presence, not semantic truth.
 - **Craft and examples.** Separates lexical stress, sentence focus and beat
   placement without a false two-of-three rule; grounds rap-flow guidance in
-  German performance research; rewrites the four annotated rap passages and
-  validates them as executable fixtures; corrects the Kaliber continuity issue,
-  standard spelling and rhyme annotations.
+  German performance research; removes rigid pickup/downbeat advice; rewrites
+  the four annotated rap passages and validates them as executable fixtures;
+  corrects the Kaliber continuity issue, standard spelling and rhyme notes.
 - **Suno evidence.** Rechecks the live pricing page and restores the current
   three paid tiers (including Platinum), seven lifetime Free trial downloads
   and monthly download allowances; records conflicting help-page dates and
