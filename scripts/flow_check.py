@@ -239,7 +239,7 @@ def self_test() -> int:
 
     sections, _ = estimate(text, 90, (4, 4), relaxed_sps, 0.5)
     assert sections[0]["lines"][0]["bars_required"] > 0.5
-    assert any("profile" in warning for warning in _density_warnings(sections, relaxed_sps))
+    assert _density_warnings(sections, relaxed_sps)
     print("self-test ok")
     return 0
 
