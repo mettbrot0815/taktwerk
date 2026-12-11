@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.11.7, public beta
+- Version: 5.11.8, public beta
 - Git state: `main` at `9fbf0f8` (`Taktwerk 5.11.7: unified German rap quality
   and tooling`, PR #6 merged 2026-12-11). `main` is the tested release line;
   feature work goes through a branch and a pull request.
