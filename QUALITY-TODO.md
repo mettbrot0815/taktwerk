@@ -28,16 +28,23 @@ are actually recorded — not that the whole quality problem is solved.
 
 ## P0 — Make the examples trustworthy
 
+Second milestone: the four existing passages have been audited and demoted to
+provisional diagnostic drafts; their old annotations are withdrawn. Twelve
+fixed craft-evaluation cases are now authored. Full block rewrites, native
+review and actual evaluation runs are still open.
+
 First implementation milestone is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`:
 quality review method and entry-point integration are in place. The example
 corpus is not yet certified or repaired; continue with the bar-by-bar audit.
 
-- [ ] Audit every bar in `references/rap-examples.md` for spoken German,
-  meaning, rhyme, stress, register and mode fit.
+- [x] Audit every bar in `references/rap-examples.md` for spoken German,
+  meaning, rhyme, stress, register and mode fit; record findings in
+  `references/rap-examples-audit.md`. This is an editorial audit, not native-speaker certification.
 - [ ] Replace or remove forced, unclear or generic lines; do not defend a weak
   line merely because it illustrates a named technique.
-- [ ] Mark which examples are illustrative, which are validated, and what
-  validation actually means. A script pass is not a native-ear verdict.
+- [x] Mark all four current examples as provisional diagnostic drafts, withdraw
+  overconfident rhyme/quality annotations, and state that mechanical validation
+  is not a native-ear verdict.
 - [ ] Re-read the full German rap fixtures in `examples/`, including
   `Kaliber` and the 16-bar example. Keep the storytelling benchmark separate
   from technical-rhyme benchmarks.
@@ -72,10 +79,10 @@ serves — without pretending a syllable count proves flow.
 
 ## P1 — Evaluation, not just linting
 
-- [ ] Design at least ten fixed German rap evaluation tasks across the four
-  modes, technical boom-bap, regional/register constraints, continuation and
-  review of intentionally difficult drafts.
-- [ ] Include positive cases and adversarial negatives: natural repetition,
+- [x] Design twelve fixed German rap evaluation tasks across the four modes,
+  technical boom-bap, regional/register constraints, continuation and review
+  of intentionally difficult drafts in `.github/eval/GERMAN-RAP-QUALITY.md`.
+- [x] Include positive cases and adversarial negatives: natural repetition,
   abstract hooks, deliberate symmetry, valid dialect, forced syntax, fake slang,
   rhyme-first inversions and generic stock imagery.
 - [ ] Record model/agent, prompt, output, reviewer notes and regressions. Run
@@ -92,9 +99,9 @@ the work.
 
 ## P2 — Integrate and release carefully
 
-- [ ] Update `SKILL.md` so German rap requests load the refined review method
+- [x] Update `SKILL.md` so German rap requests load the refined review method
   without making the brief or drafting workflow bureaucratic.
-- [ ] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
+- [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
 - [ ] Update version metadata when skill/reference/example behaviour changes.
 - [ ] Run the full repository verification and all example validators; record
