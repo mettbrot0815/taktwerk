@@ -9,7 +9,8 @@ project: bands and projects consume it, they do not own it.
 - `references/` — loaded on demand; one question per file.
 - `scripts/` — core tools; stdlib only, so the skill installs with zero setup.
 - `tools/` — optional extras (G2P, audio); may need packages, never required.
-- `examples/` — validated fixtures, not documentation.
+- `examples/` — regression fixtures and teaching drafts; see `examples/README.md`
+  for their purpose and review status.
 - `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`.
 - `BETA.md` — tester install, first session and report form.
 - `THIRD-PARTY.md` — quoted works and the quotation policy.

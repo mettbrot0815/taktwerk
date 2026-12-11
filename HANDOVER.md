@@ -119,9 +119,10 @@ do not own it.
 - `examples/`: a full German rap song (`Kaliber`), a German Deutschpop song, a
   16-bar German rap verse (checked with `--verse-only`), an English indie-folk
   song, four annotated 8-bar rap teaching passages, and a validated
-  `jobs-example.json` package. Automated structure checks pass; the German rap
-  passages are not gold-standard examples until native rappers review their
-  idiom, rhyme and performance.
+  `jobs-example.json` package. See `examples/README.md` for fixture roles and
+  review status. Automated structure checks pass; the German rap passages are
+  not gold-standard examples until native rappers review their idiom, rhyme
+  and performance.
 - `.github/eval/`: manual trigger/behaviour cases, a blind text/audio comparison
   protocol and a recording table. `RESULTS.md` contains historical trigger runs
   plus a 2026-12-11 user-reported positive Free-plan listening note; there are

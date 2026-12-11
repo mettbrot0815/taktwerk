@@ -174,7 +174,7 @@ taktwerk/
 │                            # check_rap_examples, pronunciation_sheet,
 │                            # setup_tools, doctor, package_beta, validate_skill
 ├── tools/                   # optional G2P and audio
-├── examples/                # full rap, Deutschpop, 16-bar rap, English folk, jobs
+├── examples/                # render fixtures, teaching drafts, review-status README
 ├── BETA.md                  # 15-minute tester session and report form
 ├── HANDOVER.md              # maintainer state, decisions, next moves
 ├── CONTRIBUTING.md          # pull-request checks and rules
