@@ -200,6 +200,7 @@ taktwerk/
 ├── BETA.md                  # 15-minute tester session and report form
 ├── HANDOVER.md              # maintainer state, decisions, next moves
 ├── QUALITY-TODO.md          # active German rap quality audit roadmap
+├── RELEASE.md               # reusable release checklist and evidence classes
 ├── CONTRIBUTING.md          # pull-request checks and rules
 ├── CHANGELOG.md
 ├── THIRD-PARTY.md
