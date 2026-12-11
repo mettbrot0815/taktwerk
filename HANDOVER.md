@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.11.1, public beta
+- Version: 5.11.2, public beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -49,6 +49,7 @@ do not own it.
 - `references/rap-examples.md`: four provisional 8-bar diagnostic drafts. Old rhyme and quality annotations have been withdrawn; they are not gold standards.
 - `references/rap-examples-audit.md`: line-level findings for all four drafts; full block rewrites and native review remain open.
 - `references/rap-fixture-audit.md`: editorial audit of `Kaliber` and `Zeugenzeile`; both are storytelling benchmark candidates, not technical rhyme showcases.
+- `references/rap-technique-examples.md`: provisional positive craft examples for internal sound, rhyme tails, end-rhyme chains, stress and density contrast; no native/performance certification.
 - `.github/eval/GERMAN-RAP-QUALITY.md`: thirteen fixed German-rap craft writing/review cases; not yet run as a measured evaluation.
 - `QUALITY-TODO.md`: active German-rap quality audit; example rewrites and measured evaluation runs remain open; the new fixed cases are in `.github/eval/GERMAN-RAP-QUALITY.md`. Suno render testing is a separate follow-up.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
