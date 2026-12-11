@@ -2,6 +2,21 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.11.0 - 2026-12-11
+
+A dedicated German-rap quality method separates natural language and craft
+judgement from mechanical checks and later Suno performance tests.
+
+- **New reference:** `references/german-rap-quality.md` adds a German mouth
+  test, a rap-specific review order, sound-based rhyme diagnostics, flow and
+  breath questions, mode-relative quality questions, and a review hand-back.
+- **Honest verdicts:** the method distinguishes language errors, unnatural
+  phrasing and deliberate artistic departures; written flow is not labelled
+  performance-verified without an actual spoken or rapped test.
+- **Scope:** this is the first quality-method pass, not a native-speaker
+  certification of the existing examples. `QUALITY-TODO.md` tracks the
+  remaining example and evaluation work.
+
 ## 5.10.4 - 2026-12-11
 
 The first session tests the brief wizard, not a preset scene.
