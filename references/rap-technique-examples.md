@@ -25,8 +25,8 @@ Du tippst alles neu ein und schaust nicht mehr hoch
 
 **What the technique is doing**
 
-- `Spalte / halte` is an internal sound echo, not a perfect multi. It
-  shares the stressed `-alt-` vowel/consonant body while the onset differs.
+- `Spalte / halte` is a two-syllable internal rhyme: from the stressed vowel,
+  both carry `/altə/`. The onset differs, but the stressed rhyme tail matches.
   The phrase remains a normal German construction.
 - `Offene Posten / doppelte Kosten` is accounting-related phrase parallelism,
   not a rhyme: `Posten` has a short open /ɔ/, while `Kosten` has a long /oː/.
@@ -102,7 +102,7 @@ Do not mistake visual spacing for actual syncopation.
 
 | Draft choice | What it demonstrates | What it does not prove |
 |---|---|---|
-| `Spalte / halte` | Internal sound echo | A full multi or a strong punchline |
+| `Spalte / halte` | Two-syllable internal rhyme tail `/altə/` | A multi chain across whole phrases or a strong punchline |
 | `offene Posten / doppelte Kosten` | Semantic parallelism | A rhyme: the stressed vowels differ in quality and quantity |
 | `kalkuliert / notiert / halbiert` | A clear end-rhyme chain | Technical complexity |
 | Repeated `Summe` | Deliberate repetition | That repetition always works |
