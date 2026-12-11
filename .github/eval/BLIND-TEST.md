@@ -57,7 +57,7 @@ project's evaluation design, not an industry standard.
 | Criterion | Weight | 1 — fails | 3 — usable | 5 — exceptional |
 |---|---:|---|---|---|
 | Natural German and register | 25% | Calques, wrong case/idiom, borrowed voice | Mostly idiomatic; a few stiff or regionally odd lines | Sounds like a believable speaker in the chosen region and register |
-| Spoken prosody / rap flow | 25% | Frequent stress collisions, breathless or unsayable lines | Can be performed after local edits; some predictable phrasing | Natural speech rhythm, controlled pocket changes, clear stress and breath |
+| Speakability / lexical stress | 25% | Frequent stress collisions, breathless or unsayable lines | Mostly speakable; some stress-sensitive phrases need edits | Natural spoken phrasing, plausible lexical stress and manageable breath groups; no claim about beat placement |
 | Originality and specificity | 20% | Generic claims and interchangeable images | Some memorable, grounded details | Details belong to this character and move the scene or argument |
 | Rhyme craft | 15% | Forced, false or meaning-led-by-rhyme | Coherent scheme with some weak or predictable matches | Multis/internal/split rhymes support meaning and land on audible stresses |
 | Structure and payoff | 10% | No progression or earned ending | Clear shape, uneven development | Objective, turn and payoff feel inevitable but not predictable |
@@ -70,7 +70,10 @@ lose, not gain, points.
 
 Calculate the weighted mean for each text and the paired difference by
 criterion. Also record forced preference (A / B / tie) and the two strongest
-and weakest lines, without storing full lyrics in the public repository.
+and weakest lines, without storing full lyrics in the public repository. Label
+this a text-only score. Rap pocket, timing, syncopation and beat fit belong only
+to the optional rendered-audio comparison or a separately documented live
+performance test.
 
 ## 5. Optional rendered-audio comparison
 
