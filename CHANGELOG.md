@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.11.7 - 2026-12-11
+
+Corrects the technical boom-bap teaching example: the `-gerechnet` suffix echo is no longer mislabelled as a rhyme because the prefixes carry lexical stress. Adds a genuine `Kunden/Stunden` two-syllable internal rhyme and a `Bericht/Gesicht` end rhyme, and aligns W02 with stress-aware rhyme evidence.
+
 ## 5.11.6 - 2026-12-11
 
 Adds a technical German boom-bap teaching candidate with two explicitly audited sound devices, a lexical-stress sketch and an adversarial rhyme-first contrast. Strengthens W02 to require accurate phonetic spans rather than inflated multi labels. Native review and performance remain pending.
