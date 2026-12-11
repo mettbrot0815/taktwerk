@@ -12,10 +12,11 @@ Usage:
 
 --lyrics-only reviews a pasted lyric without requiring TITLE, STYLE or EXCLUDE;
 --verse-only accepts a bare verse without a chorus or package; --rap forces the
-rap profile for a bare draft; --facts checks that every number in the lyric
-appears in a source file; --json prints one JSON object per file. Missing
-sections become warnings
-in both relaxed modes. Files are read as UTF-8, then Windows-1252 with a warning;
+rap profile for a bare draft; --facts checks whether each detected number token appears somewhere in a
+provided source file. It is a token cross-check, not semantic or factual
+verification: it cannot check what the number refers to or whether the claim is
+true. --json prints one object per file. Missing sections become warnings in
+both relaxed modes. Files are read as UTF-8, then Windows-1252 with a warning;
 UTF-16 is rejected.
 
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = bad usage.
@@ -144,12 +145,19 @@ ABSTRACT = {
     "death",
 }
 
+# A practical detector, not a complete number parser for German compounds.
+# It covers common cardinals and common tens+units (einundzwanzig, etc.).
 NUM_WORDS = re.compile(
-    r"\b(eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|"
-    r"zehn|elf|zwölf|zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|"
-    r"neunzig|hundert|tausend|million|"
-    r"one|two|three|four|five|six|seven|eight|nine|ten|twenty|"
-    r"hundred|thousand)\b",
+    r"\b(?:null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|"
+    r"zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|"
+    r"achtzehn|neunzehn|zwanzig|dreißig|vierzig|fünfzig|sechzig|"
+    r"siebzig|achtzig|neunzig|hundert|tausend|million(?:en)?|"
+    r"(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)und"
+    r"(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)|"
+    r"one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+    r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|"
+    r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+    r"hundred|thousand|million(?:s)?)\b",
     re.I,
 )
 SECTION_RE = re.compile(r"^\[([^\]]+)\]\s*$")
@@ -184,7 +192,7 @@ TRANSLIT = (
 )
 # Correct in Swiss German; only warn when the style does not name the variety.
 TRANSLIT_SS = ("strasse", "grosse", "heisst")
-CALQUES = ("bekomme müde",)
+CALQUES = ("bekomme müde", "das ist warum", "das ist, warum")
 EN_STOP = {"the", "you", "and", "i", "we", "my", "your", "is", "are", "to", "of", "was"}
 DE_STOP = {"ich", "du", "wir", "und", "nicht", "der", "die", "das", "ein", "eine", "mit", "für"}
 UTF32_BOMS = (codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)
@@ -315,6 +323,7 @@ def title_hits(title: str, secs: list[tuple[str, list[str]]]) -> int:
 
 
 def language_mix(secs: list[tuple[str, list[str]]]) -> tuple[int, int]:
+    """Count lines with small German/English stopword lists; not language ID."""
     de = en = 0
     for line in body_lines(secs):
         words = set(re.findall(r"[a-zäöüß]+", line.lower()))
@@ -625,7 +634,8 @@ def check(
             for token in sorted(number_tokens(lyrics.splitlines())):
                 if token not in available:
                     warnings.append(
-                        f"number {token!r} not in the facts source; check it or remove it"
+                        f"number token {token!r} not found in the facts source; "
+                        "this token check does not verify the claim's meaning or truth"
                     )
 
     return errors, warnings
@@ -904,6 +914,8 @@ def self_test() -> int:
             "English lines among",
         ):
             assert any(expected in w for w in german_warnings), (expected, german_warnings)
+        calque = german.replace("Ich bekomme müde", "Das ist, warum ich hier bin")
+        assert any("calque" in warning for warning in warns_for(calque))
         missing_lang = german.replace("STYLE: German vocals,", "STYLE: ", 1)
         assert any("never names the language" in w for w in warns_for(missing_lang))
         wrong_lang = german.replace("German vocals,", "English vocals,", 1)
@@ -933,7 +945,7 @@ def self_test() -> int:
             "STYLE: German vocals, pop at 112 BPM, bright piano, warm bass, live drums, "
             "clear male lead, wide chorus, modern radio mix, hopeful\n"
             "EXCLUDE: metal, rap\n\n"
-            "[Verse 1]\nDer Kiosk macht die Rolläden hoch\nDie Straße ist noch leer\n\n"
+            "[Verse 1]\nDer Kiosk macht die Rollläden hoch\nDie Straße ist noch leer\n\n"
             "[Final Chorus]\nWir sind endlich da\nWir sind endlich da\n\n[End]\n"
         )
         final_warns = warns_for(final_only)
@@ -1095,6 +1107,10 @@ def self_test() -> int:
         assert syllables(word) == count, (word, syllables(word))
     assert number_tokens(["Gold liegt auf dem Tisch"]) == set()
     assert number_tokens(["zwei Ideen und drei Fragen"]) == {"zwei", "drei"}
+    assert number_tokens(["siebzehn Schritte", "einundzwanzig Tage"]) == {
+        "siebzehn",
+        "einundzwanzig",
+    }
     print("self-test ok")
     return 0
 
