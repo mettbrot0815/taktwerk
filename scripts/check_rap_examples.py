@@ -33,6 +33,15 @@ def extract_examples(document: str) -> list[str]:
     ]
 
 
+def example_warnings(warnings: list[str]) -> list[str]:
+    """Drop full-song-only warnings that cannot apply to 8-bar excerpts."""
+    ignored_prefixes = (
+        "lyrics only ",
+        "title never appears in the lyric;",
+    )
+    return [warning for warning in warnings if not warning.startswith(ignored_prefixes)]
+
+
 def validate_example(path: Path) -> tuple[list[str], list[str]]:
     """Check package fields, eight-bar shape, ending and lyric mechanics."""
     content, note = check_song.read_text(path)
@@ -68,7 +77,7 @@ def validate_example(path: Path) -> tuple[list[str], list[str]]:
         rap_profile=True,
     )
     errors.extend(lyric_errors)
-    return errors, warnings
+    return errors, example_warnings(warnings)
 
 
 def self_test() -> int:
@@ -94,6 +103,14 @@ Achte macht den Schluss
 
 Not a song: `[Verse]`.
 """
+    assert example_warnings(
+        [
+            "lyrics only 400 chars; enough for a full song?",
+            "title never appears in the lyric; fine if deliberate",
+            "filler: 'ganz'",
+        ]
+    ) == ["filler: 'ganz'"]
+
     blocks = extract_examples(fixture)
     assert len(blocks) == 1, blocks
     assert "TITLE: Test" in blocks[0]
