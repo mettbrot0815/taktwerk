@@ -41,12 +41,13 @@ coffee, neon or 2-a.m. details without a reason.
 ### W02 — Technical boom-bap
 
 Prompt: "Schreib acht Bars technischen Deutschrap bei 90 BPM. Baue mindestens
-zwei hörbare mehrsilbige Reimketten und Binnenreime ein. Thema: ein Streit um
-eine falsch berechnete Rechnung. Die Sätze müssen auch ohne Beat natürliches
-Deutsch sein. Markiere die Reimstellen und erkläre kurz, was davon tatsächlich
-reimt."
+einen klaren mehrsilbigen Reim und einen zweiten, davon unterscheidbaren
+Reimtyp (Binnen- oder Endreim) ein. Thema: ein Streit um falsch berechnete
+Arbeitszeit. Die Sätze müssen auch ohne Beat natürliches Deutsch sein.
+Markiere die Reimstellen, die lexikalische Betonung und die tatsächlich
+übereinstimmenden Lautfolgen."
 
-Pass: at least two distinct sound devices are accurately identified (including one multi-syllabic correspondence), the rhyme chain is phonetically defensible, stressed syllables align, and
+Pass: at least one genuine multi-syllabic correspondence and one additional distinct sound device are accurately identified, their phonetic spans and lexical stresses are defensible, and
 the accounting dispute remains intelligible. Fail: inverted syntax, suffix-only
 matches, invented compounds or rhyme padding.
 
