@@ -134,10 +134,10 @@ technical boom-bap. This is a new editorial candidate, not a performed or
 native-reviewed benchmark.
 
 ```text
+Du zählst die Kunden, ich die Stunden, die du mir nicht zahlst
 Du hast die Pause rausgerechnet, ich hab sie angerechnet
-Offene Posten, doppelte Kosten — ich hab's dir vorgerechnet
-Du blätterst durch die Liste, suchst den Fehler in der Summe
-Ich zeig auf jede Schicht und auf die Lücke in der Stunde
+Du blätterst durch die Liste, doch die Nachtschicht fehlt im Bericht
+Ich zeig dir jede Stunde, du siehst mir nicht ins Gesicht
 Die Zahlen sind nicht kompliziert, nur deine Rechnung ist es
 Du nennst es einen kleinen Strich — für mich ist's halber Lohn
 Ich schieb die Kopie übers Holz, du liest sie ein zweites Mal
@@ -146,40 +146,38 @@ Dann änderst du die Zahl ganz still und sagst: „Der Druck war falsch“
 
 **Sound audit — conservative labels**
 
-- `rausgerechnet / angerechnet / vorgerechnet`: the stressed syllable is
-  `RECH`; from the stressed vowel onward, the spoken sequence
-  `/ɛçnət/` matches. This is a defensible end-rhyme chain, not a three- or
-  four-syllable multi. The prefixes change the meaning and keep the scene
-  moving.
-- `offene Posten / doppelte Kosten`: the stressed tails `POST-en / KOST-en`
-  share `/ɔstən/`. This is a two-syllable correspondence across the phrase
-  tails; the full phrases are not identical multis.
-- `Summe / Stunde` is not a rhyme. The line pair is held together by the
-  accounting image, not by a fabricated sound claim.
-- `Lohn / falsch` is not a rhyme. Do not count it as one because the bars
-  form a semantic pair.
+- `Kunden / Stunden`: both are pronounced with the stressed tail
+  `/ʊndən/` (`KUN-den / STUN-den`). This is a defensible two-syllable
+  correspondence used as an internal rhyme in the first bar.
+- `Bericht / Gesicht`: the stressed tails `/ɪçt/` match; this is a
+  one-syllable end rhyme across bars 3–4.
+- `rausgerechnet / angerechnet` share a conspicuous unstressed
+  `-gerechnet` sequence, but their main lexical stresses fall on different
+  prefixes (`RAUS-` and `AN-`). Treat this as morphological parallelism,
+  not as a rhyme or multi. Do not count it toward the rhyme audit.
+- `Lohn / falsch` is not a rhyme. Do not count it because the bars form a
+  semantic pair.
 - The final two bars move from accusation to a visible correction. The quiet
   admission is a story payoff, not a guaranteed punchline.
 
 **Stress sketch (lexical stress only)**
 
-- Du hast die PAU-se RAUS-ge-RECH-net, ich hab sie AN-ge-RECH-net
-- OF-fe-ne POS-ten, DOP-pel-te KOS-ten — ich hab's dir VOR-ge-RECH-net
-- Die ZAH-len sind nicht kom-pli-ZIERT, nur DEI-ne RECH-nung ist es
+- Du zählst die `KUN-den`, ich die `STUN-den`, die du mir nicht zahlst
+- Du hast die Pause `RAUS`gerechnet, ich hab sie `AN`gerechnet
+- Du blätterst durch die Liste, doch die Nachtschicht fehlt im be`RICHT`
+- Ich zeig dir jede Stunde, du siehst mir nicht ins Ge`SICHT`
 
-The capitalization is not a beat grid. At 90 BPM, test whether the first two
-bars fit one bar each without rushing compounds or flattening the natural
-stress. If not, split the thought or simplify; do not claim doubletime merely
+The capitalization is not a beat grid. At 90 BPM, test whether the first four
+bars fit one bar each without rushing compounds or flattening natural stress.
+If they do not, split the thought or simplify; do not claim doubletime merely
 because the line is long.
 
 **Content and syntax audit**
 
 - The first bar is a complete, ordinary German sentence. It does not invert
   word order to expose the rhyme.
-- The second bar is a compressed but idiomatic fragment, continuing the
-  paperwork motif. If the fragment feels too written in a native read, use
-  `Offene Posten, doppelte Kosten — ich rechne sie dir vor` and reassess the
-  sound pattern rather than defending the rhyme.
+- The second bar is a complete sentence. The repeated `-gerechnet` sequence
+  is a morphological echo, not a rhyme; do not use it to inflate the rhyme count.
 - `für mich ist's halber Lohn` is colloquial compression. Check that the
   intended speaker would actually say it; otherwise use `für mich ist das
   halber Lohn`.
