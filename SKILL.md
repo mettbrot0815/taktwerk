@@ -38,12 +38,15 @@ objects, thirty seconds before, one quoted sentence. Then ask only what is still
 missing. Do not use the moves to avoid the wizard when the user wants to define
 the song.
 
-**Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md`:
-one bar usually carries one line, the rhyme ladder starts at the end rhyme, and
-the punchline owns the last bar of a block. Draft eight bars first; by bar 4 the
-speaker needs one objective and one scene counterpart, and the lyric needs to
-know who it addresses. Name the mode — battle, storytelling, street, trap — and
-judge the verse against that mode, not a universal score.
+**Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md`.
+One bar often maps to one written line, but pickups, enjambment, subdivisions
+and multi-bar phrases are normal. Build the rhyme from sound, not spelling.
+Draft eight bars first when the user has not specified a length. In battle mode,
+payoffs often land at block endings; storytelling may delay them. Establish the
+speaker's objective and scene counterpart early enough to keep the listener
+oriented, but let a compelling scene-setting opening earn its delay. Name the
+mode — battle, storytelling, street, trap — and judge the verse against that
+mode, not a universal score.
 
 1. **Who sings, to whom?** A band to a room, a character to one person, a
    narrator to themselves. Pick one and keep it.
@@ -53,13 +56,16 @@ judge the verse against that mode, not a universal score.
    promises; breaking one is a joke, breaking four is noise.
 4. **Language and register.** German or English. Write natively in that language.
    Never draft in one and translate; calques are the fastest way to sound fake.
-5. **Length.** 1,200–2,500 characters of lyrics, or the bar count if the user
-   named a time. Shorter beats padded.
+5. **Length.** Use 1,200–2,500 characters for a full-song starting point, or
+   the section/bar count the user specified. Short forms are valid; never pad a
+   verse or hook to reach a character target.
 6. **One number by default.** If the lyric needs a fact, one sourced number
    usually lands best, often on the punchline. More are allowed when each adds a
    necessary real detail; never turn a verse into a scoreboard.
-7. **The real detail.** One true, specific thing — a name, street, object, or a
-   sentence someone actually said. Ask once, in the brief.
+7. **The load-bearing detail.** In an autobiographical song, use one true,
+   specific detail supplied by the user — a name, street, object or quoted
+   sentence. In fiction, invent a detail that belongs to this character and
+   world. Do not interrogate for a true fact when the brief is clearly fictional.
 
 ## Workflow
 

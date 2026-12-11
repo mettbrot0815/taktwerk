@@ -36,12 +36,16 @@ the performance makes it feel intentional.
 
 ### The first four bars
 
-By bar 4, establish two different things:
+A useful default is to make two things legible early, often by bar 4:
 
 - **Objective** — what the speaker wants: get paid, get out, get even, keep the
-  job, hide the mistake. One, not four.
+  job, hide the mistake. One main objective is easier to follow than four.
 - **Scene counterpart** — the person he is dealing with: the foreman, the rival,
   the buyer.
+
+This is an orientation test, not a required exposition deadline. A voice-led
+opening can delay either element when the image, tension or point of view earns
+the space.
 
 The **lyric addressee** is who he is speaking to: the listener, the counterpart,
 himself. It is not the same as the scene counterpart. A verse can be narrated to
