@@ -150,8 +150,10 @@ python scripts/check_jobs.py --strict examples/jobs-example.json
 python tools/audio/take_check.py --self-test
 ```
 
-All pass. CI on `main` runs the core set in `checks` and the G2P/audio smoke
-tests in `optional-tools`. Secret scanning runs in pre-commit, not CI.
+All listed commands passed on the development host before handover. CI runs
+the core self-tests (including rhyme lab and flow checker) on Windows, Ubuntu
+and macOS; the G2P/audio smoke tests run in `optional-tools`. Secret scanning
+runs in pre-commit, not CI.
 
 ## Decisions
 

@@ -207,6 +207,13 @@ def groups(findings: list[dict]) -> list[tuple[str, list[dict]]]:
     )
 
 
+def has_marked_stress(findings: list[dict], use_backend) -> bool:
+    """True only when IPA output exists and every candidate has marked stress."""
+    return bool(use_backend and findings) and all(
+        item["stress"] != "unknown" for item in findings
+    )
+
+
 def report(text: str, label: str, internal: bool, use_backend, as_json: bool) -> int:
     findings = collect(text, internal, use_backend)
     rhyme_groups = groups(findings)
@@ -217,8 +224,7 @@ def report(text: str, label: str, internal: bool, use_backend, as_json: bool) ->
                     "path": label,
                     "internal": internal,
                     "source": "ipa" if use_backend else "orthographic",
-                    "stress_marked": bool(use_backend)
-                    and all(item["stress"] != "unknown" for item in findings),
+                    "stress_marked": has_marked_stress(findings, use_backend),
                     "groups": [
                         {
                             "vowel": key,
@@ -337,6 +343,7 @@ def self_test() -> int:
         "klingeln": "ˈklɪŋələn",
         "singen": "ˈzɪŋən",
         "unmarkiert": "ʊnmaʁkiːɐ̯t",
+        "Straßenbahnschaffner": "ˈʃtʁaːsənˌbaːnʃafnɐ",
     }
     fake = lambda word: ipa[word]  # noqa: E731
     assert compare(ipa_signature("Haus", fake), ipa_signature("Maus", fake)) == "exact"
@@ -346,6 +353,12 @@ def self_test() -> int:
     assert compare(ipa_signature("gesehen", fake), ipa_signature("gehen", fake)) == "exact"
     assert compare(ipa_signature("klingeln", fake), ipa_signature("singen", fake)) == "near"
     assert ipa_signature("unmarkiert", fake)["stress"] == "unknown"
+    compound = ipa_signature("Straßenbahnschaffner", fake)
+    assert compound["stress"] == "secondary"
+    assert compound["vowel"] == "a"
+    assert has_marked_stress([ipa_signature("Haus", fake)], fake)
+    assert not has_marked_stress([ipa_signature("unmarkiert", fake)], fake)
+    assert not has_marked_stress([], fake)
     print("self-test ok")
     return 0
 
