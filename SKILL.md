@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for the core scripts; optional G2P and audio tools install with pip and may download models. The core works offline.
 metadata:
   author: mettbrot0815
-  version: "5.11.1"
+  version: "5.11.2"
 ---
 
 # Taktwerk
@@ -189,6 +189,7 @@ it natively at L1/L2 — do not translate it again.
   symmetry), the repair ladder with a worked rewrite, and what is *not* slop.
 - `references/german-rap-quality.md` — the German mouth test, rap-specific review order, rhyme/flow checks, mode-specific quality questions, and honest performance-status labels.
 - `references/rap-examples-audit.md` — line-level findings on the provisional example corpus; do not treat old annotations as approved models.
+- `references/rap-technique-examples.md` — provisional annotated German bars for internal sound, rhyme tails, end-rhyme chains, stress, pickups and density contrast; do not claim native or performance validation.
 - `references/rap.md` — the bar, the rhyme ladder (`Doppelreim`,
   `Dreifachreim`, `Reimkette`), near rhymes that work, flow and stress, the 16,
   the mode-relative diagnostic, the scene map, and the German rap costumes.
