@@ -46,7 +46,8 @@ downloads the model.
 - `duration` — the file length.
 - `tempo` and `beats` — librosa's estimate, not a measurement of the written BPM.
 - `expected_seconds`, `overhead_seconds`, `beat_ratio` — only when `--bpm` and
-  `--lyric` are given; the comparison is approximate.
+  `--lyric` are given; the comparison is approximate. The lyric grid retains
+  the legacy `--syllables-per-bar` capacity and does not rate delivery density.
 - `transcript` — timestamped segments when `--transcribe` is used.
 
 ## Dependency note

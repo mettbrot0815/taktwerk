@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.10.4, public beta
+- Version: 5.11.7, public beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -45,9 +45,12 @@ do not own it.
   high-skill axis table, the German rap costumes, regional markers and a five-era
   listening shelf with no canon. Claims are labelled established / convention /
   judgement.
-- `references/rap-examples.md`: four original 8-bar passages (battle,
-  storytelling, trap/melodic, street/gangsta), each annotated by mode and
-  checked with `--verse-only`.
+- `references/rap-examples.md`: four complete replacement 8-bar editorial candidates (battle, storytelling, trap/melodic and street/social portrait). Their rhyme annotations were re-audited; they are not native-speaker certified or performance-tested.
+- `references/rap-examples-audit.md`: line-level findings for the superseded teaching passages; historical diagnosis only.
+- `references/rap-fixture-audit.md`: editorial audit of the `Kaliber` and `Zeugenzeile` repository fixtures; neither is a gold standard.
+- `references/rap-technique-examples.md`: annotated positive technique candidates, including a technical 90-BPM boom-bap passage; sound labels are conservative and performance remains unverified.
+- `references/german-rap-quality.md`: German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath questions, mode-relative quality questions and performance-status labels.
+- `QUALITY-TODO.md`: active quality-audit roadmap and remaining evidence gaps.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
 - `references/subagent-review.md`: the fresh-context second reader — when to run
@@ -68,23 +71,30 @@ do not own it.
   structure, chorus consistency, line length, approximate syllable counts,
   metrically flat verses, number density, filler/slop, Style negations, repeat
   shorthand, long cues, duplicate verse numbers, sung parentheses, German
-  language and register). `--rap` forces the rap profile; `--facts` traces
-  numbers to a source; `--json` prints one object per file; `--lyrics-only` and
-  `--verse-only` relax the structural requirements. Tags from the Suno
+  language and register). `--rap` forces the rap profile; `--facts` checks
+  whether detected number tokens occur in a source file but does not verify
+  their meaning or truth; `--json` prints one object per file;
+  `--lyrics-only` and `--verse-only` relax the structural requirements. Tags from the Suno
   vocabulary (`[Male Vocal]`, `[Whisper]`, `[Ad-lib]`, `[Piano Solo]`, ...) are
   accepted; UTF-8 falls back to Windows-1252 with a warning and UTF-16 is
   rejected; title matching is word-boundary aware; a final chorus is only
   compared with an earlier chorus. It does not analyse rhyme. German
   `[Strophe]`/`[Refrain]`/`[Brücke]` count as verse/chorus/bridge structure and
   keep the translation warning.
-- `scripts/rhyme_lab.py`: candidate rhyme groups by written vowel and quantity,
-  with codas that differ and `--internal`; orthographic by default, optional IPA
-  with `--g2p gruut|phonemizer|epitran`; a candidate finder, never a verdict.
-- `scripts/flow_check.py`: BPM/bar grid, syllables per line and `--bars` for a
-  per-verse bar target; arithmetic, not audio.
+- `scripts/rhyme_lab.py`: candidate rhyme groups by written vowel and quantity
+  by default; optional IPA with `--g2p gruut|phonemizer|epitran`. It anchors at
+  the last marked IPA stress where available and reports unmarked stress as
+  unknown. Candidate finder, never a verdict.
+- `scripts/flow_check.py`: syllables/second against selectable boom-bap and
+  trap density profiles, custom targets, bar allocation and `--bars` verse
+  checks. The profiles are editorial starting points; the tool cannot hear
+  stress, syncopation, breath or delivery.
 - `scripts/pronunciation_sheet.py`: hard words for a take (sch/tsch, clusters,
   umlauts, English-looking words, abbreviations, numbers); checklist, not a
   prediction.
+- `scripts/check_rap_examples.py`: extracts each fenced original verse from
+  `references/rap-examples.md` and validates its package/section structure with
+  `check_song.py --verse-only`; warnings remain editorial prompts, not failures.
 - `scripts/check_jobs.py`: stdlib `jobs.json` validator with `--self-test`
   (array shape, required and unknown keys, unique `id`/`order`, model set,
   settings ranges, relative source paths, missing or stale sources; every lyric
@@ -111,16 +121,21 @@ do not own it.
   Both are gitignored and not part of the package.
 - `examples/`: a full German rap song (`Kaliber`), a German Deutschpop song, a
   16-bar German rap verse (checked with `--verse-only`), an English indie-folk
-  song, and a validated `jobs-example.json` package. All pass.
-- `.github/eval/`: manual trigger and behaviour cases (12 should load, 7 should
-  not, 13 behaviour checks) with a recording table. `RESULTS.md` records T1–T12
-  and B1–B13 on 2026-12-09/10; T12 (full Deutschrap song) passes on 5.9.0.
-  N1–N7 stay out.
+  song, four annotated 8-bar rap teaching passages, and a validated
+  `jobs-example.json` package. See `examples/README.md` for fixture roles and
+  review status. Automated structure checks pass; the German rap passages are
+  not gold-standard examples until native rappers review their idiom, rhyme
+  and performance.
+- `.github/eval/`: manual trigger/behaviour cases, a blind text/audio comparison
+  protocol and a recording table. `RESULTS.md` contains historical trigger runs
+  plus a 2026-12-11 user-reported positive Free-plan listening note; there are
+  still no completed independent blind-review results. N1–N7 stay out.
 - Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
   ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
-  `.editorconfig`, Windows CI in two jobs: `checks` (ruff, skill validator, all
-  core self-tests, song, rap and package examples) and `optional-tools` (gruut,
-  librosa, faster-whisper; G2P and audio smoke tests), Dependabot (majors off).
+  `.editorconfig`, cross-platform core CI (Windows, Ubuntu and macOS) for
+  ruff, skill validation, core self-tests and examples; Windows
+  `optional-tools` job for gruut, librosa and faster-whisper smoke tests;
+  Dependabot (majors off).
   Secret scanning runs in pre-commit, not CI.
 - Installed locally as a junction:
   `~/.config/opencode/skills/taktwerk` → this folder. Edits are live
@@ -145,8 +160,10 @@ python scripts/check_jobs.py --strict examples/jobs-example.json
 python tools/audio/take_check.py --self-test
 ```
 
-All pass. CI on `main` runs the core set in `checks` and the G2P/audio smoke
-tests in `optional-tools`. Secret scanning runs in pre-commit, not CI.
+All listed commands passed on the development host before handover. CI runs
+the core self-tests (including rhyme lab and flow checker) on Windows, Ubuntu
+and macOS; the G2P/audio smoke tests run in `optional-tools`. Secret scanning
+runs in pre-commit, not CI.
 
 ## Decisions
 
@@ -238,9 +255,11 @@ tests in `optional-tools`. Secret scanning runs in pre-commit, not CI.
 1. **Depth vs maintenance.** More genre cards help writers; each card is also a
    maintenance and accuracy liability. Add only genres that can be described in
    six concrete production terms.
-2. **Evaluation.** The validator checks text mechanics, not whether a take
-   sounds good. A small blind-test protocol (same lyric, two style prompts,
-   score hook/clarity/pronunciation) is the next real quality gain.
+2. **Evaluation.** The blind protocol now lives in `.github/eval/BLIND-TEST.md`
+   and separates lyric quality from rendered delivery. Next: run it on at least
+   two briefs with independent native German rap listeners, including a matched
+   Free-plan arm when that is the available account tier. No superiority or
+   native-perfect claim is justified before those results exist.
 3. **Language expansion.** Spanish, French or Portuguese would widen the market,
    but each needs its own prosody, slop list and pronunciation notes. Only add
    one after a native speaker tests it.
@@ -314,9 +333,10 @@ conditions produce an anecdote, not a result.
 
 ## Known limits
 
-- Suno ships fast; the UI wins over this repo. The help centre was checked on
-  2026-12-09 and key rows were rechecked on 2026-12-10; recheck plans, gates and
-  limits before trusting them.
+- Suno ships fast; the UI wins over this repo. Model access and download
+  entitlements were rechecked on 2026-12-11. The credits and rights help pages
+  have older edit dates and differing wording; recheck account terms and
+  entitlements before making a purchase or rights decision.
 - The 21k-track catalog evidence is engagement metadata, not a controlled
   study. Keep it labelled as a starting range.
 - The parenthesis check is a keyword heuristic (`spoken`, `guitar solo`, `x2`).
@@ -327,9 +347,10 @@ conditions produce an anecdote, not a result.
   render as written.
 - The checker's syllable count is heuristic (German compounds, English
   contractions). Treat outliers as prompts to read the line aloud.
-- `rhyme_lab.py` is orthographic by default. It misses stress, final devoicing
-  and pairs whose spelling hides the rhyme (`klingeln`/`singen`); the IPA
-  backend is better but still cannot hear stress. It is a candidate finder,
+- `rhyme_lab.py` is orthographic by default and cannot know lexical stress.
+  IPA mode anchors at a marked stress when a backend supplies it; unmarked stress
+  is reported as unknown. Neither mode hears a performance, final devoicing,
+  accent variation or the rapper's chosen emphasis. It is a candidate finder,
   never a verdict.
 - The checker reads UTF-8 and falls back to Windows-1252 with a warning; UTF-16
   is rejected. Older Notepad files work, UTF-16 exports do not.
@@ -348,6 +369,12 @@ conditions produce an anecdote, not a result.
 - The second reader can share the writer's blind spots, especially on stress,
   rhyme and pronunciation. It catches over-explanation and stock detail, not a
   take. Do not present two models agreeing as proof.
+- `check_song.py --facts` checks number-token presence in supplied source text;
+  it does not associate a token with a claim or verify the source itself.
+- Flow profiles are editorial density starting points, not established
+  genre-wide syllable rates. A line above a target may be delivered cleanly with
+  subdivisions, syncopation or a longer allocation; a line below it may still
+  be hard to perform if its stresses and consonants fight the beat.
 - Trigger evals are manual and model-dependent. We verify on the host installed
   here; other clients are testers' reports, not a quality gate. Record the agent
   and model with every result. A naked `format only` on a six-line draft is
