@@ -331,41 +331,50 @@ text — not a poem and not a full production brief.
 German is not English with umlauts. If the stress is wrong, the line sounds like
 a translated prompt read by a learner, and no amount of imagery fixes it.
 
-- **One main stress per word.** Native stems usually stress the first heavy
-  syllable (`ÁRbeit`, `FÉNster`), but `Holunder`, `Forelle` and `lebendig` keep it
-  later, and loanwords follow their own rules (`ComPUter`, `UniversiTÄT`). The
-  prefixes `be-`, `ent-`, `er-`, `ver-`, `zer-` are unstressed (`verLÍEren`);
-  separable prefixes are stressed (`ÁNfangen`, `EÍNsteigen`). The suffixes
-  `-chen`, `-e`, `-en`, `-end`, `-er`, `-lein` carry no stress; `-ung`, `-heit`,
-  `-keit`, `-lich`, `-isch`, `-bar`, `-haft`, `-ig`, `-ler`, `-ling`, `-ner`,
-  `-nis`, `-sal`, `-sam`, `-schaft`, `-tum` only a secondary one
-  (`FRÉUNDlichkeit`, not `freundLÍCHkeit`). Copulative compounds
-  (`schwarz-rot-gold`) are the exception: each part keeps its own main stress.
+- **Word stress is lexical, not a beat instruction.** Most German content words
+  have one primary stress; its position depends on the word, its morphology and
+  sometimes its history. Many native stems stress an early syllable
+  (`ÁRbeit`, `FÉNster`), while others do not (`Holunder`, `Forelle`,
+  `lebendig`). Loanwords have established, sometimes variable patterns
+  (`ComPUter`, `UniversiTÄT`). The prefixes `be-`, `ent-`, `er-`, `ver-` and
+  `zer-` are usually unstressed; separable prefixes normally carry stress
+  (`ÁNfangen`, `EÍNsteigen`). Many suffixes are unstressed or carry secondary
+  stress, but suffix lists are tendencies, not a pronunciation algorithm.
+  Longer compounds may have secondary stresses; preserve the word's recognisable
+  lexical pattern rather than forcing every full syllable onto a beat.
 - **Compound stress changes meaning.** Determinative compounds, the normal case,
   stress the first element with a secondary stress on the second (`HÁUStür`,
   `STRÁSSENbahn`). Moving the stress can change the word: `ÜBERsetzen` (ferry
   across) vs `überSÉTZen` (translate), `ÚMfahren` (knock down) vs `umFÁHren`
   (drive around).
-- **Sentence stress marks the focus**, not simply the last word. A neutral
-  declarative puts a topic accent early and the focus accent on what the line
-  answers: `ICH hab das nicht gesagt` vs `Ich hab das NICHT gesagt`. Articles,
-  prepositions, auxiliaries and case endings are weak by default, but contrast
-  can land anywhere. Keep the melody's peak off `der`, `ein`, `zu`, `und` and
-  case endings; a feminine cadence may end on `-en`, but not on the peak.
-- **Separable prefixes want the beat.** `Ich STEIG hier EIN` works; parking the
-  prefix after the beat buries the verb.
+- **Word stress, sentence focus and musical accent are separate layers.**
+  Lexical stress belongs to the word; sentence focus depends on context and
+  contrast; the beat supplies another rhythmic grid. A pitch/focus accent often
+  associates with a lexically stressed syllable, but German can accent a normally
+  weak syllable when the information structure calls for it. Compare
+  `ICH hab das nicht gesagt` with `Ich hab das NICHT gesagt`. Articles,
+  prepositions, auxiliaries and endings are weak by default, not forbidden
+  targets. Do not hard-code focus to the last word or put every musical peak on
+  a lexical stress; judge the sentence and the performed phrase together.
+- **Keep separable prefixes audible, not necessarily on the beat.** The prefix
+  carries lexical stress (`Ich STEIG hier EIN`), but it can land offbeat when
+  the subdivision makes the displacement clear. Do not bury it merely to save
+  an end rhyme.
 - **Case endings pile up.** Nested genitives (`die Tochter des Freundes meiner
-  Mutter`) are clumsy and hard to sing; use a preposition or a verb. A compound
-  past four syllables on fast notes is a rhythm problem: unpack it into a phrase
-  or break it at the line.
+  Mutter`) can sound written and are hard to articulate quickly; a preposition
+  or a verb may be cleaner. A long compound on fast notes is a prompt to test
+  articulation and breath, not an automatic error: unpack it only when the
+  phrase actually fights the pocket.
 - **Elision is a performance choice.** German lyric spelling marks it (`hab'`,
   `gehn`, `auf'm`); `is` is regional, not neutral. Write the standard form first,
   then decide.
-- **The sounds are not mistakes.** `ch` is two sounds (ich-Laut after front
-  vowels, ach-Laut after back) and the model picks the right one from the word.
-  Final devoicing is correct German (`Tag` sounds like `Tak`, `und` like `unt`),
-  `-en` collapses to a schwa (`laufen` → `laufn`), and `r` after a long vowel
-  vocalises (`Bier` → `Bia`). Do not respell any of it.
+- **The sounds are not mistakes.** `ch` has an ich-Laut or ach-Laut depending
+  on its phonetic environment; final devoicing is standard German
+  (`Tag` can end in [k], `und` in [t]). Unstressed `-en` is commonly reduced:
+  the schwa may be deleted and the nasal can become syllabic or assimilate to
+  the preceding consonant (`laufen` may sound like [ˈlaʊfn]). Realisation varies
+  by context, region and rate. `r` after a long vowel often vocalises
+  (`Bier` can approach [biːɐ̯]). Do not respell ordinary phonetics as dialect.
 - **Dialect is style, not spelling.** Write standard German and name the colour
   in Style (`Bavarian folk`, `Berlin punk`). Respelling every word into dialect
   reads as a costume.
@@ -378,13 +387,15 @@ a translated prompt read by a learner, and no amount of imagery fixes it.
   word before you rhyme it: `Flow/so` works Germanized, `Bit/fit` works,
   `Bit/Lied` does not. Never switch to an American pronunciation just to rescue a
   line.
-- **Gender-neutral language sings.** Prefer plural forms, neutral nouns
-  (`Leute`, `Team`, `Menschen`) or a rephrased sentence. Punctuation forms such as
-  `Kolleg*innen` do not sing and break the syllable count; choose a wording that
-  needs neither the star nor an apology.
-- **Calques that survive translation:** `Am Ende des Tages`, `Ich fühle dich`,
-  `Einen Punkt machen`, `Das ist eine Sache`. Each is understandable and each
-  sounds translated. Say what a German speaker would say instead.
+- **Check the spoken form of gender-inclusive wording.** Plurals and neutral
+  nouns (`Leute`, `Team`, `Menschen`) often fit easily. Forms such as
+  `Kolleg*innen` are not self-pronouncing: performers may use a glottal stop or
+  another spoken convention, which changes the rhythm. Do not call them
+  unsingable; ask which form the artist wants and test that form aloud.
+- **Possible calques — context decides.** Phrases such as `Am Ende des Tages`,
+  `Ich fühle dich`, `Einen Punkt machen` and `Das ist eine Sache` can be natural
+  in some speakers' registers and translated-sounding in others. Treat them as
+  prompts to check collocation, context and character, never as banned phrases.
 
 - **Verbs, not noun stacks.** Nominalstil is the written-German tell: `wegen der
   Schließung des Betriebs` → `weil der Betrieb zugemacht hat`. One verb beats
@@ -418,8 +429,9 @@ word is there to sound clever.
 | Feminine (klingend) | one unstressed syllable after: `MÁUer`, `TRÁUer` | softer, runs on |
 | Rich (gleitend) | two unstressed syllables after: `SÍNGende` | rare as an end rhyme |
 
-- Match the ending type inside a rhyme pair. A feminine line rhymed with a
-  masculine one arrives late.
+- Compare the cadence and syllable tail in performance. Different ending types
+  can create a deliberate offset or an extra pickup; do not reject the pair
+  without hearing the phrase.
 - A pure German rhyme repeats the stressed vowel and everything after it
   (`Haus/Maus`, `gehen/sehen`). Quantity counts: `Stadt/Staat` and `Hase/Hasse`
   are not pure rhymes. German spelling also lies: `lieben/bleiben` looks like a
