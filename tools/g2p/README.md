@@ -2,6 +2,9 @@
 
 `scripts/rhyme_lab.py` is orthographic by default. With `--g2p`, it uses IPA:
 the vowel group and coda come from a pronunciation model instead of spelling.
+When the backend emits a primary or secondary stress mark, the tool anchors the
+candidate at the last marked stressed vowel. A backend without stress marks
+falls back to the last vowel and labels the stress unknown.
 
 ```sh
 python scripts/rhyme_lab.py song.txt
@@ -71,13 +74,21 @@ installs the Python package only. If the model is missing, the script says so.
 
 ## What it improves
 
-- Diphthongs and vowel quantity are read from IPA, not spelling.
+- Diphthongs, vowel quantity and the available stress marks are read from IPA,
+  not spelling.
 - Codas that differ (`t` against `b`) are visible without guessing.
 - `Miete`/`Liebe` and `Stadt`/`Staat` separate by length and coda.
+- Unmarked stress stays explicitly unknown rather than being presented as a
+  confident lexical-stress analysis.
 
 ## What it does not do
 
-- It cannot hear stress, final devoicing or a vowel the performer collapses.
+- It cannot hear the performance. IPA stress marks are a pronunciation-model
+  prediction, not a measurement of the rapper's chosen emphasis.
+- If the backend does not supply stress marks, the fallback is deliberately
+  low-confidence.
+- It cannot hear final devoicing, accent-specific realisation or a vowel the
+  performer collapses.
 - It does not decide whether a rhyme works; it groups candidates.
 - It does not replace the native ear. Read the line aloud.
 

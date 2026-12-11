@@ -246,10 +246,14 @@ unstressed one, and a line that starts before the first full bar has an
 `Auftakt`. On a pickup, the first stressed syllable still belongs on beat 1; the
 `Auftakt` carries only weak syllables.
 
-**Three accents, not one.** Word stress (`verLIEsen`), sentence focus (`Ich hab
-das NICHT gesagt`) and beat accent (the note the bar lands on) can disagree. A
-line is only singable when at least two of them agree; when all three collide,
-the singer sounds foreign even with perfect grammar.
+**Three layers, not one.** Lexical word stress (`verLIEsen`), sentence focus
+(`Ich hab das NICHT gesagt`) and metrical/beat position are different things.
+German linguistics distinguishes a word's stress potential from intonational
+prominence; focus can also be marked by word order and context. They often
+cooperate, but there is no rule that two of three must agree. Rap can displace
+accents and use syncopation deliberately. The test is whether the word's lexical
+stress remains audible, the sentence says what you mean, and the beat displacement
+sounds intentional rather than like the word was re-stressed to save a rhyme.
 
 **Hold the vowel, release the consonant.** German words like `Herbst`, `jetzt`,
 `höchst`, `Angst`, `kämpfst`, `Pflicht`, `sprichst` and `zwölf` are not
@@ -425,8 +429,9 @@ written by an English speaker.
 
 - The source file is the only truth. If the analyzer/story/document does not
   contain the kill, the date, the amount, the song does not claim it.
-- **One number usually lands best**, on the punchline; more only if each is a real
-  detail, not a scoreboard. Word numbers, not digits. Decimal
+- **One number usually lands best**, often on the punchline; more are fine when
+  each adds a necessary, sourced detail rather than a scoreboard. Word numbers,
+  not digits. Decimal
   comma in German (`3,7k` = `drei Komma sieben k`). German years: `1989` is
   `neunzehnhundertneunundachtzig` (eight syllables), `2010` is `zweitausendzehn`,
   not `zwanzigzehn`.

@@ -178,8 +178,9 @@ These are identical in sound and different in meaning: wordplay, not rhyme.
 
 ### Vowel quantity traps
 
-The pairs below differ only in length. A rhyme engine that compares spelling will
-miss them, and a rapper who collapses them sounds careless. *(Established)*
+The pairs below differ in vowel length. A spelling-only rhyme tool may miss
+their pronunciation contrast; an IPA result still needs a listener to judge how
+the performer realises it. *(Established phonetic contrast; performance remains contextual)*
 
 `Mitte/Miete`, `bitten/bieten`, `Kamm/kam`, `offen/Ofen`, `Hölle/Höhle`,
 `füllen/fühlen`, `Lippe/Liebe`, `Hütte/Hüte`, `Stadt/Staat`, `Hase/Hasse`.
@@ -494,13 +495,20 @@ from the last written vowel, but that is orthography, not sound: `Miete`, `Liebe
 `Hase` and `Hasse` all collapsed to the same key. It was removed rather than
 renamed. Rhyme is an ear task, and in rap it is the main one.
 
-`rhyme_lab.py` is the replacement for that pattern printer, and it is a
-candidate finder: it groups line endings by written vowel and quantity (or by
-IPA with `--g2p gruut`), marks a coda that differs, and prints the difference. It
-cannot hear stress, final devoicing or a vowel the performer collapses; treat
-every group as a question.
-`flow_check.py` is arithmetic on a bar grid, not audio. `pronunciation_sheet.py`
-is a checklist of hard words, not a prediction.
+`rhyme_lab.py` is a candidate finder, not a verdict. The default groups by
+written vowel and quantity; lexical stress is unknown in that mode. With
+`--g2p gruut` or `--g2p phonemizer`, it anchors the candidate at the last
+stress-marked IPA vowel when the backend supplies stress. If stress is absent,
+it falls back to the last vowel and labels the result unknown. It still cannot
+hear final devoicing, a performer's vowel collapse, accent, cadence or whether
+the word group means anything in context.
+`flow_check.py` estimates syllables/second against an explicit pocket profile
+(`boom-bap-relaxed`, `boom-bap-technical`, `boom-bap-dense`,
+`trap-half-time`, `trap-conversational`, `trap-fast`) or a custom rate. Its
+profiles are editorial starting points, not scene standards. The legacy
+`--syllables-per-bar` option remains available. It still cannot hear stress,
+syncopation, breath or delivery. `pronunciation_sheet.py` is a checklist of hard
+words, not a prediction.
 
 Syllable counts are approximate. The checker understands diphthongs (`ei`, `au`,
 `eu`, `ie`), doubled long vowels (`See`, `Boot`) and hiatus (`Feuer`, `Familie`,

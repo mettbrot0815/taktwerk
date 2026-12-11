@@ -1,9 +1,10 @@
 # Sources and confidence
 
 What this skill claims, where it comes from, and how much to trust it. When you
-change a claim, change its row. Help-centre pages were checked on 2026-12-09;
-the v6 FAQ, plans, downloads, free credits and rights rows were rechecked on
-2026-12-10. Suno ships fast, so recheck anything that decides a purchase.
+change a claim, change its row. The model family, plan list and download limits
+were rechecked on 2026-12-11. Some credit and rights pages were last edited
+earlier; their dates are recorded below. Suno ships fast, so recheck anything
+that decides a purchase.
 
 Time-sensitive rows — models, plans, downloads, rights — carry the date checked
 and are rechecked when Suno changes a model, a plan or the terms. When two help
@@ -13,18 +14,18 @@ pages disagree, record both rather than choosing the convenient one.
 
 | Claim | Source | Notes |
 |---|---|---|
-| `v6` and `v6-wild` on Pro and up; `v6-mini` on all plans | v6 FAQ, https://help.suno.com/en/articles/13924481 | Official |
+| `v6` and `v6-wild` on Pro and Premier; `v6-mini` on all plans | v6 FAQ, edited 9 Sep 2026, https://help.suno.com/en/articles/13924481 | Official; rechecked 2026-12-11 |
 | Models before v6 are retired for new generations; old songs stay playable, remixable, coverable, remasterable | same | Official |
 | One generation = 2 takes = 10 credits; v6 costs the same as previous models; Max Mode and many image/video references cost more | same | Official |
 | Variety adjusts the style prompt; 0 keeps it as written | same | Official |
 | Max Mode: songs over two minutes, close covers, style transfer, voice consistency | same | Official |
 | Plain-language in-place editing of a section or one lyric line | same | Official |
 | Simple mode accepts songs, playlists, audio, images and video as references and can pick the workflow | same | Official |
-| Three paid plans — Pro, Premier, Platinum — all with commercial use; Studio is Premier and up | https://help.suno.com/en/articles/14617153 | Official |
-| Free plan: 50 credits/day, personal non-commercial use, Suno retains ownership | https://help.suno.com/en/articles/9601601 ; https://help.suno.com/en/articles/2416769 | Official |
-| Pro 2,500 credits/month; Premier 10,000/month | https://help.suno.com/en/articles/2417089 | Official; page predates Platinum |
-| Downloads: Pro 20/month; Premier 60/month; free accounts created before 3 Sep 2026 get up to 7 lifetime trial downloads, later accounts may occasionally receive trials; trial downloads are not commercial; one song counts once, stems included; unused downloads do not roll over; Studio downloads are exempt; extra downloads can be bought | https://help.suno.com/en/articles/13614785 ; https://help.suno.com/en/articles/13876865 | Official |
-| Songs **downloaded while subscribed** are granted commercial-use rights; that does not guarantee copyright, which is determined by the user's copyright office | https://help.suno.com/en/articles/9601665 ; https://help.suno.com/en/articles/9601985 | Official |
+| Suno's help page lists two paid subscriptions: Pro and Premier; both include commercial-use rights; Studio is included with Premier | https://help.suno.com/en/articles/14617153 | Official; edited 7 Nov 2026; rechecked 2026-12-11 |
+| Free plan: 50 credits/day and personal, non-commercial use; Suno's ownership FAQ says Suno retains ownership of songs made on Free | https://help.suno.com/en/articles/9601601 ; https://help.suno.com/en/articles/2416769 | Official; ownership page edited 7 Jan 2026 |
+| Pro 2,500 credits/month; Premier 10,000/month | https://help.suno.com/en/articles/2417089 | Official; page edited 19 Dec 2025, not independently rechecked on 2026-12-11 |
+| Downloads: Free has 0 monthly download credits but up to 7 one-time lifetime trial downloads for personal/non-commercial use; Pro 20/month; Premier 60/month; monthly allowances reset on billing date and unused downloads do not roll over; multiple formats and stems for one song count as one download; Studio workflows are not subject to the download limit | https://help.suno.com/en/articles/13614785 ; https://help.suno.com/en/articles/13876865 | Official; rechecked 2026-12-11 |
+| Commercial-use wording has two milestones in Suno help pages: the current download FAQ grants commercial rights to songs downloaded while the user is a paying subscriber; an older ownership FAQ says songs created on Pro/Premier are owned by the user and retain commercial rights after cancellation. Do not treat creation, download allowance, ownership and licence as interchangeable; check the current terms for the specific song | https://help.suno.com/en/articles/13614785 ; https://help.suno.com/en/articles/2416769 ; https://help.suno.com/en/articles/14617153 | Official pages; wording differs by page/date, clarified here rather than collapsed into one rule |
 | A remix of another creator's song is not eligible for commercial use; your own paid-plan song can be | https://help.suno.com/en/articles/5663873 ; https://help.suno.com/en/articles/9604993 | Official |
 | Weirdness is Safe ↔ Chaos with 50% normal; Style Influence is Loose ↔ Strong; Audio Influence appears with an upload | https://help.suno.com/en/articles/6141377 | Official |
 | Exclude sits under Advanced Options and takes instruments, genres, etc. | https://help.suno.com/en/articles/3161921 | Official |
@@ -35,8 +36,8 @@ pages disagree, record both rather than choosing the convenient one.
 | Inspire takes a playlist of your own songs; 3–5 works best | https://help.suno.com/en/articles/6882753 | Official |
 | Personas are public by default | https://help.suno.com/en/articles/3484161 | Official |
 | Voices: 15 s–4 min source, pick the best two minutes, spoken verification, 18+, location-gated, Voice model in the selector | https://help.suno.com/en/articles/11362369 ; https://help.suno.com/en/articles/11362433 | Official |
-| Audio uploads: free up to 8 min; Pro and up up to 30 min | https://suno.com/pricing | Official; current pricing page |
-| Users retain the rights to lyrics they write | https://help.suno.com/en/articles/2415873 | Official |
+| Audio uploads: free up to 8 min; Pro and Premier up to 30 min | https://suno.com/pricing | Official; pricing page checked 2026-12-11 |
+| Users retain ownership and rights to their original lyrics input into Suno, regardless of plan | https://help.suno.com/en/articles/2415873 | Official; edited 19 Dec 2025 |
 | Edit Lyrics (web, Dec 2026) reopens Create in Advanced with the original settings, generates two new songs, is designed to keep melody/vocals/arrangement but other parts may differ, and saves a new version | https://help.suno.com/en/articles/15021953 ; https://suno.com/release-notes | Official |
 | Suno MCP (beta, Oct 2026) connects Suno to Claude, ChatGPT, Claude Code and other MCP clients; creates songs conversationally, covers/extend/remixes; all plans; uses credits | release notes, https://suno.com/release-notes | Official |
 | Suno MCP endpoint is `https://api.suno.com/mcp`; connect by signing in and authorising, no API key; all plans, some features need a paid plan; songs save to the Library | https://help.suno.com/en/articles/14551361 ; https://help.suno.com/en/articles/14551425 | Official |
@@ -48,7 +49,6 @@ pages disagree, record both rather than choosing the convenient one.
 |---|---|---|
 | Style ~1,000 / lyrics ~5,000 / exclude ~1,000 chars; title 80 safe | MusicPrompt v6 guide (limits read off the live form, Sep 2026), https://www.musicprompt.ai/guides/suno-v6-prompt-guide | Medium-high |
 | Weirdness and Style Influence use a 0–100 range; Variety is a five-stop control (0 Off, 1 Normal, 2 High, 3 Extra, 4 Max) | MusicPrompt, https://musicprompt.ai/guides/suno-variety-slider ; suno-cli, https://www.npmjs.com/package/@usedhonda/suno-cli ; v6 FAQ names only 0, https://help.suno.com/en/articles/13924481 | Medium-high; two independent sources, matches the form |
-| Platinum: 15,000 song credits, 120 downloads, visual credits, $120/month | https://suno.com/pricing ; price tracker, https://usagepricing.com/blueprint/activity/suno-2026-11-23-platinum-plan-launch | Medium-high |
 | Some API wrappers cap `negative_style` at 200 and reject it on free accounts | AI Music API limits, https://api.sunoapi.com/en/blog/suno-ai-prompt-character-limits | Medium (third-party, not Suno) |
 | Free-plan render: a job sending `negative_style`, sliders and forced vocal gender was rejected with `feature_not_on_plan`; the plain title/style/lyrics/model retry worked; two `v6-mini` takes cost 10 credits | Our test, 2026-12-10 | Observed; one Free account |
 | Negatives in Style are unreliable; move them to Exclude | 585-generation test reported by MusicPrompt / HookGenius | Medium |
@@ -80,7 +80,7 @@ pages disagree, record both rather than choosing the convenient one.
 | German rap has been a subculture since the early 1980s; local scenes in Hamburg, Munich, Stuttgart, Heidelberg, Berlin, Düsseldorf, Cologne and the Ruhr; 1990s establishment, 2000s battle/gangsta, 2010s internet/charts, 2020s drill/melodic/pop crossover | Wikipedia, "Deutscher Hip-Hop", https://de.wikipedia.org/wiki/Deutscher_Hip-Hop ; Deutschlandfunk, "Geschichte des Deutsch-Rap", https://www.deutschlandfunk.de/geschichte-des-deutsch-rap-wie-die-kuechenschabe-nach-dem-100.html ; Goethe-Institut, "Rap spricht", https://goethe.de/ins/in/de/kul/lak/glc/-/23474982.html | Secondary overviews; dates for named records checked against their entries |
 | 1980 G.L.S. United "Rapper's Deutsch"; 1983 Die Toten Hosen "Hip Hop Bommi Bop"; 1989 Fresh Familee "Ahmet Gündüz"; 1992 Advanced Chemistry "Fremd im eigenen Land" and Die Fantastischen Vier "Die da!?!"; 2001 Aggro Berlin; 2003 Bushido *Vom Bordstein bis zur Skyline* | German Wikipedia, "Deutscher Hip-Hop", and the named artist/track entries | Dates checked 2026-12-10; secondary |
 | Women and the DACH scene named in the shelf (Cora E., Sabrina Setlur, Tic Tac Toe, Big Zis, Steff La Cheffe, Mieze Medusa, Badmómzjay, Shirin David, Haiyti, Paula Hartmann) are listening references, not a ranking | Named artist entries and scene overviews | Names only; no technique claimed |
-| Kollegah — "Armageddon" (2013 freetrack, prod. Phil Fanatic, Hookbeats & Sadikbeatz) is a user-nominated high-skill benchmark; use it to test rhyme architecture, breath control and long-form construction, not to claim a technique without listening; the content is a conspiracy persona, not a model | User nomination, 2026-12-10; release context: hiphop.de, https://hiphop.de/magazin/hintergrund/in-12-songs-kollegahs-weg-an-deutschrap-spitze-297141 ; video, https://youtu.be/JAE0KtU0tuc | Judgement; verify by ear |
+| Kollegah — "Armageddon" (2013 freetrack, prod. Phil Fanatic, Hookbeats & Sadikbeatz) is a user-nominated listening benchmark, not a universal definition of skill; use it to examine rhyme architecture, breath control and long-form construction, not to claim a technique without listening | User nomination, 2026-12-10; release context: hiphop.de, https://hiphop.de/magazin/hintergrund/in-12-songs-kollegahs-weg-an-deutschrap-spitze-297141 ; video, https://youtu.be/JAE0KtU0tuc | Judgement; verify by ear |
 
 ## Data — public catalog analysis
 
@@ -105,7 +105,7 @@ it as proof.
 
 | Claim | Source | Confidence |
 |---|---|---|
-| `gruut` + `gruut-lang-de` provide German IPA from a lexicon and a G2P model in pure Python; no eSpeak binary | gruut README, https://github.com/rhasspy/gruut ; gruut-lang-de, https://pypi.org/project/gruut-lang-de/ | Tested on Windows/Python 3.12, 2026-12-10 |
+| `gruut` + `gruut-lang-de` provide German phoneme output from a lexicon and G2P model in pure Python; no eSpeak binary | gruut README, https://github.com/rhasspy/gruut ; gruut-lang-de, https://pypi.org/project/gruut-lang-de/ | Tested on Windows/Python 3.12, 2026-12-10; stress marks checked at runtime and never assumed if absent |
 | `phonemizer` uses eSpeak NG; the Windows install is the eSpeak NG `.msi` | phonemizer install docs, https://bootphon.github.io/phonemizer/install.html ; eSpeak NG releases, https://github.com/espeak-ng/espeak-ng/releases | Official docs |
 | eSpeak NG winget id `eSpeak-NG.eSpeak-NG`; ffmpeg id `Gyan.FFmpeg` | winget package metadata, used in the wizard | Package IDs checked 2026-12-10 |
 | Portable eSpeak: `msiexec /a` extracts the official MSI without admin; phonemizer needs both `set_library` and `set_data_path`; the extracted `espeak-ng.exe` is not used; the MSI hash is verified | eSpeak NG release 1.52.0; local test with phonemizer 3.6.0 | Tested on Windows, 2026-12-10 |
