@@ -264,10 +264,11 @@ package lives in `examples/jobs-example.json`.
 2. `idempotency_key: "<project>-<id>-v1"`. Reuse it on timeout; a new key means a
    real new attempt.
 3. Create → wait for all clip ids → judge → download only the chosen take.
-4. Downloads consume the paid-plan allowance (Pro 20/month, Premier 60/month).
-   Multiple formats and stems for one song count as one download. Free has no
-   monthly download credits; it has up to seven one-time lifetime trial
-   downloads for personal, non-commercial use. Ask the owner before confirming.
+4. Downloads consume the paid-plan allowance (Pro 20/month, Premier 60/month,
+   Platinum 120/month). Multiple formats and stems for one song count as one
+   download. Free has no monthly download credits; it has up to seven one-time
+   lifetime trial downloads for personal, non-commercial use. Ask the owner
+   before confirming.
 5. Save `out/<order>_<id>_take<A|B>.wav` and write ids, chosen take, model and
    settings to `out/manifest.json`.
 6. Never re-render released songs; never publish; do not switch model, enable
@@ -279,11 +280,11 @@ package lives in `examples/jobs-example.json`.
 - **Free:** 50 credits/day and v6-mini. Free use is personal and non-commercial.
   There are no monthly download credits, but each Free account gets up to seven
   one-time lifetime trial downloads; trial downloads are non-commercial.
-- **Pro and Premier:** Suno's current help page lists these two paid plans.
-  Download allowances are 20/month for Pro and 60/month for Premier. Premier
-  includes Studio; Studio workflows are not subject to the download limit.
-  Generation credits are separate from download credits; see `sources.md`
-  for the date on the credit-allocation page.
+- **Paid plans:** Pro has 2,500 song credits and 20 downloads/month; Premier has
+  10,000 credits and 60 downloads/month; Platinum has 15,000 credits, 20,000
+  Visual credits and 120 downloads/month. Premier and Platinum include Studio;
+  Studio workflows are not subject to the download limit. Generation credits
+  are separate from download credits; see `sources.md` for source dates.
 - **Rights:** Suno's current download FAQ says songs downloaded while paying
   subscribers have commercial-use rights. An older ownership FAQ ties user
   ownership and commercial use to creation while subscribed. These are not the

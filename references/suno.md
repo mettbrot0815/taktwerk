@@ -9,8 +9,8 @@ is listed with its confidence in `sources.md`.
 
 | Model | Who has it | Use |
 |---|---|---|
-| `v6` | Pro and Premier | Default. Follows direction, finished-sounding |
-| `v6-wild` | Pro and Premier | Exploration, genre switches, texture, less predictable |
+| `v6` | All paid plans (Pro, Premier, Platinum) | Default. Follows direction, finished-sounding |
+| `v6-wild` | All paid plans (Pro, Premier, Platinum) | Exploration, genre switches, texture, less predictable |
 | `v6-mini` | All plans | Fast and free; sketches and lyric tests |
 
 - **v6 replaced every older model for new generations.** Old songs stay
@@ -20,13 +20,14 @@ is listed with its confidence in `sources.md`.
 - **Max Mode** is worth it for songs over two minutes, covers that must stay
   close to the source, style transfer, and keeping a voice consistent across a
   track. For short sketches, standard mode is enough.
-- **Plans:** Suno's current help page lists two paid subscriptions: Pro and
-  Premier. Free receives 50 credits that renew daily; Pro and Premier credit
-  allowances are listed separately in `sources.md`. Download allowances
-  are separate from song-generation credits: Free has zero monthly download
-  credits but up to seven one-time lifetime trial downloads; Pro has 20 per
-  month and Premier 60. Studio workflows are not subject to those download
-  limits.
+- **Plans:** Free receives 50 credits that renew daily. Paid tiers are Pro
+  (2,500 song credits/month), Premier (10,000) and Platinum (15,000 plus 20,000
+  Visual credits); see `sources.md` for current page dates. Download allowances
+  are separate from generation credits: Free has zero monthly download credits
+  but up to seven one-time lifetime trial downloads; Pro has 20/month, Premier
+  60 and Platinum 120. Studio workflows are not subject to those download limits.
+  The help-centre page that says there are only two paid plans is older than the
+  current pricing page and Platinum FAQ.
 - **Feature gates:** Studio is Premier and up. Replace Section is Pro and up.
   Voices is location-gated and not available to under-18 accounts. Free accounts
   can reject the advanced package (`negative_style`, sliders, forced vocal
