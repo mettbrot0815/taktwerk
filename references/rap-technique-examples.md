@@ -20,7 +20,7 @@ Keine Drohung, kein Theater, nur die Stunden darin
 Du hast sauber kalkuliert, ich hab jede Schicht notiert
 Und die Zahl auf deinem Ausdruck hat sich dreimal halbiert
 Ich schieb dir die Kopie rüber: „Lies sie laut vor“
-Jetzt klingt selbst dein Taschenrechner plötzlich nicht mehr so
+Du tippst alles neu ein und schaust nicht mehr hoch
 ```
 
 **What the technique is doing**
@@ -35,9 +35,9 @@ Jetzt klingt selbst dein Taschenrechner plötzlich nicht mehr so
   stressed `/iːɐ̯t/` ending. It is a one-syllable rhyme, not a multi.
 - The repeated `Summe` is deliberate emphasis and self-correction, not a
   failed attempt at variety.
-- The last bar is a punchline candidate: it personifies the calculator lightly.
-  Check whether it lands when spoken; if it feels too cute, cut it rather than
-  adding another explanation.
+- The last two bars move the scene forward instead of explaining the point: the
+  other person has to check the figures again. Keep the action concrete; do not
+  force a punchline onto a moment that works through restraint.
 
 **Stress sketch (approximate lexical stress, not beat placement)**
 
