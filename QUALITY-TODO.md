@@ -10,10 +10,12 @@ Status key: `[x]` complete in the repository; `[~]` in progress;
 are actually recorded — not that the whole quality problem is solved.
 
 Milestone status: the German-rap implementation baseline was merged in PR #6
-(version 5.11.7); the current `main` release line is version 5.11.9 at
-`076ba9f` (PR #7, 2026-12-11). The implementation and cross-platform CI are
-shipped. Quality evidence remains open: native German listener review,
-independent blind evaluation and rendered-performance checks.
+(version 5.11.7); the current code baseline is version 5.11.9 at `076ba9f`
+(PR #7, 2026-12-11). PR #8 later synced release-readiness documentation only;
+it changed no skill or script behaviour and required no version bump. The
+implementation and cross-platform CI are shipped. Quality evidence remains
+open: native German listener review, independent blind evaluation and
+rendered-performance checks.
 
 ## Baseline
 
@@ -174,10 +176,11 @@ the work.
 
 ## Release readiness — 5.11.9
 
-The current release line is `main` at `076ba9fb3456251b93070b979b1a3252903dce39`.
-The GitHub Actions validation run for this exact commit completed successfully
-on 2026-12-11. This confirms the configured automated validation job only; it
-does not fill the human-evaluation or performance evidence gaps.
+The 5.11.9 code baseline is `076ba9fb3456251b93070b979b1a3252903dce39`
+(PR #7). The GitHub Actions validation run for this exact commit completed
+successfully on 2026-12-11. This confirms the configured automated validation
+jobs only; it does not fill the human-evaluation or performance evidence gaps.
+Later documentation-only commits do not change this code baseline.
 
 - [x] Align the release record with the current main commit and version.
 - [ ] Complete the W01/W02 pilot as a matched, blinded Taktwerk-vs-baseline test.
