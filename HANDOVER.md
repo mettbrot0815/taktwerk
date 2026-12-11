@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.11.0, public beta
+- Version: 5.11.6, public beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -45,9 +45,12 @@ do not own it.
   high-skill axis table, the German rap costumes, regional markers and a five-era
   listening shelf with no canon. Claims are labelled established / convention /
   judgement.
-- `references/rap-examples.md`: four original 8-bar passages (battle,
-  storytelling, trap/melodic, street/gangsta), each annotated by mode and
-  checked by `scripts/check_rap_examples.py` with `--verse-only`.
+- `references/rap-examples.md`: four complete replacement 8-bar editorial candidates (battle, storytelling, trap/melodic and street/social portrait). Their rhyme annotations were re-audited; they are not native-speaker certified or performance-tested.
+- `references/rap-examples-audit.md`: line-level findings for the superseded teaching passages; historical diagnosis only.
+- `references/rap-fixture-audit.md`: editorial audit of the `Kaliber` and `Zeugenzeile` repository fixtures; neither is a gold standard.
+- `references/rap-technique-examples.md`: annotated positive technique candidates, including a technical 90-BPM boom-bap passage; sound labels are conservative and performance remains unverified.
+- `references/german-rap-quality.md`: German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath questions, mode-relative quality questions and performance-status labels.
+- `QUALITY-TODO.md`: active quality-audit roadmap and remaining evidence gaps.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
 - `references/subagent-review.md`: the fresh-context second reader — when to run
