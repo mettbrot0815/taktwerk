@@ -30,7 +30,7 @@ are actually recorded — not that the whole quality problem is solved.
 
 Second milestone: the four existing passages have been audited and demoted to
 provisional diagnostic drafts; their old annotations are withdrawn. Twelve
-fixed craft-evaluation cases are now authored. Full block rewrites, native
+fixed craft-evaluation cases are now authored. Full block rewrites, curated positive/negative teaching pairs, native
 review and actual evaluation runs are still open.
 
 First implementation milestone is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`:
@@ -45,11 +45,14 @@ corpus is not yet certified or repaired; continue with the bar-by-bar audit.
 - [x] Mark all four current examples as provisional diagnostic drafts, withdraw
   overconfident rhyme/quality annotations, and state that mechanical validation
   is not a native-ear verdict.
-- [ ] Re-read the full German rap fixtures in `examples/`, including
-  `Kaliber` and the 16-bar example. Keep the storytelling benchmark separate
+- [x] Re-read the full German rap fixtures in `examples/`, including
+  `Kaliber` and the 16-bar example; record findings in
+  `references/rap-fixture-audit.md`. Keep storytelling benchmarks separate
   from technical-rhyme benchmarks.
-- [ ] Add deliberately flawed negative examples with diagnosis and repair, so
-  the skill learns both what to do and what to reject.
+- [x] Preserve deliberately flawed lines as diagnostic negatives with
+  line-level findings and repair direction in `references/rap-examples-audit.md`
+  and `references/rap-fixture-audit.md`; curated positive/negative teaching
+  pairs remain a later task.
 
 Acceptance: no example is called a gold standard solely because it is original,
 annotated or passes the mechanical checker. Any claim of native naturalness is
@@ -57,15 +60,15 @@ labelled as requiring a human/native read unless one has actually happened.
 
 ## P1 — German authenticity and rap-specific review
 
-- [ ] Add a German mouth test: natural syntax, spoken word order, register,
+- [x] Add a German mouth test: natural syntax, spoken word order, register,
   colloquial contractions, compounds, stress, dialect consistency and
   code-switching with a reason.
-- [ ] Distinguish errors from deliberate artistic departures: unusual syntax,
+- [x] Distinguish errors from deliberate artistic departures: unusual syntax,
   abstraction, repetition, symmetry, cliché, dialect and surreal imagery are
   evaluated by their function, not banned.
-- [ ] Create a rap-specific review order that checks voice and natural German
+- [x] Create a rap-specific review order that checks voice and natural German
   before polishing images or rhyme density.
-- [ ] Expand mode-relative checks for battle, storytelling, street and
+- [x] Expand mode-relative checks for battle, storytelling, street and
   trap/melodic writing; add technical boom-bap/multis as an explicit craft axis
   without making density a universal requirement.
 - [ ] Add annotated bars for internal rhyme, multis, rhyme chains, pauses,
@@ -87,7 +90,7 @@ serves — without pretending a syllable count proves flow.
   rhyme-first inversions and generic stock imagery.
 - [ ] Record model/agent, prompt, output, reviewer notes and regressions. Run
   multiple generations per case; do not cherry-pick the best sample.
-- [ ] Define a human review rubric for native naturalness, meaning, voice,
+- [x] Define a human review rubric for native naturalness, meaning, voice,
   prosody, rhyme, flow, structure and originality. Use words and evidence, not
   an unexplained composite score.
 - [ ] Keep the automatic checker explicitly scoped to mechanical findings.
