@@ -34,10 +34,14 @@ Der Hausmeister kennt die Tür — du kennst nur deinen Text
 ```
 
 **Craft notes:** The first two bars establish the contrast and the opponent's
-claim without a forced inversion. „Beleg / steht“ is a loose vowel/consonant
-echo, not an exact rhyme. „Ton / davon“ is a clearer end-rhyme pair. The last
-two bars turn the paperwork/position motif into a concrete exit image. The
-ending is a punchline candidate, not a proven crowd reaction.
+claim without a forced inversion; „Beleg / zählt“ is not a rhyme. „davon /
+Ton“ is also not a clean end rhyme in ordinary German pronunciation, and
+„wegsieht / steht“ should not be sold as one. This block is intentionally
+argument-led rather than a technical rhyme showcase. The paperwork/position
+motif returns in „Laufzettel“ and the housemaster image, but the final line is
+not yet a fully convincing punchline: „du kennst nur deinen Text“ is broad
+and could be sharper or more specifically tied to the opponent's borrowed
+victories. Treat that as a revision target, not a success claim.
 
 ## 2. Storytelling — „Rückgabe“
 
@@ -62,12 +66,13 @@ Der Schlüssel bleibt vor ihrer Tür; ich nehm nur meinen Weg
 [End]
 ```
 
-**Craft notes:** The scene advances by physical actions: entering, noticing,
-placing, hearing, leaving. „Brief / schrieb“ is a clear end-rhyme; „geh / Weg“
-is an approximate rhyme in ordinary German pronunciation. The final couplet
-does not explain the relationship or declare the narrator healed. „Einen Spalt
-zu lang“ is intentionally ambiguous; a native read should decide whether it
-sounds evocative or merely imprecise.
+**Craft notes:** The scene advances by physical actions: noticing the building,
+handling the key, placing it down and leaving. „Müll / herausgekratzt“ does
+not rhyme. „Brief / schrieb“ is an imperfect rhyme (the long vowel matches,
+the final consonants differ); „geh / Weg“ is a loose vowel echo, not a clean
+end rhyme. The final couplet does not explain the relationship or declare the
+narrator healed. The changed light in the stairwell is an image, but its
+connection to the decision is still implicit and needs a listener read.
 
 ## 3. Trap / melodic — „Nicht rangehen“
 
@@ -93,11 +98,13 @@ Morgen sag ich dir, warum heut kein Wort mehr möglich ist
 ```
 
 **Craft notes:** The repeated phrase is the structural anchor, not a claim of
-technical rhyme density. „verpasste“ is elliptical after „drei“ and may read
-as clipped contemporary speech; test it aloud and replace it if the missing
-noun feels like a writing trick. „Bank / Rand“ is an imperfect end-rhyme
-relationship. The final line delays the explanation but does not yet reveal
-whether that delay is justified by a larger song.
+technical rhyme density. The first line is grammatically complete: „drei
+Anrufe verpasst“; the earlier elliptical „verpasste“ note no longer applies.
+„Bank / Rand“ share a broad /a/ vowel but not the same rhyme tail, so call it
+assonance rather than an imperfect end rhyme. The final line delays the
+explanation but does not yet reveal whether that delay is justified by a
+larger song. „mir wird davon ganz flau“ is a familiar phrase and should be
+tested against the intended speaker's voice.
 
 ## 4. Street / social portrait — „Spätschicht“
 
@@ -123,11 +130,14 @@ Die Stadt macht Überstunden, doch sie schreibt sie nirgends rein
 ```
 
 **Craft notes:** The perspective is observational; the people are not props for
-a narrator's toughness. „Mal / Regal“ is a loose, stress-sensitive sound
-relationship, not an exact rhyme. „Kurve / findet“ does not rhyme and is not
-presented as if it did. The last couplet makes the social observation through
-an image and a turn of phrase; „schreibt sie nirgends rein“ risks sounding
-like a neat slogan, so it needs an unprompted listener read.
+a narrator's toughness. The first six line endings do not form a coherent
+rhyme scheme; do not infer one from „Mal / Regal“ or „Kurve / findet“ (neither
+pair is present in this version). „ein / rein“ is a clear end-rhyme pair.
+The final couplet makes the social observation through a turn of phrase;
+„schreibt sie nirgends rein“ risks sounding like a neat slogan, so it needs an
+unprompted listener read. „Der Fahrer wartet kurz, bis der Junge wieder sitzt“
+is concrete but the reason for the wait is not yet clear; consider making the
+driver's action more causally specific.
 
 ## Adversarial pair — when the rhyme chooses the sentence
 
