@@ -46,8 +46,10 @@ himself. It is not the same as the scene counterpart. A verse can be narrated to
 the listener while the foreman stands in front of him.
 
 **Exception:** an observational or scene-setting opening may delay the objective,
-but it must earn the delay with a voice or an image that holds. If neither the
-objective nor the counterpart is clear by bar 8, it is a scene report, not a rap.
+but it must earn the delay with a voice or an image that holds. For a battle or goal-driven verse, if neither is clear by bar 8, diagnose the
+delay. An observational or storytelling verse may withhold the objective or
+counterpart longer when the voice, scene or reveal earns that choice; do not
+disqualify it by a bar-count rule.
 
 ### Choose the mode first
 
