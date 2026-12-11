@@ -33,7 +33,7 @@ not an API client: it produces text you paste into Suno.
   and section order.
 - **Rap as the lead wedge.** A mode-relative diagnosis (battle, storytelling,
   street, trap), a high-skill axis table, a scene map instead of a canon, and
-  four original annotated 8-bar passages.
+  four provisional 8-bar diagnostic drafts with a line-level audit; they are not presented as gold standards or native-speaker-certified examples.
 - **A second reader.** If your agent supports subagents, a fresh context audits
   the finished text before you spend credits; it diagnoses, never rewrites.
 - **Optional power tools.** German IPA for rhyme candidates, a BPM/bar grid, a
@@ -173,6 +173,9 @@ taktwerk/
 ├── BETA.md                  # 15-minute tester session and report form
 ├── HANDOVER.md              # maintainer state, decisions, next moves
 ├── QUALITY-TODO.md          # active German rap quality audit
+├── references/german-rap-quality.md # German rap review method
+├── references/rap-examples-audit.md # line-level example audit
+└── .github/eval/GERMAN-RAP-QUALITY.md # fixed craft evaluation cases
 ├── CONTRIBUTING.md          # pull-request checks and rules
 ├── CHANGELOG.md
 ├── THIRD-PARTY.md
