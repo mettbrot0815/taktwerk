@@ -11,6 +11,7 @@ project: bands and projects consume it, they do not own it.
 - `tools/` — optional extras (G2P, audio); may need packages, never required.
 - `examples/` — validated fixtures, not documentation.
 - `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`.
+- `QUALITY-TODO.md` — active German rap quality audit; update it as work progresses.
 - `BETA.md` — tester install, first session and report form.
 - `THIRD-PARTY.md` — quoted works and the quotation policy.
 - `study/` — private, gitignored corpus; never commit it.
