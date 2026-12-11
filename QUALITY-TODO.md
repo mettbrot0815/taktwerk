@@ -41,6 +41,10 @@ Implementation is consolidated in draft PR [#6](https://github.com/mettbrot0815/
 - [x] Replace all four weak teaching passages as complete 8-bar blocks in
   `references/rap-examples.md`; retain the old line-level audit as historical
   diagnosis. The new passages are editorial candidates, not certified examples.
+- [x] Complete a second editorial pass: remove a clear German idiom error in
+  the battle draft, make the storytelling exit causally legible, repair an
+  awkward trap closing line, and clarify the street-scene action. This remains
+  an internal editorial pass, not independent native-speaker review.
 - [ ] Native German listener review and read-aloud/rap performance check for
   each replacement; revise any line that fails either test.
 - [x] Mark the four old drafts as provisional diagnostics and withdraw their
@@ -117,11 +121,13 @@ the work.
 - [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
 - [x] Update version metadata to 5.11.7 after correcting the technical boom-bap stress/rhyme analysis and aligning W02.
-- [x] GitHub Actions on PR head `762295c97b00f06f34d12cda053634f7c3889622`:
+- [x] GitHub Actions on PR head `3cc86e2c20e4aca124ef3d7de24ec29009b8064f`:
   `checks (ubuntu-latest)`, `checks (macos-latest)`,
   `checks (windows-latest)` and `optional-tools` all completed successfully
   on 2026-12-11. This is CI evidence for that exact commit, not a local full-suite
   run or a lyric-quality verdict.
+- [ ] Re-run CI on the later editorial commits; do not infer their status from
+  the earlier green commit.
 - [ ] Review the final diff for scope creep and unsupported claims.
 - [x] Protect the default branch with active ruleset `Protect main`: PR required,
   deletion and force-push blocked, and the three platform CI checks required.
