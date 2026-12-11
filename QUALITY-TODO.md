@@ -9,11 +9,11 @@ Status key: `[x]` complete in the repository; `[~]` in progress;
 `[ ]` not started. A checked item means the change and its stated verification
 are actually recorded — not that the whole quality problem is solved.
 
-Milestone status: the implementation for this pass is merged on `main` as version
-5.11.7 (commit `9fbf0f8`, PR #6, 2026-12-11). The checklist therefore separates
-shipped code from evidence that still has to come from outside the repository:
-native German listener review, independent evaluation runs and
-rendered-performance checks.
+Milestone status: the German-rap implementation baseline was merged in PR #6
+(version 5.11.7); the current `main` release line is version 5.11.9 at
+`076ba9f` (PR #7, 2026-12-11). The implementation and cross-platform CI are
+shipped. Quality evidence remains open: native German listener review,
+independent blind evaluation and rendered-performance checks.
 
 ## Baseline
 
@@ -170,3 +170,26 @@ the work.
    storytelling aesthetic.
 4. Do not label examples "validated" without saying what was validated.
 5. Update this file as work progresses; leave unfinished items visibly open.
+
+
+## Release readiness — 5.11.9
+
+The current release line is `main` at `076ba9fb3456251b93070b979b1a3252903dce39`.
+The GitHub Actions validation run for this exact commit completed successfully
+on 2026-12-11. This confirms the configured automated validation job only; it
+does not fill the human-evaluation or performance evidence gaps.
+
+- [x] Align the release record with the current main commit and version.
+- [ ] Complete the W01/W02 pilot as a matched, blinded Taktwerk-vs-baseline test.
+- [ ] Record all pilot generations and reviewer decisions; retain failures.
+- [ ] Obtain independent native German review of the teaching examples.
+- [ ] Test at least one matched Suno render pair if credits and access permit.
+- [ ] Re-run the release checks on the final candidate and inspect the packaged
+  install artifact.
+- [ ] Decide explicitly whether evidence supports a beta maintenance release,
+  a broader public beta announcement, or continued beta status. Do not remove
+  the beta label or claim general superiority without evidence.
+
+Release policy: automated validation, editorial review, native-speaker review,
+blind text evaluation and rendered performance are separate evidence classes.
+A pass in one class never substitutes for another.

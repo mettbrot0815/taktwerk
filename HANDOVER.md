@@ -14,9 +14,10 @@ do not own it.
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
 - Version: 5.11.9, public beta
-- Git state: `main` at `9fbf0f8` (`Taktwerk 5.11.7: unified German rap quality
-  and tooling`, PR #6 merged 2026-12-11). `main` is the tested release line;
-  feature work goes through a branch and a pull request.
+- Git state: `main` at `076ba9f` (`docs: align QUICK and DEEP workflow`,
+  PR #7 merged 2026-12-11); current version 5.11.9. The GitHub Actions
+  validation run for this exact commit completed successfully. Feature work
+  goes through a branch and a pull request.
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -164,8 +165,8 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 
 ## Open quality evidence
 
-The implementation is merged and shipped in 5.11.7. What remains open is
-evidence, not code:
+The German-rap implementation baseline shipped in 5.11.7; the current release
+line is 5.11.9. What remains open is evidence, not an unmerged feature branch:
 
 - **Native review.** No independent native German rapper has yet reviewed the
   four replacement 8-bar candidates or the technique examples aloud; they are
@@ -309,21 +310,21 @@ runs in pre-commit, not CI.
 
 ## Next moves
 
-1. Share the public link with 3–5 testers on different agents (OpenCode, Claude
-   Code, Codex, Gemini). Point them at `BETA.md`, ask for the filled report, not
-   "was it good". The project is in beta; there is no separate launch. Their
-   reports cover clients we do not install here.
-2. Re-run the 16-bar baseline when the prompt or model changes; the first
-   baseline is recorded above. Do not turn the twelve pending questions into
-   claims before then.
-3. Re-run T12 when the rap reference or the checker changes; the 2026-12-10 run
-   is recorded in `RESULTS.md`.
-4. Run one real render per genre card and fix the cards that drift. Do not burn
-   credits on tests; use v6-mini, which still reports tags.
-5. Turn the recurring complaints into reference edits, one commit each, bumping
-   `metadata.version` and `CHANGELOG.md`.
-6. German AI-hit check, no hunting: one documented case (Butterbro, Udio, #48,
-   August 2024). Record the next named case the same way; no chart trawling.
+The release-readiness sequence is maintained in `QUALITY-TODO.md`, with the
+matched comparison protocol in `.github/eval/BLIND-TEST.md`. Priority order:
+
+1. Keep the QUICK writing path lean; do not add evaluation overhead to ordinary
+   writing.
+2. Run the pre-registered W01 storytelling and W02 technical boom-bap pilot
+   against a strong neutral prompt under matched model and account conditions.
+   Keep every sample and blind the reviewers.
+3. Obtain independent native German review of the four teaching examples and
+   the technical annotations. Until then they remain editorial candidates.
+4. Run matched Suno performance checks only when credits/access permit; record
+   text quality and render quality separately.
+5. Re-run the complete release checks, inspect the beta package and verify
+   installation instructions before changing the public release status.
+6. Make release claims only at the level supported by recorded evidence.
 
 ## Suno evidence
 
