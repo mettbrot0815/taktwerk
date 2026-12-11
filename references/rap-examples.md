@@ -1,7 +1,8 @@
 # Rap examples, annotated
 
 Four original 8-bar passages, one per mode. They are written for this repo, not
-quoted from anyone. Each is checked with `check_song.py --verse-only`; the
+quoted from anyone. `scripts/check_rap_examples.py` extracts each passage and
+checks its package and verse structure with `check_song.py --verse-only`; the
 annotations describe the intended sound pattern, not an automatic verdict from
 the checker.
 
@@ -130,7 +131,7 @@ space, repetition and a stable vocal motif more than a dense end-rhyme chain.
 **What would make it weak.** Filling every gap with an ad-lib, adding a rhyme
 that interrupts the melody, or explaining why the speaker will not go upstairs.
 
-## 4. Street / neighbourhood
+## 4. Street / gangsta (neighbourhood portrait)
 
 ```text
 TITLE: Späti, halb sieben

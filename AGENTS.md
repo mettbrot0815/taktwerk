@@ -7,7 +7,7 @@ project: bands and projects consume it, they do not own it.
 
 - `SKILL.md` — the entry point an agent loads; keep it short.
 - `references/` — loaded on demand; one question per file.
-- `scripts/` — core tools; stdlib only, so the skill installs with zero setup.
+`scripts/` — core tools; stdlib only, so the skill installs with zero setup.
 - `tools/` — optional extras (G2P, audio); may need packages, never required.
 - `examples/` — validated fixtures, not documentation.
 - `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`.
@@ -72,7 +72,8 @@ project: bands and projects consume it, they do not own it.
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
   allowlist entry to silence a finding; remove the secret and rotate it.
 - CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, all core
-  self-tests and every example file on Windows, Ubuntu and macOS; a second
+  self-tests, annotated rap-example validation and every example file on Windows,
+  Ubuntu and macOS; a second
   Windows `optional-tools` job installs gruut/librosa/faster-whisper and runs
   the G2P and audio smoke tests. Secret scanning stays in pre-commit. No skipped
   steps.

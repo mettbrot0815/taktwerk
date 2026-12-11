@@ -19,14 +19,16 @@ register, platform rules and teaching examples are corrected.
   line classification; narrows generic slop triggers and clarifies that
   `--facts` checks token presence, not semantic truth.
 - **Craft and examples.** Separates lexical stress, sentence focus and beat
-  placement without a false two-of-three rule; corrects the Kaliber continuity
-  issue, standard spelling and rhyme annotations.
+  placement without a false two-of-three rule; grounds rap-flow guidance in
+  German performance research; rewrites the four annotated rap passages and
+  validates them as executable fixtures; corrects the Kaliber continuity issue,
+  standard spelling and rhyme annotations.
 - **Suno evidence.** Rechecks the live pricing page and restores the current
   three paid tiers (including Platinum), seven lifetime Free trial downloads
   and monthly download allowances; records conflicting help-page dates and
   rights milestones instead of conflating ownership and commercial-use rights.
-- **CI.** Core validation runs on Windows, Ubuntu and macOS; optional audio/G2P
-  smoke tests remain on Windows.
+- **CI.** Core validation, including annotated rap-example checks, runs on
+  Windows, Ubuntu and macOS; optional audio/G2P smoke tests remain on Windows.
 
 ## 5.10.4 - 2026-12-11
 

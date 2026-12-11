@@ -47,7 +47,7 @@ do not own it.
   judgement.
 - `references/rap-examples.md`: four original 8-bar passages (battle,
   storytelling, trap/melodic, street/gangsta), each annotated by mode and
-  checked with `--verse-only`.
+  checked by `scripts/check_rap_examples.py` with `--verse-only`.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
 - `references/subagent-review.md`: the fresh-context second reader — when to run
@@ -89,6 +89,9 @@ do not own it.
 - `scripts/pronunciation_sheet.py`: hard words for a take (sch/tsch, clusters,
   umlauts, English-looking words, abbreviations, numbers); checklist, not a
   prediction.
+- `scripts/check_rap_examples.py`: extracts each fenced original verse from
+  `references/rap-examples.md` and validates its package/section structure with
+  `check_song.py --verse-only`; warnings remain editorial prompts, not failures.
 - `scripts/check_jobs.py`: stdlib `jobs.json` validator with `--self-test`
   (array shape, required and unknown keys, unique `id`/`order`, model set,
   settings ranges, relative source paths, missing or stale sources; every lyric
