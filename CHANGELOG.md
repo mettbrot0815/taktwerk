@@ -2,6 +2,20 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.11.1 - 2026-12-11
+
+The first audit pass withdraws unreliable teaching claims and adds fixed
+German-rap craft evaluations.
+
+- **Example audit:** `references/rap-examples.md` now labels all four passages
+  provisional and withdraws the previous overconfident annotations.
+  `references/rap-examples-audit.md` records line-level language, meaning and
+  rhyme findings. The examples are not native-speaker certified.
+- **Evaluation suite:** `.github/eval/GERMAN-RAP-QUALITY.md` adds twelve fixed
+  writing/review cases, adversarial checks and a human review record.
+- **Scope:** this does not yet replace the four example passages or constitute
+  a successful evaluation run. Those remain open in `QUALITY-TODO.md`.
+
 ## 5.11.0 - 2026-12-11
 
 A dedicated German-rap quality method separates natural language and craft
