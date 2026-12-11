@@ -1,0 +1,131 @@
+# Release checklist
+
+A reusable checklist for any release. `QUALITY-TODO.md` holds the live status of
+the *current* release candidate; this file holds the steps that stay the same.
+Nothing here replaces evidence: a green checkbox is a completed step, not proof
+of lyric quality.
+
+Version policy, in one line: a bump in `metadata.version` and `pyproject.toml` is
+required when `SKILL.md`, `references/`, `scripts/`, `examples/` or the skill
+description change. Documentation outside the skill (`README.md`, `HANDOVER.md`,
+`QUALITY-TODO.md`, `.github/`) needs a line under `## Unreleased` in
+`CHANGELOG.md`, not a version bump.
+
+## 1. Evidence classes
+
+Record each class separately. A pass in one never substitutes for another.
+
+| Class | What it is | Who can sign it off |
+|---|---|---|
+| Automated | CI matrix, self-tests, validator, package self-test | The repository |
+| Mechanical | `check_song.py` / `check_jobs.py` findings | The repository |
+| Editorial | Maintainer read of idiom, rhyme and structure | A maintainer |
+| Native | A named native German speaker reading the text aloud | A named human |
+| Performance | A recorded read or Suno render at the stated tempo | A named human |
+
+The beta label stays until Native and Performance evidence exist for the
+examples a release claims. "Editorial candidate" is the honest label before
+that.
+
+## 2. Before opening the release PR
+
+- [ ] `git fetch origin --prune`; confirm the working tree holds only intended
+      changes and no uncommitted user work.
+- [ ] Version is consistent in `SKILL.md` (`metadata.version`),
+      `pyproject.toml` and `CHANGELOG.md`.
+- [ ] `CHANGELOG.md` describes what shipped, not what was attempted.
+- [ ] No new claim in a reference lacks a row in `references/sources.md`, or a
+      fact/practice/judgement label.
+- [ ] `SKILL.md` is under 500 lines.
+- [ ] Genre count still matches the number stated in the validator and docs.
+
+## 3. Required automated checks
+
+Run all of them; a partial run is reported as partial.
+
+```sh
+pre-commit run --all-files
+python scripts/doctor.py
+python scripts/check_song.py --self-test
+python scripts/check_jobs.py --self-test
+python scripts/rhyme_lab.py --self-test
+python scripts/flow_check.py --self-test
+python scripts/check_rap_examples.py --self-test
+python scripts/check_rap_examples.py
+python scripts/pronunciation_sheet.py --self-test
+python scripts/setup_tools.py --self-test
+python scripts/package_beta.py --self-test
+python scripts/validate_skill.py . --project
+python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
+python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
+python scripts/check_jobs.py --strict examples/jobs-example.json
+python tools/audio/take_check.py --self-test
+```
+
+`pre-commit` runs `gitleaks`; a secret finding is removed and rotated, never
+allowlisted.
+
+## 4. Package
+
+- [ ] `python scripts/package_beta.py` produces `dist/taktwerk-beta-<version>.zip`.
+- [ ] Inspect the archive: no `.git`, no `__pycache__`, no `tools/.venv`, no
+      `study/`, no `out/`, no `dist/`.
+- [ ] Extract into an empty directory and re-run
+      `python scripts/validate_skill.py .` plus the core self-tests and the four
+      example lyrics from *inside* the extracted folder. This is the clean-install
+      test; it catches a file that is imported but not packaged.
+- [ ] Confirm `INSTALL.txt` and the packaged `README.md` name the supported
+      agents and the Python requirement.
+
+## 5. CI
+
+- [ ] Every job on the release commit finished `success`: the three platform
+      `checks` jobs and `optional-tools`.
+- [ ] Read the failing job, not only the badge. A skipped step is not a pass.
+- [ ] Note the exact commit SHA that was green; later documentation commits do
+      not inherit that run.
+
+## 6. Release decision
+
+Choose one, and write down why:
+
+1. Continue public beta, no tag.
+2. Verified beta maintenance release: tag and GitHub Release, beta label intact.
+3. Broader stable release: only when Native and Performance evidence exist.
+
+Blockers for option 3, until explicitly closed:
+
+- No independent native German review of the published 8-bar examples.
+- No completed blind Taktwerk-vs-baseline pilot with independent reviewers.
+- No listened render checked against the written performance labels.
+
+## 7. Publish
+
+- [ ] Merge the release PR; `main` is the tested line and stays linear.
+- [ ] `git tag -a v<version> -m "Taktwerk <version>"` on the exact verified
+      commit; push the tag.
+- [ ] Create the GitHub Release from that tag with the `CHANGELOG.md` entry as the
+      body and the beta label kept.
+- [ ] Never move or re-create a published tag; ship a new patch version instead.
+
+## 8. After publishing
+
+- [ ] Verify `npx skills add mettbrot0815/taktwerk --agent opencode --global`
+      installs the new version from a clean copy, or state that it was not
+      re-verified.
+- [ ] Confirm the release notes and `SKILL.md` version agree.
+- [ ] Update `HANDOVER.md` and `QUALITY-TODO.md` with what shipped and what is
+      still evidence, not assumption.
+- [ ] If the description changed, run the trigger cases in `.github/eval/`
+      before announcing.
+
+## 9. What a release does not prove
+
+A tag is a statement about the repository, not about the writing. Unless the
+evidence table in `HANDOVER.md` says otherwise, a release still has:
+
+- no native-speaker certification of the teaching examples;
+- no measured head-to-head win against a plain prompt;
+- no audio-verified flow or pocket claim.
+
+Keep those sentences in the release notes while they are true.
