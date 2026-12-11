@@ -76,6 +76,7 @@ labelled as requiring a human/native read unless one has actually happened.
   pauses, pickups, lexical stress and density contrast in
   `references/rap-technique-examples.md`. Syncopation/doubletime remain sketches,
   not verified performance examples.
+- [x] Add an 8-bar technical boom-bap candidate with a defensible `-gerechnet` rhyme chain, a phrase-tail rhyme, stress notes and an adversarial rhyme-first repair. Keep it explicitly unperformed and pending native review.
 - [x] Demonstrate the difference between a complex rhyme and a strong line:
   technique must improve the thought, sound or payoff. The new example labels
   one-syllable rhymes honestly and keeps a plain narrative release.
@@ -115,7 +116,7 @@ the work.
   without making the brief or drafting workflow bureaucratic.
 - [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
-- [x] Update version metadata to 5.11.5 for annotation corrections, the evaluation ledger and status cleanup.
+- [x] Update version metadata to 5.11.6 for the technical boom-bap example and stricter W02 criteria.
 - [ ] Run the full repository verification and all example validators; record
   which checks are mechanical and which are human.
 - [ ] Review the final diff for scope creep and unsupported claims.
