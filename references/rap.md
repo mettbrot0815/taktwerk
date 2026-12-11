@@ -45,11 +45,10 @@ The **lyric addressee** is who he is speaking to: the listener, the counterpart,
 himself. It is not the same as the scene counterpart. A verse can be narrated to
 the listener while the foreman stands in front of him.
 
-**Exception:** an observational or scene-setting opening may delay the objective,
-but it must earn the delay with a voice or an image that holds. For a battle or goal-driven verse, if neither is clear by bar 8, diagnose the
-delay. An observational or storytelling verse may withhold the objective or
-counterpart longer when the voice, scene or reveal earns that choice; do not
-disqualify it by a bar-count rule.
+**Exception:** an observational or scene-setting opening may delay the objective
+or counterpart when the voice, scene or reveal earns that delay. For battle and
+goal-driven verses, if neither is clear by bar 8, diagnose the delay; do not
+apply that deadline as a universal rule to storytelling.
 
 ### Choose the mode first
 
