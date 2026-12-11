@@ -13,6 +13,8 @@ project: bands and projects consume it, they do not own it.
   for their purpose and review status.
 - `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`.
 - `QUALITY-TODO.md` — active German rap quality audit; update it as work progresses.
+- `RELEASE.md` — reusable release checklist and evidence classes; the version-
+  specific status stays in `QUALITY-TODO.md`.
 - `BETA.md` — tester install, first session and report form.
 - `THIRD-PARTY.md` — quoted works and the quotation policy.
 - `study/` — private, gitignored corpus; never commit it.

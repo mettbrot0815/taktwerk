@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+Documentation only; no skill, craft or checker behaviour change.
+
+- Adds `RELEASE.md`, a reusable release checklist with the evidence classes
+  (automated, mechanical, editorial, native, performance), the clean-install
+  package test and the publish/verify steps. The version-specific status stays in
+  `QUALITY-TODO.md`.
+- Fixes the two files that made `pre-commit run --all-files` fail on `main`
+  (missing final newline in `.github/eval/README.md`, trailing blank line in
+  `.github/eval/RESULTS.md`). The hook was already configured; the tree was not
+  clean against it.
+- Links `RELEASE.md` from `README.md`, `HANDOVER.md` and `AGENTS.md`.
+
 ## 5.11.9 - 2026-12-11
 
 Clarifies that mechanical validation is optional: a lyric is no longer described

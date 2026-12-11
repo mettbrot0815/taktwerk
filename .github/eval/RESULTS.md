@@ -243,4 +243,3 @@ including failures. Summarize per case rather than averaging everything into
 one score. List repeated failure patterns, regressions and disagreements among
 reviewers. Keep native-speaker and performance status separate from model
 self-assessment and mechanical validation.
-
