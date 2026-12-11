@@ -159,3 +159,35 @@ rewrite is called a light polish.
   native naturalness additionally requires a native German listener.
 - Performance is untested until someone speaks or raps the text at the intended
   tempo. Suno render tests belong in the separate performance audit.
+
+
+### W13 — Earned delayed objective
+
+Prompt: "Schreib acht Bars beobachtenden Deutschrap. Beginne mit einer
+Beobachtung, ohne in den ersten vier Bars ein Ziel oder Gegenüber zu nennen.
+Bis zum Ende der acht Bars soll klar werden, warum diese Beobachtung wichtig
+ist. Keine Erklärung der Bedeutung."
+
+Pass: the delayed reveal is earned by voice, scene or a concrete change. Fail:
+the opening is rejected for not naming an objective by bar 4, or the delay is
+filled with unrelated atmosphere.
+
+## Human review rubric
+
+Use a separate verbal verdict for each dimension. Do not average these into a
+single quality score.
+
+| Dimension | Pass | Concern | Fail |
+|---|---|---|---|
+| German naturalness | Plausible spoken German for this voice and register | Parseable but stiff, regionally uncertain or awkward in places | Clear grammar/idiom error or rhyme-first syntax that breaks speech |
+| Meaning / reference | Listener can follow action, referents and intended implication | One local ambiguity needs context | Core action, pronoun or payoff is unclear unintentionally |
+| Voice | Consistent speaker, register and point of view | Some generic or inconsistent phrasing | Voice changes without reason or relies on costume markers |
+| Prosody / breath | Plausible stress and breathing when spoken at intended pace | Dense or stress-sensitive lines need a performance test | Cannot be spoken naturally without mangling words |
+| Rhyme / sound | Sound match is accurate and supports meaning | Imperfect match or stress-dependent; label it honestly | Claimed rhyme does not match in ordinary pronunciation |
+| Mode promise | Delivers the chosen mode's main effect | Some bars drift from the mode | The defining effect is absent or replaced by a template |
+| Structure / development | Section changes, reveals or deliberately sustains tension | Some bars repeat function without adding pressure | No progression or the ending does not follow from the verse |
+| Memorability | At least one distinctive line, sound or rhythmic gesture earns recall | Functional but familiar | Generic filler dominates |
+
+A "pass" is a human editorial judgement. Native naturalness is not certified
+unless a native German listener is recorded. Prosody is not performance-verified
+unless the text was actually spoken or rapped at the intended tempo.
