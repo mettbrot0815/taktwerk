@@ -61,14 +61,14 @@ STYLE: German vocals, Deutschrap at 88 BPM, boom-bap drums, warm upright bass, s
 EXCLUDE: trap, drill, autotune, sung chorus
 
 [Verse 1]
-Der Schlüssel liegt auf meiner Hand, der Anhänger aus Blech
+Der Schlüssel liegt in meiner Hand, der Anhänger aus Blech
 Die Haltestelle riecht nach Regen und nach kaltem Dreck
 Ich wollte nur den Schlüssel bringen, nichts sagen, nicht klingeln
 Doch im dritten Stock brennt Licht, und die Vorhänge singen
 Der Bus hält nicht, er fährt vorbei, als hätt er mich gesehen
 Ich bleib noch vor dem Hauseingang, kann noch nicht weitergehen
 Der Schlüssel bleibt in meiner Hand, der Anhänger aus Blech
-Morgen werf ich ihn ein, bevor ich's mir anders überleg
+Morgen werf ich ihn ins Fach, dann ist die Sache weg
 
 [End]
 ```
@@ -82,9 +82,9 @@ Morgen werf ich ihn ein, bevor ich's mir anders überleg
 - Bars 5–6: `gesehen / weitergehen` share the stressed long `/eː/` sequence;
   the ending is performance-dependent because the unstressed `-en` may reduce.
   Keep the compound `weitergehen` clear rather than forcing a fast reduction.
-- Bars 7–8: `Blech / überleg` is only a loose slant candidate, not a perfect
-  rhyme. The ending shows the speaker trying to make the decision before he
-  changes his mind; the rhyme is allowed to be imperfect.
+- Bars 7–8: `Blech / weg` is a near rhyme (`/ç/` against `/k/`), not a perfect
+  rhyme. The ending shows the speaker finally returning the key; the meaning
+  does not depend on the sound match.
 
 **What is not perfect.** The story is small on purpose: one key, one stop, one
 window. It does not try to carry a whole life in eight bars.
@@ -153,10 +153,12 @@ Ich geh raus, die Ringbahn fährt, er bleibt noch kurz im Licht
 
 - Bars 1–2: no need to force a perfect pair here. `warte / groß` is not a
   perfect rhyme; the pause and the recognisable setting do the work.
-- Bars 3–4: `Nacht / gesagt` is near (`cht` against `gt`). The jacket is the
-  detail that carries the history; the brother is named, not described.
-- Bars 5–6: `klein / schweig` is near (`n` against `g`). The missing ring is the
-  cost; the speaker sees it and says nothing.
+- Bars 3–4: there is no clean end rhyme. `Nacht / gesagt` differ in vowel
+  quantity and in the consonants after the vowel; do not promote the visual
+  resemblance to a rhyme. The jacket is the detail that carries the history.
+- Bars 5–6: `klein / schweig` is a near rhyme, with the same diphthong and a
+  different coda. The missing ring is the cost; the speaker sees it and says
+  nothing.
 - Bars 7–8: the couplet does not close on a perfect rhyme. The speaker takes
   the payment but refuses the rest of the story; the exit stays understated.
 

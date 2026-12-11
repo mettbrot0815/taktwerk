@@ -932,7 +932,7 @@ def self_test() -> int:
             0,
             2,
         )
-        assert language_mix([("Verse", ["Ich und you"])]) == (0, 0)
+        assert language_mix([("Verse", ["Ich you"])]) == (0, 0)
         for expected in (
             "transliterated umlaut",
             "calque",
