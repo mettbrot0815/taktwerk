@@ -2,7 +2,7 @@
 
 ## 5.11.7 - 2026-12-11
 
-Corrects the technical boom-bap teaching example: the `-gerechnet` suffix echo is no longer mislabelled as a rhyme because the prefixes carry lexical stress. Adds a genuine `Kunden/Stunden` two-syllable internal rhyme and a `Bericht/Gesicht` end rhyme, corrects the false `Posten/Kosten` rhyme claim in the technique examples and W14, and classifies `Spalte/halte` as a two-syllable internal rhyme, and aligns W02 with stress-aware rhyme evidence.
+Corrects the technical boom-bap teaching example: the `-gerechnet` suffix echo is no longer mislabelled as a rhyme because the prefixes carry lexical stress. Adds a genuine `Kunden/Stunden` two-syllable internal rhyme and a `Bericht/Gesicht` end rhyme, corrects the false `Posten/Kosten` rhyme claim in the technique examples and W14, and classifies `Spalte/halte` as a two-syllable internal rhyme, and aligns W02 with stress-aware rhyme evidence, and sharpens the battle example's final cue-dependent punchline.
 
 ## 5.11.6 - 2026-12-11
 
