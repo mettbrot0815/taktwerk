@@ -2,6 +2,17 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.11.3 - 2026-12-11
+
+Rewrites all four German rap teaching passages as complete blocks.
+
+- **Four modes:** replaces the earlier battle, storytelling, trap/melodic and
+  street drafts with complete 8-bar editorial candidates. The old line-level
+  audit remains as a record of the superseded drafts.
+- **Honest status:** rhyme labels are conservative; unresolved phrasing and
+  performance questions are called out. Native review and read-aloud/rap tests
+  remain pending.
+
 ## 5.11.2 - 2026-12-11
 
 Adds provisional positive German rap technique examples.
