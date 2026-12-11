@@ -331,7 +331,10 @@ def main(argv: list[str]) -> int:
         or (target_sps is not None and (not math.isfinite(target_sps) or target_sps <= 0))
         or (bars is not None and bars <= 0)
     ):
-        print("bpm, density, bars-per-line and bars must be positive finite values", file=sys.stderr)
+        print(
+            "bpm, density, bars-per-line and bars must be positive finite values",
+            file=sys.stderr,
+        )
         return 2
     if profile not in PROFILES:
         print(f"unknown profile {profile!r}; choose from {', '.join(PROFILES)}", file=sys.stderr)
@@ -339,7 +342,10 @@ def main(argv: list[str]) -> int:
     if legacy_syllables_per_bar is not None and (
         legacy_syllables_per_bar <= 0 or target_sps is not None
     ):
-        print("--syllables-per-bar must be positive and cannot be combined with --target-sps", file=sys.stderr)
+        print(
+            "--syllables-per-bar must be positive and cannot be combined with --target-sps",
+            file=sys.stderr,
+        )
         return 2
 
     missing = [path for path in paths if not Path(path).exists()]

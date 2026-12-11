@@ -12,10 +12,10 @@ Usage:
 
 --lyrics-only reviews a pasted lyric without requiring TITLE, STYLE or EXCLUDE;
 --verse-only accepts a bare verse without a chorus or package; --rap forces the
-rap profile for a bare draft; --facts checks whether each detected number token appears somewhere in a
-provided source file. It is a token cross-check, not semantic or factual
-verification: it cannot check what the number refers to or whether the claim is
-true. --json prints one object per file. Missing sections become warnings in
+rap profile for a bare draft; --facts checks whether each detected number token
+appears in a provided source file. It is a token cross-check, not semantic or
+factual verification: it cannot check what the number refers to or whether the
+claim is true. --json prints one object per file. Missing sections become warnings in
 both relaxed modes. Files are read as UTF-8, then Windows-1252 with a warning;
 UTF-16 is rejected.
 
