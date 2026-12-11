@@ -10,7 +10,9 @@ German-rap craft evaluations.
 - **Example audit:** `references/rap-examples.md` now labels all four passages
   provisional and withdraws the previous overconfident annotations.
   `references/rap-examples-audit.md` records line-level language, meaning and
-  rhyme findings. The examples are not native-speaker certified.
+  rhyme findings; `references/rap-fixture-audit.md` reviews the full rap
+  fixtures. The examples are not native-speaker certified.
+- **Mode-relative openings:** battle and goal-driven verses get an early objective; observational storytelling may delay it when the scene earns the delay.
 - **Evaluation suite:** `.github/eval/GERMAN-RAP-QUALITY.md` adds thirteen fixed
   writing/review cases, adversarial checks and a human review record.
 - **Scope:** this does not yet replace the four example passages or constitute
