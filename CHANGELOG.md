@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.11.5 - 2026-12-11
+
+Corrects the skill's example-mode description to match the street/social portrait and removes stale TODO wording about the superseded draft corpus.
+
 All notable changes to this skill. Version follows semver.
 
 ## 5.11.4 - 2026-12-11
