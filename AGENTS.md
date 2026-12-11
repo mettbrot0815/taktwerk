@@ -7,7 +7,7 @@ project: bands and projects consume it, they do not own it.
 
 - `SKILL.md` — the entry point an agent loads; keep it short.
 - `references/` — loaded on demand; one question per file.
-`scripts/` — core tools; stdlib only, so the skill installs with zero setup.
+- `scripts/` — core tools; stdlib only, so the skill installs with zero setup.
 - `tools/` — optional extras (G2P, audio); may need packages, never required.
 - `examples/` — validated fixtures, not documentation.
 - `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`.
@@ -26,8 +26,9 @@ project: bands and projects consume it, they do not own it.
   distributed. Beta reports are public issues: quote at most one line of your
   own lyric, never a whole lyric, and never anyone else's.
 - **Suno only, German first.** English is the second language; no third language
-  without a native tester. No other engines, no portability claims, no generic
-  "AI music" wording.
+  without a native tester. No other engines or cross-engine portability claims;
+  no generic "AI music" wording. Core scripts are tested across Windows, Linux
+  and macOS, which is an operating-system support claim, not engine portability.
 - **Know which claim you are making.**
   - **Fact** (model, plan, limit, tag behaviour): a source in
     `references/sources.md`, a confidence label and the date checked. Prefer the
@@ -99,6 +100,8 @@ project: bands and projects consume it, they do not own it.
    python scripts/check_jobs.py --self-test
    python scripts/rhyme_lab.py --self-test
    python scripts/flow_check.py --self-test
+   python scripts/check_rap_examples.py
+   python scripts/check_rap_examples.py --self-test
    python scripts/pronunciation_sheet.py --self-test
    python scripts/setup_tools.py --self-test
    python scripts/package_beta.py --self-test
