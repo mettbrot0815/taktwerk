@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline.
 metadata:
   author: mettbrot0815
-  version: "5.11.8"
+  version: "5.11.9"
 ---
 
 # Taktwerk
@@ -13,8 +13,8 @@ metadata:
 A working method for German and English lyrics Suno can actually sing. German
 first: its compounds, umlauts and stress patterns are where generic advice
 fails. English second. The target is the Suno v6 family, not a portability layer.
-Text first: `TITLE / STYLE / EXCLUDE / lyrics`, validated before credits are
-spent.
+Text first: `TITLE / STYLE / EXCLUDE / lyrics`, formatted for Suno. Run the
+checker when you want a mechanical pass.
 
 ## Two ways in
 

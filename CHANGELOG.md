@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.11.9 - 2026-12-11
+
+Clarifies that mechanical validation is optional: a lyric is no longer described
+as "validated before credits are spent". QUICK returns Suno-formatted text and
+runs no checker; the checker is available on request or in DEEP. Follow-up to
+the 5.11.8 QUICK/DEEP documentation alignment; no craft or checker behaviour
+changes.
+
 ## 5.11.8 - 2026-12-11
 
 Aligns the documentation with the QUICK/DEEP contract: QUICK is the default for
