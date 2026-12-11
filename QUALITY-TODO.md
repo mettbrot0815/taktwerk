@@ -117,8 +117,10 @@ the work.
 - [x] GitHub Actions `checks` job passed: Ruff lint/format, skill-folder
   validation, validator self-test, jobs-validator self-test, example-package
   validation, example validation and rap-example validation.
-- [ ] Finish the separate `optional-tools` workflow job (still running at the
-  latest check); local execution of the full suite has not been performed.
+- [ ] Latest PR workflow for head `3d462c4` is running: Ruff lint/format and
+  skill-folder plus validator self-tests have passed so far; jobs/example checks
+  are still in progress. Optional-tools dependency installation is also running.
+  Local execution of the full suite has not been performed.
 
 ## Separate follow-up — Suno performance (not part of this pass)
 
