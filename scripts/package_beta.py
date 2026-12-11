@@ -56,6 +56,7 @@ FILES = (
 SCRIPT_FILES = (
     "check_song.py",
     "check_jobs.py",
+    "check_rap_examples.py",
     "validate_skill.py",
     "rhyme_lab.py",
     "flow_check.py",
@@ -119,6 +120,8 @@ def self_test() -> int:
             assert "taktwerk/README.md" in names
             assert "taktwerk/INSTALL.txt" in names
             assert "taktwerk/scripts/check_song.py" in names
+            assert "taktwerk/scripts/check_rap_examples.py" in names
+            assert "taktwerk/examples/README.md" in names
             assert not any("__pycache__" in name or ".ruff_cache" in name for name in names)
             assert not any(name.endswith("/") for name in names)
             zf.extractall(Path(tmp) / "x")

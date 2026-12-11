@@ -77,8 +77,8 @@ project: bands and projects consume it, they do not own it.
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
   allowlist entry to silence a finding; remove the secret and rotate it.
 - CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, all core
-  self-tests, annotated rap-example validation and every example file on Windows,
-  Ubuntu and macOS; a second
+  self-tests, the beta-package self-test, annotated rap-example validation and
+  every example file on Windows, Ubuntu and macOS; a second
   Windows `optional-tools` job installs gruut/librosa/faster-whisper and runs
   the G2P and audio smoke tests. Secret scanning stays in pre-commit. No skipped
   steps.
