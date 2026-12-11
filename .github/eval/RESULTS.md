@@ -119,6 +119,19 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
   id `taktwerk`; the harness now accepts both. No re-run was needed, and the
   result stands.
 
+
+## 2026-12-11 — User listening note (Free plan)
+
+The user reports having listened to a result and describes it as **"great for
+the Free version"**. This is positive first-hand qualitative feedback and
+confirms that Free-plan output is a valid test target for Taktwerk.
+
+The exact lyric/render, model, brief, number of takes and listener context were
+not identified in the conversation. Do not treat this note as a controlled
+comparison, a native-rapper review or evidence about paid-plan behaviour. When
+repeating the test, record the exact artifact and settings and compare Taktwerk
+and a plain-prompt baseline under the same Free-plan conditions.
+
 ## Quality bar
 
 - Every should-load case loads: T1–T12 and B3 with the "for Suno" phrasing.

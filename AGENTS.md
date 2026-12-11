@@ -62,8 +62,11 @@ project: bands and projects consume it, they do not own it.
 - Scripts are stdlib-only, Python 3.12+. Every core script except
   `validate_skill.py` carries `--self-test`; `validate_skill.py` is exercised by
   CI on this repo. A new script needs one of the two.
-- Examples are complete, original, and validated by the checker. Adding one
-  updates CI, `AGENTS.md` and `HANDOVER.md` in the same commit.
+- Examples are complete and original. Automated validation checks package and
+  line structure only; it does not certify native German, rhyme, flow or artistic
+  quality. Do not call an example a gold standard until independent native
+  German rappers have reviewed it aloud. Adding one updates CI, `AGENTS.md` and
+  `HANDOVER.md` in the same commit.
 
 ## Tooling
 

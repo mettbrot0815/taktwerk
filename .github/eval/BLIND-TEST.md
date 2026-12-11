@@ -10,8 +10,8 @@ Before generation, write down:
 
 - One brief with speaker, scene, objective, mode, BPM, target length and any
   factual constraints.
-- The model, date, host, temperature/settings (where exposed), and whether
-  tools are available.
+- The model, date, host, account plan/tier (Free, Pro, Premier or Platinum),
+  temperature/settings (where exposed), and whether tools are available.
 - The requested edit level and whether the output is a verse, hook or full song.
 
 Use at least two different briefs before drawing a general conclusion. One
@@ -23,8 +23,12 @@ pair is a pilot, not evidence that the method wins.
 - B: use the same model with a plain prompt that does not see this repository.
   Do not cripple the baseline: give it the same brief, length and creative
   freedom, but no Taktwerk rules or references.
-- Use the same model and generation settings for A and B. Generate them in
-  fresh, comparable sessions. Record any deviation.
+- Use the same model, account tier and generation settings for A and B. Generate
+  them in fresh, comparable sessions. Record any deviation.
+- A Free-plan comparison is valid in its own right: run both A and B on Free and
+  judge the resulting text/audio under those same conditions. Do not compare a
+  Free Taktwerk render against a paid-plan baseline and attribute the difference
+  to the writing method. Treat another plan as a separate experiment.
 - Do not let either writer see the other output.
 - Remove titles, labels, metadata and tool artefacts. Give the pair random
   identifiers and randomise presentation order for each listener.
@@ -109,7 +113,7 @@ is directional evidence, not proof of superiority.
 
 ## 7. Record
 
-| Date | Model / host | Brief ID | Reviewers | Text score A/B | Preference | Audio tested? | Notes |
+| Date | Model / host / plan | Brief ID | Reviewers | Text score A/B | Preference | Audio tested? | Notes |
 |---|---|---|---:|---:|---|---|---|
 | | | | | | | | |
 

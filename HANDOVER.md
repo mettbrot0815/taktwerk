@@ -118,11 +118,14 @@ do not own it.
   Both are gitignored and not part of the package.
 - `examples/`: a full German rap song (`Kaliber`), a German Deutschpop song, a
   16-bar German rap verse (checked with `--verse-only`), an English indie-folk
-  song, and a validated `jobs-example.json` package. All pass.
-- `.github/eval/`: manual trigger and behaviour cases (12 should load, 7 should
-  not, 13 behaviour checks) with a recording table. `RESULTS.md` records T1–T12
-  and B1–B13 on 2026-12-09/10; T12 (full Deutschrap song) passes on 5.9.0.
-  N1–N7 stay out.
+  song, four annotated 8-bar rap teaching passages, and a validated
+  `jobs-example.json` package. Automated structure checks pass; the German rap
+  passages are not gold-standard examples until native rappers review their
+  idiom, rhyme and performance.
+- `.github/eval/`: manual trigger/behaviour cases, a blind text/audio comparison
+  protocol and a recording table. `RESULTS.md` contains historical trigger runs
+  plus a 2026-12-11 user-reported positive Free-plan listening note; there are
+  still no completed independent blind-review results. N1–N7 stay out.
 - Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
   ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
   `.editorconfig`, cross-platform core CI (Windows, Ubuntu and macOS) for
@@ -248,9 +251,11 @@ runs in pre-commit, not CI.
 1. **Depth vs maintenance.** More genre cards help writers; each card is also a
    maintenance and accuracy liability. Add only genres that can be described in
    six concrete production terms.
-2. **Evaluation.** The validator checks text mechanics, not whether a take
-   sounds good. A small blind-test protocol (same lyric, two style prompts,
-   score hook/clarity/pronunciation) is the next real quality gain.
+2. **Evaluation.** The blind protocol now lives in `.github/eval/BLIND-TEST.md`
+   and separates lyric quality from rendered delivery. Next: run it on at least
+   two briefs with independent native German rap listeners, including a matched
+   Free-plan arm when that is the available account tier. No superiority or
+   native-perfect claim is justified before those results exist.
 3. **Language expansion.** Spanish, French or Portuguese would widen the market,
    but each needs its own prosody, slop list and pronunciation notes. Only add
    one after a native speaker tests it.
