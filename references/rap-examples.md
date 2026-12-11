@@ -28,7 +28,7 @@ Ich brauch kein Foto an der Wand, ich brauch nur einen Ton
 Du nennst es Haltung, wenn du starrst, bis einer wegsieht
 Ich nenn es Angst, die sich verkleidet und im Türrahmen steht
 Du wolltest meinen Platz im Raum, jetzt hältst du meinen Laufzettel
-Der Hausmeister kennt die Tür — du kennst nur deinen Text
+Der Hausmeister zeigt die Tür — du wartest auf dein Stichwort
 
 [End]
 ```
