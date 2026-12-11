@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.11.6 - 2026-12-11
+
+Adds a technical German boom-bap teaching candidate with two explicitly audited sound devices, a lexical-stress sketch and an adversarial rhyme-first contrast. Strengthens W02 to require accurate phonetic spans rather than inflated multi labels. Native review and performance remain pending.
+
 ## 5.11.5 - 2026-12-11
 
 Corrects the skill's example-mode description to match the street/social portrait and removes stale TODO wording about the superseded draft corpus.
