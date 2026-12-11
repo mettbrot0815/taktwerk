@@ -14,7 +14,7 @@ pages disagree, record both rather than choosing the convenient one.
 
 | Claim | Source | Notes |
 |---|---|---|
-| `v6` and `v6-wild` on all paid plans (Pro, Premier, Platinum); `v6-mini` on Free and paid plans | current pricing page, https://suno.com/pricing ; v6 FAQ, https://help.suno.com/en/articles/13924481 | Official; pricing page checked 2026-12-11; FAQ edited 9 Sep 2026 |
+| The v6 FAQ explicitly lists `v6` and `v6-wild` for Pro and Premier, and `v6-mini` for all plans. Platinum pricing promises access to the best models but does not name v6; verify the selector rather than infer the exact model gate | https://help.suno.com/en/articles/13924481 ; https://suno.com/pricing | Official; FAQ edited 9 Sep 2026; pricing page checked 2026-12-11 |
 | Models before v6 are retired for new generations; old songs stay playable, remixable, coverable, remasterable | same | Official |
 | One generation = 2 takes = 10 credits; v6 costs the same as previous models; Max Mode and many image/video references cost more | same | Official |
 | Variety adjusts the style prompt; 0 keeps it as written | same | Official |
@@ -26,8 +26,8 @@ pages disagree, record both rather than choosing the convenient one.
 | Platinum is the top tier: 15,000 song credits, 20,000 visual credits and 120 downloads/month | https://suno.com/pricing ; https://help.suno.com/en/articles/14878337 | Official; pricing page checked 2026-12-11; Black Friday FAQ edited 23 Nov 2026 |
 | Free plan: 50 credits/day and personal, non-commercial use; Suno's ownership FAQ says Suno retains ownership of songs made on Free | https://help.suno.com/en/articles/9601601 ; https://help.suno.com/en/articles/2416769 | Official; ownership page edited 7 Jan 2026 |
 | Pro 2,500 song credits/month; Premier 10,000; Platinum 15,000 | https://suno.com/pricing ; https://help.suno.com/en/articles/2417089 | Official; pricing page checked 2026-12-11; older credit article edited 19 Dec 2025 |
-| Downloads: Free has 0 monthly download credits but up to 7 one-time lifetime trial downloads for personal/non-commercial use; Pro 20/month; Premier 60/month; Platinum 120/month; monthly allowances reset on billing date and unused downloads do not roll over; multiple formats and stems for one song count as one download; Studio workflows are not subject to the download limit | https://suno.com/pricing ; https://help.suno.com/en/articles/13614785 ; https://help.suno.com/en/articles/13876865 | Official; pricing page and download FAQ rechecked 2026-12-11 |
-| Commercial-use wording has two milestones in Suno help pages: the current download FAQ grants commercial rights to songs downloaded while the user is a paying subscriber; an older ownership FAQ says songs created on Pro/Premier are owned by the user and retain commercial rights after cancellation. Do not treat creation, download allowance, ownership and licence as interchangeable; check the current terms for the specific song | https://help.suno.com/en/articles/13614785 ; https://help.suno.com/en/articles/2416769 ; https://help.suno.com/en/articles/14617153 | Official pages; wording differs by page/date, clarified here rather than collapsed into one rule |
+| Downloads: Free has 0 monthly download credits but up to 7 one-time lifetime trial downloads for personal/non-commercial use; Pro 20/month; Premier 60/month; Platinum 120/month. The help FAQ explicitly says Pro/Premier allowances reset on billing date and unused downloads do not roll over; one song counts once across formats/stems; Studio workflows are exempt. The current pricing page lists Platinum's monthly allowance | https://suno.com/pricing ; https://help.suno.com/en/articles/13926401 ; https://help.suno.com/en/articles/13926209 ; https://help.suno.com/en/articles/13876865 | Official; pricing page and download FAQs rechecked 2026-12-11; Platinum reset wording not separately confirmed |
+| Rights pages describe different aspects, not a single download trigger: pricing lists commercial-use rights for Pro, Premier and Platinum; paid-rights help pages say songs made while subscribed on a paid plan receive commercial-use rights; the ownership FAQ specifically names Pro/Premier for song ownership. Free output is non-commercial; Free trial downloads do not add commercial rights. Do not conflate ownership, commercial-use permission, download quota and copyrightability; check current Terms and the song/account record | https://suno.com/pricing ; https://help.suno.com/en/articles/9601665 ; https://help.suno.com/en/articles/9601985 ; https://help.suno.com/en/articles/2416769 ; https://help.suno.com/en/articles/13926401 | Official pages; older help pages do not name Platinum consistently, so tier-specific ownership wording remains uncertain |
 | A remix of another creator's song is not eligible for commercial use; your own paid-plan song can be | https://help.suno.com/en/articles/5663873 ; https://help.suno.com/en/articles/9604993 | Official |
 | Weirdness is Safe ↔ Chaos with 50% normal; Style Influence is Loose ↔ Strong; Audio Influence appears with an upload | https://help.suno.com/en/articles/6141377 | Official |
 | Exclude sits under Advanced Options and takes instruments, genres, etc. | https://help.suno.com/en/articles/3161921 | Official |
@@ -38,7 +38,7 @@ pages disagree, record both rather than choosing the convenient one.
 | Inspire takes a playlist of your own songs; 3–5 works best | https://help.suno.com/en/articles/6882753 | Official |
 | Personas are public by default | https://help.suno.com/en/articles/3484161 | Official |
 | Voices: 15 s–4 min source, pick the best two minutes, spoken verification, 18+, location-gated, Voice model in the selector | https://help.suno.com/en/articles/11362369 ; https://help.suno.com/en/articles/11362433 | Official |
-| Audio uploads: free up to 8 min; Pro and Premier up to 30 min | https://suno.com/pricing | Official; pricing page checked 2026-12-11 |
+| Audio uploads: Free up to 8 min; Premier and Platinum up to 30 min. Pro's row does not state a 30-minute allowance | https://suno.com/pricing | Official; pricing page checked 2026-12-11 |
 | Users retain ownership and rights to their original lyrics input into Suno, regardless of plan | https://help.suno.com/en/articles/2415873 | Official; edited 19 Dec 2025 |
 | Edit Lyrics (web, Dec 2026) reopens Create in Advanced with the original settings, generates two new songs, is designed to keep melody/vocals/arrangement but other parts may differ, and saves a new version | https://help.suno.com/en/articles/15021953 ; https://suno.com/release-notes | Official |
 | Suno MCP (beta, Oct 2026) connects Suno to Claude, ChatGPT, Claude Code and other MCP clients; creates songs conversationally, covers/extend/remixes; all plans; uses credits | release notes, https://suno.com/release-notes | Official |
@@ -229,6 +229,16 @@ it as proof.
   practice, not a measured quality gain. It catches anchoring, over-explanation
   and stock detail better than stress or pronunciation; two model passes can
   share blind spots. No controlled study.
+
+
+## Research — German word stress and rap flow
+
+| Claim used in the method | Source | Scope / limit |
+|---|---|---|
+| German word stress (stress potential) is distinct from realised intonational accent; a word form has one main stress position and may have secondary stress positions; inflectional `-e` and `-en` endings are unstressed | IDS Grammis, *Grundbedingungen der Wortakzentuierung*, https://grammis.ids-mannheim.de/systematische-grammatik/2346 | German phonology reference; stress position does not dictate a rapper's chosen beat emphasis |
+| In ordinary German determinative compounds, the first constituent carries the compound's main stress; secondary accents can also occur | IDS Grammis, *Hauptakzentstellen bei komplexen Wörtern*, https://grammis.ids-mannheim.de/systematische-grammatik/2348 | Establishes the default pattern, not every loanword or performance |
+| Flow is not syllable count alone: rhyme placement, accented-syllable placement, syntactic alignment with measures and syllables per beat are all metrical dimensions; articulation and microtiming are harder to quantify | Komaniecki (2017), *Analyzing Collaborative Flow in Rap Music*, https://mtosmt.org/issues/mto.17.23.4/mto.17.23.4.komaniecki.html | Music-theory analysis; cited to show the dimensions a density checker cannot measure |
+| A corpus of 124 Billboard Top 100 rap tracks (1980–2015) is summarised as having a typical delivery pace near 4.5 syllables/second | Condit-Schultz (2016), cited in Komaniecki (2017), same source | US/English chart sample; only a reference point, not a German rap norm and not a target for every style |
 
 ## Research — lyrics and popularity
 

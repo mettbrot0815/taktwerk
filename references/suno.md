@@ -9,12 +9,12 @@ is listed with its confidence in `sources.md`.
 
 | Model | Who has it | Use |
 |---|---|---|
-| `v6` | All paid plans (Pro, Premier, Platinum) | Default. Follows direction, finished-sounding |
-| `v6-wild` | All paid plans (Pro, Premier, Platinum) | Exploration, genre switches, texture, less predictable |
+| `v6` | Pro and Premier, per the v6 FAQ. Platinum pricing says “best models” but does not name v6 | Default. Follows direction, finished-sounding |
+| `v6-wild` | Pro and Premier, per the v6 FAQ. Platinum model access is not named in that FAQ | Exploration, genre switches, texture, less predictable |
 | `v6-mini` | All plans | Fast and free; sketches and lyric tests |
 
 - **v6 replaced every older model for new generations.** Old songs stay
-  playable, shareable, remixable and coverable, but new output is v6.
+  playable, shareable, remixable and coverable, but new output uses the current v6 family.
 - **One generation = 2 takes = 10 credits.** v6 costs the same as previous
   models did. Max Mode and many image/video references cost more.
 - **Max Mode** is worth it for songs over two minutes, covers that must stay
@@ -22,7 +22,9 @@ is listed with its confidence in `sources.md`.
   track. For short sketches, standard mode is enough.
 - **Plans:** Free receives 50 credits that renew daily. Paid tiers are Pro
   (2,500 song credits/month), Premier (10,000) and Platinum (15,000 plus 20,000
-  Visual credits); see `sources.md` for current page dates. Download allowances
+  Visual credits); see `sources.md` for current page dates. The exact v6 model
+  selector eligibility on Platinum is not explicit in the v6 FAQ, even though
+  Platinum pricing advertises access to the best models. Download allowances
   are separate from generation credits: Free has zero monthly download credits
   but up to seven one-time lifetime trial downloads; Pro has 20/month, Premier
   60 and Platinum 120. Studio workflows are not subject to those download limits.

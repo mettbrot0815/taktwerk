@@ -285,12 +285,14 @@ package lives in `examples/jobs-example.json`.
   Visual credits and 120 downloads/month. Premier and Platinum include Studio;
   Studio workflows are not subject to the download limit. Generation credits
   are separate from download credits; see `sources.md` for source dates.
-- **Rights:** Suno's current download FAQ says songs downloaded while paying
-  subscribers have commercial-use rights. An older ownership FAQ ties user
-  ownership and commercial use to creation while subscribed. These are not the
-  same milestone; check Suno's current terms and the account/song record before
-  relying on commercial use. Ownership, commercial-use permission and
-  copyrightability are separate questions.
+- **Rights:** Suno's pricing page lists commercial-use rights on all three paid
+  tiers. Its paid-rights help pages say songs made while subscribed on a paid
+  plan receive commercial-use rights; the ownership FAQ specifically names
+  Pro/Premier for ownership. Free output is non-commercial, and lifetime trial
+  downloads do not add commercial rights. Do not infer the legal status from a
+  download quota: ownership, commercial-use permission and copyrightability
+  are separate questions. For a particular song or Platinum account, check the
+  current Terms and account record before relying on rights.
 - **Remixes:** a remix of someone else's song is not eligible for commercial
   use; a remix of your own paid-plan song can be, using a paid download credit.
 - **Lyrics you write are yours**, on any plan.
