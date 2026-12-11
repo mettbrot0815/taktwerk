@@ -117,11 +117,12 @@ the work.
 - [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
 - [x] Update version metadata to 5.11.7 after correcting the technical boom-bap stress/rhyme analysis and aligning W02.
-- [~] GitHub Actions core verification on the current consolidated head passed
-  on Ubuntu, macOS and Windows, including all example validators. Optional
-  audio/G2P tooling is still running; the full local suite has not been run.
+- [~] GitHub Actions core verification on code commit `86f2e456` (immediately before
+  this TODO-only update) passed on Ubuntu, macOS and Windows, including all
+  example validators. Optional audio/G2P tooling is still running; the full
+  local suite has not been run.
 - [ ] Review the final diff for scope creep and unsupported claims.
-- [x] Current-head workflow run `48695620774` passed its `checks` jobs on
+- [x] Workflow run `48695620774` for code commit `86f2e456` passed its `checks` jobs on
   Ubuntu, macOS and Windows: Ruff lint/format, skill-folder validation,
   validator self-tests, example-package validation, example validation and
   annotated rap-example validation. The optional-tools job remains in progress
