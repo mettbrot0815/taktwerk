@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.11.0, public beta
+- Version: 5.11.1, public beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -46,10 +46,10 @@ do not own it.
   high-skill axis table, the German rap costumes, regional markers and a five-era
   listening shelf with no canon. Claims are labelled established / convention /
   judgement.
-- `references/rap-examples.md`: four original 8-bar passages (battle,
-  storytelling, trap/melodic, street/gangsta), each annotated by mode and
-  checked with `--verse-only`.
-- `QUALITY-TODO.md`: active German-rap quality audit; existing examples and the evaluation suite remain under review. Suno render testing is a separate follow-up.
+- `references/rap-examples.md`: four provisional 8-bar diagnostic drafts. Old rhyme and quality annotations have been withdrawn; they are not gold standards.
+- `references/rap-examples-audit.md`: line-level findings for all four drafts; full block rewrites and native review remain open.
+- `.github/eval/GERMAN-RAP-QUALITY.md`: twelve fixed German-rap craft writing/review cases; not yet run as a measured evaluation.
+- `QUALITY-TODO.md`: active German-rap quality audit; example rewrites and measured evaluation runs remain open; the new fixed cases are in `.github/eval/GERMAN-RAP-QUALITY.md`. Suno render testing is a separate follow-up.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
 - `references/subagent-review.md`: the fresh-context second reader — when to run
