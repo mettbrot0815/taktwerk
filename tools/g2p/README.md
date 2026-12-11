@@ -2,6 +2,8 @@
 
 `scripts/rhyme_lab.py` is orthographic by default. With `--g2p`, it uses IPA:
 the vowel group and coda come from a pronunciation model instead of spelling.
+The Gruut backend requests its eSpeak phoneme mode so stress marks are included
+where the installed language data provides them.
 When the backend emits a primary or secondary stress mark, the tool anchors the
 candidate at the last marked stressed vowel. A backend without stress marks
 falls back to the last vowel and labels the stress unknown.

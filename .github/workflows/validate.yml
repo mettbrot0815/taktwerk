@@ -59,6 +59,12 @@ jobs:
         run: python scripts/doctor.py
       - name: G2P smoke test
         run: python scripts/rhyme_lab.py --g2p gruut examples/example-de.txt
+      - name: German stress-mark regression
+        run: >-
+          python -c "import sys; sys.path.insert(0, 'scripts'); import rhyme_lab;
+          g = rhyme_lab.backend('gruut'); words = ('Morgen', 'gesehen', 'Straßenbahn');
+          rows = [rhyme_lab.ipa_signature(w, g) for w in words];
+          assert all(row and row['stress'] != 'unknown' for row in rows), rows"
       - name: Audio self-test
         run: python tools/audio/take_check.py --self-test
       - name: Transcription import

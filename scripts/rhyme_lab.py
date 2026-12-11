@@ -15,8 +15,9 @@ provides stress marks. An unmarked transcription falls back to its last vowel
 and is labelled unknown. Neither path decides whether a rhyme works in a
 performance. Read it aloud.
 
-Optional: gruut + gruut-lang-de (pure Python), phonemizer + eSpeak NG, or
-epitran. Stdlib only for the core; Python 3.12+.
+Optional: gruut + gruut-lang-de (Python phoneme data, requested with eSpeak
+phonemes), phonemizer + eSpeak NG, or epitran. Stdlib only for the core;
+Python 3.12+.
 """
 
 import json
@@ -276,7 +277,9 @@ def backend(name: str):
 
             def gruut_backend(word: str) -> str:
                 parts = []
-                for sentence in sentences(word, lang="de-de"):
+                # Gruut's default German lexicon often omits stress marks.
+                # Its eSpeak phoneme mode supplies suprasegmentals where available.
+                for sentence in sentences(word, lang="de-de", espeak=True):
                     for item in sentence:
                         if item.phonemes:
                             parts.extend(item.phonemes)

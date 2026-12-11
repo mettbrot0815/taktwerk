@@ -73,8 +73,8 @@ The agent states the edit level before changing a line.
 ## Install
 
 Requirements: an Agent Skills-compatible agent. Python 3.12+ for the checkers;
-the core uses no network, API key or music account. Windows is the only platform
-with CI; macOS and Linux are expected to work but are not tested here.
+the core uses no network, API key or music account. Core checks run on Windows,
+Ubuntu and macOS; optional audio/G2P smoke tests run on Windows.
 
 The one command with the [Skills CLI](https://github.com/vercel-labs/skills):
 
@@ -189,8 +189,9 @@ or launch date. Interfaces and checks may change.
 - **The checker reports mechanics, not quality.** Warnings are judgement calls.
   It cannot hear stress, rhyme or whether a line sounds native.
 - **Suno controls are probabilistic.** A tag is a request, not a guarantee.
-- **No facts are invented.** Numbers in a lyric must trace to a source you gave
-  it; `--facts` catches a number that is not there.
+- **No facts are invented.** Number claims must trace to a source you gave it.
+  `--facts` checks whether detected number tokens occur in that source; it does
+  not link a number to a particular claim or verify the source's truth.
 - **No lyrics from existing songs ship.** Examples are original. A reference may
   quote up to two bars for criticism with source and notice; those quotations
   are marked in `THIRD-PARTY.md` and excluded from the CC BY grant.

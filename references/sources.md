@@ -107,7 +107,7 @@ it as proof.
 
 | Claim | Source | Confidence |
 |---|---|---|
-| `gruut` + `gruut-lang-de` provide German phoneme output from a lexicon and G2P model in pure Python; no eSpeak binary | gruut README, https://github.com/rhasspy/gruut ; gruut-lang-de, https://pypi.org/project/gruut-lang-de/ | Tested on Windows/Python 3.12, 2026-12-10; stress marks checked at runtime and never assumed if absent |
+| `gruut` + `gruut-lang-de` provide German phoneme output; the backend requests `espeak=True` to obtain stress-bearing phonemes where available | gruut API, https://rhasspy.github.io/gruut/gruut.html ; language pack, https://pypi.org/project/gruut-lang-de/ | Tested on Windows/Python 3.12, 2026-12-11; mark availability asserted in optional CI; never assume if absent |
 | `phonemizer` uses eSpeak NG; the Windows install is the eSpeak NG `.msi` | phonemizer install docs, https://bootphon.github.io/phonemizer/install.html ; eSpeak NG releases, https://github.com/espeak-ng/espeak-ng/releases | Official docs |
 | eSpeak NG winget id `eSpeak-NG.eSpeak-NG`; ffmpeg id `Gyan.FFmpeg` | winget package metadata, used in the wizard | Package IDs checked 2026-12-10 |
 | Portable eSpeak: `msiexec /a` extracts the official MSI without admin; phonemizer needs both `set_library` and `set_data_path`; the extracted `espeak-ng.exe` is not used; the MSI hash is verified | eSpeak NG release 1.52.0; local test with phonemizer 3.6.0 | Tested on Windows, 2026-12-10 |
