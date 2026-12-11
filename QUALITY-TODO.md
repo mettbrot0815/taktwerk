@@ -28,9 +28,10 @@ are actually recorded — not that the whole quality problem is solved.
 
 ## P0 — Make the examples trustworthy
 
-Second milestone: the four existing passages have been audited and demoted to
-provisional diagnostic drafts; their old annotations are withdrawn. Fourteen
-fixed craft-evaluation cases are now authored. The four complete block rewrites are now in the repository as editorial candidates. Native review, spoken performance, curated technique pairs and actual evaluation runs remain open.
+Second milestone: the four superseded passages were audited and replaced by
+complete editorial candidates. Fourteen fixed craft-evaluation cases and a run
+ledger are authored. Native review, spoken performance and actual evaluation
+runs remain open.
 
 Implementation is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`. Four full-block replacement candidates are written but not certified; their annotations were re-audited and corrected. Continue with native review, spoken performance checks and repeated evaluation runs.
 
