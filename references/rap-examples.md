@@ -22,13 +22,13 @@ EXCLUDE: glossy pop, melodic autotune, festival EDM
 
 [Verse 1]
 Du kommst mit deinem Lebenslauf, ich komm mit dem Beleg
-Du zählst die Namen auf dem Blatt, ich frag, wer hinter ihnen steht
+Du zählst die alten Siege auf — ich frag, was davon noch zählt
 Dein ganzer Auftritt klingt nach „damals“, doch du wohnst noch davon
 Ich brauch kein Foto an der Wand, ich brauch nur einen Ton
 Du nennst es Haltung, wenn du starrst, bis einer wegsieht
 Ich nenn es Angst, die sich verkleidet und im Türrahmen steht
 Du wolltest meinen Platz im Raum, jetzt hältst du meinen Laufzettel
-Der einzige, der dich hier rausbringt, ist der Hausmeister mit dem Schlüssel
+Der Hausmeister kennt die Tür — du kennst nur deinen Text
 
 [End]
 ```
@@ -51,9 +51,9 @@ EXCLUDE: trap hi-hats, glossy synths, sung pop chorus
 
 [Verse 1]
 Im Hausflur steht der Kinderwagen, halb verdeckt vom Müll
-Der Name auf dem Klingelschild ist mit Filzstift überfüllt
+Der Name auf dem Klingelschild ist halb herausgekratzt
 Ich trag den Schlüssel in der Faust, das Metall wird warm
-Im dritten Stock bleibt eine Tür heut einen Spalt zu lang
+Im dritten Stock geht Licht an, dann bleibt es wieder aus
 Ich leg ihn auf die Fußmatte, daneben liegt ein Brief
 Die Schrift kenn ich von den Zetteln, die sie früher für mich schrieb
 Unten springt der Aufzug an, ich hör ihn kommen, geh
@@ -80,8 +80,8 @@ STYLE: German vocals, restrained melodic trap at 140 BPM half-time, rounded 808,
 EXCLUDE: boom-bap, rock guitars, festival build, excessive vocal runs
 
 [Verse 1]
-Dein Name steht noch auf dem Display, daneben drei verpasste
-Ich kenn den Satz, bevor du sprichst, und trotzdem wird mir blass
+Dein Name steht noch auf dem Display: drei Anrufe verpasst
+Ich kenn den Satz, bevor du sprichst; mir wird davon ganz flau
 Auf dem Küchentisch liegt ungeöffnet der Umschlag von der Bank
 Ich dreh das Handy mit dem Glas nach unten an den Rand
 Nicht rangehen, nicht rangehen
@@ -111,9 +111,9 @@ EXCLUDE: drill, luxury-rap clichés, glossy autotune, sung chorus
 
 [Verse 1]
 Der Mann vom Kiosk zählt das Wechselgeld zum dritten Mal
-Die Frau vom Pflegedienst kauft Wasser, steht noch in Uniform am Regal
+Die Frau vom Pflegedienst kauft Wasser, noch in Dienstkleidung
 Ein Schüler schläft im Bus, sein Rucksack kippt bei jeder Kurve
-Der Fahrer wartet kurz, bis er die Haltestelle findet
+Der Fahrer wartet kurz, bis der Junge wieder sitzt
 Am Fenster klebt ein Zettel: „Suche Nachmieter, ab sofort“
 Daneben hängt ein Kinderbild, die Sonne viel zu groß
 Keiner sagt, was ihn hier hält, sie steigen einfach ein
