@@ -11,7 +11,7 @@ German-rap craft evaluations.
   provisional and withdraws the previous overconfident annotations.
   `references/rap-examples-audit.md` records line-level language, meaning and
   rhyme findings. The examples are not native-speaker certified.
-- **Evaluation suite:** `.github/eval/GERMAN-RAP-QUALITY.md` adds twelve fixed
+- **Evaluation suite:** `.github/eval/GERMAN-RAP-QUALITY.md` adds thirteen fixed
   writing/review cases, adversarial checks and a human review record.
 - **Scope:** this does not yet replace the four example passages or constitute
   a successful evaluation run. Those remain open in `QUALITY-TODO.md`.
