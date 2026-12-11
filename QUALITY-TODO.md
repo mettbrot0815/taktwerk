@@ -115,7 +115,7 @@ the work.
   without making the brief or drafting workflow bureaucratic.
 - [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
-- [x] Update version metadata to 5.11.4 for annotation corrections and the evaluation ledger.
+- [x] Update version metadata to 5.11.5 for annotation corrections, the evaluation ledger and status cleanup.
 - [ ] Run the full repository verification and all example validators; record
   which checks are mechanical and which are human.
 - [ ] Review the final diff for scope creep and unsupported claims.
