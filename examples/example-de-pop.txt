@@ -4,7 +4,7 @@ EXCLUDE: rap, metal, autotune, lo-fi, english vocals
 
 [Intro: bright piano, street noise, no drums]
 [Verse 1: close vocal, guitar and bass only]
-Der Kiosk macht die Rolläden hoch
+Der Kiosk macht die Rollläden hoch
 Frau Peters kehrt den Gehweg vorm Haus
 Mein Nachbar trägt seine Boxen heraus
 Die ersten Räder stehen quer

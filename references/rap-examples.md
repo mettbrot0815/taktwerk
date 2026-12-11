@@ -9,9 +9,11 @@ Read each passage aloud before trusting the notes. The annotations describe what
 is on the page; only a native ear can say whether a line sounds natural at
 tempo.
 
-`rhyme_lab.py` is orthographic and will miss a pair when the spelling hides the
-stress: in `klingeln / singen`, it reads the final `e` of `klingeln`, while the
-ear hears `ing`. That is why the annotations are written by ear, not generated.
+`rhyme_lab.py` is a candidate finder, not a judge. Its orthographic mode cannot
+know lexical stress. Its IPA mode uses a marked stress nucleus when the backend
+provides one and labels an unmarked fallback unknown. These annotations still
+need a native German listener and a beat before they can certify a performed
+rhyme.
 
 ## 1. Battle / punchline
 
@@ -64,9 +66,9 @@ Die Haltestelle riecht nach Regen und nach kaltem Dreck
 Ich wollte nur den Schlüssel bringen, nichts sagen, nicht klingeln
 Doch im dritten Stock brennt Licht, und die Vorhänge singen
 Der Bus hält nicht, er fährt vorbei, als hätt er mich gesehen
-Ich bleib noch einen Takt stehen, dann dreh ich mich und geh
+Ich bleib noch vor dem Hauseingang, kann noch nicht weitergehen
 Der Schlüssel bleibt in meiner Hand, der Anhänger aus Blech
-Morgen geht er in den Briefkasten, und dann ist es recht
+Morgen werf ich ihn ein, bevor ich's mir anders überleg
 
 [End]
 ```
@@ -77,10 +79,12 @@ Morgen geht er in den Briefkasten, und dann ist es recht
   is the key on the hand and the smell of the stop, not a mood.
 - Bars 3–4: `klingeln / singen` is near (`ngeln` against `ngen`). The curtains
   "singing" is the one deliberate image; the rest is plain.
-- Bars 5–6: `gesehen / geh` is perfect after the `-en` reduction. The bus that
-  does not stop is the turn, not a summary.
-- Bars 7–8: `Blech / recht` is near, with `Blech` as a callback. The decision is
-  the mailbox, not a moral.
+- Bars 5–6: `gesehen / weitergehen` share the stressed long `/eː/` sequence;
+  the ending is performance-dependent because the unstressed `-en` may reduce.
+  Keep the compound `weitergehen` clear rather than forcing a fast reduction.
+- Bars 7–8: `Blech / überleg` is only a loose slant candidate, not a perfect
+  rhyme. The ending shows the speaker trying to make the decision before he
+  changes his mind; the rhyme is allowed to be imperfect.
 
 **What is not perfect.** The story is small on purpose: one key, one stop, one
 window. It does not try to carry a whole life in eight bars.
@@ -134,27 +138,27 @@ EXCLUDE: trap, drill, autotune, sung chorus
 
 [Verse 1]
 Kiez, halb sieben, der Späti macht auf, ich warte
-Der Schuldner kommt mit der Jacke seines Bruders, die alte
+Er kommt in der Jacke seines Bruders, viel zu groß
 Ich kenn die Jacke, ich kenn den Bruder, ich kenn die Nacht
 In der er sie trug, als er noch an der Ecke stand und nichts gesagt
 Er legt das Geld auf die Theke, zählt langsam, zählt klein
 Ich seh die Lücke in seiner Hand, wo der Ring mal war, und schweig
 Ich nehm das Geld, nicht den Ring, nicht die Jacke, nicht den Rest
-Ich geh raus, die Ringbahn fährt, und ich fahr nicht mit ihm fest
+Ich geh raus, die Ringbahn fährt, er bleibt noch kurz im Licht
 
 [End]
 ```
 
 **What to notice.**
 
-- Bars 1–2: `warte / alte` is near (`rt` against `lt`). `Späti` and `Kiez` are
-  place vocabulary, not a costume accent.
+- Bars 1–2: no need to force a perfect pair here. `warte / groß` is not a
+  perfect rhyme; the pause and the recognisable setting do the work.
 - Bars 3–4: `Nacht / gesagt` is near (`cht` against `gt`). The jacket is the
   detail that carries the history; the brother is named, not described.
 - Bars 5–6: `klein / schweig` is near (`n` against `g`). The missing ring is the
   cost; the speaker sees it and says nothing.
-- Bars 7–8: `Rest / fest` is perfect. The limit is what he does not take, and
-  the last line is a consequence, not a threat.
+- Bars 7–8: the couplet does not close on a perfect rhyme. The speaker takes
+  the payment but refuses the rest of the story; the exit stays understated.
 
 **What is not perfect.** The verse uses near rhymes on six of eight bars. That
 is a choice: the street mode here is conversational, not a technical display.

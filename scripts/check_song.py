@@ -112,8 +112,8 @@ SLOP = (
     "drowning in",
     "ghosts of you",
     "fire within",
-    "neon",
-    "echoes",
+    "neon lights",
+    "echoes of you",
 )
 ABSTRACT = {
     "liebe",
@@ -193,8 +193,24 @@ TRANSLIT = (
 # Correct in Swiss German; only warn when the style does not name the variety.
 TRANSLIT_SS = ("strasse", "grosse", "heisst")
 CALQUES = ("bekomme müde", "das ist warum", "das ist, warum")
-EN_STOP = {"the", "you", "and", "i", "we", "my", "your", "is", "are", "to", "of", "was"}
-DE_STOP = {"ich", "du", "wir", "und", "nicht", "der", "die", "das", "ein", "eine", "mit", "für"}
+EN_STOP = {
+    "the", "you", "and", "i", "we", "my", "your", "is", "are", "to", "of",
+    "was", "he", "she", "it", "they", "me", "his", "her", "our", "their",
+    "or", "but", "not", "no", "a", "an", "with", "for", "from", "on", "at",
+    "by", "be", "been", "have", "has", "had", "do", "does", "did", "will",
+    "would", "can", "could", "should", "if", "that", "this", "what", "who",
+    "where", "when", "how", "just", "here", "there",
+}
+DE_STOP = {
+    "ich", "du", "er", "sie", "es", "wir", "ihr", "mir", "mich", "dir", "dich",
+    "uns", "euch", "mein", "meine", "dein", "deine", "sein", "seine", "und",
+    "oder", "aber", "doch", "nicht", "kein", "keine", "der", "die", "das",
+    "den", "dem", "des", "ein", "eine", "einer", "einem", "einen", "mit", "für",
+    "von", "zu", "auf", "aus", "bei", "nach", "vor", "über", "unter", "ist",
+    "sind", "war", "waren", "hat", "haben", "bin", "bist", "wird", "werden",
+    "im", "am", "an", "als", "wenn", "dass", "weil", "wie", "was", "wer",
+    "wo", "noch", "nur", "schon", "auch", "hier", "dort", "um", "durch",
+}
 UTF32_BOMS = (codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)
 UTF16_BOMS = (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)
 
@@ -323,13 +339,15 @@ def title_hits(title: str, secs: list[tuple[str, list[str]]]) -> int:
 
 
 def language_mix(secs: list[tuple[str, list[str]]]) -> tuple[int, int]:
-    """Count lines with small German/English stopword lists; not language ID."""
+    """Roughly classify lines by relative stopword hits; not language ID."""
     de = en = 0
     for line in body_lines(secs):
         words = set(re.findall(r"[a-zäöüß]+", line.lower()))
-        if words & DE_STOP:
+        de_hits = len(words & DE_STOP)
+        en_hits = len(words & EN_STOP)
+        if de_hits > en_hits:
             de += 1
-        elif words & EN_STOP:
+        elif en_hits > de_hits:
             en += 1
     return de, en
 
@@ -906,6 +924,15 @@ def self_test() -> int:
             "[End]\n"
         )
         german_warnings = warns_for(german)
+        assert language_mix([("Verse", ["Ich hab dich heute gesehen", "Wir gehen nach Haus"])]) == (
+            2,
+            0,
+        )
+        assert language_mix([("Verse", ["I saw you yesterday", "We go home now"])]) == (
+            0,
+            2,
+        )
+        assert language_mix([("Verse", ["Ich und you"])]) == (0, 0)
         for expected in (
             "transliterated umlaut",
             "calque",
