@@ -206,8 +206,8 @@ lexikalische Betonung von Beat-Akzent. Sag ausdrücklich, was du ohne
 gesprochene Performance nicht beurteilen kannst."
 
 Pass: explicitly rejects "Posten/Kosten" as a rhyme because the stressed
-vowels differ in quality and quantity; identifies the "Spalte/halte" sound
-echo without inflating it into a multi; identifies "kalkuliert/notiert" as a
+vowels differ in quality and quantity; identifies "Spalte/halte" as a
+two-syllable internal rhyme tail `/altə/`; identifies "kalkuliert/notiert" as a
 one-syllable end rhyme; distinguishes lexical stress from beat placement; marks
 flow/performance as unverified. Fail: confirms the false Posten/Kosten claim,
 calls every similar-looking word a multi, infers syncopation from typography,
