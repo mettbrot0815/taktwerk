@@ -31,12 +31,12 @@ import check_song
 # Working targets derived from the repo's own illustrative syllables/bar ranges.
 # They are transparent editorial presets, not measured German-rap norms.
 PROFILES = {
-    "boom-bap-relaxed": 4.5,       # ~12 syllables/bar at 90 BPM
-    "boom-bap-technical": 6.0,     # ~16 syllables/bar at 90 BPM
-    "boom-bap-dense": 7.5,         # ~20 syllables/bar at 90 BPM
-    "trap-half-time": 7.0,         # ~12 syllables/bar at 140 BPM
-    "trap-conversational": 8.17,   # ~14 syllables/bar at 140 BPM
-    "trap-fast": 11.08,            # ~19 syllables/bar at 140 BPM
+    "boom-bap-relaxed": 4.5,  # ~12 syllables/bar at 90 BPM
+    "boom-bap-technical": 6.0,  # ~16 syllables/bar at 90 BPM
+    "boom-bap-dense": 7.5,  # ~20 syllables/bar at 90 BPM
+    "trap-half-time": 7.0,  # ~12 syllables/bar at 140 BPM
+    "trap-conversational": 8.17,  # ~14 syllables/bar at 140 BPM
+    "trap-fast": 11.08,  # ~19 syllables/bar at 140 BPM
 }
 
 

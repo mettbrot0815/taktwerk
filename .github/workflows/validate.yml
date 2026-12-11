@@ -25,9 +25,6 @@ jobs:
         run: pip install ruff==0.15.20
       - name: Ruff lint
         run: ruff check .
-      - name: Preview formatter diff
-        run: ruff format --diff scripts/check_song.py scripts/flow_check.py scripts/rhyme_lab.py tools/audio/take_check.py
-        continue-on-error: true
       - name: Ruff format
         run: ruff format --check .
       - name: Validate skill folder

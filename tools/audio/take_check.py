@@ -88,9 +88,7 @@ def analyze(
             # Preserve the take-checker's legacy fixed syllables-per-bar setting
             # while the standalone flow checker now works in syllables/second.
             target_sps = per_bar / flow_check.bar_seconds(bpm, meter)
-            sections, bar_seconds = flow_check.estimate(
-                text, bpm, meter, target_sps, per_line
-            )
+            sections, bar_seconds = flow_check.estimate(text, bpm, meter, target_sps, per_line)
             lines = [item for section in sections for item in section["lines"]]
             expected = len(lines) * bar_seconds * per_line
             expected_beats = len(lines) * meter[0] * per_line

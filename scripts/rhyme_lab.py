@@ -251,8 +251,7 @@ def report(text: str, label: str, internal: bool, use_backend, as_json: bool) ->
         print("  orthographic candidates only; word stress and actual pronunciation are unknown")
     for key, items in rhyme_groups:
         rendered = ", ".join(
-            f"{item['word']}({item['line']},{item['coda']},{item['stress']})"
-            for item in items
+            f"{item['word']}({item['line']},{item['coda']},{item['stress']})" for item in items
         )
         print(f"  {key}: {rendered}")
         codas = {item["coda"] for item in items}
