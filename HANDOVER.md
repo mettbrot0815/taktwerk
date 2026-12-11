@@ -49,7 +49,7 @@ do not own it.
 - `references/rap-examples.md`: four provisional 8-bar diagnostic drafts. Old rhyme and quality annotations have been withdrawn; they are not gold standards.
 - `references/rap-examples-audit.md`: line-level findings for all four drafts; full block rewrites and native review remain open.
 - `references/rap-fixture-audit.md`: editorial audit of `Kaliber` and `Zeugenzeile`; both are storytelling benchmark candidates, not technical rhyme showcases.
-- `.github/eval/GERMAN-RAP-QUALITY.md`: twelve fixed German-rap craft writing/review cases; not yet run as a measured evaluation.
+- `.github/eval/GERMAN-RAP-QUALITY.md`: thirteen fixed German-rap craft writing/review cases; not yet run as a measured evaluation.
 - `QUALITY-TODO.md`: active German-rap quality audit; example rewrites and measured evaluation runs remain open; the new fixed cases are in `.github/eval/GERMAN-RAP-QUALITY.md`. Suno render testing is a separate follow-up.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
