@@ -171,7 +171,8 @@ taktwerk/
 ├── tools/                   # optional G2P and audio
 ├── examples/                # full rap, Deutschpop, 16-bar rap, English folk, jobs
 ├── BETA.md                  # 15-minute tester session and report form
-├── HANDOVER.md              # maintainer state, decisions, next moves\n├── QUALITY-TODO.md          # active German rap quality audit
+├── HANDOVER.md              # maintainer state, decisions, next moves
+├── QUALITY-TODO.md          # active German rap quality audit
 ├── CONTRIBUTING.md          # pull-request checks and rules
 ├── CHANGELOG.md
 ├── THIRD-PARTY.md
