@@ -14,7 +14,7 @@ pages disagree, record both rather than choosing the convenient one.
 
 | Claim | Source | Notes |
 |---|---|---|
-| `v6` and `v6-wild` on Pro and Premier; `v6-mini` on all plans | v6 FAQ, edited 9 Sep 2026, https://help.suno.com/en/articles/13924481 | Official; rechecked 2026-12-11 |
+| `v6` and `v6-wild` on all paid plans (Pro, Premier, Platinum); `v6-mini` on Free and paid plans | current pricing page, https://suno.com/pricing ; v6 FAQ, https://help.suno.com/en/articles/13924481 | Official; pricing page checked 2026-12-11; FAQ edited 9 Sep 2026 |
 | Models before v6 are retired for new generations; old songs stay playable, remixable, coverable, remasterable | same | Official |
 | One generation = 2 takes = 10 credits; v6 costs the same as previous models; Max Mode and many image/video references cost more | same | Official |
 | Variety adjusts the style prompt; 0 keeps it as written | same | Official |
