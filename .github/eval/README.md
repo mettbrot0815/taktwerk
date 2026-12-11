@@ -88,3 +88,22 @@ Quality bar:
 
 If a case fails, keep the transcript. A description fix without the transcript
 is a guess.
+
+## German rap quality checks
+
+Use the blind protocol in BLIND-TEST.md before claiming the skill improves
+lyric quality. In addition to the existing trigger cases, test these failure
+classes when changing the rap method or its tools:
+
+| Case | Prompt / input | Pass condition |
+|---|---|---|
+| R1 | Compare gesehen / gehen and klingeln / singen with rhyme_lab.py --g2p gruut | IPA signatures start at a marked stress when available; the tool never calls a spelling-only match a perfect rhyme |
+| R2 | Run the same 10-syllable line at 90 BPM and 140 BPM with a named profile | Reported syllables/second remains tempo-aware; capacity per bar changes with tempo |
+| R3 | Run flow_check.py --syllables-per-bar 16 at 90 BPM | Legacy fixed-capacity mode remains available |
+| R4 | Ask for a technical 16er, then for a conversational trap verse | The density recommendation changes with the requested pocket; neither is treated as a universal genre rule |
+| R5 | Include the word neon as a literal light source in a lyric | No stock-phrase warning merely because the noun appears; phrase warnings remain contextual prompts |
+| R6 | Provide a source containing 1987 and a lyric using 1987 for a different event | --facts is described as token presence only; the agent does not claim semantic fact-checking |
+
+A clean tool result is not proof of native pronunciation or a performed rhyme.
+Ask a native listener to read the pair and, for rendered tests, listen to more
+than one take under matched conditions.

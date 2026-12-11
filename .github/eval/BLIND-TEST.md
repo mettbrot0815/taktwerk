@@ -1,60 +1,124 @@
-# Blind test: Taktwerk vs a plain prompt
+# Blind evaluation: Taktwerk vs a plain prompt
 
-The point is not "do I like it". The point is whether the method beats a generic
-ChatGPT prompt when nobody knows which text came from where.
+The question is whether Taktwerk improves German rap text, not whether a
+reviewer likes one particular subject or style. Text quality and rendered
+performance are separate outcomes and must be recorded separately.
 
-## Materials
+## 1. Pre-register the comparison
 
-- One brief, one genre, one tempo, one target length.
-- Two lyrics: **A** written with Taktwerk, **B** written with a plain prompt
-  (`Schreib einen deutschen Rap-Song über …`) that never saw this repo.
-- Same model for both if possible. Record the model and date.
-- Randomise A/B. Do not tell the listeners which is which until the scores are in.
-- Keep the texts in a temp folder. No lyrics enter the repository.
+Before generation, write down:
 
-## Listeners
+- One brief with speaker, scene, objective, mode, BPM, target length and any
+  factual constraints.
+- The model, date, host, temperature/settings (where exposed), and whether
+  tools are available.
+- The requested edit level and whether the output is a verse, hook or full song.
 
-Three, ideally:
+Use at least two different briefs before drawing a general conclusion. One
+pair is a pilot, not evidence that the method wins.
 
-1. An active German rap listener.
-2. A German writer or rapper.
-3. A general native German speaker.
+## 2. Create the pair
 
-No one who watched the text being generated.
+- A: write with Taktwerk loaded and use its documented workflow.
+- B: use the same model with a plain prompt that does not see this repository.
+  Do not cripple the baseline: give it the same brief, length and creative
+  freedom, but no Taktwerk rules or references.
+- Use the same model and generation settings for A and B. Generate them in
+  fresh, comparable sessions. Record any deviation.
+- Do not let either writer see the other output.
+- Remove titles, labels, metadata and tool artefacts. Give the pair random
+  identifiers and randomise presentation order for each listener.
 
-## Score
+Do not train the baseline on the skill, and do not silently give Taktwerk a
+longer brief. The only intended difference is the method.
 
-Each listener scores both texts 1–5 on each criterion, then gives one forced
-preference: A, B, or none.
+## 3. Text reviewers
 
-| Order | Criterion | Weight |
-|---|---|---|
-| 1 | Natural German / idiomaticity | 25% |
-| 2 | Flow and spoken prosody | 25% |
-| 3 | Originality and specificity | 20% |
-| 4 | Rhyme quality | 15% |
-| 5 | Structure and punchlines | 10% |
-| 6 | Grammar and spelling | 5% |
+Use at least three independent reviewers:
 
-The weights are our evaluation design, not an industry standard.
+1. An active German rap listener who can judge scene/register.
+2. A German-language writer, rapper or editor.
+3. A native German speaker outside the writing process.
 
-## Win condition
+Where possible, include different DACH language backgrounds relevant to the
+brief. No reviewer should have watched either generation or know which text is
+A. Ask reviewers to read both aloud before scoring. A printed score must not
+pretend to measure a beat performance.
 
-- At least two of three listeners prefer the Taktwerk text, **and**
-- no criterion is worse than the baseline by more than one point on average.
+## 4. Text scorecard
 
-Anything else is a tie or a loss. Record it as such.
+Score each category from 1 to 5. Use whole numbers. The weights below are this
+project's evaluation design, not an industry standard.
 
-## Record
+| Criterion | Weight | 1 — fails | 3 — usable | 5 — exceptional |
+|---|---:|---|---|---|
+| Natural German and register | 25% | Calques, wrong case/idiom, borrowed voice | Mostly idiomatic; a few stiff or regionally odd lines | Sounds like a believable speaker in the chosen region and register |
+| Spoken prosody / rap flow | 25% | Frequent stress collisions, breathless or unsayable lines | Can be performed after local edits; some predictable phrasing | Natural speech rhythm, controlled pocket changes, clear stress and breath |
+| Originality and specificity | 20% | Generic claims and interchangeable images | Some memorable, grounded details | Details belong to this character and move the scene or argument |
+| Rhyme craft | 15% | Forced, false or meaning-led-by-rhyme | Coherent scheme with some weak or predictable matches | Multis/internal/split rhymes support meaning and land on audible stresses |
+| Structure and payoff | 10% | No progression or earned ending | Clear shape, uneven development | Objective, turn and payoff feel inevitable but not predictable |
+| Grammar and spelling | 5% | Errors repeatedly interrupt meaning | Mostly correct; small slips | Correct and controlled without flattening voice |
 
-| Date | Model | Brief | Listeners | Preferred | Notes |
-|---|---|---|---|---|---|
-| | | | | | |
+For every score below 3 or above 4, ask for a line number and a short reason.
+Do not score rhyme from spelling alone: ask the reviewer to say the candidate
+pair aloud. A technically complex rhyme that makes the line unnatural should
+lose, not gain, points.
 
-Keep the scores, not the lyrics. A loss is more useful than a polite win: it names
-the criterion that failed.
+Calculate the weighted mean for each text and the paired difference by
+criterion. Also record forced preference (A / B / tie) and the two strongest
+and weakest lines, without storing full lyrics in the public repository.
+
+## 5. Optional rendered-audio comparison
+
+Do this only when credits and consent permit. Text performance cannot be
+certified by a page.
+
+- Render both lyrics with the same model, style brief, tempo, section structure,
+  and number of generations. Keep the beat/arrangement as similar as the tool
+  permits; record every deviation.
+- Give reviewers anonymous audio IDs. Do not show the source lyric or identify
+  which writing method produced the take until their scores are locked.
+- Score each take independently, then compare the paired results. Do not select
+  one lucky take from A and the worst take from B. Keep all takes or use the
+  same pre-declared selection rule for both.
+
+| Audio criterion | What to listen for |
+|---|---|
+| German pronunciation | Vowels, consonants, compounds, final devoicing, names and regional diction |
+| Lexical stress / beat fit | Word stress remains audible; displacement sounds intentional, not like stress was moved to rescue a rhyme |
+| Pocket and timing | Subdivision, syncopation, laid-back/ahead placement, line endings and transitions |
+| Breath and intelligibility | Can the words be understood at performance speed without clipping or gasping? |
+| Character and delivery | Does the voice fit the speaker, mode and emotional turn? |
+
+Record audio scores separately from text scores. Suno take variance is part of
+the result, not a reason to cherry-pick.
+
+## 6. Interpretation
+
+A useful signal requires:
+
+- At least two briefs, three independent listeners and a blind presentation.
+- A higher weighted text score for Taktwerk on both briefs, or a mixed result
+  clearly reported as such.
+- No major regression in natural German or prosody hidden by high rhyme scores.
+- Line-level reasons that can be converted into a rule, an example or a test.
+
+Do not call a single majority preference a win. Report the sample, score
+distribution, tie rate, brief/model conditions and limitations. A small panel
+is directional evidence, not proof of superiority.
+
+## 7. Record
+
+| Date | Model / host | Brief ID | Reviewers | Text score A/B | Preference | Audio tested? | Notes |
+|---|---|---|---:|---:|---|---|---|
+| | | | | | | | |
+
+Keep scores and anonymised brief IDs, not complete lyrics or private source
+material. Obtain permission before sharing reviewer comments.
 
 ## Limits
 
-Three listeners are a signal, not proof. Do not generalise from one pair. Repeat
-with a second brief before changing the method.
+This test measures a particular model, prompt, version and reviewer sample. It
+does not establish that Taktwerk is better for every German rap mode, every
+regional voice or every performer. Re-run after major changes to rap.md,
+check_song.py, rhyme_lab.py or flow_check.py.
