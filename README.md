@@ -164,7 +164,7 @@ See `tools/README.md`, `tools/g2p/README.md` and `tools/audio/README.md`.
 ```text
 taktwerk/
 ├── SKILL.md                 # the method, loaded on use
-├── references/              # craft, rap, German rap quality, audits, genres, Suno
+├── references/              # craft, rap, German rap quality, technique examples, audits, genres, Suno
 ├── scripts/                 # checkers, rhyme_lab, flow_check, setup and validation
 ├── tools/                   # optional G2P and audio
 ├── examples/                # full rap, Deutschpop, 16-bar rap, English folk, jobs
