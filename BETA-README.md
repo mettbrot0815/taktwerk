@@ -1,6 +1,7 @@
 # Taktwerk — beta
 
-German lyrics that sound like a person, checked before you spend credits.
+German lyrics that sound like a person. A checker is there for when you want a
+mechanical pass; it is not run automatically and it does not certify quality.
 
 This is the tester package. It contains the skill, its references, the checkers
 and the optional tools; the maintainer handover and CI are not included.

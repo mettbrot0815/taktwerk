@@ -65,13 +65,15 @@ never touches your system Python. On Windows use
    For an autobiographical song that detail should be true; for fiction it
    should belong to the invented world. You define the song; it must not choose
    the topic or scene before asking. If it
-   writes without the wizard, that is the bug. Then read the result aloud and
-   note the first line that sounds like paper rather than speech.
+   writes without the wizard, that is the bug. A first draft comes back in QUICK:
+   one pass, no checker run and no second reader — that is expected, not a
+   failure. Then read the result aloud and note the first line that sounds like
+   paper rather than speech.
 2. **Your own text.** Paste four lines you wrote and say `prüf das` (or `check
-   this`). It should diagnose and run the checker, not rewrite. If your agent
-   supports subagents, it should also run a fresh-context second reader; the
-   reviewer gives a verdict and line numbers, not a rewrite. If it rewrites,
-   that is a bug worth reporting.
+   this`). That is a DEEP request: it should diagnose and run the checker, not
+   rewrite. If your agent supports subagents, it may also run a fresh-context
+   second reader; the reviewer gives a verdict and line numbers, not a rewrite.
+   If it rewrites, that is a bug worth reporting.
 3. **One unstated choice.** Ask for "a bigger chorus" without saying how. Note
    whether it asks or decides and tells you what it decided.
 4. **Optional: one render.** Free-plan `v6-mini` is a valid test target. Record
