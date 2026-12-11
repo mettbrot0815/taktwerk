@@ -109,6 +109,9 @@ serves — without pretending a syllable count proves flow.
 - [x] Keep the automatic checker explicitly scoped to mechanical findings.
   A clean exit status must never be reported as proof of lyric quality; this is
   explicit in `SKILL.md` and `references/german-rap-quality.md`.
+- [x] Make the 8-bar example validator suppress only irrelevant full-song
+  warnings (short total length and absent title) while preserving real editorial
+  warnings; cover the filter with a self-test in `scripts/check_rap_examples.py`.
 
 Acceptance: evaluation results identify which model/agent and sample were read,
 what failed, what passed, and whether a native German listener actually checked
