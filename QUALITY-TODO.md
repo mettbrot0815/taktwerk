@@ -106,6 +106,9 @@ serves — without pretending a syllable count proves flow.
 - [x] Define a human review rubric for native naturalness, meaning, voice,
   prosody, rhyme, flow, structure and originality. Use words and evidence, not
   an unexplained composite score.
+- [x] Separate text-only speakability / lexical-stress scoring from performed
+  rap pocket and beat-fit scoring in BLIND-TEST.md; ordinary read-aloud review
+  must not be reported as a rap performance test.
 - [x] Keep the automatic checker explicitly scoped to mechanical findings.
   A clean exit status must never be reported as proof of lyric quality; this is
   explicit in `SKILL.md` and `references/german-rap-quality.md`.
