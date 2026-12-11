@@ -117,16 +117,15 @@ the work.
 - [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
 - [x] Update version metadata to 5.11.7 after correcting the technical boom-bap stress/rhyme analysis and aligning W02.
-- [~] GitHub Actions core verification on code commit `86f2e456` (immediately before
-  this TODO-only update) passed on Ubuntu, macOS and Windows, including all
-  example validators. Optional audio/G2P tooling is still running; the full
-  local suite has not been run.
+- [x] GitHub Actions on PR head `762295c97b00f06f34d12cda053634f7c3889622`:
+  `checks (ubuntu-latest)`, `checks (macos-latest)`,
+  `checks (windows-latest)` and `optional-tools` all completed successfully
+  on 2026-12-11. This is CI evidence for that exact commit, not a local full-suite
+  run or a lyric-quality verdict.
 - [ ] Review the final diff for scope creep and unsupported claims.
-- [x] Workflow run `48695636641` for code commit `86f2e456` passed its `checks` jobs on
-  Ubuntu, macOS and Windows: Ruff lint/format, skill-folder validation,
-  validator self-tests, example-package validation, example validation and
-  annotated rap-example validation. The optional-tools job remains in progress
-  installing dependencies; local full suite has not been run.
+- [x] Protect the default branch with active ruleset `Protect main`: PR required,
+  deletion and force-push blocked, and the three platform CI checks required.
+  The ruleset targets `~DEFAULT_BRANCH`; no approval requirement is imposed.
 
 ## Separate follow-up — Suno performance (not part of this pass)
 
