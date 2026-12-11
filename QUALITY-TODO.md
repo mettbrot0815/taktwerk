@@ -32,8 +32,7 @@ Second milestone: the four existing passages have been audited and demoted to
 provisional diagnostic drafts; their old annotations are withdrawn. Fourteen
 fixed craft-evaluation cases are now authored. The four complete block rewrites are now in the repository as editorial candidates. Native review, spoken performance, curated technique pairs and actual evaluation runs remain open.
 
-First implementation milestone is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`:
-quality review method and entry-point integration are in place. The example corpus is not yet certified or rewritten; continue with native review, spoken performance checks and repeated evaluation runs.
+Implementation is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`. Four full-block replacement candidates are written but not certified; their annotations were re-audited and corrected. Continue with native review, spoken performance checks and repeated evaluation runs.
 
 - [x] Audit every bar in `references/rap-examples.md` for spoken German,
   meaning, rhyme, stress, register and mode fit; record findings in
@@ -88,12 +87,16 @@ serves — without pretending a syllable count proves flow.
 
 - [x] Design fourteen fixed German rap evaluation tasks across the four modes,
   technical boom-bap, regional/register constraints, continuation and review
-  of intentionally difficult drafts in `.github/eval/GERMAN-RAP-QUALITY.md`.
+  of intentionally difficult drafts in `.github/eval/GERMAN-RAP-QUALITY.md`; record runs in
+  `.github/eval/RESULTS.md`.
 - [x] Include positive cases and adversarial negatives: natural repetition,
   abstract hooks, deliberate symmetry, valid dialect, forced syntax, fake slang,
   rhyme-first inversions and generic stock imagery.
+- [x] Add `.github/eval/RESULTS.md` as a blank, explicit run ledger; no
+  fabricated sample results or quality scores are entered.
 - [ ] Record model/agent, prompt, output, reviewer notes and regressions. Run
-  multiple generations per case; do not cherry-pick the best sample.
+  at least three generations for each writing case and three independent review
+  passes for each review case; retain every sample, not only the best.
 - [x] Define a human review rubric for native naturalness, meaning, voice,
   prosody, rhyme, flow, structure and originality. Use words and evidence, not
   an unexplained composite score.
@@ -111,16 +114,17 @@ the work.
   without making the brief or drafting workflow bureaucratic.
 - [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
-- [x] Update version metadata to 5.11.3 for the complete example rewrites.
+- [x] Update version metadata to 5.11.4 for annotation corrections and the evaluation ledger.
 - [ ] Run the full repository verification and all example validators; record
   which checks are mechanical and which are human.
 - [ ] Review the final diff for scope creep and unsupported claims.
 - [x] GitHub Actions `checks` job passed: Ruff lint/format, skill-folder
   validation, validator self-test, jobs-validator self-test, example-package
   validation, example validation and rap-example validation.
-- [ ] Workflow run `48693348815` was created for the example-rewrite commit and
-  is still `in_progress` at the time of this update. No job-level result is yet
-  recorded for this run. Local execution of the full suite has not been performed.
+- [ ] Workflow run `48693348815` `checks` job passed on the first rewrite commit.
+  The optional-tools job was still in progress at last check. This run does not
+  cover later annotation corrections or metadata commits. No workflow result is
+  confirmed for the current branch head; local full suite has not been run.
 
 ## Separate follow-up — Suno performance (not part of this pass)
 
