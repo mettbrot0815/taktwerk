@@ -33,7 +33,7 @@ not an API client: it produces text you paste into Suno.
   and section order.
 - **Rap as the lead wedge.** A mode-relative diagnosis (battle, storytelling,
   street, trap), a high-skill axis table, a scene map instead of a canon, and
-  four provisional 8-bar diagnostic drafts with a line-level audit; they are not presented as gold standards or native-speaker-certified examples.
+  four complete 8-bar editorial candidates with a historical line-level audit; they are not presented as gold standards or native-speaker-certified examples.
 - **A second reader.** If your agent supports subagents, a fresh context audits
   the finished text before you spend credits; it diagnoses, never rewrites.
 - **Optional power tools.** German IPA for rhyme candidates, a BPM/bar grid, a
