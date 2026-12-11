@@ -1,17 +1,21 @@
 # Rap examples, annotated
 
-Four original 8-bar passages, one per mode. They are written for this repo, not
-quoted from anyone. Each is checked with `check_song.py --verse-only`; the
-annotations use the mode table in `rap.md` §1 and the candidate groups from
-`rhyme_lab.py`.
+Four original 8-bar passages, one per mode. These are **provisional diagnostic
+drafts**, not gold-standard demonstrations. They were checked mechanically with
+`check_song.py --verse-only`, but that only checks format and selected surface
+signals. It does not certify German naturalness, rhyme quality, punchlines or
+flow.
 
-Read each passage aloud before trusting the notes. The annotations describe what
-is on the page; only a native ear can say whether a line sounds natural at
-tempo.
+A bar-by-bar editorial audit found material problems in all four passages.
+Several earlier rhyme labels and quality claims were too confident and are
+withdrawn. See [rap-examples-audit.md](rap-examples-audit.md) for exact findings.
+Do not teach from the old annotations as if they were correct.
 
-`rhyme_lab.py` is orthographic and will miss a pair when the spelling hides the
-stress: in `klingeln / singen`, it reads the final `e` of `klingeln`, while the
-ear hears `ing`. That is why the annotations are written by ear, not generated.
+No native German listener or spoken performance review is recorded for these
+examples. Their current status is: **editorial draft — native review pending**.
+The examples will be rewritten as complete blocks where syntax, meaning and
+rhyme are entangled; one-word patches to preserve a weak rhyme scheme are not
+the goal.
 
 ## 1. Battle / punchline
 
@@ -33,23 +37,12 @@ Und wenn der letzte Takt fällt, hast du nichts, was ohne mich noch steht
 [End]
 ```
 
-**What to notice.**
-
-- Bars 1–2: `Amtsgericht / Gesicht` is a perfect end rhyme on `-icht`. The
-  doubled `Takt im Kopf` is internal repetition, not a rhyme; it sets the target.
-- Bars 3–4: deliberately unrhymed. The pause is the technique; filling it with
-  an ad-lib would be the weaker choice.
-- Bars 5–6: `Blick / Klick` is perfect; `gleich ist gleich` is a wordplay on
-  "same" and "soon", and the punchline word `Klick` lands on the beat.
-- Bars 7–8: `Weg / steht` is near (voiced `g` against `t`), not perfect. The
-  punchline is bar 8 and it still works without the beat.
-
-**What is not perfect.** The verse is not a multi showcase. It chooses control:
-two exact pairs, one unrhymed transition, one near pair. In a battle, a clear
-target and a punchline can beat a denser rhyme scheme.
-
-**What would make it weak.** Adding a forced multi to bars 3–4, explaining the
-`gleich` wordplay in bar 7, or ending on a threat instead of the consequence.
+**Editorial status: not approved as a battle-writing model.** The rhyme in
+bars 1–2 is audible, but bar 2 does not make its image clear. The "pause"
+contrast repeats itself in bars 3–4 without a strong battle consequence.
+"Blick / Klick" is a sound match, not proof of a punchline; the "gleich ist
+gleich" setup is unclear. Bar 8 is a generic closing claim. See the audit for
+the required block-level repair.
 
 ## 2. Storytelling
 
@@ -71,22 +64,12 @@ Morgen geht er in den Briefkasten, und dann ist es recht
 [End]
 ```
 
-**What to notice.**
-
-- Bars 1–2: `Blech / Dreck` is near (`ch` against `ck`), not perfect. The image
-  is the key on the hand and the smell of the stop, not a mood.
-- Bars 3–4: `klingeln / singen` is near (`ngeln` against `ngen`). The curtains
-  "singing" is the one deliberate image; the rest is plain.
-- Bars 5–6: `gesehen / geh` is perfect after the `-en` reduction. The bus that
-  does not stop is the turn, not a summary.
-- Bars 7–8: `Blech / recht` is near, with `Blech` as a callback. The decision is
-  the mailbox, not a moral.
-
-**What is not perfect.** The story is small on purpose: one key, one stop, one
-window. It does not try to carry a whole life in eight bars.
-
-**What would make it weak.** A line explaining that he is sad, a stock detail
-like a cold coffee, or a final line that says "and now I'm free".
+**Editorial status: not approved as a storytelling model.** The key/stop
+premise is usable, but the sound pairs were previously over-labelled as
+near/perfect rhymes. "Vorhänge singen" and the bus that "saw" the narrator are
+unmotivated personifications, while "und dann ist es recht" is not natural in
+this context. Rebuild the couplets around the narrator's decision rather than
+protecting the existing line endings.
 
 ## 3. Trap / melodic
 
@@ -108,22 +91,12 @@ Und das Handy klingelt weiter, weil es dich nicht vergisst
 [End]
 ```
 
-**What to notice.**
-
-- Bars 1–2: `an / ran` is a perfect pair, repeated. The repetition is the hook,
-  not a failure of invention.
-- Bars 3–4: unrhymed on purpose. The two breaths are the space the 808 needs.
-- Bars 5–6: `bleibt / Zeit` is near (`bt` against `t`, and final devoicing makes
-  the `b` a `p`); it is not a perfect rhyme and should not be sold as one.
-- Bars 7–8: no end rhyme. The long line releases into the last line; if it
-  rushes at tempo, cut `weiter` before changing the image.
-
-**What is not perfect.** This is not a multi verse. Trap/melodic often rewards
-space, a repeated phrase and a pocket over rhyme density; a dense multi here
-would fight the melody.
-
-**What would make it weak.** Filling bars 3–4 with a second rhyme, adding a
-forced multi to the hook, or explaining why the phone is ringing.
+**Editorial status: structure useful, wording not approved as a lyric model.**
+The repeated "Ich fahr nicht ran" can demonstrate a deliberate hook device.
+The remaining lines lean on generic night/road/breath imagery, and "bis der
+Morgen mich kriegt" is familiar phrasing. "Bleibt / Zeit" is not a strong end
+rhyme. Keep the sparse arrangement idea; rewrite the language around a
+particular reason for not answering.
 
 ## 4. Street / gangsta
 
@@ -145,19 +118,9 @@ Ich geh raus, die Ringbahn fährt, und ich fahr nicht mit ihm fest
 [End]
 ```
 
-**What to notice.**
-
-- Bars 1–2: `warte / alte` is near (`rt` against `lt`). `Späti` and `Kiez` are
-  place vocabulary, not a costume accent.
-- Bars 3–4: `Nacht / gesagt` is near (`cht` against `gt`). The jacket is the
-  detail that carries the history; the brother is named, not described.
-- Bars 5–6: `klein / schweig` is near (`n` against `g`). The missing ring is the
-  cost; the speaker sees it and says nothing.
-- Bars 7–8: `Rest / fest` is perfect. The limit is what he does not take, and
-  the last line is a consequence, not a threat.
-
-**What is not perfect.** The verse uses near rhymes on six of eight bars. That
-is a choice: the street mode here is conversational, not a technical display.
-
-**What would make it weak.** A brand list, a threat with no consequence, a
-generic "Bruder" address, or a geography borrowed from another city.
+**Editorial status: not approved as a street-rap model.** The local nouns do
+not establish an authentic voice. "die Jacke seines Bruders, die alte" has an
+unclear antecedent and sounds rhyme-driven; "zählt klein" and "ich fahr nicht
+mit ihm fest" are not idiomatic in the intended meanings. Several claimed near
+rhymes are unreliable. Rebuild the scene in natural speech and do not use
+criminality or local vocabulary as costume.
