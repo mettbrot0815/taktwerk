@@ -182,7 +182,7 @@ successfully on 2026-12-11. This confirms the configured automated validation
 jobs only; it does not fill the human-evaluation or performance evidence gaps.
 Later documentation-only commits do not change this code baseline.
 
-- [x] Align the release record with the current main commit and version.
+- [x] Align the release record with the 5.11.9 code baseline and version.
 - [ ] Complete the W01/W02 pilot as a matched, blinded Taktwerk-vs-baseline test.
 - [ ] Record all pilot generations and reviewer decisions; retain failures.
 - [ ] Obtain independent native German review of the teaching examples.
