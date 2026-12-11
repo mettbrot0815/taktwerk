@@ -24,7 +24,7 @@ German-rap craft evaluations.
   rhyme findings; `references/rap-fixture-audit.md` reviews the full rap
   fixtures. The examples are not native-speaker certified.
 - **Mode-relative openings:** battle and goal-driven verses get an early objective; observational storytelling may delay it when the scene earns the delay.
-- **Evaluation suite:** `.github/eval/GERMAN-RAP-QUALITY.md` adds thirteen fixed
+- **Evaluation suite:** `.github/eval/GERMAN-RAP-QUALITY.md` adds fourteen fixed
   writing/review cases, adversarial checks and a human review record.
 - **Scope:** this does not yet replace the four example passages or constitute
   a successful evaluation run. Those remain open in `QUALITY-TODO.md`.
