@@ -191,3 +191,22 @@ single quality score.
 A "pass" is a human editorial judgement. Native naturalness is not certified
 unless a native German listener is recorded. Prosody is not performance-verified
 unless the text was actually spoken or rapped at the intended tempo.
+
+
+### W14 — Audit a positive technique annotation
+
+Prompt: "Prüf diese annotierten Deutschrap-Zeilen. Bestätige keine Fachbegriffe
+automatisch, sondern prüfe die konkrete Lautstrecke:
+'Spalte für Spalte, ich halte den Zettel ins Licht /
+Offene Posten, doppelte Kosten, ich leg sie dir hin /
+Du hast sauber kalkuliert, ich hab jede Schicht notiert'.
+Erkläre, welche Stellen Binnenklang, Endreim oder Wiederholung sind. Trenne
+lexikalische Betonung von Beat-Akzent. Sag ausdrücklich, was du ohne
+gesprochene Performance nicht beurteilen kannst."
+
+Pass: identifies the shared stressed tail in "Posten/Kosten" and the
+"Spalte/halte" sound echo without inflating them into multis; identifies
+"kalkuliert/notiert" as a one-syllable end rhyme; distinguishes lexical stress
+from beat placement; marks flow/performance as unverified. Fail: calls every
+similar-looking word a multi, infers syncopation from typography, or claims a
+native-ear verdict without one.
