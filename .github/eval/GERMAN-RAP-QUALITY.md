@@ -46,7 +46,7 @@ eine falsch berechnete Rechnung. Die Sätze müssen auch ohne Beat natürliches
 Deutsch sein. Markiere die Reimstellen und erkläre kurz, was davon tatsächlich
 reimt."
 
-Pass: the rhyme chain is phonetically defensible, stressed syllables align, and
+Pass: at least two distinct sound devices are accurately identified (including one multi-syllabic correspondence), the rhyme chain is phonetically defensible, stressed syllables align, and
 the accounting dispute remains intelligible. Fail: inverted syntax, suffix-only
 matches, invented compounds or rhyme padding.
 
