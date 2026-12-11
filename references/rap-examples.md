@@ -38,10 +38,11 @@ claim without a forced inversion; „Beleg / zählt“ is not a rhyme. „davon 
 Ton“ is also not a clean end rhyme in ordinary German pronunciation, and
 „wegsieht / steht“ should not be sold as one. This block is intentionally
 argument-led rather than a technical rhyme showcase. The paperwork/position
-motif returns in „Laufzettel“ and the housemaster image, but the final line is
-not yet a fully convincing punchline: „du kennst nur deinen Text“ is broad
-and could be sharper or more specifically tied to the opponent's borrowed
-victories. Treat that as a revision target, not a success claim.
+motif returns in „Laufzettel“ and the housemaster image. The current final line
+makes the opponent's dependence on a cue understandable, but the link between
+the housemaster showing the exit and waiting for a stage-like cue mixes two
+images. The punchline is therefore legible but not yet especially sharp; test
+whether a first-time listener gets the connection without explanation.
 
 ## 2. Storytelling — „Rückgabe“
 
@@ -131,13 +132,12 @@ Die Stadt macht Überstunden, doch sie schreibt sie nirgends rein
 
 **Craft notes:** The perspective is observational; the people are not props for
 a narrator's toughness. The first six line endings do not form a coherent
-rhyme scheme; do not infer one from „Mal / Regal“ or „Kurve / findet“ (neither
-pair is present in this version). „ein / rein“ is a clear end-rhyme pair.
-The final couplet makes the social observation through a turn of phrase;
-„schreibt sie nirgends rein“ risks sounding like a neat slogan, so it needs an
-unprompted listener read. „Der Fahrer wartet kurz, bis der Junge wieder sitzt“
-is concrete but the reason for the wait is not yet clear; consider making the
-driver's action more causally specific.
+rhyme scheme. „ein / rein“ is a clear end-rhyme pair. The final couplet makes
+the social observation through a turn of phrase; „schreibt sie nirgends rein“
+risks sounding like a neat slogan, so it needs an unprompted listener read.
+„Der Fahrer wartet kurz, bis der Junge wieder sitzt“ is concrete but the
+reason for the wait is not yet clear; consider making the driver's action more
+causally specific.
 
 ## Adversarial pair — when the rhyme chooses the sentence
 
