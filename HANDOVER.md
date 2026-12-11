@@ -14,9 +14,10 @@ do not own it.
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
 - Version: 5.11.9, public beta
-- Git state: `main` at `076ba9f` (`docs: align QUICK and DEEP workflow`,
-  PR #7 merged 2026-12-11); current version 5.11.9. The GitHub Actions
-  validation run for this exact commit completed successfully. Feature work
+- Git state: `main` contains version 5.11.9. Its code baseline is
+  `076ba9f` (PR #7, 2026-12-11); PR #8 subsequently synced release-readiness
+  documentation only, with no skill or script changes and no version bump.
+  All four GitHub Actions jobs passed on the 5.11.9 code baseline. Feature work
   goes through a branch and a pull request.
 - License: text CC BY 4.0, scripts MIT
 
