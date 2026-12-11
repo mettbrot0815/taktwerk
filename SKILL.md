@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for the core scripts; optional G2P and audio tools install with pip and may download models. The core works offline.
 metadata:
   author: mettbrot0815
-  version: "5.10.4"
+  version: "5.11.0"
 ---
 
 # Taktwerk
@@ -55,8 +55,9 @@ judge the verse against that mode, not a universal score.
    Never draft in one and translate; calques are the fastest way to sound fake.
 5. **Length.** 1,200–2,500 characters of lyrics, or the bar count if the user
    named a time. Shorter beats padded.
-6. **The one number.** If the lyric needs a fact, it gets one number, on the
-   punchline. Everything else is image.
+6. **One number by default.** If the lyric needs a fact, one sourced number
+   usually lands best, often on the punchline. More are allowed when each adds a
+   necessary real detail; never turn a verse into a scoreboard.
 7. **The real detail.** One true, specific thing — a name, street, object, or a
    sentence someone actually said. Ask once, in the brief.
 
@@ -75,8 +76,9 @@ judge the verse against that mode, not a universal score.
 6. **Decide the edit level before changing someone's text** — see below.
 7. **Validate** — `python scripts/check_song.py song.txt`. A verse-only request
    uses `--verse-only`; a pasted draft without `TITLE`/`STYLE` uses
-   `--lyrics-only`; a bare rap verse adds `--rap`; a lyric with a number adds
-   `--facts source.txt`. Fix errors; read warnings; ignore only ones you can
+   `--lyrics-only`; a bare rap verse adds `--rap`; a lyric with factual numbers
+   can use `--facts source.txt` for a token-presence check, not semantic fact
+   verification. Fix errors; read warnings; ignore only ones you can
    name a reason for.
 8. **Second reader** — if the host supports a fresh-context subagent, give it
    the brief, the text and the checker output (`references/subagent-review.md`).
@@ -240,18 +242,21 @@ German lyric whose STYLE never says `German vocals`, German section tags,
 analyse rhyme: syllable counts are approximate and rhyme is an ear task.
 `--lyrics-only` reviews a pasted draft without requiring `TITLE`, `STYLE` or
 `EXCLUDE`; `--verse-only` accepts a bare 16er or any verse without a chorus or
-package; `--rap` forces the rap profile for a bare draft; `--facts` checks that
-every number in the lyric appears in a source file; `--json` prints one JSON
+package; `--rap` forces the rap profile for a bare draft; `--facts` checks whether detected number tokens appear in a source file; it
+cannot verify the number's meaning, referent or truth. `--json` prints one JSON
 object per file.
 Files are read as UTF-8, then Windows-1252 with a warning; UTF-16 is rejected.
 Exit 1 = real error; warnings are judgement calls.
 
-`scripts/rhyme_lab.py` groups line endings by written vowel and quantity and
-marks exact, near and quantity candidates; `--g2p gruut` uses IPA. It is a
-candidate finder, not a verdict; `--internal` includes words inside the line.
-`scripts/flow_check.py` places lines on a BPM/bar grid, flags a line that needs
-more bars than the pocket gives it, and `--bars 16` checks each verse against
-16 bars. `scripts/pronunciation_sheet.py` lists the `sch`/`tsch` clusters,
+`scripts/rhyme_lab.py` groups line endings by written vowel and quantity; with
+`--g2p gruut` or `--g2p phonemizer`, it anchors at the last marked IPA stress
+when present and labels unmarked stress unknown. It is a candidate finder, not a
+verdict; `--internal` includes words inside the line.
+`scripts/flow_check.py` estimates syllables/second against a rap-pocket profile
+(`--profile boom-bap-relaxed|boom-bap-technical|boom-bap-dense|trap-half-time|trap-conversational|trap-fast`)
+or a custom `--target-sps`; `--bars 16` checks each verse against 16 bars.
+Profiles are editorial starting points, not genre standards, and the tool cannot
+hear stress, syncopation or delivery. `scripts/pronunciation_sheet.py` lists the `sch`/`tsch` clusters,
 consonant clusters, umlauts, English-looking words, abbreviations and numbers a
 take is most likely to blur. All three are stdlib-only; the IPA backend needs
 `tools/.venv`.

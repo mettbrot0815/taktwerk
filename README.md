@@ -36,7 +36,8 @@ not an API client: it produces text you paste into Suno.
   four original annotated 8-bar passages.
 - **A second reader.** If your agent supports subagents, a fresh context audits
   the finished text before you spend credits; it diagnoses, never rewrites.
-- **Optional power tools.** German IPA for rhyme candidates, a BPM/bar grid, a
+- **Optional power tools.** IPA-based rhyme candidates (stress-aware when the
+  G2P backend supplies stress), tempo-aware rap-pocket density profiles, a
   pronunciation sheet, and a take check with an optional Whisper transcript.
 
 ## Quick start
@@ -123,11 +124,12 @@ python scripts/check_song.py --self-test
 
 `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`;
 `--verse-only` accepts a bare verse without a chorus or package; `--rap` forces
-the rap profile for a bare draft; `--facts` flags a number that is not in your
-source file; `--json` is for agents.
+the rap profile for a bare draft; `--facts` checks whether detected number tokens
+appear in a source file (it does not verify meaning or truth); `--json` is for
+agents.
 
-Syllable counts are approximate. The checker does not analyse rhyme; that is an
-ear task. For German it warns on transliterated umlauts, mixed German/English
+Syllable counts are approximate. The checker does not analyse rhyme; use
+`rhyme_lab.py` for candidates and the ear for the verdict. For German it warns on transliterated umlauts, mixed German/English
 lines, a Style that never says `German vocals`, German section tags, `du`/`Sie`
 mixing, calques and years written as digits.
 
@@ -147,7 +149,8 @@ python scripts/setup_tools.py --all
 python scripts/doctor.py
 ```
 
-- `gruut` + `gruut-lang-de` — German IPA for `rhyme_lab.py --g2p gruut`.
+- `gruut` + `gruut-lang-de` — German phonemes for `rhyme_lab.py --g2p gruut`;
+  stress marks are used where supplied, otherwise the tool labels stress unknown.
 - `librosa` + `soundfile` — `tools/audio/take_check.py` for duration, tempo and
   a beat grid against the written bars.
 - `faster-whisper` — an optional timestamped transcript of a rendered take.
