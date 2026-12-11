@@ -111,8 +111,11 @@ the work.
 - [ ] Run the full repository verification and all example validators; record
   which checks are mechanical and which are human.
 - [ ] Review the final diff for scope creep and unsupported claims.
-- [ ] Run the complete CI/test suite in a local checkout; GitHub content edits
-  alone do not constitute a test run.
+- [x] GitHub Actions `checks` job passed: Ruff lint/format, skill-folder
+  validation, validator self-test, jobs-validator self-test, example-package
+  validation, example validation and rap-example validation.
+- [ ] Finish the separate `optional-tools` workflow job (still running at the
+  latest check); local execution of the full suite has not been performed.
 
 ## Separate follow-up — Suno performance (not part of this pass)
 
