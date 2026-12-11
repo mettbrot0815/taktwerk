@@ -92,8 +92,8 @@ serves — without pretending a syllable count proves flow.
 - [x] Include positive cases and adversarial negatives: natural repetition,
   abstract hooks, deliberate symmetry, valid dialect, forced syntax, fake slang,
   rhyme-first inversions and generic stock imagery.
-- [x] Add `.github/eval/RESULTS.md` as a blank, explicit run ledger; no
-  fabricated sample results or quality scores are entered.
+- [x] Add a German-rap section to `.github/eval/RESULTS.md` with 42 explicit blank
+  sample/review slots; historical non-rap runs above it are preserved.
 - [ ] Record model/agent, prompt, output, reviewer notes and regressions. Run
   at least three generations for each writing case and three independent review
   passes for each review case; retain every sample, not only the best.
