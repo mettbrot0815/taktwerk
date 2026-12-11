@@ -28,7 +28,7 @@ ich kenn den Mann am Einlass und den immergleichen Satz.
 Du bringst die großen Ansagen, doch der Raum bleibt leer,
 der DJ zählt die letzten Takte — keiner will noch mehr.
 Du suchst nach einem Blick, der dir den Rücken stärkt,
-die Leute sind schon draußen, bevor dein Refrain beginnt.
+die Leute sind schon draußen, bevor dein zweiter Part beginnt.
 Dein Name steht auf deinem Flyer, noch hängt er an der Tür,
 morgen hängt da schon das Menü vom Imbiss nebenan.
 
@@ -68,7 +68,7 @@ ich geh die Treppen langsam bis zum dritten Stock hinauf.
 Im Flur brennt Licht, doch niemand lässt sich sehen,
 ich steh vor deiner Tür und kann noch nicht weitergehen.
 Am Briefkasten steht dein Name noch in blauer Schrift,
-ich schieb den Umschlag durch den Schlitz, das Blech gibt einen Klick.
+ich schieb den Umschlag durch den Schlitz, die Klappe macht 'nen Klick.
 Unten fährt der Bus vorbei, ich lass ihn weiterzieh'n,
 zum ersten Mal seit Wochen muss ich nicht mehr zu dir.
 
@@ -84,8 +84,8 @@ zum ersten Mal seit Wochen muss ich nicht mehr zu dir.
 - Bars 5–6: `Schrift / Klick` shares the short vowel but not the full coda. Treat
   it as assonance/slant, not a perfect rhyme. The letterbox is the action that
   resolves the scene.
-- Bars 7–8: `weiterzieh'n / zu dir` is a loose sound relation, not a perfect
-  rhyme. The passing bus gives the speaker a choice; he lets it go and walks on.
+- Bars 7–8: no end rhyme. The passing bus gives the speaker a choice; he lets
+  it go and walks on. The decision, not a closing rhyme, resolves the scene.
 
 **What is not perfect.** The rhyme density falls away at the end. That is
 intentional: the physical decision is the resolution, not a final moral.
@@ -140,13 +140,13 @@ EXCLUDE: trap, drill, autotune, sung chorus
 
 [Verse 1]
 Kiez, halb sieben, der Späti zieht das Gitter hoch,
-er trägt die Jacke seines Bruders, die sitzt viel zu groß.
+er trägt die Jacke seines Bruders, sie ist ihm viel zu groß.
 Am Reißverschluss die Kerbe — die hat sein Bruder reingemacht,
 wir standen vor dem Laden, irgendwann nach acht.
 Er zählt das Kleingeld auf dem Tresen, Stück für Stück,
-ich leg meinen Pfandbon oben drauf und wünsch ihm Glück.
+ich leg meinen Pfandbon oben drauf, er schiebt ihn zurück.
 Er sagt nur „Morgen“, zieht die Kapuze ins Gesicht,
-ich nick ihm kurz zurück; mehr braucht es heute nicht.
+ich nicke nur; mehr braucht es heute nicht.
 
 [End]
 ```
@@ -157,8 +157,8 @@ ich nick ihm kurz zurück; mehr braucht es heute nicht.
   jacket gives the scene its history without spelling it out.
 - Bars 3–4: `reingemacht / nach acht` is a clean end rhyme. The small mark on
   the zipper becomes a shared memory, not a brand or a stock street prop.
-- Bars 5–6: `Stück / Glück` is a clean pair. The Pfandbon is the practical,
-  low-key kindness that shows the narrator's position in the scene.
+- Bars 5–6: `Stück / zurück` is a clean pair. The narrator offers the Pfandbon;
+  the other man declines it. The small exchange gives the scene its cost.
 - Bars 7–8: `Gesicht / nicht` is a perfect rhyme. The exchange ends with a
   nod, not a threat or a speech.
 
