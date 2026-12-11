@@ -28,7 +28,7 @@ are actually recorded — not that the whole quality problem is solved.
 
 ## P0 — Make the examples trustworthy
 
-First implementation milestone shipped on `work/german-rap-quality-audit`:
+First implementation milestone is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`:
 quality review method and entry-point integration are in place. The example
 corpus is not yet certified or repaired; continue with the bar-by-bar audit.
 
