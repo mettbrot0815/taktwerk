@@ -124,13 +124,14 @@ the work.
 - [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
 - [x] Update version metadata to 5.11.7 after correcting the technical boom-bap stress/rhyme analysis and aligning W02.
-- [x] GitHub Actions on PR head `3cc86e2c20e4aca124ef3d7de24ec29009b8064f`:
-  `checks (ubuntu-latest)`, `checks (macos-latest)`,
-  `checks (windows-latest)` and `optional-tools` all completed successfully
-  on 2026-12-11. This is CI evidence for that exact commit, not a local full-suite
-  run or a lyric-quality verdict.
-- [ ] Re-run CI on the later editorial commits; do not infer their status from
-  the earlier green commit.
+- [x] GitHub Actions on PR head `0ddd912f34a0da785635bc3ad419fdc77cb5d999`:
+  `checks (ubuntu-latest)`, `checks (macos-latest)` and
+  `checks (windows-latest)` completed successfully on 2026-12-11.
+  The Ubuntu log confirms all four annotated 8-bar examples pass with zero
+  warnings and the validator self-test passes. `optional-tools` is still
+  running at the latest check; do not mark the full matrix green until it ends.
+  This is CI evidence for that exact commit, not a local full-suite run or a
+  lyric-quality verdict.
 - [ ] Review the final diff for scope creep and unsupported claims.
 - [x] Protect the default branch with active ruleset `Protect main`: PR required,
   deletion and force-push blocked, and the three platform CI checks required.
