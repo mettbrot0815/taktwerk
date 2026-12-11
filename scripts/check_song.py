@@ -1061,7 +1061,7 @@ def self_test() -> int:
             "calque",
             "mixes du and Sie",
             "year as digits",
-            "English lines among",
+            "lines lean English by stop-word count",
         ):
             assert any(expected in w for w in german_warnings), (expected, german_warnings)
         calque = german.replace("Ich bekomme müde", "Das ist, warum ich hier bin")
