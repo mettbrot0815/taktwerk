@@ -194,7 +194,7 @@ it natively at L1/L2 — do not translate it again.
   `Dreifachreim`, `Reimkette`), near rhymes that work, flow and stress, the 16,
   the mode-relative diagnostic, the scene map, and the German rap costumes.
 - `references/rap-examples.md` — four original 8-bar passages (battle,
-  storytelling, trap/melodic, street/gangsta) with mode-relative annotations.
+  storytelling, trap/melodic, street/social portrait) with mode-relative annotations.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
 - `references/subagent-review.md` — the fresh-context second reader: when to
