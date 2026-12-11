@@ -2,6 +2,16 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.11.4 - 2026-12-11
+
+Corrects example annotations and adds a transparent evaluation run ledger.
+
+- **Annotation audit:** removes stale line references and incorrect rhyme labels
+  from the four replacement passages; remaining craft weaknesses are stated
+  explicitly rather than presented as successes.
+- **Evaluation ledger:** adds a blank results template for repeated writing and
+  review runs. No synthetic results are recorded.
+
 ## 5.11.3 - 2026-12-11
 
 Rewrites all four German rap teaching passages as complete blocks.
