@@ -82,7 +82,7 @@ serves — without pretending a syllable count proves flow.
 
 ## P1 — Evaluation, not just linting
 
-- [x] Design twelve fixed German rap evaluation tasks across the four modes,
+- [x] Design thirteen fixed German rap evaluation tasks across the four modes,
   technical boom-bap, regional/register constraints, continuation and review
   of intentionally difficult drafts in `.github/eval/GERMAN-RAP-QUALITY.md`.
 - [x] Include positive cases and adversarial negatives: natural repetition,
