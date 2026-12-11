@@ -58,9 +58,7 @@ def validate_example(path: Path) -> tuple[list[str], list[str]]:
     if len(verses) != 1:
         errors.append(f"expected exactly one verse section, found {len(verses)}")
     elif len(verses[0][1]) != EXPECTED_BARS:
-        errors.append(
-            f"expected {EXPECTED_BARS} lyric bars, found {len(verses[0][1])}"
-        )
+        errors.append(f"expected {EXPECTED_BARS} lyric bars, found {len(verses[0][1])}")
     if not any(check_song.section_kind(name) == "end" for name, _ in sections):
         errors.append("missing [End] section")
 
@@ -106,13 +104,9 @@ Not a song: `[Verse]`.
         path.write_text(blocks[0] + "\n", encoding="utf-8")
         errors, _ = validate_example(path)
         assert not errors, errors
-        path.write_text(
-            blocks[0].replace("Achte macht den Schluss\n", ""), encoding="utf-8"
-        )
+        path.write_text(blocks[0].replace("Achte macht den Schluss\n", ""), encoding="utf-8")
         errors, _ = validate_example(path)
-        assert any(
-            "expected 8 lyric bars, found 7" in error for error in errors
-        ), errors
+        assert any("expected 8 lyric bars, found 7" in error for error in errors), errors
         path.write_text(blocks[0].replace("STYLE:", "NO_STYLE:"), encoding="utf-8")
         errors, _ = validate_example(path)
         assert any("missing STYLE field" in error for error in errors), errors
