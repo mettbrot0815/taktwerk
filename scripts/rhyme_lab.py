@@ -209,9 +209,7 @@ def groups(findings: list[dict]) -> list[tuple[str, list[dict]]]:
 
 def has_marked_stress(findings: list[dict], use_backend) -> bool:
     """True only when IPA output exists and every candidate has marked stress."""
-    return bool(use_backend and findings) and all(
-        item["stress"] != "unknown" for item in findings
-    )
+    return bool(use_backend and findings) and all(item["stress"] != "unknown" for item in findings)
 
 
 def report(text: str, label: str, internal: bool, use_backend, as_json: bool) -> int:
