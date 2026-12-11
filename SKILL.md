@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+ on Windows for the core scripts; optional G2P and audio tools install with pip and may download models. The core works offline.
 metadata:
   author: mettbrot0815
-  version: "5.10.4"
+  version: "5.11.0"
 ---
 
 # Taktwerk
@@ -38,12 +38,12 @@ objects, thirty seconds before, one quoted sentence. Then ask only what is still
 missing. Do not use the moves to avoid the wizard when the user wants to define
 the song.
 
-**Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md`:
+**Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md` and `references/german-rap-quality.md`:
 one bar usually carries one line, the rhyme ladder starts at the end rhyme, and
 the punchline owns the last bar of a block. Draft eight bars first; by bar 4 the
 speaker needs one objective and one scene counterpart, and the lyric needs to
 know who it addresses. Name the mode — battle, storytelling, street, trap — and
-judge the verse against that mode, not a universal score.
+judge the verse against that mode, not a universal score. Check natural German before polishing rhyme; a clean linter is not a quality verdict.
 
 1. **Who sings, to whom?** A band to a room, a character to one person, a
    narrator to themselves. Pick one and keep it.
@@ -186,7 +186,7 @@ it natively at L1/L2 — do not translate it again.
 - `references/anti-slop.md` — the six tests, the mechanisms behind AI-sounding
   German (genitive metaphor, `in mir`, personified abstraction, machine
   symmetry), the repair ladder with a worked rewrite, and what is *not* slop.
-- `references/rap.md` — the bar, the rhyme ladder (`Doppelreim`,
+- `references/german-rap-quality.md` — the German mouth test, rap-specific review order, rhyme/flow checks, mode-specific quality questions, and honest performance-status labels.\n- `references/rap.md` — the bar, the rhyme ladder (`Doppelreim`,
   `Dreifachreim`, `Reimkette`), near rhymes that work, flow and stress, the 16,
   the mode-relative diagnostic, the scene map, and the German rap costumes.
 - `references/rap-examples.md` — four original 8-bar passages (battle,
