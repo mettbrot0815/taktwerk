@@ -166,9 +166,11 @@ Hooks and choruses are usually 8 bars; a 4-bar chorus reads as a chant. In sung
 genres a line can be half a bar and a long line can straddle two — count the
 melody phrase, not the text line.
 
-**Punchline placement.** In rap the punchline lands on the last bar of a 4- or
-8-bar block, on the rhyme. A punchline in bar 3 of 4 has nowhere to land, and a
-block that ends on filler spends the bar that carries the most weight.
+**Punchline placement.** A common rap shape saves the punchline for the last bar
+of a 4- or 8-bar block and lets the rhyme help it land. That is a useful default,
+not a law: a battle verse may punch inside the block, a story may delay the turn,
+and trap may let the hook carry the payoff. A block that ends on filler still
+spends a high-value bar.
 
 ## 4. Rhyme
 
@@ -180,10 +182,16 @@ block that ends on filler spends the bar that carries the most weight.
   perfect one.
 - **Identical rhyme** (the same word twice) is repetition, not rhyme. Use it
   only as a deliberate refrain or callback.
-- One rhyme family per four-bar block, then change it. Rhymed lines should be
-  within one or two syllables of each other or the rhyme arrives late.
-- Match masculine with masculine and feminine with feminine. A feminine ending
-  runs on; a masculine one stops.
+- Track when a rhyme family starts, develops and changes. Two- or four-bar
+  blocks are useful review units, not mandatory switch points: a chain can run
+  longer if the sound evolves with the meaning, and a deliberate break can mark
+  a turn. Do not change families just because the fourth bar arrived.
+- Line lengths need not match by a fixed syllable limit. Check where the final
+  stressed syllable lands and whether the rhyme is still audible at performance
+  speed.
+- Matching masculine with masculine and feminine with feminine is a useful
+  starting point for regular end-rhyme pairs, not a ban on mixed cadences. Let
+  the chosen pocket and delivery decide whether the switch feels intentional.
 - Rap lives on internal and multisyllabic rhyme: rhyme word groups, not only
   line ends, and put them on stressed syllables, ideally on the beat.
 - **The rhyme must not pick the meaning.** Cover the rhyme word, reread the line;
@@ -216,40 +224,54 @@ bar budget are in `rap.md`.
 
 ## 5. Prosody (does it sing?)
 
-- Mark natural word stress: `de-TER-mined`, not `DE-ter-mined`. Stressed
-  syllables belong on strong beats, long notes, or high notes. Small words
-  (`the`, `a`, `of`, `it`) should not land on the peak.
+- Preserve natural word stress in the spoken reading: `de-TER-mined`, not
+  `DE-ter-mined`. A stressed syllable can become a musical peak, but it need not
+  sit on the downbeat; rap uses both alignment and deliberate displacement.
+  Function words (`the`, `a`, `of`, `it`) are weak by default, but contrast
+  can promote them. Judge the phrase against the actual beat, not a printed grid.
 - Held and high notes want open vowels (`ah`, `oh`, `ay`). Closed vowels (`ee`,
   `oo`) and hard final consonants are hard to hold.
 - Fast notes punish consonant clusters (`strengths`, `sixths`) and phrases with
   no place to breathe. Leave breath room at line ends.
-- Lines that share a melody must match in rhythm and stay within about two
-  syllables of each other. Equal counts can still stress differently — check
-  where the stress falls, not just the count.
+- Lines that share a melody usually need a compatible phrase shape and a
+  similar syllable load. A difference of one or two syllables is a useful first
+  diagnostic, not a limit: pickups, melisma, syncopation and subdivisions can
+  carry wider differences. Equal counts can still stress differently — listen
+  for where the phrase's prominence falls, not just the count.
 - **Meaning vs shape:** stable sections (even lines, closed rhymes, resolving
   chords) read as certainty; unstable ones (ragged lines, open rhymes) read as
   doubt. Contradiction is a tool, not an accident.
 - Genre conventions override rules: rap and some pop deliberately displace
   stress. Flag it; do not "fix" it.
 
-**Tonbeugung** is the German name for the fault: the word's natural stress
-collides with the metre, `verGESSen` pushed into `VERgessen`. One deliberate
-clash can be a gesture; two in a line is a stumble, and a wrong stress on the
-hook word is enough to sink the take. A clash you keep is carried by
-`schwebende Betonung` — a suspended stress that belongs cleanly to neither
-syllable. That works in rap, cabaret and pointed sarcasm, and only when the rest
-of the line is strict. Name it when you flag it: `Tonbeugung in Zeile 2` is
-actionable, "the stress feels off" is not.
+**Tonbeugung** is a verse-theory term for a conflict between a word's natural
+stress and a regular metre: `verGESSen` is forced towards `VERgessen`. In rap,
+do not label every stress/beat mismatch an error. The rapper may re-accent a word,
+shift a phrase against the beat, or let a line hover for groove or meaning. Treat
+a repeated forced shift as a warning when it damages intelligibility or sounds
+unintentional; the old "one may work, two often stumble" rule is an editorial
+heuristic, not a linguistic threshold.
 
-The metre has its own words: `Hebung` is the stressed position, `Senkung` the
-unstressed one, and a line that starts before the first full bar has an
-`Auftakt`. On a pickup, the first stressed syllable still belongs on beat 1; the
-`Auftakt` carries only weak syllables.
+`Schwebende Betonung` is more specific than "offbeat flow": in verse delivery,
+two neighbouring syllables may be given comparable prominence to negotiate a
+conflict between word accent and metre. Use the term only when that is what the
+take does. Name the actual issue when you flag it: `Tonbeugung in Zeile 2` is
+more actionable than "the stress feels off".
 
-**Three accents, not one.** Word stress (`verLIEsen`), sentence focus (`Ich hab
-das NICHT gesagt`) and beat accent (the note the bar lands on) can disagree. A
-line is only singable when at least two of them agree; when all three collide,
-the singer sounds foreign even with perfect grammar.
+The metre has its own words: `Hebung` is a prominent position, `Senkung` an
+unprominent one, and an `Auftakt` precedes the first regular metrical lift. In
+a regular reading the pickup usually carries weak syllables; rap can deliberately
+accent a pickup or begin against the beat. Do not force the first lexical stress
+onto beat 1 just to make the bar look tidy.
+
+**Three layers, not one.** Lexical word stress (`verLIEsen`), sentence focus
+(`Ich hab das NICHT gesagt`) and metrical/beat position are different things.
+German linguistics distinguishes a word's stress potential from intonational
+prominence; focus can also be marked by word order and context. They often
+cooperate, but there is no rule that two of three must agree. Rap can displace
+accents and use syncopation deliberately. The test is whether the word's lexical
+stress remains audible, the sentence says what you mean, and the beat displacement
+sounds intentional rather than like the word was re-stressed to save a rhyme.
 
 **Hold the vowel, release the consonant.** German words like `Herbst`, `jetzt`,
 `höchst`, `Angst`, `kämpfst`, `Pflicht`, `sprichst` and `zwölf` are not
@@ -309,41 +331,50 @@ text — not a poem and not a full production brief.
 German is not English with umlauts. If the stress is wrong, the line sounds like
 a translated prompt read by a learner, and no amount of imagery fixes it.
 
-- **One main stress per word.** Native stems usually stress the first heavy
-  syllable (`ÁRbeit`, `FÉNster`), but `Holunder`, `Forelle` and `lebendig` keep it
-  later, and loanwords follow their own rules (`ComPUter`, `UniversiTÄT`). The
-  prefixes `be-`, `ent-`, `er-`, `ver-`, `zer-` are unstressed (`verLÍEren`);
-  separable prefixes are stressed (`ÁNfangen`, `EÍNsteigen`). The suffixes
-  `-chen`, `-e`, `-en`, `-end`, `-er`, `-lein` carry no stress; `-ung`, `-heit`,
-  `-keit`, `-lich`, `-isch`, `-bar`, `-haft`, `-ig`, `-ler`, `-ling`, `-ner`,
-  `-nis`, `-sal`, `-sam`, `-schaft`, `-tum` only a secondary one
-  (`FRÉUNDlichkeit`, not `freundLÍCHkeit`). Copulative compounds
-  (`schwarz-rot-gold`) are the exception: each part keeps its own main stress.
+- **Word stress is lexical, not a beat instruction.** Most German content words
+  have one primary stress; its position depends on the word, its morphology and
+  sometimes its history. Many native stems stress an early syllable
+  (`ÁRbeit`, `FÉNster`), while others do not (`Holunder`, `Forelle`,
+  `lebendig`). Loanwords have established, sometimes variable patterns
+  (`ComPUter`, `UniversiTÄT`). The prefixes `be-`, `ent-`, `er-`, `ver-` and
+  `zer-` are usually unstressed; separable prefixes normally carry stress
+  (`ÁNfangen`, `EÍNsteigen`). Many suffixes are unstressed or carry secondary
+  stress, but suffix lists are tendencies, not a pronunciation algorithm.
+  Longer compounds may have secondary stresses; preserve the word's recognisable
+  lexical pattern rather than forcing every full syllable onto a beat.
 - **Compound stress changes meaning.** Determinative compounds, the normal case,
   stress the first element with a secondary stress on the second (`HÁUStür`,
   `STRÁSSENbahn`). Moving the stress can change the word: `ÜBERsetzen` (ferry
   across) vs `überSÉTZen` (translate), `ÚMfahren` (knock down) vs `umFÁHren`
   (drive around).
-- **Sentence stress marks the focus**, not simply the last word. A neutral
-  declarative puts a topic accent early and the focus accent on what the line
-  answers: `ICH hab das nicht gesagt` vs `Ich hab das NICHT gesagt`. Articles,
-  prepositions, auxiliaries and case endings are weak by default, but contrast
-  can land anywhere. Keep the melody's peak off `der`, `ein`, `zu`, `und` and
-  case endings; a feminine cadence may end on `-en`, but not on the peak.
-- **Separable prefixes want the beat.** `Ich STEIG hier EIN` works; parking the
-  prefix after the beat buries the verb.
+- **Word stress, sentence focus and musical accent are separate layers.**
+  Lexical stress belongs to the word; sentence focus depends on context and
+  contrast; the beat supplies another rhythmic grid. A pitch/focus accent often
+  associates with a lexically stressed syllable, but German can accent a normally
+  weak syllable when the information structure calls for it. Compare
+  `ICH hab das nicht gesagt` with `Ich hab das NICHT gesagt`. Articles,
+  prepositions, auxiliaries and endings are weak by default, not forbidden
+  targets. Do not hard-code focus to the last word or put every musical peak on
+  a lexical stress; judge the sentence and the performed phrase together.
+- **Keep separable prefixes audible, not necessarily on the beat.** The prefix
+  carries lexical stress (`Ich STEIG hier EIN`), but it can land offbeat when
+  the subdivision makes the displacement clear. Do not bury it merely to save
+  an end rhyme.
 - **Case endings pile up.** Nested genitives (`die Tochter des Freundes meiner
-  Mutter`) are clumsy and hard to sing; use a preposition or a verb. A compound
-  past four syllables on fast notes is a rhythm problem: unpack it into a phrase
-  or break it at the line.
+  Mutter`) can sound written and are hard to articulate quickly; a preposition
+  or a verb may be cleaner. A long compound on fast notes is a prompt to test
+  articulation and breath, not an automatic error: unpack it only when the
+  phrase actually fights the pocket.
 - **Elision is a performance choice.** German lyric spelling marks it (`hab'`,
   `gehn`, `auf'm`); `is` is regional, not neutral. Write the standard form first,
   then decide.
-- **The sounds are not mistakes.** `ch` is two sounds (ich-Laut after front
-  vowels, ach-Laut after back) and the model picks the right one from the word.
-  Final devoicing is correct German (`Tag` sounds like `Tak`, `und` like `unt`),
-  `-en` collapses to a schwa (`laufen` → `laufn`), and `r` after a long vowel
-  vocalises (`Bier` → `Bia`). Do not respell any of it.
+- **The sounds are not mistakes.** `ch` has an ich-Laut or ach-Laut depending
+  on its phonetic environment; final devoicing is standard German
+  (`Tag` can end in [k], `und` in [t]). Unstressed `-en` is commonly reduced:
+  the schwa may be deleted and the nasal can become syllabic or assimilate to
+  the preceding consonant (`laufen` may sound like [ˈlaʊfn]). Realisation varies
+  by context, region and rate. `r` after a long vowel often vocalises
+  (`Bier` can approach [biːɐ̯]). Do not respell ordinary phonetics as dialect.
 - **Dialect is style, not spelling.** Write standard German and name the colour
   in Style (`Bavarian folk`, `Berlin punk`). Respelling every word into dialect
   reads as a costume.
@@ -356,13 +387,15 @@ a translated prompt read by a learner, and no amount of imagery fixes it.
   word before you rhyme it: `Flow/so` works Germanized, `Bit/fit` works,
   `Bit/Lied` does not. Never switch to an American pronunciation just to rescue a
   line.
-- **Gender-neutral language sings.** Prefer plural forms, neutral nouns
-  (`Leute`, `Team`, `Menschen`) or a rephrased sentence. Punctuation forms such as
-  `Kolleg*innen` do not sing and break the syllable count; choose a wording that
-  needs neither the star nor an apology.
-- **Calques that survive translation:** `Am Ende des Tages`, `Ich fühle dich`,
-  `Einen Punkt machen`, `Das ist eine Sache`. Each is understandable and each
-  sounds translated. Say what a German speaker would say instead.
+- **Check the spoken form of gender-inclusive wording.** Plurals and neutral
+  nouns (`Leute`, `Team`, `Menschen`) often fit easily. Forms such as
+  `Kolleg*innen` are not self-pronouncing: performers may use a glottal stop or
+  another spoken convention, which changes the rhythm. Do not call them
+  unsingable; ask which form the artist wants and test that form aloud.
+- **Possible calques — context decides.** Phrases such as `Am Ende des Tages`,
+  `Ich fühle dich`, `Einen Punkt machen` and `Das ist eine Sache` can be natural
+  in some speakers' registers and translated-sounding in others. Treat them as
+  prompts to check collocation, context and character, never as banned phrases.
 
 - **Verbs, not noun stacks.** Nominalstil is the written-German tell: `wegen der
   Schließung des Betriebs` → `weil der Betrieb zugemacht hat`. One verb beats
@@ -396,8 +429,9 @@ word is there to sound clever.
 | Feminine (klingend) | one unstressed syllable after: `MÁUer`, `TRÁUer` | softer, runs on |
 | Rich (gleitend) | two unstressed syllables after: `SÍNGende` | rare as an end rhyme |
 
-- Match the ending type inside a rhyme pair. A feminine line rhymed with a
-  masculine one arrives late.
+- Compare the cadence and syllable tail in performance. Different ending types
+  can create a deliberate offset or an extra pickup; do not reject the pair
+  without hearing the phrase.
 - A pure German rhyme repeats the stressed vowel and everything after it
   (`Haus/Maus`, `gehen/sehen`). Quantity counts: `Stadt/Staat` and `Hase/Hasse`
   are not pure rhymes. German spelling also lies: `lieben/bleiben` looks like a
@@ -425,8 +459,9 @@ written by an English speaker.
 
 - The source file is the only truth. If the analyzer/story/document does not
   contain the kill, the date, the amount, the song does not claim it.
-- **One number usually lands best**, on the punchline; more only if each is a real
-  detail, not a scoreboard. Word numbers, not digits. Decimal
+- **One number usually lands best**, often on the punchline; more are fine when
+  each adds a necessary, sourced detail rather than a scoreboard. Word numbers,
+  not digits. Decimal
   comma in German (`3,7k` = `drei Komma sieben k`). German years: `1989` is
   `neunzehnhundertneunundachtzig` (eight syllables), `2010` is `zweitausendzehn`,
   not `zwanzigzehn`.
@@ -471,4 +506,4 @@ the user asks for L3.
 | Sung awkwardly | stress on weak beat, closed vowel on long note | move the word or the beat |
 | Too long | lines that explain | cut the explanation, keep the image |
 | Rap sounds crammed | more syllables than the bar holds | cut to one line per bar, keep the punchline on the last bar |
-| Stress lands wrong | Tonbeugung, or a pickup carrying the stress | move the word to beat 1, or rewrite the line |
+| Stress feels forced | lexical stress is obscured, or a displacement sounds accidental | check the spoken phrase and the take; try a different subdivision, pickup or bar allocation before rewriting — do not move every stress to beat 1 |

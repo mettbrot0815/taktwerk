@@ -2,10 +2,10 @@
 name: taktwerk
 description: Write, critique, rework and validate German and English song lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
 license: CC-BY-4.0 for text, MIT for scripts
-compatibility: Python 3.12+ on Windows for the core scripts; optional G2P and audio tools install with pip and may download models. The core works offline.
+compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline.
 metadata:
   author: mettbrot0815
-  version: "5.10.4"
+  version: "5.11.7"
 ---
 
 # Taktwerk
@@ -18,11 +18,26 @@ spent.
 
 ## Two ways in
 
-1. **New song** — answer the seven-question brief below, interview where it
-   helps, then write.
+1. **New song** — answer only the brief details that are genuinely missing,
+   then write. Short, well-specified requests go straight to **QUICK**.
 2. **Your own text** — a draft, existing lyrics, a translation, a poem. Read it
    first, name one thing that works, choose an edit level (L0–L3), and show the
    diff before replacing anything.
+
+Choose the work mode by default:
+- **QUICK** is the default for a normal verse, 16er, hook or straightforward
+  rewrite. One draft, one focused self-check, deliver. No subagents, repeated
+  checker runs, pronunciation tables or multi-round polishing unless the user
+  asks.
+- **DEEP** is opt-in for explicit review/audit/benchmark requests, high-stakes
+  handoffs, complex technical rhyme briefs, or when the first self-check finds
+  a material problem that cannot be fixed cleanly in one pass. It may use the
+  detailed diagnostics, scripts and a fresh-context second reader when useful.
+
+A user can switch modes at any time by saying QUICK or DEEP. Never silently
+turn a QUICK request into a DEEP workflow. If a real limitation remains after
+the one QUICK pass, state it briefly and offer DEEP; do not hold the lyric
+hostage for more checks.
 
 ## Before you write
 
@@ -38,12 +53,15 @@ objects, thirty seconds before, one quoted sentence. Then ask only what is still
 missing. Do not use the moves to avoid the wizard when the user wants to define
 the song.
 
-**Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md`:
-one bar usually carries one line, the rhyme ladder starts at the end rhyme, and
-the punchline owns the last bar of a block. Draft eight bars first; by bar 4 the
-speaker needs one objective and one scene counterpart, and the lyric needs to
-know who it addresses. Name the mode — battle, storytelling, street, trap — and
-judge the verse against that mode, not a universal score.
+**Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md`.
+One bar often maps to one written line, but pickups, enjambment, subdivisions
+and multi-bar phrases are normal. Build the rhyme from sound, not spelling.
+Draft eight bars first when the user has not specified a length. In battle mode,
+payoffs often land at block endings; storytelling may delay them. Establish the
+speaker's objective and scene counterpart early enough to keep the listener
+oriented, but let a compelling scene-setting opening earn its delay. Name the
+mode — battle, storytelling, street, trap — and judge the verse against that
+mode, not a universal score.
 
 1. **Who sings, to whom?** A band to a room, a character to one person, a
    narrator to themselves. Pick one and keep it.
@@ -53,40 +71,66 @@ judge the verse against that mode, not a universal score.
    promises; breaking one is a joke, breaking four is noise.
 4. **Language and register.** German or English. Write natively in that language.
    Never draft in one and translate; calques are the fastest way to sound fake.
-5. **Length.** 1,200–2,500 characters of lyrics, or the bar count if the user
-   named a time. Shorter beats padded.
-6. **The one number.** If the lyric needs a fact, it gets one number, on the
-   punchline. Everything else is image.
-7. **The real detail.** One true, specific thing — a name, street, object, or a
-   sentence someone actually said. Ask once, in the brief.
+5. **Length.** Use 1,200–2,500 characters for a full-song starting point, or
+   the section/bar count the user specified. Short forms are valid; never pad a
+   verse or hook to reach a character target.
+6. **One number by default.** If the lyric needs a fact, one sourced number
+   usually lands best, often on the punchline. More are allowed when each adds a
+   necessary real detail; never turn a verse into a scoreboard.
+7. **The load-bearing detail.** In an autobiographical song, use one true,
+   specific detail supplied by the user — a name, street, object or quoted
+   sentence. In fiction, invent a detail that belongs to this character and
+   world. Do not interrogate for a true fact when the brief is clearly fictional.
 
 ## Workflow
 
-1. **Brief** — the seven answers above, or the text the user brought.
-2. **Frame and shape** — pick the structure before writing lines
-   (`references/craft.md`).
-3. **Chorus first for hook-led songs.** If the song lives on a refrain, find the
-   hook line before the verses; a narrative or rap track can start with the
-   scene. A weak chorus still cannot be saved by verses.
-4. **Draft** — verses carry scenes, pre-chorus turns, bridge flips, final chorus
-   pays.
-5. **Cut** — delete every line that explains, repeats the hook, or exists for a
-   rhyme. `references/anti-slop.md` is the method for this, not a word list.
-6. **Decide the edit level before changing someone's text** — see below.
-7. **Validate** — `python scripts/check_song.py song.txt`. A verse-only request
-   uses `--verse-only`; a pasted draft without `TITLE`/`STYLE` uses
-   `--lyrics-only`; a bare rap verse adds `--rap`; a lyric with a number adds
-   `--facts source.txt`. Fix errors; read warnings; ignore only ones you can
-   name a reason for.
-8. **Second reader** — if the host supports a fresh-context subagent, give it
-   the brief, the text and the checker output (`references/subagent-review.md`).
-   It returns `SHIP / REVISE / REJECT` and line numbers, never a rewrite. Fix
-   what survives; report what you rejected. If there is no subagent, run the
-   diagnosis order in `references/review.md` §2 and say so.
-9. **Package** — if someone else renders it, hand over `jobs.json` plus a
-   runbook and validate with `python scripts/check_jobs.py --strict jobs.json`
-   (`references/suno-workflows.md`). If strict fails only on warnings you can
-   defend, name them and give the plain run.
+### QUICK — default for ordinary writing
+
+1. **Read the brief.** Use details already supplied; ask only if one missing
+   detail would materially change the verse.
+2. **Choose the frame silently.** For a 16er, establish one clear situation,
+   speaker and turn. Do not expose planning notes unless asked.
+3. **Draft the complete requested text.** Do not stop at an outline or an
+   eight-bar sample when the user asked for sixteen.
+4. **One focused self-check.** Read once for natural German, clear meaning,
+   forced rhyme/filler and obvious breath or syntax problems. Fix only material
+   defects in this pass; preserve strong lines.
+5. **Deliver.** Give the lyric directly. Add at most a brief note if an
+   assumption or unresolved limitation matters.
+
+QUICK limits: no subagents, no repeated checker calls, no IPA/G2P or
+pronunciation tables, no separate rhyme report, and no multiple edit rounds.
+Do not run scripts by default for an ordinary 16er. If the user explicitly asks
+for a mechanical check, run the relevant checker once and report only actionable
+findings. Never claim that QUICK has verified beat fit or native-speaker
+naturalness.
+
+### DEEP — explicit review and evaluation
+
+Use when the user asks to check, audit, benchmark, diagnose, compare, or
+technically validate a text, or explicitly says DEEP. Follow the detailed
+method in the references: mechanical validation where relevant, line-level
+German/meaning/prosody/rhyme diagnosis, and a fresh-context second reader only
+when it adds independent value. Do not run tools repeatedly without a specific
+question each run is meant to answer. Keep performance claims separate from
+text-only analysis.
+
+### Shared writing principles
+
+- **Brief** — the seven answers above, or the text the user brought. Do not
+  repeat questions the brief already answers.
+- **Frame and shape** — pick the structure before writing lines
+  (`references/craft.md`).
+- **Chorus first for hook-led songs.** If the song lives on a refrain, find the
+  hook line before the verses; a narrative or rap track can start with the
+  scene.
+- **Draft and cut** — verses carry scenes, pre-chorus turns, bridge flips,
+  final chorus pays. Delete lines that explain, repeat the hook or exist only
+  for a rhyme; do not cut deliberate repetition just because it repeats.
+- **Edit levels** — decide L0–L3 before changing someone's existing text.
+- **Package** — only prepare `jobs.json` and a runbook when someone else
+  renders the song; validate that package once with
+  `python scripts/check_jobs.py --strict jobs.json`.
 
 ## What you hand back
 
@@ -186,11 +230,11 @@ it natively at L1/L2 — do not translate it again.
 - `references/anti-slop.md` — the six tests, the mechanisms behind AI-sounding
   German (genitive metaphor, `in mir`, personified abstraction, machine
   symmetry), the repair ladder with a worked rewrite, and what is *not* slop.
-- `references/rap.md` — the bar, the rhyme ladder (`Doppelreim`,
-  `Dreifachreim`, `Reimkette`), near rhymes that work, flow and stress, the 16,
-  the mode-relative diagnostic, the scene map, and the German rap costumes.
-- `references/rap-examples.md` — four original 8-bar passages (battle,
-  storytelling, trap/melodic, street/gangsta) with mode-relative annotations.
+- `references/rap.md` — the bar, rhyme ladder, phonetic distinctions, flow and stress, verse QA, mode-relative diagnosis and scene map.
+- `references/german-rap-quality.md` — German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath diagnostics, mode-relative quality questions and honest performance-status labels.
+- `references/rap-examples.md` — four complete 8-bar editorial candidates (battle, storytelling, trap/melodic and street/social portrait); not native-speaker certified or performance-tested.
+- `references/rap-technique-examples.md` — annotated positive technique candidates; sound labels are conservative and performance sketches remain unverified.
+- `references/rap-examples-audit.md` and `references/rap-fixture-audit.md` — historical audits of superseded teaching passages and repository fixtures.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
 - `references/subagent-review.md` — the fresh-context second reader: when to
@@ -234,24 +278,29 @@ filler and slop, negations in Style, repeat shorthand and overlong section cues,
 stage directions sung inside parentheses, and reports title mentions, the
 repeated hook, chorus shape, the final-chorus delta and section order. It warns
 when no line repeats or the most repeated line sits outside the chorus. For
-German lyrics it warns on transliterated umlauts, mixed German/English lines, a
-German lyric whose STYLE never says `German vocals`, German section tags,
-`du`/`Sie` mixing, common calques and years written as digits. It does not
-analyse rhyme: syllable counts are approximate and rhyme is an ear task.
+German lyrics it warns on transliterated umlauts, lines leaning English
+according to a small stop-word heuristic, a German lyric whose STYLE never says
+`German vocals`, German section tags, `du`/`Sie` mixing, selected calques and
+years written as digits. It cannot reliably detect word-level code-switching.
+It does not analyse rhyme: syllable counts are approximate and rhyme is an ear
+task.
 `--lyrics-only` reviews a pasted draft without requiring `TITLE`, `STYLE` or
 `EXCLUDE`; `--verse-only` accepts a bare 16er or any verse without a chorus or
-package; `--rap` forces the rap profile for a bare draft; `--facts` checks that
-every number in the lyric appears in a source file; `--json` prints one JSON
+package; `--rap` forces the rap profile for a bare draft; `--facts` checks whether detected number tokens appear in a source file; it
+cannot verify the number's meaning, referent or truth. `--json` prints one JSON
 object per file.
 Files are read as UTF-8, then Windows-1252 with a warning; UTF-16 is rejected.
 Exit 1 = real error; warnings are judgement calls.
 
-`scripts/rhyme_lab.py` groups line endings by written vowel and quantity and
-marks exact, near and quantity candidates; `--g2p gruut` uses IPA. It is a
-candidate finder, not a verdict; `--internal` includes words inside the line.
-`scripts/flow_check.py` places lines on a BPM/bar grid, flags a line that needs
-more bars than the pocket gives it, and `--bars 16` checks each verse against
-16 bars. `scripts/pronunciation_sheet.py` lists the `sch`/`tsch` clusters,
+`scripts/rhyme_lab.py` groups line endings by written vowel and quantity; with
+`--g2p gruut` or `--g2p phonemizer`, it anchors at the last marked IPA stress
+when present and labels unmarked stress unknown. It is a candidate finder, not a
+verdict; `--internal` includes words inside the line.
+`scripts/flow_check.py` estimates syllables/second against a rap-pocket profile
+(`--profile boom-bap-relaxed|boom-bap-technical|boom-bap-dense|trap-half-time|trap-conversational|trap-fast`)
+or a custom `--target-sps`; `--bars 16` checks each verse against 16 bars.
+Profiles are editorial starting points, not genre standards, and the tool cannot
+hear stress, syncopation or delivery. `scripts/pronunciation_sheet.py` lists the `sch`/`tsch` clusters,
 consonant clusters, umlauts, English-looking words, abbreviations and numbers a
 take is most likely to blur. All three are stdlib-only; the IPA backend needs
 `tools/.venv`.

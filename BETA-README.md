@@ -46,9 +46,9 @@ taktwerk/
 ├── BETA.md               # first session and report form
 ├── references/           # craft, rap, rap-examples, anti-slop, review, second reader, genres, Suno, sources
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
-│                         # setup_tools, doctor, validate_skill
+│                         # check_rap_examples, setup_tools, doctor, validate_skill
 ├── tools/                # optional G2P and audio; install into tools/.venv
-├── examples/             # punk, Deutschpop, 16-bar rap, English folk, jobs
+├── examples/             # render fixtures, teaching drafts and review-status README
 ├── CHANGELOG.md
 ├── THIRD-PARTY.md
 └── LICENSE
@@ -58,7 +58,13 @@ taktwerk/
 
 - No API calls. It writes text; you paste it into Suno.
 - It does not promise that a tag will be obeyed.
-- Syllable counts are approximate, and it does not analyse rhyme.
+- Syllable counts are approximate. `check_song.py` does not analyse rhyme;
+  `rhyme_lab.py` finds spelling- or IPA-based candidates but cannot judge a
+  performed rhyme. Its IPA parser is a candidate heuristic, not a phonological
+  authority. `flow_check.py` estimates density against editorial
+  syllables/second presets; it cannot hear pocket, syncopation or breath.
+- Annotated rap examples are teaching drafts, not native-perfect reference
+  lyrics. See `examples/README.md` for their role and review status.
 - Bar adherence in a German rap render is take-dependent; one of two baseline
   takes dropped lines.
 
@@ -68,6 +74,10 @@ taktwerk/
 python scripts/validate_skill.py .
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
+python scripts/rhyme_lab.py --self-test
+python scripts/flow_check.py --self-test
+python scripts/check_rap_examples.py
+python scripts/check_rap_examples.py --self-test
 python scripts/setup_tools.py --self-test
 python tools/audio/take_check.py --self-test
 ```

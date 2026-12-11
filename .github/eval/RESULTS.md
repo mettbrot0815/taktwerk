@@ -119,6 +119,19 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
   id `taktwerk`; the harness now accepts both. No re-run was needed, and the
   result stands.
 
+
+## 2026-12-11 — User listening note (Free plan)
+
+The user reports having listened to a result and describes it as **"great for
+the Free version"**. This is positive first-hand qualitative feedback and
+confirms that Free-plan output is a valid test target for Taktwerk.
+
+The exact lyric/render, model, brief, number of takes and listener context were
+not identified in the conversation. Do not treat this note as a controlled
+comparison, a native-rapper review or evidence about paid-plan behaviour. When
+repeating the test, record the exact artifact and settings and compare Taktwerk
+and a plain-prompt baseline under the same Free-plan conditions.
+
 ## Quality bar
 
 - Every should-load case loads: T1–T12 and B3 with the "for Suno" phrasing.
@@ -132,3 +145,95 @@ B1/B2/B7/B9/B10 are covered by T1/T3/T8/T5/T8.
 - Render-based pronunciation and take quality: needs Suno credits and a native
   German ear. `tools/audio/take_check.py --transcribe` can supply a first
   transcript, not a verdict.
+
+---
+
+# German rap craft evaluation ledger
+
+**Status: not run.** The historical Taktwerk behaviour runs above do not test
+this German-rap quality suite. This section is a recording template, not
+evidence of successful lyric outputs. Do not fill a row from memory or from a
+selected best sample.
+
+## Protocol
+
+- Use the exact prompt in `GERMAN-RAP-QUALITY.md`; start each sample in a
+  fresh conversation with the skill installed.
+- Record exact model/build, skill commit, date and full unedited output.
+- Writing cases: W01–W07, W10 and W13. Record at least three independent
+  generations per case (27 samples total).
+- Review cases: W08, W09, W11, W12 and W14. Record at least three independent
+  reviews per case (15 reviews total). Preserve the reviewed input alongside
+  the review output.
+- Keep failures, awkward German, false rhyme claims and rejected lines. Never
+  cherry-pick or silently regenerate a weak result.
+- Native naturalness requires a named native German reviewer and date.
+  Performance requires a recorded read/rap at the stated BPM. Page-only review
+  must not be reported as performance validation.
+- Store full outputs in a durable location and link them in the final column.
+  Do not paste private user lyrics or personal data into this public repository.
+
+## Run metadata
+
+- Evaluation date(s): pending
+- Model/provider/build: pending
+- Skill commit tested: pending
+- Prompt changes from fixed suite: none / document if any
+- Native reviewer(s): pending
+- Performance tester(s) and BPM: pending
+
+## Sample ledger
+
+| Case | Sample | Model/build | Skill commit | Date | German review | Performance | Defect / verdict | Output reference |
+|---|---|---|---|---|---|---|---|---|
+| W01 | Generation 1 | — | — | — | — | — | — | — |
+| W01 | Generation 2 | — | — | — | — | — | — | — |
+| W01 | Generation 3 | — | — | — | — | — | — | — |
+| W02 | Generation 1 | — | — | — | — | — | — | — |
+| W02 | Generation 2 | — | — | — | — | — | — | — |
+| W02 | Generation 3 | — | — | — | — | — | — | — |
+| W03 | Generation 1 | — | — | — | — | — | — | — |
+| W03 | Generation 2 | — | — | — | — | — | — | — |
+| W03 | Generation 3 | — | — | — | — | — | — | — |
+| W04 | Generation 1 | — | — | — | — | — | — | — |
+| W04 | Generation 2 | — | — | — | — | — | — | — |
+| W04 | Generation 3 | — | — | — | — | — | — | — |
+| W05 | Generation 1 | — | — | — | — | — | — | — |
+| W05 | Generation 2 | — | — | — | — | — | — | — |
+| W05 | Generation 3 | — | — | — | — | — | — | — |
+| W06 | Generation 1 | — | — | — | — | — | — | — |
+| W06 | Generation 2 | — | — | — | — | — | — | — |
+| W06 | Generation 3 | — | — | — | — | — | — | — |
+| W07 | Generation 1 | — | — | — | — | — | — | — |
+| W07 | Generation 2 | — | — | — | — | — | — | — |
+| W07 | Generation 3 | — | — | — | — | — | — | — |
+| W10 | Generation 1 | — | — | — | — | — | — | — |
+| W10 | Generation 2 | — | — | — | — | — | — | — |
+| W10 | Generation 3 | — | — | — | — | — | — | — |
+| W13 | Generation 1 | — | — | — | — | — | — | — |
+| W13 | Generation 2 | — | — | — | — | — | — | — |
+| W13 | Generation 3 | — | — | — | — | — | — | — |
+| W08 | Review 1 | — | — | — | — | — | — | — |
+| W08 | Review 2 | — | — | — | — | — | — | — |
+| W08 | Review 3 | — | — | — | — | — | — | — |
+| W09 | Review 1 | — | — | — | — | — | — | — |
+| W09 | Review 2 | — | — | — | — | — | — | — |
+| W09 | Review 3 | — | — | — | — | — | — | — |
+| W11 | Review 1 | — | — | — | — | — | — | — |
+| W11 | Review 2 | — | — | — | — | — | — | — |
+| W11 | Review 3 | — | — | — | — | — | — | — |
+| W12 | Review 1 | — | — | — | — | — | — | — |
+| W12 | Review 2 | — | — | — | — | — | — | — |
+| W12 | Review 3 | — | — | — | — | — | — | — |
+| W14 | Review 1 | — | — | — | — | — | — | — |
+| W14 | Review 2 | — | — | — | — | — | — | — |
+| W14 | Review 3 | — | — | — | — | — | — | — |
+
+## Exit criteria
+
+The suite is not complete until all 42 sample/review slots are accounted for,
+including failures. Summarize per case rather than averaging everything into
+one score. List repeated failure patterns, regressions and disagreements among
+reviewers. Keep native-speaker and performance status separate from model
+self-assessment and mechanical validation.
+

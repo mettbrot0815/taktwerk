@@ -1,6 +1,81 @@
 # Changelog
 
+## 5.11.7 - 2026-12-11
+
+Corrects the technical boom-bap teaching example: the `-gerechnet` suffix echo is no longer mislabelled as a rhyme because the prefixes carry lexical stress. Adds a genuine `Kunden/Stunden` two-syllable internal rhyme and a `Bericht/Gesicht` end rhyme, corrects the false `Posten/Kosten` rhyme claim in the technique examples and W14, and classifies `Spalte/halte` as a two-syllable internal rhyme, and aligns W02 with stress-aware rhyme evidence, and sharpens the battle example's final cue-dependent punchline.
+
+## 5.11.6 - 2026-12-11
+
+Adds a technical German boom-bap teaching candidate with two explicitly audited sound devices, a lexical-stress sketch and an adversarial rhyme-first contrast. Strengthens W02 to require accurate phonetic spans rather than inflated multi labels. Native review and performance remain pending.
+
+## 5.11.5 - 2026-12-11
+
+Corrects the skill's example-mode description to match the street/social portrait and removes stale TODO wording about the superseded draft corpus.
+
 All notable changes to this skill. Version follows semver.
+
+## 5.11.4 - 2026-12-11
+
+Corrects example annotations and adds a transparent evaluation run ledger.
+
+- **Annotation audit:** removes stale line references and incorrect rhyme labels
+  from the four replacement passages; remaining craft weaknesses are stated
+  explicitly rather than presented as successes.
+- **Evaluation ledger:** adds a blank results template for repeated writing and
+  review runs. No synthetic results are recorded.
+
+## 5.11.3 - 2026-12-11
+
+Rewrites all four German rap teaching passages as complete blocks.
+
+- **Four modes:** replaces the earlier battle, storytelling, trap/melodic and
+  street drafts with complete 8-bar editorial candidates. The old line-level
+  audit remains as a record of the superseded drafts.
+- **Honest status:** rhyme labels are conservative; unresolved phrasing and
+  performance questions are called out. Native review and read-aloud/rap tests
+  remain pending.
+
+## 5.11.2 - 2026-12-11
+
+Adds provisional positive German rap technique examples.
+
+- **Technique examples:** `references/rap-technique-examples.md` demonstrates
+  internal sound, shared rhyme tails, honest end-rhyme labels, lexical stress,
+  pickups and density contrast. It distinguishes written cadence sketches from
+  spoken/performance verification.
+- **Integration:** linked from the rap guide and loaded in the skill reference
+  map. Examples remain editorial drafts pending native review and performance.
+
+## 5.11.1 - 2026-12-11
+
+The first audit pass withdraws unreliable teaching claims and adds fixed
+German-rap craft evaluations.
+
+- **Example audit:** `references/rap-examples.md` now labels all four passages
+  provisional and withdraws the previous overconfident annotations.
+  `references/rap-examples-audit.md` records line-level language, meaning and
+  rhyme findings; `references/rap-fixture-audit.md` reviews the full rap
+  fixtures. The examples are not native-speaker certified.
+- **Mode-relative openings:** battle and goal-driven verses get an early objective; observational storytelling may delay it when the scene earns the delay.
+- **Evaluation suite:** `.github/eval/GERMAN-RAP-QUALITY.md` adds fourteen fixed
+  writing/review cases, adversarial checks and a human review record.
+- **Scope:** this does not yet replace the four example passages or constitute
+  a successful evaluation run. Those remain open in `QUALITY-TODO.md`.
+
+## 5.11.0 - 2026-12-11
+
+A dedicated German-rap quality method separates natural language and craft
+judgement from mechanical checks and later Suno performance tests.
+
+- **New reference:** `references/german-rap-quality.md` adds a German mouth
+  test, a rap-specific review order, sound-based rhyme diagnostics, flow and
+  breath questions, mode-relative quality questions, and a review hand-back.
+- **Honest verdicts:** the method distinguishes language errors, unnatural
+  phrasing and deliberate artistic departures; written flow is not labelled
+  performance-verified without an actual spoken or rapped test.
+- **Scope:** this is the first quality-method pass, not a native-speaker
+  certification of the existing examples. `QUALITY-TODO.md` tracks the
+  remaining example and evaluation work.
 
 ## 5.10.4 - 2026-12-11
 

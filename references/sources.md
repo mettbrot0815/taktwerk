@@ -1,9 +1,10 @@
 # Sources and confidence
 
 What this skill claims, where it comes from, and how much to trust it. When you
-change a claim, change its row. Help-centre pages were checked on 2026-12-09;
-the v6 FAQ, plans, downloads, free credits and rights rows were rechecked on
-2026-12-10. Suno ships fast, so recheck anything that decides a purchase.
+change a claim, change its row. The model family, plan list and download limits
+were rechecked on 2026-12-11. Some credit and rights pages were last edited
+earlier; their dates are recorded below. Suno ships fast, so recheck anything
+that decides a purchase.
 
 Time-sensitive rows — models, plans, downloads, rights — carry the date checked
 and are rechecked when Suno changes a model, a plan or the terms. When two help
@@ -13,18 +14,20 @@ pages disagree, record both rather than choosing the convenient one.
 
 | Claim | Source | Notes |
 |---|---|---|
-| `v6` and `v6-wild` on Pro and up; `v6-mini` on all plans | v6 FAQ, https://help.suno.com/en/articles/13924481 | Official |
+| The v6 FAQ explicitly lists `v6` and `v6-wild` for Pro and Premier, and `v6-mini` for all plans. Platinum pricing promises access to the best models but does not name v6; verify the selector rather than infer the exact model gate | https://help.suno.com/en/articles/13924481 ; https://suno.com/pricing | Official; FAQ edited 9 Sep 2026; pricing page checked 2026-12-11 |
 | Models before v6 are retired for new generations; old songs stay playable, remixable, coverable, remasterable | same | Official |
 | One generation = 2 takes = 10 credits; v6 costs the same as previous models; Max Mode and many image/video references cost more | same | Official |
 | Variety adjusts the style prompt; 0 keeps it as written | same | Official |
 | Max Mode: songs over two minutes, close covers, style transfer, voice consistency | same | Official |
 | Plain-language in-place editing of a section or one lyric line | same | Official |
 | Simple mode accepts songs, playlists, audio, images and video as references and can pick the workflow | same | Official |
-| Three paid plans — Pro, Premier, Platinum — all with commercial use; Studio is Premier and up | https://help.suno.com/en/articles/14617153 | Official |
-| Free plan: 50 credits/day, personal non-commercial use, Suno retains ownership | https://help.suno.com/en/articles/9601601 ; https://help.suno.com/en/articles/2416769 | Official |
-| Pro 2,500 credits/month; Premier 10,000/month | https://help.suno.com/en/articles/2417089 | Official; page predates Platinum |
-| Downloads: Pro 20/month; Premier 60/month; free accounts created before 3 Sep 2026 get up to 7 lifetime trial downloads, later accounts may occasionally receive trials; trial downloads are not commercial; one song counts once, stems included; unused downloads do not roll over; Studio downloads are exempt; extra downloads can be bought | https://help.suno.com/en/articles/13614785 ; https://help.suno.com/en/articles/13876865 | Official |
-| Songs **downloaded while subscribed** are granted commercial-use rights; that does not guarantee copyright, which is determined by the user's copyright office | https://help.suno.com/en/articles/9601665 ; https://help.suno.com/en/articles/9601985 | Official |
+| Current pricing lists three paid plans: Pro, Premier and Platinum; all include commercial-use rights; Studio is included with Premier and Platinum | https://suno.com/pricing | Official pricing page crawled 2026-12-11 |
+| A help-centre article still says there are only two paid plans (Pro and Premier); this conflicts with the live pricing page and the Platinum FAQ and is therefore stale for plan count | https://help.suno.com/en/articles/14617153 | Official but superseded by current pricing; edited 7 Nov 2026 |
+| Platinum is the top tier: 15,000 song credits, 20,000 visual credits and 120 downloads/month | https://suno.com/pricing ; https://help.suno.com/en/articles/14878337 | Official; pricing page checked 2026-12-11; Black Friday FAQ edited 23 Nov 2026 |
+| Free plan: 50 credits/day and personal, non-commercial use; Suno's ownership FAQ says Suno retains ownership of songs made on Free | https://help.suno.com/en/articles/9601601 ; https://help.suno.com/en/articles/2416769 | Official; ownership page edited 7 Jan 2026 |
+| Pro 2,500 song credits/month; Premier 10,000; Platinum 15,000 | https://suno.com/pricing ; https://help.suno.com/en/articles/2417089 | Official; pricing page checked 2026-12-11; older credit article edited 19 Dec 2025 |
+| Downloads: Free has 0 monthly download credits but up to 7 one-time lifetime trial downloads for personal/non-commercial use; Pro 20/month; Premier 60/month; Platinum 120/month. The help FAQ explicitly says Pro/Premier allowances reset on billing date and unused downloads do not roll over; one song counts once across formats/stems; Studio workflows are exempt. The current pricing page lists Platinum's monthly allowance | https://suno.com/pricing ; https://help.suno.com/en/articles/13926401 ; https://help.suno.com/en/articles/13926209 ; https://help.suno.com/en/articles/13876865 | Official; pricing page and download FAQs rechecked 2026-12-11; Platinum reset wording not separately confirmed |
+| Rights pages describe different aspects, not a single download trigger: pricing lists commercial-use rights for Pro, Premier and Platinum; paid-rights help pages say songs made while subscribed on a paid plan receive commercial-use rights; the ownership FAQ specifically names Pro/Premier for song ownership. Free output is non-commercial; Free trial downloads do not add commercial rights. Do not conflate ownership, commercial-use permission, download quota and copyrightability; check current Terms and the song/account record | https://suno.com/pricing ; https://help.suno.com/en/articles/9601665 ; https://help.suno.com/en/articles/9601985 ; https://help.suno.com/en/articles/2416769 ; https://help.suno.com/en/articles/13926401 | Official pages; older help pages do not name Platinum consistently, so tier-specific ownership wording remains uncertain |
 | A remix of another creator's song is not eligible for commercial use; your own paid-plan song can be | https://help.suno.com/en/articles/5663873 ; https://help.suno.com/en/articles/9604993 | Official |
 | Weirdness is Safe ↔ Chaos with 50% normal; Style Influence is Loose ↔ Strong; Audio Influence appears with an upload | https://help.suno.com/en/articles/6141377 | Official |
 | Exclude sits under Advanced Options and takes instruments, genres, etc. | https://help.suno.com/en/articles/3161921 | Official |
@@ -35,8 +38,8 @@ pages disagree, record both rather than choosing the convenient one.
 | Inspire takes a playlist of your own songs; 3–5 works best | https://help.suno.com/en/articles/6882753 | Official |
 | Personas are public by default | https://help.suno.com/en/articles/3484161 | Official |
 | Voices: 15 s–4 min source, pick the best two minutes, spoken verification, 18+, location-gated, Voice model in the selector | https://help.suno.com/en/articles/11362369 ; https://help.suno.com/en/articles/11362433 | Official |
-| Audio uploads: free up to 8 min; Pro and up up to 30 min | https://suno.com/pricing | Official; current pricing page |
-| Users retain the rights to lyrics they write | https://help.suno.com/en/articles/2415873 | Official |
+| Audio uploads: Free up to 8 min; Premier and Platinum up to 30 min. Pro's row does not state a 30-minute allowance | https://suno.com/pricing | Official; pricing page checked 2026-12-11 |
+| Users retain ownership and rights to their original lyrics input into Suno, regardless of plan | https://help.suno.com/en/articles/2415873 | Official; edited 19 Dec 2025 |
 | Edit Lyrics (web, Dec 2026) reopens Create in Advanced with the original settings, generates two new songs, is designed to keep melody/vocals/arrangement but other parts may differ, and saves a new version | https://help.suno.com/en/articles/15021953 ; https://suno.com/release-notes | Official |
 | Suno MCP (beta, Oct 2026) connects Suno to Claude, ChatGPT, Claude Code and other MCP clients; creates songs conversationally, covers/extend/remixes; all plans; uses credits | release notes, https://suno.com/release-notes | Official |
 | Suno MCP endpoint is `https://api.suno.com/mcp`; connect by signing in and authorising, no API key; all plans, some features need a paid plan; songs save to the Library | https://help.suno.com/en/articles/14551361 ; https://help.suno.com/en/articles/14551425 | Official |
@@ -48,7 +51,6 @@ pages disagree, record both rather than choosing the convenient one.
 |---|---|---|
 | Style ~1,000 / lyrics ~5,000 / exclude ~1,000 chars; title 80 safe | MusicPrompt v6 guide (limits read off the live form, Sep 2026), https://www.musicprompt.ai/guides/suno-v6-prompt-guide | Medium-high |
 | Weirdness and Style Influence use a 0–100 range; Variety is a five-stop control (0 Off, 1 Normal, 2 High, 3 Extra, 4 Max) | MusicPrompt, https://musicprompt.ai/guides/suno-variety-slider ; suno-cli, https://www.npmjs.com/package/@usedhonda/suno-cli ; v6 FAQ names only 0, https://help.suno.com/en/articles/13924481 | Medium-high; two independent sources, matches the form |
-| Platinum: 15,000 song credits, 120 downloads, visual credits, $120/month | https://suno.com/pricing ; price tracker, https://usagepricing.com/blueprint/activity/suno-2026-11-23-platinum-plan-launch | Medium-high |
 | Some API wrappers cap `negative_style` at 200 and reject it on free accounts | AI Music API limits, https://api.sunoapi.com/en/blog/suno-ai-prompt-character-limits | Medium (third-party, not Suno) |
 | Free-plan render: a job sending `negative_style`, sliders and forced vocal gender was rejected with `feature_not_on_plan`; the plain title/style/lyrics/model retry worked; two `v6-mini` takes cost 10 credits | Our test, 2026-12-10 | Observed; one Free account |
 | Negatives in Style are unreliable; move them to Exclude | 585-generation test reported by MusicPrompt / HookGenius | Medium |
@@ -80,7 +82,7 @@ pages disagree, record both rather than choosing the convenient one.
 | German rap has been a subculture since the early 1980s; local scenes in Hamburg, Munich, Stuttgart, Heidelberg, Berlin, Düsseldorf, Cologne and the Ruhr; 1990s establishment, 2000s battle/gangsta, 2010s internet/charts, 2020s drill/melodic/pop crossover | Wikipedia, "Deutscher Hip-Hop", https://de.wikipedia.org/wiki/Deutscher_Hip-Hop ; Deutschlandfunk, "Geschichte des Deutsch-Rap", https://www.deutschlandfunk.de/geschichte-des-deutsch-rap-wie-die-kuechenschabe-nach-dem-100.html ; Goethe-Institut, "Rap spricht", https://goethe.de/ins/in/de/kul/lak/glc/-/23474982.html | Secondary overviews; dates for named records checked against their entries |
 | 1980 G.L.S. United "Rapper's Deutsch"; 1983 Die Toten Hosen "Hip Hop Bommi Bop"; 1989 Fresh Familee "Ahmet Gündüz"; 1992 Advanced Chemistry "Fremd im eigenen Land" and Die Fantastischen Vier "Die da!?!"; 2001 Aggro Berlin; 2003 Bushido *Vom Bordstein bis zur Skyline* | German Wikipedia, "Deutscher Hip-Hop", and the named artist/track entries | Dates checked 2026-12-10; secondary |
 | Women and the DACH scene named in the shelf (Cora E., Sabrina Setlur, Tic Tac Toe, Big Zis, Steff La Cheffe, Mieze Medusa, Badmómzjay, Shirin David, Haiyti, Paula Hartmann) are listening references, not a ranking | Named artist entries and scene overviews | Names only; no technique claimed |
-| Kollegah — "Armageddon" (2013 freetrack, prod. Phil Fanatic, Hookbeats & Sadikbeatz) is a user-nominated high-skill benchmark; use it to test rhyme architecture, breath control and long-form construction, not to claim a technique without listening; the content is a conspiracy persona, not a model | User nomination, 2026-12-10; release context: hiphop.de, https://hiphop.de/magazin/hintergrund/in-12-songs-kollegahs-weg-an-deutschrap-spitze-297141 ; video, https://youtu.be/JAE0KtU0tuc | Judgement; verify by ear |
+| Kollegah — "Armageddon" (2013 freetrack, prod. Phil Fanatic, Hookbeats & Sadikbeatz) is a user-nominated listening benchmark, not a universal definition of skill; use it to examine rhyme architecture, breath control and long-form construction, not to claim a technique without listening | User nomination, 2026-12-10; release context: hiphop.de, https://hiphop.de/magazin/hintergrund/in-12-songs-kollegahs-weg-an-deutschrap-spitze-297141 ; video, https://youtu.be/JAE0KtU0tuc | Judgement; verify by ear |
 
 ## Data — public catalog analysis
 
@@ -105,7 +107,7 @@ it as proof.
 
 | Claim | Source | Confidence |
 |---|---|---|
-| `gruut` + `gruut-lang-de` provide German IPA from a lexicon and a G2P model in pure Python; no eSpeak binary | gruut README, https://github.com/rhasspy/gruut ; gruut-lang-de, https://pypi.org/project/gruut-lang-de/ | Tested on Windows/Python 3.12, 2026-12-10 |
+| `gruut` + `gruut-lang-de` provide German phoneme output; the backend requests `espeak=True` to obtain stress-bearing phonemes where available | gruut API, https://rhasspy.github.io/gruut/gruut.html ; language pack, https://pypi.org/project/gruut-lang-de/ | Tested on Windows/Python 3.12, 2026-12-11; mark availability asserted in optional CI; never assume if absent |
 | `phonemizer` uses eSpeak NG; the Windows install is the eSpeak NG `.msi` | phonemizer install docs, https://bootphon.github.io/phonemizer/install.html ; eSpeak NG releases, https://github.com/espeak-ng/espeak-ng/releases | Official docs |
 | eSpeak NG winget id `eSpeak-NG.eSpeak-NG`; ffmpeg id `Gyan.FFmpeg` | winget package metadata, used in the wizard | Package IDs checked 2026-12-10 |
 | Portable eSpeak: `msiexec /a` extracts the official MSI without admin; phonemizer needs both `set_library` and `set_data_path`; the extracted `espeak-ng.exe` is not used; the MSI hash is verified | eSpeak NG release 1.52.0; local test with phonemizer 3.6.0 | Tested on Windows, 2026-12-10 |
@@ -146,6 +148,59 @@ it as proof.
   https://www.duden.de/rechtschreibung/Erdapfel ; DACH vocabulary list,
   https://lingoda.com/blog/de/deutsche-dialekte-hauptunterschiede-des-vokabulars .
   Dictionary and language-school sources, not a corpus study.
+- German rap as performed poetry: flow is treated as an individual rhythmic
+  shaping of rhymed language, with rhyme positions, on/off-beat accents and
+  internal rhyme interacting with the musical grid — Johannes Gruber (2016),
+  `Performative Lyrik und lyrische Performance: Profilbildung im deutschen Rap`,
+  https://doi.org/10.1515/9783839436202 . The book applies a flow-analysis
+  method to more than 600 German rap tracks; it is descriptive research, not a
+  universal rulebook.
+- Flow as rhythmic shaping of rhymed language: on-beat and off-beat accents,
+  rhyme placement across different positions in the bar and links between
+  internal rhyme and rhythm — FU Berlin, `Rhythmicalizer: Flows`,
+  https://www.geisteswissenschaften.fu-berlin.de/v/rhythmicalizer/erlaeuterungen/flows/index.html
+  (summarises Kautny 2009 and Pfleiderer 2006).
+- Reduction of unstressed German `-en`: the ending may surface with schwa or a
+  syllabic nasal; reduction varies with phonetic context and speaking style —
+  Bernd Pompino-Marschall (1996), `Articulatory reduction in fluent speech: A
+  pilot study on syllabic [n] in spoken Standard German`,
+  https://doi.org/10.21248/zaspil.7.1996.747 ; Ralph Degen (2022), `Häufigkeit
+  der Elision des Schwa in der en-Endung im Deutschen`, Keio University,
+  https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/download.php/AA12043414-20220000-0047.pdf .
+- Lexical word stress and phrase-level pitch accent are distinct in German;
+  focus can place a pitch accent on a syllable without primary lexical stress
+  when information structure requires it — Féry et al. (2009), `The tonal
+  structure of German`,
+  https://www.sfb632.uni-potsdam.de/downloads/publications/A1_fery_2009.pdf ;
+  IMS Stuttgart, `Word stress in German`,
+  https://www2.ims.uni-stuttgart.de/EGG/pagel2.htm .
+- German rap performance as an interaction of text rhythm, spoken delivery
+  and musical beat; flow varies alignment and non-alignment, and pauses,
+  breathing and tempo changes are integrated into the musical structure —
+  Rebecka Dürr (2026), *Zur sprechkünstlerischen Gestaltung von Live-Lyrik:
+  Lesung, Slam und Rap*, ch. 4, especially pp. 233–242,
+  https://doi.org/10.1515/9783112238806-004 ; full book,
+  https://doi.org/10.1515/9783112238806 . Open-access interdisciplinary study
+  of German live lyric, slam and rap; its analyzed performances are case
+  studies, not a universal rulebook.
+- Flow phrasing and meter in hip-hop: text, syntax, articulation and body
+  interact with beat grouping; both alignment and non-alignment contribute to
+  variety — Ben Duinker (2021), "Segmentation, Phrasing, and Meter in Hip-Hop
+  Music", *Music Theory Spectrum* 43(2), 221–245,
+  https://doi.org/10.1093/mts/mtab003 . General hip-hop study, not German-only.
+- Stress/beat alignment in a small American sample: Casey Tait, Marija Tabain
+  and Ingrid Sykes (2014), "Stress-Meter Alignment in American Hip Hop",
+  Proceedings of the 14th Australasian International Conference on Speech
+  Science and Technology. Six artists show a general relationship between
+  stressed syllables and strong metrical positions, with artist-specific
+  variation and stress shifts. Comparative evidence, not a German norm:
+  https://assta.org/proceedings/sst/SST-14/8.A.%20PROSODY/2.%20TAIT.pdf
+- `Tonbeugung` and `schwebende Betonung` are terms from verse theory, not
+  automatic labels for rap syncopation — Universität Münster, Metrik-Glossar,
+  https://www.uni-muenster.de/MhdMetrikOnline/sites/glossar/glossar_t.php ;
+  https://www.uni-muenster.de/MhdMetrikOnline/sites/glossar/glossar_b.php .
+  The terms describe conflict between natural word accent and metre, and one
+  traditional way of negotiating that conflict in recitation.
 - Stress on strong beats, open vowels on long notes, breath — Vocaler `prosody-checker` skill, MIT, https://github.com/Vocaler-AI/music-skills
 - Rhyme by sound, multisyllabic and internal rhyme — Vocaler `rhyme-checker` skill, MIT, same repo
 - German AI slop patterns — iplaw.lol, https://www.iplaw.lol/ki-floskeln/ ; Korrektureule, https://www.korrektureule.de/ki-texte-erkennen/
@@ -227,6 +282,16 @@ it as proof.
   practice, not a measured quality gain. It catches anchoring, over-explanation
   and stock detail better than stress or pronunciation; two model passes can
   share blind spots. No controlled study.
+
+
+## Research — German word stress and rap flow
+
+| Claim used in the method | Source | Scope / limit |
+|---|---|---|
+| German word stress (stress potential) is distinct from realised intonational accent; a word form has one main stress position and may have secondary stress positions; inflectional `-e` and `-en` endings are unstressed | IDS Grammis, *Grundbedingungen der Wortakzentuierung*, https://grammis.ids-mannheim.de/systematische-grammatik/2346 | German phonology reference; stress position does not dictate a rapper's chosen beat emphasis |
+| In ordinary German determinative compounds, the first constituent carries the compound's main stress; secondary accents can also occur | IDS Grammis, *Hauptakzentstellen bei komplexen Wörtern*, https://grammis.ids-mannheim.de/systematische-grammatik/2348 | Establishes the default pattern, not every loanword or performance |
+| Flow is not syllable count alone: rhyme placement, accented-syllable placement, syntactic alignment with measures and syllables per beat are all metrical dimensions; articulation and microtiming are harder to quantify | Komaniecki (2017), *Analyzing Collaborative Flow in Rap Music*, https://mtosmt.org/issues/mto.17.23.4/mto.17.23.4.komaniecki.html | Music-theory analysis; cited to show the dimensions a density checker cannot measure |
+| A corpus of 124 Billboard Top 100 rap tracks (1980–2015) is summarised as having a typical delivery pace near 4.5 syllables/second | Condit-Schultz (2016), cited in Komaniecki (2017), same source | US/English chart sample; only a reference point, not a German rap norm and not a target for every style |
 
 ## Research — lyrics and popularity
 

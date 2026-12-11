@@ -2,7 +2,7 @@
 
 Load this after the text is written and validated, when the job is to get a
 finished take without burning credits. Field mechanics live in `suno.md`;
-official facts were checked on 2026-12-09 and are marked where they matter.
+current model and download facts were rechecked on 2026-12-11; other changing feature details are labelled where they matter.
 
 ## 1. Pick the path before generating
 
@@ -14,7 +14,7 @@ official facts were checked on 2026-12-09 and are marked where they matter.
 | An existing Suno song to keep | Extend, Replace Section, Remaster, Cover |
 | The agent has Suno MCP (beta) | Create from chat, cover/extend; keep the validated text as the source of truth |
 | A melody or voice memo to keep | Upload audio (free up to 8 min, paid up to 30 min), then Cover |
-| Same voice across songs | Persona (style) or Voice (your voice) |
+| Same voice across songs | Voices menu (Style Persona) or Voice (your voice) |
 | Production, stems, MIDI, mixing | Studio (Premier and up) |
 
 ## 2. Generate and judge
@@ -264,8 +264,11 @@ package lives in `examples/jobs-example.json`.
 2. `idempotency_key: "<project>-<id>-v1"`. Reuse it on timeout; a new key means a
    real new attempt.
 3. Create → wait for all clip ids → judge → download only the chosen take.
-4. Downloads consume the monthly allowance (Pro 20, Premier 60, Platinum 120;
-   one song counts once, stems included). Ask the owner before confirming.
+4. Downloads consume the paid-plan allowance (Pro 20/month, Premier 60/month,
+   Platinum 120/month). Multiple formats and stems for one song count as one
+   download. Free has no monthly download credits; it has up to seven one-time
+   lifetime trial downloads for personal, non-commercial use. Ask the owner
+   before confirming.
 5. Save `out/<order>_<id>_take<A|B>.wav` and write ids, chosen take, model and
    settings to `out/manifest.json`.
 6. Never re-render released songs; never publish; do not switch model, enable
@@ -274,15 +277,22 @@ package lives in `examples/jobs-example.json`.
 
 ## 8. Plans, downloads, rights
 
-- **Free:** 50 credits/day, v6-mini; personal and non-commercial only. Trial
-  downloads: accounts created **before 3 September 2026** get up to 7 lifetime;
-  accounts created **on or after** may occasionally receive trials. Trial
-  downloads are not eligible for commercial use; extra downloads can be bought.
-- **Pro:** 2,500 credits and 20 downloads a month. **Premier:** 10,000 and 60,
-  plus Studio. **Platinum:** larger allowances and visual credits.
-- **Commercial use:** songs **downloaded while subscribed** are granted
-  commercial-use rights. That is not a copyright: copyright is decided by your
-  country's copyright office, not by Suno.
+- **Free:** 50 credits/day and v6-mini. Free use is personal and non-commercial.
+  There are no monthly download credits, but each Free account gets up to seven
+  one-time lifetime trial downloads; trial downloads are non-commercial.
+- **Paid plans:** Pro has 2,500 song credits and 20 downloads/month; Premier has
+  10,000 credits and 60 downloads/month; Platinum has 15,000 credits, 20,000
+  Visual credits and 120 downloads/month. Premier and Platinum include Studio;
+  Studio workflows are not subject to the download limit. Generation credits
+  are separate from download credits; see `sources.md` for source dates.
+- **Rights:** Suno's pricing page lists commercial-use rights on all three paid
+  tiers. Its paid-rights help pages say songs made while subscribed on a paid
+  plan receive commercial-use rights; the ownership FAQ specifically names
+  Pro/Premier for ownership. Free output is non-commercial, and lifetime trial
+  downloads do not add commercial rights. Do not infer the legal status from a
+  download quota: ownership, commercial-use permission and copyrightability
+  are separate questions. For a particular song or Platinum account, check the
+  current Terms and account record before relying on rights.
 - **Remixes:** a remix of someone else's song is not eligible for commercial
   use; a remix of your own paid-plan song can be, using a paid download credit.
 - **Lyrics you write are yours**, on any plan.
@@ -290,9 +300,8 @@ package lives in `examples/jobs-example.json`.
 ## 9. Free-plan realities
 
 - v6-mini only; `negative_style` may be rejected by API wrappers.
-- Trial downloads depend on when the account was created: before 3 September
-  2026, up to 7 lifetime; on or after, occasional trials. Neither is licensed for
-  commercial use.
+- Every Free account has up to seven one-time lifetime trial downloads; they
+  do not reset and are not licensed for commercial use.
 - Expect more artifacts: quantized drums, heavy compression, a stacked
   mechanical lead, little room spill. Judge realism with that in mind, and keep
   the best take rather than the loudest.

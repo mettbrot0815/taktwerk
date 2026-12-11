@@ -11,8 +11,9 @@ Read the whole text before touching a line. Note:
 - **The song job:** story, toast, rant, character piece, joke, lament?
 - **The frame:** who sings, to whom, in what room, at what hour?
 - **The best line:** the one that already sounds true. It anchors the rewrite.
-- **The first break:** structure, hook, concreteness, prosody, language,
-  mechanics — in that order.
+- **The first break:** frame, structure, hook, idiomatic language, meaning,
+  rhyme, prosody/performance, then mechanics. In German rap, an elegant rhyme
+  does not compensate for a phrase no speaker would use.
 
 Ask at most three questions, and only when the answer changes the edit:
 
@@ -37,14 +38,15 @@ passes.
    is for.
 2. **Structure.** Verse/chorus contrast, hook placement, final-chorus payoff,
    total length, `[End]`.
-3. **Hook.** One repeatable claim, title landing, chorus short enough to join;
-   not a plot summary, and the last line leaves an image or a cost, not a
-   receipt.
-4. **Concreteness.** Abstract nouns become filmable objects and actions.
-5. **Prosody.** Stress against the beat, open vowels on long notes, line length,
-   breath.
-6. **Language.** Calques, false friends, register, dialect, `du`/`Sie`, mixed
-   German/English.
+3. **Hook and scene.** Is there a repeatable line, image or turn? Does the
+   chorus invite participation rather than merely summarise the plot?
+4. **German idiom.** Case, verb government, collocations, word order, particles,
+   register, dialect, `du`/`Sie`, and intentional code-switching.
+5. **Rhyme and meaning.** Check the sound from the last stressed nucleus, then
+   ask whether the line still says what the speaker means. Do not trade idiom
+   for a perfect rhyme.
+6. **Prosody and performance.** Lexical stress, phrase focus, subdivision,
+   breath, consonant clusters and the actual beat; a text-only check is provisional.
 7. **Suno mechanics.** Tags, cues, parentheses, limits, `[End]`.
 
 `craft.md` §9–10 has the revision protocol and the symptom table. This file is
@@ -202,16 +204,21 @@ singable and in character may be the best line in the song.
 - **`Sinn machen`.** Colloquial, not wrong; `Sinn ergeben` or `sinnvoll sein` is
   the written form. Its Anglicism status is disputed, so do not mark it as an
   error in dialogue.
-- **English word order.** The verb does not wait at the end unless the clause is
-  subordinate. If it is there for the rhyme, rewrite the line.
+- **Verb position and inversion.** German main clauses normally use V2 and
+  subordinate clauses often place the finite verb at the end. Poetic inversion
+  and ellipsis can work, but if the order exists only to reach the rhyme, read it
+  aloud and rewrite it unless the speaker's voice clearly earns the deviation.
 - **`du`/`Sie` mixing.** Pick one register unless the switch is a deliberate
   insult or distance.
 - **Dialect as costume.** One regional word can land; a whole verse of it needs
   a reason and a native ear.
-- **Stress.** Separable prefixes want the beat (`ich STEIG hier EIN`); `-ung`,
-  `-heit`, `-keit` do not take the peak.
-- **Compounds.** A four-syllable compound on fast notes is a rhythm problem.
-  Unpack it, or break the line.
+- **Stress.** Keep lexical stress recognisable. Separable prefixes carry stress
+  (`ich STEIG hier EIN`), but may sit offbeat when the displacement is deliberate.
+  Suffixes often have weak or secondary stress; check the actual word, not a
+  blanket suffix list.
+- **Compounds.** A long compound on fast notes is a prompt to test articulation,
+  breath and subdivision, not an automatic error. Unpack it only when the phrase
+  actually fights the pocket.
 
 ## 7. English review traps
 

@@ -14,8 +14,8 @@ be wrong. Treat its verdict as a diagnosis, not a score.
 
 - Every finished song before the user spends credits.
 - Every L2 or L3 rewrite before you show the result.
-- Not for a one-line question, a title list or an eight-bar draft; use the
-  diagnosis order in `review.md` §2.
+- Not for a one-line question or a title list. For an eight-bar rap draft, use
+  the five-pass review in `rap.md` §10 first; a second reader is optional.
 
 ## What to pass
 
@@ -49,19 +49,39 @@ MUST SURVIVE:
 CHECKER OUTPUT:
 ...
 
-Read the text once as a listener, once as an editor. Return exactly:
+Read the text once as a listener, once as an editor. For German rap, inspect
+the actual spoken language, not only spelling or grammatical acceptability.
+Check case and verb government, collocations, word order, particles, register,
+regional vocabulary and whether the speaker would plausibly use the phrase.
+Treat dialect and deliberate stylisation as context-dependent; do not label an
+unfamiliar variety an error.
+
+For each rhyme block, inspect the spoken ending from its last stressed nucleus
+through the coda. Mark the intended relationship as exact, near, assonance,
+homophone/wordplay or unknown. Do not infer a rhyme from spelling. If you have
+not heard the intended accent or used a pronunciation source, say so. For
+multis, note which additional stressed sound groups correspond. For flow, check
+phrase boundaries, syntax, breath and the intended pocket, but do not claim to
+hear beat placement or delivery from text alone.
+
+Return exactly:
 
 VERDICT: SHIP / REVISE / REJECT (one line)
-HARD ERRORS: only from the checker or a clear factual/structural break
-FIRST THREE FAILURES:
-1. line N — one sentence why
-2. line N — one sentence why
-3. line N — one sentence why
+HARD ERRORS: only clear factual, grammatical or structural breaks
+GERMAN IDIOM RISKS: line N — phrase; why it may sound unnatural / regional / deliberate / uncertain
+RHYME MAP: line pairs — audible pattern or UNKNOWN; do not certify from spelling
+FLOW / PERFORMANCE RISKS: line N — likely stress, breath, phrase or density issue
+FIRST THREE FIXES:
+1. line N — highest-impact repair and reason
+2. line N — next repair and reason
+3. line N — next repair and reason
 ONE LINE THAT WORKS: line N — one sentence why
-NEEDS A SOURCE OR A NATIVE EAR: numbers, claims, names, pronunciation
-CANNOT JUDGE FROM TEXT: stress, rhyme, take, accent
+NEEDS A SOURCE OR NATIVE EAR: facts, regional idiom, pronunciation, accent
+CANNOT JUDGE FROM TEXT: actual stress realisation, pocket, timing, breath, rhyme in the take
 
-Do not rewrite a line. Do not give a score. If it is good, say SHIP and stop.
+If a section does not apply, write NONE. Do not invent a defect to fill a field.
+A deliberate deviation is not an error merely because it breaks a default.
+Do not rewrite a line or give a score. If it is good, say SHIP and stop.
 ```
 
 ## How to use the answer
@@ -88,6 +108,7 @@ Do not rewrite a line. Do not give a score. If it is good, say SHIP and stop.
 ## Limits
 
 This is practice, not a measured quality gain. Two passes of the same model can
-share blind spots; two models agreeing is not a native ear. It catches
-over-explanation, stock detail and late objectives better than it catches
-pronunciation, stress or whether a take sounds good.
+share blind spots; two models agreeing is not a native ear. A text-only reviewer
+can flag likely German idiom and rhyme risks, but cannot certify regional
+naturalness, performed rhyme, stress, pocket, pronunciation or whether a take
+sounds good. Use independent native German rap listeners for those judgements.

@@ -1,28 +1,35 @@
 # Suno: models, fields, tags, settings
 
 Load this before writing a style prompt, formatting lyrics for Suno, or choosing
-a model and sliders. Official facts were checked against Suno's help centre on
-2026-12-09; anything marked **(reported)** comes from independent tests and is
-listed with its confidence in `sources.md`.
+a model and sliders. The model family and download rules were rechecked against Suno's help centre
+on 2026-12-11; anything marked **(reported)** comes from independent tests and
+is listed with its confidence in `sources.md`.
 
 ## 1. Models and plans
 
 | Model | Who has it | Use |
 |---|---|---|
-| `v6` | Pro and up | Default. Follows direction, finished-sounding |
-| `v6-wild` | Pro and up | Exploration, genre switches, texture, less predictable |
+| `v6` | Pro and Premier, per the v6 FAQ. Platinum pricing says “best models” but does not name v6 | Default. Follows direction, finished-sounding |
+| `v6-wild` | Pro and Premier, per the v6 FAQ. Platinum model access is not named in that FAQ | Exploration, genre switches, texture, less predictable |
 | `v6-mini` | All plans | Fast and free; sketches and lyric tests |
 
 - **v6 replaced every older model for new generations.** Old songs stay
-  playable, shareable, remixable and coverable, but new output is v6.
+  playable, shareable, remixable and coverable, but new output uses the current v6 family.
 - **One generation = 2 takes = 10 credits.** v6 costs the same as previous
   models did. Max Mode and many image/video references cost more.
 - **Max Mode** is worth it for songs over two minutes, covers that must stay
   close to the source, style transfer, and keeping a voice consistent across a
   track. For short sketches, standard mode is enough.
-- **Plans:** Free (50 credits that renew daily), Pro (2,500/month), Premier
-  (10,000/month), Platinum (the largest allowance plus visual credits). Monthly
-  allowances reset; unused downloads do not carry over.
+- **Plans:** Free receives 50 credits that renew daily. Paid tiers are Pro
+  (2,500 song credits/month), Premier (10,000) and Platinum (15,000 plus 20,000
+  Visual credits); see `sources.md` for current page dates. The exact v6 model
+  selector eligibility on Platinum is not explicit in the v6 FAQ, even though
+  Platinum pricing advertises access to the best models. Download allowances
+  are separate from generation credits: Free has zero monthly download credits
+  but up to seven one-time lifetime trial downloads; Pro has 20/month, Premier
+  60 and Platinum 120. Studio workflows are not subject to those download limits.
+  The help-centre page that says there are only two paid plans is older than the
+  current pricing page and Platinum FAQ.
 - **Feature gates:** Studio is Premier and up. Replace Section is Pro and up.
   Voices is location-gated and not available to under-18 accounts. Free accounts
   can reject the advanced package (`negative_style`, sliders, forced vocal
@@ -252,4 +259,4 @@ Community-reported behaviour:
 - **Tags:** every section headed, cues direct a change, `[End]` present.
 - **Exclude:** two to four elements, no essays.
 - **Length:** 1,200–2,500 characters of lyrics.
-- **Facts:** every number traceable to the source; one number maximum.
+- **Facts:** number claims need a supplied source; one number is a default, not a cap. More are fine when each carries a necessary, sourced detail.

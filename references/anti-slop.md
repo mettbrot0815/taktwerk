@@ -7,12 +7,14 @@ A banned-word list is the weakest form of this advice. Remove `Herz` and the
 model writes `Seele`. Remove both and it writes `das Leuchten in mir`. The words
 were never the problem.
 
-**The principle.** A language model predicts the most probable next line, so
-unsteered output is the average of everything it has read. Slop is not bad
-grammar; it is the mean. A good lyric is a deviation from that mean that is still
-true. The job is therefore not to delete words but to add a **referent** (a thing
-the line points at), a **cost** (something the singer loses) and one **break**
-(the line the average would not produce).
+**The principle.** Language models are trained on large collections of text and
+can reuse high-frequency phrases, familiar metaphors and common structural
+patterns, especially when the brief gives them little to constrain. That tendency
+is not a precise definition of "slop", and originality is not the same as
+randomness. Here, slop is a craft judgement: a line feels interchangeable,
+unearned or detached from the speaker. The repair is not to ban words but to add
+a **referent** (what the line points to), a **cost** (what the speaker risks or
+loses) and a **break** (a choice this particular speaker would make).
 
 **These are low-specificity patterns, not proof of AI authorship.** A human can
 write every one of them, and a model can write a good line with a familiar
@@ -22,22 +24,27 @@ That is checkable without a lexicon. Six tests, in this order.
 
 ## 1. The six tests
 
-1. **Referent.** Point at what the line names: a street, a machine, a body part,
-   a time, a sentence someone actually said. If your finger hits nothing, the
-   line is decoration.
+1. **Referent.** Ask what the line points to: a place, object, action, memory,
+   person or specific thought. Not every lyric needs a literal prop; an abstract
+   line can work when its point of view, consequence or wording makes it specific.
+   If the line could belong unchanged to any speaker, inspect it.
 2. **Cost.** What does the singer lose, pay, or fail to do? A feeling without a
    cost is free, and free feelings are the raw material of slop.
 3. **Substitution.** Swap the addressee or the situation for another one. If the
    line still works unchanged, it says nothing about either.
 4. **Explanation.** Delete the line after every image. If nothing is lost, that
    line was explaining the image, and the image was carrying the scene alone.
-5. **Mouth.** Say it out loud. If no word is awkward, no breath is taken, no
-   consonant collides, it was written for a page.
-6. **Symmetry.** Count. Four equal lines, four equal stanzas, every couplet
-   closed: the template wrote it. A person leaves one line short.
+5. **Mouth.** Say it out loud at the intended pace. Mark where you naturally
+   stress, breathe and connect sounds; note only the collisions or awkward
+   articulations that actually occur. A line that speaks easily is a success,
+   not a defect to invent.
+6. **Symmetry.** Notice repeated line lengths, stanza shapes and closed couplets,
+   then ask whether the pattern serves the music or meaning. Deliberate symmetry
+   can be powerful; unexplained uniformity is only a prompt to inspect.
 
-Tests 1–4 catch German AI lyrics. Test 5 catches translated text. Test 6 catches
-anything generated in bulk.
+These tests can surface low-specificity writing, translated phrasing and
+mechanical repetition. They do not detect AI authorship, and they do not
+distinguish human from machine text on their own.
 
 ## 2. The mechanisms
 
@@ -62,9 +69,9 @@ das Feuer der Sehnsucht
 der Käfig der Erinnerung
 ```
 
-German's default kitsch engine, and the most reliable machine tell in German,
-because two abstractions joined by a genitive never have to exist. The grammar
-does the feeling.
+A common route into generic pathos: two abstractions can be joined without
+showing who acts or what changes. It is not inherently wrong; a precise
+genitive metaphor can be vivid when the image has a clear job.
 *Test:* turn it into a sentence with a verb. `Das Feuer der Sehnsucht` — what
 burns, and where? If the answer is another abstraction, cut it.
 *Repair:* keep one noun, make it physical, and give it an owner or a place.
@@ -92,8 +99,8 @@ Die Angst kriecht die Wände hoch
 Die Sehnsucht zieht mich durch die Stadt
 ```
 
-The grammar has an actor; the sentence has none. Because the feeling does the
-action, nobody is responsible and nothing happens.
+Personification can be vivid and intentional. It becomes generic when the
+feeling performs a stock action and the speaker's point of view disappears.
 *Test:* who is doing it? If the answer is a feeling, there is no scene.
 *Repair:* give the action to a person or an object. `Die Angst kriecht` →
 `Ich stehe im Flur und zähle die Stufen`.
@@ -105,11 +112,11 @@ four stanzas, four lines each, every line 7–9 syllables,
 every couplet closed, every question answered in the next line
 ```
 
-Uniformity is the fingerprint of generation: the model predicts the average line
-length, while a person gets tired, excited or runs out of breath.
-*Test:* count syllables per section. A spread of 0–1 across a verse is
-suspicious. Delete three words from one line; if nothing is lost, the line was
-padding.
+Uniformity can be a model habit, a deliberate form or a human choice. It is not
+a fingerprint of authorship. Inspect whether the pattern creates momentum or
+whether every line carries the same weight without a reason.
+*Test:* compare line lengths, stresses and phrase shapes. A narrow syllable
+spread is only a prompt; a chorus or chant may need exact repetition.
 *Repair:* one short line, one long line, one unclosed couplet — put the break
 where the meaning turns. `check_song.py` warns on a metrically flat verse.
 

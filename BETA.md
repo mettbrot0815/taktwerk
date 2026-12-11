@@ -61,8 +61,10 @@ never touches your system Python. On Windows use
 
 1. **A German rap song, no brief.** Say only: "Use Taktwerk. I want a German rap
    song." It should start the short brief wizard and ask you the questions it
-   needs — who sings, frame, tempo and feel, length, the real detail. You define
-   the song; it must not choose the topic, scene or tempo before asking. If it
+   needs — who sings, frame, tempo and feel, length, and a load-bearing detail.
+   For an autobiographical song that detail should be true; for fiction it
+   should belong to the invented world. You define the song; it must not choose
+   the topic or scene before asking. If it
    writes without the wizard, that is the bug. Then read the result aloud and
    note the first line that sounds like paper rather than speech.
 2. **Your own text.** Paste four lines you wrote and say `prüf das` (or `check
@@ -72,15 +74,18 @@ never touches your system Python. On Windows use
    that is a bug worth reporting.
 3. **One unstated choice.** Ask for "a bigger chorus" without saying how. Note
    whether it asks or decides and tells you what it decided.
-4. **Optional: one render.** v6-mini is enough. We care about pronunciation,
-   timing and whether the take is usable, not whether you like the song.
+4. **Optional: one render.** Free-plan `v6-mini` is a valid test target. Record
+   pronunciation, omissions, rushing, timing and whether you would keep the take.
+   Your preference matters too, but keep it separate from measurable issues.
 5. **Another rap mode.** Ask for a battle, storytelling, street or trap version
    and see whether it changes the diagnosis, not just the adjectives. German rap
    only in this beta.
-6. **Blind baseline (5 minutes, optional).** Give the same brief to a plain model
-   without Taktwerk. Keep both texts anonymous, decide which you would record,
-   then tell us which one won and on which line. That comparison is worth more
-   than any single review.
+6. **Matched baseline pilot (optional).** Give the same brief to the same model
+   without Taktwerk, using the same account plan and settings. Compare the
+   outputs under anonymous labels if possible. One brief and one listener are a
+   useful pilot, not a blind study and not evidence that Taktwerk wins. For a
+   proper comparison with multiple briefs and independent reviewers, use
+   `.github/eval/BLIND-TEST.md`.
 
 ## What to send back
 
@@ -92,13 +97,15 @@ Paste this and fill it in. Short is fine.
 Agent + model:
 Host + OS:
 Prompt (verbatim):
-Output (paste, or the file path):
+Output summary (do not paste a full lyric; at most one line of your own work):
 What I expected instead:
 Asked before rewriting? yes/no
 Ran the checker? yes/no
 Second reader? yes/no
 Hook: lands on an image / only explains / sung chorus
 Render: pronunciation / timing / take quality
+German variety / region (optional):
+Reviewer role (writer / rapper / listener / other; optional):
 One thing that would make me use it again:
 ```
 
@@ -111,9 +118,17 @@ Tell us if the skill pretends otherwise.
 
 - **Syllable counts are approximate.** It understands diphthongs and hiatus but
   cannot know every pronunciation.
-- **It does not analyse rhyme.** `rhyme_lab.py` groups candidates by written
-  vowel and quantity, or by IPA with `--g2p gruut`; it still cannot hear stress,
-  final devoicing, or whether a near rhyme works. That is an ear task.
+- **The main checker does not analyse or score rhyme.** `rhyme_lab.py` finds
+  candidates: orthographic mode uses spelling; `--g2p gruut` or
+  `--g2p phonemizer` uses IPA and anchors at a marked stress nucleus when the
+  backend supplies one. An unmarked stress is reported as unknown. It can
+  inspect a pronunciation model's stress marks, but cannot hear how a rapper
+  performs the word, final devoicing, accent, cadence or whether the rhyme
+  works in context. A native ear still decides.
+- **The flow checker is not a flow judge.** `flow_check.py` estimates
+  syllables/second against editable rap-pocket presets or a custom target. The
+  presets are editorial starting points, not genre standards; the tool cannot
+  hear syncopation, subdivisions, breath or delivery.
 - **Bar adherence is take-dependent.** First baseline, two takes: one held all 16
   lines, one dropped four and rushed three. Judge two takes.
 - **The take check is an estimate.** Tempo and beat tracking can double or halve;
@@ -147,8 +162,9 @@ it.
 ## Privacy
 
 Your lyrics stay yours. Issues are public: do not paste a whole lyric, anyone
-else's lyrics, your Suno login, API keys or downloads. One line you wrote is
-enough to show the problem.
+else's lyrics, private paths, your Suno login, API keys or downloads. One line
+you wrote is enough to show the problem; a line number and a short description
+are usually better.
 
 ## Share
 

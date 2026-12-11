@@ -9,8 +9,10 @@ project: bands and projects consume it, they do not own it.
 - `references/` — loaded on demand; one question per file.
 - `scripts/` — core tools; stdlib only, so the skill installs with zero setup.
 - `tools/` — optional extras (G2P, audio); may need packages, never required.
-- `examples/` — validated fixtures, not documentation.
+- `examples/` — regression fixtures and teaching drafts; see `examples/README.md`
+  for their purpose and review status.
 - `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`.
+- `QUALITY-TODO.md` — active German rap quality audit; update it as work progresses.
 - `BETA.md` — tester install, first session and report form.
 - `THIRD-PARTY.md` — quoted works and the quotation policy.
 - `study/` — private, gitignored corpus; never commit it.
@@ -26,8 +28,9 @@ project: bands and projects consume it, they do not own it.
   distributed. Beta reports are public issues: quote at most one line of your
   own lyric, never a whole lyric, and never anyone else's.
 - **Suno only, German first.** English is the second language; no third language
-  without a native tester. No other engines, no portability claims, no generic
-  "AI music" wording.
+  without a native tester. No other engines or cross-engine portability claims;
+  no generic "AI music" wording. Core scripts are tested across Windows, Linux
+  and macOS, which is an operating-system support claim, not engine portability.
 - **Know which claim you are making.**
   - **Fact** (model, plan, limit, tag behaviour): a source in
     `references/sources.md`, a confidence label and the date checked. Prefer the
@@ -61,8 +64,11 @@ project: bands and projects consume it, they do not own it.
 - Scripts are stdlib-only, Python 3.12+. Every core script except
   `validate_skill.py` carries `--self-test`; `validate_skill.py` is exercised by
   CI on this repo. A new script needs one of the two.
-- Examples are complete, original, and validated by the checker. Adding one
-  updates CI, `AGENTS.md` and `HANDOVER.md` in the same commit.
+- Examples are complete and original. Automated validation checks package and
+  line structure only; it does not certify native German, rhyme, flow or artistic
+  quality. Do not call an example a gold standard until independent native
+  German rappers have reviewed it aloud. Adding one updates CI, `AGENTS.md` and
+  `HANDOVER.md` in the same commit.
 
 ## Tooling
 
@@ -72,9 +78,11 @@ project: bands and projects consume it, they do not own it.
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
   allowlist entry to silence a finding; remove the secret and rotate it.
 - CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, all core
-  self-tests and every example file on Windows; a second `optional-tools` job
-  installs gruut/librosa/faster-whisper and runs the G2P and audio smoke tests.
-  Secret scanning stays in pre-commit. No skipped steps.
+  self-tests, the beta-package self-test, annotated rap-example validation and
+  every example file on Windows, Ubuntu and macOS; a second
+  Windows `optional-tools` job installs gruut/librosa/faster-whisper and runs
+  the G2P and audio smoke tests. Secret scanning stays in pre-commit. No skipped
+  steps.
 
 ## Update protocol
 
@@ -97,6 +105,8 @@ project: bands and projects consume it, they do not own it.
    python scripts/check_jobs.py --self-test
    python scripts/rhyme_lab.py --self-test
    python scripts/flow_check.py --self-test
+   python scripts/check_rap_examples.py
+   python scripts/check_rap_examples.py --self-test
    python scripts/pronunciation_sheet.py --self-test
    python scripts/setup_tools.py --self-test
    python scripts/package_beta.py --self-test
@@ -109,7 +119,9 @@ project: bands and projects consume it, they do not own it.
 7. Stage by path and commit in imperative mood, one concern per commit, e.g.
    `Add ska-punk card and tighten the prosody rules`. Never `git add -A` while
    the tree holds unrelated work.
-8. Push to `origin main`. The repo is public; testers install from the link.
+8. Push the feature branch and open a pull request. Merge only after CI and
+   review pass; keep `main` as the tested release line. The repo is public;
+   testers install from the link after merge.
 9. If the skill is installed elsewhere as a **copy** (not a junction), refresh
    that copy. A junction/symlink needs nothing.
 
