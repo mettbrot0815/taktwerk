@@ -1,0 +1,147 @@
+# German Rap Quality Audit — TODO
+
+Scope: improve Taktwerk's ability to write and review excellent, natural German rap.
+This work is about the lyric on the page and in the mouth. Suno prompt tuning,
+render settings, take comparison and audio-specific behaviour are a separate
+follow-up phase.
+
+Status key: `[x]` complete in the repository; `[~]` in progress;
+`[ ]` not started. A checked item means the change and its stated verification
+are actually recorded — not that the whole quality problem is solved.
+
+## Baseline
+
+- [x] Re-read the current skill entry point, craft guide, rap guide, anti-slop
+  guide, review protocol, examples, validator and maintainer rules.
+- [x] Record the core gap: the writing method is stronger than its evidence for
+  judging the quality of its own German rap output.
+- [x] Separate lyric-writing quality work from the later Suno/render audit.
+- [x] Review the four published 8-bar rap examples; identified several lines
+  that were not strong enough to teach as clean German phrasing. Complete
+  replacement candidates are now written under P0; human review remains open.
+- [x] Add `references/german-rap-quality.md` with a German mouth test, rap-specific
+  review order, rhyme/flow diagnostics, mode-specific questions and honest
+  performance-status labels.
+- [x] Wire the new reference into the rap entry path and update version metadata
+  to 5.11.0, changelog, README and handover.
+- [x] Keep Suno render tests explicitly separate from this lyric-quality pass.
+
+## P0 — Make the examples trustworthy
+
+Second milestone: the four superseded passages were audited and replaced by
+complete editorial candidates. Fourteen fixed craft-evaluation cases and a run
+ledger are authored. Native review, spoken performance and actual evaluation
+runs remain open.
+
+Implementation is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`. Four full-block replacement candidates are written but not certified; their annotations were re-audited and corrected. Continue with native review, spoken performance checks and repeated evaluation runs.
+
+- [x] Audit every bar in `references/rap-examples.md` for spoken German,
+  meaning, rhyme, stress, register and mode fit; record findings in
+  `references/rap-examples-audit.md`. This is an editorial audit, not native-speaker certification.
+- [x] Replace all four weak teaching passages as complete 8-bar blocks in
+  `references/rap-examples.md`; retain the old line-level audit as historical
+  diagnosis. The new passages are editorial candidates, not certified examples.
+- [ ] Native German listener review and read-aloud/rap performance check for
+  each replacement; revise any line that fails either test.
+- [x] Mark the four old drafts as provisional diagnostics and withdraw their
+  overconfident annotations; replace them with complete editorial candidates.
+  Mechanical validation is not a native-ear verdict.
+- [x] Re-read the full German rap fixtures in `examples/`, including
+  `Kaliber` and the 16-bar example; record findings in
+  `references/rap-fixture-audit.md`. Keep storytelling benchmarks separate
+  from technical-rhyme benchmarks.
+- [x] Preserve deliberately flawed lines as diagnostic negatives with
+  line-level findings and repair direction in `references/rap-examples-audit.md`
+  and `references/rap-fixture-audit.md`; curated positive/negative teaching
+  pairs remain a later task.
+
+Acceptance: no example is called a gold standard solely because it is original,
+annotated or passes the mechanical checker. Any claim of native naturalness is
+labelled as requiring a human/native read unless one has actually happened.
+
+## P1 — German authenticity and rap-specific review
+
+- [x] Add a German mouth test: natural syntax, spoken word order, register,
+  colloquial contractions, compounds, stress, dialect consistency and
+  code-switching with a reason.
+- [x] Distinguish errors from deliberate artistic departures: unusual syntax,
+  abstraction, repetition, symmetry, cliché, dialect and surreal imagery are
+  evaluated by their function, not banned.
+- [x] Create a rap-specific review order that checks voice and natural German
+  before polishing images or rhyme density.
+- [x] Expand mode-relative checks for battle, storytelling, street and
+  trap/melodic writing; add technical boom-bap/multis as an explicit craft axis
+  without making density a universal requirement.
+- [x] Add annotated bars for internal sound, rhyme tails, end-rhyme chains,
+  pauses, pickups, lexical stress and density contrast in
+  `references/rap-technique-examples.md`. Syncopation/doubletime remain sketches,
+  not verified performance examples.
+- [x] Add an 8-bar technical boom-bap candidate with a defensible `-gerechnet` rhyme chain, a phrase-tail rhyme, stress notes and an adversarial rhyme-first repair. Keep it explicitly unperformed and pending native review.
+- [x] Demonstrate the difference between a complex rhyme and a strong line:
+  technique must improve the thought, sound or payoff. The new example labels
+  one-syllable rhymes honestly and keeps a plain narrative release.
+
+Acceptance: a reviewer can explain why a line is natural or unnatural, where its
+stress falls, what the rhyme contributes and which mode-specific promise it
+serves — without pretending a syllable count proves flow.
+
+## P1 — Evaluation, not just linting
+
+- [x] Design fourteen fixed German rap evaluation tasks across the four modes,
+  technical boom-bap, regional/register constraints, continuation and review
+  of intentionally difficult drafts in `.github/eval/GERMAN-RAP-QUALITY.md`; record runs in
+  `.github/eval/RESULTS.md`.
+- [x] Include positive cases and adversarial negatives: natural repetition,
+  abstract hooks, deliberate symmetry, valid dialect, forced syntax, fake slang,
+  rhyme-first inversions and generic stock imagery.
+- [x] Add a German-rap section to `.github/eval/RESULTS.md` with 42 explicit blank
+  sample/review slots; historical non-rap runs above it are preserved.
+- [ ] Record model/agent, prompt, output, reviewer notes and regressions. Run
+  at least three generations for each writing case and three independent review
+  passes for each review case; retain every sample, not only the best.
+- [x] Define a human review rubric for native naturalness, meaning, voice,
+  prosody, rhyme, flow, structure and originality. Use words and evidence, not
+  an unexplained composite score.
+- [x] Keep the automatic checker explicitly scoped to mechanical findings.
+  A clean exit status must never be reported as proof of lyric quality; this is
+  explicit in `SKILL.md` and `references/german-rap-quality.md`.
+
+Acceptance: evaluation results identify which model/agent and sample were read,
+what failed, what passed, and whether a native German listener actually checked
+the work.
+
+## P2 — Integrate and release carefully
+
+- [x] Update `SKILL.md` so German rap requests load the refined review method
+  without making the brief or drafting workflow bureaucratic.
+- [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
+  actually shipped.
+- [x] Update version metadata to 5.11.6 for the technical boom-bap example and stricter W02 criteria.
+- [ ] Run the full repository verification and all example validators; record
+  which checks are mechanical and which are human.
+- [ ] Review the final diff for scope creep and unsupported claims.
+- [x] GitHub Actions `checks` job passed: Ruff lint/format, skill-folder
+  validation, validator self-test, jobs-validator self-test, example-package
+  validation, example validation and rap-example validation.
+- [ ] Workflow run `48693348815` `checks` job passed on the first rewrite commit.
+  The optional-tools job was still in progress at last check. This run does not
+  cover later annotation corrections or metadata commits. No workflow result is
+  confirmed for the current branch head; local full suite has not been run.
+
+## Separate follow-up — Suno performance (not part of this pass)
+
+- [ ] Use the next user-supplied render to test the exact Style prompt, model and
+  plan, pronunciation, actual tempo, flow, doubletime interpretation, section
+  adherence and take-to-take variation.
+- [ ] Keep lyric defects separate from performance/render defects.
+- [ ] Record observations as one-off evidence unless repeated tests support a
+  broader claim.
+
+## Working rules
+
+1. Do not silently rewrite user-owned lyrics. Keep the L0–L3 edit contract.
+2. Do not use artist imitation as a substitute for describing craft.
+3. Do not turn anti-slop into a blacklist or natural German into one narrow
+   storytelling aesthetic.
+4. Do not label examples "validated" without saying what was validated.
+5. Update this file as work progresses; leave unfinished items visibly open.
