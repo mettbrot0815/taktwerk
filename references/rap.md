@@ -328,12 +328,13 @@ rhythmic consonants and short phrases; Schlager hooks favour sustained open
 vowels. The hook's job is memorability, not title repetition, so do not force the
 title into every chorus. *(Convention)*
 
-A four-line narrative quatrain usually reads as a summary, not a hook. If the
-last line settles a transaction, it is a receipt; end on an image or a cost that
-stays. Use the strongest line already in the song — a quoted warning, a piece of
-evidence — instead of a new explanation. For a spoken hook, say so in the header
-(`[Hook: spoken, full beat]`) and keep `sung chorus` in Exclude; `[Hook: full
-band]` can invite a melody. *(Practice)*
+A four-line narrative quatrain can work as a hook when it has a repeatable
+phrase, a strong point of view or an image that stays. If it only retells the
+plot, it may feel like a summary; if the last line merely settles a transaction,
+it can feel like a receipt. Use the strongest line already in the song — a
+quoted warning, a piece of evidence — rather than adding an explanation. For a
+spoken hook, say so in the header (`[Hook: spoken, full beat]`) and keep
+`sung chorus` in Exclude; `[Hook: full band]` can invite a melody. *(Practice)*
 
 ## 10. Verse QA: five passes before a verse ships
 
