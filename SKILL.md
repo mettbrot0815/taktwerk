@@ -38,7 +38,7 @@ objects, thirty seconds before, one quoted sentence. Then ask only what is still
 missing. Do not use the moves to avoid the wizard when the user wants to define
 the song.
 
-**Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md` and `references/german-rap-quality.md`. Treat `references/rap-examples.md` as provisional diagnostics, not gold standards; its audit is in `references/rap-examples-audit.md`:
+**Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md` and `references/german-rap-quality.md`. Treat `references/rap-examples.md` as complete editorial candidates pending native and performance review, not gold standards; the superseded drafts' audit is in `references/rap-examples-audit.md`:
 one bar usually carries one line, the rhyme ladder starts at the end rhyme, and
 the punchline often owns the last bar of a battle block. Draft eight bars first;
 for battle and goal-driven verses, establish an objective and scene counterpart
