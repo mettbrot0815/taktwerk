@@ -34,8 +34,8 @@ fixed craft-evaluation cases are now authored. Full block rewrites, curated posi
 review and actual evaluation runs are still open.
 
 First implementation milestone is in draft PR [#5](https://github.com/mettbrot0815/taktwerk/pull/5) on `work/german-rap-quality-audit`:
-quality review method and entry-point integration are in place. The example
-corpus is not yet certified or repaired; continue with the bar-by-bar audit.
+quality review method and entry-point integration are in place. The example corpus is not yet certified or rewritten; continue with complete
+block repairs, native review and evaluation runs.
 
 - [x] Audit every bar in `references/rap-examples.md` for spoken German,
   meaning, rhyme, stress, register and mode fit; record findings in
