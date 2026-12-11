@@ -33,10 +33,11 @@ not an API client: it produces text you paste into Suno.
   and section order.
 - **Rap as the lead wedge.** A mode-relative diagnosis (battle, storytelling,
   street, trap), a high-skill axis table, a scene map instead of a canon, and
-  four original annotated 8-bar passages.
+  four annotated 8-bar editorial candidates (not native- or performance-certified).
 - **A second reader.** If your agent supports subagents, a fresh context audits
   the finished text before you spend credits; it diagnoses, never rewrites.
-- **Optional power tools.** German IPA for rhyme candidates, a BPM/bar grid, a
+- **Optional power tools.** IPA-based rhyme candidates (stress-aware when the
+  G2P backend supplies stress), tempo-aware rap-pocket density profiles, a
   pronunciation sheet, and a take check with an optional Whisper transcript.
 
 ## Quick start
@@ -72,8 +73,8 @@ The agent states the edit level before changing a line.
 ## Install
 
 Requirements: an Agent Skills-compatible agent. Python 3.12+ for the checkers;
-the core uses no network, API key or music account. Windows is the only platform
-with CI; macOS and Linux are expected to work but are not tested here.
+the core uses no network, API key or music account. Core checks run on Windows,
+Ubuntu and macOS; optional audio/G2P smoke tests run on Windows.
 
 The one command with the [Skills CLI](https://github.com/vercel-labs/skills):
 
@@ -123,13 +124,16 @@ python scripts/check_song.py --self-test
 
 `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`;
 `--verse-only` accepts a bare verse without a chorus or package; `--rap` forces
-the rap profile for a bare draft; `--facts` flags a number that is not in your
-source file; `--json` is for agents.
+the rap profile for a bare draft; `--facts` checks whether detected number tokens
+appear in a source file (it does not verify meaning or truth); `--json` is for
+agents.
 
-Syllable counts are approximate. The checker does not analyse rhyme; that is an
-ear task. For German it warns on transliterated umlauts, mixed German/English
-lines, a Style that never says `German vocals`, German section tags, `du`/`Sie`
-mixing, calques and years written as digits.
+Syllable counts are approximate. The checker does not analyse rhyme; use
+`rhyme_lab.py` for candidates and the ear for the verdict. For German it warns
+on transliterated umlauts, lines leaning English by a small stop-word heuristic,
+a Style that never says `German vocals`, German section tags, `du`/`Sie`
+mixing, selected calques and years as digits. It cannot reliably detect
+word-level code-switching.
 
 Validate a render package with:
 
@@ -147,7 +151,8 @@ python scripts/setup_tools.py --all
 python scripts/doctor.py
 ```
 
-- `gruut` + `gruut-lang-de` — German IPA for `rhyme_lab.py --g2p gruut`.
+- `gruut` + `gruut-lang-de` — German phonemes for `rhyme_lab.py --g2p gruut`;
+  stress marks are used where supplied, otherwise the tool labels stress unknown.
 - `librosa` + `soundfile` — `tools/audio/take_check.py` for duration, tempo and
   a beat grid against the written bars.
 - `faster-whisper` — an optional timestamped transcript of a rendered take.
@@ -166,12 +171,13 @@ taktwerk/
 ├── SKILL.md                 # the method, loaded on use
 ├── references/              # craft, anti-slop, rap, review, second reader, genres, Suno, sources
 ├── scripts/                 # checkers, rhyme_lab, flow_check,
-│                            # pronunciation_sheet, setup_tools, doctor,
-│                            # package_beta, validate_skill
+│                            # check_rap_examples, pronunciation_sheet,
+│                            # setup_tools, doctor, package_beta, validate_skill
 ├── tools/                   # optional G2P and audio
-├── examples/                # full rap, Deutschpop, 16-bar rap, English folk, jobs
+├── examples/                # render fixtures, teaching drafts, review-status README
 ├── BETA.md                  # 15-minute tester session and report form
 ├── HANDOVER.md              # maintainer state, decisions, next moves
+├── QUALITY-TODO.md          # active German rap quality audit roadmap
 ├── CONTRIBUTING.md          # pull-request checks and rules
 ├── CHANGELOG.md
 ├── THIRD-PARTY.md
@@ -184,10 +190,13 @@ Taktwerk is in beta. The repository is public; there is no separate beta build
 or launch date. Interfaces and checks may change.
 
 - **The checker reports mechanics, not quality.** Warnings are judgement calls.
-  It cannot hear stress, rhyme or whether a line sounds native.
+  It cannot hear stress, rhyme or whether a line sounds native. The German rap
+  examples are editorial candidates until native-speaker and performance checks
+  are recorded.
 - **Suno controls are probabilistic.** A tag is a request, not a guarantee.
-- **No facts are invented.** Numbers in a lyric must trace to a source you gave
-  it; `--facts` catches a number that is not there.
+- **No facts are invented.** Number claims must trace to a source you gave it.
+  `--facts` checks whether detected number tokens occur in that source; it does
+  not link a number to a particular claim or verify the source's truth.
 - **No lyrics from existing songs ship.** Examples are original. A reference may
   quote up to two bars for criticism with source and notice; those quotations
   are marked in `THIRD-PARTY.md` and excluded from the CC BY grant.

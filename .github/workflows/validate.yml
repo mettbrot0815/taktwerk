@@ -11,7 +11,11 @@ permissions:
 
 jobs:
   checks:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -29,12 +33,22 @@ jobs:
         run: python scripts/check_song.py --self-test
       - name: Jobs validator self-test
         run: python scripts/check_jobs.py --self-test
+      - name: Rhyme-lab self-test
+        run: python scripts/rhyme_lab.py --self-test
+      - name: Flow-check self-test
+        run: python scripts/flow_check.py --self-test
       - name: Validate example package
         run: python scripts/check_jobs.py --strict examples/jobs-example.json
       - name: Validate examples
         run: python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
       - name: Validate rap example
         run: python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
+      - name: Validate annotated rap examples
+        run: python scripts/check_rap_examples.py
+      - name: Rap-example validator self-test
+        run: python scripts/check_rap_examples.py --self-test
+      - name: Beta package self-test
+        run: python scripts/package_beta.py --self-test
 
   optional-tools:
     runs-on: windows-latest
@@ -51,6 +65,12 @@ jobs:
         run: python scripts/doctor.py
       - name: G2P smoke test
         run: python scripts/rhyme_lab.py --g2p gruut examples/example-de.txt
+      - name: German stress-mark regression
+        run: >-
+          python -c "import sys; sys.path.insert(0, 'scripts'); import rhyme_lab;
+          g = rhyme_lab.backend('gruut'); words = ('Morgen', 'gesehen', 'Straßenbahn');
+          rows = [rhyme_lab.ipa_signature(w, g) for w in words];
+          assert all(row and row['stress'] != 'unknown' for row in rows), rows"
       - name: Audio self-test
         run: python tools/audio/take_check.py --self-test
       - name: Transcription import

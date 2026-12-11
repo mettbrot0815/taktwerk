@@ -12,10 +12,11 @@ Usage:
 
 --lyrics-only reviews a pasted lyric without requiring TITLE, STYLE or EXCLUDE;
 --verse-only accepts a bare verse without a chorus or package; --rap forces the
-rap profile for a bare draft; --facts checks that every number in the lyric
-appears in a source file; --json prints one JSON object per file. Missing
-sections become warnings
-in both relaxed modes. Files are read as UTF-8, then Windows-1252 with a warning;
+rap profile for a bare draft; --facts checks whether each detected number token
+appears in a provided source file. It is a token cross-check, not semantic or
+factual verification: it cannot check what the number refers to or whether the
+claim is true. --json prints one object per file. Missing sections become warnings in
+both relaxed modes. Files are read as UTF-8, then Windows-1252 with a warning;
 UTF-16 is rejected.
 
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = bad usage.
@@ -111,8 +112,8 @@ SLOP = (
     "drowning in",
     "ghosts of you",
     "fire within",
-    "neon",
-    "echoes",
+    "neon lights",
+    "echoes of you",
 )
 ABSTRACT = {
     "liebe",
@@ -144,12 +145,19 @@ ABSTRACT = {
     "death",
 }
 
+# A practical detector, not a complete number parser for German compounds.
+# It covers common cardinals and common tens+units (einundzwanzig, etc.).
 NUM_WORDS = re.compile(
-    r"\b(eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|"
-    r"zehn|elf|zwölf|zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|"
-    r"neunzig|hundert|tausend|million|"
-    r"one|two|three|four|five|six|seven|eight|nine|ten|twenty|"
-    r"hundred|thousand)\b",
+    r"\b(?:null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|"
+    r"zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|"
+    r"achtzehn|neunzehn|zwanzig|dreißig|vierzig|fünfzig|sechzig|"
+    r"siebzig|achtzig|neunzig|hundert|tausend|million(?:en)?|"
+    r"(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)und"
+    r"(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)|"
+    r"one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+    r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|"
+    r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+    r"hundred|thousand|million(?:s)?)\b",
     re.I,
 )
 SECTION_RE = re.compile(r"^\[([^\]]+)\]\s*$")
@@ -184,9 +192,147 @@ TRANSLIT = (
 )
 # Correct in Swiss German; only warn when the style does not name the variety.
 TRANSLIT_SS = ("strasse", "grosse", "heisst")
-CALQUES = ("bekomme müde",)
-EN_STOP = {"the", "you", "and", "i", "we", "my", "your", "is", "are", "to", "of", "was"}
-DE_STOP = {"ich", "du", "wir", "und", "nicht", "der", "die", "das", "ein", "eine", "mit", "für"}
+CALQUES = ("bekomme müde", "das ist warum", "das ist, warum")
+EN_STOP = {
+    "the",
+    "you",
+    "and",
+    "i",
+    "we",
+    "my",
+    "your",
+    "is",
+    "are",
+    "to",
+    "of",
+    "was",
+    "he",
+    "she",
+    "it",
+    "they",
+    "me",
+    "his",
+    "her",
+    "our",
+    "their",
+    "or",
+    "but",
+    "not",
+    "no",
+    "a",
+    "an",
+    "with",
+    "for",
+    "from",
+    "on",
+    "at",
+    "by",
+    "be",
+    "been",
+    "have",
+    "has",
+    "had",
+    "do",
+    "does",
+    "did",
+    "will",
+    "would",
+    "can",
+    "could",
+    "should",
+    "if",
+    "that",
+    "this",
+    "what",
+    "who",
+    "where",
+    "when",
+    "how",
+    "just",
+    "here",
+    "there",
+}
+
+DE_STOP = {
+    "ich",
+    "du",
+    "er",
+    "sie",
+    "es",
+    "wir",
+    "ihr",
+    "mir",
+    "mich",
+    "dir",
+    "dich",
+    "uns",
+    "euch",
+    "mein",
+    "meine",
+    "dein",
+    "deine",
+    "sein",
+    "seine",
+    "und",
+    "oder",
+    "aber",
+    "doch",
+    "nicht",
+    "kein",
+    "keine",
+    "der",
+    "die",
+    "das",
+    "den",
+    "dem",
+    "des",
+    "ein",
+    "eine",
+    "einer",
+    "einem",
+    "einen",
+    "mit",
+    "für",
+    "von",
+    "zu",
+    "auf",
+    "aus",
+    "bei",
+    "nach",
+    "vor",
+    "über",
+    "unter",
+    "ist",
+    "sind",
+    "war",
+    "waren",
+    "hat",
+    "haben",
+    "bin",
+    "bist",
+    "wird",
+    "werden",
+    "im",
+    "am",
+    "an",
+    "als",
+    "wenn",
+    "dass",
+    "weil",
+    "wie",
+    "was",
+    "wer",
+    "wo",
+    "noch",
+    "nur",
+    "schon",
+    "auch",
+    "hier",
+    "dort",
+    "um",
+    "durch",
+}
+
 UTF32_BOMS = (codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)
 UTF16_BOMS = (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)
 
@@ -315,12 +461,15 @@ def title_hits(title: str, secs: list[tuple[str, list[str]]]) -> int:
 
 
 def language_mix(secs: list[tuple[str, list[str]]]) -> tuple[int, int]:
+    """Roughly classify lines by relative stopword hits; not language ID."""
     de = en = 0
     for line in body_lines(secs):
         words = set(re.findall(r"[a-zäöüß]+", line.lower()))
-        if words & DE_STOP:
+        de_hits = len(words & DE_STOP)
+        en_hits = len(words & EN_STOP)
+        if de_hits > en_hits:
             de += 1
-        elif words & EN_STOP:
+        elif en_hits > de_hits:
             en += 1
     return de, en
 
@@ -589,8 +738,9 @@ def check(
         if en_lines >= 2 and en_lines * 5 >= de_lines + en_lines:
             if not re.search(r"\[[^\]]*\b(?:DE|EN)\b[^\]]*\]", lyrics):
                 warnings.append(
-                    f"{en_lines} English lines among {de_lines + en_lines}; "
-                    "mixed lines can flip the accent: tag sections or keep one language"
+                    f"{en_lines} lines lean English by stop-word count among "
+                    f"{de_lines + en_lines} classifiable lines; review any intentional "
+                    "code-switching manually (this is not language identification)"
                 )
         swiss = bool(
             style and re.search(r"\b(?:swiss|schweiz|schwyz|schweizerdeutsch)\b", style, re.I)
@@ -625,7 +775,8 @@ def check(
             for token in sorted(number_tokens(lyrics.splitlines())):
                 if token not in available:
                     warnings.append(
-                        f"number {token!r} not in the facts source; check it or remove it"
+                        f"number token {token!r} not found in the facts source; "
+                        "this token check does not verify the claim's meaning or truth"
                     )
 
     return errors, warnings
@@ -896,14 +1047,25 @@ def self_test() -> int:
             "[End]\n"
         )
         german_warnings = warns_for(german)
+        assert language_mix([("Verse", ["Ich hab dich heute gesehen", "Wir gehen nach Haus"])]) == (
+            2,
+            0,
+        )
+        assert language_mix([("Verse", ["I saw you yesterday", "We go home now"])]) == (
+            0,
+            2,
+        )
+        assert language_mix([("Verse", ["Ich you"])]) == (0, 0)
         for expected in (
             "transliterated umlaut",
             "calque",
             "mixes du and Sie",
             "year as digits",
-            "English lines among",
+            "lines lean English by stop-word count",
         ):
             assert any(expected in w for w in german_warnings), (expected, german_warnings)
+        calque = german.replace("Ich bekomme müde", "Das ist, warum ich hier bin")
+        assert any("calque" in warning for warning in warns_for(calque))
         missing_lang = german.replace("STYLE: German vocals,", "STYLE: ", 1)
         assert any("never names the language" in w for w in warns_for(missing_lang))
         wrong_lang = german.replace("German vocals,", "English vocals,", 1)
@@ -933,7 +1095,7 @@ def self_test() -> int:
             "STYLE: German vocals, pop at 112 BPM, bright piano, warm bass, live drums, "
             "clear male lead, wide chorus, modern radio mix, hopeful\n"
             "EXCLUDE: metal, rap\n\n"
-            "[Verse 1]\nDer Kiosk macht die Rolläden hoch\nDie Straße ist noch leer\n\n"
+            "[Verse 1]\nDer Kiosk macht die Rollläden hoch\nDie Straße ist noch leer\n\n"
             "[Final Chorus]\nWir sind endlich da\nWir sind endlich da\n\n[End]\n"
         )
         final_warns = warns_for(final_only)
@@ -1095,6 +1257,10 @@ def self_test() -> int:
         assert syllables(word) == count, (word, syllables(word))
     assert number_tokens(["Gold liegt auf dem Tisch"]) == set()
     assert number_tokens(["zwei Ideen und drei Fragen"]) == {"zwei", "drei"}
+    assert number_tokens(["siebzehn Schritte", "einundzwanzig Tage"]) == {
+        "siebzehn",
+        "einundzwanzig",
+    }
     print("self-test ok")
     return 0
 

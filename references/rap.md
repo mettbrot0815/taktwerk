@@ -16,6 +16,10 @@ phonetic: does it sound intentional over the beat?
 
 **The promise of this file:** tell when a line looks right and sounds wrong.
 
+For annotated German examples of internal sound, rhyme tails, end-rhyme chains,
+stress sketches and density contrast, see `rap-technique-examples.md`. They are
+editorial drafts, not native-speaker or performance-certified examples.
+
 ## 1. The five tests
 
 Run these before the checker.
@@ -30,11 +34,13 @@ Run these before the checker.
 5. **Syntax.** Would anyone say this word order, or was it built backwards from
    the rhyme?
 
-If one fails, the line is paper, not rap.
+A failure is a reason to revise, not an automatic ban. A deliberate break in
+speech, stress or rhyme is valid when the listener can hear why it is there and
+the performance makes it feel intentional.
 
 ### The first four bars
 
-By bar 4, establish two different things:
+For battle and goal-driven verses, aim to establish two different things by bar 4:
 
 - **Objective** — what the speaker wants: get paid, get out, get even, keep the
   job, hide the mistake. One, not four.
@@ -45,9 +51,10 @@ The **lyric addressee** is who he is speaking to: the listener, the counterpart,
 himself. It is not the same as the scene counterpart. A verse can be narrated to
 the listener while the foreman stands in front of him.
 
-**Exception:** an observational or scene-setting opening may delay the objective,
-but it must earn the delay with a voice or an image that holds. If neither the
-objective nor the counterpart is clear by bar 8, it is a scene report, not a rap.
+**Exception:** an observational or scene-setting opening may delay the objective
+or counterpart when the voice, scene or reveal earns that delay. For battle and
+goal-driven verses, if neither is clear by bar 8, diagnose the delay; do not
+apply that deadline as a universal rule to storytelling.
 
 ### Choose the mode first
 
@@ -95,8 +102,9 @@ late" is actionable; "7/10" is not.
   chooses the subdivision.
 - 16 bars is the reference verse; 8 is a common short verse, 12 an intermediate
   structure, 24–32 extended storytelling. *(Convention)*
-- If a line needs 20 syllables where the pocket holds 12, it is not fast — it is
-  late. *(Judgement)*
+- A line that appears to need 20 syllables in a 12-syllable pocket is a prompt to
+  test the subdivision, pickup, breath and bar allocation. It may be deliberately
+  dense; do not call it late until it has been performed. *(Judgement)
 
 ## 3. The rhyme ladder
 
@@ -178,8 +186,10 @@ These are identical in sound and different in meaning: wordplay, not rhyme.
 
 ### Vowel quantity traps
 
-The pairs below differ only in length. A rhyme engine that compares spelling will
-miss them, and a rapper who collapses them sounds careless. *(Established)*
+These pairs illustrate vowel-quantity contrasts, and some also differ in vowel
+quality. A spelling-only tool may miss the spoken contrast; an IPA result still
+needs a listener to judge the accent and performance. *(Established phonetic
+contrast; performance remains contextual)
 
 `Mitte/Miete`, `bitten/bieten`, `Kamm/kam`, `offen/Ofen`, `Hölle/Höhle`,
 `füllen/fühlen`, `Lippe/Liebe`, `Hütte/Hüte`, `Stadt/Staat`, `Hase/Hasse`.
@@ -210,21 +220,22 @@ the stress is wrong and the line sounds dubbed. The bar decides, not the page.
 - **Dialect must be internally consistent.** A rhyme can work in the artist's
   actual accent, but do not mix an Austrian vowel in one line and a Berlin vowel
   in the next to force it. *(Judgement)*
-- **Never rely on vowel quantity as a perfect rhyme.**
+- **Quantity must match, but quantity alone is not enough.** A perfect rhyme
+  also needs the stressed vowel quality and the following sound sequence to
+  correspond.
 
 ## 5. The `-en` question
 
-Avoiding `-en` is **not** a scene rule. German rap is full of it. The problem is
-using a grammatical ending instead of building a sound pattern. *(Judgement)*
+Avoiding `-en` is **not** a scene rule. German rap uses ordinary inflectional
+endings; the weakness is letting the same grammatical ending do all the rhyme
+work. There is no evidence-based numerical limit for how many `-en` endings may
+follow one another.
 
-- 2 consecutive lines: normal.
-- 3: fine if the vowel/consonant pattern develops.
-- 4: needs additional complexity or a deliberate rhythmic effect.
-- 8: needs a strong artistic reason.
-
-A deliberate `-en` chain can work when the syllable before the ending carries the
-identity, or when the repetition itself becomes the device. We do not yet have a
-verified example of a respected verse doing this; do not invent one.
+Check the sound before the suffix, the rhythm of the repeated ending and the
+meaning of each line. A chain can work when the preceding stressed material
+develops, when the syntax is genuinely natural, or when repetition is the
+deliberate device. It becomes monotonous when the lines are interchangeable or
+exist only to keep the suffix going. *(Judgement; not a quota)
 
 ## 6. Cheap-rhyme diagnostics
 
@@ -239,30 +250,31 @@ Five failures, beyond the suffix *(Judgement)*:
 The test: remove the rhyme requirement. Is the sentence still natural? If not,
 the rhyme chose the line. `Zweckreim` is the established word for it.
 
-## 7. Binnenreim density
+## 7. Binnenreim
 
-| Verse type | Internal rhyme |
-|---|---|
-| Narrative / storytelling | one every 2–4 bars |
-| Technical boom-bap | about one per bar |
-| Battle / punchline | often several per bar |
-| Melodic trap | optional; rhythm may matter more |
-
-One per bar is a useful exercise, not a universal requirement. *(Judgement)*
+There is no minimum internal-rhyme quota. Add a Binnenreim when it sharpens an
+image, links two ideas, creates propulsion or makes the pocket memorable. A
+technical exercise can deliberately aim for one per bar; that is practice, not
+a quality threshold. Narrative writing may need long stretches without an
+internal rhyme, and a melodic pocket may value space more than density.
+*(Judgement)
 
 ## 8. Flow and stress
 
 - **There is no universal snare rule.** *(Established)*
-- Boom-bap often aligns stressed syllables with the snare; trap is freer,
-  including offbeat accents and syncopation; laid-back flows arrive **hinter dem
-  Beat**, ahead-of-beat flows **vor dem Beat**. *(Convention; the German terms
-  are descriptive, not fixed technical definitions)*
+- Boom-bap often makes stressed syllables and prominent beat positions reinforce
+  one another; trap and drill frequently expose syncopation and offbeat phrasing.
+  Every mode can use both alignment and misalignment: the contrast between them
+  creates flow. Laid-back flows arrive **hinter dem Beat**, ahead-of-beat flows
+  **vor dem Beat**. *(Observed tendencies, not genre laws; the German terms are
+  descriptive rather than fixed technical definitions)*
 - Do not force every end rhyme onto the snare. Predictable placement sounds
   mechanical. *(Judgement)*
-- **Stress the meaning by default.** Articles, prepositions, auxiliaries and case
-  endings are weak; the verb or noun that carries the line usually goes on the
-  beat. A deliberate emphasis on a normally weak word can be the point — check
-  that the line still sounds like spoken German.
+- **Let meaning guide prominence by default.** Articles, prepositions, auxiliaries
+  and case endings are weak unless the sentence gives them contrastive focus.
+  Content words often make stable rhythmic anchors, but they do not all have to
+  land on a downbeat. A displaced or re-accented syllable can be expressive; the
+  test is whether the word, sentence and pocket still make sense in the take.
 - **Enjambment is allowed; the rhyme is not.** A sentence can cross the bar line,
   but the rhyme must stay perceptible.
 - **Triplets, doubletime, half-time** are established techniques; use varies by
@@ -272,8 +284,12 @@ One per bar is a useful exercise, not a universal requirement. *(Judgement)*
 - **Doubletime is not dated.** It sounds dated when the whole verse is an
   uninterrupted speed demonstration with no rhythmic variation. *(Judgement;
   current frequency is a guess)*
-- **Breathe on 4.** Write the gap; do not hope for it. *(Judgement)*
-- **Rap it, do not scan it.** If you have to rush a word, cut a word.
+- **Write for the breath, not a fixed beat number.** Mark the place the
+  performer can inhale without breaking syntax, emphasis or the musical phrase.
+  The available space depends on tempo, subdivision, delivery and performer.
+  *(Judgement)*
+- **Rap it, do not scan it.** If you have to rush a word, first test a different
+  subdivision or pickup; if the line still will not sit, cut or rewrite it.
 
 ## 9. The 16
 
@@ -315,42 +331,44 @@ rhythmic consonants and short phrases; Schlager hooks favour sustained open
 vowels. The hook's job is memorability, not title repetition, so do not force the
 title into every chorus. *(Convention)*
 
-A four-line narrative quatrain usually reads as a summary, not a hook. If the
-last line settles a transaction, it is a receipt; end on an image or a cost that
-stays. Use the strongest line already in the song — a quoted warning, a piece of
-evidence — instead of a new explanation. For a spoken hook, say so in the header
-(`[Hook: spoken, full beat]`) and keep `sung chorus` in Exclude; `[Hook: full
-band]` can invite a melody. *(Practice)*
+A four-line narrative quatrain can work as a hook when it has a repeatable
+phrase, a strong point of view or an image that stays. If it only retells the
+plot, it may feel like a summary; if the last line merely settles a transaction,
+it can feel like a receipt. Use the strongest line already in the song — a
+quoted warning, a piece of evidence — rather than adding an explanation. For a
+spoken hook, say so in the header (`[Hook: spoken, full beat]`) and keep
+`sung chorus` in Exclude; `[Hook: full band]` can invite a melody. *(Practice)*
 
-## 10. Written example, 8 bars
+## 10. Verse QA: five passes before a verse ships
 
-```
-Der Meister zählt die Stunden, ich zähl Sicherungen
-Zwei Kabel, ein Prüfgerät, keine Erklärungen
-Mein Name auf dem Zettel, daneben ein Fragezeichen
-Er sagt, ich soll nicht schweigen, ich soll was zeigen
-Ich hab geschwiegen, als die Maschine Funken schlug
-Und den Kopf gesenkt, als wär das Strafe genug
-Jetzt hängt der Zettel im Spind, ich les ihn jeden Morgen
-Wer nichts sagt, bleibt sicher — und wird nie geborgen
-```
+Do not treat a page-only sample as a gold standard. The four replacement passages in
+`rap-examples.md` are editorial candidates; their structure is checked by a
+script, but idiom, rhyme and flow still need a native German listener and a
+performed read.
 
-- Bars 1–2: a **two-syllable ending rhyme** on `-rungen`. The ending is
-  unstressed, so the pair is carried by those syllables, not the whole word;
-  whether it lands depends on delivery.
-- Bars 3–4: **near rhyme**, `Zeichen` against `zeigen` (ç against ɡ), buying the
-  right word.
-- Bars 5–6: end rhyme on `-ug`.
-- Bars 7–8: a **two-syllable ending rhyme** on `-borgen`, with the turn and the
-  punchline on bar 8.
-- One scene, one turn, no borrowed slang, no brand names.
-- The last line still works without the beat. That is the test.
-- This is an illustrative passage, not a validated scene example. A native rapper
-  still has to say whether it sounds natural at tempo.
+For each line, run five passes:
 
-This is one mode, battle-adjacent. Three more original passages — storytelling,
-trap/melodic and street/gangsta — with the same annotation style, are in
-`rap-examples.md`.
+1. **Meaning:** who acts, what happens, and what changes because of this line?
+2. **German:** read it as ordinary speech in the chosen region and register.
+   Check case, verb government, collocation, word order and whether the speaker
+   would use that phrase. Ellipsis is allowed; accidental learner syntax is not.
+3. **Sound:** mark the rightmost stressed vowel and the sounds after it. For a
+   multi, mark the additional matching stress groups. Label perfect rhyme,
+   near rhyme, assonance or wordplay accurately; never infer the label from
+   spelling alone.
+4. **Pocket:** mark the syllable nuclei, lexical stresses, intended rhythmic
+   accents, subdivisions and breath points. Check both the line in isolation
+   and the transition from the preceding line.
+5. **Performance:** say or rap the verse at the intended tempo twice, then once
+   with a different emphasis. Any word that needs an accidental stress shift,
+   swallowed ending or unnatural vowel is a rewrite candidate.
+
+A rhyme is not a win if it makes the German worse. A dense scheme is not a win if
+the speaker disappears. A clean syllable count is not proof of flow. The final
+decision belongs to the voice on the beat, not to the linter.
+
+The example passages are in `rap-examples.md`; none is called native-perfect
+until independent native rappers have reviewed it.
 
 ## 11. Scene
 
@@ -494,13 +512,20 @@ from the last written vowel, but that is orthography, not sound: `Miete`, `Liebe
 `Hase` and `Hasse` all collapsed to the same key. It was removed rather than
 renamed. Rhyme is an ear task, and in rap it is the main one.
 
-`rhyme_lab.py` is the replacement for that pattern printer, and it is a
-candidate finder: it groups line endings by written vowel and quantity (or by
-IPA with `--g2p gruut`), marks a coda that differs, and prints the difference. It
-cannot hear stress, final devoicing or a vowel the performer collapses; treat
-every group as a question.
-`flow_check.py` is arithmetic on a bar grid, not audio. `pronunciation_sheet.py`
-is a checklist of hard words, not a prediction.
+`rhyme_lab.py` is a candidate finder, not a verdict. The default groups by
+written vowel and quantity; lexical stress is unknown in that mode. With
+`--g2p gruut` or `--g2p phonemizer`, it anchors the candidate at the last
+stress-marked IPA vowel when the backend supplies stress. If stress is absent,
+it falls back to the last vowel and labels the result unknown. It still cannot
+hear final devoicing, a performer's vowel collapse, accent, cadence or whether
+the word group means anything in context.
+`flow_check.py` estimates syllables/second against an explicit pocket profile
+(`boom-bap-relaxed`, `boom-bap-technical`, `boom-bap-dense`,
+`trap-half-time`, `trap-conversational`, `trap-fast`) or a custom rate. Its
+profiles are editorial starting points, not scene standards. The legacy
+`--syllables-per-bar` option remains available. It still cannot hear stress,
+syncopation, breath or delivery. `pronunciation_sheet.py` is a checklist of hard
+words, not a prediction.
 
 Syllable counts are approximate. The checker understands diphthongs (`ei`, `au`,
 `eu`, `ie`), doubled long vowels (`See`, `Boot`) and hiatus (`Feuer`, `Familie`,

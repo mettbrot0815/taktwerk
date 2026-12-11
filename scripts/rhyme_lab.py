@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Find candidate rhymes in a lyric, for the ear to judge.
+"""Find candidate rhyme endings in a lyric, for a human ear to judge.
 
 Usage:
   python rhyme_lab.py song.txt
   python rhyme_lab.py --internal song.txt
   python rhyme_lab.py --index study/
+  python rhyme_lab.py --g2p gruut song.txt
   python rhyme_lab.py --json song.txt
   python rhyme_lab.py --self-test
 
-This is an orthographic lab, not a rhyme engine. It groups line endings by
-vowel and quantity, marks exact and near candidates, and prints the coda that
-differs. It cannot hear stress, and spelling is not sound: `Miete`, `Liebe`,
-`Hase` and `Hasse` are not the same rhyme. Treat every line as a question for
-the ear, never as a verdict.
+The default is an orthographic heuristic. Optional G2P backends use IPA and
+anchor the rhyme candidate at the last marked stress nucleus when the backend
+provides stress marks. An unmarked transcription falls back to its last vowel
+and is labelled unknown. Neither path decides whether a rhyme works in a
+performance. Read it aloud.
 
-Optional: --g2p gruut|phonemizer|epitran uses IPA when that package is
-installed. `gruut` + `gruut-lang-de` is the Windows-friendly default (pure
-Python, no eSpeak binary); `phonemizer` needs eSpeak NG. Stdlib only for the
-core; Python 3.12+.
+Optional: gruut + gruut-lang-de (Python phoneme data, requested with eSpeak
+phonemes), phonemizer + eSpeak NG, or epitran. Stdlib only for the core;
+Python 3.12+.
 """
 
 import json
@@ -58,6 +58,23 @@ SHORT_CODAS = (
     "zz",
     "dt",
 )
+# Treat common diphthongs as one nucleus, but keep hiatus (e.g. /eː.ə/ in
+# "gehen") as separate nuclei. A generic run-of-vowels regex merges both.
+IPA_DIPHTHONGS = {
+    "aɪ",
+    "aʊ",
+    "eɪ",
+    "oʊ",
+    "ɔɪ",
+    "ɔʏ",
+    "əʊ",
+    "ɪə",
+    "ʊə",
+}
+IPA_NUCLEI = re.compile(
+    r"(?:aɪ|aʊ|eɪ|oʊ|ɔɪ|ɔʏ|əʊ|ɪə|ʊə|[aeiouyøœɛɔɪʊʌəɐɚɜɑɒæɨʉɯɤoʏ])"
+    r"[ːˑ]?"
+)
 
 
 def content_lines(text: str) -> list[tuple[int, str]]:
@@ -82,6 +99,7 @@ def last_word(line: str) -> str:
 
 
 def orthographic(word: str) -> dict | None:
+    """Return a spelling-based candidate; lexical stress is unknown here."""
     w = word.lower()
     suffix = ""
     for candidate in SUFFIXES:
@@ -113,41 +131,88 @@ def orthographic(word: str) -> dict | None:
             length = "short"
         else:
             length = "unknown"
-    return {"word": word, "vowel": vowel, "length": length, "coda": after or "∅"}
+    return {
+        "word": word,
+        "vowel": vowel,
+        "length": length,
+        "coda": after or "∅",
+        "stress": "unknown",
+        "ipa": None,
+        "source": "orthographic",
+    }
 
 
 def ipa_signature(word: str, backend) -> dict | None:
-    ipa = re.sub(r"ə$", "", backend(word).strip()).strip()
-    matches = list(re.finditer(r"[aeiouyøœɛɔɪʊʌəɐɚɜɑɒæɨʉɯɤoʏ]+[ːˑ]?", ipa))
+    """Anchor a rhyme candidate at the last IPA stress mark, if present.
+
+    In a compound the last secondary stress can be relevant to the audible
+    word ending, so both primary and secondary markers are retained. The
+    returned signature remains a candidate, not an automatic rhyme verdict.
+    """
+    raw = backend(word).strip()
+    ipa = re.sub(r"[̯͜͡]", "", re.sub(r"\s+", "", raw))
+    matches = list(IPA_NUCLEI.finditer(ipa))
     if not matches:
         return None
-    match = matches[-1]
+
+    primary = ipa.rfind("ˈ")
+    secondary = ipa.rfind("ˌ")
+    stress_pos = max(primary, secondary)
+    if stress_pos >= 0:
+        match = next((item for item in matches if item.start() > stress_pos), None)
+        if match is None:
+            return None
+        stress = "primary" if ipa[stress_pos] == "ˈ" else "secondary"
+    else:
+        # Some transliteration backends (notably Epitran) do not mark stress.
+        # Keep a weak fallback, and expose that uncertainty to the caller.
+        match = matches[-1]
+        stress = "unknown"
+
     group = match.group()
-    length = "long" if group.endswith(("ː", "ˑ")) else "short"
     vowel = group.rstrip("ːˑ")
-    coda = ipa[match.end() :] or "∅"
-    return {"word": word, "vowel": vowel, "length": length, "coda": coda}
+    if vowel in IPA_DIPHTHONGS:
+        length = "diphthong"
+    else:
+        length = "long" if group.endswith(("ː", "ˑ")) else "short"
+    coda = re.sub(r"[ˈˌ]", "", ipa[match.end() :]) or "∅"
+    return {
+        "word": word,
+        "vowel": vowel,
+        "length": length,
+        "coda": coda,
+        "stress": stress,
+        "ipa": raw,
+        "source": "ipa",
+    }
 
 
 def compare(a: dict, b: dict) -> str | None:
     if a["vowel"] != b["vowel"]:
         return None
-    if a["length"] != b["length"] and "unknown" not in (a["length"], b["length"]):
+    if a.get("source") != b.get("source"):
+        return "uncertain"
+    lengths = (a["length"], b["length"])
+    if "unknown" in lengths:
+        return "uncertain"
+    if lengths[0] != lengths[1]:
+        if "diphthong" in lengths:
+            return "uncertain"
         return "quantity"
     if a["coda"] == b["coda"]:
-        return "exact" if a["length"] == b["length"] else "near"
+        return "exact"
     return "near"
 
 
-def collect(text: str, internal: bool, backend) -> list[dict]:
+def collect(text: str, internal: bool, use_backend) -> list[dict]:
     findings = []
-    signature = ipa_signature if backend else orthographic
+    signature = ipa_signature if use_backend else orthographic
     for number, line in content_lines(text):
         candidates = words_in(line) if internal else [last_word(line)]
         for word in candidates:
             if not word:
                 continue
-            info = signature(word, backend) if backend else signature(word)
+            info = signature(word, use_backend) if use_backend else signature(word)
             if info:
                 info["line"] = number
                 info["text"] = line
@@ -169,40 +234,63 @@ def groups(findings: list[dict]) -> list[tuple[str, list[dict]]]:
     )
 
 
-def report(text: str, label: str, internal: bool, backend, as_json: bool) -> int:
-    findings = collect(text, internal, backend)
+def has_marked_stress(findings: list[dict], use_backend) -> bool:
+    """True only when IPA output exists and every candidate has marked stress."""
+    return bool(use_backend and findings) and all(item["stress"] != "unknown" for item in findings)
+
+
+def report(text: str, label: str, internal: bool, use_backend, as_json: bool) -> int:
+    findings = collect(text, internal, use_backend)
+    rhyme_groups = groups(findings)
     if as_json:
         print(
             json.dumps(
                 {
                     "path": label,
                     "internal": internal,
+                    "source": "ipa" if use_backend else "orthographic",
+                    "stress_marked": has_marked_stress(findings, use_backend),
                     "groups": [
                         {
                             "vowel": key,
                             "words": [
-                                {"word": f["word"], "line": f["line"], "coda": f["coda"]}
-                                for f in items
+                                {
+                                    "word": item["word"],
+                                    "line": item["line"],
+                                    "coda": item["coda"],
+                                    "length": item["length"],
+                                    "stress": item["stress"],
+                                    "ipa": item["ipa"],
+                                }
+                                for item in items
                             ],
                         }
-                        for key, items in groups(findings)
+                        for key, items in rhyme_groups
                     ],
                 },
                 ensure_ascii=False,
             )
         )
         return 0
+
     print(f"{label}: {len(findings)} candidate word(s)")
-    kind = "IPA" if backend else "orthographic"
-    print(f"  {kind} candidates; the ear decides. Not a rhyme verdict.")
-    for key, items in groups(findings):
-        rendered = ", ".join(f"{f['word']}({f['line']},{f['coda']})" for f in items)
+    if use_backend:
+        print("  IPA candidates anchored at the last marked stress; the ear decides.")
+        if any(item["stress"] == "unknown" for item in findings):
+            print("  warn  stress is unmarked for at least one word; fallback is low-confidence")
+    else:
+        print("  orthographic candidates only; word stress and actual pronunciation are unknown")
+    for key, items in rhyme_groups:
+        rendered = ", ".join(
+            f"{item['word']}({item['line']},{item['coda']},{item['stress']})" for item in items
+        )
         print(f"  {key}: {rendered}")
-        codas = {f["coda"] for f in items}
+        codas = {item["coda"] for item in items}
         if len(codas) > 1:
-            print("    different codas: near rhymes, not perfect ones")
-    if not groups(findings):
+            print("    different codas: compare as near-rhyme candidates")
+    if not rhyme_groups:
         print("  no repeated vowel group found")
+    print("  candidate finder, not a rhyme verdict.")
     return 0
 
 
@@ -215,22 +303,32 @@ def backend(name: str):
 
             def gruut_backend(word: str) -> str:
                 parts = []
-                for sentence in sentences(word, lang="de-de"):
+                # Gruut's default German lexicon often omits stress marks.
+                # Its eSpeak phoneme mode supplies suprasegmentals where available.
+                for sentence in sentences(word, lang="de-de", espeak=True):
                     for item in sentence:
                         if item.phonemes:
                             parts.extend(item.phonemes)
-                return " ".join(parts)
+                return "".join(parts)
 
             return gruut_backend
         if name == "phonemizer":
             from phonemizer import phonemize
             from phonemizer.backend.espeak.wrapper import EspeakWrapper
+            from phonemizer.separator import Separator
 
             portable = Path(__file__).resolve().parent.parent / "tools" / "espeak" / "eSpeak NG"
             if (portable / "libespeak-ng.dll").is_file():
                 EspeakWrapper.set_library(str(portable / "libespeak-ng.dll"))
                 EspeakWrapper.set_data_path(str(portable / "espeak-ng-data"))
-            return lambda word: phonemize(word, language="de", backend="espeak")
+            return lambda word: phonemize(
+                word,
+                language="de",
+                backend="espeak",
+                separator=Separator(phone="", syllable="", word=""),
+                strip=True,
+                with_stress=True,
+            )
         if name == "epitran":
             import epitran
 
@@ -247,12 +345,12 @@ def self_test() -> int:
 
     check_pair("Haus", "Maus", "exact")
     check_pair("Herz", "Schmerz", "exact")
-    check_pair("Tag", "Schlag", "exact")
+    check_pair("Tag", "Schlag", "uncertain")
     check_pair("Stadt", "Staat", "quantity")
     check_pair("Hase", "Hasse", "quantity")
     check_pair("Miete", "Liebe", "near")
     check_pair("Haus", "Laub", "near")
-    check_pair("Tag", "Takt", "near")
+    check_pair("Tag", "Takt", "uncertain")
     check_pair("Licht", "Stift", "near")
     check_pair("lieben", "bleiben", None)
     assert orthographic("Feuer")["vowel"] == "oi"
@@ -267,11 +365,32 @@ def self_test() -> int:
         "Staat": "ʃtaːt",
         "Miete": "ˈmiːtə",
         "Liebe": "ˈliːbə",
+        "gesehen": "ɡəˈzeːən",
+        "gehen": "ˈɡeːən",
+        "klingeln": "ˈklɪŋələn",
+        "singen": "ˈzɪŋən",
+        "unmarkiert": "ʊnmaʁkiːɐ̯t",
+        "Straßenbahnschaffner": "ˈʃtʁaːsənˌbaːnʃafnɐ",
     }
     fake = lambda word: ipa[word]  # noqa: E731
+    assert ipa_signature("Haus", fake)["length"] == "diphthong"
     assert compare(ipa_signature("Haus", fake), ipa_signature("Maus", fake)) == "exact"
     assert compare(ipa_signature("Stadt", fake), ipa_signature("Staat", fake)) == "quantity"
     assert compare(ipa_signature("Miete", fake), ipa_signature("Liebe", fake)) == "near"
+    assert ipa_signature("gesehen", fake)["stress"] == "primary"
+    gesehen = ipa_signature("gesehen", fake)
+    gehen = ipa_signature("gehen", fake)
+    assert gesehen["vowel"] == "e" and gesehen["coda"] == "ən", gesehen
+    assert gehen["vowel"] == "e" and gehen["coda"] == "ən", gehen
+    assert compare(gesehen, gehen) == "exact"
+    assert compare(ipa_signature("klingeln", fake), ipa_signature("singen", fake)) == "near"
+    assert ipa_signature("unmarkiert", fake)["stress"] == "unknown"
+    compound = ipa_signature("Straßenbahnschaffner", fake)
+    assert compound["stress"] == "secondary"
+    assert compound["vowel"] == "a"
+    assert has_marked_stress([ipa_signature("Miete", fake)], fake)
+    assert not has_marked_stress([ipa_signature("unmarkiert", fake)], fake)
+    assert not has_marked_stress([], fake)
     print("self-test ok")
     return 0
 
@@ -291,10 +410,7 @@ def main(argv: list[str]) -> int:
     i = 0
     while i < len(argv):
         arg = argv[i]
-        if arg == "--internal":
-            i += 1
-            continue
-        if arg == "--json":
+        if arg in ("--internal", "--json"):
             i += 1
             continue
         if arg == "--g2p":
@@ -311,33 +427,35 @@ def main(argv: list[str]) -> int:
             paths.append(argv[i + 1])
             i += 2
             continue
+        if arg.startswith("-"):
+            print(f"unknown option {arg!r}; see --help", file=sys.stderr)
+            return 2
         paths.append(arg)
         i += 1
     if not paths:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
         return 2
     use_backend = backend(g2p)
+    exit_code = 0
     try:
         for raw in paths:
             path = Path(raw)
-            if path.is_dir():
-                files = sorted(p for p in path.rglob("*") if p.suffix.lower() in (".txt", ".md"))
-                for file in files:
-                    text, note = read_text(file)
-                    if text is None:
-                        print(f"{file}: ERROR {note}", file=sys.stderr)
-                        continue
-                    report(text, str(file), internal, use_backend, as_json)
-                continue
-            text, note = read_text(path)
-            if text is None:
-                print(f"{path}: ERROR {note}", file=sys.stderr)
-                continue
-            report(text, str(path), internal, use_backend, as_json)
+            files = (
+                sorted(p for p in path.rglob("*") if p.suffix.lower() in (".txt", ".md"))
+                if path.is_dir()
+                else [path]
+            )
+            for file in files:
+                content, note = read_text(file)
+                if content is None:
+                    print(f"{file}: ERROR {note}", file=sys.stderr)
+                    exit_code = 1
+                    continue
+                report(content, str(file), internal, use_backend, as_json)
     except (OSError, RuntimeError, ValueError) as exc:
         print(f"g2p failed: {exc}; see tools/g2p/README.md", file=sys.stderr)
         return 1
-    return 0
+    return exit_code
 
 
 if __name__ == "__main__":
