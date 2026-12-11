@@ -27,7 +27,7 @@ Du redest von den alten Siegen, als wär'n sie gestern passiert
 Doch wenn der Beat kurz aussetzt, weißt du nicht, wer du bist
 Du nennst es Haltung, wenn du starrst, bis einer wegsieht
 Ich nenn es Angst, die sich verkleidet und im Türrahmen steht
-Du willst den Platz im Rampenlicht, doch suchst mein Stichwort noch
+Du willst den Platz im Rampenlicht, doch wartest auf mein Stichwort
 Du hast den Auftritt auswendig gelernt — nur nicht, wer du bist
 
 [End]
@@ -59,7 +59,7 @@ Im dritten Stock geht Licht an; ich hör Schritte im Flur
 Ich leg ihn auf die Fußmatte, daneben liegt ein Brief
 Die Schrift kenn ich von den Zetteln, die sie früher für mich schrieb
 Der Aufzug fährt nach oben; ich geh die Treppe hinab
-Der Schlüssel bleibt vor ihrer Tür — ich geb ihn endlich ab
+Sie öffnet erst, als ich die Haustür hinter mir hab
 
 [End]
 ```
@@ -119,22 +119,23 @@ EXCLUDE: drill, luxury-rap clichés, glossy autotune, sung chorus
 Der Mann vom Kiosk zählt das Wechselgeld zum dritten Mal
 Die Frau vom Pflegedienst kauft Wasser, noch in Dienstkleidung
 Ein Schüler schläft im Bus, sein Rucksack kippt bei jeder Kurve
-Der Fahrer bremst so weich, dass er nicht gleich aufwacht
+Der Fahrer bremst so sanft, dass der Junge weiterschläft
 Am Kioskfenster klebt ein Zettel: „Suche Nachmieter, ab sofort“
 Daneben hängt ein Kinderbild, die Sonne viel zu groß
-Keiner sagt, was ihn hier hält; sie steigen wortlos ein
-Die Stadt macht Überstunden, doch sie schreibt sie nirgends rein
+Der Bus fährt um die Ecke, im Kiosk gehn die Lichter aus
+Die Stadt macht Überstunden, keiner schreibt sie auf
 
 [End]
 ```
 
 **Craft notes:** The perspective is observational; the people are not props for
 a narrator's toughness. The driver now has a clear action connected to the
-sleeping passenger. The camera moves between the kiosk and the bus; that
-montage needs to feel intentional in performance, not like unrelated snapshots.
-The first six line endings do not form a coherent rhyme scheme. „ein / rein“
-is a clear end-rhyme pair. The final couplet risks sounding like a neat slogan,
-so it needs an unprompted listener read.
+sleeping passenger. The camera moves between the kiosk and the bus, then ends
+on the bus leaving and the kiosk closing; that montage needs to feel intentional
+in performance, not like unrelated snapshots. The first six line endings do
+not form a coherent rhyme scheme. „aus / auf“ is a loose vowel-and-coda echo,
+not a clean rhyme. The final couplet risks sounding like a neat slogan, so it
+needs an unprompted listener read.
 
 ## Adversarial pair — when the rhyme chooses the sentence
 
