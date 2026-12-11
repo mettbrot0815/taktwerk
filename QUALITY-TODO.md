@@ -16,10 +16,21 @@ are actually recorded — not that the whole quality problem is solved.
 - [x] Record the core gap: the writing method is stronger than its evidence for
   judging the quality of its own German rap output.
 - [x] Separate lyric-writing quality work from the later Suno/render audit.
-- [~] Review the four published 8-bar rap examples; several lines are not
-  strong enough to teach as clean German phrasing.
+- [x] Review the four published 8-bar rap examples; identified several lines
+  that are not strong enough to teach as clean German phrasing. Full bar-by-bar
+  replacement/review remains open under P0.
+- [x] Add `references/german-rap-quality.md` with a German mouth test, rap-specific
+  review order, rhyme/flow diagnostics, mode-specific questions and honest
+  performance-status labels.
+- [x] Wire the new reference into the rap entry path and update version metadata
+  to 5.11.0, changelog, README and handover.
+- [x] Keep Suno render tests explicitly separate from this lyric-quality pass.
 
 ## P0 — Make the examples trustworthy
+
+First implementation milestone shipped on `work/german-rap-quality-audit`:
+quality review method and entry-point integration are in place. The example
+corpus is not yet certified or repaired; continue with the bar-by-bar audit.
 
 - [ ] Audit every bar in `references/rap-examples.md` for spoken German,
   meaning, rhyme, stress, register and mode fit.
@@ -89,6 +100,8 @@ the work.
 - [ ] Run the full repository verification and all example validators; record
   which checks are mechanical and which are human.
 - [ ] Review the final diff for scope creep and unsupported claims.
+- [ ] Run the complete CI/test suite in a local checkout; GitHub content edits
+  alone do not constitute a test run.
 
 ## Separate follow-up — Suno performance (not part of this pass)
 
