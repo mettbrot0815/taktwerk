@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.11.3, public beta
+- Version: 5.11.4, public beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -46,11 +46,11 @@ do not own it.
   high-skill axis table, the German rap costumes, regional markers and a five-era
   listening shelf with no canon. Claims are labelled established / convention /
   judgement.
-- `references/rap-examples.md`: four complete replacement 8-bar editorial candidates (battle, storytelling, trap/melodic and street portrait). They are not native-speaker certified or performance-tested; old draft findings remain in the audit.
+- `references/rap-examples.md`: four complete replacement 8-bar editorial candidates (battle, storytelling, trap/melodic and street portrait). Their rhyme notes were re-audited for stale claims; they are not native-speaker certified or performance-tested.
 - `references/rap-examples-audit.md`: line-level findings for the four superseded drafts; use it as historical diagnosis, not as a description of the replacements. Native review and performance checks remain open.
 - `references/rap-fixture-audit.md`: editorial audit of `Kaliber` and `Zeugenzeile`; both are storytelling benchmark candidates, not technical rhyme showcases.
 - `references/rap-technique-examples.md`: provisional positive craft examples for internal sound, rhyme tails, end-rhyme chains, stress and density contrast; no native/performance certification.
-- `.github/eval/GERMAN-RAP-QUALITY.md`: fourteen fixed German-rap craft writing/review cases; not yet run as a measured evaluation.
+- `.github/eval/GERMAN-RAP-QUALITY.md`: fourteen fixed German-rap craft writing/review cases; `.github/eval/RESULTS.md` is a blank ledger. No measured evaluation has been run.
 - `QUALITY-TODO.md`: active German-rap quality audit; full-block replacement candidates are written, while native review, performance checks and measured repeated evaluations remain open. The fourteen fixed cases are in `.github/eval/GERMAN-RAP-QUALITY.md`. Suno render testing is a separate follow-up.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
