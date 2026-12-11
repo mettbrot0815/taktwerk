@@ -2,6 +2,17 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.11.2 - 2026-12-11
+
+Adds provisional positive German rap technique examples.
+
+- **Technique examples:** `references/rap-technique-examples.md` demonstrates
+  internal sound, shared rhyme tails, honest end-rhyme labels, lexical stress,
+  pickups and density contrast. It distinguishes written cadence sketches from
+  spoken/performance verification.
+- **Integration:** linked from the rap guide and loaded in the skill reference
+  map. Examples remain editorial drafts pending native review and performance.
+
 ## 5.11.1 - 2026-12-11
 
 The first audit pass withdraws unreliable teaching claims and adds fixed
