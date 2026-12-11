@@ -76,7 +76,7 @@ labelled as requiring a human/native read unless one has actually happened.
   pauses, pickups, lexical stress and density contrast in
   `references/rap-technique-examples.md`. Syncopation/doubletime remain sketches,
   not verified performance examples.
-- [x] Add an 8-bar technical boom-bap candidate with a defensible `-gerechnet` rhyme chain, a phrase-tail rhyme, stress notes and an adversarial rhyme-first repair. Keep it explicitly unperformed and pending native review.
+- [x] Add an 8-bar technical boom-bap candidate with a genuine `Kunden/Stunden` two-syllable internal rhyme, a `Bericht/Gesicht` end rhyme, and a clearly rejected unstressed `-gerechnet` suffix echo. Keep it explicitly unperformed and pending native review.
 - [x] Demonstrate the difference between a complex rhyme and a strong line:
   technique must improve the thought, sound or payoff. The new example labels
   one-syllable rhymes honestly and keeps a plain narrative release.
