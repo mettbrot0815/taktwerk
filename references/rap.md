@@ -16,6 +16,10 @@ phonetic: does it sound intentional over the beat?
 
 **The promise of this file:** tell when a line looks right and sounds wrong.
 
+For annotated German examples of internal sound, rhyme tails, end-rhyme chains,
+stress sketches and density contrast, see `rap-technique-examples.md`. They are
+editorial drafts, not native-speaker or performance-certified examples.
+
 ## 1. The five tests
 
 Run these before the checker.
