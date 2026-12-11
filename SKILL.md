@@ -186,7 +186,8 @@ it natively at L1/L2 — do not translate it again.
 - `references/anti-slop.md` — the six tests, the mechanisms behind AI-sounding
   German (genitive metaphor, `in mir`, personified abstraction, machine
   symmetry), the repair ladder with a worked rewrite, and what is *not* slop.
-- `references/german-rap-quality.md` — the German mouth test, rap-specific review order, rhyme/flow checks, mode-specific quality questions, and honest performance-status labels.\n- `references/rap.md` — the bar, the rhyme ladder (`Doppelreim`,
+- `references/german-rap-quality.md` — the German mouth test, rap-specific review order, rhyme/flow checks, mode-specific quality questions, and honest performance-status labels.
+- `references/rap.md` — the bar, the rhyme ladder (`Doppelreim`,
   `Dreifachreim`, `Reimkette`), near rhymes that work, flow and stress, the 16,
   the mode-relative diagnostic, the scene map, and the German rap costumes.
 - `references/rap-examples.md` — four original 8-bar passages (battle,
