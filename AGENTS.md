@@ -12,6 +12,7 @@ project: bands and projects consume it, they do not own it.
 - `examples/` — regression fixtures and teaching drafts; see `examples/README.md`
   for their purpose and review status.
 - `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`.
+- `QUALITY-TODO.md` — active German rap quality audit; update it as work progresses.
 - `BETA.md` — tester install, first session and report form.
 - `THIRD-PARTY.md` — quoted works and the quotation policy.
 - `study/` — private, gitignored corpus; never commit it.
