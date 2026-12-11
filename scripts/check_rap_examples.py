@@ -50,11 +50,7 @@ def validate_example(path: Path) -> tuple[list[str], list[str]]:
     verses = [
         (
             name,
-            [
-                line
-                for line in lines
-                if line.strip() and not line.startswith(("(", "["))
-            ],
+            [line for line in lines if line.strip() and not line.startswith(("(", "["))],
         )
         for name, lines in sections
         if check_song.section_kind(name) == "verse"
@@ -149,8 +145,7 @@ def main(argv: list[str]) -> int:
     examples = extract_examples(content)
     if len(examples) != EXPECTED_EXAMPLES:
         print(
-            f"{path}: expected {EXPECTED_EXAMPLES} annotated rap examples, "
-            f"found {len(examples)}",
+            f"{path}: expected {EXPECTED_EXAMPLES} annotated rap examples, found {len(examples)}",
             file=sys.stderr,
         )
         return 1
