@@ -482,7 +482,8 @@ When editing existing lyrics:
    lyric.
 5. **Perform it.** Sung: read it aloud once more. Rap: run it over the beat and
    cut every word you have to rush — the bar does not stretch for the text.
-6. **Re-run the gates** and `check_song.py` after the edit.
+6. **Re-run the gates.** Run `check_song.py` as well when the task is DEEP or
+   the user asked for a mechanical check.
 
 **Humanize mode** (user hands you machine-sounding lyrics): keep the idea and
 intent, keep the good lines, remove clichés, add concrete details, simplify the

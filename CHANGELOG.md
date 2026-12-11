@@ -1,5 +1,24 @@
 # Changelog
 
+## 5.11.9 - 2026-12-11
+
+Clarifies that mechanical validation is optional: a lyric is no longer described
+as "validated before credits are spent". QUICK returns Suno-formatted text and
+runs no checker; the checker is available on request or in DEEP. Follow-up to
+the 5.11.8 QUICK/DEEP documentation alignment; no craft or checker behaviour
+changes.
+
+## 5.11.8 - 2026-12-11
+
+Aligns the documentation with the QUICK/DEEP contract: QUICK is the default for
+ordinary writing and runs no checker or second reader by default, while DEEP
+runs only on an explicit review, audit, benchmark or technical-validation
+request or when the user names DEEP. A complex or risky task gets a DEEP
+recommendation, not an automatic escalation. Updates `SKILL.md`, the review,
+craft and genre references, the evaluation rules, the beta documentation and the
+handover to state the same contract. Documentation and evaluation alignment
+only; no new craft rules and no checker behaviour changes.
+
 ## 5.11.7 - 2026-12-11
 
 Corrects the technical boom-bap teaching example: the `-gerechnet` suffix echo is no longer mislabelled as a rhyme because the prefixes carry lexical stress. Adds a genuine `Kunden/Stunden` two-syllable internal rhyme and a `Bericht/Gesicht` end rhyme, corrects the false `Posten/Kosten` rhyme claim in the technique examples and W14, and classifies `Spalte/halte` as a two-syllable internal rhyme, and aligns W02 with stress-aware rhyme evidence, and sharpens the battle example's final cue-dependent punchline.

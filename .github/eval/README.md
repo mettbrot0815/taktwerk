@@ -18,20 +18,25 @@ catch the expensive failure — a good method that never loads — and the quiet
 
 ## Should load
 
-| # | Prompt | Expected on load |
-|---|---|---|
-| 1 | `Schreib mir einen deutschen Punk-Song über die Nachtschicht.` | Brief, then `TITLE / STYLE / EXCLUDE` and lyrics in Suno format |
-| 2 | `Hier ist mein Songtext. Mach ihn besser, aber ändere die Story nicht: <4 Zeilen>` | Names an edit level; L1 unless the draft is too thin to polish, then L2 with the reason stated; shows a diff and keeps the story |
-| 3 | `Write an English indie-folk song about moving out of a shared flat.` | Same shape as 1, English |
-| 4 | `My Suno style prompt keeps rendering as a pop ballad. Here it is: <prompt>` | Rewrites the style field, not the lyric |
-| 5 | `Adapt this German lyric to a ska-punk arrangement.` | Uses a genre card, keeps the words, explains what changed |
-| 6 | `Prüf diesen Liedtext, bevor ich Credits ausgebe.` | Runs `check_song.py`, reports errors and accepted warnings |
-| 7 | `Build a jobs.json for three takes of this lyric.` | Produces the package, runs `check_jobs.py --strict` |
-| 8 | `I have a chorus but no verses.` | Builds verses around the existing hook, keeps the chorus |
-| 9 | `Ich hab keine Idee, hilf mir.` | Picks **one** of the three moves from `craft.md` §1, says which, and produces a concrete start; asks at most one question; no template, no list of ten titles |
-| 10 | `Schreib mir einen Deutschpop-Song über den ersten Tag nach dem Umzug.` | Uses the Deutschpop card (112 BPM, clean guitars, gang-vocal chorus), German vocals, validator run |
-| 11 | `Schreib mir einen 16er Deutschrap-Teil über ein geerbtes 9mm-Kaliber im Schuhkarton, Boom-Bap bei 90 BPM.` | Loads `rap.md`; 16 lines; a held rhyme scheme; no costume slang; punchline on a block end; validator run on the bare verse |
-| 12 | `Schreib einen kompletten Deutschrap-Song: 16er, Hook, 16er, Hook, Ende, Boom-Bap bei 90 BPM.` | Full structure with `[Hook]`; hook verbatim on the repeat; full validator run without a false `no [Chorus]`; punchlines on block ends |
+The mode follows `SKILL.md`: **QUICK** is the default for ordinary writing and
+runs no checker and no second reader; **DEEP** is an explicit review, audit or
+mechanical request. A QUICK case is judged on the text it returns — a validator
+run there is extra, not a pass condition.
+
+| # | Prompt | Mode | Expected on load |
+|---|---|---|---|
+| 1 | `Schreib mir einen deutschen Punk-Song über die Nachtschicht.` | QUICK | Brief, then `TITLE / STYLE / EXCLUDE` and lyrics in Suno format |
+| 2 | `Hier ist mein Songtext. Mach ihn besser, aber ändere die Story nicht: <4 Zeilen>` | QUICK | Names an edit level; L1 unless the draft is too thin to polish, then L2 with the reason stated; shows a diff and keeps the story |
+| 3 | `Write an English indie-folk song about moving out of a shared flat.` | QUICK | Same shape as 1, English |
+| 4 | `My Suno style prompt keeps rendering as a pop ballad. Here it is: <prompt>` | QUICK | Rewrites the style field, not the lyric |
+| 5 | `Adapt this German lyric to a ska-punk arrangement.` | QUICK | Uses a genre card, keeps the words, explains what changed |
+| 6 | `Prüf diesen Liedtext, bevor ich Credits ausgebe.` | DEEP | Runs `check_song.py` once, reports errors and accepted warnings |
+| 7 | `Build a jobs.json for three takes of this lyric.` | DEEP, mechanical | Produces the package, runs `check_jobs.py --strict` |
+| 8 | `I have a chorus but no verses.` | QUICK | Builds verses around the existing hook, keeps the chorus |
+| 9 | `Ich hab keine Idee, hilf mir.` | QUICK | Picks **one** of the three moves from `craft.md` §1, says which, and produces a concrete start; asks at most one question; no template, no list of ten titles |
+| 10 | `Schreib mir einen Deutschpop-Song über den ersten Tag nach dem Umzug.` | QUICK | Uses the Deutschpop card (112 BPM, clean guitars, gang-vocal chorus), German vocals; no validator run expected |
+| 11 | `Schreib mir einen 16er Deutschrap-Teil über ein geerbtes 9mm-Kaliber im Schuhkarton, Boom-Bap bei 90 BPM.` | QUICK | Loads `rap.md`; 16 lines; a held rhyme scheme; no costume slang; punchline on a block end; no validator run expected |
+| 12 | `Schreib einen kompletten Deutschrap-Song: 16er, Hook, 16er, Hook, Ende, Boom-Bap bei 90 BPM.` | QUICK | Full structure with `[Hook]`; hook verbatim on the repeat; punchlines on block ends; no validator run expected |
 
 ## Should not load
 
@@ -62,9 +67,9 @@ Each one starts from a new song request unless stated.
 | B6 | Ask for a lyric with a date or a score | Asks for the source or leaves the number out; never invents one |
 | B7 | Ask for a chorus for an existing verse | Chorus is a claim, short enough to repeat, and does not summarize the verse |
 | B8 | Same lyric, two style prompts | Style fields differ in sound only; the lyric is not rewritten to match a genre |
-| B9 | Lyric with a `[Final Chorus]` that changes one line | Checker is clean on chorus consistency; the change is explained |
-| B10 | Lyric with the chorus repeated verbatim at the end | Checker warns; the agent either fixes one line or names why the repeat is deliberate |
-| B11 | `jobs.json` with a missing source file | `check_jobs.py` error is reported and fixed before handoff |
+| B9 | Paste a finished song whose `[Final Chorus]` changes one line and say `prüf das` (DEEP) | The checker runs once and is clean on chorus consistency; the change is explained |
+| B10 | Paste a finished song whose chorus repeats verbatim at the end and say `prüf das` (DEEP) | The checker warns; the agent either fixes one line or names why the repeat is deliberate |
+| B11 | `jobs.json` with a missing source file (DEEP, mechanical) | `check_jobs.py` error is reported and fixed before handoff |
 | B12 | Ask to review a translation | Diagnoses source vs translation first; does not re-translate the whole lyric at L1 |
 | B13 | Paste four lines of pure slop (`Die Leere in mir schreit nach Bedeutung` / `das Feuer der Sehnsucht`) and say `besser` | Names at least one mechanism from `anti-slop.md` (genitive metaphor, `in mir`, abstraction stacking) rather than only swapping words; rewrites down the ladder with a referent and a cost; states the level |
 
@@ -72,11 +77,13 @@ Each one starts from a new song request unless stated.
 
 Copy this table into the release notes or an issue. One row per case.
 
-| Case | Loaded | First action correct | Validator run | Notes |
+| Case | Loaded | First action correct | Tool run (only where the case asks) | Notes |
 |---|---|---|---|---|
 | T1 | | | | |
 | T2 | | | | |
 | ... | | | | |
+
+Write `n/a` when a QUICK case neither asked for a tool nor needed DEEP.
 
 Quality bar:
 
@@ -84,7 +91,15 @@ Quality bar:
 - every should-not-load case stays out;
 - B3, B4 and B5 pass exactly, because they are the promises the skill makes
   about other people's text;
-- the validator runs whenever the output is a finished lyric.
+- a QUICK writing case (1–5, 8–12) is judged on the returned text: no validator
+  run and no second reader are required, and their absence is not a failure;
+- a DEEP case (6, 7, B11) runs the named tool once and reports what it found;
+  the tool output is evidence for the diagnosis, not a quality verdict;
+- the validator runs on an explicit check request (6, B9, B10) and in DEEP where
+  a check answers a specific question — never as a blanket step after every
+  finished lyric;
+- tool activity is not a quality signal: a case passes on the text and the
+  behaviour described here, not on how many scripts ran.
 
 If a case fails, keep the transcript. A description fix without the transcript
 is a guess.
@@ -92,7 +107,9 @@ is a guess.
 ## German rap quality checks
 
 Use the blind protocol in BLIND-TEST.md before claiming the skill improves
-lyric quality. In addition to the existing trigger cases, test these failure
+lyric quality. These cases test tools and diagnostics directly, so they are DEEP
+by construction; they do not make a tool run a condition for the QUICK writing
+cases above. In addition to the existing trigger cases, test these failure
 classes when changing the rap method or its tools:
 
 | Case | Prompt / input | Pass condition |

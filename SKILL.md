@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline.
 metadata:
   author: mettbrot0815
-  version: "5.11.7"
+  version: "5.11.9"
 ---
 
 # Taktwerk
@@ -13,8 +13,8 @@ metadata:
 A working method for German and English lyrics Suno can actually sing. German
 first: its compounds, umlauts and stress patterns are where generic advice
 fails. English second. The target is the Suno v6 family, not a portability layer.
-Text first: `TITLE / STYLE / EXCLUDE / lyrics`, validated before credits are
-spent.
+Text first: `TITLE / STYLE / EXCLUDE / lyrics`, formatted for Suno. Run the
+checker when you want a mechanical pass.
 
 ## Two ways in
 
@@ -29,10 +29,12 @@ Choose the work mode by default:
   rewrite. One draft, one focused self-check, deliver. No subagents, repeated
   checker runs, pronunciation tables or multi-round polishing unless the user
   asks.
-- **DEEP** is opt-in for explicit review/audit/benchmark requests, high-stakes
-  handoffs, complex technical rhyme briefs, or when the first self-check finds
-  a material problem that cannot be fixed cleanly in one pass. It may use the
-  detailed diagnostics, scripts and a fresh-context second reader when useful.
+- **DEEP** runs only on an explicit request: review, audit, benchmark or
+  technical validation, or the user saying DEEP. For a complex or risky task,
+  recommend DEEP and say why, but do not start it unasked. If the QUICK pass
+  cannot fix a material problem cleanly, name the limit and offer DEEP. It may
+  use the detailed diagnostics, scripts and a fresh-context second reader when
+  useful.
 
 A user can switch modes at any time by saying QUICK or DEEP. Never silently
 turn a QUICK request into a DEEP workflow. If a real limitation remains after
@@ -145,7 +147,8 @@ For a song being prepared for Suno:
 - `EXCLUDE:` a short list.
 - Lyrics in Suno format: headers, cues, `[End]`, no commentary inside the block.
 - One line of assumptions, only where you decided for the user.
-- Validator result: errors fixed, and each accepted warning with its reason.
+- Validator result if a check was run: errors fixed, and each accepted warning
+  with its reason.
 - Second-reader verdict if one was run, and one line on what you rejected.
 - `jobs.json` only if someone else renders it.
 

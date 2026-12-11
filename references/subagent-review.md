@@ -1,7 +1,14 @@
 # Second reader
 
-A fresh-context subagent is the last text check before a lyric goes to Suno. It
-is a second pair of eyes, not a judge and not a native ear.
+A fresh-context subagent is a **DEEP tool**: the last text check in an explicit
+review, audit or benchmark, not a step in ordinary writing. It is a second pair
+of eyes, not a judge and not a native ear.
+
+QUICK runs no subagent. Do not start a reader for a normal verse, 16er, hook or
+straightforward rewrite, and do not turn a QUICK request into a DEEP workflow
+just to obtain one. Run it when the user asks for a review or audit (DEEP), or
+when the user explicitly asks for a second opinion, and when the host has a
+subagent.
 
 ## Why a fresh context
 
@@ -12,10 +19,14 @@ be wrong. Treat its verdict as a diagnosis, not a score.
 
 ## When to run it
 
-- Every finished song before the user spends credits.
-- Every L2 or L3 rewrite before you show the result.
-- Not for a one-line question or a title list. For an eight-bar rap draft, use
-  the five-pass review in `rap.md` §10 first; a second reader is optional.
+- A DEEP review, audit or benchmark of a finished text, before the user spends
+  credits.
+- An explicit second opinion the user asked for.
+- An L2 or L3 rewrite, when the request is already DEEP or the user asked for a
+  check before the result is shown.
+- Not for a QUICK draft, a one-line question or a title list. For an eight-bar
+  rap draft, use the five-pass review in `rap.md` §10 first; a reader is optional
+  even in DEEP.
 
 ## What to pass
 
@@ -91,8 +102,8 @@ Do not rewrite a line or give a score. If it is good, say SHIP and stop.
   wrong; it has no beat and no native ear.
 - If it returns a full rewrite, discard it and ask for line numbers again. A
   rewrite hides the diagnosis and breaks the no-silent-rewrite promise.
-- If it says SHIP, still run the checker, still read the text aloud, and still
-  get a native ear for pronunciation.
+- If it says SHIP, still finish the DEEP mechanics you started, read the text
+  aloud, and still get a native ear for pronunciation.
 - Report the verdict and what you rejected.
 
 ## Hosts

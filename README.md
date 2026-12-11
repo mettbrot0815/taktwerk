@@ -10,8 +10,8 @@ Taktwerk is an **Agent Skill for coding agents**: OpenCode, Claude Code, Codex,
 Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf and any other client that
 reads the open [Agent Skills](https://agentskills.io) format.
 
-It writes and reviews German-first lyrics, builds Suno v6 style prompts, and
-validates the text before you spend credits. It is not a prompt pack, and it is
+It writes and reviews German-first lyrics, builds Suno v6 style prompts, and can
+validate the text before you spend credits. It is not a prompt pack, and it is
 not an API client: it produces text you paste into Suno.
 
 > Unofficial. Not affiliated with Suno.
@@ -27,15 +27,17 @@ not an API client: it produces text you paste into Suno.
 - **Bring your own text.** A draft, an existing lyric, a translation or a poem
   is reviewed at a stated level **L0–L3**, with the changes shown before
   anything is replaced.
-- **A checker.** Limits, structure, chorus consistency, line length, syllable
-  density, number density, filler, slop, Style negations, repeat shorthand,
-  overlong cues and sung parentheses. It reports the title, hook, chorus shape
-  and section order.
+- **A checker you call when you want one.** Limits, structure, chorus
+  consistency, line length, syllable density, number density, filler, slop,
+  Style negations, repeat shorthand, overlong cues and sung parentheses. It
+  reports the title, hook, chorus shape and section order. Ordinary writing does
+  not run it by default; an explicit check request or a DEEP task does.
 - **Rap as the lead wedge.** A mode-relative diagnosis (battle, storytelling,
   street, trap), a high-skill axis table, a scene map instead of a canon, and
   four annotated 8-bar editorial candidates (not native- or performance-certified).
-- **A second reader.** If your agent supports subagents, a fresh context audits
-  the finished text before you spend credits; it diagnoses, never rewrites.
+- **A second reader for DEEP work.** When a task is explicitly a review or audit
+  and your agent supports subagents, a fresh context audits the text; it
+  diagnoses, never rewrites. QUICK never spawns one.
 - **Optional power tools.** IPA-based rhyme candidates (stress-aware when the
   G2P backend supplies stress), tempo-aware rap-pocket density profiles, a
   pronunciation sheet, and a take check with an optional Whisper transcript.
@@ -54,11 +56,11 @@ Then ask your agent:
 Write a German rap song about clearing out my father's flat and finding something I can't keep: 16er, hook, 16er, hook, end, boom-bap at 90 BPM.
 ```
 
-The agent loads `SKILL.md`, drafts `TITLE / STYLE / EXCLUDE / lyrics`, saves the
-text to a file, and runs `scripts/check_song.py`. It fixes errors, names the
-warnings it accepted, and hands back paste-ready text. If your agent supports
-subagents, it also runs a fresh-context second reader before handoff; the reader
-gives a verdict and line numbers, not a rewrite.
+The agent loads `SKILL.md` and works in **QUICK**: one complete draft of
+`TITLE / STYLE / EXCLUDE / lyrics`, one focused self-check by reading for
+natural German, forced rhyme and obvious breath problems, and paste-ready text
+back. It does not run the checker and does not start a second reader unless you
+ask for a mechanical check or the task needs DEEP.
 
 You can also hand it your own words:
 
@@ -69,6 +71,23 @@ Tighten these lyrics without changing the story:
 
 A check request is diagnosis plus validator output, not an unsolicited rewrite.
 The agent states the edit level before changing a line.
+
+## QUICK and DEEP
+
+**QUICK is the default** for a normal verse, 16er, hook or a straightforward
+rewrite: one draft, one focused self-check, deliver.
+
+**DEEP runs only when you ask for it**: a review, audit, benchmark or technical
+validation, or the word DEEP. For a complex or risky task the agent may recommend
+DEEP and say why, but it does not start it unasked. If one QUICK pass cannot fix
+a material problem cleanly, it names the limit and offers DEEP instead. DEEP adds
+the mechanical checkers (`check_song.py`, `rhyme_lab.py`, `flow_check.py`),
+line-level diagnosis and — if your agent supports subagents — a fresh-context
+second reader.
+
+You can name a mode at any time. The agent does not silently turn a QUICK request
+into a DEEP workflow; if a real limitation remains after one QUICK pass, it says
+so briefly and offers DEEP.
 
 ## Install
 
@@ -110,6 +129,9 @@ client does not auto-load skills, tell it to read `SKILL.md` at the start of a
 songwriting session.
 
 ## The checker
+
+Run these on an explicit check request or in DEEP; a QUICK pass does not call
+them.
 
 ```sh
 python scripts/check_song.py song.txt
@@ -204,8 +226,8 @@ or launch date. Interfaces and checks may change.
   MCP (beta) creates from the same fields.
 - **No moralising.** Hard language and profanity stay when the character and
   genre carry them; the skill does not sand them off or add them as decoration.
-- **A second reader is advisory.** Two models agreeing is not a native ear, and
-  a clean checker is not a hit.
+- **A second reader is advisory and DEEP-only.** Two models agreeing is not a
+  native ear, and a clean checker is not a hit.
 
 ## Beta feedback
 

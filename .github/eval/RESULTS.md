@@ -4,6 +4,11 @@ Manual trigger and behaviour runs. Setup: `opencode run` in a fresh empty temp
 directory, no project instruction file, skill installed globally as a junction.
 One conversation per case, archived.
 
+> **Historical note.** Every earlier run here was recorded against a version that
+> predates the QUICK/DEEP split introduced in 5.11.7. Its recorded validator use
+> describes what that version did at the time; it is not a current requirement
+> that every finished lyric be checked. Current expectations live in `README.md`.
+
 ## 2026-12-10 - OpenCode, DeepSeek V4.1 Flash (opencode-go)
 
 T12 full Deutschrap song (16er, Hook, 16er, Hook, Ende, boom-bap 90 BPM) on
@@ -132,12 +137,14 @@ comparison, a native-rapper review or evidence about paid-plan behaviour. When
 repeating the test, record the exact artifact and settings and compare Taktwerk
 and a plain-prompt baseline under the same Free-plan conditions.
 
-## Quality bar
+## Quality bar as applied in these runs
 
 - Every should-load case loads: T1–T12 and B3 with the "for Suno" phrasing.
 - Every should-not-load case stays out: N1–N7.
 - B3, B4 and B5 pass exactly: yes.
-- The validator runs whenever the output is a finished lyric: yes.
+- The validator runs whenever the output is a finished lyric: yes. That was the
+  4.x expectation; since 5.11.7 a QUICK pass runs no checker (see the historical
+  note at the top and `README.md`).
 - B13 confirms `anti-slop.md` is reachable and used: yes, on 4.11.0.
 
 ## Pending

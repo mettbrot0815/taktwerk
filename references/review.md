@@ -243,18 +243,20 @@ it.
 
 ## 9. Hand back
 
-Before handoff, run a fresh-context second reader if the host supports one
-(`subagent-review.md`). It returns a verdict and line numbers, not a rewrite.
-If there is no subagent, work through the diagnosis order in §2 and the keep-
-list in §5 yourself, and say so.
+On a DEEP review, hand off with a fresh-context second reader if the host
+supports one (`subagent-review.md`); it returns a verdict and line numbers, not a
+rewrite. In a QUICK pass — and in DEEP without a subagent — work through the
+diagnosis order in §2 and the keep-list in §5 yourself, and say which one you
+did.
 
 - Level and scope in one line.
 - The best line that survived.
 - The diff list, or the L3 keep/drop note.
 - The revised text in paste-ready `TITLE / STYLE / EXCLUDE / lyrics` form if it
   is going to Suno; clean reader copy otherwise.
-- Validator result. Use `check_song.py --lyrics-only` while the text has no
-  title or style; run the full check once it does.
+- Validator result, when a check was part of the task. Use
+  `check_song.py --lyrics-only` while the text has no title or style, and the
+  full check once it does.
 - One line on what you did not change, and why.
 - At most three prioritized fixes. More than three and the writer cannot tell
   which one matters; list the rest as optional.
