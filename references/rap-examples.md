@@ -67,10 +67,11 @@ Sie öffnet erst, als ich die Haustür hinter mir hab
 **Craft notes:** The scene now has a legible physical sequence: the changed
 nameplate, the key, signs of someone inside, the handover and the narrator
 leaving by the stairs. „April / Müll“ is not a rhyme; „warm / Flur“ is not a
-rhyme; „Brief / schrieb“ is an imperfect correspondence; „hinab / ab“ is a
-clear final rhyme. The final line repeats the key-return action for emphasis;
-whether that repetition feels earned or over-explains the image needs a spoken
-listener check. The relationship and the reason for the separation remain
+rhyme; „Brief / schrieb“ is an imperfect correspondence; „hinab / hab“ is a
+clear final rhyme. The last couplet makes the exit causal: the narrator takes
+the stairs to avoid the arriving person and hears the door open only after
+reaching the street. Whether that delayed opening lands emotionally needs a
+spoken listener check. The relationship and the reason for the separation remain
 deliberately unstated, but the scene must still communicate without a note.
 
 ## 3. Trap / melodic — „Nicht rangehen“
@@ -85,7 +86,7 @@ EXCLUDE: boom-bap, rock guitars, festival build, excessive vocal runs
 
 [Verse 1]
 Drei Anrufe von dir — dein Name noch im Display
-Ich kenn den Satz, bevor du sprichst; mir wird davon ganz flau
+Ich kenn den Satz, bevor du sprichst; mir wird davon flau
 Auf dem Küchentisch liegt ungeöffnet der Brief von der Bank
 Ich leg das Handy mit dem Display nach unten an den Rand
 Nicht rangehen, nicht rangehen
@@ -100,7 +101,7 @@ Morgen erklär ich dir, warum ich heute nicht rangeh
 technical rhyme density. „Display / flau“ and „Bank / Rand“ are not clean end
 rhymes; the latter shares a broad vowel but not the same rhyme tail. The
 concrete bank letter gives the scene a second pressure point, but its relation
-to the caller is intentionally unresolved. „mir wird davon ganz flau“ remains
+to the caller is intentionally unresolved. „mir wird davon flau“ remains
 a familiar phrase and should be tested against the intended speaker's voice.
 The final line is colloquial and direct rather than the earlier stiff
 „kein Wort mehr möglich“ construction.
@@ -133,8 +134,8 @@ a narrator's toughness. The driver now has a clear action connected to the
 sleeping passenger. The camera moves between the kiosk and the bus, then ends
 on the bus leaving and the kiosk closing; that montage needs to feel intentional
 in performance, not like unrelated snapshots. The first six line endings do
-not form a coherent rhyme scheme. „aus / auf“ is a loose vowel-and-coda echo,
-not a clean rhyme. The final couplet risks sounding like a neat slogan, so it
+not form a coherent rhyme scheme. „aus / auf“ shares the diphthong /aʊ/ but has different final consonants;
+call it assonance, not an end rhyme. The final couplet risks sounding like a neat slogan, so it
 needs an unprompted listener read.
 
 ## Adversarial pair — when the rhyme chooses the sentence
