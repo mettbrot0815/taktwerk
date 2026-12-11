@@ -40,9 +40,10 @@ the song.
 
 **Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md` and `references/german-rap-quality.md`. Treat `references/rap-examples.md` as provisional diagnostics, not gold standards; its audit is in `references/rap-examples-audit.md`:
 one bar usually carries one line, the rhyme ladder starts at the end rhyme, and
-the punchline owns the last bar of a block. Draft eight bars first; by bar 4 the
-speaker needs one objective and one scene counterpart, and the lyric needs to
-know who it addresses. Name the mode — battle, storytelling, street, trap — and
+the punchline often owns the last bar of a battle block. Draft eight bars first;
+for battle and goal-driven verses, establish an objective and scene counterpart
+early. An observational or storytelling opening may delay them if the voice or
+scene earns that delay. Keep the lyric addressee distinct from the scene counterpart. Name the mode — battle, storytelling, street, trap — and
 judge the verse against that mode, not a universal score. Check natural German before polishing rhyme; a clean linter is not a quality verdict.
 
 1. **Who sings, to whom?** A band to a room, a character to one person, a
