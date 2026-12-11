@@ -58,7 +58,23 @@ SHORT_CODAS = (
     "zz",
     "dt",
 )
-IPA_VOWELS = re.compile(r"[aeiouyøœɛɔɪʊʌəɐɚɜɑɒæɨʉɯɤoʏ]+[ːˑ]?")
+# Treat common diphthongs as one nucleus, but keep hiatus (e.g. /eː.ə/ in
+# "gehen") as separate nuclei. A generic run-of-vowels regex merges both.
+IPA_DIPHTHONGS = {
+    "aɪ",
+    "aʊ",
+    "eɪ",
+    "oʊ",
+    "ɔɪ",
+    "ɔʏ",
+    "əʊ",
+    "ɪə",
+    "ʊə",
+}
+IPA_NUCLEI = re.compile(
+    r"(?:aɪ|aʊ|eɪ|oʊ|ɔɪ|ɔʏ|əʊ|ɪə|ʊə|[aeiouyøœɛɔɪʊʌəɐɚɜɑɒæɨʉɯɤoʏ])"
+    r"[ːˑ]?"
+)
 
 
 def content_lines(text: str) -> list[tuple[int, str]]:
@@ -134,8 +150,8 @@ def ipa_signature(word: str, backend) -> dict | None:
     returned signature remains a candidate, not an automatic rhyme verdict.
     """
     raw = backend(word).strip()
-    ipa = re.sub(r"\s+", "", raw)
-    matches = list(IPA_VOWELS.finditer(ipa))
+    ipa = re.sub(r"[̯͜͡]", "", re.sub(r"\s+", "", raw))
+    matches = list(IPA_NUCLEI.finditer(ipa))
     if not matches:
         return None
 
@@ -154,8 +170,11 @@ def ipa_signature(word: str, backend) -> dict | None:
         stress = "unknown"
 
     group = match.group()
-    length = "long" if group.endswith(("ː", "ˑ")) else "short"
     vowel = group.rstrip("ːˑ")
+    if vowel in IPA_DIPHTHONGS:
+        length = "diphthong"
+    else:
+        length = "long" if group.endswith(("ː", "ˑ")) else "short"
     coda = re.sub(r"[ˈˌ]", "", ipa[match.end() :]) or "∅"
     return {
         "word": word,
@@ -171,10 +190,17 @@ def ipa_signature(word: str, backend) -> dict | None:
 def compare(a: dict, b: dict) -> str | None:
     if a["vowel"] != b["vowel"]:
         return None
-    if a["length"] != b["length"] and "unknown" not in (a["length"], b["length"]):
+    if a.get("source") != b.get("source"):
+        return "uncertain"
+    lengths = (a["length"], b["length"])
+    if "unknown" in lengths:
+        return "uncertain"
+    if lengths[0] != lengths[1]:
+        if "diphthong" in lengths:
+            return "uncertain"
         return "quantity"
     if a["coda"] == b["coda"]:
-        return "exact" if a["length"] == b["length"] else "near"
+        return "exact"
     return "near"
 
 
@@ -319,12 +345,12 @@ def self_test() -> int:
 
     check_pair("Haus", "Maus", "exact")
     check_pair("Herz", "Schmerz", "exact")
-    check_pair("Tag", "Schlag", "exact")
+    check_pair("Tag", "Schlag", "uncertain")
     check_pair("Stadt", "Staat", "quantity")
     check_pair("Hase", "Hasse", "quantity")
     check_pair("Miete", "Liebe", "near")
     check_pair("Haus", "Laub", "near")
-    check_pair("Tag", "Takt", "near")
+    check_pair("Tag", "Takt", "uncertain")
     check_pair("Licht", "Stift", "near")
     check_pair("lieben", "bleiben", None)
     assert orthographic("Feuer")["vowel"] == "oi"
@@ -347,11 +373,16 @@ def self_test() -> int:
         "Straßenbahnschaffner": "ˈʃtʁaːsənˌbaːnʃafnɐ",
     }
     fake = lambda word: ipa[word]  # noqa: E731
+    assert ipa_signature("Haus", fake)["length"] == "diphthong"
     assert compare(ipa_signature("Haus", fake), ipa_signature("Maus", fake)) == "exact"
     assert compare(ipa_signature("Stadt", fake), ipa_signature("Staat", fake)) == "quantity"
     assert compare(ipa_signature("Miete", fake), ipa_signature("Liebe", fake)) == "near"
     assert ipa_signature("gesehen", fake)["stress"] == "primary"
-    assert compare(ipa_signature("gesehen", fake), ipa_signature("gehen", fake)) == "exact"
+    gesehen = ipa_signature("gesehen", fake)
+    gehen = ipa_signature("gehen", fake)
+    assert gesehen["vowel"] == "e" and gesehen["coda"] == "ən", gesehen
+    assert gehen["vowel"] == "e" and gehen["coda"] == "ən", gehen
+    assert compare(gesehen, gehen) == "exact"
     assert compare(ipa_signature("klingeln", fake), ipa_signature("singen", fake)) == "near"
     assert ipa_signature("unmarkiert", fake)["stress"] == "unknown"
     compound = ipa_signature("Straßenbahnschaffner", fake)
