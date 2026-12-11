@@ -148,6 +148,33 @@ it as proof.
   https://www.duden.de/rechtschreibung/Erdapfel ; DACH vocabulary list,
   https://lingoda.com/blog/de/deutsche-dialekte-hauptunterschiede-des-vokabulars .
   Dictionary and language-school sources, not a corpus study.
+- German rap performance as an interaction of text rhythm, spoken delivery
+  and musical beat; flow varies alignment and non-alignment, and pauses,
+  breathing and tempo changes are integrated into the musical structure —
+  Rebecka Dürr (2026), *Zur sprechkünstlerischen Gestaltung von Live-Lyrik:
+  Lesung, Slam und Rap*, ch. 4, especially pp. 233–242,
+  https://doi.org/10.1515/9783112238806-004 ; full book,
+  https://doi.org/10.1515/9783112238806 . Open-access interdisciplinary study
+  of German live lyric, slam and rap; its analyzed performances are case
+  studies, not a universal rulebook.
+- Flow phrasing and meter in hip-hop: text, syntax, articulation and body
+  interact with beat grouping; both alignment and non-alignment contribute to
+  variety — Ben Duinker (2021), "Segmentation, Phrasing, and Meter in Hip-Hop
+  Music", *Music Theory Spectrum* 43(2), 221–245,
+  https://doi.org/10.1093/mts/mtab003 . General hip-hop study, not German-only.
+- Stress/beat alignment in a small American sample: Casey Tait, Marija Tabain
+  and Ingrid Sykes (2014), "Stress-Meter Alignment in American Hip Hop",
+  Proceedings of the 14th Australasian International Conference on Speech
+  Science and Technology. Six artists show a general relationship between
+  stressed syllables and strong metrical positions, with artist-specific
+  variation and stress shifts. Comparative evidence, not a German norm:
+  https://assta.org/proceedings/sst/SST-14/8.A.%20PROSODY/2.%20TAIT.pdf
+- `Tonbeugung` and `schwebende Betonung` are terms from verse theory, not
+  automatic labels for rap syncopation — Universität Münster, Metrik-Glossar,
+  https://www.uni-muenster.de/MhdMetrikOnline/sites/glossar/glossar_t.php ;
+  https://www.uni-muenster.de/MhdMetrikOnline/sites/glossar/glossar_b.php .
+  The terms describe conflict between natural word accent and metre, and one
+  traditional way of negotiating that conflict in recitation.
 - Stress on strong beats, open vowels on long notes, breath — Vocaler `prosody-checker` skill, MIT, https://github.com/Vocaler-AI/music-skills
 - Rhyme by sound, multisyllabic and internal rhyme — Vocaler `rhyme-checker` skill, MIT, same repo
 - German AI slop patterns — iplaw.lol, https://www.iplaw.lol/ki-floskeln/ ; Korrektureule, https://www.korrektureule.de/ki-texte-erkennen/

@@ -166,9 +166,11 @@ Hooks and choruses are usually 8 bars; a 4-bar chorus reads as a chant. In sung
 genres a line can be half a bar and a long line can straddle two — count the
 melody phrase, not the text line.
 
-**Punchline placement.** In rap the punchline lands on the last bar of a 4- or
-8-bar block, on the rhyme. A punchline in bar 3 of 4 has nowhere to land, and a
-block that ends on filler spends the bar that carries the most weight.
+**Punchline placement.** A common rap shape saves the punchline for the last bar
+of a 4- or 8-bar block and lets the rhyme help it land. That is a useful default,
+not a law: a battle verse may punch inside the block, a story may delay the turn,
+and trap may let the hook carry the payoff. A block that ends on filler still
+spends a high-value bar.
 
 ## 4. Rhyme
 
@@ -180,10 +182,16 @@ block that ends on filler spends the bar that carries the most weight.
   perfect one.
 - **Identical rhyme** (the same word twice) is repetition, not rhyme. Use it
   only as a deliberate refrain or callback.
-- One rhyme family per four-bar block, then change it. Rhymed lines should be
-  within one or two syllables of each other or the rhyme arrives late.
-- Match masculine with masculine and feminine with feminine. A feminine ending
-  runs on; a masculine one stops.
+- Track when a rhyme family starts, develops and changes. Two- or four-bar
+  blocks are useful review units, not mandatory switch points: a chain can run
+  longer if the sound evolves with the meaning, and a deliberate break can mark
+  a turn. Do not change families just because the fourth bar arrived.
+- Line lengths need not match by a fixed syllable limit. Check where the final
+  stressed syllable lands and whether the rhyme is still audible at performance
+  speed.
+- Matching masculine with masculine and feminine with feminine is a useful
+  starting point for regular end-rhyme pairs, not a ban on mixed cadences. Let
+  the chosen pocket and delivery decide whether the switch feels intentional.
 - Rap lives on internal and multisyllabic rhyme: rhyme word groups, not only
   line ends, and put them on stressed syllables, ideally on the beat.
 - **The rhyme must not pick the meaning.** Cover the rhyme word, reread the line;
@@ -216,9 +224,11 @@ bar budget are in `rap.md`.
 
 ## 5. Prosody (does it sing?)
 
-- Mark natural word stress: `de-TER-mined`, not `DE-ter-mined`. Stressed
-  syllables belong on strong beats, long notes, or high notes. Small words
-  (`the`, `a`, `of`, `it`) should not land on the peak.
+- Preserve natural word stress in the spoken reading: `de-TER-mined`, not
+  `DE-ter-mined`. A stressed syllable can become a musical peak, but it need not
+  sit on the downbeat; rap uses both alignment and deliberate displacement.
+  Function words (`the`, `a`, `of`, `it`) are weak by default, but contrast
+  can promote them. Judge the phrase against the actual beat, not a printed grid.
 - Held and high notes want open vowels (`ah`, `oh`, `ay`). Closed vowels (`ee`,
   `oo`) and hard final consonants are hard to hold.
 - Fast notes punish consonant clusters (`strengths`, `sixths`) and phrases with
@@ -232,19 +242,25 @@ bar budget are in `rap.md`.
 - Genre conventions override rules: rap and some pop deliberately displace
   stress. Flag it; do not "fix" it.
 
-**Tonbeugung** is the German name for the fault: the word's natural stress
-collides with the metre, `verGESSen` pushed into `VERgessen`. One deliberate
-clash can be a gesture; two in a line is a stumble, and a wrong stress on the
-hook word is enough to sink the take. A clash you keep is carried by
-`schwebende Betonung` — a suspended stress that belongs cleanly to neither
-syllable. That works in rap, cabaret and pointed sarcasm, and only when the rest
-of the line is strict. Name it when you flag it: `Tonbeugung in Zeile 2` is
-actionable, "the stress feels off" is not.
+**Tonbeugung** is a verse-theory term for a conflict between a word's natural
+stress and a regular metre: `verGESSen` is forced towards `VERgessen`. In rap,
+do not label every stress/beat mismatch an error. The rapper may re-accent a word,
+shift a phrase against the beat, or let a line hover for groove or meaning. Treat
+a repeated forced shift as a warning when it damages intelligibility or sounds
+unintentional; the old "one may work, two often stumble" rule is an editorial
+heuristic, not a linguistic threshold.
 
-The metre has its own words: `Hebung` is the stressed position, `Senkung` the
-unstressed one, and a line that starts before the first full bar has an
-`Auftakt`. On a pickup, the first stressed syllable still belongs on beat 1; the
-`Auftakt` carries only weak syllables.
+`Schwebende Betonung` is more specific than "offbeat flow": in verse delivery,
+two neighbouring syllables may be given comparable prominence to negotiate a
+conflict between word accent and metre. Use the term only when that is what the
+take does. Name the actual issue when you flag it: `Tonbeugung in Zeile 2` is
+more actionable than "the stress feels off".
+
+The metre has its own words: `Hebung` is a prominent position, `Senkung` an
+unprominent one, and an `Auftakt` precedes the first regular metrical lift. In
+a regular reading the pickup usually carries weak syllables; rap can deliberately
+accent a pickup or begin against the beat. Do not force the first lexical stress
+onto beat 1 just to make the bar look tidy.
 
 **Three layers, not one.** Lexical word stress (`verLIEsen`), sentence focus
 (`Ich hab das NICHT gesagt`) and metrical/beat position are different things.

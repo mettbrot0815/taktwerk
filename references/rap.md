@@ -254,16 +254,19 @@ One per bar is a useful exercise, not a universal requirement. *(Judgement)*
 ## 8. Flow and stress
 
 - **There is no universal snare rule.** *(Established)*
-- Boom-bap often aligns stressed syllables with the snare; trap is freer,
-  including offbeat accents and syncopation; laid-back flows arrive **hinter dem
-  Beat**, ahead-of-beat flows **vor dem Beat**. *(Convention; the German terms
-  are descriptive, not fixed technical definitions)*
+- Boom-bap often makes stressed syllables and prominent beat positions reinforce
+  one another; trap and drill frequently expose syncopation and offbeat phrasing.
+  Every mode can use both alignment and misalignment: the contrast between them
+  creates flow. Laid-back flows arrive **hinter dem Beat**, ahead-of-beat flows
+  **vor dem Beat**. *(Observed tendencies, not genre laws; the German terms are
+  descriptive rather than fixed technical definitions)*
 - Do not force every end rhyme onto the snare. Predictable placement sounds
   mechanical. *(Judgement)*
-- **Stress the meaning by default.** Articles, prepositions, auxiliaries and case
-  endings are weak; the verb or noun that carries the line usually goes on the
-  beat. A deliberate emphasis on a normally weak word can be the point — check
-  that the line still sounds like spoken German.
+- **Let meaning guide prominence by default.** Articles, prepositions, auxiliaries
+  and case endings are weak unless the sentence gives them contrastive focus.
+  Content words often make stable rhythmic anchors, but they do not all have to
+  land on a downbeat. A displaced or re-accented syllable can be expressive; the
+  test is whether the word, sentence and pocket still make sense in the take.
 - **Enjambment is allowed; the rhyme is not.** A sentence can cross the bar line,
   but the rhyme must stay perceptible.
 - **Triplets, doubletime, half-time** are established techniques; use varies by
