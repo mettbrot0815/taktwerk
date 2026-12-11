@@ -2,6 +2,31 @@
 
 All notable changes to this skill. Version follows semver.
 
+## 5.11.0 - 2026-12-11
+
+German rap diagnostics become more phonetic and pocket-aware; the evidence
+register, platform rules and teaching examples are corrected.
+
+- **Rhyme lab.** IPA mode anchors at a marked stress nucleus when the backend
+  supplies one; unmarked stress is surfaced as unknown. Orthographic mode is
+  clearly labelled as a spelling heuristic.
+- **Flow checker.** Adds tempo-aware syllables-per-second profiles for relaxed,
+  technical and dense boom-bap plus half-time, conversational and fast trap.
+  Profiles are editorial presets, not measured scene standards. The legacy
+  fixed syllables-per-bar option remains available, including in the audio
+  take-checker.
+- **German QA.** Improves cardinal-number detection and relative German/English
+  line classification; narrows generic slop triggers and clarifies that
+  `--facts` checks token presence, not semantic truth.
+- **Craft and examples.** Separates lexical stress, sentence focus and beat
+  placement without a false two-of-three rule; corrects the Kaliber continuity
+  issue, standard spelling and rhyme annotations.
+- **Suno evidence.** Updates the two paid-plan list, seven lifetime Free trial
+  downloads and monthly download allowances; records differing rights-page
+  milestones instead of conflating ownership and commercial-use rights.
+- **CI.** Core validation runs on Windows, Ubuntu and macOS; optional audio/G2P
+  smoke tests remain on Windows.
+
 ## 5.10.4 - 2026-12-11
 
 The first session tests the brief wizard, not a preset scene.

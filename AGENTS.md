@@ -72,9 +72,10 @@ project: bands and projects consume it, they do not own it.
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
   allowlist entry to silence a finding; remove the secret and rotate it.
 - CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, all core
-  self-tests and every example file on Windows; a second `optional-tools` job
-  installs gruut/librosa/faster-whisper and runs the G2P and audio smoke tests.
-  Secret scanning stays in pre-commit. No skipped steps.
+  self-tests and every example file on Windows, Ubuntu and macOS; a second
+  Windows `optional-tools` job installs gruut/librosa/faster-whisper and runs
+  the G2P and audio smoke tests. Secret scanning stays in pre-commit. No skipped
+  steps.
 
 ## Update protocol
 
@@ -109,7 +110,9 @@ project: bands and projects consume it, they do not own it.
 7. Stage by path and commit in imperative mood, one concern per commit, e.g.
    `Add ska-punk card and tighten the prosody rules`. Never `git add -A` while
    the tree holds unrelated work.
-8. Push to `origin main`. The repo is public; testers install from the link.
+8. Push the feature branch and open a pull request. Merge only after CI and
+   review pass; keep `main` as the tested release line. The repo is public;
+   testers install from the link after merge.
 9. If the skill is installed elsewhere as a **copy** (not a junction), refresh
    that copy. A junction/symlink needs nothing.
 

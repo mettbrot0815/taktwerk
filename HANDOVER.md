@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.10.4, public beta
+- Version: 5.11.0, public beta
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -68,20 +68,24 @@ do not own it.
   structure, chorus consistency, line length, approximate syllable counts,
   metrically flat verses, number density, filler/slop, Style negations, repeat
   shorthand, long cues, duplicate verse numbers, sung parentheses, German
-  language and register). `--rap` forces the rap profile; `--facts` traces
-  numbers to a source; `--json` prints one object per file; `--lyrics-only` and
-  `--verse-only` relax the structural requirements. Tags from the Suno
+  language and register). `--rap` forces the rap profile; `--facts` checks
+  whether detected number tokens occur in a source file but does not verify
+  their meaning or truth; `--json` prints one object per file;
+  `--lyrics-only` and `--verse-only` relax the structural requirements. Tags from the Suno
   vocabulary (`[Male Vocal]`, `[Whisper]`, `[Ad-lib]`, `[Piano Solo]`, ...) are
   accepted; UTF-8 falls back to Windows-1252 with a warning and UTF-16 is
   rejected; title matching is word-boundary aware; a final chorus is only
   compared with an earlier chorus. It does not analyse rhyme. German
   `[Strophe]`/`[Refrain]`/`[Brücke]` count as verse/chorus/bridge structure and
   keep the translation warning.
-- `scripts/rhyme_lab.py`: candidate rhyme groups by written vowel and quantity,
-  with codas that differ and `--internal`; orthographic by default, optional IPA
-  with `--g2p gruut|phonemizer|epitran`; a candidate finder, never a verdict.
-- `scripts/flow_check.py`: BPM/bar grid, syllables per line and `--bars` for a
-  per-verse bar target; arithmetic, not audio.
+- `scripts/rhyme_lab.py`: candidate rhyme groups by written vowel and quantity
+  by default; optional IPA with `--g2p gruut|phonemizer|epitran`. It anchors at
+  the last marked IPA stress where available and reports unmarked stress as
+  unknown. Candidate finder, never a verdict.
+- `scripts/flow_check.py`: syllables/second against selectable boom-bap and
+  trap density profiles, custom targets, bar allocation and `--bars` verse
+  checks. The profiles are editorial starting points; the tool cannot hear
+  stress, syncopation, breath or delivery.
 - `scripts/pronunciation_sheet.py`: hard words for a take (sch/tsch, clusters,
   umlauts, English-looking words, abbreviations, numbers); checklist, not a
   prediction.
@@ -118,9 +122,10 @@ do not own it.
   N1–N7 stay out.
 - Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
   ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
-  `.editorconfig`, Windows CI in two jobs: `checks` (ruff, skill validator, all
-  core self-tests, song, rap and package examples) and `optional-tools` (gruut,
-  librosa, faster-whisper; G2P and audio smoke tests), Dependabot (majors off).
+  `.editorconfig`, cross-platform core CI (Windows, Ubuntu and macOS) for
+  ruff, skill validation, core self-tests and examples; Windows
+  `optional-tools` job for gruut, librosa and faster-whisper smoke tests;
+  Dependabot (majors off).
   Secret scanning runs in pre-commit, not CI.
 - Installed locally as a junction:
   `~/.config/opencode/skills/taktwerk` → this folder. Edits are live
@@ -314,9 +319,10 @@ conditions produce an anecdote, not a result.
 
 ## Known limits
 
-- Suno ships fast; the UI wins over this repo. The help centre was checked on
-  2026-12-09 and key rows were rechecked on 2026-12-10; recheck plans, gates and
-  limits before trusting them.
+- Suno ships fast; the UI wins over this repo. Model access and download
+  entitlements were rechecked on 2026-12-11. The credits and rights help pages
+  have older edit dates and differing wording; recheck account terms and
+  entitlements before making a purchase or rights decision.
 - The 21k-track catalog evidence is engagement metadata, not a controlled
   study. Keep it labelled as a starting range.
 - The parenthesis check is a keyword heuristic (`spoken`, `guitar solo`, `x2`).
@@ -327,9 +333,10 @@ conditions produce an anecdote, not a result.
   render as written.
 - The checker's syllable count is heuristic (German compounds, English
   contractions). Treat outliers as prompts to read the line aloud.
-- `rhyme_lab.py` is orthographic by default. It misses stress, final devoicing
-  and pairs whose spelling hides the rhyme (`klingeln`/`singen`); the IPA
-  backend is better but still cannot hear stress. It is a candidate finder,
+- `rhyme_lab.py` is orthographic by default and cannot know lexical stress.
+  IPA mode anchors at a marked stress when a backend supplies it; unmarked stress
+  is reported as unknown. Neither mode hears a performance, final devoicing,
+  accent variation or the rapper's chosen emphasis. It is a candidate finder,
   never a verdict.
 - The checker reads UTF-8 and falls back to Windows-1252 with a warning; UTF-16
   is rejected. Older Notepad files work, UTF-16 exports do not.
@@ -348,6 +355,12 @@ conditions produce an anecdote, not a result.
 - The second reader can share the writer's blind spots, especially on stress,
   rhyme and pronunciation. It catches over-explanation and stock detail, not a
   take. Do not present two models agreeing as proof.
+- `check_song.py --facts` checks number-token presence in supplied source text;
+  it does not associate a token with a claim or verify the source itself.
+- Flow profiles are editorial density starting points, not established
+  genre-wide syllable rates. A line above a target may be delivered cleanly with
+  subdivisions, syncopation or a longer allocation; a line below it may still
+  be hard to perform if its stresses and consonants fight the beat.
 - Trigger evals are manual and model-dependent. We verify on the host installed
   here; other clients are testers' reports, not a quality gate. Record the agent
   and model with every result. A naked `format only` on a six-line draft is
