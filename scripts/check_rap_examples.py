@@ -67,8 +67,10 @@ def main(argv: list[str]) -> int:
         print("usage: python check_rap_examples.py [rap-examples.md]", file=sys.stderr)
         return 2
 
-    path = Path(argv[0]) if argv else (
-        Path(__file__).resolve().parent.parent / "references" / "rap-examples.md"
+    path = (
+        Path(argv[0])
+        if argv
+        else (Path(__file__).resolve().parent.parent / "references" / "rap-examples.md")
     )
     content, note = check_song.read_text(path)
     if content is None:
