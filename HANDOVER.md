@@ -39,7 +39,8 @@ do not own it.
   explanation, mouth, symmetry), twelve mechanisms with a test and a repair each,
   the repair ladder with a German worked rewrite, what is *not* slop, the Suno
   performance tells, and the source list.
-- `references/german-rap-quality.md`: German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath questions, mode-relative quality questions, and performance-status labels.\n- `references/rap.md`: the bar and syllables per style, the rhyme ladder with
+- `references/german-rap-quality.md`: German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath questions, mode-relative quality questions, and performance-status labels.
+- `references/rap.md`: the bar and syllables per style, the rhyme ladder with
   `Doppelreim`/`Dreifachreim` and the near-rhyme verdicts, Binnenreim density,
   flow and stress, the 16, the battle/storytelling/street/trap diagnosis, a
   high-skill axis table, the German rap costumes, regional markers and a five-era
@@ -48,7 +49,8 @@ do not own it.
 - `references/rap-examples.md`: four original 8-bar passages (battle,
   storytelling, trap/melodic, street/gangsta), each annotated by mode and
   checked with `--verse-only`.
-- `QUALITY-TODO.md`: active German-rap quality audit; existing examples and the evaluation suite remain under review. Suno render testing is a separate follow-up.\n- `references/review.md`: diagnosis order, L0–L3 worked examples in German and
+- `QUALITY-TODO.md`: active German-rap quality audit; existing examples and the evaluation suite remain under review. Suno render testing is a separate follow-up.
+- `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
 - `references/subagent-review.md`: the fresh-context second reader — when to run
   it, what to pass, the `SHIP / REVISE / REJECT` prompt, sycophancy guards and
