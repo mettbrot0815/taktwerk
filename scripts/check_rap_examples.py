@@ -48,7 +48,14 @@ def validate_example(path: Path) -> tuple[list[str], list[str]]:
 
     sections = check_song.sections(song["lyrics"])
     verses = [
-        (name, [line for line in lines if line.strip() and not line.startswith(("(", "["))])
+        (
+            name,
+            [
+                line
+                for line in lines
+                if line.strip() and not line.startswith(("(", "["))
+            ],
+        )
         for name, lines in sections
         if check_song.section_kind(name) == "verse"
     ]
@@ -103,9 +110,13 @@ Not a song: `[Verse]`.
         path.write_text(blocks[0] + "\n", encoding="utf-8")
         errors, _ = validate_example(path)
         assert not errors, errors
-        path.write_text(blocks[0].replace("Achte macht den Schluss\n", ""), encoding="utf-8")
+        path.write_text(
+            blocks[0].replace("Achte macht den Schluss\n", ""), encoding="utf-8"
+        )
         errors, _ = validate_example(path)
-        assert any("expected 8 lyric bars, found 7" in error for error in errors), errors
+        assert any(
+            "expected 8 lyric bars, found 7" in error for error in errors
+        ), errors
         path.write_text(blocks[0].replace("STYLE:", "NO_STYLE:"), encoding="utf-8")
         errors, _ = validate_example(path)
         assert any("missing STYLE field" in error for error in errors), errors
@@ -138,7 +149,8 @@ def main(argv: list[str]) -> int:
     examples = extract_examples(content)
     if len(examples) != EXPECTED_EXAMPLES:
         print(
-            f"{path}: expected {EXPECTED_EXAMPLES} annotated rap examples, found {len(examples)}",
+            f"{path}: expected {EXPECTED_EXAMPLES} annotated rap examples, "
+            f"found {len(examples)}",
             file=sys.stderr,
         )
         return 1
