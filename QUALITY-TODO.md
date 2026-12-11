@@ -71,10 +71,13 @@ labelled as requiring a human/native read unless one has actually happened.
 - [x] Expand mode-relative checks for battle, storytelling, street and
   trap/melodic writing; add technical boom-bap/multis as an explicit craft axis
   without making density a universal requirement.
-- [ ] Add annotated bars for internal rhyme, multis, rhyme chains, pauses,
-  pickups, syncopation, stress placement and selective doubletime.
-- [ ] Demonstrate the difference between a complex rhyme and a strong line:
-  technique must improve the thought, sound or payoff.
+- [x] Add annotated bars for internal sound, rhyme tails, end-rhyme chains,
+  pauses, pickups, lexical stress and density contrast in
+  `references/rap-technique-examples.md`. Syncopation/doubletime remain sketches,
+  not verified performance examples.
+- [x] Demonstrate the difference between a complex rhyme and a strong line:
+  technique must improve the thought, sound or payoff. The new example labels
+  one-syllable rhymes honestly and keeps a plain narrative release.
 
 Acceptance: a reviewer can explain why a line is natural or unnatural, where its
 stress falls, what the rhyme contributes and which mode-specific promise it
@@ -107,7 +110,7 @@ the work.
   without making the brief or drafting workflow bureaucratic.
 - [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
-- [ ] Update version metadata when skill/reference/example behaviour changes.
+- [x] Update version metadata to 5.11.2 for the technique-example integration.
 - [ ] Run the full repository verification and all example validators; record
   which checks are mechanical and which are human.
 - [ ] Review the final diff for scope creep and unsupported claims.
