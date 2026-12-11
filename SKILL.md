@@ -18,11 +18,26 @@ spent.
 
 ## Two ways in
 
-1. **New song** — answer the seven-question brief below, interview where it
-   helps, then write.
+1. **New song** — answer only the brief details that are genuinely missing,
+   then write. Short, well-specified requests go straight to **QUICK**.
 2. **Your own text** — a draft, existing lyrics, a translation, a poem. Read it
    first, name one thing that works, choose an edit level (L0–L3), and show the
    diff before replacing anything.
+
+Choose the work mode by default:
+- **QUICK** is the default for a normal verse, 16er, hook or straightforward
+  rewrite. One draft, one focused self-check, deliver. No subagents, repeated
+  checker runs, pronunciation tables or multi-round polishing unless the user
+  asks.
+- **DEEP** is opt-in for explicit review/audit/benchmark requests, high-stakes
+  handoffs, complex technical rhyme briefs, or when the first self-check finds
+  a material problem that cannot be fixed cleanly in one pass. It may use the
+  detailed diagnostics, scripts and a fresh-context second reader when useful.
+
+A user can switch modes at any time by saying QUICK or DEEP. Never silently
+turn a QUICK request into a DEEP workflow. If a real limitation remains after
+the one QUICK pass, state it briefly and offer DEEP; do not hold the lyric
+hostage for more checks.
 
 ## Before you write
 
@@ -69,32 +84,53 @@ mode, not a universal score.
 
 ## Workflow
 
-1. **Brief** — the seven answers above, or the text the user brought.
-2. **Frame and shape** — pick the structure before writing lines
-   (`references/craft.md`).
-3. **Chorus first for hook-led songs.** If the song lives on a refrain, find the
-   hook line before the verses; a narrative or rap track can start with the
-   scene. A weak chorus still cannot be saved by verses.
-4. **Draft** — verses carry scenes, pre-chorus turns, bridge flips, final chorus
-   pays.
-5. **Cut** — delete every line that explains, repeats the hook, or exists for a
-   rhyme. `references/anti-slop.md` is the method for this, not a word list.
-6. **Decide the edit level before changing someone's text** — see below.
-7. **Validate** — `python scripts/check_song.py song.txt`. A verse-only request
-   uses `--verse-only`; a pasted draft without `TITLE`/`STYLE` uses
-   `--lyrics-only`; a bare rap verse adds `--rap`; a lyric with factual numbers
-   can use `--facts source.txt` for a token-presence check, not semantic fact
-   verification. Fix errors; read warnings; ignore only ones you can
-   name a reason for.
-8. **Second reader** — if the host supports a fresh-context subagent, give it
-   the brief, the text and the checker output (`references/subagent-review.md`).
-   It returns `SHIP / REVISE / REJECT` and line numbers, never a rewrite. Fix
-   what survives; report what you rejected. If there is no subagent, run the
-   diagnosis order in `references/review.md` §2 and say so.
-9. **Package** — if someone else renders it, hand over `jobs.json` plus a
-   runbook and validate with `python scripts/check_jobs.py --strict jobs.json`
-   (`references/suno-workflows.md`). If strict fails only on warnings you can
-   defend, name them and give the plain run.
+### QUICK — default for ordinary writing
+
+1. **Read the brief.** Use details already supplied; ask only if one missing
+   detail would materially change the verse.
+2. **Choose the frame silently.** For a 16er, establish one clear situation,
+   speaker and turn. Do not expose planning notes unless asked.
+3. **Draft the complete requested text.** Do not stop at an outline or an
+   eight-bar sample when the user asked for sixteen.
+4. **One focused self-check.** Read once for natural German, clear meaning,
+   forced rhyme/filler and obvious breath or syntax problems. Fix only material
+   defects in this pass; preserve strong lines.
+5. **Deliver.** Give the lyric directly. Add at most a brief note if an
+   assumption or unresolved limitation matters.
+
+QUICK limits: no subagents, no repeated checker calls, no IPA/G2P or
+pronunciation tables, no separate rhyme report, and no multiple edit rounds.
+Do not run scripts by default for an ordinary 16er. If the user explicitly asks
+for a mechanical check, run the relevant checker once and report only actionable
+findings. Never claim that QUICK has verified beat fit or native-speaker
+naturalness.
+
+### DEEP — explicit review and evaluation
+
+Use when the user asks to check, audit, benchmark, diagnose, compare, or
+technically validate a text, or explicitly says DEEP. Follow the detailed
+method in the references: mechanical validation where relevant, line-level
+German/meaning/prosody/rhyme diagnosis, and a fresh-context second reader only
+when it adds independent value. Do not run tools repeatedly without a specific
+question each run is meant to answer. Keep performance claims separate from
+text-only analysis.
+
+### Shared writing principles
+
+- **Brief** — the seven answers above, or the text the user brought. Do not
+  repeat questions the brief already answers.
+- **Frame and shape** — pick the structure before writing lines
+  (`references/craft.md`).
+- **Chorus first for hook-led songs.** If the song lives on a refrain, find the
+  hook line before the verses; a narrative or rap track can start with the
+  scene.
+- **Draft and cut** — verses carry scenes, pre-chorus turns, bridge flips,
+  final chorus pays. Delete lines that explain, repeat the hook or exist only
+  for a rhyme; do not cut deliberate repetition just because it repeats.
+- **Edit levels** — decide L0–L3 before changing someone's existing text.
+- **Package** — only prepare `jobs.json` and a runbook when someone else
+  renders the song; validate that package once with
+  `python scripts/check_jobs.py --strict jobs.json`.
 
 ## What you hand back
 
