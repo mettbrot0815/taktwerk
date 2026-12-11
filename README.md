@@ -164,18 +164,16 @@ See `tools/README.md`, `tools/g2p/README.md` and `tools/audio/README.md`.
 ```text
 taktwerk/
 ├── SKILL.md                 # the method, loaded on use
-├── references/              # craft, anti-slop, rap, review, second reader, genres, Suno, sources
-├── scripts/                 # checkers, rhyme_lab, flow_check,
-│                            # pronunciation_sheet, setup_tools, doctor,
-│                            # package_beta, validate_skill
+├── references/              # craft, rap, German rap quality, audits, genres, Suno
+├── scripts/                 # checkers, rhyme_lab, flow_check, setup and validation
 ├── tools/                   # optional G2P and audio
 ├── examples/                # full rap, Deutschpop, 16-bar rap, English folk, jobs
+├── .github/
+│   └── eval/
+│       └── GERMAN-RAP-QUALITY.md # fixed German-rap craft evaluation cases
 ├── BETA.md                  # 15-minute tester session and report form
 ├── HANDOVER.md              # maintainer state, decisions, next moves
 ├── QUALITY-TODO.md          # active German rap quality audit
-├── references/german-rap-quality.md # German rap review method
-├── references/rap-examples-audit.md # line-level example audit
-└── .github/eval/GERMAN-RAP-QUALITY.md # fixed craft evaluation cases
 ├── CONTRIBUTING.md          # pull-request checks and rules
 ├── CHANGELOG.md
 ├── THIRD-PARTY.md
