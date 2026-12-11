@@ -16,6 +16,10 @@ phonetic: does it sound intentional over the beat?
 
 **The promise of this file:** tell when a line looks right and sounds wrong.
 
+For annotated German examples of internal sound, rhyme tails, end-rhyme chains,
+stress sketches and density contrast, see `rap-technique-examples.md`. They are
+editorial drafts, not native-speaker or performance-certified examples.
+
 ## 1. The five tests
 
 Run these before the checker.
@@ -36,26 +40,21 @@ the performance makes it feel intentional.
 
 ### The first four bars
 
-A useful default is to make two things legible early, often by bar 4:
+For battle and goal-driven verses, aim to establish two different things by bar 4:
 
 - **Objective** — what the speaker wants: get paid, get out, get even, keep the
-  job, hide the mistake. One main objective is easier to follow than four.
+  job, hide the mistake. One, not four.
 - **Scene counterpart** — the person he is dealing with: the foreman, the rival,
   the buyer.
-
-This is an orientation test, not a required exposition deadline. A voice-led
-opening can delay either element when the image, tension or point of view earns
-the space.
 
 The **lyric addressee** is who he is speaking to: the listener, the counterpart,
 himself. It is not the same as the scene counterpart. A verse can be narrated to
 the listener while the foreman stands in front of him.
 
-**Exception:** an observational or scene-setting opening may delay the objective.
-It must earn the delay with a point of view, a voice or an image that holds.
-If neither the objective nor the counterpart has emerged after several bars,
-check whether the delay is building tension or simply withholding information.
-An observational verse is valid; it still needs a point of view.
+**Exception:** an observational or scene-setting opening may delay the objective
+or counterpart when the voice, scene or reveal earns that delay. For battle and
+goal-driven verses, if neither is clear by bar 8, diagnose the delay; do not
+apply that deadline as a universal rule to storytelling.
 
 ### Choose the mode first
 
