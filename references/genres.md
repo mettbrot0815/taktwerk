@@ -341,7 +341,8 @@ Keep the lyric, change the arrangement, and re-check the staging:
    rock band. These are part of the arrangement, not the poem.
 3. Keep the line lengths. A fast genre punishes long lines; a slow one exposes
    short, empty ones.
-4. Re-run `scripts/check_song.py` — the structure rules do not change, but the
-   syllable warnings matter more at 190 BPM than at 70.
+4. If the task is DEEP or the user asked for a check, re-run
+   `scripts/check_song.py`: the structure rules do not change, but the syllable
+   warnings matter more at 190 BPM than at 70.
 5. If the original was written for a different voice, decide whether the lyric
    still belongs in that mouth before changing a single word.

@@ -13,7 +13,10 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.11.7, public beta
+- Version: 5.11.9, public beta
+- Git state: `main` at `9fbf0f8` (`Taktwerk 5.11.7: unified German rap quality
+  and tooling`, PR #6 merged 2026-12-11). `main` is the tested release line;
+  feature work goes through a branch and a pull request.
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -21,11 +24,29 @@ do not own it.
 - No project-specific content. No private paths, band names, match data or
   customer names. Committed lyrics are original, user-owned, public domain or
   licensed; short third-party quotations follow the policy in `AGENTS.md`.
-- Examples are original and validated by the checker.
+- Examples are original; automated checks cover package and line structure, not
+  native German, rhyme, flow or performance.
 - Claims about models, limits and tags need a row in `references/sources.md`
   with a confidence label. Unverified stay unverified.
 - Behaviour changes are stated at edit level L0–L3 before the text changes.
 - `SKILL.md` stays under 500 lines; detail lives in `references/`.
+
+## Work modes
+
+The binding workflow since 5.11.7, defined in `SKILL.md`:
+
+- **QUICK — default for ordinary writing.** A normal verse, 16er, hook or
+  straightforward rewrite gets one complete draft, one focused self-check by
+  reading, and delivery. No subagent, no repeated checker calls, no IPA/G2P or
+  pronunciation tables, no separate rhyme report, no multiple edit rounds.
+- **DEEP — only on request.** A review, audit, benchmark or technical validation
+  the user asks for, or the user naming DEEP. For a complex or risky task,
+  recommend DEEP and say why; do not start it unasked. If one QUICK pass cannot
+  fix a material problem cleanly, name the limit and offer DEEP. DEEP may use the
+  checkers, line-level diagnosis and, when the host supports it, a fresh-context
+  second reader.
+- A user can name a mode at any time. Never silently turn a QUICK request into a
+  DEEP workflow; state the limitation and offer DEEP instead.
 
 ## Current state
 
@@ -53,9 +74,9 @@ do not own it.
 - `QUALITY-TODO.md`: active quality-audit roadmap and remaining evidence gaps.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
-- `references/subagent-review.md`: the fresh-context second reader — when to run
-  it, what to pass, the `SHIP / REVISE / REJECT` prompt, sycophancy guards and
-  what it cannot judge.
+- `references/subagent-review.md`: the fresh-context second reader — a DEEP tool:
+  when to run it, what to pass, the `SHIP / REVISE / REJECT` prompt, sycophancy
+  guards and what it cannot judge.
 - `references/genres.md`: style-prompt formula, descriptor vocabulary, 36 genre
   cards (including Deutschpop, Deutschrock, Partyschlager, Karneval, Hamburger
   Schule and Mittelalter-Rock), BPM map, exclude strategy, adaptation procedure.
@@ -141,6 +162,25 @@ do not own it.
   `~/.config/opencode/skills/taktwerk` → this folder. Edits are live
   without reinstalling.
 
+## Open quality evidence
+
+The implementation is merged and shipped in 5.11.7. What remains open is
+evidence, not code:
+
+- **Native review.** No independent native German rapper has yet reviewed the
+  four replacement 8-bar candidates or the technique examples aloud; they are
+  editorial candidates, not gold standards (`QUALITY-TODO.md`, P0).
+- **Independent evaluation.** The 42 slots in `.github/eval/RESULTS.md` are
+  empty and no blind comparison has run; nothing records which model, prompt and
+  reviewer produced a sample (`QUALITY-TODO.md`, P1, and
+  `.github/eval/BLIND-TEST.md`).
+- **Performance.** No rendered take has been checked for pocket, delivery or bar
+  adherence against the written labels; the Suno evidence below stays anecdotal
+  and model-dependent (separate follow-up in `QUALITY-TODO.md`).
+
+A clean checker run, a green CI matrix or a second-reader verdict closes none of
+these.
+
 ## Verified before handover
 
 ```sh
@@ -150,6 +190,8 @@ python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
 python scripts/rhyme_lab.py --self-test
 python scripts/flow_check.py --self-test
+python scripts/check_rap_examples.py --self-test
+python scripts/check_rap_examples.py
 python scripts/pronunciation_sheet.py --self-test
 python scripts/setup_tools.py --self-test
 python scripts/package_beta.py --self-test
@@ -160,7 +202,7 @@ python scripts/check_jobs.py --strict examples/jobs-example.json
 python tools/audio/take_check.py --self-test
 ```
 
-All listed commands passed on the development host before handover. CI runs
+All listed commands passed on the development host on 2026-12-11. CI runs
 the core self-tests (including rhyme lab and flow checker) on Windows, Ubuntu
 and macOS; the G2P/audio smoke tests run in `optional-tools`. Secret scanning
 runs in pre-commit, not CI.
@@ -240,10 +282,11 @@ runs in pre-commit, not CI.
   tempo, beat count and the difference from the written grid, and can transcribe
   a take. Beat tracking is an estimate and the transcript is a model output; the
   ear still decides.
-- **The second reader is advisory.** A fresh-context subagent gets the brief,
+- **The second reader is a DEEP tool.** A fresh-context subagent gets the brief,
   the text and the checker output and returns `SHIP / REVISE / REJECT` with line
-  numbers. It may not rewrite. Two model passes can share blind spots; two models
-  agreeing is not a native ear.
+  numbers. It may not rewrite. QUICK runs none; a normal verse, hook or
+  straightforward rewrite never spawns one. Two model passes can share blind
+  spots; two models agreeing is not a native ear.
 - **Lyrics policy: short quotes plus a private corpus.** Committed lyrics are
   original, user-owned, public domain or licensed. A reference may quote up to
   two bars of a third-party work for criticism with source and notice; those

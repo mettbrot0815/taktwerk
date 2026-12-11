@@ -9,6 +9,12 @@ Status key: `[x]` complete in the repository; `[~]` in progress;
 `[ ]` not started. A checked item means the change and its stated verification
 are actually recorded — not that the whole quality problem is solved.
 
+Milestone status: the implementation for this pass is merged on `main` as version
+5.11.7 (commit `9fbf0f8`, PR #6, 2026-12-11). The checklist therefore separates
+shipped code from evidence that still has to come from outside the repository:
+native German listener review, independent evaluation runs and
+rendered-performance checks.
+
 ## Baseline
 
 - [x] Re-read the current skill entry point, craft guide, rap guide, anti-slop
@@ -33,7 +39,13 @@ complete editorial candidates. Fourteen fixed craft-evaluation cases and a run
 ledger are authored. Native review, spoken performance and actual evaluation
 runs remain open.
 
-Implementation is consolidated in draft PR [#6](https://github.com/mettbrot0815/taktwerk/pull/6) on `integrate/5.11-unified`. The former parallel PRs #4 and #5 are closed. Four full-block replacement candidates are written but not certified; their annotations were re-audited and corrected. Continue with native review, spoken performance checks and repeated evaluation runs.
+Implementation is consolidated on `main`. PR [#6](https://github.com/mettbrot0815/taktwerk/pull/6)
+merged on 2026-12-11 as `9fbf0f8` (`Taktwerk 5.11.7: unified German rap quality
+and tooling`); the former parallel PRs #4 and #5 are closed and the draft-PR
+phase is over. The shipped state is the release line, not a preview branch. Four
+full-block replacement candidates are written but not certified; their
+annotations were re-audited and corrected. Continue with native review, spoken
+performance checks and repeated evaluation runs.
 
 - [x] Audit every bar in `references/rap-examples.md` for spoken German,
   meaning, rhyme, stress, register and mode fit; record findings in
@@ -127,15 +139,16 @@ the work.
 - [x] Update `README.md`, `HANDOVER.md` and `CHANGELOG.md` to match what
   actually shipped.
 - [x] Update version metadata to 5.11.7 after correcting the technical boom-bap stress/rhyme analysis and aligning W02.
-- [x] GitHub Actions on PR head `0ddd912f34a0da785635bc3ad419fdc77cb5d999`:
-  `checks (ubuntu-latest)`, `checks (macos-latest)` and
-  `checks (windows-latest)` completed successfully on 2026-12-11.
-  The Ubuntu log confirms all four annotated 8-bar examples pass with zero
-  warnings and the validator self-test passes. `optional-tools` is still
-  running at the latest check; do not mark the full matrix green until it ends.
-  This is CI evidence for that exact commit, not a local full-suite run or a
-  lyric-quality verdict.
-- [ ] Review the final diff for scope creep and unsupported claims.
+- [x] CI on the merged `main` commit
+  `9fbf0f82b26a88a80fe1a40886ff288bd95e9075`: `checks (windows-latest)`,
+  `checks (ubuntu-latest)`, `checks (macos-latest)` and `optional-tools` all
+  completed successfully on 2026-12-11. The Ubuntu log confirms all four
+  annotated 8-bar examples pass with zero warnings and the validator self-test
+  passes. This is CI evidence for the merged tree, not a local full-suite run or
+  a lyric-quality verdict.
+- [x] Review the merged diff for scope creep and unsupported claims: PR #6
+  carries the rap-quality references, the annotated-example validator, the
+  script updates and the matching documentation; no unrelated feature work.
 - [x] Protect the default branch with active ruleset `Protect main`: PR required,
   deletion and force-push blocked, and the three platform CI checks required.
   The ruleset targets `~DEFAULT_BRANCH`; no approval requirement is imposed.
