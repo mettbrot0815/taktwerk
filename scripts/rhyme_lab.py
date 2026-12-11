@@ -354,7 +354,7 @@ def self_test() -> int:
     compound = ipa_signature("Straßenbahnschaffner", fake)
     assert compound["stress"] == "secondary"
     assert compound["vowel"] == "a"
-    assert has_marked_stress([ipa_signature("Haus", fake)], fake)
+    assert has_marked_stress([ipa_signature("Miete", fake)], fake)
     assert not has_marked_stress([ipa_signature("unmarkiert", fake)], fake)
     assert not has_marked_stress([], fake)
     print("self-test ok")
