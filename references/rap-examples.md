@@ -1,126 +1,156 @@
-# Rap examples, annotated
+# Rap examples — complete replacement candidates
 
-Four original 8-bar passages, one per mode. These are **provisional diagnostic
-drafts**, not gold-standard demonstrations. They were checked mechanically with
-`check_song.py --verse-only`, but that only checks format and selected surface
-signals. It does not certify German naturalness, rhyme quality, punchlines or
-flow.
+Four original 8-bar passages, one per mode. These replace the earlier provisional
+diagnostic drafts after the line-level audit. They are complete editorial
+candidates, not gold standards: no native-speaker certification or spoken
+performance test is recorded. The annotations describe intended craft, not
+measured delivery.
 
-A bar-by-bar editorial audit found material problems in all four passages.
-Several earlier rhyme labels and quality claims were too confident and are
-withdrawn. See [rap-examples-audit.md](rap-examples-audit.md) for exact findings.
-Do not teach from the old annotations as if they were correct.
+The old findings remain in [rap-examples-audit.md](rap-examples-audit.md) as a
+record of what was wrong with the previous drafts. Do not treat those findings
+as descriptions of these replacement passages.
 
-No native German listener or spoken performance review is recorded for these
-examples. Their current status is: **editorial draft — native review pending**.
-The examples will be rewritten as complete blocks where syntax, meaning and
-rhyme are entangled; one-word patches to preserve a weak rhyme scheme are not
-the goal.
+## 1. Battle / punchline — „Laufzettel“
 
-## 1. Battle / punchline
+**Intent:** controlled battle voice; the opponent's paperwork metaphor becomes
+the final reversal. The rhyme is deliberately subordinate to the argument.
 
 ```text
-TITLE: Runde eins
-STYLE: German vocals, Deutschrap at 90 BPM, boom-bap drums, dusty sampled piano, warm upright bass, clear male rap vocal, dry punchy mix, 1990s
-EXCLUDE: trap, drill, autotune, sung chorus
+TITLE: Laufzettel
+STYLE: German vocals, dark 1990s underground Deutschrap at 90 BPM, hard boom-bap drums, dusty clipped snare, eerie minor-key sampled piano, cold upright bass, close dry male rap vocal, precise diction, technical flow
+EXCLUDE: glossy pop, melodic autotune, festival EDM
 
 [Verse 1]
-Runde eins, du liest vom Block, als wär der Block ein Amtsgericht
-Ich hab den Takt im Kopf, du hast den Takt im Kopf und kein Gesicht
-Dein Reim kommt auf die Sekunde, meine Pause kommt dazwischen
-Du füllst die Lücke mit Ad-libs, ich lass die Lücke sprechen
-Runde zwei, du willst die Menge, ich will nur den einen Blick
-Der sagt mir: gleich ist gleich, und du bist gleich nach mir dran, Klick
-Du hast den Text, ich hab den Abend, du hast den Plan, ich hab den Weg
-Und wenn der letzte Takt fällt, hast du nichts, was ohne mich noch steht
+Du kommst mit deinem Lebenslauf, ich komm mit dem Beleg
+Du zählst die Namen auf dem Blatt, ich frag, wer hinter ihnen steht
+Dein ganzer Auftritt klingt nach „damals“, doch du wohnst noch davon
+Ich brauch kein Foto an der Wand, ich brauch nur einen Ton
+Du nennst es Haltung, wenn du starrst, bis einer wegsieht
+Ich nenn es Angst, die sich verkleidet und im Türrahmen steht
+Du wolltest meinen Platz im Raum, jetzt hältst du meinen Laufzettel
+Der einzige, der dich hier rausbringt, ist der Hausmeister mit dem Schlüssel
 
 [End]
 ```
 
-**Editorial status: not approved as a battle-writing model.** The rhyme in
-bars 1–2 is audible, but bar 2 does not make its image clear. The "pause"
-contrast repeats itself in bars 3–4 without a strong battle consequence.
-"Blick / Klick" is a sound match, not proof of a punchline; the "gleich ist
-gleich" setup is unclear. Bar 8 is a generic closing claim. See the audit for
-the required block-level repair.
+**Craft notes:** The first two bars establish the contrast and the opponent's
+claim without a forced inversion. „Beleg / steht“ is a loose vowel/consonant
+echo, not an exact rhyme. „Ton / davon“ is a clearer end-rhyme pair. The last
+two bars turn the paperwork/position motif into a concrete exit image. The
+ending is a punchline candidate, not a proven crowd reaction.
 
-## 2. Storytelling
+## 2. Storytelling — „Rückgabe“
+
+**Intent:** a small decision told through objects and action; no explanatory
+moral at the end.
 
 ```text
-TITLE: Der Schlüssel
-STYLE: German vocals, Deutschrap at 88 BPM, boom-bap drums, warm upright bass, sparse piano, clear male rap vocal, dry mix, 1990s
-EXCLUDE: trap, drill, autotune, sung chorus
+TITLE: Rückgabe
+STYLE: German vocals, intimate 1990s underground boom-bap at 90 BPM, restrained dusty drums, muted piano sample, upright bass, close dry male rap vocal, clear consonants, unhurried storytelling
+EXCLUDE: trap hi-hats, glossy synths, sung pop chorus
 
 [Verse 1]
-Der Schlüssel liegt auf meiner Hand, der Anhänger aus Blech
-Die Haltestelle riecht nach Regen und nach kaltem Dreck
-Ich wollte nur den Schlüssel bringen, nichts sagen, nicht klingeln
-Doch im dritten Stock brennt Licht, und die Vorhänge singen
-Der Bus hält nicht, er fährt vorbei, als hätt er mich gesehen
-Ich bleib noch einen Takt stehen, dann dreh ich mich und geh
-Der Schlüssel bleibt in meiner Hand, der Anhänger aus Blech
-Morgen geht er in den Briefkasten, und dann ist es recht
+Im Hausflur steht der Kinderwagen, halb verdeckt vom Müll
+Der Name auf dem Klingelschild ist mit Filzstift überfüllt
+Ich trag den Schlüssel in der Faust, das Metall wird warm
+Im dritten Stock bleibt eine Tür heut einen Spalt zu lang
+Ich leg ihn auf die Fußmatte, daneben liegt ein Brief
+Die Schrift kenn ich von den Zetteln, die sie früher für mich schrieb
+Unten springt der Aufzug an, ich hör ihn kommen, geh
+Der Schlüssel bleibt vor ihrer Tür; ich nehm nur meinen Weg
 
 [End]
 ```
 
-**Editorial status: not approved as a storytelling model.** The key/stop
-premise is usable, but the sound pairs were previously over-labelled as
-near/perfect rhymes. "Vorhänge singen" and the bus that "saw" the narrator are
-unmotivated personifications, while "und dann ist es recht" is not natural in
-this context. Rebuild the couplets around the narrator's decision rather than
-protecting the existing line endings.
+**Craft notes:** The scene advances by physical actions: entering, noticing,
+placing, hearing, leaving. „Brief / schrieb“ is a clear end-rhyme; „geh / Weg“
+is an approximate rhyme in ordinary German pronunciation. The final couplet
+does not explain the relationship or declare the narrator healed. „Einen Spalt
+zu lang“ is intentionally ambiguous; a native read should decide whether it
+sounds evocative or merely imprecise.
 
-## 3. Trap / melodic
+## 3. Trap / melodic — „Nicht rangehen“
+
+**Intent:** sparse refrain-like repetition with one specific reason beneath the
+surface. The verse avoids generic night-drive filler.
 
 ```text
-TITLE: Display an
-STYLE: German vocals, melodic trap at 140 BPM half-time, rolling 808 bass, rapid hi-hats, dark synth bells, melodic rapped lead, ad-libs, wide sub-heavy mix
-EXCLUDE: boom-bap, live drums, rock, ballad
+TITLE: Nicht rangehen
+STYLE: German vocals, restrained melodic trap at 140 BPM half-time, rounded 808, sparse ticking hats, dark two-note synth, intimate close male vocal, clipped verse delivery, understated melodic hook
+EXCLUDE: boom-bap, rock guitars, festival build, excessive vocal runs
 
 [Verse 1]
-Handy auf dem Sitz, Display an
-Ich fahr nicht ran, ich fahr nicht ran
-Fenster runter, kalte Luft
-Ich atme ein, ich atme aus
-Die Stadt schläft, die Straße bleibt
-Kein Plan, kein Ziel, nur die Zeit
-Ich fahr geradeaus, bis der Morgen mich kriegt
-Und das Handy klingelt weiter, weil es dich nicht vergisst
+Dein Name steht noch auf dem Display, daneben drei verpasste
+Ich kenn den Satz, bevor du sprichst, und trotzdem wird mir blass
+Auf dem Küchentisch liegt ungeöffnet der Umschlag von der Bank
+Ich dreh das Handy mit dem Glas nach unten an den Rand
+Nicht rangehen, nicht rangehen
+Ich lass es klingeln, bis die Küche wieder still ist
+Nicht rangehen, nicht rangehen
+Morgen sag ich dir, warum heut kein Wort mehr möglich ist
 
 [End]
 ```
 
-**Editorial status: structure useful, wording not approved as a lyric model.**
-The repeated "Ich fahr nicht ran" can demonstrate a deliberate hook device.
-The remaining lines lean on generic night/road/breath imagery, and "bis der
-Morgen mich kriegt" is familiar phrasing. "Bleibt / Zeit" is not a strong end
-rhyme. Keep the sparse arrangement idea; rewrite the language around a
-particular reason for not answering.
+**Craft notes:** The repeated phrase is the structural anchor, not a claim of
+technical rhyme density. „verpasste“ is elliptical after „drei“ and may read
+as clipped contemporary speech; test it aloud and replace it if the missing
+noun feels like a writing trick. „Bank / Rand“ is an imperfect end-rhyme
+relationship. The final line delays the explanation but does not yet reveal
+whether that delay is justified by a larger song.
 
-## 4. Street / gangsta
+## 4. Street / social portrait — „Spätschicht“
+
+**Intent:** observe a working night without borrowing criminality, costume
+slang or a fake local identity.
 
 ```text
-TITLE: Kiez, halb sieben
-STYLE: German vocals, Deutschrap at 88 BPM, boom-bap drums, deep 808 sub bass, dark sampled piano loop, gritty male rap vocal, ad-libs, dry punchy mix
-EXCLUDE: trap, drill, autotune, sung chorus
+TITLE: Spätschicht
+STYLE: German vocals, grounded 1990s underground Deutschrap at 90 BPM, dry boom-bap drums, low sampled piano, warm bass, close male rap vocal, conversational diction, restrained intensity
+EXCLUDE: drill, luxury-rap clichés, glossy autotune, sung chorus
 
 [Verse 1]
-Kiez, halb sieben, der Späti macht auf, ich warte
-Der Schuldner kommt mit der Jacke seines Bruders, die alte
-Ich kenn die Jacke, ich kenn den Bruder, ich kenn die Nacht
-In der er sie trug, als er noch an der Ecke stand und nichts gesagt
-Er legt das Geld auf die Theke, zählt langsam, zählt klein
-Ich seh die Lücke in seiner Hand, wo der Ring mal war, und schweig
-Ich nehm das Geld, nicht den Ring, nicht die Jacke, nicht den Rest
-Ich geh raus, die Ringbahn fährt, und ich fahr nicht mit ihm fest
+Der Mann vom Kiosk zählt das Wechselgeld zum dritten Mal
+Die Frau vom Pflegedienst kauft Wasser, steht noch in Uniform am Regal
+Ein Schüler schläft im Bus, sein Rucksack kippt bei jeder Kurve
+Der Fahrer wartet kurz, bis er die Haltestelle findet
+Am Fenster klebt ein Zettel: „Suche Nachmieter, ab sofort“
+Daneben hängt ein Kinderbild, die Sonne viel zu groß
+Keiner sagt, was ihn hier hält, sie steigen einfach ein
+Die Stadt macht Überstunden, doch sie schreibt sie nirgends rein
 
 [End]
 ```
 
-**Editorial status: not approved as a street-rap model.** The local nouns do
-not establish an authentic voice. "die Jacke seines Bruders, die alte" has an
-unclear antecedent and sounds rhyme-driven; "zählt klein" and "ich fahr nicht
-mit ihm fest" are not idiomatic in the intended meanings. Several claimed near
-rhymes are unreliable. Rebuild the scene in natural speech and do not use
-criminality or local vocabulary as costume.
+**Craft notes:** The perspective is observational; the people are not props for
+a narrator's toughness. „Mal / Regal“ is a loose, stress-sensitive sound
+relationship, not an exact rhyme. „Kurve / findet“ does not rhyme and is not
+presented as if it did. The last couplet makes the social observation through
+an image and a turn of phrase; „schreibt sie nirgends rein“ risks sounding
+like a neat slogan, so it needs an unprompted listener read.
+
+## Adversarial pair — when the rhyme chooses the sentence
+
+**Weak line:** „Ich trag die Last durch jede Nacht, bis mich der Morgen kriegt.“
+
+**Why it fails:** „der Morgen kriegt“ is understandable but generic and
+syntactically arranged to land on a convenient rhyme. The line names a feeling
+instead of showing its cost.
+
+**Repair:** „Um sechs steht Milch auf meiner Liste; ich hab sie nicht gekauft.“
+
+The repair abandons the rhyme. It gives the narrator an ordinary, verifiable
+failure and leaves the listener room to infer the night behind it. It is not
+automatically a better bar in every song; it is a better fit when the scene
+needs evidence rather than a slogan.
+
+## Review status and required checks
+
+- Editorial rewrite: complete as a first replacement candidate set.
+- Native German listener review: pending.
+- Read-aloud / rap performance at stated BPM: pending.
+- Rhyme and stress labels: deliberately conservative; no phonetic tool or
+  performance recording is claimed here.
+- These passages are not certified examples and should not be used as evidence
+  that the skill consistently generates this quality. Run the fixed evaluation
+  suite repeatedly and record every sample, including failures.
