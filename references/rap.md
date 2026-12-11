@@ -341,9 +341,9 @@ spoken hook, say so in the header (`[Hook: spoken, full beat]`) and keep
 
 ## 10. Verse QA: five passes before a verse ships
 
-Do not treat a page-only sample as a gold standard. The four original passages in
-`rap-examples.md` are annotated teaching drafts; their structure is checked by
-a script, but idiom, rhyme and flow still need a native German listener and a
+Do not treat a page-only sample as a gold standard. The four replacement passages in
+`rap-examples.md` are editorial candidates; their structure is checked by a
+script, but idiom, rhyme and flow still need a native German listener and a
 performed read.
 
 For each line, run five passes:
