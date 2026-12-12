@@ -15,10 +15,10 @@ do not own it.
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
 - Version: 5.11.9, public beta
 - Git state: `main` contains version 5.11.9. Its code baseline is
-  `076ba9f` (PR #7, 2026-12-11); PR #8 subsequently synced release-readiness
-  documentation only, with no skill or script changes and no version bump.
-  All four GitHub Actions jobs passed on the 5.11.9 code baseline. Feature work
-  goes through a branch and a pull request.
+  `076ba9f` (PR #7, 2026-12-11); later documentation PRs changed no skill or
+  script content and needed no version bump. All four GitHub Actions jobs passed
+  on the 5.11.9 code baseline. Feature work goes through a branch and a pull
+  request.
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -172,10 +172,13 @@ line is 5.11.9. What remains open is evidence, not an unmerged feature branch:
 - **Native review.** No independent native German rapper has yet reviewed the
   four replacement 8-bar candidates or the technique examples aloud; they are
   editorial candidates, not gold standards (`QUALITY-TODO.md`, P0).
-- **Independent evaluation.** The 42 slots in `.github/eval/RESULTS.md` are
-  empty and no blind comparison has run; nothing records which model, prompt and
-  reviewer produced a sample (`QUALITY-TODO.md`, P1, and
-  `.github/eval/BLIND-TEST.md`).
+- **Independent evaluation.** A matched W01/W02 pilot ran on 2026-12-11: two
+  arms (Taktwerk vs a neutral rapper persona), three generations each, one pinned
+  model, two blind reads per sample. The samples, prompts, key and both judge
+  sheets are committed under `.github/eval/pilot/samples/2026-12-11/`; the
+  per-dimension counts and the limits of the instrument are in `RESULTS.md`. The
+  other twelve cases are unrun, and this is neither native review nor a
+  performance test.
 - **Performance.** No rendered take has been checked for pocket, delivery or bar
   adherence against the written labels; the Suno evidence below stays anecdotal
   and model-dependent (separate follow-up in `QUALITY-TODO.md`).
@@ -295,16 +298,31 @@ runs in pre-commit, not CI.
   bars are excluded from the CC BY grant in `THIRD-PARTY.md`. A private `study/`
   corpus holds full texts, is gitignored and is never distributed.
 
+- **Pilot before polish (2026-12-11).** A matched two-case pilot with blind model
+  reads was run before any further craft edits. It found no consistent advantage
+  and one concrete defect (rhyme spans over-claimed by the skill arm). The result
+  is published in full, including the samples that lost, because a benchmark that
+  only reports wins is decoration.
+- **No Suno credits spent on unlistened takes (2026-12-11).** The available
+  account is Free (`v6-mini`, 0 download credits). Generating a matched render
+  pair would consume credits for audio nobody can download or hear, which is not
+  evidence. Recorded as blocked instead of faked.
+- **No craft edit on a three-sample signal.** The rhyme over-claim finding is
+  recorded with a proposed single rule change and a re-run, not shipped as a fix.
+  One case, one model and two non-native judges are enough to name a defect and
+  not enough to rewrite the method.
+
 ## Open questions
 
 1. **Depth vs maintenance.** More genre cards help writers; each card is also a
    maintenance and accuracy liability. Add only genres that can be described in
    six concrete production terms.
-2. **Evaluation.** The blind protocol now lives in `.github/eval/BLIND-TEST.md`
-   and separates lyric quality from rendered delivery. Next: run it on at least
-   two briefs with independent native German rap listeners, including a matched
-   Free-plan arm when that is the available account tier. No superiority or
-   native-perfect claim is justified before those results exist.
+2. **Evaluation.** The blind protocol lives in `.github/eval/BLIND-TEST.md` and
+   the runner in `.github/eval/pilot/`. The W01/W02 pilot ran on 2026-12-11 and
+   came back even overall, with the neutral baseline ahead on rhyme accuracy.
+   Next: the rhyme-claim rule experiment in `QUALITY-TODO.md`, then the remaining
+   twelve cases, and independent native German listeners for the claim itself.
+   No superiority or native-perfect claim is justified before those exist.
 3. **Language expansion.** Spanish, French or Portuguese would widen the market,
    but each needs its own prosody, slop list and pronunciation notes. Only add
    one after a native speaker tests it.
@@ -317,9 +335,9 @@ step-by-step gate in `RELEASE.md`, and the matched comparison protocol in
 
 1. Keep the QUICK writing path lean; do not add evaluation overhead to ordinary
    writing.
-2. Run the pre-registered W01 storytelling and W02 technical boom-bap pilot
-   against a strong neutral prompt under matched model and account conditions.
-   Keep every sample and blind the reviewers.
+2. The W01/W02 pilot is done; do not repeat it unchanged. Run the rhyme-claim
+   rule experiment first (`QUALITY-TODO.md`), then extend to the remaining
+   registered cases. Keep every sample and blind the readers.
 3. Obtain independent native German review of the four teaching examples and
    the technical annotations. Until then they remain editorial candidates.
 4. Run matched Suno performance checks only when credits/access permit; record

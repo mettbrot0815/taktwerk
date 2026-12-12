@@ -14,8 +14,11 @@ Milestone status: the German-rap implementation baseline was merged in PR #6
 (PR #7, 2026-12-11). PR #8 later synced release-readiness documentation only;
 it changed no skill or script behaviour and required no version bump. The
 implementation and cross-platform CI are shipped. Quality evidence remains
-open: native German listener review, independent blind evaluation and
-rendered-performance checks.
+open: native German listener review, a completed evaluation suite and
+rendered-performance checks. The first matched pilot (W01/W02) ran on
+2026-12-11 and did **not** show a quality advantage over a neutral baseline; it
+did show a skill-arm tendency to over-claim rhyme spans. That finding is the
+next experiment, not a shipped fix.
 
 ## Baseline
 
@@ -183,12 +186,33 @@ jobs only; it does not fill the human-evaluation or performance evidence gaps.
 Later documentation-only commits do not change this code baseline.
 
 - [x] Align the release record with the 5.11.9 code baseline and version.
-- [ ] Complete the W01/W02 pilot as a matched, blinded Taktwerk-vs-baseline test.
-- [ ] Record all pilot generations and reviewer decisions; retain failures.
+- [x] Complete the W01/W02 pilot as a matched, blinded Taktwerk-vs-baseline test.
+  Twelve samples (six per case, three per arm), two blind reads per sample, one
+  pinned model. Recorded in `.github/eval/RESULTS.md`; raw samples, prompts and
+  both judge sheets in `.github/eval/pilot/samples/2026-12-11/`. One W02 slot
+  needed a second, longer timeout after four timeouts at 300 s; that is recorded
+  with the sample rather than hidden.
+- [x] Record all pilot generations and reviewer decisions; retain failures. No
+  sample was re-run for being weak; the only re-runs replaced calls that produced
+  no answer at all.
 - [ ] Obtain independent native German review of the teaching examples.
+  `.github/eval/NATIVE-REVIEW.md` is the prepared packet; no reviewer recruited.
 - [ ] Test at least one matched Suno render pair if credits and access permit.
+  Blocked: the available account is Free, `v6-mini` only, with **0 download
+  credits**, so a take could be generated but not downloaded or listened to.
+  Spending credits for an unlistened take was rejected as non-evidence.
 - [ ] Re-run the release checks on the final candidate and inspect the packaged
   install artifact.
+- [ ] Rhyme-claim rule experiment, evidence-backed and **not yet shipped**. The
+  2026-12-11 pilot found that all three skill-arm W02 samples over-claimed a
+  rhyme span (prefix echo labelled a rhyme, a three-syllable span whose third
+  syllable differs, a multi resting on a compound's secondary stress), while all
+  three baseline samples' claims held. Proposed single change: a claimed span
+  starts at the primary lexical stress; a match that begins at a secondary
+  stress or after a differing prefix is labelled as such and is not counted as
+  the required multi. Then re-run W02 with the same harness and compare the
+  over-claim rate. Do not ship the rule on this sample alone, and do not reword
+  an annotation to match a weak line.
 - [ ] Decide explicitly whether evidence supports a beta maintenance release,
   a broader public beta announcement, or continued beta status. Do not remove
   the beta label or claim general superiority without evidence.
