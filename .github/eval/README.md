@@ -124,3 +124,14 @@ classes when changing the rap method or its tools:
 A clean tool result is not proof of native pronunciation or a performed rhyme.
 Ask a native listener to read the pair and, for rendered tests, listen to more
 than one take under matched conditions.
+
+## Matched pilot harness
+
+`pilot/` holds the runner, the blind-pack builder and the judge brief for a
+Taktwerk-vs-neutral-baseline comparison on the registered W01/W02 prompts. It is
+maintainer tooling, not part of the skill and not a release gate. Start with
+`pilot/README.md`; results belong in `RESULTS.md`, never in this file.
+
+Two limits are built in and must be repeated wherever a score is quoted: the
+judge is a language model, not a native speaker, and a page read is not a
+performance test.

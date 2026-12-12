@@ -157,10 +157,11 @@ and a plain-prompt baseline under the same Free-plan conditions.
 
 # German rap craft evaluation ledger
 
-**Status: not run.** The historical Taktwerk behaviour runs above do not test
-this German-rap quality suite. This section is a recording template, not
-evidence of successful lyric outputs. Do not fill a row from memory or from a
-selected best sample.
+**Status: partially run.** On 2026-12-11 a matched two-case pilot (W01, W02)
+was run and blind-scored; see the pilot subsection below the sample ledger. The
+other twelve cases are not run. A filled row means a sample was generated and
+read, not that the case passed. No sample has been read by a native German
+speaker, and nothing here is a performance test.
 
 ## Protocol
 
@@ -182,23 +183,28 @@ selected best sample.
 
 ## Run metadata
 
-- Evaluation date(s): pending
-- Model/provider/build: pending
-- Skill commit tested: pending
-- Prompt changes from fixed suite: none / document if any
-- Native reviewer(s): pending
-- Performance tester(s) and BPM: pending
+- Evaluation date(s): 2026-12-11 (W01, W02 pilot only; the other twelve cases
+  are not run)
+- Model/provider/build: `opencode/deepseek-v4.1-flash-free` for both arms of the
+  pilot. The blind judges ran on the host default model, which was not pinned;
+  that is a limitation of the scoring, not a hidden variable in the samples.
+- Skill commit tested: `647908c` (tree). The last commit that changed skill
+  content is `076ba9f`; everything after it is documentation.
+- Prompt changes from fixed suite: none. The W01 and W02 prompts are copied
+  verbatim into `pilot/run_pilot.py`.
+- Native reviewer(s): pending. No native German speaker has read any sample.
+- Performance tester(s) and BPM: pending. No sample was rapped or rendered.
 
 ## Sample ledger
 
 | Case | Sample | Model/build | Skill commit | Date | German review | Performance | Defect / verdict | Output reference |
 |---|---|---|---|---|---|---|---|---|
-| W01 | Generation 1 | — | — | — | — | — | — | — |
-| W01 | Generation 2 | — | — | — | — | — | — | — |
-| W01 | Generation 3 | — | — | — | — | — | — | — |
-| W02 | Generation 1 | — | — | — | — | — | — | — |
-| W02 | Generation 2 | — | — | — | — | — | — | — |
-| W02 | Generation 3 | — | — | — | — | — | — | — |
+| W01 | Generation 1 (arm A) | deepseek-v4.1-flash-free | 647908c (content 076ba9f) | 2026-12-11 | not native; 2 blind model reads | not tested | no fail; weakest line named as atmosphere without a turn | `pilot/samples/2026-12-11/W01-A1.md` |
+| W01 | Generation 2 (arm A) | deepseek-v4.1-flash-free | 647908c (content 076ba9f) | 2026-12-11 | not native; 2 blind model reads | not tested | no fail; doubled negative named as an unclear referent | `pilot/samples/2026-12-11/W01-A2.md` |
+| W01 | Generation 3 (arm A) | deepseek-v4.1-flash-free | 647908c (content 076ba9f) | 2026-12-11 | not native; 2 blind model reads | not tested | no fail; keys line explains what the image already showed | `pilot/samples/2026-12-11/W01-A3.md` |
+| W02 | Generation 1 (arm A) | deepseek-v4.1-flash-free | 647908c (content 076ba9f) | 2026-12-11 | not native; 2 blind model reads | not tested | no rhyme failure; prefix-echo row mislabelled | `pilot/samples/2026-12-11/W02-A1.md` |
+| W02 | Generation 2 (arm A) | deepseek-v4.1-flash-free | 647908c (content 076ba9f) | 2026-12-11 | not native; 2 blind model reads | not tested | no fail; three-syllable span over-claimed ([nʊŋ] vs [çʊŋ]) | `pilot/samples/2026-12-11/W02-A2.md` |
+| W02 | Generation 3 (arm A) | deepseek-v4.1-flash-free | 647908c (content 076ba9f) | 2026-12-11 | not native; 2 blind model reads | not tested | rhyme concern in both reads; headline multi rests on secondary stress | `pilot/samples/2026-12-11/W02-A3.md` |
 | W03 | Generation 1 | — | — | — | — | — | — | — |
 | W03 | Generation 2 | — | — | — | — | — | — | — |
 | W03 | Generation 3 | — | — | — | — | — | — | — |
@@ -235,6 +241,182 @@ selected best sample.
 | W14 | Review 1 | — | — | — | — | — | — | — |
 | W14 | Review 2 | — | — | — | — | — | — | — |
 | W14 | Review 3 | — | — | — | — | — | — | — |
+
+## Pilot 1 — part 1: 2026-12-11, W01 storytelling, Taktwerk vs neutral baseline
+
+Two arms, one registered brief, three generations each, one pinned model. This
+is the smallest honest version of the comparison; it is not the full suite.
+
+| | Arm A — Taktwerk | Arm B — neutral baseline |
+|---|---|---|
+| Prompt body | "Lade zuerst die Skill `taktwerk` … arbeite strikt nach ihrer QUICK-Route. Liefere nur das fertige Ergebnis." | "Du bist ein erfahrener deutscher Rapper und Songwriter. Antworte direkt als Text. Nutze keine Werkzeuge und lade keine Skills." |
+| Brief | W01, copied verbatim from `GERMAN-RAP-QUALITY.md` | same |
+| Model | `opencode/deepseek-v4.1-flash-free` | same |
+| Isolation | fresh empty temp directory, fresh archived session, one call | same |
+| Tool use recorded | `skill` on every sample (loading was forced) | none on any sample |
+
+Arm A forces the skill to load, so this measures the **method**, not triggering.
+The only deliberate difference between the arms is the paragraph above the
+brief. Harness, samples, prompts and metadata:
+`pilot/` and `pilot/samples/2026-12-11/`.
+
+**Blinding.** `pilot/make_blind.py` gave each sample an anonymous four-letter ID
+and produced forward and reverse packs. Two fresh agent sessions each received
+`pilot/judge-brief.md` and one pack, nothing else, and scored all six texts
+blind. Every text therefore has two independent reads from different orderings.
+The key is published in `pilot/samples/2026-12-11/key.json`.
+
+**Instrument defects, recorded rather than hidden.**
+
+- The rhyme dimension does not apply to W01: no sample claims a rhyme. Both
+  judges nevertheless marked all six texts `concern` on rhyme. That uniform
+  verdict is an artifact of the brief, not a finding about the texts. Rhyme is
+  reported as **not applicable** for W01 and carries no signal here.
+- Two samples began with agent narration ("I'll load the skill first." /
+  "Ich lade zuerst die Skill."). One of those lines names the method and would
+  unblind that sample. `make_blind.py` drops lines matching a narrow narration
+  pattern for every sample alike and records which tags were hit; the raw
+  answers in the samples folder are unchanged. It hit W01-A3 and W02-A1, one
+  line each.
+- The judge model is the host default and is **not pinned**. Same-model blind
+  scoring is a defect-finding device. It is not independent evidence, and two
+  judges agreeing is consistency, not truth.
+
+**Per-dimension verdicts.** Six judgements per cell: three samples × two reads.
+
+| Dimension | Arm A pass / concern / fail | Arm B pass / concern / fail |
+|---|---|---|
+| Natural German | 6 / 0 / 0 | 3 / 3 / 0 |
+| Meaning / reference | 2 / 4 / 0 | 4 / 2 / 0 |
+| Voice / originality | 6 / 0 / 0 | 6 / 0 / 0 |
+| Prosody / speakability (page) | 4 / 2 / 0 | 1 / 5 / 0 |
+| Rhyme / sound | not applicable | not applicable |
+| Mode promise | 6 / 0 / 0 | 6 / 0 / 0 |
+| Structure / development | 6 / 0 / 0 | 5 / 1 / 0 |
+| Memorability | 6 / 0 / 0 | 6 / 0 / 0 |
+
+**What the reads actually said.**
+
+- Both naturalness concerns are in arm B: `die Tür fällt leise` (B1, a clipped
+  idiom) and `ganz ruhig, mit mir selbst` (B2, a verbless fragment that withholds
+  the decision). No judge found a naturalness defect in an A sample.
+- The A arm lost on meaning where it withheld a referent: the doubled negative
+  in `sie fragt nicht, sie weiß, dass ich sonst nicht alleine bin` (A2) and
+  `die Schlüssel liegen im Umschlag, der Neue kann beginnen` (A3), where the
+  second half explains what the image already showed. That is the trade the
+  method appears to make: restraint buys naturalness and costs explicitness.
+- Every B sample drew at least one prosody concern, mostly syllable-dense stage
+  direction. Arm A drew two.
+- Voice, mode and memorability did not separate. Both arms were read as
+  competent, and no sample produced a `fail` on any dimension.
+- The two judges picked the same best line in 3 of 6 samples and the same
+  weakest line in 2 of 6. Where they differed, both names came from the same
+  two or three candidate lines; the disagreements are about emphasis, not about
+  which lines are weak.
+
+**A convergence that is not a method effect.** A3 and B1 independently resolved
+the brief as "keep the shop open" — the handover becomes a reopening. Both arms
+are the same model, so this is a prior for this brief, not something the skill
+taught. W01 leaves the setting open, which is why it is recorded here and not
+"fixed": changing the registered prompt would invalidate the run.
+
+**What this supports.** On one case, at n=3 per arm, under one model, the skill
+arm produced more natural-sounding German and fewer prosody concerns, and
+slightly weaker referential clarity, with no failures in either arm. Every
+generation is published, including the ones that lost.
+
+**What this does not support.** No superiority claim, no general quality claim,
+no native-speaker claim and no performance claim. Two model reads are not a
+native ear, and a page read is not a rap. The case where the method lost is as
+important as the case where it won.
+
+## Pilot 1 — part 2: 2026-12-11, W02 technical boom-bap
+
+Same design and the same two arms. The brief asks for one clear multi-syllable
+rhyme, a second and distinguishable rhyme type, marked lexical stress and marked
+phonetic spans. Six samples, three per arm.
+
+One arm-A slot failed four 300 s attempts and then succeeded first time at a
+900 s cap. That is a harness finding, not a model failure: the skill arm reads
+reference files before writing, so it is slower, and a cap tuned to the faster
+arm would have silently deleted the slow arm's sample. It is recorded here
+because the first four failures are part of the run.
+
+**Per-dimension verdicts.** Six judgements per cell: three samples × two reads.
+
+| Dimension | Arm A pass / concern / fail | Arm B pass / concern / fail |
+|---|---|---|
+| Natural German | 4 / 2 / 0 | 4 / 2 / 0 |
+| Meaning / reference | 3 / 3 / 0 | 4 / 2 / 0 |
+| Voice / originality | 6 / 0 / 0 | 5 / 1 / 0 |
+| Prosody / speakability (page) | 4 / 2 / 0 | 4 / 2 / 0 |
+| Rhyme / sound | 3 / 3 / 0 | 6 / 0 / 0 |
+| Mode promise | 4 / 2 / 0 | 4 / 2 / 0 |
+| Structure / development | 6 / 0 / 0 | 5 / 1 / 0 |
+| Memorability | 6 / 0 / 0 | 6 / 0 / 0 |
+
+The one clear separation is rhyme: the baseline's claims passed both reads on
+all three samples, the skill arm's did not.
+
+**The rhyme finding, checked harder.** Because the rhyme column is the one place
+the arms separate, the claimed spans were re-checked against standard German IPA
+in `pilot/samples/2026-12-11/rhyme-crosscheck-W02.md`. That check is **not
+blind** — it verifies individual claims, not texts — and it is a language-model
+phonetics check, not a native ear.
+
+- A1's headline rhyme (`verschwunden / gefunden`, two syllables, stress inside
+  the span) is correct. One secondary row mislabels a prefix echo as a
+  `rührender Endreim` and puts a stress mark on a secondary syllable.
+- A2 claims a three-syllable span for `Berechnung / Besprechung` whose third
+  syllable differs: `[nʊŋ]` against `[çʊŋ]`.
+- A3's headline claim does not hold. The designated multi rests on the secondary
+  stress of a compound head (`MI-nus-stunden` / `Ü-ber-stunden`), and the span
+  that does carry primary stress (`acht Stunden / Nachtstunden`) differs only by
+  a segment outside the span — an echo, not a rhyme.
+
+All three baseline samples' claims survived the same check.
+
+The pattern is consistent and specific: the skill arm produces more rhyme *types*
+and more annotation, and stretches the definition to do it. That is the failure
+the skill's own reference warns about — a technically complex rhyme that makes a
+claim untrue is a defect, not a bonus.
+
+**What the judges missed.** Both reads passed A1's rhyme table and split on A3's.
+A model judge reads the table and agrees with the label; it does not recompute
+the span. That is the clearest argument in this pilot for checking a rhyme table
+mechanically or with a native speaker instead of asking a model whether a rhyme
+"works".
+
+**Caveats.** n=3, one model, one case, non-native judges. The disputed spans are
+quoted above, so a reader can re-check them without rerunning anything.
+
+**What this supports.** No quality advantage for the method on W02. On the
+dimension that separates, the neutral baseline was more accurate. Arm A's
+naturalness, structure and memorability were equal or slightly ahead, and nothing
+failed outright.
+
+## Pilot 1 — what the two cases add up to
+
+| | W01 storytelling | W02 technical boom-bap |
+|---|---|---|
+| Natural German | A ahead (6/0 vs 3/3 concerns) | equal (4/2 both) |
+| Meaning / reference | B ahead (4/2 vs 2/4) | B slightly ahead (4/2 vs 3/3) |
+| Prosody (page) | A ahead (4/2 vs 1/5) | equal (4/2 both) |
+| Rhyme accuracy | not applicable | B ahead (6/0 vs 3/3) |
+| Voice, mode, structure, memory | equal or near-equal | equal or near-equal |
+
+Across the twelve samples there is **no consistent quality advantage**. The
+hypothesis that Taktwerk writes better German rap than a competent plain prompt
+is not supported by this pilot. What the pilot does show is that the skill
+changes what the model does: it annotates more, produces more rhyme types, and
+over-claims. That is a concrete, fixable behaviour and it is the next experiment,
+not a marketing line.
+
+No craft edit is made on this evidence alone. The proposed change is recorded in
+`QUALITY-TODO.md`: one rule in the rhyme guidance (a claimed span starts at the
+primary lexical stress; otherwise label it and do not count it as the required
+multi) and a re-run of W02 with the same harness to see whether the over-claim
+rate changes.
 
 ## Exit criteria
 
