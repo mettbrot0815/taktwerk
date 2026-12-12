@@ -13,6 +13,15 @@ Documentation only; no skill, craft or checker behaviour change.
   `.github/eval/RESULTS.md`). The hook was already configured; the tree was not
   clean against it.
 - Links `RELEASE.md` from `README.md`, `HANDOVER.md` and `AGENTS.md`.
+- Adds `.github/eval/pilot/`: a matched Taktwerk-vs-neutral-baseline runner, a
+  blind-pack builder and the judge brief, plus the 2026-12-11 W01/W02 samples,
+  prompts, key and both blind reads. Eval tooling and evidence only; no skill,
+  craft or checker behaviour change.
+- Adds `.github/eval/NATIVE-REVIEW.md`, the prepared native-review packet, so a
+  later result can name a reviewer, a date and a verdict instead of an
+  assumption. No reviewer has been recruited and no verdict is recorded.
+- Adds `RELEASE-READINESS.md`, the filled-in readiness report for 5.11.9, and
+  lists it in `LICENSE`.
 
 ## 5.11.9 - 2026-12-11
 
