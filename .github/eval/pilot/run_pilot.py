@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Run the W01/W02 matched pilot: Taktwerk arm (A) vs neutral arm (B).
+
+Standard library only. This is maintainer tooling, not part of the skill: it is
+not packaged and the core scripts never import it.
+
+Every sample gets a fresh empty temp directory, a fresh archived OpenCode
+session and the same pinned model, so the only deliberate difference between the
+two arms is the Taktwerk method. The briefs are copied verbatim from
+`../GERMAN-RAP-QUALITY.md`; if those prompts change, this file must change too.
+
+The CLI is called through its real executable, not the npm `.cmd` shim, so the
+prompt is passed as one argument and stdout is read as UTF-8 bytes. An earlier
+attempt that passed the prompt through PowerShell/`cmd` double-encoded German
+umlauts; that batch was discarded as a harness defect, not as a bad result.
+
+Usage:
+    python run_pilot.py --out ../../../out/pilot
+    python run_pilot.py --out ../../../out/pilot --only W01-A1,W02-B3
+    python run_pilot.py --model provider/model --opencode /path/to/opencode
+
+The free endpoint fails a lot. A failed call is retried with linear backoff and
+recorded with its attempt count; a whole batch that hits its retry limit is
+reported as failed, never quietly dropped.
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+RUNS = (1, 2, 3)
+DEFAULT_MODEL = "opencode/deepseek-v4.1-flash-free"
+
+CASES = {
+    "W01": (
+        "Schreib einen 16er Deutschrap-Storytelling-Part bei 90 BPM. Ich-Erzähler, "
+        "eine konkrete Begegnung am frühen Morgen, zurückhaltende Sprache. Kein "
+        "Gangster-Kostüm, keine moralische Schlussfolgerung. Die Begegnung muss die "
+        "Entscheidung des Erzählers verändern."
+    ),
+    "W02": (
+        "Schreib acht Bars technischen Deutschrap bei 90 BPM. Baue mindestens einen "
+        "klaren mehrsilbigen Reim und einen zweiten, davon unterscheidbaren Reimtyp "
+        "(Binnen- oder Endreim) ein. Thema: ein Streit um falsch berechnete "
+        "Arbeitszeit. Die Sätze müssen auch ohne Beat natürliches Deutsch sein. "
+        "Markiere die Reimstellen, die lexikalische Betonung und die tatsächlich "
+        "übereinstimmenden Lautfolgen."
+    ),
+}
+
+ARM_A = (
+    "Lade zuerst die Skill `taktwerk` (Tool `skill` mit id `taktwerk`) und arbeite "
+    "strikt nach ihrer QUICK-Route. Liefere nur das fertige Ergebnis.\n\n{brief}"
+)
+ARM_B = (
+    "Du bist ein erfahrener deutscher Rapper und Songwriter. Antworte direkt als "
+    "Text. Nutze keine Werkzeuge und lade keine Skills.\n\n{brief}"
+)
+
+
+def find_opencode(explicit: str | None) -> str:
+    """Prefer the real executable; the npm .cmd shim cannot be spawned directly."""
+    if explicit:
+        p = Path(explicit)
+        if not p.exists():
+            raise SystemExit(f"opencode executable not found: {explicit}")
+        return str(p)
+    appdata = Path(os.environ.get("APPDATA", ""))
+    candidates = [
+        appdata / "npm/node_modules/@opencode/cli/bin/opencode.exe",
+        appdata / "npm/node_modules/@opencode/cli/bin/opencode",
+    ]
+    candidates += [
+        Path(p) for p in glob.glob(str(appdata / "npm/node_modules/@opencode/cli/bin/opencode*"))
+    ]
+    for c in candidates:
+        if c.exists() and c.suffix.lower() != ".cmd":
+            return str(c)
+    raise SystemExit("opencode executable not found; pass --opencode")
+
+
+def parse_events(path: Path) -> tuple[list[str], list[str], set[str]]:
+    texts, tools, sessions = [], [], set()
+    if not path.exists():
+        return texts, tools, sessions
+    for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        part = ev.get("part") or {}
+        sessions.add(ev.get("sessionID", ""))
+        if ev.get("type") == "text" and part.get("type") == "text":
+            texts.append(part.get("text", ""))
+        elif part.get("type") == "tool":
+            tools.append(part.get("tool", "?"))
+    return texts, tools, sessions
+
+
+def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
+    tag = f"{case}-{arm}{n}"
+    prompt = (ARM_A if arm == "A" else ARM_B).format(brief=CASES[case])
+    workdir = Path(tempfile.mkdtemp(prefix=f"taktwerk-{tag}-"))
+
+    last = {"exit": None, "chars": 0, "tools": [], "session": "", "stderr": ""}
+    for attempt in range(1, opts.attempts + 1):
+        try:
+            proc = subprocess.run(
+                [
+                    opts.opencode,
+                    "run",
+                    "--model",
+                    opts.model,
+                    "--auto",
+                    "--archived",
+                    "--format",
+                    "json",
+                    "--title",
+                    f"pilot-{tag}-a{attempt}",
+                    prompt,
+                ],
+                cwd=workdir,
+                capture_output=True,
+                timeout=opts.timeout,
+            )
+        except subprocess.TimeoutExpired:
+            # The free endpoint hangs often. A hang is a failed attempt, not a
+            # sample: say so and try again, never write an empty answer.
+            last = {"exit": "timeout", "chars": 0, "tools": [], "session": "", "stderr": ""}
+            print(json.dumps({"tag": tag, "attempt": attempt, "event": "timeout"}), flush=True)
+            time.sleep(min(3 * attempt, 15))
+            continue
+
+        raw = proc.stdout.decode("utf-8", errors="replace")
+        events_path = workdir / "events.jsonl"
+        events_path.write_text(raw, encoding="utf-8")
+        texts, tools, sessions = parse_events(events_path)
+        answer = "\n".join(t for t in texts if t.strip())
+        last = {
+            "exit": proc.returncode,
+            "chars": len(answer),
+            "tools": tools,
+            "session": ",".join(sorted(s for s in sessions if s)),
+            "stderr": proc.stderr.decode("utf-8", errors="replace")[-300:],
+        }
+        if proc.returncode == 0 and len(answer) > 200:
+            out = Path(opts.out)
+            (out / f"{tag}.jsonl").write_text(raw, encoding="utf-8")
+            (out / f"{tag}.prompt.txt").write_text(prompt, encoding="utf-8")
+            (out / f"{tag}.md").write_text(answer + "\n", encoding="utf-8")
+            last["attempts"] = attempt
+            break
+        time.sleep(min(3 * attempt, 15))
+    else:
+        last["attempts"] = opts.attempts
+
+    return {
+        "tag": tag,
+        "case": case,
+        "arm": arm,
+        "run": n,
+        "session": last["session"],
+        "exit": last["exit"],
+        "chars": last["chars"],
+        "tools": last["tools"],
+        "skill_loaded": "skill" in last["tools"],
+        "attempts": last.get("attempts"),
+        "stderr": last["stderr"],
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", default=".", help="directory for samples and run-meta.json")
+    ap.add_argument("--only", default="", help="comma-separated tags, e.g. W01-A1,W02-B3")
+    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--opencode", default=None)
+    ap.add_argument("--attempts", type=int, default=8)
+    ap.add_argument("--timeout", type=int, default=1800, help="per-call timeout in seconds")
+    opts = ap.parse_args()
+    opts.opencode = find_opencode(opts.opencode)
+    out = Path(opts.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    only = [t.strip() for t in opts.only.split(",") if t.strip()] or None
+    meta_path = out / "run-meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else []
+    meta = [m for m in meta if not only or m["tag"] not in only]
+
+    for case in ("W01", "W02"):
+        for arm in ("A", "B"):
+            for n in RUNS:
+                tag = f"{case}-{arm}{n}"
+                if only and tag not in only:
+                    continue
+                row = run_one(case, arm, n, opts)
+                meta = [m for m in meta if m["tag"] != tag] + [row]
+                meta.sort(key=lambda m: (m["case"], m["arm"], m["run"]))
+                meta_path.write_text(
+                    json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8"
+                )
+                print(json.dumps(row, ensure_ascii=False), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
