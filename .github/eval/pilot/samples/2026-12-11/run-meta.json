@@ -1,0 +1,169 @@
+[
+ {
+  "tag": "W01-A1",
+  "case": "W01",
+  "arm": "A",
+  "run": 1,
+  "session": "ses_d9c91e740ffebhT7go5v50Blsv",
+  "exit": 0,
+  "chars": 827,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "skill_loaded": true,
+  "stderr": ""
+ },
+ {
+  "tag": "W01-A2",
+  "case": "W01",
+  "arm": "A",
+  "run": 2,
+  "session": "ses_d9c8e976dffebvgk3fAOxjGEUj",
+  "exit": 0,
+  "chars": 882,
+  "tools": [
+   "skill"
+  ],
+  "skill_loaded": true,
+  "stderr": ""
+ },
+ {
+  "tag": "W01-A3",
+  "case": "W01",
+  "arm": "A",
+  "run": 3,
+  "session": "ses_d9b607510ffevqtZ04k2JnAJtq",
+  "exit": 0,
+  "chars": 845,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "skill_loaded": true,
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W01-B1",
+  "case": "W01",
+  "arm": "B",
+  "run": 1,
+  "session": "ses_d9b639c3bffeUn4KVH7md5koWE",
+  "exit": 0,
+  "chars": 1172,
+  "tools": [],
+  "skill_loaded": false,
+  "stderr": ""
+ },
+ {
+  "tag": "W01-B2",
+  "case": "W01",
+  "arm": "B",
+  "run": 2,
+  "session": "ses_d9b596f19ffePsL4s8NDEwOPQ7",
+  "exit": 0,
+  "chars": 1000,
+  "tools": [],
+  "skill_loaded": false,
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W01-B3",
+  "case": "W01",
+  "arm": "B",
+  "run": 3,
+  "session": "ses_d9b58d828ffe1cnW1F7LXC9fpb",
+  "exit": 0,
+  "chars": 1044,
+  "tools": [],
+  "skill_loaded": false,
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-A1",
+  "case": "W02",
+  "arm": "A",
+  "run": 1,
+  "session": "ses_d9b5848e3ffe0kHw5fEkS2L130",
+  "exit": 0,
+  "chars": 2214,
+  "tools": [
+   "skill"
+  ],
+  "skill_loaded": true,
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-A2",
+  "case": "W02",
+  "arm": "A",
+  "run": 2,
+  "session": "ses_d9b4e2e63ffe6MGlEOjqTGATfC",
+  "exit": 0,
+  "chars": 2174,
+  "tools": [
+   "skill"
+  ],
+  "skill_loaded": true,
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-A3",
+  "case": "W02",
+  "arm": "A",
+  "run": 3,
+  "session": "ses_d9b367170fferr3fndAiXZmn3a",
+  "exit": 0,
+  "chars": 2421,
+  "tools": [
+   "skill"
+  ],
+  "skill_loaded": true,
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-B1",
+  "case": "W02",
+  "arm": "B",
+  "run": 1,
+  "session": "ses_d9b4e2dfaffev42oBTpSGREHB8",
+  "exit": 0,
+  "chars": 2623,
+  "tools": [],
+  "skill_loaded": false,
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-B2",
+  "case": "W02",
+  "arm": "B",
+  "run": 2,
+  "session": "ses_d9b44b706ffehuazWGIwzeS6VL",
+  "exit": 0,
+  "chars": 2622,
+  "tools": [],
+  "skill_loaded": false,
+  "attempts": 2,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-B3",
+  "case": "W02",
+  "arm": "B",
+  "run": 3,
+  "session": "ses_d9b4e2ccfffeBvUV315a186s1m",
+  "exit": 0,
+  "chars": 2511,
+  "tools": [],
+  "skill_loaded": false,
+  "attempts": 1,
+  "stderr": ""
+ }
+]
