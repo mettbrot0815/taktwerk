@@ -289,7 +289,7 @@ The key is published in `pilot/samples/2026-12-11/key.json`.
 | Natural German | 6 / 0 / 0 | 3 / 3 / 0 |
 | Meaning / reference | 2 / 4 / 0 | 4 / 2 / 0 |
 | Voice / originality | 6 / 0 / 0 | 6 / 0 / 0 |
-| Prosody / speakability (page) | 4 / 2 / 0 | 1 / 5 / 0 |
+| Prosody / speakability (page) | 4 / 2 / 0 | 2 / 4 / 0 |
 | Rhyme / sound | not applicable | not applicable |
 | Mode promise | 6 / 0 / 0 | 6 / 0 / 0 |
 | Structure / development | 6 / 0 / 0 | 5 / 1 / 0 |
@@ -401,7 +401,7 @@ failed outright.
 |---|---|---|
 | Natural German | A ahead (6/0 vs 3/3 concerns) | equal (4/2 both) |
 | Meaning / reference | B ahead (4/2 vs 2/4) | B slightly ahead (4/2 vs 3/3) |
-| Prosody (page) | A ahead (4/2 vs 1/5) | equal (4/2 both) |
+| Prosody (page) | A ahead (4/2 vs 2/4) | equal (4/2 both) |
 | Rhyme accuracy | not applicable | B ahead (6/0 vs 3/3) |
 | Voice, mode, structure, memory | equal or near-equal | equal or near-equal |
 
