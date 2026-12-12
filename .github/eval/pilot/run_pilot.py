@@ -157,7 +157,7 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
         if proc.returncode == 0 and len(answer) > 200:
             out = Path(opts.out)
             (out / f"{tag}.jsonl").write_text(raw, encoding="utf-8")
-            (out / f"{tag}.prompt.txt").write_text(prompt, encoding="utf-8")
+            (out / f"{tag}.prompt.txt").write_text(prompt + "\n", encoding="utf-8")
             (out / f"{tag}.md").write_text(answer + "\n", encoding="utf-8")
             last["attempts"] = attempt
             break
