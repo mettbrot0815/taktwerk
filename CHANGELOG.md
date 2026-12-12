@@ -22,6 +22,8 @@ Documentation only; no skill, craft or checker behaviour change.
   assumption. No reviewer has been recruited and no verdict is recorded.
 - Adds `RELEASE-READINESS.md`, the filled-in readiness report for 5.11.9, and
   lists it in `LICENSE`.
+- Ends the pilot tool's sample, prompt and key files with a newline, so
+  `pre-commit run --all-files` is clean on a Windows checkout too.
 
 ## 5.11.9 - 2026-12-11
 

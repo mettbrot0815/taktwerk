@@ -76,7 +76,9 @@ def main() -> None:
         rng.shuffle(items)
         packs[case] = items
 
-    (out / "key.json").write_text(json.dumps(key, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "key.json").write_text(
+        json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
 
     for case, items in packs.items():
         for order in ("forward", "reverse"):
