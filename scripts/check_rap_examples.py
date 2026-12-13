@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the four original 8-bar passages embedded in rap-examples.md.
+"""Validate the four original 8-bar passages in the evaluation fixture.
 
 Usage:
   python scripts/check_rap_examples.py [path/to/rap-examples.md]
@@ -9,6 +9,9 @@ Each fenced [Verse] passage must be a complete TITLE / STYLE / EXCLUDE package
 with one eight-line verse and an [End] section. Lyrics are checked with
 check_song.py in verse-only rap mode. Warnings are editorial prompts; they do
 not certify rhyme or native idiom. Stdlib only; Python 3.12+.
+
+The fixture lives in `.github/eval/fixtures/` and is not shipped with the skill:
+the skill teaches the method, the repository keeps example passages for testing.
 """
 
 import re
@@ -147,8 +150,20 @@ def main(argv: list[str]) -> int:
     path = (
         Path(argv[0])
         if argv
-        else (Path(__file__).resolve().parent.parent / "references" / "rap-examples.md")
+        else (
+            Path(__file__).resolve().parent.parent
+            / ".github"
+            / "eval"
+            / "fixtures"
+            / "rap-examples.md"
+        )
     )
+    if not path.exists():
+        print(
+            f"{path}: not found - evaluation fixture, not shipped with the skill",
+            file=sys.stderr,
+        )
+        return 2
     content, note = check_song.read_text(path)
     if content is None:
         print(f"{path}: ERROR {note}", file=sys.stderr)

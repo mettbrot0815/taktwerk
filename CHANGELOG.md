@@ -1,5 +1,26 @@
 # Changelog
 
+## 5.21.0 - 2026-12-13
+
+The skill ships the method, not uncertified example lyrics.
+
+- `references/rap-examples.md` and `references/rap-technique-examples.md` move to
+  `.github/eval/fixtures/`. They stay in the repository as evaluation material
+  and are no longer packaged or presented as teaching models.
+- Reason: they are not native-certified, the certification is blocked, and an
+  uncertified passage anchors whatever it contains. The method - checks, gates,
+  diagnostics, anti-slop - is the defensible part; sample lyrics are the
+  commodity part.
+- `references/rap.md` keeps the technique and drops the pointers to the moved
+  files; `SKILL.md`'s file map says where the fixtures live and that they are not
+  models.
+- `scripts/check_rap_examples.py` reads the fixture path and fails with a clear
+  message in an installed copy, where the fixture does not exist.
+- `QUALITY-TODO.md`: native review now gates shipping an example again, not the
+  next release.
+- Reversal test, if the examples are ever wanted back: 8 prompts with and without
+  them, blind, three readers; reinstate only if the example-free version loses.
+
 ## 5.20.1 - 2026-12-13
 
 Keeps a long track under the field ceiling instead of at it.

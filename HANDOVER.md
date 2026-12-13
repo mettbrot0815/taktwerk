@@ -13,9 +13,9 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.20.1, public beta
-- Git state: `main` contains version 5.20.0 (PR #30, 2026-12-13); 5.20.1 moves the
-  long-track target to ~4,500 for headroom under the 5,000 ceiling. The 5.11.9
+- Version: 5.21.0, public beta
+- Git state: `main` contains version 5.20.1 (PR #31, 2026-12-13); 5.21.0 moves the
+  example passages to `.github/eval/fixtures/` and stops shipping them. The 5.11.9
   code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closed the mechanical
   Phase 0 audit findings; 5.13–5.17 added the update check, the one-time ranking
   form and the rating battery. The CI run for each change is recorded on its PR.
@@ -74,10 +74,9 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   high-skill axis table, the German rap costumes, regional markers and a five-era
   listening shelf with no canon. Claims are labelled established / convention /
   judgement.
-- `references/rap-examples.md`: four complete replacement 8-bar editorial candidates (battle, storytelling, trap/melodic and street/social portrait). Their rhyme annotations were re-audited; they are not native-speaker certified or performance-tested.
 - `references/rap-examples-audit.md`: line-level findings for the superseded teaching passages; historical diagnosis only.
 - `references/rap-fixture-audit.md`: editorial audit of the `Kaliber` and `Zeugenzeile` repository fixtures; neither is a gold standard.
-- `references/rap-technique-examples.md`: annotated positive technique candidates, including a technical 90-BPM boom-bap passage; sound labels are conservative and performance remains unverified.
+- `.github/eval/fixtures/`: positive candidate passages and technique demonstrations. Evaluation material, not shipped, not teaching models.
 - `references/german-rap-quality.md`: German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath questions, mode-relative quality questions and performance-status labels.
 - `QUALITY-TODO.md`: active quality-audit roadmap and remaining evidence gaps.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
@@ -121,9 +120,10 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 - `scripts/pronunciation_sheet.py`: hard words for a take (sch/tsch, clusters,
   umlauts, English-looking words, abbreviations, numbers); checklist, not a
   prediction.
-- `scripts/check_rap_examples.py`: extracts each fenced original verse from
-  `references/rap-examples.md` and validates its package/section structure with
-  `check_song.py --verse-only`; warnings remain editorial prompts, not failures.
+- `scripts/check_rap_examples.py`: extracts each fenced verse from the evaluation
+  fixture `.github/eval/fixtures/rap-examples.md` and validates its
+  package/section structure with `check_song.py --verse-only`; warnings remain
+  editorial prompts, not failures. The fixture is maintainer-only and not shipped.
 - `scripts/check_jobs.py`: stdlib `jobs.json` validator with `--self-test`
   (array shape, required and unknown keys, unique `id`/`order`, model set,
   settings ranges, relative source paths, missing or stale sources; every lyric

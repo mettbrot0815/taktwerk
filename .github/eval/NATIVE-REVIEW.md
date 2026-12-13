@@ -48,8 +48,8 @@ Give the reviewer these files, unchanged, without the generation history:
 
 | File | What to review | Items |
 |---|---|---|
-| `references/rap-examples.md` | Four complete 8-bar passages and their craft notes | Battle `Laufzettel`, storytelling `Rückgabe`, trap `Nicht rangehen`, street `Spätschicht` |
-| `references/rap-technique-examples.md` §1, §2, §6 | Rhyme and stress annotations, and the technical boom-bap passage | Rhyme labels, stress sketches, the `-gerechnet` and `Posten/Kosten` rulings |
+| `.github/eval/fixtures/rap-examples.md` | Four complete 8-bar passages and their craft notes | Battle `Laufzettel`, storytelling `Rückgabe`, trap `Nicht rangehen`, street `Spätschicht` |
+| `.github/eval/fixtures/rap-technique-examples.md` §1, §2, §6 | Rhyme and stress annotations, and the technical boom-bap passage | Rhyme labels, stress sketches, the `-gerechnet` and `Posten/Kosten` rulings |
 | `examples/example-de.txt` | Full song `Kaliber` | Idiom, hook, final image |
 | `examples/example-de-rap-16.txt` | 16-bar `Zeugenzeile` render fixture | Idiom and end-rhyme design, not render behaviour |
 
@@ -139,7 +139,7 @@ dimension; add the exact line.
 - Report disagreement as disagreement. Two reviewers passing a line and one
   failing it is not a pass; it is a finding with a line reference.
 - Any line that a reviewer fails on natural German goes back to
-  `references/rap-examples.md` for a rewrite, and the rewrite is re-reviewed. Do
+  `.github/eval/fixtures/rap-examples.md` for a rewrite, and the rewrite is re-reviewed. Do
   not fix the annotation to match a bad line.
 - Only after three reviewers have returned verdicts may a passage be described
   as native-reviewed, and only for the dimensions actually covered. A page-only
@@ -151,5 +151,6 @@ dimension; add the exact line.
 - Reviewers recruited: none.
 - Verdicts recorded: none.
 
-Until section 8 changes, every passage in `references/rap-examples.md` and
-`references/rap-technique-examples.md` stays an **editorial candidate**.
+Until section 8 changes, every passage in `.github/eval/fixtures/rap-examples.md`
+and `.github/eval/fixtures/rap-technique-examples.md` stays an **editorial
+candidate**. None is shipped with the skill.
