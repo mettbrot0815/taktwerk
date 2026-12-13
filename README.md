@@ -230,7 +230,7 @@ taktwerk/
 ├── references/              # craft, anti-slop, rap, review, second reader, genres, Suno, sources
 ├── scripts/                 # checkers, rhyme_lab, flow_check,
 │                            # check_rap_examples, pronunciation_sheet,
-│                            # setup_tools, doctor, check_update,
+│                            # setup_tools, doctor, check_update, ranking_form,
 │                            # package_beta, validate_skill
 ├── tools/                   # optional G2P and audio
 ├── examples/                # render fixtures, teaching drafts, review-status README
