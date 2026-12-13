@@ -177,7 +177,7 @@ rap line:
 | One 16er | 16 | ~850 | clean |
 | 3 verses x 12 + 3 hooks x 4 | 48 | ~2,600 | clean |
 | 2 verses x 16 + 3 hooks x 8 | 56 | ~3,000 | at the rushing edge |
-| 3 verses x 16 + 3 hooks x 8 | 72 | ~3,850 | rushed, lines get swallowed |
+| 3 verses x 16 + 3 hooks x 8 | 72 | ~3,900 | rushed, lines get swallowed |
 
 A request for three verses is not a request for three 16s. Write 12 bars each and
 keep the hooks at four or eight; that lands near 2,600 and renders cleanly. If the
