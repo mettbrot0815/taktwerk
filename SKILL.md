@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.21.0"
+  version: "5.22.0"
 ---
 
 # Taktwerk
@@ -155,7 +155,9 @@ method in the references: mechanical validation where relevant, line-level
 German/meaning/prosody/rhyme diagnosis, and a fresh-context second reader only
 when it adds independent value. Do not run tools repeatedly without a specific
 question each run is meant to answer. Keep performance claims separate from
-text-only analysis.
+text-only analysis. For a full audit, or when the user wants a repeatable review,
+work through `references/audit-checklist.md`: about 100 testable checks, each
+reported as PASS, FAIL with a line, or N/A. Report findings, never a score.
 
 ### Shared writing principles
 
@@ -286,6 +288,7 @@ it natively at L1/L2 — do not translate it again.
 - `references/rap.md` — the bar, rhyme ladder, phonetic distinctions, flow and stress, verse QA, mode-relative diagnosis and scene map.
 - `references/german-rap-quality.md` — German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath diagnostics, mode-relative quality questions and honest performance-status labels.
 - `references/rap-examples-audit.md` and `references/rap-fixture-audit.md` - historical audits of superseded teaching passages and repository fixtures. Positive example passages live in `.github/eval/fixtures/` as evaluation material; they are not shipped and are not teaching models.
+- `references/audit-checklist.md` - about 100 testable checks for a DEEP audit: package and length, structure, German naturalness, prosody, rhyme, image, hook, slop, claims. Findings with line numbers, no score.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
 - `references/subagent-review.md` — the fresh-context second reader: when to
