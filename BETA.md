@@ -78,12 +78,13 @@ python scripts/check_update.py
 
 It compares the local version with `main` and never installs anything.
 
-## Ranking the examples
+## Ranking the examples (one-time)
 
-The package includes `ranking.html`, a 15-minute form for the teaching examples.
-Open it, enter a code, sort the texts (strongest at the top), pick the weakest
-line in each, and export JSON. Send the JSON back with your report. It is
-optional and runs entirely in your browser.
+`ranking.html` is a one-time, optional form for the teaching examples. It is not
+part of writing a song and is not repeated per track. Open it, or tell your
+agent **„start the ranking“**, then enter a code, sort the texts (strongest at
+the top), pick the weakest line in each, and export JSON. Send the JSON back
+with your report. It runs entirely in your browser.
 
 ## First session, 15 minutes
 

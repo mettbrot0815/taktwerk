@@ -6,6 +6,25 @@
   the teaching examples and a stdlib scorer for mean ranks, Kendall's W, line
   cuts and pairwise choices. Eval tooling only; no skill or checker change.
 
+## 5.14.0 - 2026-12-13
+
+Adds the "start the ranking" path for an installed skill, easier export, and the
+human validation runbook.
+
+- `scripts/ranking_form.py`: finds the prebuilt `ranking.html` in the beta zip,
+  builds one from the current examples in a git/CLI install, or uses a previous
+  `dist/ranking` build. Prints the path and `file://` URL; `--json`, `--out`,
+  `--open`, `--self-test`.
+- `SKILL.md` now tells the agent to run it when the user says "start the
+  ranking", "rank the examples" or asks for the tester form.
+- `rank.html`: adds **Teilen** (Web Share) and **JSON kopieren** next to the
+  JSON download.
+- `.github/eval/human/`: the one-time three-session runbook, the six-label rhyme
+  rubric, 50 anchor pairs, two label templates, `adjudication.csv` and a
+  Cohen's-kappa scorer.
+- The beta zip ships `ranking_form.py`; `doctor.py` treats it as a core file;
+  CI runs its offline self-test.
+
 ## 5.13.2 - 2026-12-13
 
 Ships the tester ranking form in the beta zip. `package_beta.py` now generates
