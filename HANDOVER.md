@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.14.0, public beta
+- Version: 5.15.0, public beta
 - Git state: `main` contains version 5.12.0 (PR #13, 2026-12-13). The 5.11.9
   code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closes the mechanical
   Phase 0 findings of the 2026-12-13 audit and changes the checker; its CI run is
