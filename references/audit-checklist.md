@@ -39,7 +39,7 @@ defaults; the brief is the spec.
 | A1 | B | Lyrics fit the field | Count characters of the lyrics block, tags and line breaks included. FAIL above 5,000. |
 | A2 | B | The requested range is met | If the user named a range (for example 4,000-5,000), the count sits inside it. FAIL outside. |
 | A3 | B | `[End]` is present | Search the block for `[End]`. |
-| A4 | B | Section tags are well formed | Every tag is bracketed, on its own line, and opens and closes. |
+| A4 | B | Section tags are well formed | Each tag sits on its own line in single brackets, `[Verse]`. Suno has no closing-tag syntax: do not expect `[/Verse]`. |
 | A5 | B | No commentary inside the lyric | No prose, notes, translations or stage directions between tags. Parentheses are **sung**, not interpreted: a cue in `(...)` is a FAIL; move it into a bracketed header. |
 | A6 | B | Title fits | At most 80 characters, one line. |
 | A7 | B | Style fits | At most 1,000 characters. |
@@ -135,7 +135,7 @@ defaults; the brief is the spec.
 | ID | Tier | Check | Test |
 |---|---|---|---|
 | F1 | M | Every image has a referent | Name what the image points at. |
-| F2 | M | One concrete detail per verse | Verses only. A hook carries its own image or none; do not apply this item to a chorus. |
+| F2 | M | At least one concrete detail per verse | Presence, not count: two or three images are fine. Verses only; do not apply this item to a chorus. |
 | F3 | M | No abstraction without a scene | Each abstract noun needs a place, object or action. |
 | F4 | M | No personified feelings | `die Angst schreit` needs a reason beyond decoration. |
 | F5 | M | No free-floating `Freiheit`, `Schmerz`, `Liebe` | Name the object or the scene. |
@@ -223,6 +223,11 @@ Three texts, one model per run, all 109 items applied:
   final-chorus turn the brief had explicitly asked for, which changed the item:
   a briefed turn is not new information, and the brief now outranks every craft
   default in the list.
+
+- **A 305-character indie-pop example with a full brief:** 2 FAIL, 0 real. A4
+  invented a `[/Verse]` closing tag - Suno has none - and F2 counted images
+  instead of checking presence. Both were wording: A4 now says the tag is
+  single-bracket, F2 says at least one detail, not exactly one.
 
 A good-sounding text can still carry a blocker; that is the point of the list. A
 finding is not a verdict on the song — A1 and A3 decide whether it renders, the

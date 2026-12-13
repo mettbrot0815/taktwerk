@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.22.3 - 2026-12-13
+
+Removes two phantom FAILs from the checklist.
+
+- A fifth calibration run on a 305-character indie-pop example produced 2 FAILs,
+  both caused by wording, none by the text.
+- **A4** said a tag "opens and closes" and a model invented `[/Verse]`. Suno has
+  no closing-tag syntax; the item now says so. This was a phantom blocker.
+- **F2** said "one concrete detail per verse" and a model counted images. It is
+  now "at least one", presence rather than count.
+- Calibration record covers five texts.
+
 ## 5.22.2 - 2026-12-13
 
 Adds the context rule and stops the list from overriding the brief.
