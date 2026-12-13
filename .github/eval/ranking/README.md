@@ -42,20 +42,34 @@ Use a custom pack:
 python .github/eval/ranking/make_pack.py --pack my-pack.json --out dist/ranking
 ```
 
+## Same-brief A/B
+
+For the skill-quality gate, pair two arms on the **same brief**:
+
+```sh
+python .github/eval/ranking/make_pairs_pack.py --spec pairs.json --out dist/pairs --seed 13
+```
+
+The spec has `arms` and `pairs` with `left`/`right` text; the builder randomizes
+A/B per pair and writes `pack.json`, `rank.html` and a hidden `key.json`. The
+form shows only A/B. Score with `--key`, never with the key in the form.
+
 ## Send it to testers
 
 Host `rank.html` anywhere static (GitHub Pages, Netlify Drop, an internal
 server) or send the file directly. The tester opens it, enters a short code
-(`T01`), ranks the texts, picks the weakest line in each, and clicks
-**Ergebnis als JSON speichern**. They send the downloaded JSON back.
+(`T01`), ranks the texts by execution, picks the weakest line in each, rates
+topic interest separately, and clicks **Ergebnis als JSON speichern**. They send
+the downloaded JSON back.
 
 A short German message:
 
 ```text
 Hi! Für die nächste Taktwerk-Stufe: Öffne den Link, gib einen Tester-Code ein
-(z. B. T01) und sortiere die Texte — oben der stärkste, unten der schwächste.
-Wähle pro Text die schwächste Zeile. Am Ende speicherst du eine JSON-Datei und
-schickst sie mir zurück. Dauert etwa 15 Minuten. Danke!
+(z. B. T01) und sortiere die Texte nach Ausführung, nicht nach Thema — oben der
+stärkste, unten der schwächste. Wähle pro Text die schwächste Zeile und bewerte
+das Thema separat. Am Ende speicherst du eine JSON-Datei und schickst sie mir
+zurück. Dauert etwa 15 Minuten. Danke!
 ```
 
 ## How the data gets back
@@ -84,16 +98,26 @@ python .github/eval/ranking/score_rankings.py results/ \
 ```
 
 `results/` is a folder of the testers' JSON files (or pass individual paths).
+For a same-brief A/B pack, add the hidden key:
+
+```sh
+python .github/eval/ranking/score_rankings.py results/ \
+  --pack dist/pairs/pack.json \
+  --key dist/pairs/key.json \
+  --out out/pairs
+```
+
 The scorer writes:
 
-- `summary.md` — ranking table, weakest lines, pairwise results, Kendall's W.
-- `summary.csv` — item, label, mean rank, median, top-1 count, Borda count.
+- `summary.md` — ranking, topic means, weakest lines, pairwise results, arms, W.
+- `summary.csv` — item, label, mean rank, median, top-1, Borda, topic mean.
 - `cuts.csv` — line-cut counts per item.
-- `pairs.csv` — A/B/tie counts and majority share, if the pack has pairs.
+- `pairs.csv` — A/B/tie counts, majority share, and arm wins when a key is given.
 
 Lower mean rank is better. Kendall's W near 1 means the testers agree on the
-order; near 0 means they do not. Report W with the tester count, never as a
-quality score by itself.
+order; near 0 means they do not. Topic means are reported separately; a
+high-topic item can win without being the best-written one. Report W with the
+tester count, never as a quality score by itself.
 
 ## Pack schema
 
@@ -121,8 +145,10 @@ quality score by itself.
 }
 ```
 
-- `items` need at least two entries; each needs at least four lyric lines.
-- Lines starting with `[` render as section tags and are not offered as cuts.
+- `items` and `pairs` together need at least two entries; a pairs-only pack is
+  valid, and `items` may be empty.
+- Each item needs at least four lyric lines. Lines starting with `[` render as
+  section tags and are not offered as cuts.
 - `pairs` is optional. Use it for blind A/B: the key that maps A/B to arms
   stays outside the form.
 - Item ids should be lowercase slugs (`a-z`, `0-9`, `-`).

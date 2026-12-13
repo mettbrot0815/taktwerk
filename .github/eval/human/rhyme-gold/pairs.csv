@@ -1,51 +1,51 @@
-id,pair_a,pair_b,context,source
-p001,verschwunden,gefunden,"Er ist verschwunden / wieder gefunden",rap.md
-p002,Stunden,verschwunden,"Die Stunden / sind verschwunden",pilot W02
-p003,Berechnung,Verrechnung,"laut ihrer Berechnung / meiner Verrechnung",pilot W02
-p004,argumentieren,dokumentieren,"willst argumentieren / einzeln dokumentieren",pilot W02
-p005,dokumentieren,kommentieren,"lass ich's dokumentieren / brauchst du nicht zu kommentieren",pilot W02
-p006,rausgerechnet,angerechnet,"die Pause rausgerechnet / hab sie angerechnet",technique
-p007,Minusstunden,Überstunden,"Minusstunden / Überstunden",pilot W02
-p008,acht Stunden,Nachtstunden,"acht Stunden / Nachtstunden",pilot W02
-p009,obendrauf,auf,"die Nachtschicht obendrauf / geht die Rechnung nie auf",pilot W02
-p010,Tag,Schlag,"Tag / Schlag",rap.md
-p011,Kopf,Tropf,"Kopf / Tropf",rap.md
-p012,Licht,Sicht,"Licht / Sicht",rap.md
-p013,Herz,Schmerz,"Herz / Schmerz",rap.md
-p014,Haus,Maus,"Haus / Maus",rap.md
-p015,Zeit,Streit,"Zeit / Streit",rap.md
-p016,Nacht,gemacht,"Nacht / gemacht",technique
-p017,Beleg,Weg,"Beleg / Weg",technique
-p018,hin,drin,"Zettel hin / bis sieben drin",probe
-p019,Kopf,Gott,"Kopf / Gott",rap.md
-p020,Licht,mit,"Licht / mit",rap.md
-p021,Hase,Straße,"Hase / Straße",rap.md
-p022,Berge,Werke,"Berge / Werke",rap.md
-p023,Kälte,Nächte,"Kälte / Nächte",rap.md
-p024,Leben,reden,"Leben / reden",rap.md
-p025,Miete,Liebe,"Miete / Liebe",rap.md
-p026,Zweifel,Seile,"Zweifel / Seile",rap.md
-p027,Bitte,Blicke,"Bitte / Blicke",rap.md
-p028,Herbst,jetzt,"Herbst / jetzt",rap.md
-p029,Tag,Takt,"Tag / Takt",rap.md
-p030,Bit,Lied,"Bit / Lied",rap.md
-p031,Herz,heiß,"Herz / heiß",rap.md
-p032,Stadt,Staat,"Stadt / Staat",rap.md
-p033,Mitte,Miete,"Mitte / Miete",rap.md
-p034,Kamm,kam,"Kamm / kam",rap.md
-p035,offen,Ofen,"offen / Ofen",rap.md
-p036,Hölle,Höhle,"Hölle / Höhle",rap.md
-p037,Rat,Rad,"Rat / Rad",rap.md
-p038,Lied,Lid,"Lied / Lid",rap.md
-p039,wieder,wider,"wieder / wider",rap.md
-p040,Stadt,Statt,"Stadt / Statt",rap.md
-p041,fühlen,füllen,"fühlen / füllen",rap.md
-p042,Lippe,Liebe,"Lippe / Liebe",rap.md
-p043,Hütte,Hüte,"Hütte / Hüte",rap.md
-p044,Hase,Hasse,"Hase / Hasse",rap.md
-p045,Spray,Tag,"Spray / Tag",constructed
-p046,Display,Tag,"Display / Tag",constructed
-p047,Flow,so,"Flow / so",constructed
-p048,Bit,fit,"Bit / fit",constructed
-p049,Stammtisch,nicht,"Stammtisch / nicht",rap.md
-p050,Tag,Display,"Tag / Display",constructed
+id,pair_a,pair_b,context,source,stratum
+p001,verschwunden,gefunden,Er ist verschwunden / wieder gefunden,rap.md,perfect
+p002,Stunden,verschwunden,Die Stunden / sind verschwunden,pilot W02,perfect
+p003,Berechnung,Verrechnung,laut ihrer Berechnung / meiner Verrechnung,pilot W02,stem
+p004,argumentieren,dokumentieren,willst argumentieren / einzeln dokumentieren,pilot W02,suffix
+p005,dokumentieren,kommentieren,lass ich's dokumentieren / brauchst du nicht zu kommentieren,pilot W02,suffix
+p006,rausgerechnet,angerechnet,die Pause rausgerechnet / hab sie angerechnet,technique,stem
+p007,Minusstunden,Überstunden,Minusstunden / Überstunden,pilot W02,near
+p008,acht Stunden,Nachtstunden,acht Stunden / Nachtstunden,pilot W02,near
+p009,obendrauf,auf,die Nachtschicht obendrauf / geht die Rechnung nie auf,pilot W02,near
+p010,Tag,Schlag,Tag / Schlag,rap.md,perfect
+p011,Kopf,Tropf,Kopf / Tropf,rap.md,perfect
+p012,Licht,Sicht,Licht / Sicht,rap.md,perfect
+p013,Herz,Schmerz,Herz / Schmerz,rap.md,perfect
+p014,Haus,Maus,Haus / Maus,rap.md,perfect
+p015,Zeit,Streit,Zeit / Streit,rap.md,perfect
+p016,Nacht,gemacht,Nacht / gemacht,technique,perfect
+p017,Beleg,Weg,Beleg / Weg,technique,perfect
+p018,hin,drin,Zettel hin / bis sieben drin,probe,perfect
+p019,Kopf,Gott,Kopf / Gott,rap.md,near
+p020,Licht,mit,Licht / mit,rap.md,near
+p021,Hase,Straße,Hase / Straße,rap.md,assonance
+p022,Berge,Werke,Berge / Werke,rap.md,assonance
+p023,Kälte,Nächte,Kälte / Nächte,rap.md,near
+p024,Leben,reden,Leben / reden,rap.md,near
+p025,Miete,Liebe,Miete / Liebe,rap.md,near
+p026,Zweifel,Seile,Zweifel / Seile,rap.md,near
+p027,Bitte,Blicke,Bitte / Blicke,rap.md,near
+p028,Herbst,jetzt,Herbst / jetzt,rap.md,near
+p029,Tag,Takt,Tag / Takt,rap.md,not
+p030,Bit,Lied,Bit / Lied,rap.md,not
+p031,Herz,heiß,Herz / heiß,rap.md,not
+p032,Stadt,Staat,Stadt / Staat,rap.md,not
+p033,Mitte,Miete,Mitte / Miete,rap.md,not
+p034,Kamm,kam,Kamm / kam,rap.md,not
+p035,offen,Ofen,offen / Ofen,rap.md,not
+p036,Hölle,Höhle,Hölle / Höhle,rap.md,not
+p037,Rat,Rad,Rat / Rad,rap.md,not
+p038,Lied,Lid,Lied / Lid,rap.md,not
+p039,wieder,wider,wieder / wider,rap.md,not
+p040,Stadt,Statt,Stadt / Statt,rap.md,not
+p041,fühlen,füllen,fühlen / füllen,rap.md,not
+p042,Lippe,Liebe,Lippe / Liebe,rap.md,not
+p043,Hütte,Hüte,Hütte / Hüte,rap.md,not
+p044,Hase,Hasse,Hase / Hasse,rap.md,not
+p045,Spray,Tag,Spray / Tag,constructed,not
+p046,Display,Tag,Display / Tag,constructed,not
+p047,Flow,so,Flow / so,constructed,perfect
+p048,Bit,fit,Bit / fit,constructed,perfect
+p049,Stammtisch,nicht,Stammtisch / nicht,rap.md,near
+p050,Tag,Display,Tag / Display,constructed,not
