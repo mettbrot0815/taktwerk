@@ -222,10 +222,15 @@ Later documentation-only commits do not change this code baseline.
 - [ ] Obtain independent native German review before any example passage is
   shipped again. `.github/eval/NATIVE-REVIEW.md` is the prepared packet; no
   reviewer recruited, and the skill ships no example until one is.
-- [ ] Test at least one matched Suno render pair if credits and access permit.
-  Blocked: the available account is Free, `v6-mini` only, with **0 download
-  credits**, so a take could be generated but not downloaded or listened to.
-  Spending credits for an unlistened take was rejected as non-evidence.
+- [x] Test at least one matched Suno render pair. Done 2026-12-14 on `Zwei
+  Mieter — Noir` take 1 and take 2 (v6, 86 BPM, premium account, owner-supplied
+  files). Method: Demucs `htdemucs` vocal separation, then Whisper
+  `large-v3-turbo` (German, beam 5, VAD), cross-checked against a Descript
+  transcript. Word match 94.4/95.5 % (Whisper) and 98.6/96.1 % (Descript); take 2
+  is 7 s longer with 2 s more vocal and 5 s more instrumental. Both takes sing
+  the text in order. **One line is unresolved:** Descript omits „und ich wohn
+  dazwischen“ twice in take 2, Whisper hears it at 38-49 s and 1:43-1:45. Left
+  for the ear; ASR is model output, not a verdict.
 - [ ] Re-run the release checks on the final candidate and inspect the packaged
   install artifact.
 - [ ] Rhyme-claim rule experiment: guidance shipped in 5.12.0, effect **not yet
