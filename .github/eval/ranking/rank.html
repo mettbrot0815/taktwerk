@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taktwerk — Ranking</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f4ef;
+    --card: #fffdf8;
+    --ink: #1d1b18;
+    --muted: #6b645b;
+    --line: #ddd6ca;
+    --accent: #8a3b2e;
+    --accent-ink: #fff;
+    --ok: #2f6b45;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171614;
+      --card: #211f1c;
+      --ink: #f0ece4;
+      --muted: #b3aa9d;
+      --line: #3a352f;
+      --accent: #d98b78;
+      --accent-ink: #1d1b18;
+      --ok: #8fcf9f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header, main { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+  header { padding-top: 28px; padding-bottom: 8px; }
+  h1 { font-size: 1.55rem; margin: 0 0 6px; }
+  h2 { font-size: 1.2rem; margin: 28px 0 10px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 0 0 12px;
+  }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .grow { flex: 1 1 220px; }
+  label { font-weight: 600; }
+  input[type="text"], textarea, select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+  }
+  textarea { min-height: 70px; resize: vertical; }
+  button {
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .35; cursor: default; }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+  button.choice[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .rank {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+  }
+  .rank-badge {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .lines { margin: 8px 0 10px; }
+  .lines div { padding: 1px 0; }
+  .lines .tag { color: var(--muted); font-size: .85em; margin-top: 8px; }
+  .lines .num {
+    display: inline-block;
+    min-width: 1.8em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pairs > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .pairs h3 { margin: 0 0 6px; font-size: 1rem; }
+  .pair-actions { margin-top: 10px; }
+  .status { min-height: 1.5em; font-weight: 600; }
+  .status.ok { color: var(--ok); }
+  .status.err { color: var(--accent); }
+  .progress { color: var(--muted); font-size: .95rem; }
+  @media (max-width: 680px) {
+    .pairs { grid-template-columns: 1fr; }
+    .rank { grid-template-columns: 36px 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Taktwerk — Ranking</h1>
+  <p id="intro" class="muted"></p>
+</header>
+<main>
+  <section class="card" id="setup">
+    <div class="row">
+      <div class="grow">
+        <label for="tester">Dein Tester-Code</label>
+        <input id="tester" type="text" maxlength="20" placeholder="z. B. T01" autocomplete="off">
+      </div>
+    </div>
+    <p class="muted" style="margin-top:10px">
+      Alles bleibt in deinem Browser. Am Ende exportierst du eine JSON-Datei und
+      schickst sie zurück. Kein Konto, kein Server.
+    </p>
+  </section>
+
+  <section id="rank-section">
+    <h2>Reihenfolge</h2>
+    <p class="muted">
+      Lies zuerst alle Texte. Dann sortiere sie mit den Pfeilen: oben steht der
+      stärkste Text, unten der schwächste. Wähle pro Text die schwächste Zeile.
+    </p>
+    <ol id="rank-list" style="list-style:none;padding:0;margin:0"></ol>
+  </section>
+
+  <section id="pairs-section" hidden>
+    <h2>Direktvergleich</h2>
+    <p class="muted">Welcher Text ist besser? Bei Gleichstand „Gleichstand“.</p>
+    <div id="pairs-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <div class="grow">
+        <label for="notes">Anmerkungen (optional)</label>
+        <textarea id="notes" placeholder="Eine Zeile, die dich gestört hat, oder eine Begründung."></textarea>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="primary" id="export">Ergebnis als JSON speichern</button>
+      <button id="reset">Zurücksetzen</button>
+      <span class="progress" id="progress"></span>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <p class="muted" id="contact" hidden></p>
+  </section>
+</main>
+
+<script type="application/json" id="pack">__PACK_JSON__</script>
+<script>
+(() => {
+  "use strict";
+
+  const packNode = document.getElementById("pack");
+  let pack;
+  try {
+    pack = JSON.parse(packNode.textContent);
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "Pack konnte nicht gelesen werden. Bitte die gebaute HTML-Datei verwenden.";
+    document.getElementById("status").className = "status err";
+    return;
+  }
+
+  const items = pack.items || [];
+  const pairs = pack.pairs || [];
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const storageKey = `taktwerk-rank:${pack.id}`;
+  const $ = (id) => document.getElementById(id);
+
+  function shuffle(list) {
+    const out = list.slice();
+    for (let i = out.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  function initial() {
+    return {
+      tester: "",
+      order: shuffle(items.map((item) => item.id)),
+      cuts: {},
+      pairs: {},
+      notes: "",
+      started: new Date().toISOString(),
+    };
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  let state = load() || initial();
+  const itemIds = new Set(items.map((item) => item.id));
+  if (
+    !Array.isArray(state.order) ||
+    state.order.length !== items.length ||
+    new Set(state.order).size !== items.length ||
+    !state.order.every((id) => itemIds.has(id))
+  ) {
+    state = initial();
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch {
+      /* private mode: keep working, just no autosave */
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function renderLines(lines) {
+    const rows = (lines || []).map((line, index) => {
+      if (line.startsWith("[")) {
+        return `<div class="tag">${escapeHtml(line)}</div>`;
+      }
+      return `<div><span class="num">${index + 1}</span>${escapeHtml(line)}</div>`;
+    });
+    return `<div class="lines">${rows.join("")}</div>`;
+  }
+
+  function cutOptions(item) {
+    const options = ['<option value="">— keine —</option>'];
+    (item.lines || []).forEach((line, index) => {
+      if (line.startsWith("[")) return;
+      const short = line.length > 72 ? `${line.slice(0, 69)}…` : line;
+      options.push(`<option value="${index}">${index + 1}: ${escapeHtml(short)}</option>`);
+    });
+    return options.join("");
+  }
+
+  function renderRank() {
+    const list = $("rank-list");
+    list.innerHTML = state.order
+      .map((id, index) => {
+        const item = byId.get(id);
+        if (!item) return "";
+        const cut = state.cuts[id] || {};
+        return `
+          <li class="card rank">
+            <div class="rank-badge">${index + 1}</div>
+            <div>
+              <div class="row">
+                <strong class="grow">${escapeHtml(item.label || id)}</strong>
+                <button data-action="up" data-id="${escapeHtml(id)}" ${index === 0 ? "disabled" : ""} aria-label="Nach oben">↑</button>
+                <button data-action="down" data-id="${escapeHtml(id)}" ${index === state.order.length - 1 ? "disabled" : ""} aria-label="Nach unten">↓</button>
+              </div>
+              <div class="muted">${escapeHtml(item.context || "")}</div>
+              ${renderLines(item.lines)}
+              <label for="cut-${escapeHtml(id)}">Schwächste Zeile</label>
+              <select id="cut-${escapeHtml(id)}" data-cut="${escapeHtml(id)}">${cutOptions(item)}</select>
+            </div>
+          </li>`;
+      })
+      .join("");
+
+    state.order.forEach((id) => {
+      const item = byId.get(id);
+      if (!item) return;
+      const select = document.querySelector(`select[data-cut="${CSS.escape(id)}"]`);
+      if (!select) return;
+      const cut = state.cuts[id];
+      if (cut && Number.isInteger(cut.index)) select.value = String(cut.index);
+    });
+  }
+
+  function renderPairs() {
+    const section = $("pairs-section");
+    if (!pairs.length) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    $("pairs-list").innerHTML = pairs
+      .map((pair) => {
+        const chosen = state.pairs[pair.id] || {};
+        const side = (label, data) => `
+          <div>
+            <h3>${escapeHtml(label)}</h3>
+            ${renderLines(data.lines)}
+          </div>`;
+        return `
+          <div class="card">
+            <div class="muted">${escapeHtml(pair.context || "")}</div>
+            <div class="pairs">
+              ${side("A", pair.a || {})}
+              ${side("B", pair.b || {})}
+            </div>
+            <div class="row pair-actions">
+              <button class="choice" data-action="choice" data-pair="${escapeHtml(pair.id)}" data-choice="a" aria-pressed="${chosen.choice === "a"}">A ist besser</button>
+              <button class="choice" data-action="choice" data-pair="${escapeHtml(pair.id)}" data-choice="tie" aria-pressed="${chosen.choice === "tie"}">Gleichstand</button>
+              <button class="choice" data-action="choice" data-pair="${escapeHtml(pair.id)}" data-choice="b" aria-pressed="${chosen.choice === "b"}">B ist besser</button>
+              <select data-confidence="${escapeHtml(pair.id)}" style="max-width:190px">
+                <option value="">Sicherheit</option>
+                <option value="1">1 — knapp</option>
+                <option value="2">2 — deutlich</option>
+                <option value="3">3 — klar</option>
+              </select>
+            </div>
+          </div>`;
+      })
+      .join("");
+
+    pairs.forEach((pair) => {
+      const select = document.querySelector(`select[data-confidence="${CSS.escape(pair.id)}"]`);
+      const chosen = state.pairs[pair.id];
+      if (select && chosen && chosen.confidence) select.value = String(chosen.confidence);
+    });
+  }
+
+  function progress() {
+    const done = pairs.filter((pair) => state.pairs[pair.id] && state.pairs[pair.id].choice).length;
+    const parts = [`Reihenfolge: ${state.order.length}/${items.length}`];
+    if (pairs.length) parts.push(`Vergleiche: ${done}/${pairs.length}`);
+    $("progress").textContent = parts.join(" · ");
+  }
+
+  function refresh() {
+    $("tester").value = state.tester || "";
+    $("notes").value = state.notes || "";
+    renderRank();
+    renderPairs();
+    progress();
+    save();
+  }
+
+  function move(id, delta) {
+    const index = state.order.indexOf(id);
+    const next = index + delta;
+    if (index < 0 || next < 0 || next >= state.order.length) return;
+    [state.order[index], state.order[next]] = [state.order[next], state.order[index]];
+    refresh();
+  }
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+    const action = button.dataset.action;
+    if (action === "up" || action === "down") {
+      move(button.dataset.id, action === "up" ? -1 : 1);
+      return;
+    }
+    if (action === "choice") {
+      const pairId = button.dataset.pair;
+      const choice = button.dataset.choice;
+      state.pairs[pairId] = { ...(state.pairs[pairId] || {}), choice };
+      refresh();
+    }
+  });
+
+  document.addEventListener("change", (event) => {
+    const target = event.target;
+    if (target.matches("select[data-cut]")) {
+      const item = byId.get(target.dataset.cut);
+      const index = Number(target.value);
+      if (!item || target.value === "") {
+        delete state.cuts[target.dataset.cut];
+      } else {
+        state.cuts[target.dataset.cut] = { index, text: item.lines[index] };
+      }
+      save();
+      return;
+    }
+    if (target.matches("select[data-confidence]")) {
+      const pairId = target.dataset.confidence;
+      state.pairs[pairId] = {
+        ...(state.pairs[pairId] || {}),
+        confidence: target.value ? Number(target.value) : undefined,
+      };
+      save();
+    }
+  });
+
+  document.addEventListener("input", (event) => {
+    const target = event.target;
+    if (target.id === "tester") {
+      state.tester = target.value;
+      save();
+    }
+    if (target.id === "notes") {
+      state.notes = target.value;
+      save();
+    }
+  });
+
+  function setStatus(message, ok) {
+    const node = $("status");
+    node.textContent = message;
+    node.className = `status ${ok ? "ok" : "err"}`;
+  }
+
+  $("export").addEventListener("click", () => {
+    const tester = (state.tester || "").trim();
+    if (!/^[A-Za-z0-9_-]{2,20}$/.test(tester)) {
+      setStatus("Bitte einen Tester-Code mit 2–20 Zeichen (A–Z, 0–9, _ -) eintragen.", false);
+      return;
+    }
+    const missing = pairs.filter((pair) => !(state.pairs[pair.id] && state.pairs[pair.id].choice));
+    if (missing.length) {
+      setStatus(`Bitte noch ${missing.length} Vergleich(e) beantworten.`, false);
+      return;
+    }
+    const result = {
+      tool: "taktwerk-rank",
+      version: 1,
+      pack: pack.id,
+      tester,
+      started: state.started,
+      exported: new Date().toISOString(),
+      order: state.order,
+      cuts: state.cuts,
+      pairs: Object.entries(state.pairs).map(([id, value]) => ({ id, ...value })),
+      notes: (state.notes || "").trim(),
+    };
+    const blob = new Blob([JSON.stringify(result, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `taktwerk-rank-${tester}-${pack.id}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setStatus("Gespeichert. Schick die JSON-Datei an die Person, die sie dir geschickt hat.", true);
+  });
+
+  $("reset").addEventListener("click", () => {
+    if (!confirm("Alle Eingaben löschen und neu beginnen?")) return;
+    localStorage.removeItem(storageKey);
+    state = initial();
+    refresh();
+    setStatus("Zurückgesetzt.", true);
+  });
+
+  if (pack.title) $("title").textContent = pack.title;
+  if (pack.intro) $("intro").textContent = pack.intro;
+  if (pack.contact) {
+    $("contact").hidden = false;
+    $("contact").textContent = `Rückgabe: ${pack.contact}`;
+  }
+  refresh();
+})();
+</script>
+</body>
+</html>

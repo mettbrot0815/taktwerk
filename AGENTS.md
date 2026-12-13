@@ -11,7 +11,8 @@ project: bands and projects consume it, they do not own it.
 - `tools/` — optional extras (G2P, audio); may need packages, never required.
 - `examples/` — regression fixtures and teaching drafts; see `examples/README.md`
   for their purpose and review status.
-- `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`.
+- `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`,
+  plus the tester ranking form and scorer in `ranking/`.
 - `QUALITY-TODO.md` — active German rap quality audit; update it as work progresses.
 - `RELEASE.md` — reusable release checklist and evidence classes; the version-
   specific status stays in `QUALITY-TODO.md`.
