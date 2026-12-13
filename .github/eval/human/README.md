@@ -96,6 +96,10 @@ Report the tester count, the mean ranks, the cut counts, the topic means and
 Kendall's W. W near 1 means they agree on the order; W near 0 means they do not.
 If a high-topic item wins, say so; do not read it as craft.
 
+The scorer's **Data checks** flag an inverted rank/rating pattern or missing
+weakest lines. Ask the tester before using a file with a warning; do not silently
+reverse it.
+
 ## Session 2 — rhyme labels
 
 **Materials:** `rhyme-gold/rubric.md`, `rhyme-gold/pairs.csv`,
