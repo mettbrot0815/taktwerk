@@ -90,7 +90,8 @@ It runs entirely in your browser.
 ## First session, 15 minutes
 
 1. **A German rap song, no brief.** Say only: "Use Taktwerk. I want a German rap
-   song." It should start the short brief wizard and ask you the questions it
+   song." It should ask one line first — QUICK or DEEP, with QUICK as the default —
+   then start the short brief wizard and ask you the questions it
    needs — who sings, frame, tempo and feel, length, and a load-bearing detail.
    For an autobiographical song that detail should be true; for fiction it
    should belong to the invented world. You define the song; it must not choose

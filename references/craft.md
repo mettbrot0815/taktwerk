@@ -56,7 +56,8 @@ titles. Three moves, a minute each. Do one, not all three, then write.
    a diary entry.
 
 After a move you have material, not a theme. Run the seven questions and ask only
-the ones the material did not answer. If the user rejects every start, ask one
+the ones the material did not answer; the mode line (QUICK or DEEP) comes first
+and is not one of them. If the user rejects every start, ask one
 question — `Was soll der Song nicht sein?` — and build the frame from the answer.
 
 ## 2. The three gates
