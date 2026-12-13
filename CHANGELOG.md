@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.22.0 - 2026-12-13
+
+Adds a repeatable audit: 109 testable checks, no examples, no score.
+
+- `references/audit-checklist.md`: 13 blockers, 93 craft checks, 3 ear questions
+  across package and length, structure, German naturalness, prosody and flow,
+  rhyme, image and meaning, hook, slop, and claims. Every item has a concrete
+  test; FAILs are reported as `ID + bar + quoted words`.
+- Wired into DEEP only, so it costs nothing until a full audit is asked for.
+- Calibrated on two real texts. A 5,467-character lyric got 11 FAILs including
+  the length blocker; the 4,057-character lyric approved by ear got 3, one of
+  them a true blocker (missing `[End]`). The list did not drown the good text.
+- Replaces the teaching role the example passages used to carry: the skill now
+  ships criteria, not sample verse.
+
 ## 5.21.0 - 2026-12-13
 
 The skill ships the method, not uncertified example lyrics.

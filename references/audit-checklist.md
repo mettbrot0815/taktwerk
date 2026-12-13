@@ -1,0 +1,202 @@
+# Lyric audit checklist
+
+A review instrument, not a verdict. It finds **locatable defects**; it cannot
+tell you whether a line is good, whether the hook lands, or whether the flow sits
+on the beat. Those need an ear.
+
+Use it in DEEP, or paste it into any model with one lyric. Every item has a
+concrete test, so the model does not invent its own standard. Report each item as
+`PASS`, `FAIL` (with bar and quoted words) or `N/A`; never a score.
+
+Three tiers:
+
+- **B - blocker.** Objective or near-objective. A FAIL stops the render.
+- **M - major.** Craft. A FAIL is a rewrite candidate; the writer decides.
+- **E - ear.** The model only asks the question; a human answers.
+
+Labels: items are craft practice unless the text says otherwise. Nothing here
+certifies native idiom, rhyme or performance.
+
+## A. Package and length
+
+| ID | Tier | Check | Test |
+|---|---|---|---|
+| A1 | B | Lyrics fit the field | Count characters of the lyrics block, tags and line breaks included. FAIL above 5,000. |
+| A2 | B | The requested range is met | If the user named a range (for example 4,000-5,000), the count sits inside it. FAIL outside. |
+| A3 | B | `[End]` is present | Search the block for `[End]`. |
+| A4 | B | Section tags are well formed | Every tag is bracketed, on its own line, and opens and closes. |
+| A5 | B | No commentary inside the lyric | No prose, notes, translations or stage directions between tags. |
+| A6 | B | Title fits | At most 80 characters, one line. |
+| A7 | B | Style fits | At most 1,000 characters. |
+| A8 | B | Exclude fits | At most 1,000 characters. |
+| A9 | M | Style carries no negations | Search Style for `no`, `not`, `ohne`, `kein`. Move to Exclude. |
+| A10 | B | One language per lyric | No line switches language without a reason stated in the brief. |
+| A11 | M | Section order matches the brief | Compare the tag sequence with what was asked. |
+| A12 | M | Line count matches the stated shape | If the handback says 3 x 12 + 3 x 4, count the lines. Allow +/- 2. |
+
+## B. Structure
+
+| ID | Tier | Check | Test |
+|---|---|---|---|
+| B1 | M | Hook repeats verbatim | Compare hook occurrences word for word. |
+| B2 | M | The final hook changes only where intended | Diff the last hook against the first. |
+| B3 | M | Verses are consistent in length | Compare bars per verse. FAIL above a 4-bar spread. |
+| B4 | M | No section runs long | Any section over 24 bars needs a stated reason. |
+| B5 | M | The bridge earns its place | It changes the argument or the scene. If it only repeats, FAIL. |
+| B6 | M | Intro and outro stay short | Each under 8 bars unless the brief says otherwise. |
+| B7 | M | One lead genre in Style | Count genre names. Two is a blend, three is mush. |
+| B8 | M | Tempo appears once | One BPM figure, no competing ranges. |
+| B9 | M | Vocal type appears once | One lead description; no contradictions. |
+| B10 | E | Does the structure serve the song? | Ask; do not answer. |
+
+## C. German naturalness
+
+| ID | Tier | Check | Test |
+|---|---|---|---|
+| C1 | M | Every line has a finite verb, or a deliberate ellipsis | Locate the verb. If missing, is the ellipsis idiomatic? |
+| C2 | M | Main clauses keep the verb in second position | Read the clause; a non-finite verb in slot two is a FAIL. |
+| C3 | M | Subordinate clauses put the finite verb last | Check every `weil`, `dass`, `wenn`, `obwohl`. |
+| C4 | M | Prepositional case is correct | For each preposition, name the case it governs and check the article. |
+| C5 | M | Verb government is correct | Check the preposition or case each verb requires. |
+| C6 | M | No English calques | Translate the line back to English; if it is English word order, FAIL. |
+| C7 | M | Collocations are idiomatic | Ask whether a native speaker would say it in this register. |
+| C8 | M | Address form stays consistent | `du`, `ihr`, `Sie` do not mix without a reason. |
+| C9 | M | No accidental dialect mix | Regional forms match one region, or the brief. |
+| C10 | M | Compounds are grammatical | Check linking elements (`-s-`, `-n-`) and gender. |
+| C11 | M | No double negation unless intended | Count negations per clause. |
+| C12 | M | Pronouns have one referent | For each `er`, `sie`, `es`, name the noun. |
+| C13 | M | Tense is consistent | Mark the tense of each verb; note intentional shifts. |
+| C14 | M | No dangling participle | The participle's subject must be the clause subject. |
+| C15 | M | Adjective endings agree | Check case, number and gender. |
+| C16 | M | No invented words | Any word not in a dictionary is a FAIL unless glossed. |
+| C17 | M | Contractions match register | `hab`, `is`, `nem` only where the register allows. |
+| C18 | M | No abstraction pile-up | Count abstract nouns per line. More than one without a referent is a FAIL. |
+| C19 | M | No genitive metaphor chain | Look for `der X des Y` used as an image without a scene. |
+| C20 | M | Sentence length varies | Mark lines over 15 words. Three in a row is a FAIL. |
+
+## D. Prosody, stress and flow
+
+| ID | Tier | Check | Test |
+|---|---|---|---|
+| D1 | M | Stress falls where the rhyme needs it | Mark the primary stress of the rhyme words. |
+| D2 | M | No accidental stress shift | Read aloud; a shifted stress on a content word is a FAIL. |
+| D3 | M | Line length is stable | Compare syllables per line within a section. FAIL above +/-3. |
+| D4 | M | No unbroken line over 60 characters | Count characters; a long line needs a breath mark or a split. |
+| D5 | M | Breath points exist | Find a breath every 2-4 bars. |
+| D6 | M | No consonant pile-up at tempo | Say the line at the target BPM; clusters that slow it are a FAIL. |
+| D7 | M | Pickups are intentional | A line starting before the beat must be marked or obvious. |
+| D8 | M | No swallowed endings | Say the line; endings that disappear are a FAIL. |
+| D9 | M | Syllables per bar suit the tempo | Run `flow_check.py` or count manually against the BPM. |
+| D10 | M | No doubletime outside a doubletime section | Compare syllable density with the section's stated feel. |
+| D11 | M | Hook vowels are open | Check the stressed vowel of the hook's key words. |
+| D12 | M | Hook has no tongue-twister | Say the hook twice at tempo. |
+| D13 | M | Pauses are not padding | Every pause must mark a turn, a breath or a beat. |
+| D14 | M | Line ends land on the beat | Mark the final stress; it should sit on or near the beat. |
+| D15 | M | Enjambment does not break meaning | Read across the line break; if the sense stalls, FAIL. |
+| D16 | E | Does it sit on the beat? | Ask; only a recorded take answers. |
+
+## E. Rhyme
+
+| ID | Tier | Check | Test |
+|---|---|---|---|
+| E1 | M | Every claimed rhyme starts at primary stress | Mark the stress; a match beginning on secondary stress is weaker and must be labelled. |
+| E2 | M | No same-stem match counted as a multi | `Berechnung / Verrechnung` is an echo, not a multi. |
+| E3 | M | No suffix-only match counted | `argumentieren / dokumentieren` is an echo. |
+| E4 | M | Near rhymes are labelled | Assonance and vowel-only matches are named as such. |
+| E5 | M | No spelling-only rhyme | Check the sounds, not the letters. |
+| E6 | M | Vowel length matches for a perfect rhyme | Long against short is a near rhyme. |
+| E7 | M | Coda matches for a perfect rhyme | The sounds after the stressed vowel must agree. |
+| E8 | M | The scheme is consistent within a section | Mark the scheme; an unannounced break is a FAIL. |
+| E9 | M | No rhyme word repeats inside four bars | List rhyme words; check distance. |
+| E10 | M | No filler to reach a rhyme | Any word that exists only for the ending is a FAIL. |
+| E11 | M | No inverted syntax for a rhyme | Reorder the line; if the natural order loses the rhyme, FAIL. |
+| E12 | M | The punchline lands on the rhyme | Mark the punch word; it should be the rhyme word. |
+| E13 | M | Multis are real spans | Check two or more matching stress groups, not one plus filler. |
+| E14 | M | No rhyme on function words only | `und / rund` alone is not a rhyme worth claiming. |
+| E15 | M | Density suits the genre | Compare with the genre card's expectation. |
+
+## F. Image, meaning and voice
+
+| ID | Tier | Check | Test |
+|---|---|---|---|
+| F1 | M | Every image has a referent | Name what the image points at. |
+| F2 | M | One concrete detail per verse | Find it; a verse without one is a FAIL. |
+| F3 | M | No abstraction without a scene | Each abstract noun needs a place, object or action. |
+| F4 | M | No personified feelings | `die Angst schreit` needs a reason beyond decoration. |
+| F5 | M | No free-floating `Freiheit`, `Schmerz`, `Liebe` | Name the object or the scene. |
+| F6 | M | Each verse changes something | State what changed. |
+| F7 | M | The speaker wants something | Name the objective. |
+| F8 | M | The counterpart is identifiable | Name who is addressed. |
+| F9 | M | No line explains the joke | Delete it; if nothing is lost, FAIL. |
+| F10 | M | No moralising | The line shows; it does not instruct. |
+| F11 | M | No costume slang | Every slang word must be one this speaker would use. |
+| F12 | M | No borrowed persona | The voice is this character, not an artist impression. |
+
+## G. Hook
+
+| ID | Tier | Check | Test |
+|---|---|---|---|
+| G1 | M | The hook carries one idea | Summarise it in one sentence. |
+| G2 | M | The hook repeats a load-bearing phrase | Name the phrase and what it carries. |
+| G3 | M | The hook is singable at tempo | Say it twice at the BPM. |
+| G4 | M | The hook does not explain | Check for clauses that justify rather than state. |
+| G5 | M | The hook words match the title | Compare; near-match is allowed. |
+| G6 | M | The final hook escalates | State what is added or turned. |
+| G7 | M | No new information in the last hook | New facts in a final chorus weaken the return. |
+| G8 | M | Hook length is 4-8 bars | Count. |
+
+## H. Slop and cliché
+
+| ID | Tier | Check | Test |
+|---|---|---|---|
+| H1 | M | `in mir` appears at most once | Count. |
+| H2 | M | No `Seele` / `Herz` / `Feuer` cluster | Count within the whole text. Three or more is a FAIL. |
+| H3 | M | No `jede Nacht` / `jeden Tag` filler | Search; each needs a specific content. |
+| H4 | M | No `wir sind` statement lines | Search; a definition line is usually an explanation. |
+| H5 | M | No `doch` at every turn | Count; more than one per section is a tic. |
+| H6 | M | No three-adjective list | Search for triples; each needs a reason. |
+| H7 | M | No rhyme-driven nonsense | Every line must survive being read without its rhyme. |
+| H8 | M | No machine-symmetry | Check for identical line lengths and closed couplets throughout. |
+| H9 | M | No borrowed profundity | A quote or aphorism must be earned by the scene. |
+| H10 | E | Does it sound like a person? | Ask; do not answer. |
+
+## I. Claims and rights
+
+| ID | Tier | Check | Test |
+|---|---|---|---|
+| I1 | B | No native-quality claim without a named reviewer | Search for `native`, `checked`, `verified`. |
+| I2 | B | No performance claim without a recorded take | Search for `flow verified`, `sits on the beat`. |
+| I3 | M | Pronunciation risks are flagged | List words with clusters, umlauts or English spelling. |
+| I4 | B | Numbers and facts are sourced or removed | For each number, name the source. |
+| I5 | B | No third-party lyric quoted | Check against the quotation policy: at most two bars, with source. |
+| I6 | M | Style matches the lyric's genre | Compare the Style prompt with the genre card. |
+
+## How to report
+
+One line per FAIL, nothing else:
+
+```text
+C5 FAIL, bar 7: "wartet auf" needs "auf" + accusative, text has dative.
+E10 FAIL, bar 12: "Energie" exists only to rhyme with "sie".
+D4 FAIL, bar 3: 71 characters without a breath mark.
+```
+
+Then a summary of counts by tier. Do not average, do not score, do not rewrite
+unless asked.
+
+## Calibration — 2026-12-13
+
+Two texts, one model, all 109 items applied:
+
+- **5,467 characters, over the field limit:** 11 FAIL, 1 of them tier B (A1).
+  Beyond the length it found unrhymed couplets, a suffix-only match
+  (`Fiktion / Animation`), a stem echo (`stellst / entstellst`), five `doch` in
+  one verse and a 73-character line without a breath.
+- **4,057 characters, approved by ear:** 3 FAIL, 1 of them tier B — a missing
+  `[End]`. The text was approved on sound, and sound does not catch a package
+  omission. The other two were a verse-length spread and a repeated `doch`.
+
+Both runs applied every item (79 / 11 / 19 and 103 / 3 / 3). A good-sounding text
+can still carry a blocker; that is the point of the list. A finding is not a
+verdict on the song — A1 and A3 decide whether it renders, the rest is a rewrite
+list you are free to ignore.
