@@ -337,10 +337,17 @@ rhyme, a second and distinguishable rhyme type, marked lexical stress and marked
 phonetic spans. Six samples, three per arm.
 
 One arm-A slot failed four 300 s attempts and then succeeded first time at a
-900 s cap. That is a harness finding, not a model failure: the skill arm reads
-reference files before writing, so it is slower, and a cap tuned to the faster
-arm would have silently deleted the slow arm's sample. It is recorded here
-because the first four failures are part of the run.
+900 s cap. That is a harness finding, not a model failure; why that slot was
+slow is not recorded. The cap is documented because the first four failures are
+part of the run. Recorded tool use does not explain the delay: the W02 arm-A
+runs in `pilot/samples/2026-12-11/run-meta.json` list only `skill`, with no file
+read. Nothing in the harness blocked one — W01-A1 and W01-A3 both list `read`,
+and their archived session events (maintainer copy, not committed) show
+`references/rap.md`; the committed run-meta records only the tool name, not the
+path. W01-A2 loaded the skill and read nothing. So the storytelling case opened
+the rap reference, the rap case did not, and the split runs within one case.
+This pilot therefore measured `SKILL.md` alone for W02, not `references/rap.md`,
+and it is not evidence that the reference loads when a rap request arrives.
 
 **Per-dimension verdicts.** Six judgements per cell: three samples × two reads.
 
@@ -355,8 +362,9 @@ because the first four failures are part of the run.
 | Structure / development | 6 / 0 / 0 | 5 / 1 / 0 |
 | Memorability | 6 / 0 / 0 | 6 / 0 / 0 |
 
-The one clear separation is rhyme: the baseline's claims passed both reads on
-all three samples, the skill arm's did not.
+The one separation the judges report is rhyme: the baseline's claims passed
+both reads on all three samples, the skill arm's did not. That is a judge
+verdict, not a verified claim — see the crosscheck below.
 
 **The rhyme finding, checked harder.** Because the rhyme column is the one place
 the arms separate, the claimed spans were re-checked against standard German IPA
@@ -367,14 +375,24 @@ phonetics check, not a native ear.
 - A1's headline rhyme (`verschwunden / gefunden`, two syllables, stress inside
   the span) is correct. One secondary row mislabels a prefix echo as a
   `rührender Endreim` and puts a stress mark on a secondary syllable.
-- A2 claims a three-syllable span for `Berechnung / Besprechung` whose third
-  syllable differs: `[nʊŋ]` against `[çʊŋ]`.
+- A2 has no row in the crosscheck file. The mismatch recorded here
+  (`Berechnung / Besprechung`, third syllable `[nʊŋ]` against `[çʊŋ]`) is the
+  maintainer's reading and is not part of the committed check.
 - A3's headline claim does not hold. The designated multi rests on the secondary
   stress of a compound head (`MI-nus-stunden` / `Ü-ber-stunden`), and the span
   that does carry primary stress (`acht Stunden / Nachtstunden`) differs only by
   a segment outside the span — an echo, not a rhyme.
 
-All three baseline samples' claims survived the same check.
+The baseline was **not** checked: `rhyme-crosscheck-W02.md` holds tables for A1
+and A3 only, with no B rows. Nor can the baseline be assumed clean on a first
+read. B2's headline is `Berechnung / Verrechnung` (one stem, two prefixes); B1
+claims `obendrauf / auf` and `dokumentieren / kommentieren`; B3 claims
+`argumentieren / dokumentieren`. Those are containment and shared-suffix
+echoes, not independent rhyme choices. By the skill's own standard a stem echo
+or a `Suffixreim` is sound-identical from the stress, but the shared morphology
+is doing the work, so it does not count as the required multi. The baseline is
+therefore unverified, not clean, and the rhyme comparison supports no verdict in
+either direction until both arms are checked the same way.
 
 The pattern is consistent and specific: the skill arm produces more rhyme *types*
 and more annotation, and stretches the definition to do it. That is the failure
@@ -390,8 +408,15 @@ mechanically or with a native speaker instead of asking a model whether a rhyme
 **Caveats.** n=3, one model, one case, non-native judges. The disputed spans are
 quoted above, so a reader can re-check them without rerunning anything.
 
-**What this supports.** No quality advantage for the method on W02. On the
-dimension that separates, the neutral baseline was more accurate. Arm A's
+**Post-pilot probe (2026-12-13).** After 5.12.0 made the rap reference a required
+first step, one W02-A1 rerun read `references/rap.md` and
+`rap-technique-examples.md` on the first attempt. That is n=1 and is not part of
+the 2026-12-11 sample set; the ten-slot, two-model gate in `QUALITY-TODO.md`
+remains open.
+
+**What this supports.** No quality advantage for the method on W02. Rhyme
+accuracy separates the arms in the judges' reading, but only arm A was checked,
+so neither arm can be called more accurate on the committed evidence. Arm A's
 naturalness, structure and memorability were equal or slightly ahead, and nothing
 failed outright.
 
@@ -402,7 +427,7 @@ failed outright.
 | Natural German | A ahead (6/0 vs 3/3 concerns) | equal (4/2 both) |
 | Meaning / reference | B ahead (4/2 vs 2/4) | B slightly ahead (4/2 vs 3/3) |
 | Prosody (page) | A ahead (4/2 vs 2/4) | equal (4/2 both) |
-| Rhyme accuracy | not applicable | B ahead (6/0 vs 3/3) |
+| Rhyme accuracy | not applicable | judges: B ahead (6/0 vs 3/3); crosscheck: unverified |
 | Voice, mode, structure, memory | equal or near-equal | equal or near-equal |
 
 Across the twelve samples there is **no consistent quality advantage**. The
