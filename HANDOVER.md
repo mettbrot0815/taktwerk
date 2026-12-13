@@ -13,8 +13,10 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.17.0, public beta
-- Git state: `main` contains version 5.17.0 (PR #21, 2026-12-13). The 5.11.9
+- Version: 5.17.1, public beta
+- Git state: `main` contains version 5.17.0 (PR #21, 2026-12-13). 5.17.1 states
+  the Suno 5,000-character lyric ceiling in `SKILL.md`, `craft.md` and `suno.md`.
+  The 5.11.9
   code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closed the mechanical
   Phase 0 audit findings; 5.13–5.17 added the update check, the one-time ranking
   form and the rating battery. The CI run for each change is recorded on its PR.

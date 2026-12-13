@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.17.0"
+  version: "5.17.1"
 ---
 
 # Taktwerk
@@ -77,7 +77,10 @@ street, trap — and judge the verse against that mode, not a universal score.
    Never draft in one and translate; calques are the fastest way to sound fake.
 5. **Length.** Use 1,200–2,500 characters for a full-song starting point, or
    the section/bar count the user specified. Short forms are valid; never pad a
-   verse or hook to reach a character target.
+   verse or hook to reach a character target. The hard ceiling is **5,000
+   characters** in Suno's lyrics field, tags and line breaks included — about
+   850 German words, not 5,000. Count characters; `check_song.py` errors above
+   5,000 and warns above 3,000, where lines start getting rushed.
 6. **One number by default.** If the lyric needs a fact, one sourced number
    usually lands best, often on the punchline. More are allowed when each adds a
    necessary real detail; never turn a verse into a scoreboard.
