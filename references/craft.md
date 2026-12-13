@@ -168,6 +168,13 @@ edit"), convert it to bars before writing and count as you go. The
 `1,200–2,500 characters` in `SKILL.md` is that budget seen from the page side,
 not a second target.
 
+**The ceiling is 5,000 characters** — the Suno lyrics field, section tags and
+line breaks included. That is roughly 850 German words, because the field counts
+characters. The four example lyrics run from 1,000 characters for a 16er to
+2,400 for a full song, so a 5,000-character text is about twice a normal song.
+Past 3,000 the render starts rushing; the ceiling is not a target. If a draft
+passes it, cut whole bars at block endings — do not shave a word from every line.
+
 Hooks and choruses are usually 8 bars; a 4-bar chorus reads as a chant. In sung
 genres a line can be half a bar and a long line can straddle two — count the
 melody phrase, not the text line.

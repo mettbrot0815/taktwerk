@@ -100,6 +100,9 @@ publish them as a table, so the UI wins **(reported)**:
   dense and technical, and always put the words in the lyrics box. **(reported)**
 - **1,200–2,500 characters of lyrics sings best.** Over ~3,000 the model starts
   rushing lines. Tags and line breaks count against the limit. **(reported)**
+- **5,000 characters is about 850 German or 1,000 English words.** The field
+  counts characters, so German compounds spend the budget faster. Measured on
+  the four example lyrics at 4.9–6.0 characters per word, spaces included.
 - **The Title field is metadata.** A title that never appears in the lyric is
   allowed, but then the hook has to carry the song on its own.
 
