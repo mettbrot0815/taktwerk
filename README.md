@@ -93,8 +93,11 @@ so briefly and offers DEEP.
 ## Install
 
 Requirements: an Agent Skills-compatible agent. Python 3.12+ for the checkers;
-the core uses no network, API key or music account. Core checks run on Windows,
-Ubuntu and macOS; optional audio/G2P smoke tests run on Windows.
+the core uses no network by default, no API key and no music account. The core's
+one opt-in network call is `scripts/check_update.py`, which only reads a public
+version. Optional tools install separately and may download packages. Core
+checks run on Windows, Ubuntu and macOS; optional audio/G2P smoke tests run on
+Windows.
 
 The one command with the [Skills CLI](https://github.com/vercel-labs/skills):
 
@@ -128,6 +131,38 @@ Reload OpenCode (or restart it), then ask `Which skill did you use?` after the
 first task. If the answer is `none`, the folder is in the wrong place. If your
 client does not auto-load skills, tell it to read `SKILL.md` at the start of a
 songwriting session.
+
+## Keeping it current
+
+If you installed with the Skills CLI, its lock file tracks the commit:
+
+```sh
+npx skills check -g --source mettbrot0815/taktwerk   # read-only; exit 1 = update
+npx skills update -g --source mettbrot0815/taktwerk  # applies it
+```
+
+For a manual clone, or a symlink/junction to a git checkout, pull instead:
+
+```sh
+git -C ~/.config/opencode/skills/taktwerk pull
+```
+
+`npx skills update` is the wrong tool for a symlinked dev copy: the installer
+tracks a content hash, so it can report an update even when the files are
+current. Use `git pull` there.
+
+The skill also carries a read-only version check that needs no Node:
+
+```sh
+python scripts/check_update.py
+python scripts/check_update.py --json
+```
+
+It compares the local `metadata.version` with `SKILL.md` on `main` and never
+downloads or installs anything. Exit 0 = current (or this copy is ahead), 1 =
+update available, 2 = could not check (offline, timeout, unreadable response).
+It sends one GET to raw.githubusercontent.com; the rest of the core stays
+offline.
 
 ## The checker
 
@@ -195,7 +230,8 @@ taktwerk/
 ├── references/              # craft, anti-slop, rap, review, second reader, genres, Suno, sources
 ├── scripts/                 # checkers, rhyme_lab, flow_check,
 │                            # check_rap_examples, pronunciation_sheet,
-│                            # setup_tools, doctor, package_beta, validate_skill
+│                            # setup_tools, doctor, check_update,
+│                            # package_beta, validate_skill
 ├── tools/                   # optional G2P and audio
 ├── examples/                # render fixtures, teaching drafts, review-status README
 ├── BETA.md                  # 15-minute tester session and report form

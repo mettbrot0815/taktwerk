@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.12.0, public beta
+- Version: 5.13.0, public beta
 - Git state: `main` contains version 5.12.0 (PR #13, 2026-12-13). The 5.11.9
   code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closes the mechanical
   Phase 0 findings of the 2026-12-13 audit and changes the checker; its CI run is
@@ -137,6 +137,9 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 - `scripts/doctor.py`: reports Python version, core files, optional packages in
   the host and in `tools/.venv`, and ffmpeg, eSpeak NG and portable eSpeak;
   `--json` for agents.
+- `scripts/check_update.py`: opt-in, read-only version check against `main`
+  (`--json`, exit 0/1/2); one GET, never installs. The rest of the core stays
+  offline.
 - `tools/g2p/README.md` and `tools/audio/README.md`: optional backends and the
   take checker. `tools/audio/take_check.py` reports duration, tempo, beat grid
   and an optional faster-whisper transcript.
@@ -196,6 +199,7 @@ pre-commit run --all-files
 python scripts/doctor.py
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
+python scripts/check_update.py --self-test
 python scripts/rhyme_lab.py --self-test
 python scripts/flow_check.py --self-test
 python scripts/check_rap_examples.py --self-test
@@ -460,6 +464,7 @@ python scripts/setup_tools.py --dry-run --all
 python scripts/setup_tools.py --all
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
+python scripts/check_update.py --self-test
 python scripts/rhyme_lab.py --self-test
 python scripts/flow_check.py --self-test
 python scripts/pronunciation_sheet.py --self-test
