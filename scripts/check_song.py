@@ -100,6 +100,7 @@ SLOP = (
     "atemberaubend",
     "das brennende herz",
     "die seele schreit",
+    "in mir",
     "regen wie tränen",
     "für immer",
     "gegen den strom",
@@ -626,6 +627,20 @@ def check(
         warnings.append("only one [Chorus]; a song usually needs a repeat")
     if not any(n == "end" for n in names):
         warnings.append("no [End]; the model may add a fade or a bonus chorus")
+    after_end = [
+        line.strip()
+        for name, lines in secs
+        if section_kind(name) == "end"
+        for line in lines
+        if line.strip()
+    ]
+    if after_end:
+        head = after_end[0]
+        more = "" if len(after_end) == 1 else f" (+{len(after_end) - 1} more)"
+        missing.append(
+            f"lyric after [End]: {head[:40]!r}{more}; "
+            "Suno may sing it or drop it - move it before [End] or remove it"
+        )
 
     def norm(lines):
         return [line.strip().lower() for line in lines if line.strip() and not line.startswith("(")]
@@ -945,6 +960,9 @@ def self_test() -> int:
         assert any("Chorus" in e for e in errors), errors
         stage = good.replace("[End]", "[Bridge]\n(whispered) one more time\n\n[End]")
         assert any("parentheses are sung" in w for w in warns_for(stage))
+        after_end = good.replace("[End]\n", "[End]\nOne more line\n")
+        assert any("after [End]" in e for e in errors_for(after_end)), after_end
+        assert any("after [End]" in w for w in warns_for(after_end, lyrics_only=True))
         assert any(
             "negation in STYLE" in w
             for w in warns_for(good.replace("English vocals,", "no autotune, English vocals,", 1))
@@ -1212,6 +1230,13 @@ def self_test() -> int:
         assert any("stock phrase" in w for w in slop_warns), slop_warns
         assert any("filler" in w for w in slop_warns), slop_warns
         assert any("abstract nouns" in w for w in slop_warns), slop_warns
+        in_mir = warns_for(
+            good.replace(
+                "The door is open and the room is cold",
+                "Das Feuer in mir brennt und niemand sieht es",
+            )
+        )
+        assert any("'in mir'" in w for w in in_mir), in_mir
 
         facts_file = Path(tmp) / "facts.txt"
         facts_file.write_text("Coventry won the 1987 FA Cup final 3-2.", encoding="utf-8")
