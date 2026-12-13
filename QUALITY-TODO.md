@@ -177,8 +177,8 @@ the work.
 
 ## Separate follow-up — Suno performance (not part of this pass)
 
-The render-check tool, the native reviewer and the commercial follow-ups are
-queued in `RESEARCH-TODO.md`, not here.
+The render-check tool, the native/eval evidence, the release debt and the
+commercial follow-ups are queued in `RESEARCH-TODO.md`, not here.
 
 - [ ] Use the next user-supplied render to test the exact Style prompt, model and
   plan, pronunciation, actual tempo, flow, doubletime interpretation, section

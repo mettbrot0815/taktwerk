@@ -1,7 +1,9 @@
 # Research and tooling TODO
 
 Queue for work that is not part of the German-rap lyric pass and not in any
-release. Ordered by the owner's decision on 2026-12-14: **A → B → C**.
+release. Order agreed on 2026-12-14: **A → B → C**. D and E were added the same
+day after a full sweep of unchecked items, stale status files and the release
+artifacts.
 
 Status key: `[x]` done and recorded; `[~]` in progress; `[ ]` not started.
 An item is done when its stated evidence exists, not when the idea is written
@@ -9,49 +11,71 @@ down.
 
 ## Track A - Render check tool
 
-Goal: one command, audio file in, report out. Replaces the ad-hoc probe scripts
-used for the 2026-12-14 render pair.
-
-- [ ] Decide the interface: `render_check.py <audio> --lyric <file> [--bpm N]
-      [--json]`. One file, one report, no config.
+- [ ] Extend `tools/audio/take_check.py` instead of adding a second script. It
+      already reports duration, tempo, beat grid, lyric/bar arithmetic and an
+      optional transcript. Missing: vocal separation, word-level alignment,
+      vocal-active share, plain verdict.
+- [ ] Decide the interface on top of the existing script, e.g.
+      `take_check.py take.mp3 --lyric song.txt --separate --align [--json]`.
+      One file, one report, no config.
 - [ ] Port the validated pipeline: Demucs `htdemucs --two-stems=vocals` →
       faster-whisper `large-v3-turbo` (German, beam 5, VAD) → word-level
       alignment against the lyric → per-line match and missing/extra words.
 - [ ] Report duration, estimated tempo and beats, vocal-active share, mean
-      word match, per-line misses, and a plain verdict line.
+      word match, per-line misses, and a verdict line that names the limit.
+- [ ] Fix the default `--model tiny` (`take_check.py`, line 209). `tiny`
+      hallucinates in a loop on sung German over a beat; `base` is the floor,
+      `large-v3-turbo` the reference. Update the docstring example too.
 - [ ] Decide whether take comparison (`--compare other.mp3`) is in scope or a
       second call. Default: out, keep the first version single-file.
-- [ ] Add a `tools/audio/README.md` with install, model download and the honest
-      limit: ASR output is a heuristic, not a verdict on pronunciation, mix or
-      pocket.
-- [ ] Add `--self-test` that runs without models on a tiny synthetic fixture
-      (alignment and report shape only) and states that ASR is skipped.
+- [ ] Add `tools/audio/README.md` notes for install, model download and the
+      honest limit: ASR output is a heuristic, not a verdict on pronunciation,
+      mix or pocket.
+- [ ] Add a model-free `--self-test` path for alignment and report shape, and
+      state that ASR is skipped.
 - [ ] Reproduce the recorded numbers on the `Zwei Mieter — Noir` pair within a
       stated tolerance, and record the run.
 
 Constraints: optional tool under `tools/`, never required by the core, no
-network, no CI job. Missing packages fail with the install line, not a traceback.
+network beyond the first model download, no CI job. Missing packages fail with
+the install line, not a traceback.
 
-Open question: the Descript cross-check cannot be automated; the tool reports
-one ASR pass and says so. A second pass is a manual step.
+Open question: the Descript cross-check cannot be automated; one ASR pass is
+what the tool reports, and it says so.
 
-## Track B - Native reviewer
+## Track B - Evidence: native review and evaluation
 
-Longest lead time; start in parallel with A.
-
-- [ ] Name one native German rapper or listener, with date, and record what they
-      reviewed: which passages, read aloud or rapped, findings.
-- [ ] Send the prepared packet `.github/eval/NATIVE-REVIEW.md` and agree terms
-      (paid, credit, barter) before sending text.
-- [ ] Record findings as one person's judgement, not as validation of the skill.
-- [ ] Close the gate in `QUALITY-TODO.md` (line 222) only when the record exists.
-
-Note: a 2026-12-14 claim that this had happened was not supplied with who,
-which passages, read vs rapped, or findings. Nothing is recorded; the gate stays
-open.
-
-Unblocks: shipping any example passage again, and the native-review line in the
-release evidence.
+- [ ] **B1 Native reviewer.** Name one native German rapper or listener, with
+      date, and record what they reviewed: which passages, read aloud or rapped,
+      findings. Send `.github/eval/NATIVE-REVIEW.md` and agree terms (paid,
+      credit, barter) before sending text. Record findings as one person's
+      judgement, not as validation of the skill. This closes the gate in
+      `QUALITY-TODO.md` and the fixture release condition.
+- [ ] **B2 Fixture repairs after B1.** `references/rap-fixture-audit.md` lists
+      `Kaliber`'s `trotzdem` hook, the `kein Wort in seinem Leben` filler, the
+      unrhymed sister-call stretch, and `Laufzettel`'s missing end rhyme. Each
+      rewrite waits for a native reader of the changed lines.
+- [ ] **B3 Evaluation ledger.** Twelve of the fourteen registered cases are
+      unrun. For each writing case: three generations; for each review case:
+      three independent passes. Record model/agent, prompt, output, notes and
+      regressions; keep every sample, not the best one. `.github/eval/RESULTS.md`
+      holds the blank rows.
+- [ ] **B4 Rhyme-claim experiment.** Rewrite the rule as specified in
+      `QUALITY-TODO.md` (primary-stress anchor for claimed spans, echo instead
+      of multi for stem/suffix-only pairs), add stress level to `rhyme_lab.py`
+      output, re-run W02 with the same harness, cross-check **both** arms with
+      the same script, compare over-claim rate. Do not claim improvement on this
+      sample alone.
+- [ ] **B5 W02 loading gap.** Ten rap slots across two models, every
+      `run-meta.json` lists `references/rap.md` under `reads`. Two of ten probes
+      passed on 2026-12-13; that is not the gate.
+- [ ] **B6 Human validation sessions.** Kit is ready in `.github/eval/human/`;
+      nothing run. Three sessions, ~2 h total: ranking (4-6 people), rhyme
+      labels (2 + adjudicator), blind A/B (3). Needs tester codes, consent and
+      payment agreed, then results scored into `RESULTS.md`.
+- [ ] **B7 Ranking data consistency.** T01 has `nicht-rangehen` ranked #1 while
+      rated 1/1/1/1, with `rho=+0.62`. Resolve the inconsistency or mark the run
+      unusable before citing it as evidence.
 
 ## Track C - Commercial
 
@@ -61,15 +85,42 @@ release evidence.
       matching domain check. Blocks domain and brand spend.
 - [ ] KYC and USt-IdNr.: deliberately unsent. Decide only when a paid listing is
       real.
+- [ ] Gmail read-only tool is built and self-tested but idle: needs the app
+      password to read the Agensi thread without copy-paste.
 
-Not started on purpose: no brand spend before the name search, no listing
-before the packaging answers.
+## Track D - Release and docs debt
 
-## Open ear check (not a track)
+- [ ] **D1 No tags, no releases.** `dist/` holds 21 beta zips from 5.10.4 to
+      5.22.5; `git tag` is empty and `gh release list` returns nothing.
+      `RELEASE.md` promises an annotated tag and a GitHub Release. Decide:
+      tag 5.22.5 now (nothing is published, so no tag gets moved), or drop the
+      tag step and declare the zip the distribution. Do not leave the checklist
+      promising something that never happens.
+- [ ] **D2 `RELEASE-READINESS.md` is stuck at 5.11.9** and its header says later
+      versions must re-collect evidence. Either run the gate on the current line
+      or mark the file historical and point to `RELEASE.md`.
+- [ ] **D3 `HANDOVER.md` is stale.** It calls 5.17.0 the current release line
+      (main is 5.22.5) and says no rendered take was checked for pocket,
+      delivery or bar adherence (the Noir pair is now recorded). Refresh "Open
+      quality evidence" and "Suno evidence".
+- [ ] **D4 Beta status decision.** Maintenance release, broader public beta
+      announcement, or stay beta. Evidence decides; no label change on vibes.
+
+## Blocked on you
 
 - [ ] Listen to `Zwei Mieter — Noir` take 2 at 0:49 and 1:44. Descript omits
-      „und ich wohn dazwischen“ twice; Whisper hears it. One listen settles
-      whether take 2 has a real omission. Until then the entry stays open.
+      „und ich wohn dazwischen“ twice; Whisper hears it. One listen settles it.
+- [ ] Native-review details: who, when, which passages, read or rapped,
+      findings. Without them B1 stays open.
+- [ ] Gmail app password for the read-only tool.
+- [ ] Agensi reply (waiting on them), and the go/no-go on commercial spend.
+
+## Parked, not queued
+
+- Language expansion (Spanish, French, Portuguese): each needs a native tester,
+  prosody notes and its own slop list. No start before one exists.
+- New genre cards: only if describable in six concrete production terms; each
+  card is a maintenance liability.
 
 ## Decision log
 
@@ -77,3 +128,4 @@ before the packaging answers.
 - 2026-12-14: no Suno downloader tooling; owner-supplied files only (ToS and
   §95a UrhG risk).
 - 2026-12-14: ASR output is model output, never a verdict; the ear decides.
+- 2026-12-14: extend `take_check.py` rather than ship a parallel audio script.
