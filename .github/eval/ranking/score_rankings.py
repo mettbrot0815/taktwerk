@@ -79,18 +79,21 @@ def rank_table(results: list[dict]) -> list[dict]:
         ranks = [result["order"].index(item) + 1 for result in results]
         topics = [result.get("topics", {}).get(item) for result in results]
         topics = [topic for topic in topics if isinstance(topic, (int, float))]
-        rows.append(
-            {
-                "item": item,
-                "n": m,
-                "mean": sum(ranks) / m,
-                "median": statistics.median(ranks),
-                "top1": sum(1 for rank in ranks if rank == 1),
-                "borda": sum(n - rank for rank in ranks),
-                "sum_rank": sum(ranks),
-                "topic_mean": sum(topics) / len(topics) if topics else None,
-            }
-        )
+        row = {
+            "item": item,
+            "n": m,
+            "mean": sum(ranks) / m,
+            "median": statistics.median(ranks),
+            "top1": sum(1 for rank in ranks if rank == 1),
+            "borda": sum(n - rank for rank in ranks),
+            "sum_rank": sum(ranks),
+            "topic_mean": sum(topics) / len(topics) if topics else None,
+        }
+        for key in ("natural", "craft", "voice", "memory"):
+            values = [result.get("ratings", {}).get(item, {}).get(key) for result in results]
+            values = [value for value in values if isinstance(value, (int, float))]
+            row[f"{key}_mean"] = sum(values) / len(values) if values else None
+        rows.append(row)
     rows.sort(key=lambda row: (row["mean"], row["item"]))
     return rows
 
@@ -227,6 +230,10 @@ def markdown_table(headers: list[str], rows: list[list[object]]) -> str:
     return "\n".join(lines)
 
 
+def fmt_mean(value: float | None) -> str:
+    return "–" if value is None else f"{value:.1f}"
+
+
 def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     ranks = rank_table(results)
@@ -248,7 +255,21 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
     write_csv(
         out_dir / "summary.csv",
         ranks,
-        ["item", "label", "n", "mean", "median", "top1", "borda", "sum_rank", "topic_mean"],
+        [
+            "item",
+            "label",
+            "n",
+            "mean",
+            "median",
+            "top1",
+            "borda",
+            "sum_rank",
+            "topic_mean",
+            "natural_mean",
+            "craft_mean",
+            "voice_mean",
+            "memory_mean",
+        ],
     )
     write_csv(out_dir / "cuts.csv", cuts, ["item", "label", "index", "line", "count", "text"])
     write_csv(
@@ -285,9 +306,19 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
             f"{row['median']:.1f}",
             row["top1"],
             row["borda"],
-            "–" if row["topic_mean"] is None else f"{row['topic_mean']:.1f}",
         ]
         for position, row in enumerate(ranks, 1)
+    ]
+    rating_rows = [
+        [
+            row["label"],
+            fmt_mean(row["natural_mean"]),
+            fmt_mean(row["craft_mean"]),
+            fmt_mean(row["voice_mean"]),
+            fmt_mean(row["memory_mean"]),
+            fmt_mean(row["topic_mean"]),
+        ]
+        for row in ranks
     ]
     cut_rows = [[row["label"], row["line"], row["count"], row["text"][:80]] for row in cuts[:20]]
     pair_rows = [
@@ -310,13 +341,24 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
         [
             "## Ranking",
             "",
-            markdown_table(
-                ["Rank", "Item", "Mean", "Median", "Top-1", "Borda", "Thema"], rank_rows
-            ),
+            markdown_table(["Rank", "Item", "Mean", "Median", "Top-1", "Borda"], rank_rows),
             "",
         ]
         if rank_rows
         else ["## Ranking", "", "_No item ranking in this pack._", ""]
+    )
+    rating_section = (
+        [
+            "## Ratings (1–5)",
+            "",
+            markdown_table(
+                ["Item", "Natürlich", "Handwerk", "Stimme", "Bleibt hängen", "Thema"],
+                rating_rows,
+            ),
+            "",
+        ]
+        if rating_rows
+        else []
     )
     arms_section = []
     if key and pairs:
@@ -346,10 +388,16 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
         f"- Testers: {len(results)} ({testers})",
         f"- Items: {len(ranks)}",
         f"- Kendall's W: {'n/a' if w is None else f'{w:.3f}'}",
+        *(
+            ["", "_n < 4: descriptive only; do not report agreement or generalise._"]
+            if len(results) < 4
+            else []
+        ),
         "",
         "Lower mean rank is better. W near 1 means the testers agree on the order.",
         "",
         *ranking_section,
+        *rating_section,
         "## Weakest lines",
         "",
         markdown_table(["Item", "Line", "Picked", "Text"], cut_rows)
@@ -409,8 +457,12 @@ def self_test() -> int:
     results[0]["topics"] = {"a": 5, "b": 3, "c": 1}
     results[1]["topics"] = {"a": 4, "b": 3, "c": 2}
     results[2]["topics"] = {"a": 5, "b": 2, "c": 1}
+    results[0]["ratings"] = {"a": {"natural": 5, "craft": 4, "voice": 3, "memory": 2}}
+    results[1]["ratings"] = {"a": {"natural": 4, "craft": 4, "voice": 3, "memory": 3}}
     ranks = rank_table(results)
     assert abs(ranks[0]["topic_mean"] - 14 / 3) < 1e-9
+    assert abs(ranks[0]["natural_mean"] - 4.5) < 1e-9
+    assert abs(ranks[0]["memory_mean"] - 2.5) < 1e-9
     assert abs(kendall_w(results) - 8 / 18) < 1e-9
 
     results[0]["cuts"] = {"a": {"index": 0, "text": "first"}}

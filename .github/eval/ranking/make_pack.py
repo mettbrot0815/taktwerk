@@ -123,8 +123,9 @@ def examples_pack(with_kaliber: bool) -> dict:
             "Einmalige Einschätzung der Beispieltexte, nicht Teil des "
             f"Song-Workflows. Vier 8-Bar-Beispiele, ein 16er{extra}. Lies alle "
             "Texte einmal, dann sortiere sie: oben der stärkste, unten der "
-            "schwächste. Wähle pro Text die schwächste Zeile. Es gibt keine "
-            "richtige Antwort."
+            "schwächste. Wähle pro Text die schwächste Zeile und bewerte "
+            "Natürlichkeit, Handwerk, eigene Stimme, Merkbarkeit und Thema. "
+            "Es gibt keine richtige Antwort."
         ),
         "items": items,
     }

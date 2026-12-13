@@ -104,6 +104,14 @@
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
+  .ratings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    margin: 10px 0;
+  }
+  .ratings label { font-weight: 600; font-size: .9rem; }
+  .ratings select { margin-top: 4px; }
   .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .pairs > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
   .pairs h3 { margin: 0 0 6px; font-size: 1rem; }
@@ -114,6 +122,7 @@
   .progress { color: var(--muted); font-size: .95rem; }
   @media (max-width: 680px) {
     .pairs { grid-template-columns: 1fr; }
+    .ratings { grid-template-columns: 1fr; }
     .rank { grid-template-columns: 36px 1fr; }
   }
 </style>
@@ -211,6 +220,7 @@
       order: shuffle(items.map((item) => item.id)),
       cuts: {},
       topics: {},
+      ratings: {},
       pairs: {},
       notes: "",
       started: new Date().toISOString(),
@@ -228,6 +238,7 @@
 
   let state = load() || initial();
   state.topics = state.topics || {};
+  state.ratings = state.ratings || {};
   const itemIds = new Set(items.map((item) => item.id));
   if (
     !Array.isArray(state.order) ||
@@ -274,6 +285,12 @@
     return options.join("");
   }
 
+  function ratingOptions() {
+    return ['<option value="">—</option>']
+      .concat([1, 2, 3, 4, 5].map((value) => `<option value="${value}">${value}</option>`))
+      .join("");
+  }
+
   function renderRank() {
     const list = $("rank-list");
     list.innerHTML = state.order
@@ -303,6 +320,20 @@
                 <option value="4">4</option>
                 <option value="5">5 — stark</option>
               </select>
+              <div class="ratings">
+                <label>Klingt natürlich
+                  <select data-rating="natural" data-id="${escapeHtml(id)}">${ratingOptions()}</select>
+                </label>
+                <label>Handwerklich stark
+                  <select data-rating="craft" data-id="${escapeHtml(id)}">${ratingOptions()}</select>
+                </label>
+                <label>Eigene Stimme
+                  <select data-rating="voice" data-id="${escapeHtml(id)}">${ratingOptions()}</select>
+                </label>
+                <label>Bleibt hängen
+                  <select data-rating="memory" data-id="${escapeHtml(id)}">${ratingOptions()}</select>
+                </label>
+              </div>
             </div>
           </li>`;
       })
@@ -317,6 +348,11 @@
       if (cut && Number.isInteger(cut.index)) select.value = String(cut.index);
       const topic = document.querySelector(`select[data-topic="${CSS.escape(id)}"]`);
       if (topic && state.topics[id]) topic.value = String(state.topics[id]);
+      const ratings = state.ratings[id] || {};
+      document.querySelectorAll(`select[data-rating][data-id="${CSS.escape(id)}"]`).forEach((select) => {
+        const value = ratings[select.dataset.rating];
+        if (value) select.value = String(value);
+      });
     });
   }
 
@@ -439,6 +475,17 @@
       save();
       return;
     }
+    if (target.matches("select[data-rating]")) {
+      const id = target.dataset.id;
+      const key = target.dataset.rating;
+      const entry = state.ratings[id] || {};
+      if (target.value) entry[key] = Number(target.value);
+      else delete entry[key];
+      if (Object.keys(entry).length) state.ratings[id] = entry;
+      else delete state.ratings[id];
+      save();
+      return;
+    }
     if (target.matches("select[data-pair-cut]")) {
       const [pairId, side] = target.dataset.pairCut.split(":");
       const pair = pairs.find((entry) => entry.id === pairId);
@@ -500,6 +547,7 @@
       order: state.order,
       cuts: state.cuts,
       topics: state.topics,
+      ratings: state.ratings,
       pairs: Object.entries(state.pairs).map(([id, value]) => ({ id, ...value })),
       notes: (state.notes || "").trim(),
     };
