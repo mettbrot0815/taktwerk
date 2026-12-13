@@ -10,6 +10,11 @@ just to obtain one. Run it when the user asks for a review or audit (DEEP), or
 when the user explicitly asks for a second opinion, and when the host has a
 subagent.
 
+## Contents
+
+Why a fresh context · When to run it · What to pass · The prompt · How to use the answer
+· Hosts · Limits
+
 ## Why a fresh context
 
 The writer has already decided what the lines mean. A fresh context has not, so

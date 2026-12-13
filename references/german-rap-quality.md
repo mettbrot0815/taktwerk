@@ -9,6 +9,12 @@ This is a human-review method, not an automatic quality detector. A clean
 the verse will flow. Do not claim a native-ear verdict unless a native listener
 actually gave one.
 
+## Contents
+
+The quality order · The German mouth test · Rhyme that survives the ear · Flow on the
+page · Mode-specific quality questions · Anti-slop without flattening the art · Review
+hand-back
+
 ## 1. The quality order
 
 Judge a German rap draft in this order. Do not polish a rhyme before checking
