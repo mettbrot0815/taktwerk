@@ -175,8 +175,8 @@ rap line:
 | Shape | Vocal bars | ≈ characters | In Suno |
 |---|---:|---:|---|
 | One 16er | 16 | ~850 | clean |
-| 2 verses + 3 hooks | 56 | ~2,900 | at the rushing edge |
-| 3 verses + 3 hooks | 72 | ~3,800 | rushed, lines get swallowed |
+| 2 verses + 3 hooks | 56 | ~3,000 | at the rushing edge |
+| 3 verses + 3 hooks | 72 | ~3,850 | rushed, lines get swallowed |
 
 A request for three 16s is a request for the last row. Name the cost and offer two
 verses or shorter hooks; do not write 72 bars and hand over a text the renderer

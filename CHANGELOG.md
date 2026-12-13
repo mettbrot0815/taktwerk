@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.18.2 - 2026-12-13
+
+Corrects the length arithmetic and records the mode line in the eval.
+
+- 56 bars at ~53 characters is 2,968 before tags and newlines, and the checker
+  counts both: the figure is **~3,000**, not 2,900, in `SKILL.md` and the
+  `craft.md` table. 72 bars is ~3,850.
+- The handback says how to estimate: about 50 characters per German rap line.
+- `.github/eval/README.md` records that the mode line is the expected first
+  action since 5.18.0 and is not an extra question.
+
 ## 5.18.1 - 2026-12-13
 
 Makes the length budget something a writer can apply without a counter.
