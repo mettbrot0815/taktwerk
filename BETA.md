@@ -57,6 +57,27 @@ never touches your system Python. On Windows use
 `tools/.venv/Scripts/python.exe` for `rhyme_lab.py --g2p gruut` and
 `tools/audio/take_check.py`; on macOS/Linux use `tools/.venv/bin/python`.
 
+## Keeping it current
+
+If you installed with the Skills CLI:
+
+```sh
+npx skills check -g --source mettbrot0815/taktwerk
+npx skills update -g --source mettbrot0815/taktwerk
+```
+
+`check` is read-only and exits 1 when an update exists. If you cloned the repo
+or linked your working copy, update with `git pull` instead; the installer
+tracks a content hash and can report an update for a current dev copy.
+
+No Node? From inside the skill folder:
+
+```sh
+python scripts/check_update.py
+```
+
+It compares the local version with `main` and never installs anything.
+
 ## First session, 15 minutes
 
 1. **A German rap song, no brief.** Say only: "Use Taktwerk. I want a German rap

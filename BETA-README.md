@@ -47,7 +47,8 @@ taktwerk/
 ├── BETA.md               # first session and report form
 ├── references/           # craft, rap, rap-examples, anti-slop, review, second reader, genres, Suno, sources
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
-│                         # check_rap_examples, setup_tools, doctor, validate_skill
+│                         # check_rap_examples, setup_tools, doctor, check_update,
+│                         # validate_skill
 ├── tools/                # optional G2P and audio; install into tools/.venv
 ├── examples/             # render fixtures, teaching drafts and review-status README
 ├── CHANGELOG.md
@@ -57,7 +58,9 @@ taktwerk/
 
 ## What it does not do
 
-- No API calls. It writes text; you paste it into Suno.
+- No Suno API calls. It writes text; you paste it into Suno. The core's one
+  opt-in network call is `python scripts/check_update.py`, a read-only version
+  check.
 - It does not promise that a tag will be obeyed.
 - Syllable counts are approximate. `check_song.py` does not analyse rhyme;
   `rhyme_lab.py` finds spelling- or IPA-based candidates but cannot judge a
@@ -75,6 +78,7 @@ taktwerk/
 python scripts/validate_skill.py .
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
+python scripts/check_update.py --self-test
 python scripts/rhyme_lab.py --self-test
 python scripts/flow_check.py --self-test
 python scripts/check_rap_examples.py

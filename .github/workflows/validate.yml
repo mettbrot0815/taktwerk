@@ -33,6 +33,8 @@ jobs:
         run: python scripts/check_song.py --self-test
       - name: Jobs validator self-test
         run: python scripts/check_jobs.py --self-test
+      - name: Update-check self-test
+        run: python scripts/check_update.py --self-test
       - name: Rhyme-lab self-test
         run: python scripts/rhyme_lab.py --self-test
       - name: Flow-check self-test
