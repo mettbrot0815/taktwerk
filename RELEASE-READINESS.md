@@ -1,9 +1,9 @@
 # Release readiness report
 
-> **Status:** this report covers the **5.11.9** candidate. Version **5.12.0**
-> changes the checker and the rap guidance, so its evidence must be re-collected
-> with `RELEASE.md` before a tag or a beta-label change. Do not read this file as
-> a 5.12.0 readiness claim.
+> **Status:** this report covers the **5.11.9** candidate. Versions **5.12.0** and
+> **5.13.0** change the checker and add the opt-in update check, so their evidence
+> must be re-collected with `RELEASE.md` before a tag or a beta-label change. Do
+> not read this file as a current readiness claim.
 
 Dated evidence for the current release candidate. `RELEASE.md` is the reusable
 checklist; this file is the filled-in result for one candidate. Update it in

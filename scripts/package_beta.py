@@ -37,6 +37,7 @@ INSTALL = """TAKTWERK - BETA INSTALL
 
 Python 3.12+ is needed for the checkers. The core needs no packages.
 Optional G2P/audio: python scripts/setup_tools.py --all (into tools/.venv).
+Update check (read-only, one GET): python scripts/check_update.py
 """
 
 FILES = (
@@ -56,6 +57,7 @@ FILES = (
 SCRIPT_FILES = (
     "check_song.py",
     "check_jobs.py",
+    "check_update.py",
     "check_rap_examples.py",
     "validate_skill.py",
     "rhyme_lab.py",
@@ -121,6 +123,7 @@ def self_test() -> int:
             assert "taktwerk/INSTALL.txt" in names
             assert "taktwerk/scripts/check_song.py" in names
             assert "taktwerk/scripts/check_rap_examples.py" in names
+            assert "taktwerk/scripts/check_update.py" in names
             assert "taktwerk/examples/README.md" in names
             assert not any("__pycache__" in name or ".ruff_cache" in name for name in names)
             assert not any(name.endswith("/") for name in names)
