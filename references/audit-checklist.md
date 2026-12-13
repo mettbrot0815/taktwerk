@@ -32,6 +32,15 @@ list would otherwise flag - a verbatim final chorus, an unrhymed pre-chorus, a
 long line, a labelled near rhyme - mark PASS and add a note. The list supplies
 defaults; the brief is the spec.
 
+## Common misreadings
+
+- Tags are single-bracket: `[Verse]`. There is no `[/Verse]`, and no closing tag of any kind.
+- "At least one concrete detail" tests presence, not count. Two or three images are fine.
+- D3 and D4 are genre-aware: strict in rap, relative to the melody in sung genres.
+- E4 applies only to a line presented as a rhyme. If it is not, N/A.
+- The brief overrides a default: a turn it names is planned, not "new information".
+- N/A is always available. A guess is worse than N/A.
+
 ## A. Package and length
 
 | ID | Tier | Check | Test |
@@ -95,7 +104,7 @@ defaults; the brief is the spec.
 |---|---|---|---|
 | D1 | M | Stress falls where the rhyme needs it | Mark the primary stress of the rhyme words. |
 | D2 | M | No accidental stress shift | Read aloud; a shifted stress on a content word is a FAIL. |
-| D3 | M | Line length is stable | Compare syllables per line within a section. FAIL above +/-3. |
+| D3 | M | Line length is stable within its genre | In rap, syllables per line stay within +/-3 inside a section. In sung genres, compare against the melody phrase, not the line: variation that follows the tune is not a defect. |
 | D4 | M | No line outruns its section | Compare each line with the section's median; 30% longer needs a breath mark or a split. In rap at 90 BPM or faster, also flag any line over 60 characters. Do not apply the 60-character figure to slow sung genres. |
 | D5 | M | Breath points exist | Find a breath every 2-4 bars. |
 | D6 | M | No consonant pile-up at tempo | Say the line at the target BPM; clusters that slow it are a FAIL. |
@@ -228,6 +237,11 @@ Three texts, one model per run, all 109 items applied:
   invented a `[/Verse]` closing tag - Suno has none - and F2 counted images
   instead of checking presence. Both were wording: A4 now says the tag is
   single-bracket, F2 says at least one detail, not exactly one.
+- **The same example, audited independently:** 2 FAIL, 0 tier B. It did not
+  invent the closing tag (that misreading was model-specific) but it counted
+  images again (item-wide) and flagged D3 on a sung verse with a 12/8 syllable
+  spread (genre-blind, like D4 before it). D3 is now genre-aware, and a
+  "Common misreadings" section names the traps up front.
 
 A good-sounding text can still carry a blocker; that is the point of the list. A
 finding is not a verdict on the song — A1 and A3 decide whether it renders, the
