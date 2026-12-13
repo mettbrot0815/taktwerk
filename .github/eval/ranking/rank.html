@@ -161,6 +161,8 @@
     </div>
     <div class="row" style="margin-top:12px">
       <button class="primary" id="export">Ergebnis als JSON speichern</button>
+      <button id="copy">JSON kopieren</button>
+      <button id="share" hidden>Teilen</button>
       <button id="reset">Zurücksetzen</button>
       <span class="progress" id="progress"></span>
     </div>
@@ -427,16 +429,16 @@
     node.className = `status ${ok ? "ok" : "err"}`;
   }
 
-  $("export").addEventListener("click", () => {
+  function resultData() {
     const tester = (state.tester || "").trim();
     if (!/^[A-Za-z0-9_-]{2,20}$/.test(tester)) {
       setStatus("Bitte einen Tester-Code mit 2–20 Zeichen (A–Z, 0–9, _ -) eintragen.", false);
-      return;
+      return null;
     }
     const missing = pairs.filter((pair) => !(state.pairs[pair.id] && state.pairs[pair.id].choice));
     if (missing.length) {
       setStatus(`Bitte noch ${missing.length} Vergleich(e) beantworten.`, false);
-      return;
+      return null;
     }
     const result = {
       tool: "taktwerk-rank",
@@ -450,16 +452,70 @@
       pairs: Object.entries(state.pairs).map(([id, value]) => ({ id, ...value })),
       notes: (state.notes || "").trim(),
     };
-    const blob = new Blob([JSON.stringify(result, null, 2)], { type: "application/json" });
+    return { tester, result, text: JSON.stringify(result, null, 2) };
+  }
+
+  function filename(tester) {
+    return `taktwerk-rank-${tester}-${pack.id}.json`;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      if (ok) resolve();
+      else reject(new Error("copy failed"));
+    });
+  }
+
+  $("export").addEventListener("click", () => {
+    const data = resultData();
+    if (!data) return;
+    const blob = new Blob([data.text], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `taktwerk-rank-${tester}-${pack.id}.json`;
+    link.download = filename(data.tester);
     document.body.appendChild(link);
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
     setStatus("Gespeichert. Schick die JSON-Datei an die Person, die sie dir geschickt hat.", true);
+  });
+
+  $("copy").addEventListener("click", () => {
+    const data = resultData();
+    if (!data) return;
+    copyText(data.text)
+      .then(() => setStatus("JSON kopiert. Du kannst es jetzt in den Chat einfügen.", true))
+      .catch(() => setStatus("Kopieren hat nicht geklappt. Nutze „Ergebnis als JSON speichern“.", false));
+  });
+
+  $("share").addEventListener("click", () => {
+    const data = resultData();
+    if (!data) return;
+    const file = new File([data.text], filename(data.tester), { type: "application/json" });
+    if (!navigator.canShare || !navigator.canShare({ files: [file] })) {
+      setStatus("Teilen wird hier nicht unterstützt. Nutze Speichern oder Kopieren.", false);
+      return;
+    }
+    navigator
+      .share({ files: [file], title: `Taktwerk ${data.tester}` })
+      .then(() => setStatus("Geteilt.", true))
+      .catch((error) => {
+        if (error.name !== "AbortError") {
+          setStatus("Teilen abgebrochen. Nutze Speichern oder Kopieren.", false);
+        }
+      });
   });
 
   $("reset").addEventListener("click", () => {
@@ -472,6 +528,7 @@
 
   if (pack.title) $("title").textContent = pack.title;
   if (pack.intro) $("intro").textContent = pack.intro;
+  if (navigator.share) $("share").hidden = false;
   if (pack.contact) {
     $("contact").hidden = false;
     $("contact").textContent = `Rückgabe: ${pack.contact}`;

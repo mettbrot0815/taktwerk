@@ -37,7 +37,8 @@ INSTALL = """TAKTWERK - BETA INSTALL
 4. Read README.md, then BETA.md for the 15-minute session and the report form.
 5. To update: replace the whole folder with a newer package. Check first with
    python scripts/check_update.py.
-6. Optional: open ranking.html to rank the teaching examples.
+6. Optional, one-time: open ranking.html, or ask the agent to start the ranking,
+   to rank the teaching examples. Not part of writing a song.
 
 Python 3.12+ is needed for the checkers. The core needs no packages.
 Optional G2P/audio: python scripts/setup_tools.py --all (into tools/.venv).
@@ -62,6 +63,7 @@ SCRIPT_FILES = (
     "check_song.py",
     "check_jobs.py",
     "check_update.py",
+    "ranking_form.py",
     "check_rap_examples.py",
     "validate_skill.py",
     "rhyme_lab.py",

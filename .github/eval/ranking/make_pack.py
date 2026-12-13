@@ -114,13 +114,17 @@ def examples_pack(with_kaliber: bool) -> dict:
             }
         )
 
+    variant = "-kaliber" if with_kaliber else ""
+    extra = " und der vollständige Kaliber-Song" if with_kaliber else ""
     return {
-        "id": f"examples-{date.today().isoformat()}",
-        "title": "Taktwerk — Beispiel-Ranking",
+        "id": f"examples{variant}-{date.today().isoformat()}",
+        "title": "Taktwerk — Beispiel-Ranking" + (" mit Kaliber" if with_kaliber else ""),
         "intro": (
-            "Vier 8-Bar-Beispiele und ein 16er. Lies alle Texte einmal, dann "
-            "sortiere sie: oben der stärkste, unten der schwächste. Wähle pro "
-            "Text die schwächste Zeile. Es gibt keine richtige Antwort."
+            "Einmalige Einschätzung der Beispieltexte, nicht Teil des "
+            f"Song-Workflows. Vier 8-Bar-Beispiele, ein 16er{extra}. Lies alle "
+            "Texte einmal, dann sortiere sie: oben der stärkste, unten der "
+            "schwächste. Wähle pro Text die schwächste Zeile. Es gibt keine "
+            "richtige Antwort."
         ),
         "items": items,
     }
@@ -184,6 +188,12 @@ def self_test() -> int:
     pack = examples_pack(with_kaliber=False)
     validate(pack)
     assert len(pack["items"]) == 5
+    assert pack["id"].startswith("examples-")
+    full = examples_pack(with_kaliber=True)
+    validate(full)
+    assert len(full["items"]) == 6
+    assert full["id"].startswith("examples-kaliber-")
+    assert full["id"] != pack["id"]
     assert all(item["id"] for item in pack["items"])
     print("self-test ok")
     return 0
