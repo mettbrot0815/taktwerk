@@ -330,11 +330,18 @@
     $("pairs-list").innerHTML = pairs
       .map((pair) => {
         const chosen = state.pairs[pair.id] || {};
-        const side = (label, data) => `
-          <div>
-            <h3>${escapeHtml(label)}</h3>
-            ${renderLines(data.lines)}
-          </div>`;
+        const side = (label, data) => {
+          const key = label.toLowerCase();
+          return `
+            <div>
+              <h3>${escapeHtml(label)}</h3>
+              ${renderLines(data.lines)}
+              <label for="pair-cut-${escapeHtml(pair.id)}-${key}">Schwächste Zeile ${label}</label>
+              <select id="pair-cut-${escapeHtml(pair.id)}-${key}" data-pair-cut="${escapeHtml(pair.id)}:${key}">
+                ${cutOptions(data)}
+              </select>
+            </div>`;
+        };
         return `
           <div class="card">
             <div class="muted">${escapeHtml(pair.context || "")}</div>
@@ -361,6 +368,13 @@
       const select = document.querySelector(`select[data-confidence="${CSS.escape(pair.id)}"]`);
       const chosen = state.pairs[pair.id];
       if (select && chosen && chosen.confidence) select.value = String(chosen.confidence);
+      ["a", "b"].forEach((side) => {
+        const cutSelect = document.querySelector(
+          `select[data-pair-cut="${CSS.escape(`${pair.id}:${side}`)}"]`,
+        );
+        const cut = chosen && chosen.cuts && chosen.cuts[side];
+        if (cutSelect && cut) cutSelect.value = String(cut.index);
+      });
     });
   }
 
@@ -422,6 +436,18 @@
       const id = target.dataset.topic;
       if (target.value) state.topics[id] = Number(target.value);
       else delete state.topics[id];
+      save();
+      return;
+    }
+    if (target.matches("select[data-pair-cut]")) {
+      const [pairId, side] = target.dataset.pairCut.split(":");
+      const pair = pairs.find((entry) => entry.id === pairId);
+      const entry = state.pairs[pairId] || {};
+      const line = pair && pair[side] && pair[side].lines[Number(target.value)];
+      entry.cuts = entry.cuts || {};
+      if (target.value && line) entry.cuts[side] = { index: Number(target.value), text: line };
+      else delete entry.cuts[side];
+      state.pairs[pairId] = entry;
       save();
       return;
     }
