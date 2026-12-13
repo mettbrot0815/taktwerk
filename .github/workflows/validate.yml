@@ -53,6 +53,13 @@ jobs:
         run: python scripts/check_rap_examples.py --self-test
       - name: Beta package self-test
         run: python scripts/package_beta.py --self-test
+      - name: Eval tool self-tests
+        run: |
+          python .github/eval/ranking/make_pack.py --self-test
+          python .github/eval/ranking/make_pairs_pack.py --self-test
+          python .github/eval/ranking/score_rankings.py --self-test
+          python .github/eval/human/rhyme-gold/check_rhyme_set.py --self-test
+          python .github/eval/human/rhyme-gold/score_rhyme_gold.py --self-test
 
   optional-tools:
     runs-on: windows-latest

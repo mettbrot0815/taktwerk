@@ -83,7 +83,7 @@ taktwerk/
 ├── INSTALL.txt
 ├── SKILL.md              # the method, loaded on use
 ├── BETA.md               # first session and report form
-├── ranking.html          # 15-minute ranking form for the examples
+├── ranking.html          # 20-minute ranking form for the examples
 ├── references/           # craft, rap, rap-examples, anti-slop, review, second reader, genres, Suno, sources
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
 │                         # check_rap_examples, setup_tools, doctor, check_update,

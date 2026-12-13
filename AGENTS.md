@@ -12,7 +12,7 @@ project: bands and projects consume it, they do not own it.
 - `examples/` — regression fixtures and teaching drafts; see `examples/README.md`
   for their purpose and review status.
 - `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`,
-  plus the tester ranking form and scorer in `ranking/`.
+  plus the tester ranking form/scorer and the human validation kit.
 - `QUALITY-TODO.md` — active German rap quality audit; update it as work progresses.
 - `RELEASE.md` — reusable release checklist and evidence classes; the version-
   specific status stays in `QUALITY-TODO.md`.
@@ -122,6 +122,8 @@ project: bands and projects consume it, they do not own it.
    python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
    python scripts/check_jobs.py --strict examples/jobs-example.json
    ```
+
+   CI also runs the eval-tool self-tests under `.github/eval/`.
 
 7. Stage by path and commit in imperative mood, one concern per commit, e.g.
    `Add ska-punk card and tighten the prosody rules`. Never `git add -A` while
