@@ -4,6 +4,9 @@ A self-contained form for beta testers, plus a stdlib scorer. The form runs in
 the browser, keeps answers in `localStorage`, and exports one JSON file per
 tester. Nothing is sent to a server.
 
+This is a one-time validation exercise, not a per-song step. It is not part of
+QUICK or DEEP, and it is not repeated for every track.
+
 This is maintainer tooling under `.github/eval/`; it is not packaged with the
 skill and core scripts never import it.
 
@@ -26,8 +29,12 @@ dist/ranking/pack.json   # labels and item ids, for scoring
 Add the full `Kaliber` song:
 
 ```sh
-python .github/eval/ranking/make_pack.py --with-kaliber
+python .github/eval/ranking/make_pack.py --with-kaliber --out dist/ranking-with-kaliber
 ```
+
+The default is the 5-item pack (`examples-<date>`). `--with-kaliber` is the
+6-item pack (`examples-kaliber-<date>`); use a separate output directory so the
+two HTML files and their JSON results do not collide.
 
 Use a custom pack:
 

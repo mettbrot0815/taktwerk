@@ -294,12 +294,14 @@ reports Python, core files and optional packages.
 update or ahead. It is read-only and never installs. Run it only when the user
 asks whether the skill is current.
 
-### Start the ranking
+### Start the ranking (one-time validation)
 
 When the user says "start the ranking", "rank the examples" or asks for the
 tester form, run `python scripts/ranking_form.py` from the skill root and open
-the printed path or give the user the link. The form is local: it exports JSON
-and uploads nothing. Do not fill it in for them or send the data anywhere.
+the printed path or give the user the link. This is a one-time calibration of
+the teaching examples, not a step in writing a song: never offer it after a
+normal verse or as part of QUICK/DEEP. The form is local: it exports JSON and
+uploads nothing. Do not fill it in for them or send the data anywhere.
 
 `scripts/check_song.py` is stdlib-only and standalone:
 

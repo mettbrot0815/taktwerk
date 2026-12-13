@@ -4,6 +4,9 @@ Everything needed to run the native-review sessions with friends. Three sessions
 about two hours total, preferably on separate days so the same person does not
 see the same texts twice.
 
+These are one-time evidence sessions. They are not part of the song workflow,
+they are not repeated per track, and QUICK/DEEP never call them.
+
 This is maintainer tooling under `.github/eval/`; it is not packaged with the
 skill. All forms are local: they export JSON and never upload anything.
 
@@ -38,13 +41,13 @@ Auswertung für die Taktwerk-Qualitätsprüfung.
 ## Session 1 — ranking the examples
 
 **Materials:** `dist/ranking/rank.html` (5 items) or
-`dist/ranking-kaliber/rank.html` (6 items).
+`dist/ranking-with-kaliber/rank.html` (6 items).
 
 Build them from the repo:
 
 ```sh
 python .github/eval/ranking/make_pack.py
-python .github/eval/ranking/make_pack.py --with-kaliber --out dist/ranking-kaliber
+python .github/eval/ranking/make_pack.py --with-kaliber --out dist/ranking-with-kaliber
 ```
 
 Send the HTML file or a link. The tester enters a code, sorts the texts with

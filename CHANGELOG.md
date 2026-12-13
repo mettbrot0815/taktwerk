@@ -19,9 +19,9 @@ human validation runbook.
   ranking", "rank the examples" or asks for the tester form.
 - `rank.html`: adds **Teilen** (Web Share) and **JSON kopieren** next to the
   JSON download.
-- `.github/eval/human/`: the three-session runbook, the six-label rhyme rubric,
-  50 anchor pairs, two label templates, `adjudication.csv` and a Cohen's-kappa
-  scorer.
+- `.github/eval/human/`: the one-time three-session runbook, the six-label rhyme
+  rubric, 50 anchor pairs, two label templates, `adjudication.csv` and a
+  Cohen's-kappa scorer.
 - The beta zip ships `ranking_form.py`; `doctor.py` treats it as a core file;
   CI runs its offline self-test.
 

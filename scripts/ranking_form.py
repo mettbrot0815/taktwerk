@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Locate or build the tester ranking form.
+"""Locate or build the one-time tester ranking form.
 
 Usage:
   python ranking_form.py
