@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.20.1 - 2026-12-13
+
+Keeps a long track under the field ceiling instead of at it.
+
+- Test: with 5.20.0 and a 4,000–5,000 brief, a no-tools model wrote 90 lines /
+  **5,152 characters** — over the 5,000 limit, so the text would be rejected or
+  clipped. The shape line claimed 4,785 because it ignored tags and line breaks.
+- The long row is now **78–82 lines, ~4,500**, not 88 lines / ~4,800. Aim at the
+  middle of a range, never the top.
+- The handback estimate adds 150 for tags and line breaks; the `craft.md` table is
+  recalibrated to the four measured runs (~55 characters per line before tags).
+- 5.20.0's precedence rule is unchanged: a user-named length still wins.
+
 ## 5.20.0 - 2026-12-13
 
 An explicit length from the user overrides the default band.

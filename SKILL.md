@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.20.0"
+  version: "5.20.1"
 ---
 
 # Taktwerk
@@ -85,10 +85,11 @@ street, trap — and judge the verse against that mode, not a universal score.
 5. **Length.** A full-song starting point is 1,200–2,500 characters; the hard
    ceiling is **5,000** in Suno's lyrics field, tags and line breaks included —
    about 850 German words, not 5,000. **A length the user names wins.** If they
-   ask for 4,000–5,000, write to their range: renders above ~3,000 start rushing,
-   so say that once, then comply. Never cut a text back to the default band after
-   the user asked for a longer one. `check_song.py` errors above 5,000 and warns
-   above 3,000.
+   ask for 4,000–5,000, aim at the middle — about 4,500 — and say once that
+   renders above ~3,000 rush. Never cut a text back to the default band after the
+   user asked for a longer one, and never aim at the top of their range: tags and
+   line breaks add about 200 characters. `check_song.py` errors above 5,000 and
+   warns above 3,000.
 6. **One number by default.** If the lyric needs a fact, one sourced number
    usually lands best, often on the punchline. More are allowed when each adds a
    necessary real detail; never turn a verse into a scoreboard.
@@ -162,11 +163,12 @@ text-only analysis.
   repeat questions the brief already answers.
 - **Frame and shape** — pick the structure before writing lines
   (`references/craft.md`). Budget it in bars: `2 verses x 16 + 3 hooks x 8 = 56`
-  is about 3,000 characters in German rap, where renders start rushing. With no
-  length named, three verses means 12 bars each: `3 x 12 + 3 x 4 = 48`, ~2,600.
+  is about 3,200 characters in German rap, where renders start rushing. With no
+  length named, three verses means 12 bars each: `3 x 12 + 3 x 4 = 48`, ~2,800.
   For a long track at 4,000–5,000, go the other way — three 16s, full hooks, an
-  intro and an outro, about 80–90 lines — and say once that the render may
-  compress. The user's target decides, not the default.
+  intro and an outro, about **78–82 lines**, which lands near 4,500 and leaves
+  headroom under the 5,000 ceiling. Say once that the render may compress. The
+  user's target decides, not the default.
 - **Chorus first for hook-led songs.** If the song lives on a refrain, find the
   hook line before the verses; a narrative or rap track can start with the
   scene.
@@ -192,9 +194,9 @@ For a song being prepared for Suno:
 - Lyrics in Suno format: headers, cues, `[End]`, no commentary inside the block.
 - One line of assumptions, only where you decided for the user.
 - Then one line of shape and size, always: `3 verses x 12 + 3 hooks x 4 = 48
-  lines, ~2,600 characters`. Count every vocal line, `[End]` included, multiply
-  by 55 for German rap, and mark the character count as an estimate when no
-  checker ran. Never report a character count you did not derive this way.
+  lines, ~2,800 characters`. Count every vocal line, `[End]` included, multiply
+  by 55, add 150 for tags and line breaks, and mark the result as an estimate
+  when no checker ran. Never report a character count you did not derive this way.
 - Validator result if a check was run: errors fixed, and each accepted warning
   with its reason.
 - Second-reader verdict if one was run, and one line on what you rejected.
