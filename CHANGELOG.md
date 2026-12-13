@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.18.0 - 2026-12-13
+
+The wizard asks for the mode before it writes.
+
+- `SKILL.md` opens with one line: `QUICK (one draft, one self-check) or DEEP
+  (references, checker, second reader)?`, with QUICK named as the default.
+- The question is skipped when the request already settles it: `prüf`, `check`,
+  `review`, `audit` is DEEP; `schreib`, `improve`, `mach` is QUICK.
+- Silence or "egal" means QUICK. The mode line does not count against the three
+  content questions.
+- README, HANDOVER, BETA and `craft.md` say the same thing, so the documented
+  contract and the file agree.
+
 ## 5.17.1 - 2026-12-13
 
 States the Suno lyric ceiling where a writer will see it.
