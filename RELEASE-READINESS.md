@@ -117,8 +117,8 @@ that would test them is still open.
 `.github/eval/NATIVE-REVIEW.md` is the prepared packet: reviewer roles,
 materials, procedure, per-example questions, recording form and reporting rules.
 No reviewer has been recruited and no verdict is recorded. Every passage in
-`references/rap-examples.md` and `references/rap-technique-examples.md` therefore
-stays an **editorial candidate**.
+`.github/eval/fixtures/` therefore stays an **editorial candidate**, and none is
+shipped as teaching material.
 
 ## 6. Performance / Suno
 
