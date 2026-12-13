@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.19.0"
+  version: "5.19.1"
 ---
 
 # Taktwerk
@@ -190,9 +190,9 @@ For a song being prepared for Suno:
 - Lyrics in Suno format: headers, cues, `[End]`, no commentary inside the block.
 - One line of assumptions, only where you decided for the user.
 - Then one line of shape and size, always: `3 verses x 12 + 3 hooks x 4 = 48
-  lines, ~2,400 characters`. Count lines, multiply by 50 for German rap, and mark
-  the character count as an estimate when no checker ran. Never report a character
-  count you did not derive this way.
+  lines, ~2,600 characters`. Count every vocal line, `[End]` included, multiply
+  by 55 for German rap, and mark the character count as an estimate when no
+  checker ran. Never report a character count you did not derive this way.
 - Validator result if a check was run: errors fixed, and each accepted warning
   with its reason.
 - Second-reader verdict if one was run, and one line on what you rejected.

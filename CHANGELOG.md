@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.19.1 - 2026-12-13
+
+Calibrates the shape line against the third test.
+
+- The model counted 48 lines for a 51-line text: the `[End]` block was left out.
+  The handback now says to count every vocal line, `[End]` included.
+- The multiplier was 50; three test texts measured 50.2, 53.8 and 51.1 characters
+  per line before tags and newlines. It is now 55, so a 48-line estimate reads
+  ~2,600 instead of ~2,400 and errs high rather than low.
+- 72 bars is ~3,900, not 3,850.
+
 ## 5.19.0 - 2026-12-13
 
 Makes the length a shape a writer can state, not a count a model cannot do.
