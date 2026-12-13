@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.17.1 - 2026-12-13
+
+States the Suno lyric ceiling where a writer will see it.
+
+- `SKILL.md` step 5 now names the **5,000-character** hard limit, the ~850-word
+  equivalent and the 3,000-character warning. The entry point previously gave
+  only the 1,200–2,500 soft target, so a draft could meet the brief and still be
+  rejected by the field. The limit is characters, not words.
+- `references/craft.md` puts the ceiling into the bar budget and says how to cut
+  to it: whole bars at block endings, not a word from every line.
+- `references/suno.md` adds the words-per-character estimate measured on the
+  four example lyrics.
+- `references/sources.md` re-checks the limit against three independent 2026
+  sources; Suno still publishes no table.
+
 ## 5.17.0 - 2026-12-13
 
 Adds a per-item rating battery to the validation form.

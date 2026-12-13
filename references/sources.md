@@ -56,7 +56,7 @@ word stress and rap flow · Research — lyrics and popularity · Format — Age
 
 | Claim | Source | Confidence |
 |---|---|---|
-| Style ~1,000 / lyrics ~5,000 / exclude ~1,000 chars; title 80 safe | MusicPrompt v6 guide (limits read off the live form, Sep 2026), https://www.musicprompt.ai/guides/suno-v6-prompt-guide | Medium-high |
+| Style 1,000 / lyrics 5,000 / exclude 1,000 chars; title 80 | MusicPrompt v6 guide (limits read off the live form, Sep 2026), https://www.musicprompt.ai/guides/suno-v6-prompt-guide ; SunoAPI docs, V6 family: style 1,000, lyrics 5,000, negativeTags 1,000, title 80, https://docs.sunoapi.org/suno-api/generate-music ; Skyloop fields guide, checked 2026-10-21, https://skylooprecords.com/en/suno/fields-limits | Medium-high; Suno publishes no table, three independent 2026 sources agree |
 | Weirdness and Style Influence use a 0–100 range; Variety is a five-stop control (0 Off, 1 Normal, 2 High, 3 Extra, 4 Max) | MusicPrompt, https://musicprompt.ai/guides/suno-variety-slider ; suno-cli, https://www.npmjs.com/package/@usedhonda/suno-cli ; v6 FAQ names only 0, https://help.suno.com/en/articles/13924481 | Medium-high; two independent sources, matches the form |
 | Some API wrappers cap `negative_style` at 200 and reject it on free accounts | AI Music API limits, https://api.sunoapi.com/en/blog/suno-ai-prompt-character-limits | Medium (third-party, not Suno) |
 | Free-plan render: a job sending `negative_style`, sliders and forced vocal gender was rejected with `feature_not_on_plan`; the plain title/style/lyrics/model retry worked; two `v6-mini` takes cost 10 credits | Our test, 2026-12-10 | Observed; one Free account |
