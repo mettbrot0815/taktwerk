@@ -32,6 +32,21 @@ certify idiom, rhyme or performance.
 The example ranking is editorial calibration. It cannot answer whether the skill
 writes better rap, because the topics differ and the set is small.
 
+## If you only have two testers
+
+Treat it as a first pass, not a sample. Say "n=2, convenience" wherever the
+numbers appear.
+
+- **Session 1:** use the per-item ratings (naturalness, craft, voice,
+  memorability, topic) and the weakest lines. The overall rank is a weak signal
+  with two people; do not headline it.
+- **Session 3:** use 6 briefs, not 10. Both testers see the same pairs in
+  different orders; report each brief separately.
+- **Session 2:** the 50 anchors are enough for a first kappa. The 120 stratified
+  set is a later session; `check_rhyme_set.py` shows the gap.
+- Do not report Kendall's W as agreement with n=2; the scorer adds an
+  `n < 4` caveat.
+
 ## Before the session
 
 - Decide the tester codes (`T01`…`T06`). No names in the files.
@@ -62,8 +77,9 @@ python .github/eval/ranking/make_pack.py --with-kaliber --out dist/ranking-with-
 ```
 
 Send the HTML file or a link. The tester enters a code, sorts the texts with
-↑/↓, picks the weakest line in each, and exports JSON. They can send the file,
-use **Teilen** on a phone, or **JSON kopieren** and paste it.
+↑/↓, picks the weakest line in each, and rates naturalness, craft, voice,
+memorability and topic interest (1–5 each). They export JSON and can send the
+file, use **Teilen** on a phone, or **JSON kopieren** and paste it.
 
 Tell them: **rank the execution, not the topic.** The form asks "Thema
 interessant?" separately; that rating is reported next to the rank, not folded

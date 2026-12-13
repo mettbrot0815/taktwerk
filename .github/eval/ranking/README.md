@@ -59,9 +59,9 @@ form shows only A/B. Score with `--key`, never with the key in the form.
 Host `rank.html` anywhere static (GitHub Pages, Netlify Drop, an internal
 server) or send the file directly. The tester opens it, enters a short code
 (`T01`), ranks the texts by execution, picks the weakest line in each, rates
-topic interest separately, and clicks **Ergebnis als JSON speichern**. They send
-the downloaded JSON back. In an A/B pack, they also pick the weakest line in A
-and B.
+naturalness, craft, voice, memorability and topic interest, and clicks
+**Ergebnis als JSON speichern**. They send the downloaded JSON back. In an A/B
+pack, they also pick the weakest line in A and B.
 
 A short German message:
 
@@ -110,8 +110,10 @@ python .github/eval/ranking/score_rankings.py results/ \
 
 The scorer writes:
 
-- `summary.md` — ranking, topic means, weakest lines, pairwise results, arms, W.
-- `summary.csv` — item, label, mean rank, median, top-1, Borda, topic mean.
+- `summary.md` — ranking, ratings, topic means, weakest lines, pairwise results,
+  arms, W.
+- `summary.csv` — item, label, mean rank, median, top-1, Borda, topic mean,
+  natural/craft/voice/memory means.
 - `cuts.csv` — line-cut counts per item.
 - `pairs.csv` — A/B/tie counts, majority share, and arm wins when a key is given.
 - `pair_cuts.csv` — line-cut counts per A/B side.

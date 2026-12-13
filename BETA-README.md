@@ -72,7 +72,8 @@ installer tracks a content hash and can report an update for a current dev copy.
 `ranking.html` in this package is a one-time, optional ranking form for the
 teaching examples. It is not part of writing a song and is not repeated per
 track. Enter a code, sort the texts (strongest at the top), pick the weakest line
-in each, and export JSON. It is local only; send the JSON back with your report.
+in each, and rate naturalness, craft, voice, memorability and topic interest.
+Export JSON and send it back with your report.
 
 ## What is inside
 

@@ -6,6 +6,17 @@
   the teaching examples and a stdlib scorer for mean ranks, Kendall's W, line
   cuts and pairwise choices. Eval tooling only; no skill or checker change.
 
+## 5.17.0 - 2026-12-13
+
+Adds a per-item rating battery to the validation form.
+
+- Each item now asks for naturalness, craft, voice and memorability (1–5) next
+  to topic interest, so two testers still produce a usable per-item profile.
+- The summary adds a Ratings table; `summary.csv` carries each mean.
+- With fewer than four testers the summary says: descriptive only.
+- The runbook gains a small-n section for two testers.
+- Eval tooling only; no skill or checker change.
+
 ## 5.16.0 - 2026-12-13
 
 Adds weakest-line capture to the A/B side of the ranking form and pair-cut

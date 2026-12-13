@@ -83,8 +83,9 @@ It compares the local version with `main` and never installs anything.
 `ranking.html` is a one-time, optional form for the teaching examples. It is not
 part of writing a song and is not repeated per track. Open it, or tell your
 agent **„start the ranking“**, then enter a code, sort the texts (strongest at
-the top), pick the weakest line in each, and export JSON. Send the JSON back
-with your report. It runs entirely in your browser.
+the top), pick the weakest line in each, and rate naturalness, craft, voice,
+memorability and topic interest. Export JSON and send it back with your report.
+It runs entirely in your browser.
 
 ## First session, 15 minutes
 
