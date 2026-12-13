@@ -21,6 +21,7 @@ from pathlib import Path
 
 import validate_skill
 
+RANKING = Path(__file__).resolve().parent.parent / ".github" / "eval" / "ranking"
 ZIP_EPOCH = (2026, 1, 1, 0, 0, 0)
 INSTALL = """TAKTWERK - BETA INSTALL
 
@@ -36,6 +37,7 @@ INSTALL = """TAKTWERK - BETA INSTALL
 4. Read README.md, then BETA.md for the 15-minute session and the report form.
 5. To update: replace the whole folder with a newer package. Check first with
    python scripts/check_update.py.
+6. Optional: open ranking.html to rank the teaching examples.
 
 Python 3.12+ is needed for the checkers. The core needs no packages.
 Optional G2P/audio: python scripts/setup_tools.py --all (into tools/.venv).
@@ -101,10 +103,23 @@ def add_bytes(zf: zipfile.ZipFile, arc: str, data: bytes) -> None:
     zf.writestr(info, data)
 
 
+def ranking_html() -> bytes:
+    """Build the tester ranking form from the current examples."""
+    builder = RANKING / "make_pack.py"
+    if not builder.is_file():
+        raise SystemExit(f"missing ranking builder: {builder}")
+    if str(RANKING) not in sys.path:
+        sys.path.insert(0, str(RANKING))
+    import make_pack
+
+    return make_pack.render(make_pack.examples_pack(with_kaliber=False)).encode("utf-8")
+
+
 def build(output: Path) -> Path:
     root = Path(__file__).resolve().parent.parent
     output.parent.mkdir(parents=True, exist_ok=True)
     items = [(arc, src.read_bytes()) for src, arc in entries(root)]
+    items.append(("ranking.html", ranking_html()))
     items.append(("INSTALL.txt", INSTALL.encode("utf-8")))
     items.sort(key=lambda item: item[0])
     with zipfile.ZipFile(output, "w") as zf:
@@ -126,6 +141,7 @@ def self_test() -> int:
             assert "taktwerk/scripts/check_song.py" in names
             assert "taktwerk/scripts/check_rap_examples.py" in names
             assert "taktwerk/scripts/check_update.py" in names
+            assert "taktwerk/ranking.html" in names
             assert "taktwerk/examples/README.md" in names
             assert not any("__pycache__" in name or ".ruff_cache" in name for name in names)
             assert not any(name.endswith("/") for name in names)
@@ -135,6 +151,9 @@ def self_test() -> int:
         assert not errors, errors
         assert "Python 3.12" in (package / "INSTALL.txt").read_text(encoding="utf-8")
         assert (package / "README.md").read_text(encoding="utf-8").startswith("# Taktwerk")
+        ranking = (package / "ranking.html").read_text(encoding="utf-8")
+        assert "taktwerk-rank" in ranking
+        assert "__PACK_JSON__" not in ranking
     print("self-test ok")
     return 0
 
