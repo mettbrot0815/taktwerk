@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.22.5 - 2026-12-13
+
+Records the second run on the approved text, and what it caught.
+
+- Run one: 3 FAILs — missing `[End]`, a verse-length spread, repeated `doch`.
+- Run two: 3 FAILs — the same blocker, the same `doch`, and a real missing
+  preposition (`während euch der Nächste vorüberzieht`; Duden lists
+  `an jemandem vorüberziehen`) that run one had missed.
+- Consequence for use: the tier-B verdict is stable, a craft item can vary by one
+  between runs. Treat a single craft FAIL as a question, and approve nothing on
+  one run alone.
+- Clean example text: 0 FAILs on 5.22.4, which closes the false-positive chase.
+
 ## 5.22.4 - 2026-12-13
 
 Names the traps and scopes the last genre-blind item.
