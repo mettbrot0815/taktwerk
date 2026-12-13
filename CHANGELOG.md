@@ -2,8 +2,11 @@
 
 ## Unreleased
 
-- Add `RESEARCH-TODO.md`: render-check tool, native reviewer and commercial
-  follow-ups, ordered A → B → C on 2026-12-14. Docs only; no skill file changed.
+- Add `RESEARCH-TODO.md`: full open-work inventory in four tracks (render tool,
+  native/eval evidence, commercial, release debt) plus what blocks on the owner.
+  Sweep found 21 beta zips but no tags or GitHub releases, `RELEASE-READINESS.md`
+  stuck at 5.11.9 and `HANDOVER.md` naming 5.17.0 as current. Docs only; no
+  skill file changed.
 - Render evidence: one matched Suno pair (`Zwei Mieter — Noir`, take 1 and 2,
   v6, 86 BPM) analysed with Demucs + Whisper large-v3-turbo and cross-checked
   against a Descript transcript. Word match 94.4/95.5 % (Whisper) and
