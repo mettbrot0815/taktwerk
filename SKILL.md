@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.18.2"
+  version: "5.19.0"
 ---
 
 # Taktwerk
@@ -162,8 +162,9 @@ text-only analysis.
 - **Frame and shape** — pick the structure before writing lines
   (`references/craft.md`). Budget it in bars: `2 verses x 16 + 3 hooks x 8 = 56`
   is about 3,000 characters in German rap, already where renders start rushing.
-  A third 16er adds about 850. Say what it costs and offer two verses instead of
-  writing 72 bars silently.
+  Three verses means **12 bars each**, not 16: `3 x 12 + 3 x 4 = 48 lines`, about
+  2,600 characters. Say what the shape costs and offer two 16s instead of writing
+  72 bars silently.
 - **Chorus first for hook-led songs.** If the song lives on a refrain, find the
   hook line before the verses; a narrative or rap track can start with the
   scene.
@@ -188,9 +189,10 @@ For a song being prepared for Suno:
 - `EXCLUDE:` a short list.
 - Lyrics in Suno format: headers, cues, `[End]`, no commentary inside the block.
 - One line of assumptions, only where you decided for the user.
-- Lyrics length in the handback: `48 lines, ~2,400 characters`, counting about
-  50 characters per German rap line, and marked as an estimate when no checker
-  ran.
+- Then one line of shape and size, always: `3 verses x 12 + 3 hooks x 4 = 48
+  lines, ~2,400 characters`. Count lines, multiply by 50 for German rap, and mark
+  the character count as an estimate when no checker ran. Never report a character
+  count you did not derive this way.
 - Validator result if a check was run: errors fixed, and each accepted warning
   with its reason.
 - Second-reader verdict if one was run, and one line on what you rejected.
