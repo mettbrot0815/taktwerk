@@ -217,9 +217,12 @@ Three texts, one model per run, all 109 items applied:
   Beyond the length it found unrhymed couplets, a suffix-only match
   (`Fiktion / Animation`), a stem echo (`stellst / entstellst`), five `doch` in
   one verse and a 73-character line without a breath.
-- **4,057 characters, approved by ear:** 3 FAIL, 1 of them tier B — a missing
-  `[End]`. The text was approved on sound, and sound does not catch a package
-  omission.
+- **4,057 characters, approved by ear:** first run 3 FAIL, 1 tier B — a missing
+  `[End]`. A second run found A3, C5 and H5: the blocker is stable, the third
+  craft item varies. C5 caught a real missing preposition
+  (`während euch der Nächste vorüberzieht`; Duden lists
+  `an jemandem vorüberziehen`), which the first run missed. Approval by ear
+  catches neither grammar nor a package omission.
 - **A slow acoustic song, 1,780 characters:** 9 FAIL. Two were real (a sung
   parenthetical cue, a case error in „das graue Stahl“); three were the model
   stretching an item past its scope (F2 on a chorus, an invented rhyme claim);
