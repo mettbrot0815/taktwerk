@@ -22,6 +22,12 @@ metaphor. The question is whether the line does its job, not who typed it.
 
 That is checkable without a lexicon. Six tests, in this order.
 
+## Contents
+
+The six tests · The mechanisms · The repair ladder · What is not slop · The usual
+suspects — examples, not a ban · Suno-specific tells · The check before handoff · Where
+this comes from
+
 ## 1. The six tests
 
 1. **Referent.** Ask what the line points to: a place, object, action, memory,

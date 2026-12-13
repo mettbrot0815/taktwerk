@@ -3,6 +3,12 @@
 Load this when writing or rewriting a lyric. `genres.md` is about sound;
 this file is about words.
 
+## Contents
+
+Voice · The three gates · Structure and the arc · Rhyme · Prosody (does it sing?) ·
+German: stress, compounds, cadence · Anti-slop · Facts and numbers · Revision protocol ·
+Diagnostics
+
 ## 1. Voice
 
 Decide four things before the first line and never drift:

@@ -4,6 +4,12 @@ Use this when the user hands you lyrics, a draft, a translation or a finished
 song. The job is diagnosis first, then the smallest edit that fixes the cause.
 Never replace a lyric silently, and never pass a rewrite off as a polish.
 
+## Contents
+
+Read once without editing · Diagnose in this order · Levels in practice · Show the diff
+· Keep-list · German review traps · English review traps · Translation and machine-
+written text · Hand back
+
 ## 1. Read once without editing
 
 Read the whole text before touching a line. Note:

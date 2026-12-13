@@ -10,15 +10,16 @@ Status key: `[x]` complete in the repository; `[~]` in progress;
 are actually recorded — not that the whole quality problem is solved.
 
 Milestone status: the German-rap implementation baseline was merged in PR #6
-(version 5.11.7); the current code baseline is version 5.11.9 at `076ba9f`
-(PR #7, 2026-12-11). PR #8 later synced release-readiness documentation only;
-it changed no skill or script behaviour and required no version bump. The
-implementation and cross-platform CI are shipped. Quality evidence remains
-open: native German listener review, a completed evaluation suite and
-rendered-performance checks. The first matched pilot (W01/W02) ran on
-2026-12-11 and did **not** show a quality advantage over a neutral baseline; it
-did show a skill-arm tendency to over-claim rhyme spans. That finding is the
-next experiment, not a shipped fix.
+(version 5.11.7); version 5.12.0 closes the Phase 0 findings of the 2026-12-13
+audit (the checker sees text after `[End]`, `SKILL.md` carries a rap minimum,
+and the pilot harness records which files a run reads). The implementation and
+cross-platform CI are shipped. Quality evidence remains open: native German
+listener review, a completed evaluation suite and rendered-performance checks.
+The first matched pilot (W01/W02) ran on 2026-12-11 and did **not** show a
+quality advantage over a neutral baseline; its judges reported a skill-arm
+tendency to over-claim rhyme spans. Only arm A was rhyme-crosschecked, so that
+comparison is unverified in both directions. The new rhyme rules ship as craft
+guidance; their effect is the next experiment, not a measured result.
 
 ## Baseline
 
@@ -71,6 +72,12 @@ performance checks and repeated evaluation runs.
   `Kaliber` and the 16-bar example; record findings in
   `references/rap-fixture-audit.md`. Keep storytelling benchmarks separate
   from technical-rhyme benchmarks.
+- [ ] Repair the fixture defects recorded in `references/rap-fixture-audit.md`
+  and `references/rap-examples.md`: `Kaliber`'s `trotzdem` hook, the
+  `kein Wort in seinem Leben` filler and the unrhymed sister-call stretch; and
+  `Laufzettel`'s lack of a working end rhyme. Each rewrite waits for a native
+  reader of the changed lines. A battle example without a rhyme is a
+  repositioning problem as much as a line problem.
 - [x] Preserve deliberately flawed lines as diagnostic negatives with
   line-level findings and repair direction in `references/rap-examples-audit.md`
   and `references/rap-fixture-audit.md`; curated positive/negative teaching
@@ -195,6 +202,13 @@ Later documentation-only commits do not change this code baseline.
 - [x] Record all pilot generations and reviewer decisions; retain failures. No
   sample was re-run for being weak; the only re-runs replaced calls that produced
   no answer at all.
+- [ ] Close the W02 loading gap: run ten rap slots across two models and confirm
+  every `run-meta.json` entry lists `references/rap.md` under `reads`. The 5.12.0
+  wording is the fix under test; one probe is not the gate, and until it passes,
+  W02 is a test of `SKILL.md` plus the rap minimum, not of the reference. A
+  2026-12-13 probe (W02-A1, `deepseek-v4.1-flash-free`) read `rap.md` and
+  `rap-technique-examples.md` on the first attempt; nine slots and a second model
+  remain.
 - [ ] Obtain independent native German review of the teaching examples.
   `.github/eval/NATIVE-REVIEW.md` is the prepared packet; no reviewer recruited.
 - [ ] Test at least one matched Suno render pair if credits and access permit.
@@ -203,16 +217,25 @@ Later documentation-only commits do not change this code baseline.
   Spending credits for an unlistened take was rejected as non-evidence.
 - [ ] Re-run the release checks on the final candidate and inspect the packaged
   install artifact.
-- [ ] Rhyme-claim rule experiment, evidence-backed and **not yet shipped**. The
-  2026-12-11 pilot found that all three skill-arm W02 samples over-claimed a
-  rhyme span (prefix echo labelled a rhyme, a three-syllable span whose third
-  syllable differs, a multi resting on a compound's secondary stress), while all
-  three baseline samples' claims held. Proposed single change: a claimed span
-  starts at the primary lexical stress; a match that begins at a secondary
-  stress or after a differing prefix is labelled as such and is not counted as
-  the required multi. Then re-run W02 with the same harness and compare the
-  over-claim rate. Do not ship the rule on this sample alone, and do not reword
-  an annotation to match a weak line.
+- [ ] Rhyme-claim rule experiment: guidance shipped in 5.12.0, effect **not yet
+  measured**. The
+  2026-12-11 pilot's judges reported that the skill arm over-claimed rhyme spans
+  (prefix echo labelled a rhyme, a three-syllable span whose third syllable
+  differs, a multi resting on a compound's secondary stress). Only arm A was
+  re-checked against IPA (`pilot/samples/2026-12-11/rhyme-crosscheck-W02.md`); the
+  baseline was not, and a first read finds same-stem and suffix-only pairs there
+  too. Proposed change, to be tested in both arms: (a) a claimed span starts at
+  the primary lexical stress; (b) an identical stem under a different prefix, or
+  a match held together only by a shared suffix, is labelled an echo and is not
+  counted as the required multi; (c) `rhyme_lab.py` must show the stress level of
+  each candidate and the guidance must not treat a secondary-stress match as the
+  required multi. Do not "fix" the tool by forcing a primary-stress anchor:
+  compound endings such as `Arbeitszeit / Zahltagsstreit` rhyme on the final
+  element's secondary stress, and a primary-only anchor would miss them. Then
+  re-run W02 with the same harness,
+  check both arms with the same script, and compare the over-claim rate. Do not
+  claim the rule improves outcomes on this sample alone, and do not reword an
+  annotation to match a weak line.
 - [ ] Decide explicitly whether evidence supports a beta maintenance release,
   a broader public beta announcement, or continued beta status. Do not remove
   the beta label or claim general superiority without evidence.
