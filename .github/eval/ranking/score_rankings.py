@@ -239,6 +239,72 @@ def fmt_mean(value: float | None) -> str:
     return "–" if value is None else f"{value:.1f}"
 
 
+RATING_KEYS = ("natural", "craft", "voice", "memory")
+
+
+def rating_mean(result: dict, item: str) -> float | None:
+    ratings = (result.get("ratings") or {}).get(item) or {}
+    values = [ratings.get(key) for key in RATING_KEYS]
+    values = [value for value in values if isinstance(value, (int, float))]
+    return sum(values) / len(values) if values else None
+
+
+def _ranks(values: list[float]) -> list[float]:
+    order = sorted(range(len(values)), key=lambda index: values[index])
+    ranks = [0.0] * len(values)
+    index = 0
+    while index < len(order):
+        end = index
+        while end + 1 < len(order) and values[order[end + 1]] == values[order[index]]:
+            end += 1
+        average = (index + end) / 2 + 1
+        for position in range(index, end + 1):
+            ranks[order[position]] = average
+        index = end + 1
+    return ranks
+
+
+def spearman(xs: list[float], ys: list[float]) -> float | None:
+    rx, ry = _ranks(xs), _ranks(ys)
+    n = len(xs)
+    mean_x, mean_y = sum(rx) / n, sum(ry) / n
+    numerator = sum((x - mean_x) * (y - mean_y) for x, y in zip(rx, ry, strict=True))
+    denominator = (sum((x - mean_x) ** 2 for x in rx) * sum((y - mean_y) ** 2 for y in ry)) ** 0.5
+    return numerator / denominator if denominator else None
+
+
+def data_checks(results: list[dict]) -> list[str]:
+    checks = []
+    for result in results:
+        tester = result.get("tester", "?")
+        order = result["order"]
+        cuts = result.get("cuts") or {}
+        missing = [item for item in order if item not in cuts]
+        if missing:
+            checks.append(f"{tester}: no weakest line for {', '.join(missing)}")
+        means = {item: rating_mean(result, item) for item in order}
+        if len(order) >= 3 and all(value is not None for value in means.values()):
+            # Rank 1 is best; a high rating is best. A consistent tester has a
+            # negative correlation. A positive one suggests the order was filled
+            # weakest-at-top or the ratings were inverted.
+            rho = spearman(
+                [float(order.index(item) + 1) for item in order],
+                [means[item] for item in order],
+            )
+            if rho is not None and rho > 0.5:
+                checks.append(
+                    f"{tester}: rank order and ratings point in opposite directions "
+                    f"(rho={rho:+.2f}); check whether 'strongest at top' was followed"
+                )
+            top = order[0]
+            if means[top] == min(means.values()) and len(set(means.values())) > 1:
+                checks.append(
+                    f"{tester}: {top!r} is ranked #1 but has the lowest rating mean "
+                    f"({means[top]:.1f})"
+                )
+    return checks
+
+
 def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     ranks = rank_table(results)
@@ -246,6 +312,7 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
     pairs = pair_table(results, key)
     pair_cuts = pair_cut_table(results)
     w = kendall_w(results)
+    checks = data_checks(results)
     item_labels, pair_labels = labels(pack)
 
     for row in ranks:
@@ -403,6 +470,10 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
         "",
         *ranking_section,
         *rating_section,
+        "## Data checks",
+        "",
+        *([f"- {check}" for check in checks] if checks else ["_No data checks triggered._"]),
+        "",
         "## Weakest lines",
         "",
         markdown_table(["Item", "Line", "Picked", "Text"], cut_rows)
@@ -427,7 +498,14 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
         "",
     ]
     (out_dir / "summary.md").write_text("\n".join(lines), encoding="utf-8")
-    return {"ranks": ranks, "cuts": cuts, "pairs": pairs, "pair_cuts": pair_cuts, "w": w}
+    return {
+        "ranks": ranks,
+        "cuts": cuts,
+        "pairs": pairs,
+        "pair_cuts": pair_cuts,
+        "w": w,
+        "checks": checks,
+    }
 
 
 def self_test() -> int:
@@ -494,6 +572,21 @@ def self_test() -> int:
     pair_cuts = pair_cut_table(results)
     assert pair_cuts[0]["pair"] == "p1" and pair_cuts[0]["count"] == 2
     assert pair_cuts[0]["side"] == "a"
+    inverted = [
+        {
+            "tester": "T99",
+            "order": ["a", "b", "c"],
+            "cuts": {},
+            "ratings": {
+                "a": {"natural": 1, "craft": 1, "voice": 1, "memory": 1},
+                "b": {"natural": 3, "craft": 3, "voice": 3, "memory": 3},
+                "c": {"natural": 5, "craft": 5, "voice": 5, "memory": 5},
+            },
+        }
+    ]
+    checks = data_checks(inverted)
+    assert any("opposite" in check for check in checks), checks
+    assert any("no weakest line" in check for check in checks), checks
     print("self-test ok")
     return 0
 

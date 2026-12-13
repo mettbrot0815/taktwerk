@@ -110,8 +110,8 @@ python .github/eval/ranking/score_rankings.py results/ \
 
 The scorer writes:
 
-- `summary.md` — ranking, ratings, topic means, weakest lines, pairwise results,
-  arms, W.
+- `summary.md` — ranking, ratings, topic means, data checks, weakest lines,
+  pairwise results, arms, W.
 - `summary.csv` — item, label, mean rank, median, top-1, Borda, topic mean,
   natural/craft/voice/memory means.
 - `cuts.csv` — line-cut counts per item.
@@ -122,6 +122,10 @@ Lower mean rank is better. Kendall's W near 1 means the testers agree on the
 order; near 0 means they do not. Topic means are reported separately; a
 high-topic item can win without being the best-written one. Report W with the
 tester count, never as a quality score by itself.
+
+The **Data checks** section flags a positive rank/rating correlation (a possible
+inverted order) and missing weakest lines. Ask the tester before using a file
+with a warning; do not silently reverse it.
 
 ## Pack schema
 
