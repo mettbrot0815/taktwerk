@@ -25,7 +25,7 @@ certifies native idiom, rhyme or performance.
 | A2 | B | The requested range is met | If the user named a range (for example 4,000-5,000), the count sits inside it. FAIL outside. |
 | A3 | B | `[End]` is present | Search the block for `[End]`. |
 | A4 | B | Section tags are well formed | Every tag is bracketed, on its own line, and opens and closes. |
-| A5 | B | No commentary inside the lyric | No prose, notes, translations or stage directions between tags. |
+| A5 | B | No commentary inside the lyric | No prose, notes, translations or stage directions between tags. Parentheses are **sung**, not interpreted: a cue in `(...)` is a FAIL; move it into a bracketed header. |
 | A6 | B | Title fits | At most 80 characters, one line. |
 | A7 | B | Style fits | At most 1,000 characters. |
 | A8 | B | Exclude fits | At most 1,000 characters. |
@@ -62,7 +62,7 @@ certifies native idiom, rhyme or performance.
 | C7 | M | Collocations are idiomatic | Ask whether a native speaker would say it in this register. |
 | C8 | M | Address form stays consistent | `du`, `ihr`, `Sie` do not mix without a reason. |
 | C9 | M | No accidental dialect mix | Regional forms match one region, or the brief. |
-| C10 | M | Compounds are grammatical | Check linking elements (`-s-`, `-n-`) and gender. |
+| C10 | M | Compounds are grammatical | Check linking elements (`-s-`, `-n-`) and gender. A case or adjective-ending error belongs to C4 or C15, not here. |
 | C11 | M | No double negation unless intended | Count negations per clause. |
 | C12 | M | Pronouns have one referent | For each `er`, `sie`, `es`, name the noun. |
 | C13 | M | Tense is consistent | Mark the tense of each verb; note intentional shifts. |
@@ -81,7 +81,7 @@ certifies native idiom, rhyme or performance.
 | D1 | M | Stress falls where the rhyme needs it | Mark the primary stress of the rhyme words. |
 | D2 | M | No accidental stress shift | Read aloud; a shifted stress on a content word is a FAIL. |
 | D3 | M | Line length is stable | Compare syllables per line within a section. FAIL above +/-3. |
-| D4 | M | No unbroken line over 60 characters | Count characters; a long line needs a breath mark or a split. |
+| D4 | M | No line outruns its section | Compare each line with the section's median; 30% longer needs a breath mark or a split. In rap at 90 BPM or faster, also flag any line over 60 characters. Do not apply the 60-character figure to slow sung genres. |
 | D5 | M | Breath points exist | Find a breath every 2-4 bars. |
 | D6 | M | No consonant pile-up at tempo | Say the line at the target BPM; clusters that slow it are a FAIL. |
 | D7 | M | Pickups are intentional | A line starting before the beat must be marked or obvious. |
@@ -102,7 +102,7 @@ certifies native idiom, rhyme or performance.
 | E1 | M | Every claimed rhyme starts at primary stress | Mark the stress; a match beginning on secondary stress is weaker and must be labelled. |
 | E2 | M | No same-stem match counted as a multi | `Berechnung / Verrechnung` is an echo, not a multi. |
 | E3 | M | No suffix-only match counted | `argumentieren / dokumentieren` is an echo. |
-| E4 | M | Near rhymes are labelled | Assonance and vowel-only matches are named as such. |
+| E4 | M | Near rhymes are labelled | Only for lines positioned as a rhyme. If the pair is not presented as one, N/A — do not invent a rhyme claim. |
 | E5 | M | No spelling-only rhyme | Check the sounds, not the letters. |
 | E6 | M | Vowel length matches for a perfect rhyme | Long against short is a near rhyme. |
 | E7 | M | Coda matches for a perfect rhyme | The sounds after the stressed vowel must agree. |
@@ -120,7 +120,7 @@ certifies native idiom, rhyme or performance.
 | ID | Tier | Check | Test |
 |---|---|---|---|
 | F1 | M | Every image has a referent | Name what the image points at. |
-| F2 | M | One concrete detail per verse | Find it; a verse without one is a FAIL. |
+| F2 | M | One concrete detail per verse | Verses only. A hook carries its own image or none; do not apply this item to a chorus. |
 | F3 | M | No abstraction without a scene | Each abstract noun needs a place, object or action. |
 | F4 | M | No personified feelings | `die Angst schreit` needs a reason beyond decoration. |
 | F5 | M | No free-floating `Freiheit`, `Schmerz`, `Liebe` | Name the object or the scene. |
@@ -141,7 +141,7 @@ certifies native idiom, rhyme or performance.
 | G3 | M | The hook is singable at tempo | Say it twice at the BPM. |
 | G4 | M | The hook does not explain | Check for clauses that justify rather than state. |
 | G5 | M | The hook words match the title | Compare; near-match is allowed. |
-| G6 | M | The final hook escalates | State what is added or turned. |
+| G6 | M | The final hook escalates or earns its repeat | State what is added or turned. A verbatim repeat is a craft choice: FAIL only if it adds nothing and the brief asked for a turn. |
 | G7 | M | No new information in the last hook | New facts in a final chorus weaken the return. |
 | G8 | M | Hook length is 4-8 bars | Count. |
 
@@ -182,11 +182,12 @@ D4 FAIL, bar 3: 71 characters without a breath mark.
 ```
 
 Then a summary of counts by tier. Do not average, do not score, do not rewrite
-unless asked.
+unless asked. One defect gets one ID: report it under the most specific item, and
+do not stretch a category to fit.
 
 ## Calibration — 2026-12-13
 
-Two texts, one model, all 109 items applied:
+Three texts, one model per run, all 109 items applied:
 
 - **5,467 characters, over the field limit:** 11 FAIL, 1 of them tier B (A1).
   Beyond the length it found unrhymed couplets, a suffix-only match
@@ -194,9 +195,15 @@ Two texts, one model, all 109 items applied:
   one verse and a 73-character line without a breath.
 - **4,057 characters, approved by ear:** 3 FAIL, 1 of them tier B — a missing
   `[End]`. The text was approved on sound, and sound does not catch a package
-  omission. The other two were a verse-length spread and a repeated `doch`.
+  omission.
+- **A slow acoustic song, 1,780 characters:** 9 FAIL. Two were real (a sung
+  parenthetical cue, a case error in „das graue Stahl“); three were the model
+  stretching an item past its scope (F2 on a chorus, an invented rhyme claim);
+  four were D4's 60-character rap threshold applied to a sung genre. The four
+  misfires changed the wording, not the song: D4 is now relative to the section,
+  F2 says verses only, E4 only applies to a stated rhyme, and A5 names the
+  parentheses rule.
 
-Both runs applied every item (79 / 11 / 19 and 103 / 3 / 3). A good-sounding text
-can still carry a blocker; that is the point of the list. A finding is not a
-verdict on the song — A1 and A3 decide whether it renders, the rest is a rewrite
-list you are free to ignore.
+A good-sounding text can still carry a blocker; that is the point of the list. A
+finding is not a verdict on the song — A1 and A3 decide whether it renders, the
+rest is a rewrite list you are free to ignore.
