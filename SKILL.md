@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.20.1"
+  version: "5.21.0"
 ---
 
 # Taktwerk
@@ -285,9 +285,7 @@ it natively at L1/L2 — do not translate it again.
   symmetry), the repair ladder with a worked rewrite, and what is *not* slop.
 - `references/rap.md` — the bar, rhyme ladder, phonetic distinctions, flow and stress, verse QA, mode-relative diagnosis and scene map.
 - `references/german-rap-quality.md` — German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath diagnostics, mode-relative quality questions and honest performance-status labels.
-- `references/rap-examples.md` — four complete 8-bar editorial candidates (battle, storytelling, trap/melodic and street/social portrait); not native-speaker certified or performance-tested.
-- `references/rap-technique-examples.md` — annotated positive technique candidates; sound labels are conservative and performance sketches remain unverified.
-- `references/rap-examples-audit.md` and `references/rap-fixture-audit.md` — historical audits of superseded teaching passages and repository fixtures.
+- `references/rap-examples-audit.md` and `references/rap-fixture-audit.md` - historical audits of superseded teaching passages and repository fixtures. Positive example passages live in `.github/eval/fixtures/` as evaluation material; they are not shipped and are not teaching models.
 - `references/review.md` — diagnosis order, L0–L3 worked examples in German and
   English, the diff format and the keep-list.
 - `references/subagent-review.md` — the fresh-context second reader: when to

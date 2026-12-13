@@ -16,9 +16,10 @@ phonetic: does it sound intentional over the beat?
 
 **The promise of this file:** tell when a line looks right and sounds wrong.
 
-For annotated German examples of internal sound, rhyme tails, end-rhyme chains,
-stress sketches and density contrast, see `rap-technique-examples.md`. They are
-editorial drafts, not native-speaker or performance-certified examples.
+For the technique itself - internal sound, rhyme tails, end-rhyme chains, stress
+sketches and density contrast - use this file. Positive example passages are
+evaluation fixtures in the repository (`.github/eval/fixtures/`), not shipped
+teaching material.
 
 ## Contents
 
@@ -359,10 +360,10 @@ spoken hook, say so in the header (`[Hook: spoken, full beat]`) and keep
 
 ## 10. Verse QA: five passes before a verse ships
 
-Do not treat a page-only sample as a gold standard. The four replacement passages in
-`rap-examples.md` are editorial candidates; their structure is checked by a
-script, but idiom, rhyme and flow still need a native German listener and a
-performed read.
+Do not treat a page-only sample as a gold standard. The skill ships no positive
+example passages: the repository keeps candidate passages as evaluation fixtures
+in `.github/eval/fixtures/`, and their idiom, rhyme and flow still need a native
+German listener and a performed read.
 
 For each line, run five passes:
 
@@ -385,8 +386,9 @@ A rhyme is not a win if it makes the German worse. A dense scheme is not a win i
 the speaker disappears. A clean syllable count is not proof of flow. The final
 decision belongs to the voice on the beat, not to the linter.
 
-The example passages are in `rap-examples.md`; none is called native-perfect
-until independent native rappers have reviewed it.
+No passage is called native-perfect until independent native rappers have
+reviewed it. That is why none ships as a model: the fixtures stay in the
+repository and are checked by a script, not quoted as teaching text.
 
 ## 11. Scene
 

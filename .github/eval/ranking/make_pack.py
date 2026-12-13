@@ -7,9 +7,10 @@ Usage:
   python make_pack.py --pack my-pack.json --out dist/ranking
   python make_pack.py --self-test
 
-The default pack uses the four 8-bar examples in references/rap-examples.md and
-the 16-bar example. The output is one HTML file with the pack embedded, so a
-tester can open it without a server, rank, and export JSON.
+The default pack uses the four 8-bar examples in
+`.github/eval/fixtures/rap-examples.md` and the 16-bar example. The output is one
+HTML file with the pack embedded, so a tester can open it without a server,
+rank, and export JSON.
 
 Maintainer tooling only: it is not part of the skill package and core scripts
 never import it.
@@ -26,7 +27,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
-RAP_EXAMPLES = ROOT / "references" / "rap-examples.md"
+RAP_EXAMPLES = ROOT / ".github" / "eval" / "fixtures" / "rap-examples.md"
 EXAMPLE_16 = ROOT / "examples" / "example-de-rap-16.txt"
 EXAMPLE_SONG = ROOT / "examples" / "example-de.txt"
 TEMPLATE = HERE / "rank.html"
