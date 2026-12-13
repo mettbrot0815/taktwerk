@@ -1,9 +1,32 @@
 # Changelog
 
-## Unreleased
+## 5.12.0 - 2026-12-13
 
-Documentation only; no skill, craft or checker behaviour change.
+Closes the mechanical Phase 0 findings of the 2026-12-13 audit and puts the
+decisive rap rules where a run cannot miss them. The checker now reports lyrics
+after `[End]`; `SKILL.md` carries a rap minimum; the pilot record no longer
+claims a baseline check that was not run. The Kaliber craft lines stay open for
+native review.
 
+- `check_song.py` reports any non-empty line after `[End]` — an error in song
+  mode, a warning in `--lyrics-only`/`--verse-only` — with a self-test. The line
+  was previously dropped from the analysis without a word. The `in mir` reflex
+  is now flagged as a possible stock phrase, so a named anti-slop mechanism gets
+  a mechanical warning instead of passing unremarked.
+- Removes the stray `Ich geh.` after `[End]` from `examples/example-de.txt` and
+  `examples/jobs-example.json`.
+- Fixes `weggesieht` to `wegsieht` in the `Laufzettel` craft note.
+- Adds a **Rap minimum** block to `SKILL.md` (bars, primary stress, stem and
+  suffix echoes, honest rhyme labels, one good and one weak pair), makes reading
+  `references/rap.md` a required first step, and states that a brief asking for
+  rhyme analysis overrides QUICK's limit on unrequested rhyme reports.
+- Adds the stem-echo / `Suffixreim` rule to `references/rap.md` and a
+  contents list to every reference over 100 lines.
+- `run_pilot.py` records the path of every `read` in `run-meta.json`; the pilot
+  README no longer explains the slow W02 slot as reference reading.
+- Corrects `.github/eval/RESULTS.md`: the W02 arm-A runs read no reference file,
+  and only A1 and A3 were rhyme-crosschecked, so the baseline is unverified, not
+  clean. Updates `QUALITY-TODO.md` and the fixture audit to match.
 - Adds `RELEASE.md`, a reusable release checklist with the evidence classes
   (automated, mechanical, editorial, native, performance), the clean-install
   package test and the publish/verify steps. The version-specific status stays in

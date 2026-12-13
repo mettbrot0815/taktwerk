@@ -8,6 +8,13 @@ not as claims that notation proves a pocket.
 The point is not to maximize rhyme density. Every technique must leave the
 sentence natural and make the thought clearer, sharper or more musical.
 
+## Contents
+
+Internal sound without rhyme-first syntax · A multi that serves the sentence · Density
+contrast: straight phrase, fast burst, release · Syncopation and pickup: annotate the
+intention, then test it · Technique versus line quality · Review checklist · Technical
+boom-bap: two defensible rhyme devices in one scene
+
 ## 1. Internal sound without rhyme-first syntax
 
 Theme: a worker challenges an incorrect payslip.

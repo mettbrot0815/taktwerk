@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline.
 metadata:
   author: mettbrot0815
-  version: "5.11.9"
+  version: "5.12.0"
 ---
 
 # Taktwerk
@@ -55,15 +55,17 @@ objects, thirty seconds before, one quoted sentence. Then ask only what is still
 missing. Do not use the moves to avoid the wizard when the user wants to define
 the song.
 
-**Rap.** A Deutschrap, boom-bap or trap request also loads `references/rap.md`.
-One bar often maps to one written line, but pickups, enjambment, subdivisions
-and multi-bar phrases are normal. Build the rhyme from sound, not spelling.
-Draft eight bars first when the user has not specified a length. In battle mode,
-payoffs often land at block endings; storytelling may delay them. Establish the
-speaker's objective and scene counterpart early enough to keep the listener
-oriented, but let a compelling scene-setting opening earn its delay. Name the
-mode — battle, storytelling, street, trap — and judge the verse against that
-mode, not a universal score.
+**Rap.** A Deutschrap, boom-bap or trap request has one required first step:
+read `references/rap.md` before drafting. It is not optional background. If the
+host cannot read files, say so and follow the rap minimum below — do not imply
+the reference was consulted. One bar often maps to one written line, but
+pickups, enjambment, subdivisions and multi-bar phrases are normal. Build the
+rhyme from sound, not spelling. Draft eight bars first when the user has not
+specified a length. In battle mode, payoffs often land at block endings;
+storytelling may delay them. Establish the speaker's objective and scene
+counterpart early enough to keep the listener oriented, but let a compelling
+scene-setting opening earn its delay. Name the mode — battle, storytelling,
+street, trap — and judge the verse against that mode, not a universal score.
 
 1. **Who sings, to whom?** A band to a room, a character to one person, a
    narrator to themselves. Pick one and keep it.
@@ -84,6 +86,30 @@ mode, not a universal score.
    sentence. In fiction, invent a detail that belongs to this character and
    world. Do not interrogate for a true fact when the brief is clearly fictional.
 
+### Rap minimum
+
+The floor for a rap request, whether or not `references/rap.md` was read. These
+are craft rules (practice), not measurements.
+
+- **Count bars, not lines.** A 16er is 16 bars; pickups, enjambment and
+  multi-bar phrases are normal. One written line is not automatically one bar.
+- **Rhyme runs from the stressed vowel.** A full rhyme starts at the primary
+  lexical stress of both words. If the match opens on a secondary stress, it is
+  a weaker rhyme: name it and do not sell it as the required multi.
+- **Check what produces the rhyme.** A shared stem under a different prefix
+  (`Berechnung / Verrechnung`) or a shared productive suffix
+  (`argumentieren / dokumentieren`) sounds like a rhyme, but the morphology is
+  doing the work, not the line. Label it a stem echo or a `Suffixreim`, and do
+  not count it as the required multi.
+- **Label the type or drop the claim.** `Endreim`, `Binnenreim`, `Assonanz`,
+  `Suffixreim`, `kein Reim`, or say "stem echo" in plain words. An unlabelled
+  "rhyme" is a promise the line may not keep.
+- **Worked pair.** Good: `verschwunden / gefunden` — the match starts at the
+  primary stress, the onsets and the stems differ. Weak:
+  `Berechnung / Verrechnung` — the match starts at the primary stress, but the
+  shared stem carries it. If you cannot say which one your pair resembles, you
+  have not checked it.
+
 ## Workflow
 
 ### QUICK — default for ordinary writing
@@ -101,11 +127,13 @@ mode, not a universal score.
    assumption or unresolved limitation matters.
 
 QUICK limits: no subagents, no repeated checker calls, no IPA/G2P or
-pronunciation tables, no separate rhyme report, and no multiple edit rounds.
-Do not run scripts by default for an ordinary 16er. If the user explicitly asks
-for a mechanical check, run the relevant checker once and report only actionable
-findings. Never claim that QUICK has verified beat fit or native-speaker
-naturalness.
+pronunciation tables, no unrequested rhyme report, and no multiple edit rounds.
+If the brief explicitly asks for rhyme analysis, stress marks or phonetic
+spans, the brief wins: give it in the same single pass, check each claim against
+the rap minimum, and label what you could not verify. Do not run scripts by default for an ordinary 16er. If the
+user explicitly asks for a mechanical check, run the relevant checker once and
+report only actionable findings. Never claim that QUICK has verified beat fit or
+native-speaker naturalness.
 
 ### DEEP — explicit review and evaluation
 
@@ -278,8 +306,9 @@ python scripts/check_song.py --self-test
 
 It checks limits, structure, chorus consistency, line length, number density,
 filler and slop, negations in Style, repeat shorthand and overlong section cues,
-stage directions sung inside parentheses, and reports title mentions, the
-repeated hook, chorus shape, the final-chorus delta and section order. It warns
+stage directions sung inside parentheses, and text after `[End]`. It reports
+title mentions, the repeated hook, chorus shape, the final-chorus delta and
+section order. It warns
 when no line repeats or the most repeated line sits outside the chorus. For
 German lyrics it warns on transliterated umlauts, lines leaning English
 according to a small stop-word heuristic, a German lyric whose STYLE never says

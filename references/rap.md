@@ -20,6 +20,15 @@ For annotated German examples of internal sound, rhyme tails, end-rhyme chains,
 stress sketches and density contrast, see `rap-technique-examples.md`. They are
 editorial drafts, not native-speaker or performance-certified examples.
 
+## Contents
+
+- **Diagnosis:** §1 five tests · §2 the bar · §3 rhyme ladder · §4 what rhymes ·
+  §5 the `-en` question · §6 cheap-rhyme diagnostics · §7 Binnenreim
+- **Writing:** §8 flow and stress · §9 the 16 · §10 verse QA · §11 scene
+- **German specifics:** §12 anti-slop · §13 regional markers
+- **Context:** §14 listening across the scene · §15 what the checker can hear ·
+  §16 Suno
+
 ## 1. The five tests
 
 Run these before the checker.
@@ -223,6 +232,15 @@ the stress is wrong and the line sounds dubbed. The bar decides, not the page.
 - **Quantity must match, but quantity alone is not enough.** A perfect rhyme
   also needs the stressed vowel quality and the following sound sequence to
   correspond.
+- **A claim starts at the primary stress.** If the matching sounds begin on a
+  secondary stress, or only after a differing unstressed prefix, the pair is a
+  weaker rhyme: label it and do not count it as the required multi.
+  *(Judgement)*
+- **Name the morphology when it carries the rhyme.** `Berechnung / Verrechnung`
+  (same stem, different prefix) and `argumentieren / dokumentieren` (same
+  productive suffix) are sound-identical from the stress, but the shared
+  morpheme is doing the work. Call them a stem echo and a `Suffixreim`, and do
+  not present them as evidence of rhyme technique. *(Judgement)*
 
 ## 5. The `-en` question
 

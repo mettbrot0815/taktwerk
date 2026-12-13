@@ -1,5 +1,10 @@
 # Release readiness report
 
+> **Status:** this report covers the **5.11.9** candidate. Version **5.12.0**
+> changes the checker and the rap guidance, so its evidence must be re-collected
+> with `RELEASE.md` before a tag or a beta-label change. Do not read this file as
+> a 5.12.0 readiness claim.
+
 Dated evidence for the current release candidate. `RELEASE.md` is the reusable
 checklist; this file is the filled-in result for one candidate. Update it in
 place when a candidate changes, and keep the date.
@@ -92,18 +97,20 @@ Samples, prompts, key, both judge sheets and the cross-check are committed under
 
 Result, stated plainly: **the pilot does not show a quality advantage for the
 skill.** On W01 the skill arm had fewer naturalness and prosody concerns and a
-cleaner ending; on W02 the arms tied on naturalness and the neutral baseline was
-more accurate on rhyme. Across both cases there is no consistent win, and the
-one consistent pattern is a skill-arm tendency to over-claim rhyme spans — the
-behaviour the skill's own reference warns about.
+cleaner ending; on W02 the arms tied on naturalness, and the rhyme dimension
+separated only in the judges' reading. Only arm A was crosschecked against IPA,
+so neither arm is verified more accurate on rhyme, and W02 measured `SKILL.md`
+alone because the rap runs opened no reference file. Across both cases there is
+no consistent win, and the one consistent pattern is a skill-arm tendency to
+over-claim rhyme spans — the behaviour the skill's own reference warns about.
 
 That is a useful result, not a failed run. It kills the superiority claim and it
 names the next experiment. It does not replace native review: both judges are
 language models, and a page read is not a performance test.
 
-No craft edit was made on this evidence. A single, testable rule change is
-proposed in `QUALITY-TODO.md` and would be verified by re-running the same
-harness, not by assertion.
+No craft edit was made on the 2026-12-11 evidence. Version 5.12.0 ships the
+rhyme rules as guidance, not as a measured improvement; the repeat experiment
+that would test them is still open.
 
 ## 5. Native review
 

@@ -10,6 +10,12 @@ The old findings remain in [rap-examples-audit.md](rap-examples-audit.md) as a
 record of what was wrong with the previous drafts. Do not treat those findings
 as descriptions of these replacement passages.
 
+## Contents
+
+Battle / punchline — „Laufzettel“ · Storytelling — „Rückgabe“ · Trap / melodic — „Nicht
+rangehen“ · Street / social portrait — „Spätschicht“ · Adversarial pair — when the rhyme
+chooses the sentence · Review status and required checks
+
 ## 1. Battle / punchline — „Laufzettel“
 
 **Intent:** controlled battle voice; the opponent's borrowed persona is exposed
@@ -35,7 +41,7 @@ Du hast den Auftritt auswendig gelernt — nur nicht, wer du bist
 
 **Craft notes:** The angle is now explicit: the opponent recites a borrowed
 career and depends on a cue. The final couplet pays off that setup in plain
-language. „Beleg / längst“, „passiert / bist“ and „weggesieht / steht“ are not
+language. „Beleg / längst“, „passiert / bist“ and „wegsieht / steht“ are not
 presented as clean rhyme pairs; this is an argument-led battle example, not a
 technical rhyme demonstration. „Angst, die sich verkleidet“ is a familiar
 personification and may be the least distinctive image in the block. The
@@ -161,6 +167,9 @@ needs evidence rather than a slogan.
 - Read-aloud / rap performance at stated BPM: pending.
 - Rhyme and stress labels: deliberately conservative; no phonetic tool or
   performance recording is claimed here.
+- **Battle rhyme:** `Laufzettel` has no working end rhyme. Its craft note says so;
+  it is an argument-led opening, not a rhyme demonstration. Do not use it to teach
+  battle rhyme until it is replaced or rewritten.
 - These passages are not certified examples and should not be used as evidence
   that the skill consistently generates this quality. Run the fixed evaluation
   suite repeatedly and record every sample, including failures.

@@ -4,6 +4,12 @@ Load this after the text is written and validated, when the job is to get a
 finished take without burning credits. Field mechanics live in `suno.md`;
 current model and download facts were rechecked on 2026-12-11; other changing feature details are labelled where they matter.
 
+## Contents
+
+Pick the path before generating · Generate and judge · Fix without rerolling · Voices,
+Personas, Studio, MCP · Pronunciation and performance copy · Troubleshooting · Render
+packages for someone else's account · Plans, downloads, rights · Free-plan realities
+
 ## 1. Pick the path before generating
 
 | Situation | Path |

@@ -13,6 +13,12 @@ German, rhyme quality, rap flow, originality or performance quality.
 | `example-en.txt` | English indie-folk fixture | Package and song-structure checks | Independent English-language songwriting review |
 | `jobs-example.json` | Example render package containing `Kaliber` and an English song | Schema, source freshness and lyric/package consistency | Whether the style metadata and actual takes behave as intended on every account tier |
 
+**Kaliber pocket.** At 90 BPM the lyric runs 12-16 syllables per bar. That fits
+`flow_check.py --profile boom-bap-technical`; the relaxed profile flags 25 bars.
+The STYLE does not name a pocket, so either the style or the lyric should move.
+Until a native read decides, treat the file as a technical-pocket narrative, not
+a relaxed one, and do not read the 25 relaxed warnings as a defect count.
+
 ## Free-plan evidence
 
 The repository includes historical Free-plan `v6-mini` listening notes. The user

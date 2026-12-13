@@ -87,10 +87,10 @@ def find_opencode(explicit: str | None) -> str:
     raise SystemExit("opencode executable not found; pass --opencode")
 
 
-def parse_events(path: Path) -> tuple[list[str], list[str], set[str]]:
-    texts, tools, sessions = [], [], set()
+def parse_events(path: Path) -> tuple[list[str], list[str], list[str], set[str]]:
+    texts, tools, reads, sessions = [], [], [], set()
     if not path.exists():
-        return texts, tools, sessions
+        return texts, tools, reads, sessions
     for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
         line = line.strip()
         if not line.startswith("{"):
@@ -104,8 +104,14 @@ def parse_events(path: Path) -> tuple[list[str], list[str], set[str]]:
         if ev.get("type") == "text" and part.get("type") == "text":
             texts.append(part.get("text", ""))
         elif part.get("type") == "tool":
-            tools.append(part.get("tool", "?"))
-    return texts, tools, sessions
+            name = part.get("tool", "?")
+            tools.append(name)
+            if name == "read":
+                args = (part.get("state") or {}).get("input") or {}
+                target = args.get("path") or args.get("filePath") or args.get("file_path")
+                if isinstance(target, str) and target:
+                    reads.append(target)
+    return texts, tools, reads, sessions
 
 
 def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
@@ -113,7 +119,7 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
     prompt = (ARM_A if arm == "A" else ARM_B).format(brief=CASES[case])
     workdir = Path(tempfile.mkdtemp(prefix=f"taktwerk-{tag}-"))
 
-    last = {"exit": None, "chars": 0, "tools": [], "session": "", "stderr": ""}
+    last = {"exit": None, "chars": 0, "tools": [], "reads": [], "session": "", "stderr": ""}
     for attempt in range(1, opts.attempts + 1):
         try:
             proc = subprocess.run(
@@ -137,7 +143,14 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
         except subprocess.TimeoutExpired:
             # The free endpoint hangs often. A hang is a failed attempt, not a
             # sample: say so and try again, never write an empty answer.
-            last = {"exit": "timeout", "chars": 0, "tools": [], "session": "", "stderr": ""}
+            last = {
+                "exit": "timeout",
+                "chars": 0,
+                "tools": [],
+                "reads": [],
+                "session": "",
+                "stderr": "",
+            }
             print(json.dumps({"tag": tag, "attempt": attempt, "event": "timeout"}), flush=True)
             time.sleep(min(3 * attempt, 15))
             continue
@@ -145,12 +158,13 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
         raw = proc.stdout.decode("utf-8", errors="replace")
         events_path = workdir / "events.jsonl"
         events_path.write_text(raw, encoding="utf-8")
-        texts, tools, sessions = parse_events(events_path)
+        texts, tools, reads, sessions = parse_events(events_path)
         answer = "\n".join(t for t in texts if t.strip())
         last = {
             "exit": proc.returncode,
             "chars": len(answer),
             "tools": tools,
+            "reads": sorted(set(reads)),
             "session": ",".join(sorted(s for s in sessions if s)),
             "stderr": proc.stderr.decode("utf-8", errors="replace")[-300:],
         }
@@ -174,6 +188,7 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
         "exit": last["exit"],
         "chars": last["chars"],
         "tools": last["tools"],
+        "reads": last["reads"],
         "skill_loaded": "skill" in last["tools"],
         "attempts": last.get("attempts"),
         "stderr": last["stderr"],
