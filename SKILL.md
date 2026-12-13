@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.19.1"
+  version: "5.20.0"
 ---
 
 # Taktwerk
@@ -82,12 +82,13 @@ street, trap — and judge the verse against that mode, not a universal score.
    promises; breaking one is a joke, breaking four is noise.
 4. **Language and register.** German or English. Write natively in that language.
    Never draft in one and translate; calques are the fastest way to sound fake.
-5. **Length.** Use 1,200–2,500 characters for a full-song starting point, or
-   the section/bar count the user specified. Short forms are valid; never pad a
-   verse or hook to reach a character target. The hard ceiling is **5,000
-   characters** in Suno's lyrics field, tags and line breaks included — about
-   850 German words, not 5,000. Count characters; `check_song.py` errors above
-   5,000 and warns above 3,000, where lines start getting rushed.
+5. **Length.** A full-song starting point is 1,200–2,500 characters; the hard
+   ceiling is **5,000** in Suno's lyrics field, tags and line breaks included —
+   about 850 German words, not 5,000. **A length the user names wins.** If they
+   ask for 4,000–5,000, write to their range: renders above ~3,000 start rushing,
+   so say that once, then comply. Never cut a text back to the default band after
+   the user asked for a longer one. `check_song.py` errors above 5,000 and warns
+   above 3,000.
 6. **One number by default.** If the lyric needs a fact, one sourced number
    usually lands best, often on the punchline. More are allowed when each adds a
    necessary real detail; never turn a verse into a scoreboard.
@@ -161,10 +162,11 @@ text-only analysis.
   repeat questions the brief already answers.
 - **Frame and shape** — pick the structure before writing lines
   (`references/craft.md`). Budget it in bars: `2 verses x 16 + 3 hooks x 8 = 56`
-  is about 3,000 characters in German rap, already where renders start rushing.
-  Three verses means **12 bars each**, not 16: `3 x 12 + 3 x 4 = 48 lines`, about
-  2,600 characters. Say what the shape costs and offer two 16s instead of writing
-  72 bars silently.
+  is about 3,000 characters in German rap, where renders start rushing. With no
+  length named, three verses means 12 bars each: `3 x 12 + 3 x 4 = 48`, ~2,600.
+  For a long track at 4,000–5,000, go the other way — three 16s, full hooks, an
+  intro and an outro, about 80–90 lines — and say once that the render may
+  compress. The user's target decides, not the default.
 - **Chorus first for hook-led songs.** If the song lives on a refrain, find the
   hook line before the verses; a narrative or rap track can start with the
   scene.

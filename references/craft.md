@@ -178,12 +178,14 @@ rap line:
 | 3 verses x 12 + 3 hooks x 4 | 48 | ~2,600 | clean |
 | 2 verses x 16 + 3 hooks x 8 | 56 | ~3,000 | at the rushing edge |
 | 3 verses x 16 + 3 hooks x 8 | 72 | ~3,900 | rushed, lines get swallowed |
+| 3 verses x 16, intro, outro, full hooks | ~88 | ~4,800 | over the line; the user's call |
 
-A request for three verses is not a request for three 16s. Write 12 bars each and
-keep the hooks at four or eight; that lands near 2,600 and renders cleanly. If the
-user insists on three 16s, say what it costs — about 3,850 characters — and offer
-two verses or shorter hooks instead of handing over a text the renderer will
-compress.
+A request for three verses is not automatically a request for three 16s. With no
+length named, write 12 bars each: that lands near 2,600 and renders cleanly. A
+request for 4,000–5,000 characters is a request for the long row — legal under the
+5,000 ceiling, and the renderer will compress it. Name that cost once, then write
+to the number the user gave. Never shorten toward the default after they asked
+for length.
 
 **The ceiling is 5,000 characters** — the Suno lyrics field, section tags and
 line breaks included. That is roughly 850 German words, because the field counts
