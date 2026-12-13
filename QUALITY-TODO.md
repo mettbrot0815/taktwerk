@@ -136,6 +136,10 @@ serves — without pretending a syllable count proves flow.
 - [x] Define a human review rubric for native naturalness, meaning, voice,
   prosody, rhyme, flow, structure and originality. Use words and evidence, not
   an unexplained composite score.
+- [x] Add a 109-item audit checklist with per-item tests and a two-text
+  calibration: a 5,467-character lyric produced 11 FAILs including the length
+  blocker; the 4,057-character lyric approved by ear produced 3, one of them a
+  true missing `[End]`. Findings, not a score.
 - [x] Separate text-only speakability / lexical-stress scoring from performed
   rap pocket and beat-fit scoring in BLIND-TEST.md; ordinary read-aloud review
   must not be reported as a rap performance test.
