@@ -154,13 +154,13 @@ music. A bar of 4/4 is four beats; at 90 BPM that is about 2.7 seconds.
 In rap, one bar carries one line — that is why a verse is called a **16er**. Work
 in bars first, then check the character count:
 
-| Part | Bars | Rough length at 90 BPM |
-|---|---|---|
-| Intro | 4 | 11 s |
-| Hook / Chorus | 8 | 21 s |
-| Verse (16er) | 16 | 43 s |
-| Bridge | 4–8 | 11–21 s |
-| Outro | 4 | 11 s |
+| Part | Bars | Rough length at 90 BPM | ≈ characters, German rap |
+|---|---|---|---|
+| Intro | 4 | 11 s | — |
+| Hook / Chorus | 8 | 21 s | ~420 |
+| Verse (16er) | 16 | 43 s | ~850 |
+| Bridge | 4–8 | 11–21 s | ~210–420 |
+| Outro | 4 | 11 s | — |
 
 The standard rap shape — intro, hook, verse, hook, verse, hook, outro — is 64
 bars, about 2:51 at 90 BPM. A sung song with two verses, three choruses and a
@@ -168,6 +168,19 @@ bridge is the same length. If the user names a target ("drei Minuten", "radio
 edit"), convert it to bars before writing and count as you go. The
 `1,200–2,500 characters` in `SKILL.md` is that budget seen from the page side,
 not a second target.
+
+What the shape costs, measured on the examples at about 53 characters per German
+rap line:
+
+| Shape | Vocal bars | ≈ characters | In Suno |
+|---|---:|---:|---|
+| One 16er | 16 | ~850 | clean |
+| 2 verses + 3 hooks | 56 | ~2,900 | at the rushing edge |
+| 3 verses + 3 hooks | 72 | ~3,800 | rushed, lines get swallowed |
+
+A request for three 16s is a request for the last row. Name the cost and offer two
+verses or shorter hooks; do not write 72 bars and hand over a text the renderer
+will compress.
 
 **The ceiling is 5,000 characters** — the Suno lyrics field, section tags and
 line breaks included. That is roughly 850 German words, because the field counts
