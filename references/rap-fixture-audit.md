@@ -2,21 +2,24 @@
 
 Status: editorial review of the repository fixtures. No native German listener
 or spoken performance review is recorded. These findings are not permission to
-rewrite user-owned lyrics; the repository fixtures remain unchanged in this
-pass.
+rewrite user-owned lyrics. On 2026-12-13 the only fixture change was mechanical:
+the stray line after `[End]` in `examples/example-de.txt` was removed, because
+`[End]` is a stop marker. No lyric line was rewritten.
 
 ## `examples/example-de.txt` — "Kaliber"
 
 **What works**
 
-- The core contradiction is strong: the narrator claims not to have touched the
-  object while the oil on the hands and the earlier handling undermine that
-  claim.
+- The oil on the hands is a strong physical detail: it shows the weapon was
+  handled without any line having to say so. The current copy does **not** use it
+  as a contradiction — the hook admits taking the weapon — so an
+  unreliable-narrator reading is not supported by this version.
 - The shoebox, paper, kitchen table, heating tick and bus are usable physical
   anchors. "Ich zähl die Patronen nicht, ich zähl die Jahre nur" is a clear
-  thematic pivot, though its conspicuousness should be judged in performance.
+  thematic pivot, though its inversion ("die Jahre nur") is rhyme-driven and
+  needs a native ear.
 - The changed final hook line moves the focus from the object to the father's
-  note. The open drawer and short "Ich geh" leave the ending unresolved.
+  note. The open drawer leaves the ending unresolved.
 
 **Problems in the repository copy**
 
@@ -32,19 +35,35 @@ pass.
   into the phone call can be cleaner.
 - "Zur Polizei, du Idiot, und zwar sofort" risks making the sister a plot
   instruction device rather than a distinct person.
+- "kein Wort in seinem Leben" is rhyme filler: it closes "daneben" and adds no
+  fact. The same goes for "Dann bring sie hin" if it is only there to answer the
+  previous bar.
+- Rhyme is front-loaded: `Papier/hier`, `daneben/Leben` and `Satz/Platz` are
+  couplets, then the sister call and almost all of the second verse are
+  unrhymed. If the drop into spoken dialogue is deliberate, the example must say
+  so; otherwise the scheme reads as running out.
+- The hook's "trotzdem" has nothing to push against. The note says "nicht laden"
+  (do not load it); taking the weapon to the police does not defy that. What the
+  scene shows is handling it — the oil — not taking it.
 - The second verse's "Das Revier hat Linoleum" is an unnatural construction;
   "Waffe oder Fund?" is not convincing counter speech for a reception desk.
 - "Ich sag: 'Ein Erbstück'" sounds like a label inserted for the plot, not
   necessarily a plausible answer in that exchange.
-- "Ich hab sie nicht angefasst" contradicts the earlier handling unless the
-  lie is intentionally repeated and the lyric lets the listener register it.
-  The later oil detail can make that contradiction productive, but the current
-  scene needs to make the narrator's evasion legible.
-- "Sie legt die Waffe in die Kiste" has no clear antecedent if the woman at
-  reception is the one handling the item; continuity needs checking.
-- The repo version lacks some of the stronger form/false-signature details in
-  the later user-supplied version discussed in this project. Do not silently
-  overwrite the user's later text; compare versions before selecting a fixture.
+- "Sie legt die Waffe in die Kiste" has no clear antecedent: the officer who
+  opened the door and the woman at reception are separate figures, and the line
+  does not say which one handles the weapon.
+
+**Repair directions (not applied; each needs a native read)**
+
+- **Hook.** Either make the quoted note forbid what the scene shows — handling the
+  weapon, which the oil already proves — or drop `trotzdem` and let the hook state
+  the smaller, true act. Do not invent a loading that the second verse denies.
+- **`kein Wort in seinem Leben`.** Cut the clause and accept an unrhymed bar, or
+  replace it with a fact about the father that the scene can use. Do not keep a
+  phrase whose only job is the `-eben` ending.
+- **Sister call.** Decide whether the unrhymed stretch is a deliberate spoken
+  break; if it is, mark it in the example's notes. If it is not, restore one
+  couplet and let the other line run unrhymed on purpose.
 
 **Verdict:** strong storytelling premise and several memorable anchors; the
 repository draft is not yet a clean German-rap exemplar. Keep it as a
@@ -82,7 +101,8 @@ rap. It is not a technical multi-rhyme benchmark.
 
 ## Keep the benchmark categories separate
 
-- "Kaliber" is a restrained narrative / unreliable-narrator benchmark candidate.
+- "Kaliber" is a restrained narrative benchmark candidate. The unreliable-narrator
+  reading belongs to an earlier copy; the current hook admits the act.
 - "Zeugenzeile" is a workplace-conflict / ethical-pressure narrative candidate.
 - Neither should be scored as a technical boom-bap rhyme showcase.
 - Neither has a recorded spoken performance or native-speaker review.

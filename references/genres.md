@@ -3,6 +3,21 @@
 Load this when you need a sound, a tempo, or a style prompt. Craft of the words
 lives in `craft.md`; Suno field mechanics live in `suno.md`.
 
+## Contents
+
+The style prompt formula · Descriptor vocabulary · Genre cards · Choosing a BPM ·
+Exclude field · Adapting an existing song to another genre
+
+**Genre cards:**
+Oi! / street punk · Hardcore punk / D-beat · Pop-punk / emo · Arena rock / stadium
+anthem · Thrash / speed metal · Nu-metal · Doom / funeral doom · Post-rock · Industrial
+/ NDH · Synth-pop / new wave · Deutschpop · Deutschrock · Hamburger Schule · Neue
+Deutsche Welle · Eurodance / rave · Schlager · Partyschlager / Ballermann · Karneval /
+Kölsche Musik · Deutschrap · Piano ballad · Boom-bap · Trap · G-funk · Horrorcore ·
+Drum'n'bass · House / techno · Gabber / hardstyle · Synthwave · Lo-fi / bedroom pop ·
+Outlaw country · Folk / singer-songwriter · Blues / swing · Ska / reggae · Dark cabaret
+/ waltz · Cinematic / orchestral · Mittelalter-Rock
+
 ## 1. The style prompt formula
 
 A style prompt is a recording brief, not a mood board. Fill these six slots in

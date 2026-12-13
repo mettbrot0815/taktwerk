@@ -29,8 +29,8 @@ python .github/eval/pilot/make_blind.py --samples out/pilot
 
 `run_pilot.py` writes `<tag>.md` (the answer), `<tag>.jsonl` (the event stream),
 `<tag>.prompt.txt` (the exact prompt sent) and `run-meta.json` (exit code, tool
-list, session id, attempts). `make_blind.py` writes `key.json` and four blind
-packs: forward and reverse order for each case.
+list, read paths, session id, attempts). `make_blind.py` writes `key.json` and
+four blind packs: forward and reverse order for each case.
 
 The free endpoint can hang for minutes on a single call, and the runner is
 sequential. For a batch, run each tag as its own process with its own output
@@ -46,11 +46,11 @@ wait
 
 Each call that hits its timeout is retried; a slot that never produces an answer
 is reported as failed. A short cap is not free: in the recorded run, W02-A3 hit
-a 300 s cap four times in a row and then succeeded first time at 900 s. The skill
-arm reads reference files before writing, so it is slower than the neutral arm,
-and a cap tuned to the faster arm silently favours the faster arm. Use a cap
-generous enough for the slowest arm, and record any sample that needed a second
-cap as such.
+a 300 s cap four times in a row and then succeeded first time at 900 s. The
+cause of that delay is not recorded. Do not explain it as "the skill arm reads
+references first": the W02 arm-A runs list only `skill` and no read. Use a cap
+generous enough for the slowest observed call, and record any sample that needed
+a second cap as such.
 
 Then give a fresh agent exactly two files — `judge-brief.md` and one pack — and
 nothing else.
@@ -60,6 +60,11 @@ nothing else.
 - **Keep every generation.** A weak sample stays in the set. A crashed call is
   retried and the attempt count is recorded; a slot that never succeeds is
   reported as failed, not deleted.
+- **Record what each run read.** `run-meta.json` carries a `reads` list. An empty
+  list means the run loaded no reference file, whatever its answer claims. A rap
+  run with an empty `reads` list measured `SKILL.md` alone. Entries written before
+  5.12.0 have no `reads` key; there the `tools` list is the record, and `skill`
+  with no `read` means no file was opened.
 - **Never re-run a sample because it is bad.** Only re-run a slot that produced
   no usable answer, and say so.
 - **Never present blind page scoring as native review.** The judge is a language

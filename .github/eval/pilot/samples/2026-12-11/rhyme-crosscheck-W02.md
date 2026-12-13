@@ -2,6 +2,9 @@ Maintainer fact-check of the claimed phonetic spans. Not blind: this check was
 run on named files, because it verifies individual IPA claims rather than
 scoring the texts. It is a language-model phonetics check, not a native ear.
 
+**Scope: W02-A1 and W02-A3 only.** No arm-B row and no A2 row is recorded here,
+so this file cannot support any statement about baseline rhyme accuracy.
+
 ## W02-A1
 
 | Claim | Claimed span | Standard German IPA | Starts at primary lexical stress? | Syllables claimed → correct? |

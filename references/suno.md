@@ -5,6 +5,12 @@ a model and sliders. The model family and download rules were rechecked against 
 on 2026-12-11; anything marked **(reported)** comes from independent tests and
 is listed with its confidence in `sources.md`.
 
+## Contents
+
+Models and plans · Simple mode vs Custom (Advanced) mode · Fields and limits · Style
+prompt · Sliders and settings · Lyrics field and section tags · Parentheses and
+typography · Exclude · Pre-flight checklist
+
 ## 1. Models and plans
 
 | Model | Who has it | Use |

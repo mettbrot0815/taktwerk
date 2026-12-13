@@ -29,9 +29,10 @@ not an API client: it produces text you paste into Suno.
   anything is replaced.
 - **A checker you call when you want one.** Limits, structure, chorus
   consistency, line length, syllable density, number density, filler, slop,
-  Style negations, repeat shorthand, overlong cues and sung parentheses. It
-  reports the title, hook, chorus shape and section order. Ordinary writing does
-  not run it by default; an explicit check request or a DEEP task does.
+  Style negations, repeat shorthand, overlong cues, sung parentheses and text
+  after `[End]`. It reports the title, hook, chorus shape and section order.
+  Ordinary writing does not run it by default; an explicit check request or a
+  DEEP task does.
 - **Rap as the lead wedge.** A mode-relative diagnosis (battle, storytelling,
   street, trap), a high-skill axis table, a scene map instead of a canon, and
   four annotated 8-bar editorial candidates (not native- or performance-certified).

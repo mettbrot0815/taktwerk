@@ -10,6 +10,13 @@ Time-sensitive rows — models, plans, downloads, rights — carry the date chec
 and are rechecked when Suno changes a model, a plan or the terms. When two help
 pages disagree, record both rather than choosing the convenient one.
 
+## Contents
+
+Verified — Suno's own documentation · Reported — independent tests, guides and pricing
+pages · Context — German market · Context — German rap history · Data — public catalog
+analysis · Tooling — optional · Craft — songwriting and language · Research — German
+word stress and rap flow · Research — lyrics and popularity · Format — Agent Skills
+
 ## Verified — Suno's own documentation
 
 | Claim | Source | Notes |
