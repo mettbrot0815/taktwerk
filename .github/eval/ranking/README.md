@@ -51,6 +51,23 @@ Wähle pro Text die schwächste Zeile. Am Ende speicherst du eine JSON-Datei und
 schickst sie mir zurück. Dauert etwa 15 Minuten. Danke!
 ```
 
+## How the data gets back
+
+The form never uploads anything. On export it creates one JSON file (about 2 KB).
+The tester can:
+
+- save it and send it by email, DM, WhatsApp, Discord or Telegram;
+- use **Teilen** on a phone to hand the file to another app;
+- use **JSON kopieren** and paste the JSON into the chat.
+
+For a group session, a shared folder (Dropbox/Drive/iCloud link) is the
+lowest-friction collection point: each tester drops the file there and you score
+the folder. There is no backend to run and no account to create.
+
+If you ever want automatic submission, add a POST endpoint (Formspree, a
+Cloudflare Worker, a Google Apps Script) and say so in the consent line. That
+would be a network call and is not part of this form.
+
 ## Score the results
 
 ```sh

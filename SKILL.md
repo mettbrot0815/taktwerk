@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.13.2"
+  version: "5.14.0"
 ---
 
 # Taktwerk
@@ -293,6 +293,13 @@ reports Python, core files and optional packages.
 `metadata.version`, fetches the same field from `main`, and reports current,
 update or ahead. It is read-only and never installs. Run it only when the user
 asks whether the skill is current.
+
+### Start the ranking
+
+When the user says "start the ranking", "rank the examples" or asks for the
+tester form, run `python scripts/ranking_form.py` from the skill root and open
+the printed path or give the user the link. The form is local: it exports JSON
+and uploads nothing. Do not fill it in for them or send the data anywhere.
 
 `scripts/check_song.py` is stdlib-only and standalone:
 

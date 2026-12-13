@@ -86,7 +86,7 @@ taktwerk/
 ├── references/           # craft, rap, rap-examples, anti-slop, review, second reader, genres, Suno, sources
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
 │                         # check_rap_examples, setup_tools, doctor, check_update,
-│                         # validate_skill
+│                         # ranking_form, validate_skill
 ├── tools/                # optional G2P and audio; install into tools/.venv
 ├── examples/             # render fixtures, teaching drafts and review-status README
 ├── CHANGELOG.md

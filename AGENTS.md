@@ -109,6 +109,7 @@ project: bands and projects consume it, they do not own it.
    python scripts/check_song.py --self-test
    python scripts/check_jobs.py --self-test
    python scripts/check_update.py --self-test
+   python scripts/ranking_form.py --self-test
    python scripts/rhyme_lab.py --self-test
    python scripts/flow_check.py --self-test
    python scripts/check_rap_examples.py
