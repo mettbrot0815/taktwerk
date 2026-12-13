@@ -1,5 +1,22 @@
 # Changelog
 
+## 5.22.2 - 2026-12-13
+
+Adds the context rule and stops the list from overriding the brief.
+
+- A fourth calibration run on a synthetic indie-pop text with full context
+  produced 2 FAILs and no blocker. One was fair (a filler that restated the word
+  before it); one was wrong (G7 failed the final-chorus turn the brief had asked
+  for).
+- New section "Context the audit needs": items that cannot be judged from the
+  lyric alone are N/A, never guessed, with the items listed by package, brief and
+  music.
+- New rule: **the brief overrides a craft default**. A verbatim final chorus, an
+  unrhymed pre-chorus, a long line or a labelled near rhyme that the brief asked
+  for is a PASS with a note.
+- G7 is now "no unplanned information": a briefed turn is not new information.
+- Calibration record covers four texts.
+
 ## 5.22.1 - 2026-12-13
 
 Scopes four checklist items after a third calibration run.
