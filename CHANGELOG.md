@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Adds `.github/eval/ranking/`: a self-contained ranking form, a pack builder for
+  the teaching examples and a stdlib scorer for mean ranks, Kendall's W, line
+  cuts and pairwise choices. Eval tooling only; no skill or checker change.
+
 ## 5.13.1 - 2026-12-13
 
 Documents the update path where testers see it: the package README now has an
