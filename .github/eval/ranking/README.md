@@ -70,7 +70,7 @@ Hi! Für die nächste Taktwerk-Stufe: Öffne den Link, gib einen Tester-Code ein
 (z. B. T01) und sortiere die Texte nach Ausführung, nicht nach Thema — oben der
 stärkste, unten der schwächste. Wähle pro Text die schwächste Zeile und bewerte
 das Thema separat. Am Ende speicherst du eine JSON-Datei und schickst sie mir
-zurück. Dauert etwa 15 Minuten. Danke!
+zurück. Dauert etwa 20 Minuten. Danke!
 ```
 
 ## How the data gets back

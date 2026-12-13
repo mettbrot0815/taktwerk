@@ -77,7 +77,7 @@ def rank_table(results: list[dict]) -> list[dict]:
     rows = []
     for item in items:
         ranks = [result["order"].index(item) + 1 for result in results]
-        topics = [result.get("topics", {}).get(item) for result in results]
+        topics = [(result.get("topics") or {}).get(item) for result in results]
         topics = [topic for topic in topics if isinstance(topic, (int, float))]
         row = {
             "item": item,
@@ -90,7 +90,7 @@ def rank_table(results: list[dict]) -> list[dict]:
             "topic_mean": sum(topics) / len(topics) if topics else None,
         }
         for key in ("natural", "craft", "voice", "memory"):
-            values = [result.get("ratings", {}).get(item, {}).get(key) for result in results]
+            values = [(result.get("ratings") or {}).get(item, {}).get(key) for result in results]
             values = [value for value in values if isinstance(value, (int, float))]
             row[f"{key}_mean"] = sum(values) / len(values) if values else None
         rows.append(row)
@@ -134,7 +134,12 @@ def cut_table(results: list[dict]) -> list[dict]:
 
 def pair_table(results: list[dict], key: dict | None = None) -> list[dict]:
     pair_ids = sorted(
-        {pair.get("id") for result in results for pair in result.get("pairs", []) if pair.get("id")}
+        {
+            pair.get("id")
+            for result in results
+            for pair in (result.get("pairs") or [])
+            if pair.get("id")
+        }
     )
     keys = (key or {}).get("pairs", {})
     arms = (key or {}).get("arms", {})
@@ -143,7 +148,7 @@ def pair_table(results: list[dict], key: dict | None = None) -> list[dict]:
         choices = [
             pair.get("choice")
             for result in results
-            for pair in result.get("pairs", [])
+            for pair in (result.get("pairs") or [])
             if pair.get("id") == pair_id
         ]
         counts = Counter(choice for choice in choices if choice in ("a", "b", "tie"))
@@ -178,7 +183,7 @@ def pair_table(results: list[dict], key: dict | None = None) -> list[dict]:
 def pair_cut_table(results: list[dict]) -> list[dict]:
     counts: dict[tuple[str, str], Counter] = defaultdict(Counter)
     for result in results:
-        for pair in result.get("pairs", []):
+        for pair in result.get("pairs") or []:
             cuts = pair.get("cuts") or {}
             for side, cut in cuts.items():
                 if side not in ("a", "b") or not isinstance(cut, dict):
