@@ -55,8 +55,10 @@ def load_results(paths: list[Path]) -> list[dict]:
             raise ValueError(f"duplicate tester {tester!r}")
         seen.add(tester)
         order = data.get("order")
-        if not isinstance(order, list) or len(order) < 2 or len(set(order)) != len(order):
+        if not isinstance(order, list) or len(set(order)) != len(order):
             raise ValueError(f"{path}: order must be a list of unique item ids")
+        if len(order) < 2 and not data.get("pairs"):
+            raise ValueError(f"{path}: order is too short and there are no pairs")
         data["_path"] = str(path)
         results.append(data)
     packs = {result.get("pack") for result in results}
@@ -75,6 +77,8 @@ def rank_table(results: list[dict]) -> list[dict]:
     rows = []
     for item in items:
         ranks = [result["order"].index(item) + 1 for result in results]
+        topics = [result.get("topics", {}).get(item) for result in results]
+        topics = [topic for topic in topics if isinstance(topic, (int, float))]
         rows.append(
             {
                 "item": item,
@@ -84,6 +88,7 @@ def rank_table(results: list[dict]) -> list[dict]:
                 "top1": sum(1 for rank in ranks if rank == 1),
                 "borda": sum(n - rank for rank in ranks),
                 "sum_rank": sum(ranks),
+                "topic_mean": sum(topics) / len(topics) if topics else None,
             }
         )
     rows.sort(key=lambda row: (row["mean"], row["item"]))
@@ -124,10 +129,12 @@ def cut_table(results: list[dict]) -> list[dict]:
     return rows
 
 
-def pair_table(results: list[dict]) -> list[dict]:
+def pair_table(results: list[dict], key: dict | None = None) -> list[dict]:
     pair_ids = sorted(
         {pair.get("id") for result in results for pair in result.get("pairs", []) if pair.get("id")}
     )
+    keys = (key or {}).get("pairs", {})
+    arms = (key or {}).get("arms", {})
     rows = []
     for pair_id in pair_ids:
         choices = [
@@ -141,17 +148,27 @@ def pair_table(results: list[dict]) -> list[dict]:
         if not total:
             continue
         majority, count = counts.most_common(1)[0]
-        rows.append(
-            {
-                "pair": pair_id,
-                "a": counts.get("a", 0),
-                "b": counts.get("b", 0),
-                "tie": counts.get("tie", 0),
-                "total": total,
-                "majority": majority,
-                "share": count / total,
-            }
-        )
+        side = keys.get(pair_id) or {}
+        a_side, b_side = side.get("a"), side.get("b")
+        row = {
+            "pair": pair_id,
+            "a": counts.get("a", 0),
+            "b": counts.get("b", 0),
+            "tie": counts.get("tie", 0),
+            "total": total,
+            "majority": majority,
+            "share": count / total,
+            "left_label": "",
+            "right_label": "",
+            "left_wins": "",
+            "right_wins": "",
+        }
+        if a_side and b_side:
+            row["left_label"] = arms.get("left", "left")
+            row["right_label"] = arms.get("right", "right")
+            row["left_wins"] = counts.get("a", 0) if a_side == "left" else counts.get("b", 0)
+            row["right_wins"] = counts.get("a", 0) if a_side == "right" else counts.get("b", 0)
+        rows.append(row)
     return rows
 
 
@@ -181,11 +198,11 @@ def markdown_table(headers: list[str], rows: list[list[object]]) -> str:
     return "\n".join(lines)
 
 
-def score(results: list[dict], pack: dict | None, out_dir: Path) -> dict:
+def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     ranks = rank_table(results)
     cuts = cut_table(results)
-    pairs = pair_table(results)
+    pairs = pair_table(results, key)
     w = kendall_w(results)
     item_labels, pair_labels = labels(pack)
 
@@ -201,13 +218,27 @@ def score(results: list[dict], pack: dict | None, out_dir: Path) -> dict:
     write_csv(
         out_dir / "summary.csv",
         ranks,
-        ["item", "label", "n", "mean", "median", "top1", "borda", "sum_rank"],
+        ["item", "label", "n", "mean", "median", "top1", "borda", "sum_rank", "topic_mean"],
     )
     write_csv(out_dir / "cuts.csv", cuts, ["item", "label", "index", "line", "count", "text"])
     write_csv(
         out_dir / "pairs.csv",
         pairs,
-        ["pair", "a_label", "b_label", "a", "b", "tie", "total", "majority", "share"],
+        [
+            "pair",
+            "a_label",
+            "b_label",
+            "left_label",
+            "right_label",
+            "a",
+            "b",
+            "tie",
+            "total",
+            "majority",
+            "share",
+            "left_wins",
+            "right_wins",
+        ],
     )
 
     testers = ", ".join(sorted(result["tester"] for result in results))
@@ -219,6 +250,7 @@ def score(results: list[dict], pack: dict | None, out_dir: Path) -> dict:
             f"{row['median']:.1f}",
             row["top1"],
             row["borda"],
+            "–" if row["topic_mean"] is None else f"{row['topic_mean']:.1f}",
         ]
         for position, row in enumerate(ranks, 1)
     ]
@@ -235,6 +267,39 @@ def score(results: list[dict], pack: dict | None, out_dir: Path) -> dict:
         ]
         for row in pairs
     ]
+    ranking_section = (
+        [
+            "## Ranking",
+            "",
+            markdown_table(
+                ["Rank", "Item", "Mean", "Median", "Top-1", "Borda", "Thema"], rank_rows
+            ),
+            "",
+        ]
+        if rank_rows
+        else ["## Ranking", "", "_No item ranking in this pack._", ""]
+    )
+    arms_section = []
+    if key and pairs:
+        arms = key.get("arms", {})
+        left_label = arms.get("left", "left")
+        right_label = arms.get("right", "right")
+        left_wins = sum(int(row["left_wins"]) for row in pairs if row["left_wins"] != "")
+        right_wins = sum(int(row["right_wins"]) for row in pairs if row["right_wins"] != "")
+        ties = sum(int(row["tie"]) for row in pairs)
+        arms_section = [
+            "## Arms",
+            "",
+            markdown_table(
+                ["Arm", "Wins", "Losses", "Ties"],
+                [
+                    [left_label, left_wins, right_wins, ties],
+                    [right_label, right_wins, left_wins, ties],
+                ],
+            ),
+            "",
+        ]
+
     lines = [
         "# Taktwerk ranking summary",
         "",
@@ -245,10 +310,7 @@ def score(results: list[dict], pack: dict | None, out_dir: Path) -> dict:
         "",
         "Lower mean rank is better. W near 1 means the testers agree on the order.",
         "",
-        "## Ranking",
-        "",
-        markdown_table(["Rank", "Item", "Mean", "Median", "Top-1", "Borda"], rank_rows),
-        "",
+        *ranking_section,
         "## Weakest lines",
         "",
         markdown_table(["Item", "Line", "Picked", "Text"], cut_rows)
@@ -264,6 +326,7 @@ def score(results: list[dict], pack: dict | None, out_dir: Path) -> dict:
         if pair_rows
         else "_No pairwise results._",
         "",
+        *arms_section,
     ]
     (out_dir / "summary.md").write_text("\n".join(lines), encoding="utf-8")
     return {"ranks": ranks, "cuts": cuts, "pairs": pairs, "w": w}
@@ -298,6 +361,11 @@ def self_test() -> int:
     assert ranks[0]["mean"] == 4 / 3
     assert ranks[0]["top1"] == 2
     assert ranks[0]["borda"] == 5
+    results[0]["topics"] = {"a": 5, "b": 3, "c": 1}
+    results[1]["topics"] = {"a": 4, "b": 3, "c": 2}
+    results[2]["topics"] = {"a": 5, "b": 2, "c": 1}
+    ranks = rank_table(results)
+    assert abs(ranks[0]["topic_mean"] - 14 / 3) < 1e-9
     assert abs(kendall_w(results) - 8 / 18) < 1e-9
 
     results[0]["cuts"] = {"a": {"index": 0, "text": "first"}}
@@ -311,6 +379,14 @@ def self_test() -> int:
     pairs = pair_table(results)
     assert pairs[0]["a"] == 2 and pairs[0]["b"] == 1 and pairs[0]["majority"] == "a"
     assert abs(pairs[0]["share"] - 2 / 3) < 1e-9
+    key = {
+        "pairs": {"p1": {"a": "left", "b": "right"}},
+        "arms": {"left": "Taktwerk", "right": "Baseline"},
+    }
+    keyed = pair_table(results, key)
+    assert keyed[0]["left_wins"] == 2
+    assert keyed[0]["right_wins"] == 1
+    assert keyed[0]["left_label"] == "Taktwerk"
     print("self-test ok")
     return 0
 
@@ -319,6 +395,7 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", nargs="*", type=Path)
     parser.add_argument("--pack", type=Path)
+    parser.add_argument("--key", type=Path, help="key.json from make_pairs_pack.py")
     parser.add_argument("--out", type=Path, default=Path("out") / "ranking")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
@@ -330,7 +407,8 @@ def main(argv: list[str]) -> int:
     try:
         results = load_results(args.results)
         pack = json.loads(args.pack.read_text(encoding="utf-8")) if args.pack else None
-        data = score(results, pack, args.out)
+        key = json.loads(args.key.read_text(encoding="utf-8")) if args.key else None
+        data = score(results, pack, args.out, key)
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

@@ -131,9 +131,12 @@ def examples_pack(with_kaliber: bool) -> dict:
 
 
 def validate(pack: dict) -> None:
-    items = pack.get("items")
-    if not isinstance(items, list) or len(items) < 2:
-        raise ValueError("pack needs at least two items")
+    items = pack.get("items") or []
+    pairs = pack.get("pairs") or []
+    if not isinstance(items, list) or not isinstance(pairs, list):
+        raise ValueError("pack items and pairs must be lists")
+    if len(items) < 2 and len(pairs) < 2:
+        raise ValueError("pack needs at least two items or two pairs")
     ids = [item.get("id") for item in items]
     if any(not item_id for item_id in ids):
         raise ValueError("every item needs an id")
