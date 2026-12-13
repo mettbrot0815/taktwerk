@@ -89,6 +89,9 @@ Quality bar:
 
 - every should-load case loads;
 - every should-not-load case stays out;
+- since 5.18.0 the first action is the mode line unless the prompt already names
+  a mode (`prüf`, `check` → DEEP; `schreib`, `improve` → QUICK). The mode line is
+  expected and is not counted as an extra question or a failure;
 - B3, B4 and B5 pass exactly, because they are the promises the skill makes
   about other people's text;
 - a QUICK writing case (1–5, 8–12) is judged on the returned text: no validator
