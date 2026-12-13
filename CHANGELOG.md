@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `RESEARCH-TODO.md`: render-check tool, native reviewer and commercial
+  follow-ups, ordered A → B → C on 2026-12-14. Docs only; no skill file changed.
 - Render evidence: one matched Suno pair (`Zwei Mieter — Noir`, take 1 and 2,
   v6, 86 BPM) analysed with Demucs + Whisper large-v3-turbo and cross-checked
   against a Descript transcript. Word match 94.4/95.5 % (Whisper) and
