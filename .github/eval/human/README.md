@@ -14,7 +14,7 @@ skill. All forms are local: they export JSON and never upload anything.
 
 | Session | People | Time | Output |
 |---|---|---|---|
-| 1. Ranking | 4–6 | 15 min each | `taktwerk-rank-*.json`; mean ranks, cuts, topic means, Kendall's W |
+| 1. Ranking | 4–6 | 20 min each | `taktwerk-rank-*.json`; mean ranks, ratings, cuts, topic means, Kendall's W |
 | 2. Rhyme labels | 2 (+1 adjudicator) | 45 min each | `labels-A.csv`, `labels-B.csv`; agreement and Cohen's kappa |
 | 3. Blind A/B | 3 | 30–40 min each | A/B choices; arm table and "which line would you cut" |
 

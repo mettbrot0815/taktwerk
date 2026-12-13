@@ -14,10 +14,10 @@ do not own it.
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
 - Version: 5.17.0, public beta
-- Git state: `main` contains version 5.12.0 (PR #13, 2026-12-13). The 5.11.9
-  code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closes the mechanical
-  Phase 0 findings of the 2026-12-13 audit and changes the checker; its CI run is
-  recorded on the PR.
+- Git state: `main` contains version 5.17.0 (PR #21, 2026-12-13). The 5.11.9
+  code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closed the mechanical
+  Phase 0 audit findings; 5.13–5.17 added the update check, the one-time ranking
+  form and the rating battery. The CI run for each change is recorded on its PR.
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -171,7 +171,7 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 ## Open quality evidence
 
 The German-rap implementation baseline shipped in 5.11.7; the current release
-line is 5.12.0. What remains open is evidence, not an unmerged feature branch:
+line is 5.17.0. What remains open is evidence, not an unmerged feature branch:
 
 - **Native review.** No independent native German rapper has yet reviewed the
   four replacement 8-bar candidates or the technique examples aloud; they are
