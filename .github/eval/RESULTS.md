@@ -409,10 +409,10 @@ mechanically or with a native speaker instead of asking a model whether a rhyme
 quoted above, so a reader can re-check them without rerunning anything.
 
 **Post-pilot probe (2026-12-13).** After 5.12.0 made the rap reference a required
-first step, one W02-A1 rerun read `references/rap.md` and
-`rap-technique-examples.md` on the first attempt. That is n=1 and is not part of
-the 2026-12-11 sample set; the ten-slot, two-model gate in `QUALITY-TODO.md`
-remains open.
+first step, one W02-A1 rerun on `deepseek-v4.1-flash-free` read
+`references/rap.md` and `rap-technique-examples.md`, and one rerun on
+`deepseek-v4-pro` read `references/rap.md`. Both succeeded on the first attempt.
+That is two slots, not the ten-slot, two-model gate in `QUALITY-TODO.md`.
 
 **What this supports.** No quality advantage for the method on W02. Rhyme
 accuracy separates the arms in the judges' reading, but only arm A was checked,

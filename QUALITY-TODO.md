@@ -206,9 +206,9 @@ Later documentation-only commits do not change this code baseline.
   every `run-meta.json` entry lists `references/rap.md` under `reads`. The 5.12.0
   wording is the fix under test; one probe is not the gate, and until it passes,
   W02 is a test of `SKILL.md` plus the rap minimum, not of the reference. A
-  2026-12-13 probe (W02-A1, `deepseek-v4.1-flash-free`) read `rap.md` and
-  `rap-technique-examples.md` on the first attempt; nine slots and a second model
-  remain.
+  2026-12-13 probe read `rap.md` on the first attempt on two models
+  (`deepseek-v4.1-flash-free`, which also read `rap-technique-examples.md`, and
+  `deepseek-v4-pro`). Two of ten slots are not the gate.
 - [ ] Obtain independent native German review of the teaching examples.
   `.github/eval/NATIVE-REVIEW.md` is the prepared packet; no reviewer recruited.
 - [ ] Test at least one matched Suno render pair if credits and access permit.
