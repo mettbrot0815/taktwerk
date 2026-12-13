@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.13.1 - 2026-12-13
+
+Documents the update path where testers see it: the package README now has an
+**Updating** section for zip, Skills CLI and git installs, and `INSTALL.txt`
+says to replace the whole folder. No skill, craft or checker behaviour change.
+
 ## 5.13.0 - 2026-12-13
 
 Adds an opt-in, read-only update check and documents the installer's update
