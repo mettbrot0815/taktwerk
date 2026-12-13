@@ -1,5 +1,21 @@
 # Changelog
 
+## 5.13.0 - 2026-12-13
+
+Adds an opt-in, read-only update check and documents the installer's update
+path. The core stays offline by default; this is the core's only network call,
+and it never downloads or installs anything.
+
+- `scripts/check_update.py`: compares `metadata.version` with `SKILL.md` on
+  `main`, reports current, update or ahead, and supports `--json`, `--timeout`,
+  `--url` and `--self-test`. Exit 0 = current/ahead, 1 = update, 2 = could not
+  check.
+- Documents `npx skills check` and `npx skills update` in `README.md` and
+  `BETA.md`, with the symlink/junction caveat: use `git pull` for a dev
+  checkout, because the installer tracks a content hash.
+- `doctor.py` treats the script as a core file; the beta package ships it; CI
+  runs its offline self-test.
+
 ## 5.12.0 - 2026-12-13
 
 Closes the mechanical Phase 0 findings of the 2026-12-13 audit and puts the

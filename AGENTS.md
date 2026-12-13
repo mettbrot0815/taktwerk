@@ -55,7 +55,9 @@ project: bands and projects consume it, they do not own it.
   agent to run them; it cannot grant itself shell access. Core scripts are
   stdlib-only. Optional packages live under `tools/` and must never be required
   by the core. If the host blocks Python, validation is skipped and reported as
-  skipped, not faked.
+  skipped, not faked. `scripts/check_update.py` is the core's one opt-in network
+  call: one read-only GET, no install, no telemetry; the rest of the core stays
+  offline.
 
 ## Layout rules
 
@@ -105,6 +107,7 @@ project: bands and projects consume it, they do not own it.
    python scripts/doctor.py
    python scripts/check_song.py --self-test
    python scripts/check_jobs.py --self-test
+   python scripts/check_update.py --self-test
    python scripts/rhyme_lab.py --self-test
    python scripts/flow_check.py --self-test
    python scripts/check_rap_examples.py
@@ -144,8 +147,9 @@ project: bands and projects consume it, they do not own it.
 - [ ] Are all numbers/limits labelled as reported or verified?
 - [ ] Does `check_song.py` still exit 0 on all four example lyrics and pass
       `--self-test`?
-- [ ] Do `check_jobs`, `rhyme_lab`, `flow_check`, `pronunciation_sheet`,
-      `setup_tools` and `package_beta` still pass `--self-test`?
+- [ ] Do `check_jobs`, `check_update`, `rhyme_lab`, `flow_check`,
+      `pronunciation_sheet`, `setup_tools` and `package_beta` still pass
+      `--self-test`?
 - [ ] Does the optional CI job still pass `rhyme_lab --g2p gruut` and the audio
       self-test?
 - [ ] If a second reader was run, did it get the brief, text and checker output,
