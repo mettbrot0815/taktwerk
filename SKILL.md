@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for scripts
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.17.1"
+  version: "5.18.0"
 ---
 
 # Taktwerk
@@ -19,12 +19,18 @@ checker when you want a mechanical pass.
 ## Two ways in
 
 1. **New song** — answer only the brief details that are genuinely missing,
-   then write. Short, well-specified requests go straight to **QUICK**.
+   then write. Short, well-specified requests go straight to **QUICK** once the
+   mode line is answered.
 2. **Your own text** — a draft, existing lyrics, a translation, a poem. Read it
    first, name one thing that works, choose an edit level (L0–L3), and show the
    diff before replacing anything.
 
-Choose the work mode by default:
+**Ask for the mode.** Unless the request settles it — `prüf`, `check`, `review`,
+`audit` is DEEP; `schreib`, `improve`, `mach` is QUICK — open with one line:
+`QUICK (one draft, one self-check) or DEEP (references, checker, second reader)?`
+Name QUICK as the default. Silence or "egal" means QUICK. The mode line is not one
+of the content questions.
+
 - **QUICK** is the default for a normal verse, 16er, hook or straightforward
   rewrite. One draft, one focused self-check, deliver. No subagents, repeated
   checker runs, pronunciation tables or multi-round polishing unless the user
@@ -45,8 +51,9 @@ hostage for more checks.
 
 Answer these seven in one line each — but only the ones the request did not
 already answer. A rich brief skips the round and goes to writing; a partial brief
-gets at most three questions, only where the answer changes the lyric; no brief
-gets the short wizard: ask the seven in one line each, then write. Interview when
+gets at most three content questions, only where the answer changes the lyric; no
+brief gets the short wizard: the mode line, then the seven in one line each, then
+write. Interview when
 it helps; never interrogate.
 
 **No material at all?** If the request is "I have no idea" or asks you to invent

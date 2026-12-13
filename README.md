@@ -57,7 +57,8 @@ Then ask your agent:
 Write a German rap song about clearing out my father's flat and finding something I can't keep: 16er, hook, 16er, hook, end, boom-bap at 90 BPM.
 ```
 
-The agent loads `SKILL.md` and works in **QUICK**: one complete draft of
+The agent loads `SKILL.md`, asks one line — QUICK or DEEP — and works in
+**QUICK**: one complete draft of
 `TITLE / STYLE / EXCLUDE / lyrics`, one focused self-check by reading for
 natural German, forced rhyme and obvious breath problems, and paste-ready text
 back. It does not run the checker and does not start a second reader unless you
@@ -74,6 +75,10 @@ A check request is diagnosis plus validator output, not an unsolicited rewrite.
 The agent states the edit level before changing a line.
 
 ## QUICK and DEEP
+
+**The agent asks once before writing** — unless your request already settles it.
+`prüf`, `check`, `review` or `audit` is DEEP; `schreib`, `improve` or `mach` is
+QUICK. Otherwise you get one line: QUICK or DEEP, with QUICK named as the default.
 
 **QUICK is the default** for a normal verse, 16er, hook or a straightforward
 rewrite: one draft, one focused self-check, deliver.
