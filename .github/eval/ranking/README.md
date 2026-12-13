@@ -60,7 +60,8 @@ Host `rank.html` anywhere static (GitHub Pages, Netlify Drop, an internal
 server) or send the file directly. The tester opens it, enters a short code
 (`T01`), ranks the texts by execution, picks the weakest line in each, rates
 topic interest separately, and clicks **Ergebnis als JSON speichern**. They send
-the downloaded JSON back.
+the downloaded JSON back. In an A/B pack, they also pick the weakest line in A
+and B.
 
 A short German message:
 
@@ -113,6 +114,7 @@ The scorer writes:
 - `summary.csv` — item, label, mean rank, median, top-1, Borda, topic mean.
 - `cuts.csv` — line-cut counts per item.
 - `pairs.csv` — A/B/tie counts, majority share, and arm wins when a key is given.
+- `pair_cuts.csv` — line-cut counts per A/B side.
 
 Lower mean rank is better. Kendall's W near 1 means the testers agree on the
 order; near 0 means they do not. Topic means are reported separately; a

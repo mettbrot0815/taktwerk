@@ -6,6 +6,12 @@
   the teaching examples and a stdlib scorer for mean ranks, Kendall's W, line
   cuts and pairwise choices. Eval tooling only; no skill or checker change.
 
+## 5.16.0 - 2026-12-13
+
+Adds weakest-line capture to the A/B side of the ranking form and pair-cut
+counts to the scorer, so Session 3 can report which line a listener would cut
+from each arm. Eval tooling only; no skill or checker change.
+
 ## 5.15.0 - 2026-12-13
 
 Makes the human validation measure the right things.
