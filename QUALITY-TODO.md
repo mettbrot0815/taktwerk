@@ -13,7 +13,9 @@ Milestone status: the German-rap implementation baseline was merged in PR #6
 (version 5.11.7); version 5.12.0 closes the Phase 0 findings of the 2026-12-13
 audit (the checker sees text after `[End]`, `SKILL.md` carries a rap minimum,
 and the pilot harness records which files a run reads). The implementation and
-cross-platform CI are shipped. Quality evidence remains open: native German
+cross-platform CI are shipped. Versions 5.13–5.17 added the opt-in update check,
+the one-time ranking form and the rating battery; none of them changes the
+quality evidence. Quality evidence remains open: native German
 listener review, a completed evaluation suite and rendered-performance checks.
 The first matched pilot (W01/W02) ran on 2026-12-11 and did **not** show a
 quality advantage over a neutral baseline; its judges reported a skill-arm

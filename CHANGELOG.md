@@ -1,11 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- Adds `.github/eval/ranking/`: a self-contained ranking form, a pack builder for
-  the teaching examples and a stdlib scorer for mean ranks, Kendall's W, line
-  cuts and pairwise choices. Eval tooling only; no skill or checker change.
-
 ## 5.17.0 - 2026-12-13
 
 Adds a per-item rating battery to the validation form.
@@ -49,6 +43,8 @@ human validation runbook.
   builds one from the current examples in a git/CLI install, or uses a previous
   `dist/ranking` build. Prints the path and `file://` URL; `--json`, `--out`,
   `--open`, `--self-test`.
+- Adds `.github/eval/ranking/`: the self-contained ranking form, the examples
+  pack builder and the stdlib scorer used by the start-the-ranking path.
 - `SKILL.md` now tells the agent to run it when the user says "start the
   ranking", "rank the examples" or asks for the tester form.
 - `rank.html`: adds **Teilen** (Web Share) and **JSON kopieren** next to the
