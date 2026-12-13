@@ -14,10 +14,10 @@ do not own it.
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
 - Version: 5.12.0, public beta
-- Git state: `main` still contains version 5.11.9; the 5.12.0 change set is in
-  the working tree, uncommitted. The 5.11.9 code baseline is `076ba9f` (PR #7,
-  2026-12-11). 5.12.0 closes the mechanical Phase 0 findings of the 2026-12-13
-  audit and changes the checker, so it needs its own CI run before merge.
+- Git state: `main` contains version 5.12.0 (PR #13, 2026-12-13). The 5.11.9
+  code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closes the mechanical
+  Phase 0 findings of the 2026-12-13 audit and changes the checker; its CI run is
+  recorded on the PR.
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
