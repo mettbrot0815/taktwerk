@@ -1,5 +1,19 @@
 # Changelog
 
+## 5.22.4 - 2026-12-13
+
+Names the traps and scopes the last genre-blind item.
+
+- An independent audit of the same 305-character example produced 2 FAILs and
+  no blocker. It counted images again (item-wide, not model-specific) and
+  flagged D3 on a sung verse with a 12/8 syllable spread.
+- **D3** is now genre-aware: +/-3 syllables is a rap rule; in sung genres the
+  melody phrase decides.
+- New **"Common misreadings"** section, read before the tiers: no closing tags,
+  "at least one" means presence, D3/D4 are genre-aware, E4 needs a stated rhyme,
+  the brief overrides defaults, N/A beats a guess.
+- Calibration record covers six runs.
+
 ## 5.22.3 - 2026-12-13
 
 Removes two phantom FAILs from the checklist.
