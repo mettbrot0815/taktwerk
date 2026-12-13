@@ -13,9 +13,9 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.18.0, public beta
-- Git state: `main` contains version 5.17.1 (PR #24, 2026-12-13); 5.18.0 adds the
-  mode question to the wizard. The 5.11.9
+- Version: 5.18.1, public beta
+- Git state: `main` contains version 5.18.0 (PR #25, 2026-12-13); 5.18.1 adds the
+  bar-cost budget and the length line in the handback. The 5.11.9
   code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closed the mechanical
   Phase 0 audit findings; 5.13–5.17 added the update check, the one-time ranking
   form and the rating battery. The CI run for each change is recorded on its PR.

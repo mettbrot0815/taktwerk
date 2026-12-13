@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.18.1 - 2026-12-13
+
+Makes the length budget something a writer can apply without a counter.
+
+- `SKILL.md` "Frame and shape" now costs the structure in bars: 2 verses x 16 +
+  3 hooks x 8 is about 2,900 characters in German rap, a third 16er adds about
+  850. Asking for three verses gets the cost and an offer of two, not 72 bars
+  written silently.
+- The handback requires a length line — `48 lines, ~2,400 characters` — marked
+  as an estimate when no checker ran, so an overshoot is visible before the text
+  goes into Suno.
+- `references/craft.md` adds characters to the bar table and a shape-to-render
+  table: 16er clean, 56 bars at the rushing edge, 72 bars rushed.
+- Measured on the four example lyrics at about 53 characters per German rap line.
+
 ## 5.18.0 - 2026-12-13
 
 The wizard asks for the mode before it writes.
