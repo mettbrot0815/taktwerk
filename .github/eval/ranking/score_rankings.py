@@ -172,6 +172,35 @@ def pair_table(results: list[dict], key: dict | None = None) -> list[dict]:
     return rows
 
 
+def pair_cut_table(results: list[dict]) -> list[dict]:
+    counts: dict[tuple[str, str], Counter] = defaultdict(Counter)
+    for result in results:
+        for pair in result.get("pairs", []):
+            cuts = pair.get("cuts") or {}
+            for side, cut in cuts.items():
+                if side not in ("a", "b") or not isinstance(cut, dict):
+                    continue
+                index = cut.get("index")
+                if not isinstance(index, int) or index < 0:
+                    continue
+                counts[(str(pair.get("id")), side)][(index, str(cut.get("text", "")))] += 1
+    rows = []
+    for (pair_id, side), counter in counts.items():
+        for (index, text), count in counter.most_common():
+            rows.append(
+                {
+                    "pair": pair_id,
+                    "side": side,
+                    "index": index,
+                    "line": index + 1,
+                    "count": count,
+                    "text": text,
+                }
+            )
+    rows.sort(key=lambda row: (-row["count"], row["pair"], row["side"], row["line"]))
+    return rows
+
+
 def labels(pack: dict | None) -> tuple[dict, dict]:
     if not pack:
         return {}, {}
@@ -203,6 +232,7 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
     ranks = rank_table(results)
     cuts = cut_table(results)
     pairs = pair_table(results, key)
+    pair_cuts = pair_cut_table(results)
     w = kendall_w(results)
     item_labels, pair_labels = labels(pack)
 
@@ -221,6 +251,11 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
         ["item", "label", "n", "mean", "median", "top1", "borda", "sum_rank", "topic_mean"],
     )
     write_csv(out_dir / "cuts.csv", cuts, ["item", "label", "index", "line", "count", "text"])
+    write_csv(
+        out_dir / "pair_cuts.csv",
+        pair_cuts,
+        ["pair", "side", "index", "line", "count", "text"],
+    )
     write_csv(
         out_dir / "pairs.csv",
         pairs,
@@ -266,6 +301,10 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
             f"{row['share']:.0%}",
         ]
         for row in pairs
+    ]
+    pair_cut_rows = [
+        [row["pair"], row["side"].upper(), row["line"], row["count"], row["text"][:80]]
+        for row in pair_cuts[:20]
     ]
     ranking_section = (
         [
@@ -327,9 +366,15 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
         else "_No pairwise results._",
         "",
         *arms_section,
+        "## Pair cuts",
+        "",
+        markdown_table(["Pair", "Side", "Line", "Picked", "Text"], pair_cut_rows)
+        if pair_cut_rows
+        else "_No pair cuts recorded._",
+        "",
     ]
     (out_dir / "summary.md").write_text("\n".join(lines), encoding="utf-8")
-    return {"ranks": ranks, "cuts": cuts, "pairs": pairs, "w": w}
+    return {"ranks": ranks, "cuts": cuts, "pairs": pairs, "pair_cuts": pair_cuts, "w": w}
 
 
 def self_test() -> int:
@@ -387,6 +432,11 @@ def self_test() -> int:
     assert keyed[0]["left_wins"] == 2
     assert keyed[0]["right_wins"] == 1
     assert keyed[0]["left_label"] == "Taktwerk"
+    results[0]["pairs"][0]["cuts"] = {"a": {"index": 0, "text": "erste Zeile"}}
+    results[1]["pairs"][0]["cuts"] = {"a": {"index": 0, "text": "erste Zeile"}}
+    pair_cuts = pair_cut_table(results)
+    assert pair_cuts[0]["pair"] == "p1" and pair_cuts[0]["count"] == 2
+    assert pair_cuts[0]["side"] == "a"
     print("self-test ok")
     return 0
 
