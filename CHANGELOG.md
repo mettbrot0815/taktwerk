@@ -6,6 +6,12 @@
   the teaching examples and a stdlib scorer for mean ranks, Kendall's W, line
   cuts and pairwise choices. Eval tooling only; no skill or checker change.
 
+## 5.13.2 - 2026-12-13
+
+Ships the tester ranking form in the beta zip. `package_beta.py` now generates
+`ranking.html` from the current teaching examples, and `INSTALL.txt` points at
+it. Documentation and packaging only; no skill, craft or checker change.
+
 ## 5.13.1 - 2026-12-13
 
 Documents the update path where testers see it: the package README now has an

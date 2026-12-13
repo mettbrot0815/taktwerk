@@ -78,6 +78,13 @@ python scripts/check_update.py
 
 It compares the local version with `main` and never installs anything.
 
+## Ranking the examples
+
+The package includes `ranking.html`, a 15-minute form for the teaching examples.
+Open it, enter a code, sort the texts (strongest at the top), pick the weakest
+line in each, and export JSON. Send the JSON back with your report. It is
+optional and runs entirely in your browser.
+
 ## First session, 15 minutes
 
 1. **A German rap song, no brief.** Say only: "Use Taktwerk. I want a German rap
