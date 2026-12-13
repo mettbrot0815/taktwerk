@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.19.0 - 2026-12-13
+
+Makes the length a shape a writer can state, not a count a model cannot do.
+
+- Tested: a no-tools model given "three verses plus hook" wrote 63 lines /
+  3,287 characters under 5.17.1, and 52 lines / 2,905 under 5.18.1. The bar
+  budget cut 12 %, but the required length line was never emitted.
+- The handback now asks for the **shape**, not a character count:
+  `3 verses x 12 + 3 hooks x 4 = 48 lines, ~2,400 characters`. The same model
+  claimed 48 lines for a 52-line text, so a self-counted character figure is not
+  trustworthy; a shape is.
+- "Three verses" now means **12 bars each**, not 16. The `craft.md` table adds
+  that row at ~2,600 characters and keeps 3 x 16 at ~3,850, rushed.
+- A request for three 16s gets the cost named and an offer of two verses.
+
 ## 5.18.2 - 2026-12-13
 
 Corrects the length arithmetic and records the mode line in the eval.

@@ -175,12 +175,15 @@ rap line:
 | Shape | Vocal bars | ≈ characters | In Suno |
 |---|---:|---:|---|
 | One 16er | 16 | ~850 | clean |
-| 2 verses + 3 hooks | 56 | ~3,000 | at the rushing edge |
-| 3 verses + 3 hooks | 72 | ~3,850 | rushed, lines get swallowed |
+| 3 verses x 12 + 3 hooks x 4 | 48 | ~2,600 | clean |
+| 2 verses x 16 + 3 hooks x 8 | 56 | ~3,000 | at the rushing edge |
+| 3 verses x 16 + 3 hooks x 8 | 72 | ~3,850 | rushed, lines get swallowed |
 
-A request for three 16s is a request for the last row. Name the cost and offer two
-verses or shorter hooks; do not write 72 bars and hand over a text the renderer
-will compress.
+A request for three verses is not a request for three 16s. Write 12 bars each and
+keep the hooks at four or eight; that lands near 2,600 and renders cleanly. If the
+user insists on three 16s, say what it costs — about 3,850 characters — and offer
+two verses or shorter hooks instead of handing over a text the renderer will
+compress.
 
 **The ceiling is 5,000 characters** — the Suno lyrics field, section tags and
 line breaks included. That is roughly 850 German words, because the field counts
