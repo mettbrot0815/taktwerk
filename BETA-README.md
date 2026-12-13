@@ -67,6 +67,13 @@ git -C ~/.config/opencode/skills/taktwerk pull
 A symlink or junction to a git checkout should always use `git pull`. The
 installer tracks a content hash and can report an update for a current dev copy.
 
+## Ranking the examples
+
+`ranking.html` in this package is a 15-minute ranking form for the teaching
+examples. Enter a code, sort the texts (strongest at the top), pick the weakest
+line in each, and export JSON. It is local only; send the JSON back with your
+report.
+
 ## What is inside
 
 ```
@@ -75,6 +82,7 @@ taktwerk/
 ├── INSTALL.txt
 ├── SKILL.md              # the method, loaded on use
 ├── BETA.md               # first session and report form
+├── ranking.html          # 15-minute ranking form for the examples
 ├── references/           # craft, rap, rap-examples, anti-slop, review, second reader, genres, Suno, sources
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
 │                         # check_rap_examples, setup_tools, doctor, check_update,
