@@ -37,6 +37,36 @@ python scripts/setup_tools.py --all
 
 That never touches your system Python. The core checkers still run without it.
 
+## Updating
+
+Check what you have first:
+
+```sh
+python scripts/check_update.py
+```
+
+It is read-only. Exit 0 means current, 1 means an update exists, 2 means it
+could not check (offline, timeout).
+
+**From this zip.** Download the new package and replace the whole `taktwerk`
+folder. Do not merge old and new files.
+
+**With the Skills CLI.**
+
+```sh
+npx skills check -g --source mettbrot0815/taktwerk
+npx skills update -g --source mettbrot0815/taktwerk
+```
+
+**From a git clone.** Adjust the path for your agent:
+
+```sh
+git -C ~/.config/opencode/skills/taktwerk pull
+```
+
+A symlink or junction to a git checkout should always use `git pull`. The
+installer tracks a content hash and can report an update for a current dev copy.
+
 ## What is inside
 
 ```
