@@ -1,5 +1,22 @@
 # Changelog
 
+## 5.22.1 - 2026-12-13
+
+Scopes four checklist items after a third calibration run.
+
+- A slow acoustic song produced 9 FAILs from a model applying the list: two real
+  (a parenthetical cue that Suno would sing, a case error in „das graue Stahl“),
+  three stretched past their scope, four from D4's rap threshold applied to a
+  sung genre.
+- D4 is now relative to the section median, with the 60-character figure limited
+  to rap at 90 BPM or faster.
+- A5 names the parentheses rule: `(...)` is sung, so a cue belongs in a bracketed
+  header.
+- F2 applies to verses only; E4 only to a stated rhyme; G6 allows a deliberate
+  verbatim repeat; C10 points case and adjective errors to C4/C15.
+- "One defect gets one ID" added to the reporting rules.
+- Calibration record now covers three texts, not two.
+
 ## 5.22.0 - 2026-12-13
 
 Adds a repeatable audit: 109 testable checks, no examples, no score.
