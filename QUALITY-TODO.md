@@ -45,7 +45,9 @@ guidance; their effect is the next experiment, not a measured result.
 Second milestone: the four superseded passages were audited and replaced by
 complete editorial candidates. Fourteen fixed craft-evaluation cases and a run
 ledger are authored. Native review, spoken performance and actual evaluation
-runs remain open.
+runs remain open. Since 5.21.0 the candidates are evaluation fixtures in
+`.github/eval/fixtures/`, not shipped teaching material: certification now gates
+shipping an example, not the release.
 
 Implementation is consolidated on `main`. PR [#6](https://github.com/mettbrot0815/taktwerk/pull/6)
 merged on 2026-12-11 as `9fbf0f8` (`Taktwerk 5.11.7: unified German rap quality
@@ -59,14 +61,16 @@ performance checks and repeated evaluation runs.
   meaning, rhyme, stress, register and mode fit; record findings in
   `references/rap-examples-audit.md`. This is an editorial audit, not native-speaker certification.
 - [x] Replace all four weak teaching passages as complete 8-bar blocks in
-  `references/rap-examples.md`; retain the old line-level audit as historical
-  diagnosis. The new passages are editorial candidates, not certified examples.
+  `.github/eval/fixtures/rap-examples.md`; retain the old line-level audit as historical
+  diagnosis. The new passages are editorial candidates, not certified examples,
+  and they are not shipped with the skill.
 - [x] Complete a second editorial pass: remove a clear German idiom error in
   the battle draft, make the storytelling exit causally legible, repair an
   awkward trap closing line, and clarify the street-scene action. This remains
   an internal editorial pass, not independent native-speaker review.
 - [ ] Native German listener review and read-aloud/rap performance check for
-  each replacement; revise any line that fails either test.
+  each candidate passage; revise any line that fails either test. Required before
+  any passage is shipped as teaching material again, not before the next release.
 - [x] Mark the four old drafts as provisional diagnostics and withdraw their
   overconfident annotations; replace them with complete editorial candidates.
   Mechanical validation is not a native-ear verdict.
@@ -75,7 +79,7 @@ performance checks and repeated evaluation runs.
   `references/rap-fixture-audit.md`. Keep storytelling benchmarks separate
   from technical-rhyme benchmarks.
 - [ ] Repair the fixture defects recorded in `references/rap-fixture-audit.md`
-  and `references/rap-examples.md`: `Kaliber`'s `trotzdem` hook, the
+  and `.github/eval/fixtures/rap-examples.md`: `Kaliber`'s `trotzdem` hook, the
   `kein Wort in seinem Leben` filler and the unrhymed sister-call stretch; and
   `Laufzettel`'s lack of a working end rhyme. Each rewrite waits for a native
   reader of the changed lines. A battle example without a rhyme is a
@@ -104,8 +108,8 @@ labelled as requiring a human/native read unless one has actually happened.
   without making density a universal requirement.
 - [x] Add annotated bars for internal sound, rhyme tails, end-rhyme chains,
   pauses, pickups, lexical stress and density contrast in
-  `references/rap-technique-examples.md`. Syncopation/doubletime remain sketches,
-  not verified performance examples.
+  `.github/eval/fixtures/rap-technique-examples.md`. Syncopation/doubletime remain sketches,
+  not verified performance examples. Not shipped since 5.21.0.
 - [x] Add an 8-bar technical boom-bap candidate with a genuine `Kunden/Stunden` two-syllable internal rhyme, a `Bericht/Gesicht` end rhyme, and a clearly rejected unstressed `-gerechnet` suffix echo. Keep it explicitly unperformed and pending native review.
 - [x] Demonstrate the difference between a complex rhyme and a strong line:
   technique must improve the thought, sound or payoff. The new example labels
@@ -211,8 +215,9 @@ Later documentation-only commits do not change this code baseline.
   2026-12-13 probe read `rap.md` on the first attempt on two models
   (`deepseek-v4.1-flash-free`, which also read `rap-technique-examples.md`, and
   `deepseek-v4-pro`). Two of ten slots are not the gate.
-- [ ] Obtain independent native German review of the teaching examples.
-  `.github/eval/NATIVE-REVIEW.md` is the prepared packet; no reviewer recruited.
+- [ ] Obtain independent native German review before any example passage is
+  shipped again. `.github/eval/NATIVE-REVIEW.md` is the prepared packet; no
+  reviewer recruited, and the skill ships no example until one is.
 - [ ] Test at least one matched Suno render pair if credits and access permit.
   Blocked: the available account is Free, `v6-mini` only, with **0 download
   credits**, so a take could be generated but not downloaded or listened to.
