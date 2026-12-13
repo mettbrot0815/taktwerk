@@ -13,9 +13,9 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.22.1, public beta
-- Git state: `main` contains version 5.22.0 (PR #33, 2026-12-13); 5.22.1 scopes
-  four checklist items after a third calibration text. The 5.11.9
+- Version: 5.22.2, public beta
+- Git state: `main` contains version 5.22.1 (PR #34, 2026-12-13); 5.22.2 adds the
+  context rule and lets the brief override craft defaults. The 5.11.9
   code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closed the mechanical
   Phase 0 audit findings; 5.13–5.17 added the update check, the one-time ranking
   form and the rating battery. The CI run for each change is recorded on its PR.

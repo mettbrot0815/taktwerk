@@ -17,6 +17,21 @@ Three tiers:
 Labels: items are craft practice unless the text says otherwise. Nothing here
 certifies native idiom, rhyme or performance.
 
+## Context the audit needs
+
+Some items cannot be judged from the lyric alone. Ask for the missing piece, or
+mark the item N/A - never guess:
+
+- **Package:** title (A6), style (A7, A9, B7-B9), exclude (A8).
+- **Brief:** requested range (A2), section order and line count (A11, A12), hook
+  repeats and structure (B1-B6), hook/title match and final turn (G5-G7).
+- **Music:** tempo and genre (D9, D10, E15), intended rhyme scheme (E8).
+
+**The brief overrides a craft default.** If it explicitly asks for something this
+list would otherwise flag - a verbatim final chorus, an unrhymed pre-chorus, a
+long line, a labelled near rhyme - mark PASS and add a note. The list supplies
+defaults; the brief is the spec.
+
 ## A. Package and length
 
 | ID | Tier | Check | Test |
@@ -142,7 +157,7 @@ certifies native idiom, rhyme or performance.
 | G4 | M | The hook does not explain | Check for clauses that justify rather than state. |
 | G5 | M | The hook words match the title | Compare; near-match is allowed. |
 | G6 | M | The final hook escalates or earns its repeat | State what is added or turned. A verbatim repeat is a craft choice: FAIL only if it adds nothing and the brief asked for a turn. |
-| G7 | M | No new information in the last hook | New facts in a final chorus weaken the return. |
+| G7 | M | No unplanned information in the last hook | A turn the brief names is not new information. FAIL only additions the brief did not ask for. |
 | G8 | M | Hook length is 4-8 bars | Count. |
 
 ## H. Slop and cliché
@@ -203,6 +218,11 @@ Three texts, one model per run, all 109 items applied:
   misfires changed the wording, not the song: D4 is now relative to the section,
   F2 says verses only, E4 only applies to a stated rhyme, and A5 names the
   parentheses rule.
+- **A synthetic indie-pop text with full context, 1,594 characters:** 2 FAIL,
+  0 tier B. E10 caught a filler that restated the word before it. G7 fired on a
+  final-chorus turn the brief had explicitly asked for, which changed the item:
+  a briefed turn is not new information, and the brief now outranks every craft
+  default in the list.
 
 A good-sounding text can still carry a blocker; that is the point of the list. A
 finding is not a verdict on the song — A1 and A3 decide whether it renders, the
