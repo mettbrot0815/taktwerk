@@ -14,12 +14,23 @@ skill. All forms are local: they export JSON and never upload anything.
 
 | Session | People | Time | Output |
 |---|---|---|---|
-| 1. Ranking | 4–6 | 15 min each | `taktwerk-rank-*.json`; mean ranks, cuts, Kendall's W |
+| 1. Ranking | 4–6 | 15 min each | `taktwerk-rank-*.json`; mean ranks, cuts, topic means, Kendall's W |
 | 2. Rhyme labels | 2 (+1 adjudicator) | 45 min each | `labels-A.csv`, `labels-B.csv`; agreement and Cohen's kappa |
-| 3. Blind A/B | 3 | 30–40 min each | choice logs; "which line would you cut" |
+| 3. Blind A/B | 3 | 30–40 min each | A/B choices; arm table and "which line would you cut" |
 
 Do not use LLM judges as native evidence. They can find defects; they cannot
 certify idiom, rhyme or performance.
+
+## Three questions, three methods
+
+| Question | Method |
+|---|---|
+| Are the teaching examples any good? | Session 1 ranking, weakest line and topic interest |
+| Does Taktwerk beat a plain prompt? | Session 3 same-brief A/B, **not** the example ranking |
+| Is `rhyme_lab` accurate? | Session 2 stratified labels and kappa |
+
+The example ranking is editorial calibration. It cannot answer whether the skill
+writes better rap, because the topics differ and the set is small.
 
 ## Before the session
 
@@ -54,6 +65,10 @@ Send the HTML file or a link. The tester enters a code, sorts the texts with
 ↑/↓, picks the weakest line in each, and exports JSON. They can send the file,
 use **Teilen** on a phone, or **JSON kopieren** and paste it.
 
+Tell them: **rank the execution, not the topic.** The form asks "Thema
+interessant?" separately; that rating is reported next to the rank, not folded
+into it.
+
 Score a folder:
 
 ```sh
@@ -61,9 +76,9 @@ python .github/eval/ranking/score_rankings.py results/ \
   --pack dist/ranking/pack.json --out out/ranking
 ```
 
-Report the tester count, the mean ranks, the cut counts and Kendall's W. W near
-1 means they agree on the order; W near 0 means they do not. Do not turn a rank
-into a quality score without saying n.
+Report the tester count, the mean ranks, the cut counts, the topic means and
+Kendall's W. W near 1 means they agree on the order; W near 0 means they do not.
+If a high-topic item wins, say so; do not read it as craft.
 
 ## Session 2 — rhyme labels
 
@@ -75,10 +90,18 @@ and must not see the skill, the checker output or each other's sheet. They read
 each pair aloud and choose one of six labels: `perfect`, `near`, `assonance`,
 `stem`, `suffix`, `not`. Then confidence 1–3 and line-end `yes`/`no`.
 
-The starter set has 50 anchor pairs. To reach the audit's ~200, add 150
-line-ending pairs from the writer's own songs to `pairs.csv`, then regenerate
-the label templates (or add the IDs to both files). Keep the `source` column so
-the anchors remain identifiable.
+The starter set has 50 anchors and is deliberately skewed toward the disputed
+cases; it is a regression set, not a balanced sample. Check the balance:
+
+```sh
+python .github/eval/human/rhyme-gold/check_rhyme_set.py
+```
+
+Add line-ending pairs from the writer's own songs until each of the six strata
+has about 33 (a total of roughly 200). The `stratum` column is for sampling
+balance only and is never shown to the labellers; `labels-A.csv` and
+`labels-B.csv` have no stratum column. Keep the `source` column so the anchors
+stay identifiable.
 
 Score:
 
@@ -95,39 +118,62 @@ Do not average the two labels; keep the disagreement visible.
 
 ## Session 3 — blind A/B and line cuts
 
-Use the existing blind packs from the pilot or build a custom ranking pack with
-`pairs` (see `.github/eval/ranking/README.md`). Each listener gets the same
-materials in a different order, chooses A/B/tie, and names one line they would
-cut from each text.
+This is the skill-quality gate: the **same brief** written by two arms, shown
+blind, A/B/tie. The example ranking cannot do this because the topics differ.
 
-For a custom pack, keep the key outside the form:
+Build a spec with one pair per brief (at least 10 briefs, mixed modes):
 
 ```json
 {
-  "id": "ab-2026-12",
-  "title": "Taktwerk — blind comparison",
+  "id": "gate-2026-12",
+  "title": "Taktwerk — blinder A/B-Test",
+  "arms": {"left": "Taktwerk", "right": "Baseline"},
   "pairs": [
     {
-      "id": "p01",
-      "context": "8 bars, 90 BPM",
-      "a": {"label": "A", "lines": ["…"]},
-      "b": {"label": "B", "lines": ["…"]}
+      "id": "b01",
+      "brief": "W02 Arbeitszeit, 90 BPM",
+      "left": ["Taktwerk line 1", "Taktwerk line 2"],
+      "right": ["Baseline line 1", "Baseline line 2"]
     }
   ]
 }
 ```
 
-The scorer counts A/B/tie and prints the majority share. Map A/B to arms only
-after scoring; never show the mapping to the listener.
+```sh
+python .github/eval/ranking/make_pairs_pack.py --spec pairs.json --out dist/pairs --seed 13
+```
+
+Each pair is randomly assigned to A/B. The form shows only A/B; `key.json` holds
+the mapping and stays outside the form. Give each listener a different seed
+order where possible, and never show the key.
+
+Score:
+
+```sh
+python .github/eval/ranking/score_rankings.py results/ \
+  --pack dist/pairs/pack.json \
+  --key dist/pairs/key.json \
+  --out out/pairs
+```
+
+The `pairs.csv` keeps A/B counts; the `Arms` table maps them back to
+Taktwerk/Baseline. Report the listener count and the per-brief disagreement.
+Do not pool briefs into one score without showing the spread.
 
 ## What counts as a result
 
 - Two independent labellers on the same pairs, with disagreements recorded.
-- A ranking with at least four testers and the tester count reported.
-- A/B choices from at least three listeners, with the order randomized.
+- A rhyme set that is stratified across the six labels, not only anchors; report
+  the target and any shortfall.
+- A ranking with at least four testers, the tester count and the topic means
+  reported separately from the rank.
+- Same-brief A/B choices from at least three listeners, with randomized order
+  and the key kept outside the form.
 - A named region/variety for each listener (DACH matters).
 - A note on what was page-only and what was read aloud or rapped.
 
+The ranking is editorial calibration, not a superiority claim. Only the
+same-brief A/B speaks to "does Taktwerk write better than a plain prompt?".
 A green CI run, a model judge or a checker self-test closes none of this.
 
 ## Checklist
@@ -135,8 +181,11 @@ A green CI run, a model judge or a checker self-test closes none of this.
 - [ ] Tester codes assigned; no names in files.
 - [ ] Consent line sent; payment agreed.
 - [ ] Ranking form link/file sent; results folder ready.
+- [ ] Topic means collected; testers told to rank execution, not topic.
+- [ ] `check_rhyme_set.py` run; six strata near target.
 - [ ] Two labellers get the rubric and separate label files.
-- [ ] The labellers do not see the checker or each other's sheet.
+- [ ] The labellers do not see the checker, the stratum column or each other's sheet.
+- [ ] At least 10 same-brief pairs built; `key.json` kept hidden.
 - [ ] Three listeners get the blind packs in different orders.
 - [ ] Results scored; `summary.md` and CSVs stored under `out/`.
 - [ ] `RESULTS.md` updated with n, method, agreement and limits.

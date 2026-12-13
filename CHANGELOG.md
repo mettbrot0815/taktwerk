@@ -6,6 +6,23 @@
   the teaching examples and a stdlib scorer for mean ranks, Kendall's W, line
   cuts and pairwise choices. Eval tooling only; no skill or checker change.
 
+## 5.15.0 - 2026-12-13
+
+Makes the human validation measure the right things.
+
+- Ranking form: adds a separate **topic interest** rating (1–5), so rank and
+  subject appeal can be read apart. The instructions say to rank execution, not
+  topic.
+- `make_pairs_pack.py`: builds a blind same-brief A/B pack from a JSON spec,
+  randomizes A/B, and writes a hidden `key.json`.
+- `score_rankings.py`: reports topic means and, with `--key`, maps A/B back to
+  arms and adds an Arms table.
+- Rhyme set: adds a `stratum` column and `check_rhyme_set.py`, which warns when
+  the six labels are unbalanced. The 50 anchors are regression, not the
+  measurement sample.
+- Runbook: three questions, three methods; the example ranking is calibration,
+  the same-brief A/B is the quality gate.
+
 ## 5.14.0 - 2026-12-13
 
 Adds the "start the ranking" path for an installed skill, easier export, and the
