@@ -1,5 +1,21 @@
 # Changelog
 
+## 5.20.0 - 2026-12-13
+
+An explicit length from the user overrides the default band.
+
+- Bug, found in a shared browser session: asked for 4,000–5,000 characters, the
+  model cut to ~2,700 because `SKILL.md` named 1,200–2,500 and never said a
+  user's number wins. The same session then wrote 4,077 when told the range
+  directly, so the model was capable; the instruction was wrong.
+- `SKILL.md` step 5: a user's length wins, up to the 5,000 ceiling. Say once that
+  renders above ~3,000 rush, then write to their range. Never cut back to the
+  default after they asked for length.
+- "Frame and shape": 12-bar verses are the default only when no length is named.
+  A 4,000–5,000 request gets the long shape — three 16s, full hooks, intro,
+  outro, ~80–90 lines.
+- `references/craft.md` gains that row at ~4,800; `suno.md` says the same.
+
 ## 5.19.1 - 2026-12-13
 
 Calibrates the shape line against the third test.
