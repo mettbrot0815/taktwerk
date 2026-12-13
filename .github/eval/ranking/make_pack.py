@@ -151,13 +151,18 @@ def validate(pack: dict) -> None:
                 raise ValueError(f"pair {pair.get('id')!r} needs side {side} with lines")
 
 
-def build(pack: dict, out_dir: Path) -> tuple[Path, Path]:
+def render(pack: dict) -> str:
+    """Return the self-contained HTML for a pack, without writing anything."""
     validate(pack)
     template = TEMPLATE.read_text(encoding="utf-8")
     if PLACEHOLDER not in template:
         raise ValueError(f"{TEMPLATE} has no {PLACEHOLDER} placeholder")
     payload = json.dumps(pack, ensure_ascii=False).replace("</", "<\\/")
-    html = template.replace(PLACEHOLDER, payload)
+    return template.replace(PLACEHOLDER, payload)
+
+
+def build(pack: dict, out_dir: Path) -> tuple[Path, Path]:
+    html = render(pack)
     out_dir.mkdir(parents=True, exist_ok=True)
     html_path = out_dir / "rank.html"
     pack_path = out_dir / "pack.json"
