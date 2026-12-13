@@ -34,6 +34,8 @@ INSTALL = """TAKTWERK - BETA INSTALL
 3. Restart the agent and ask: Which skill did you use?
    If the answer is none, the folder is in the wrong place.
 4. Read README.md, then BETA.md for the 15-minute session and the report form.
+5. To update: replace the whole folder with a newer package. Check first with
+   python scripts/check_update.py.
 
 Python 3.12+ is needed for the checkers. The core needs no packages.
 Optional G2P/audio: python scripts/setup_tools.py --all (into tools/.venv).
