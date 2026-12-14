@@ -351,6 +351,12 @@ def read_text(path: Path) -> tuple[str | None, str | None]:
     ask for UTF-8. Returns (None, reason) when the file cannot be read.
     """
     try:
+        size = path.stat().st_size
+    except OSError as exc:
+        return None, f"cannot read: {exc}"
+    if size > MAX_FILE_BYTES:
+        return None, f"file too large ({size} bytes > {MAX_FILE_BYTES}); split or trim it"
+    try:
         data = path.read_bytes()
     except OSError as exc:
         return None, f"cannot read: {exc}"
@@ -414,7 +420,7 @@ def parse(text: str) -> dict:
             else:
                 seen[key] = lineno
                 values[key] = line.split(":", 1)[1].strip()
-            previous_field = field
+                previous_field = field
             continue
         if not line.strip():
             if started:
@@ -423,7 +429,15 @@ def parse(text: str) -> dict:
             # the "continued on the next line" detection.
             previous_field = None
             continue
-        if header_open and seen and previous_field and not started:
+        # A section header right after a field line is structure, not a wrapped
+        # field value; only plain text can be a continuation.
+        if (
+            header_open
+            and seen
+            and previous_field
+            and not started
+            and not line.strip().startswith("[")
+        ):
             field_errors.append(f"{previous_field} continues on line {lineno}; keep it on one line")
         started = True
         header_open = False
@@ -552,10 +566,21 @@ def number_lines(lines: list[str]) -> list[str]:
 
 
 def _digit_tokens(text: str) -> set[str]:
-    """Digit tokens with thousand separators normalised (1.000 -> 1000)."""
+    """Digit tokens: thousand separators normalised, decimals kept decimal.
+
+    `1.000`/`2,500` -> `1000`/`2500`; `3,5` -> `3.5`; leading zeros dropped
+    per component so dates written either way tokenise consistently.
+    """
     tokens = set()
-    for match in re.finditer(r"\d{1,3}(?:[.,]\d{3})+(?!\d)|\d+", text):
-        tokens.add(re.sub(r"[.,]", "", match.group()))
+    for match in re.finditer(r"\d{1,3}(?:[.,]\d{3})+(?!\d)|\d+[.,]\d{1,2}(?!\d)|\d+", text):
+        raw = match.group()
+        if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", raw):
+            tokens.add(re.sub(r"[.,]", "", raw).lstrip("0") or "0")
+        elif "." in raw or "," in raw:
+            whole, frac = re.split(r"[.,]", raw, maxsplit=1)
+            tokens.add(f"{int(whole)}.{int(frac)}")
+        else:
+            tokens.add(str(int(raw)))
     return tokens
 
 
@@ -906,7 +931,7 @@ def analyze(
     delta = None
     if finals and choruses:
         first = [norm_line(line) for line in choruses[0] if line.strip()]
-        last = [norm_line(line) for line in finals[0] if line.strip()]
+        last = [norm_line(line) for line in finals[-1] if line.strip()]
         delta = sum(1 for a, b in zip(first, last, strict=False) if a != b) + abs(
             len(first) - len(last)
         )
@@ -1391,6 +1416,16 @@ def self_test() -> int:
     }
     assert number_tokens(["1.000 Jahre", "2,500 Euro"]) == {"1000", "2500"}
     assert number_tokens(["1987 war das"]) == {"1987"}
+    assert number_tokens(["3,5 Sterne", "01.05.1987"]) == {"3.5", "1.5", "1987"}
+    # A section header directly after the header fields is structure, not a
+    # wrapped field value.
+    tight = good.replace("\n\n[Verse 1]", "\n[Verse 1]", 1)
+    with tempfile.TemporaryDirectory() as tmp:
+        tight_path = Path(tmp) / "tight.txt"
+        tight_path.write_text(tight, encoding="utf-8")
+        assert not any(
+            "continues on line" in e for e in check(tight_path)[0]
+        ), check(tight_path)[0]
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / "fields.txt"
         duplicate = good.replace("STYLE:", "TITLE: Doppelganger\nSTYLE:", 1)
