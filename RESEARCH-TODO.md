@@ -8,6 +8,355 @@ Status key: `[x]` done and recorded; `[~]` in progress; `[ ]` not started.
 An item is done when its stated evidence exists, not when the idea is written
 down.
 
+## 2026-12-14 audit hardening - ordered execution list
+
+Source: full-repo audit at `71a21c4` (branch `eval/blind-test-round2`), findings
+reproduced locally unless noted. **This order preempts Tracks A-D below until
+Phase 2 is done.** Reason: Tracks A and B produce evidence (render checks,
+native review, blind tests). Evidence produced through a pipeline that can
+fabricate, drop, or mislabel judgments is worse than no evidence. Inside a
+phase, items are in dependency order; do not skip ahead.
+
+### Phase 0 - Stop the line: round-2 blinding
+
+- [ ] **0.1 Establish distribution status.** Were the current T04-T06 packs
+      already shown to any listener? Record the answer with date. Everything
+      below depends on it.
+- [ ] **0.2 Rotate the seed.** The current seed `657632110` is committed in
+      `.github/eval/BLIND-TEST-PREREG-2026-12-R2.md` and
+      `.github/eval/blind-test-2026-12-r2/PROVENANCE.md`, and rebuilding from it
+      reproduces the exact A/B mapping (verified). In
+      `.github/eval/pilot/r2/make_packs.py`: remove `print(f"seed {seed}")`,
+      widen the draw from `secrets.randbelow(1_000_000_000)` to 128 bits, keep
+      the seed out of every tracked file and terminal log. Rebuild packs and
+      key, replace `out/blind-test-r2/send/`, update `KEY.sha256`, and record an
+      amendment that contains the new hash only - never the new seed.
+- [ ] **0.3 Re-verify the rebuilt packs.** Dry-run `decode.py` on synthetic
+      full-file and answer-only replies; confirm the key hash commitment changed
+      and the old packs are gone from `send/`.
+- [ ] **0.4 If 0.1 says "already shown":** add a disclosure amendment (which
+      listeners, when) and treat round 2 as compromised - rerun with new
+      listeners instead of repairing the record afterwards.
+- [ ] **0.5 Legacy default seeds.** Make `--seed` required in
+      `.github/eval/pilot/make_blind.py` (default `20261211`) and
+      `.github/eval/ranking/make_pairs_pack.py` (default `13`), mirroring
+      `make_ab_packs.py`. A documented default seed is a public answer key.
+- **Done when:** the seed that built the distributed packs appears in no tracked
+  file, no commit message, and no log excerpt; only its key hash is committed.
+
+### Phase 1 - Scorer validation (the evidence boundary)
+
+Files: `.github/eval/ranking/score_rankings.py`,
+`.github/eval/human/rhyme-gold/score_rhyme_gold.py` and `check_rhyme_set.py`.
+
+- [ ] **1.1 Schema-validate at load.** Dict root; `pack`/`tester` strings;
+      `order: list[str]`; `topics`/`ratings`/`cuts` dicts of dicts; `pairs` list
+      of dicts. Today a top-level list, `"ratings":{"a":5}`, or `"cuts":"abc"`
+      raises an uncaught traceback; `main` catches only `OSError/ValueError`.
+- [ ] **1.2 Cross-check pack and key.** Require `results pack == pack["id"] ==
+      key["pack"]` and `set(order) == pack item ids`. Today fabricated items
+      score cleanly and a wrong key silently inverts the arms.
+- [ ] **1.3 Pair-vote integrity.** Per tester: unique pair ids, choice in
+      `{a,b,tie}`. Today duplicate pairs double-count and invalid choices
+      vanish from the total without a warning. Validate key pair arms are
+      exactly `{left,right}`; a tied majority must report `tie`, not whichever
+      file came first.
+- [ ] **1.4 Numeric ranges.** Ratings/topics: finite numbers in the form's
+      range (1-5). Today `true` counts as 1, `999` passes, `NaN` poisons a
+      mean, and cut `index: true` is accepted as line 2. Emit per-metric counts
+      or stop reporting one global `n`.
+- [ ] **1.5 Rhyme-gold loaders.** Open CSVs as `utf-8-sig` (an Excel BOM today
+      returns `{}` labels); reject duplicate ids, id-less rows, and unknown
+      `confidence`/`line_end_ok` values; only the *default* adjudication path
+      may be absent - an explicit missing `--adjudication` path must error.
+- [ ] **1.6 Output injection.** One shared `write_csv` (the two copies are
+      byte-identical today): prefix cells starting with `= + - @` tab/CR/LF
+      with `'`. Strip newlines/control chars from tester and pack names in
+      `summary.md` headers. Research basis below.
+- [ ] **1.7 Loader-level tests.** The current self-tests build dicts in memory
+      and never touch `load_results` or the CSV loaders. Add tests for every
+      trigger in 1.1-1.6 and wire them into CI's eval self-test step.
+- **Done when:** every trigger above produces `error: <file>: <reason>` with
+  exit 1, and a clean fabricated-items/wrong-key case is refused.
+
+### Phase 2 - Round-2 pipeline honesty
+
+Files: `.github/eval/pilot/r2/extract.py`, `make_packs.py`, `r2lib.py`,
+`decode.py`, `merge.py`; `.github/eval/pilot/merge_meta.py`, `run_pilot.py`.
+
+- [ ] **2.1 Extraction must not trim-to-count.** `trim_preamble` deletes a
+      genuine first lyric line ending in `:` while keeping trailing prose, and
+      still marks the row `ok`. Wrong counts flag for a deletions-only override;
+      pick the first qualifying fence, not the longest. Record every inline
+      transformation (number stripping, stress normalisation) in the ledger;
+      flag standalone stressed-caps tokens (`VERGESSEN`) and annotation-like
+      lines for override instead of silently keeping the latter.
+- [ ] **2.2 Override validation.** Reject overrides with blank lines, fence or
+      heading lines, or the `## Deine Antwort` header - today all three pass
+      extraction and break packs or decode later.
+- [ ] **2.3 Enforce the ledger in `make_packs.py`.** Require `--ledger`; refuse
+      unless `signed_off` and every clean file's SHA-256 matches; verify the
+      briefs file content against the committed copy. Today neither is checked.
+- [ ] **2.4 Answer classification by content, not header count.** An
+      answer-only reply *with* the heading must be answer-only; a full file with
+      a duplicate heading must hard-error even under `--allow-answer-only`.
+      Record duplicate `conf:` lines as problems, downgrade conf-format issues
+      to warnings, accept reason continuation lines, and copy reasons into the
+      decode result rows.
+- [ ] **2.5 Decode robustness.** Validate the key schema up front (a raw
+      `build_key` output without `"packs"` today raises `KeyError`); require
+      the submissions path to be a directory; surface unknown declared
+      listeners (e.g. `T99`, lowercase `t05`) instead of silently ignoring or
+      reporting a bare "missing".
+- [ ] **2.6 Provenance merges fail closed.** `merge.py`: `skill_loaded` must
+      match the arm, model must be consistent, case/arm/run must match the
+      folder tag, missing `.prompt.txt`/`.jsonl` is a problem (exit 1).
+      `merge_meta.py`: refuse to overwrite an existing `run-meta.json` with an
+      empty merge; duplicate differing tags are an error. `run_pilot.py`:
+      validate `--only` tags and `--attempts >= 1`, return 1 when any row
+      failed, guard `parse_events` against non-dict `part`/non-string `text`,
+      catch `OSError` per attempt.
+- [ ] **2.7 Fix the prereg answer-block example** (`W01...` codes that the
+      parser rejects) to `B01...B05` by amendment - documentation correction,
+      design unchanged.
+- [ ] **2.8 Tests for `run_pilot.py`, `r2/make_packs.py`, `r2/merge.py`.** None
+      exist and none run in CI. Cover `parse_events`, tag validation, merge
+      provenance checks, and the classification triggers in 2.4.
+- **Done when:** each trigger in 2.1-2.6 fails loudly with a named file/reason,
+  and the r2 self-tests in CI cover them.
+
+### Phase 3 - Core validator correctness
+
+Files: `scripts/check_song.py`, `scripts/check_jobs.py`,
+`scripts/pronunciation_sheet.py`, `scripts/doctor.py`,
+`scripts/check_update.py`, `scripts/validate_skill.py`,
+`tools/audio/take_check.py`.
+
+- [ ] **3.1 Duplicate/wrapped fields are errors.** A second `TITLE:`/`STYLE:`/
+      `EXCLUDE:` line silently overwrites the first and steals lyric lines;
+      a wrapped STYLE loses its second line into the lyrics (`check_song.py`
+      `parse`). Error on duplicates with line numbers; define multi-line STYLE
+      or reject it explicitly.
+- [ ] **3.2 Number tokens.** `einhundert`/`zweihundert` produce no token (the
+      `--facts` check never sees them); `1.000` becomes `1` and `000`. Add
+      hundred-compounds and thousand-separator normalisation.
+- [ ] **3.3 Package escape is an error.** `check_jobs.py` warns but still reads
+      a `source` that leaves the package folder (including via symlink) and
+      exits 0 non-strict. Error and return before reading.
+- [ ] **3.4 One exit-code contract.** `pronunciation_sheet.py` exits 0 on a
+      missing file; `doctor.py`/`check_update.py` traceback when `SKILL.md` is
+      missing (check_update promises exit 2); `take_check.py` tracebacks on
+      corrupt audio and reports success when its self-test dependency is
+      missing. Missing/unreadable input = one-line stderr error, exit 1;
+      usage = exit 2.
+- [ ] **3.5 Size cap in `read_text`.** Reject files over a stated cap (lyrics
+      and jobs are far below 5 MiB) with the existing save-as-UTF-8 style error,
+      instead of loading unbounded bytes into every checker. Cap or skip
+      symlinks in `rhyme_lab --index` recursion.
+- [ ] **3.6 `validate_skill` honesty.** The version search falls back to the
+      whole file when frontmatter is unclosed, masking a missing
+      `metadata.version`; referenced-file checks cover only `SKILL.md`, not
+      `references/*.md`. Search frontmatter only, check references' file links
+      too, and add the missing `--self-test` with broken-fixture cases (wrong
+      folder name, missing version, genre-count mismatch, XML in description).
+- [ ] **3.7 `doctor.py` completeness.** Its `CORE` list omits files its own
+      `commands` list tells the user to run (`package_beta.py`). Either the
+      list or the commands are wrong; make them agree.
+- **Done when:** each trigger above is a named error with the documented exit
+  code, and `validate_skill.py --self-test` runs in CI like every other script.
+
+### Phase 4 - Pack and form builders
+
+Files: `.github/eval/ranking/make_pack.py`, `make_pairs_pack.py`,
+`.github/eval/pilot/make_ab_packs.py`, `make_blind.py`, `scripts/ranking_form.py`.
+
+- [ ] **4.1 `make_pack.validate` rejects corrupting packs.** Duplicate pair
+      ids, ids containing `:` (the form splits cut attributes on `:`), missing
+      pack `id`, non-string lines, and `pairs: null` (today a crash) must be
+      validation errors. `len(pack["items"])` after writing files also crashes
+      pairs-only packs - move the summary inside the try.
+- [ ] **4.2 Fence binding.** Bound the example-fence search at the next heading;
+      today a missing fence silently puts the next example's lyric under the
+      wrong label and validation passes.
+- [ ] **4.3 Payload escaping.** Replace only `</` today; a lyric containing
+      `<!--<script>` puts the JSON block into the script-data double-escaped
+      state and kills the form. Escape `<` as `\u003c` in the payload.
+- [ ] **4.4 Keys never ship with forms.** `make_pairs_pack.py` writes `key.json`
+      into the distributable folder (same pattern in `make_ab_packs.py` and
+      `make_blind.py` defaults). Require an explicit `--key-out` outside it.
+- [ ] **4.5 `make_ab_packs` fence breakout.** A clean lyric containing a fence
+      line injects fake Set headings into every sheet. Reject fence/heading
+      lines in clean texts; dedupe the tripled missing-tag error.
+- [ ] **4.6 `make_blind` honesty.** The narration filter misses
+      “I'll load the Taktwerk skill first” and skill-naming headings; a
+      narration-only sample yields an empty labelled pack; rerunning into a
+      stale `--out` leaves old packs beside a fresh key. Widen the filter
+      (recorded as deletions), skip+flag empty-after-strip samples, refuse a
+      non-empty output folder.
+- [ ] **4.7 `ranking_form.py` truth.** Docstring claims the beta zip ships a
+      ready form; the packager asserts it ships neither the form nor this
+      script. `locate()` tries the builder before the existing `dist/` form, so
+      the `dist` branch is unreachable and `--out` is ignored when a prebuilt
+      form exists; each build leaks a temp directory. Fix precedence, honour
+      `--out`, correct the docstring/error advice to the git-checkout reality.
+- **Done when:** each builder either refuses a corrupting input by name or
+  produces a form that renders and scores correctly in a smoke test.
+
+### Phase 5 - Supply chain and reproducibility
+
+Files: `scripts/setup_tools.py`, `tools/audio/requirements*.txt`,
+`.github/workflows/validate.yml`, `.pre-commit-config.yaml`,
+`.github/dependabot.yml`.
+
+- [ ] **5.1 One pinned dependency set.** `setup_tools.PACKAGES`, the two
+      requirements files, and CI's inline `pip install` are three copies of
+      open `>=` ranges. Replace with one lockfile with hashes
+      (`pip install --require-hashes`) used by setup and CI; add a `pip`
+      ecosystem entry to Dependabot (currently GitHub Actions only).
+      Research basis below.
+- [ ] **5.2 Confirm before downloading.** The eSpeak portable block runs before
+      the `--yes`/prompt gate: a refused install has already downloaded and
+      extracted an MSI. Move the gate first; replace `urlretrieve` (no timeout,
+      no cap) with a timed, size-capped streaming download, hash-checked before
+      `msiexec` as today.
+- [ ] **5.3 Explicit flags win.** `--all --g2p phonemizer` silently installs
+      gruut instead. Either honour the explicit `--g2p` or refuse the
+      combination with a message.
+- [ ] **5.4 Pin actions and hooks by SHA.** `actions/checkout@v7`,
+      `actions/setup-python@v7`, and the pre-commit `rev:` tags are mutable.
+      Pin full commit SHAs with the version as a comment; add
+      `persist-credentials: false` to checkout. Dependabot already covers
+      actions (majors deliberately manual).
+- [ ] **5.5 Secret scan in CI.** gitleaks runs only via local pre-commit; a
+      secret pushed through the web UI bypasses it. Add a SHA-pinned gitleaks
+      job. Full-history scan is currently clean (verified 2026-12-14).
+- [ ] **5.6 Keep the verified pins.** The `av>=18,<19` cap is correct today
+      (faster-whisper 1.2.1 passes `metadata_errors`, removed in PyAV 19;
+      recheck when faster-whisper 1.2.2+ ships). The eSpeak MSI SHA-256 pin is
+      correct; keep both, with their reasons in comments.
+- **Done when:** a fresh `--all` install and CI resolve to identical, hash-
+  verified versions, and no download happens before consent.
+
+### Phase 6 - Rhyme tool alignment with the skill's own rule
+
+Files: `scripts/rhyme_lab.py`, `SKILL.md` rap minimum, branches
+`fix/rhyme-gold-and-echo` and `feat/rhyme-g2p`. Depends on Track B6 for final
+scoring; the tool/report fix itself does not.
+
+- [ ] **6.1 Use or delete `compare()`.** It is called only by the self-test;
+      `report()` groups by vowel+length alone, so `Haus/Laub` and
+      `Licht/Stift` print as one group. Group by compare verdict and show it.
+- [ ] **6.2 Primary-stress anchor for claimed spans.** IPA mode anchors at the
+      last stress mark (primary *or* secondary) and groups them together,
+      while `SKILL.md`'s rap minimum requires primary-stress anchoring and
+      naming secondary matches as weaker. Separate the groups and label the
+      anchor level in text and JSON output. This is Track B4's tool half.
+- [ ] **6.3 Backend honesty.** Epitran output has no stress marks; the fallback
+      to the last vowel is labelled `unknown` - keep that, and list epitran in
+      the backend lists in `SKILL.md`/`README.md`/`BETA.md` (currently omitted
+      although supported).
+- [ ] **6.4 Branch decision.** `fix/rhyme-gold-and-echo` is contained in
+      `feat/rhyme-g2p`; land the echo/primary-stress work through one branch on
+      the strength of the B6 labels, delete the other. Do not carry three
+      versions of `rhyme_lab` semantics.
+- **Done when:** tool output, skill text, and the `fix` branch agree on what a
+  claimed multi is, and B4 can measure the over-claim rate against labels.
+
+### Phase 7 - Docs truth and single-sourcing
+
+- [ ] **7.1 One verify block.** The command list exists in five drifted copies
+      (`AGENTS.md`, `RELEASE.md`, `HANDOVER.md` twice, `CONTRIBUTING.md`); each
+      omits a different required self-test. Keep `RELEASE.md` canonical, link
+      from the others, delete ~80 duplicated lines. CI yaml stays the machine
+      copy.
+- [ ] **7.2 Fix the clean-install step.** `RELEASE.md` says to run the example
+      lyrics from inside the extracted zip; since 5.23.0 the zip ships no
+      examples. Run them from the repo checkout.
+- [ ] **7.3 Mark `RELEASE-READINESS.md` historical** (5.11.9, superseded by the
+      v5.23.0 tag) with a banner, or re-run its gate. This is Track D2 -
+      do the banner now, the gate only at the next release decision (D4).
+- [ ] **7.4 One home for evidence status.** The same claims (no native review,
+      no blind win, beta label) are retold in six files, and the Noir render
+      numbers appear five times. Keep the full narrative in `QUALITY-TODO.md`;
+      reduce the rest to one-line pointers. Close the overtaken checkboxes in
+      `QUALITY-TODO.md` (5.11.9 section) instead of duplicating them in Track D.
+- [ ] **7.5 Inventory drift.** Five tree inventories disagree with each other
+      and with the packager (12 repo scripts vs 9 shipped). Keep inventories in
+      `README.md` and `BETA-README.md` only; fix the stale claims that
+      annotated passages live in `examples/` and that only two G2P backends
+      exist.
+- **Done when:** a maintainer following any one file reaches the same required
+  checks and the same current status.
+
+### Phase 8 - Lean, install trust, and branch cleanup
+
+- [ ] **8.1 Unship historical audits.** `references/rap-examples-audit.md` and
+      `rap-fixture-audit.md` are labelled historical/superseded yet ship in the
+      beta zip via the `references/*.md` glob. Move them beside the fixtures in
+      `.github/eval/fixtures/` and exclude from the package; keep the passages
+      repo-only as already decided in 5.21.0.
+- [ ] **8.2 Deduplicate the shipped references.** Rhyme is treated in five
+      places, anti-slop in four; three bullets are verbatim between
+      `genres.md` and `suno.md`. One home per rule, pointers elsewhere.
+      Add Contents sections to shipped references over 100 lines that lack one
+      (`audit-checklist.md` if it stays shipped).
+- [ ] **8.3 Bring `SKILL.md` inside its token budget by measurement, not
+      lines.** Body is 416 lines but ~5,711 cl100k tokens (Agent Skills
+      guidance: under 500 lines *and* under ~5,000 tokens for instructions).
+      Trim the Scripts section to pointers (each script's `--help` is the
+      reference) and add a token estimate to `validate_skill.py`.
+- [ ] **8.4 Install only through the allowlist.** `SKILL.md`'s sharing section
+      says “copy the folder”; the repo folder contains `tools/.venv`
+      (~16,700 files), `tools/espeak/`, `out/`, `dist/`, and `.git`. Point
+      manual installs at the beta zip. Re-verify the portable DLL hash when
+      present instead of trusting mere existence, and make `doctor.py` probe
+      the venv without executing its interpreter.
+- [ ] **8.5 Delete redundant branches.** `eval/blind-test-prereg` and
+      `eval/blind-test-generation` are ancestors of `eval/blind-test-round2`;
+      `fix/rhyme-gold-and-echo` is an ancestor of `feat/rhyme-g2p` (decide 6.4
+      first); `eval/rap-loading-test` duplicates an earlier patch. Local and
+      remote pointers go; no code is lost (verified by ancestry).
+- [ ] **8.6 Stop tracking regenerable artifacts.** `eval/ranking/rank.html`
+      (generated; the `dist/` copy already diverges), 8 of 12 committed pilot
+      prompt files (4 unique contents), and decide the withdrawn
+      `COMPILED-SHEET.md`: the report already carries the error narrative, so
+      the raw replies can stand alone. `examples/jobs-example.json` stays until
+      a generator exists - CI runs `--strict` on it.
+- **Done when:** the package contains only what the skill loads, the repo tree
+  matches the packager's allowlist story, and every remaining branch carries
+  unique, intended work.
+
+### Research basis (checked 2026-12-14)
+
+- **CSV/formula injection:** OWASP Web Security Testing Guide, CSV Injection -
+  cells starting with `=`, `+`, `-`, `@`, tab, CR, or LF may be read as
+  formulas; prefixing with `'` is the standard mitigation.
+  https://wstg.owasp.org/latest/11-Injection/20-CSV_Injection/
+- **Action/hook pinning:** GitHub's security best practices for action authors
+  and current hardening guidance recommend pinning actions to full commit SHAs;
+  Dependabot can maintain the comments. `actions/checkout@v7` and
+  `actions/setup-python@v7` are real current majors (July 2026), so the risk is
+  mutability, not non-existence.
+  https://github.blog/security/application-security/security-best-practices-for-authors-of-github-actions/
+- **pip hash pinning:** `pip install --require-hashes` with a fully pinned,
+  hashed lockfile refuses unpinned or tampered distributions - the standard
+  reproducible-install pattern for Python supply-chain hardening.
+  https://astral.sh/blog/securing-from-supply-chain-attacks
+- **Skill length/structure:** Agent Skills specification - `SKILL.md` body
+  under 500 lines, instructions under ~5,000 tokens recommended, references one
+  level deep; Anthropic best practices add Contents sections for reference
+  files over 100 lines.
+  https://agentskills.io/specification ;
+  https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+- **faster-whisper/PyAV:** SYSTRAN/faster-whisper issue #1738 and the PyAV 19
+  changelog - `av.open(..., metadata_errors=...)` was removed in PyAV 19 while
+  faster-whisper 1.2.1 still passes it. The existing `av>=18,<19` pin is
+  correct today. https://github.com/SYSTRAN/faster-whisper/issues/1738
+- **Verified correct, no action:** Suno v6 field limits (style/exclude 1,000,
+  lyrics 5,000 chars) match `check_song.py`'s `V6` table
+  (https://docs.sunoapi.org/suno-api/generate-music); librosa `beat_track`
+  with `units="time"` is the current API (https://librosa.org/doc/latest/api/generated/librosa.beat.beat_track.html).
+
 ## Track A - Render check tool
 
 - [ ] Extend `tools/audio/take_check.py` instead of adding a second script. It
@@ -133,6 +482,11 @@ what the tool reports, and it says so.
   card is a maintenance liability.
 
 ## Decision log
+
+- 2026-12-14: full-repo audit at `71a21c4`. The ordered hardening list above
+  (Phases 0-8) preempts Tracks A-D until Phase 2 is done: evidence integrity
+  first, then core correctness, supply chain, docs truth, lean cleanup. The
+  round-2 seed rotation (Phase 0) blocks sending any pack.
 
 - 2026-12-14: order A → B → C.
 - 2026-12-14: no Suno downloader tooling; owner-supplied files only (ToS and
