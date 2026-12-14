@@ -94,14 +94,14 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     # check, not a package-format check.
     references_dir = skill / "references"
     if project and references_dir.is_dir():
-        for ref_file in sorted(references_dir.glob("*.md")):
+        for ref_file in sorted(references_dir.rglob("*.md")):
             for ref in sorted(set(REF_RE.findall(ref_file.read_text(encoding="utf-8")))):
                 if not (skill / ref).exists():
                     errors.append(f"{ref_file.name}: referenced file missing: {ref}")
 
     end = text.find("\n---", 3) if text.startswith("---") else -1
     fm = text[3:end] if end >= 0 else ""
-    m = re.search(r'^\s+version:\s*"?([^\s"]+)', fm, re.M)
+    m = re.search(r"^metadata:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*\"?([^\s\"]+)", fm, re.M)
     version = m.group(1) if m else ""
     if not version:
         errors.append("missing metadata.version")
@@ -190,12 +190,16 @@ def self_test() -> int:
             "unclosed",
             '# No frontmatter\n\nmetadata:\n  version: "9.9.9"\n\nBody.\n',
         )
-        (unclosed / "SKILL.md").write_text(
-            (unclosed / "SKILL.md").read_text(encoding="utf-8").replace("unclosed", "unclosed"),
-            encoding="utf-8",
-        )
         unclosed_errors = check_skill(unclosed)[0]
         assert any("missing metadata.version" in e for e in unclosed_errors), unclosed_errors
+        wrong_key = make(
+            "wrongkey",
+            "---\nname: wrongkey\ndescription: a test skill\n"
+            'other:\n  version: "9.9.9"\n---\nBody.\n',
+        )
+        assert any("missing metadata.version" in e for e in check_skill(wrong_key)[0]), check_skill(
+            wrong_key
+        )[0]
         xml = make(
             "xmlskill",
             _skill_text(name="xmlskill").replace(
