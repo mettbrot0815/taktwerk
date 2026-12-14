@@ -231,9 +231,14 @@ Later documentation-only commits do not change this code baseline.
   `large-v3-turbo` (German, beam 5, VAD), cross-checked against a Descript
   transcript. Word match 94.4/95.5 % (Whisper) and 98.6/96.1 % (Descript); take 2
   is 7 s longer with 2 s more vocal and 5 s more instrumental. Both takes sing
-  the text in order. **One line is unresolved:** Descript omits „und ich wohn
-  dazwischen“ twice in take 2, Whisper hears it at 38-49 s and 1:43-1:45. Left
-  for the ear; ASR is model output, not a verdict.
+  the text in order. The one open line is **resolved by the owner's ear**:
+  „und ich wohn dazwischen“ is present at the end of both hooks in take 2, so the
+  Descript omission was segmentation, not a Suno cut. Restoring those 16 words
+  puts take 2 at about 98.7 % by the same count, level with take 1. The owner
+  also confirms two distinct voices in take 2; Descript's „Stimme 2“ labels were
+  real. Whether the duet comes from the Style prompt or from the persona names in
+  the section headers is unverified. ASR stays model output, not a verdict on
+  pronunciation or pocket.
 - [ ] Re-run the release checks on the final candidate and inspect the packaged
   install artifact.
 - [ ] Rhyme-claim rule experiment: guidance shipped in 5.12.0, effect **not yet
