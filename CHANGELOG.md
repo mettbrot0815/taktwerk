@@ -71,6 +71,13 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   `__repr__` surface as named `ValueError`s via a safe-repr helper;
   stored rows with duplicate JSON keys are reported as such, not as
   unserializable.
+- Suno v6.1 notes in `references/suno.md` (checked 2026-12-14 against the
+  official announcement, with a `sources.md` row): better adherence to
+  bracket production cues including duet pickup, longer/part-specific
+  prompts followed better, clearer pronunciation as a reported claim to
+  still verify by ear, and v6.1-wild's wider melodic variety. Ad-lib and
+  bracket-cue guidance is explicitly opt-in per moment/track, never a
+  default ingredient.
 - Eleventh sweep: grandparent discrimination in `take_check.py` now
   fires when both sides are lexically Scripts/bin, or when the candidate
   claims a marked venv root - a renamed running-side segment no longer
@@ -135,6 +142,29 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   accepts non-string keys the way `merge()` writes them (canonical
   round-trip comparison); anchor template rows skip on any falsy or
   invisible-only present label, not just empty strings.
+- DEEP tools default: gruut (G2P stress analysis) installs automatically
+  on first DEEP use (`setup_tools.py --g2p gruut --yes`, small hashed
+  lock, noted once in delivery); audio tools (librosa/whisper/demucs)
+  stay opt-in for rendered-take analysis only, with one explicit yes
+  because of download size. Text work never needs audio installs.
+- Token budget retiered in `validate_skill.py`: the Agent Skills ~5,000
+  figure is a recommendation, not a cap (checked 2026-12-15 against the
+  specification and Anthropic's own ~7,000-token skill bodies), so the
+  validator now warns past ~5,000 chars/4 est. and errors only past
+  ~8,000, keeping the 500-line rule as the hard guardrail. The estimate
+  itself was already accurate (within ~3% of tiktoken on this file);
+  the success line now reports the estimate.
+- Mood meter in the wizard: question 3 now asks a fully-labelled 1–5
+  intensity number (1 leise · 2 ruhig · 3 mittel · 4 hart · 5 volle Härte)
+  plus an optional feeling word and the German-rap-only subgenre options;
+  the number never enters the Style prompt — `references/suno.md` gained
+  the translation table (vocal/drums/bass swaps per level, feeling-word
+  mapping, research-backed valence/arousal split in `sources.md`).
+- Wizard flip: DEEP is now the default for new songs. The mode question
+  comes first on every new song (silence means DEEP), followed by at most
+  four content questions (theme/speaker, mood/genre/tempo, hook sung-or-
+  rapped + ad-libs yes/few/no, optional extras); the agent then works
+  autonomously to a finished package. QUICK remains on explicit request.
 
 ## 5.23.1 - 2026-12-14
 

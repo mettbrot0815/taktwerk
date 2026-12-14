@@ -2,7 +2,8 @@
 
 Load this before writing a style prompt, formatting lyrics for Suno, or choosing
 a model and sliders. The model family and download rules were rechecked against Suno's help centre
-on 2026-12-11; anything marked **(reported)** comes from independent tests and
+on 2026-12-11; the v6.1 notes were checked against Suno's v6.1 announcement on
+2026-12-14. Anything marked **(reported)** comes from independent tests and
 is listed with its confidence in `sources.md`.
 
 ## Contents
@@ -16,7 +17,9 @@ typography · Exclude · Pre-flight checklist
 | Model | Who has it | Use |
 |---|---|---|
 | `v6` | Pro and Premier, per the v6 FAQ. Platinum pricing says “best models” but does not name v6 | Default. Follows direction, finished-sounding |
+| `v6.1` | Rolling out to subscribers from 2026-12-14 (official announcement; exact plan gate not named there) | Current flagship generation: cleaner vocals, better bracket-cue adherence, longer prompts followed better **(reported)** |
 | `v6-wild` | Pro and Premier, per the v6 FAQ. Platinum model access is not named in that FAQ | Exploration, genre switches, texture, less predictable |
+| `v6.1-wild` | Rolling out with v6.1 (official announcement) | v6.1 improvements plus wider melodic variety per take **(reported)** |
 | `v6-mini` | All plans | Fast and free; sketches and lyric tests |
 
 - **v6 replaced every older model for new generations.** Old songs stay
@@ -45,6 +48,24 @@ typography · Exclude · Pre-flight checklist
 Pick the model before writing the prompt: v6 rewards precision, v6-wild wants a
 shorter prompt and supplies the surprise, v6-mini is for testing whether a lyric
 sings before spending Pro credits.
+
+### v6.1 notes (reported, checked 2026-12-14)
+
+- **Bracket cues land better.** Suno reports v6.1 adheres to bracketed
+  production cues more reliably than v6, including duet voices picking up
+  at the right moment. Use a cue only where a moment needs one (a section
+  change, a duet handoff, a spoken hook); a track with no moment direction
+  needs no cues.
+- **Longer prompts are followed better**, especially direction for a
+  specific part of the song (official claim). That licenses one precise
+  direction per moment, not a longer prompt by default.
+- **Clearer pronunciation is reported** across languages. Treat German
+  diction as improved on paper, still check it by ear; do not relax the
+  mouth tests on this basis. Same-day community reports still describe
+  quality drift toward the end of longer songs, so the consistency claim
+  is contested **(reported; sources disagree)**.
+- **v6.1-wild** pushes melodic variety further per take. Reach for it when
+  exploration is the point, not for a fixed brief.
 
 ## 2. Simple mode vs Custom (Advanced) mode
 
@@ -214,6 +235,34 @@ Rules that keep cues working:
   land; one is a suggestion.
 - **Plan the arc before the headers**, so the quietest and loudest sections exist.
 
+### Mood meter (wizard Q3): translating the number
+
+The wizard collects a 1–5 intensity number plus an optional feeling word.
+**The number never enters the Style prompt** — models respond to concrete
+production directions, not scale numbers **(practice)**. Translate it with
+this table instead. The meter swaps only the Vocal/Drums/Bass intensity
+adjectives of the chosen genre card (`genres.md` §1); the card's instruments
+and BPM stay. A user-named BPM or tempo word overrides the translation, and
+the hook's sung-vs-rapped choice overrides the Vocal row for the hook only.
+Cue count stays 2–4 (§6 above); ad-libs follow the track's own ad-lib choice,
+never the meter alone.
+
+| Meter | Vocal (Style) | Drums / Bass (Style) | Bracket cues |
+|---|---|---|---|
+| 1 leise | intimate close-mic, half-spoken, restrained, dry | sparse drums, soft kick, muted bass, lots of space | 1–2 contrast cues: `[Verse: close-mic, sparse, no drums]` |
+| 2 ruhig | relaxed conversational rap, behind the beat | laid-back groove, soft hats, round bass | 2: `[Verse: laid-back, sparse hats]` `[Hook: direct, forward]` |
+| 3 mittel (default) | confident clear rap vocal, forward in mix | genre card as written | 2–3 section-change cues |
+| 4 hart | harder-edged, clipped consonants, projected hook | hard/clipped snare, saturated 808, driving bass | 3–4 hard cues, key cue repeated in Style: `[Hook: drums in, distorted 808, shouted rap hook]` |
+| 5 volle Härte | shouted/barked lead, gang shouts on hook | relentless distorted 808s, dense hats, hard compressed kick/snare | 3–4 cues naming the swap: `[Hook: full drums, distorted 808, gang shouts]` |
+
+Hardness comes from drum/bass character and delivery, not from raising BPM
+or syllable density (density + shouting garbles German diction). Feeling
+word mapping: `düster` → dark, minor-key, Exclude `cheerful, pop`;
+`traurig` → melancholic, sparse, held notes; `wütend` → aggressive,
+snarling delivery; `entspannt` → laid-back, warm; `euphorisch` → bright,
+wide chorus. Silence at Q3 means meter 3 plus a feeling word derived from
+theme/subgenre — never default to "neutral" **(practice)**.
+
 ### Repeat shorthand does not work
 
 `[Chorus x2]` may be ignored or sung as "times two". Paste the full chorus every
@@ -228,6 +277,13 @@ Community-reported behaviour:
 - `(parentheses)` are **sung**: backing vocals, echoes, ad-libs,
   call-and-response. `(softly)` becomes a backing singer singing "softly".
 - **Keep parentheses short:** one to five words. Long sentences get garbled.
+- **Ad-libs are opt-in per track.** Add a parenthetical ad-lib (or an
+  `[Ad-lib]` section, or `ad-libs` in Style) only where the arrangement
+  wants call-and-response or backing echoes. If the track wants none, write
+  none — and if the model adds them anyway, put `ad-libs` in Exclude rather
+  than negotiating in the lyrics. On v6.1+, bracket cues for the moment
+  itself are followed more reliably **(reported)**, but the sung ad-lib
+  words still belong in parentheses, never in brackets.
 - **Never put stage directions in parentheses.** `(whispered)` is a lyric, not a
   direction. Put it in the section header.
 - **Formatting as delivery:** CAPS reads as louder/more intense (use once or
