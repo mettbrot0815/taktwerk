@@ -154,7 +154,14 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             if isinstance(row.get("stratum"), str)
             else ""
         )
-        label = truth.get(pair_id)
+        # Capture presence and label exactly once: a mapping whose get /
+        # __contains__ change answers between calls must not smuggle a
+        # second, spoofed label into the fallback below.
+        try:
+            present = pair_id in truth
+            label = truth.get(pair_id) if present else None
+        except Exception as exc:
+            raise ValueError(f"pair {pair_id!r}: truth lookup failed ({_safe_repr(exc)})") from exc
         if isinstance(label, str):
             label_blank = not _strip_invisible(label)
         elif label is None:
@@ -166,17 +173,17 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
                 raise ValueError(
                     f"pair {pair_id!r}: unknown expected category {_safe_repr(label)}"
                 ) from exc
-        present_blank = pair_id in truth and label_blank
+        present_blank = present and label_blank
         words_blank = not (
             isinstance(row.get("pair_a"), str)
             and isinstance(row.get("pair_b"), str)
             and _has_visible(row["pair_a"])
             and _has_visible(row["pair_b"])
         )
-        if stratum == "anchor" and (pair_id not in truth or (present_blank and words_blank)):
+        if stratum == "anchor" and (not present or (present_blank and words_blank)):
             continue  # template row: never scored, junk words and all
         validated_label: str | None = None
-        if pair_id in truth and not present_blank:
+        if present and not present_blank:
             try:
                 # Type first: a non-str label never reaches eq comparison,
                 # so eq-spoofing objects cannot pass as a valid category.
@@ -193,8 +200,8 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         pair_b = _strip_invisible(row["pair_b"])
         if not _has_visible(pair_a) or not _has_visible(pair_b):
             raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b strings")
-        want = validated_label if validated_label is not None else (truth.get(pair_id) or stratum)
-        if want not in LABELS:
+        want = validated_label if validated_label is not None else (label or stratum)
+        if not isinstance(want, str) or want not in LABELS:
             # Anchor rows without a truth label already continued above;
             # reaching here means truth itself carries an invalid label.
             raise ValueError(f"pair {pair_id!r}: unknown expected category {_safe_repr(want)}")
@@ -447,6 +454,37 @@ def self_test() -> int:
             assert "unknown expected category" in str(exc), exc
         else:
             raise AssertionError("eq-spoofing label was scored as perfect")
+
+        class _SplitDict(dict):
+            def __contains__(self, key: object) -> bool:
+                return False
+
+            def get(self, key, default=None):  # noqa: ANN001 - hostile mapping probe
+                payload = _EqPerfect()
+                return payload if payload is not None else default
+
+        # Capture-once: the spoofed second get is never consulted; the row
+        # scores against its stratum ("near"), not the spoofed "perfect".
+        split_scored = score(
+            [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "near"}],
+            _SplitDict(),
+        )
+        assert split_scored["total"] == 1 and split_scored["correct"] == 0, split_scored
+        assert split_scored["errors"][0]["truth"] == "near", split_scored
+
+        class _HostileDict(dict):
+            def get(self, key, default=None):  # noqa: ANN001 - hostile mapping probe
+                raise RuntimeError("get-boom")
+
+        try:
+            score(
+                [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
+                _HostileDict({"p9": "perfect"}),
+            )
+        except ValueError as exc:
+            assert "truth lookup failed" in str(exc), exc
+        else:
+            raise AssertionError("hostile truth mapping leaked a RuntimeError")
         # Trailing invisible chars on a word do not change its prediction.
         trailing = score(
             [{"id": "p9", "pair_a": "Haus\u2061", "pair_b": "Maus", "stratum": "perfect"}],
