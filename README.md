@@ -76,24 +76,26 @@ The agent states the edit level before changing a line.
 
 ## QUICK and DEEP
 
-**The agent asks once before writing** — unless your request already settles it.
-`prüf`, `check`, `review` or `audit` is DEEP; `schreib`, `improve` or `mach` is
-QUICK. Otherwise you get one line: QUICK or DEEP, with QUICK named as the default.
+**The agent asks for the mode first, every new song** — unless your request
+already settles it. `prüf`, `check`, `review` or `audit` is DEEP; explicit
+`QUICK` or "kurz" switches. Otherwise you get one line: DEEP or QUICK, with
+DEEP named as the default — silence, "egal" or just answering the content
+questions means DEEP. Then at most four short questions (theme + who sings
+to whom, mood/genre/tempo, hook sung or rapped plus ad-libs yes/few/no,
+anything else optional), and the agent writes autonomously.
 
-**QUICK is the default** for a normal verse, 16er, hook or a straightforward
-rewrite: one draft, one focused self-check, deliver.
+**DEEP is the default for new songs**: draft, internal hook candidates,
+rhyme and checker pass (`check_song.py`, `rhyme_lab.py`, `flow_check.py`),
+line-level diagnosis and — if your agent supports subagents — a
+fresh-context second reader, delivered as one finished package.
 
-**DEEP runs only when you ask for it**: a review, audit, benchmark or technical
-validation, or the word DEEP. For a complex or risky task the agent may recommend
-DEEP and say why, but it does not start it unasked. If one QUICK pass cannot fix
-a material problem cleanly, it names the limit and offers DEEP instead. DEEP adds
-the mechanical checkers (`check_song.py`, `rhyme_lab.py`, `flow_check.py`),
-line-level diagnosis and — if your agent supports subagents — a fresh-context
-second reader.
+**QUICK runs only when you ask for it**: one draft, one focused self-check,
+deliver. If one QUICK pass cannot fix a material problem cleanly, it names
+the limit and offers DEEP instead.
 
-You can name a mode at any time. The agent does not silently turn a QUICK request
-into a DEEP workflow; if a real limitation remains after one QUICK pass, it says
-so briefly and offers DEEP.
+You can name a mode at any time. The agent does not silently turn a DEEP
+request into a QUICK pass; if a real limitation remains, it says so briefly
+instead of quietly downgrading.
 
 ## Install
 
