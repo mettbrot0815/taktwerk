@@ -36,6 +36,9 @@ def provenance_problems(row: dict, tag: str) -> list[str]:
         )
     if not row.get("model"):
         problems.append(f"{tag}: no model recorded")
+    attempts = row.get("attempts")
+    if attempts is not None and (type(attempts) is not int or attempts < 1):
+        problems.append(f"{tag}: attempts must be a positive integer, got {attempts!r}")
     return problems
 
 
@@ -140,6 +143,9 @@ def self_test() -> int:
     assert any("does not match" in p for p in provenance_problems(wrong_slot, "B01-A1"))
     baseline = {**good, "tag": "B01-B1", "arm": "B", "run": 1, "skill_loaded": True}
     assert any("skill_loaded" in p for p in provenance_problems(baseline, "B01-B1"))
+    bad_attempts = {**good, "attempts": "2"}
+    assert any("attempts" in p for p in provenance_problems(bad_attempts, "B01-A1"))
+    assert provenance_problems({**good, "attempts": 2}, "B01-A1") == []
     # A malformed meta row (no case/arm/run) yields named problems, not a
     # KeyError from the final sort.
     import tempfile
