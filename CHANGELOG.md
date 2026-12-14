@@ -71,6 +71,13 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   `__repr__` surface as named `ValueError`s via a safe-repr helper;
   stored rows with duplicate JSON keys are reported as such, not as
   unserializable.
+- Suno v6.1 notes in `references/suno.md` (checked 2026-12-14 against the
+  official announcement, with a `sources.md` row): better adherence to
+  bracket production cues including duet pickup, longer/part-specific
+  prompts followed better, clearer pronunciation as a reported claim to
+  still verify by ear, and v6.1-wild's wider melodic variety. Ad-lib and
+  bracket-cue guidance is explicitly opt-in per moment/track, never a
+  default ingredient.
 - Eleventh sweep: grandparent discrimination in `take_check.py` now
   fires when both sides are lexically Scripts/bin, or when the candidate
   claims a marked venv root - a renamed running-side segment no longer
