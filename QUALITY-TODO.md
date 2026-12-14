@@ -72,6 +72,8 @@ performance checks and repeated evaluation runs.
 - [ ] Native German listener review and read-aloud/rap performance check for
   each candidate passage; revise any line that fails either test. Required before
   any passage is shipped as teaching material again, not before the next release.
+- [x] Page-only native edit of the `Kaliber` verse and hook by the owner,
+  2026-12-14. Not independent and not read aloud; the gate above remains open.
 - [x] Mark the four old drafts as provisional diagnostics and withdraw their
   overconfident annotations; replace them with complete editorial candidates.
   Mechanical validation is not a native-ear verdict.
@@ -184,6 +186,9 @@ commercial follow-ups are queued in `RESEARCH-TODO.md`, not here.
 - [ ] Use the next user-supplied render to test the exact Style prompt, model and
   plan, pronunciation, actual tempo, flow, doubletime interpretation, section
   adherence and take-to-take variation.
+- [ ] In the next Kaliber take, listen for the `hier` rhyme (line 7) and the
+  `im Flur` / `Am Haken` list effect (lines 18-19). Both are page-level
+  concerns, not confirmed defects.
 - [ ] Keep lyric defects separate from performance/render defects.
 - [ ] Record observations as one-off evidence unless repeated tests support a
   broader claim.
