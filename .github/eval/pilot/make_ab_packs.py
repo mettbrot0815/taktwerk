@@ -45,13 +45,47 @@ def read_take(clean: Path, tag: str) -> str | None:
     return text or None
 
 
+def side_assignment(seed: int) -> tuple[dict[tuple[str, str], bool], int]:
+    """Balanced random A/B side assignment from a private seed.
+
+    Overall eight skill-first and seven baseline-first; every brief 2/1; every
+    listener 2/3 or 3/2. Retry with the next seed if a draw is too lopsided; the
+    seed actually used is stored in the private key, never printed.
+    """
+    for attempt in range(1000):
+        used = seed + attempt
+        rng = random.Random(used)
+        skill_majority = set(rng.sample(list(CASES), 3))
+        assignment = {}
+        for case in CASES:
+            count = 2 if case in skill_majority else 1
+            skill_listeners = set(rng.sample(LISTENERS, count))
+            for listener in LISTENERS:
+                assignment[(listener, case)] = listener in skill_listeners
+        total = sum(assignment.values())
+        per_case = [
+            sum(1 for listener in LISTENERS if assignment[(listener, case)]) for case in CASES
+        ]
+        per_listener = [
+            sum(1 for case in CASES if assignment[(listener, case)]) for listener in LISTENERS
+        ]
+        if (
+            total == 8
+            and all(count in (1, 2) for count in per_case)
+            and all(count in (2, 3) for count in per_listener)
+        ):
+            return assignment, used
+    raise ValueError("could not build a balanced side assignment")
+
+
 def build(clean: Path, out: Path, seed: int = 20261214, strict: bool = True) -> dict:
     rng = random.Random(seed)
+    skill_first_map, used_seed = side_assignment(seed)
     key: dict[str, dict] = {}
     sheets: dict[str, list[str]] = {listener: [] for listener in LISTENERS}
     missing: list[str] = []
 
-    for listener_index, listener in enumerate(LISTENERS):
+    for listener in LISTENERS:
         key[listener] = {}
         sheets[listener].extend(
             [
@@ -67,9 +101,8 @@ def build(clean: Path, out: Path, seed: int = 20261214, strict: bool = True) -> 
                 "",
             ]
         )
-        for case_index, case in enumerate(CASES):
-            # Balanced schedule: 8 skill-first and 7 baseline-first across 15.
-            skill_first = (listener_index + case_index) % 2 == 0
+        for case in CASES:
+            skill_first = skill_first_map[(listener, case)]
             set_a_arm = "A" if skill_first else "B"
             set_b_arm = "B" if skill_first else "A"
             set_tags = {}
@@ -131,7 +164,7 @@ def build(clean: Path, out: Path, seed: int = 20261214, strict: bool = True) -> 
     for listener, lines in sheets.items():
         (out / f"{listener}.md").write_text("\n".join(lines), encoding="utf-8")
     (out / "key.json").write_text(
-        json.dumps({"seed": seed, "listeners": key}, ensure_ascii=False, indent=1) + "\n",
+        json.dumps({"seed": used_seed, "listeners": key}, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
     return {"listeners": len(LISTENERS), "briefs": len(CASES), "missing": missing}
@@ -173,7 +206,15 @@ def self_test() -> int:
             for case in CASES
             if key["listeners"][listener][case]["set_a_arm"] == "A"
         )
-        assert first_skill in (7, 8)
+        assert first_skill == 8
+        for case in CASES:
+            firsts = [key["listeners"][listener][case]["set_a_arm"] for listener in LISTENERS]
+            assert firsts.count("A") in (1, 2)
+        for listener in LISTENERS:
+            total_l = sum(
+                1 for case in CASES if key["listeners"][listener][case]["set_a_arm"] == "A"
+            )
+            assert total_l in (2, 3)
     print("self-test ok")
     return 0
 
@@ -191,13 +232,21 @@ def main(argv: list[str]) -> int:
         type=Path,
         default=HERE / "../../../out/blind-test/packs",
     )
-    parser.add_argument("--seed", type=int, default=20261214)
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="private, uncommitted seed; required for a real build",
+    )
     parser.add_argument("--allow-missing", action="store_true")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
 
     if args.self_test:
         return self_test()
+    if args.seed is None:
+        print("error: --seed is required for a real build; do not commit it", file=sys.stderr)
+        return 2
     try:
         result = build(args.clean, args.out, args.seed, not args.allow_missing)
     except (OSError, ValueError) as exc:
