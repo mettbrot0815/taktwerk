@@ -40,7 +40,11 @@ def _validate_result(data: object, path: Path) -> None:
     """Reject malformed tester files at the load boundary, with the filename."""
     if not isinstance(data, dict):
         raise ValueError(f"{path}: top level must be a JSON object")
-    if data.get("tool") != TOOL or data.get("version") != VERSION:
+    if (
+        data.get("tool") != TOOL
+        or type(data.get("version")) is not int
+        or data.get("version") != VERSION
+    ):
         raise ValueError(f"{path}: not a {TOOL} v{VERSION} result")
     pack = data.get("pack")
     if not isinstance(pack, str) or not pack.strip():
@@ -60,10 +64,16 @@ def _validate_result(data: object, path: Path) -> None:
     topics = {} if raw_topics is None else raw_topics
     if not isinstance(topics, dict) or not all(_valid_rating(v) for v in topics.values()):
         raise ValueError(f"{path}: topics must be numbers in {RATING_RANGE[0]}-{RATING_RANGE[1]}")
+    unknown_topics = set(topics) - set(order)
+    if unknown_topics:
+        raise ValueError(f"{path}: topics for items not in order: {sorted(unknown_topics)}")
     raw_ratings = data.get("ratings")
     ratings = {} if raw_ratings is None else raw_ratings
     if not isinstance(ratings, dict):
         raise ValueError(f"{path}: ratings must be an object of objects")
+    unknown_ratings = set(ratings) - set(order)
+    if unknown_ratings:
+        raise ValueError(f"{path}: ratings for items not in order: {sorted(unknown_ratings)}")
     for item, per_axis in ratings.items():
         if not isinstance(per_axis, dict) or not all(_valid_rating(v) for v in per_axis.values()):
             raise ValueError(f"{path}: ratings.{item} must be numbers in 1-5")
@@ -96,10 +106,16 @@ def _validate_result(data: object, path: Path) -> None:
             raise ValueError(f"{path}: pair {pair['id']}: invalid choice {choice!r}")
         pair_cuts = pair.get("cuts") or {}
         if not isinstance(pair_cuts, dict) or not all(
-            isinstance(c, dict) and type(c.get("index")) is int and c["index"] >= 0
-            for c in pair_cuts.values()
+            side in ("a", "b")
+            and isinstance(c, dict)
+            and type(c.get("index")) is int
+            and c["index"] >= 0
+            and ("text" not in c or isinstance(c["text"], str))
+            for side, c in pair_cuts.items()
         ):
-            raise ValueError(f"{path}: pair {pair['id']}: cuts need integer indexes")
+            raise ValueError(
+                f"{path}: pair {pair['id']}: cuts need integer indexes, string text, sides a/b"
+            )
 
 
 def expand(paths: list[Path]) -> list[Path]:
@@ -425,6 +441,22 @@ def _cross_check(results: list[dict], pack: dict | None, key: dict | None) -> No
     pack_id = results[0].get("pack") if results else None
     if key is not None and key.get("pack") != pack_id:
         raise ValueError(f"key belongs to pack {key.get('pack')!r}, results belong to {pack_id!r}")
+    result_pair_ids = {
+        pair.get("id") for result in results for pair in _dict_pairs(result) if pair.get("id")
+    }
+    key_pairs = None
+    if key is not None:
+        key_pairs = key.get("pairs")
+        if not isinstance(key_pairs, dict):
+            raise ValueError("key pairs must be an object")
+        for pair_id, side in key_pairs.items():
+            if not isinstance(side, dict) or {side.get("a"), side.get("b")} != {"left", "right"}:
+                raise ValueError(
+                    f"key pair {pair_id!r}: a/b must map to left and right exactly once"
+                )
+        missing = result_pair_ids - set(key_pairs)
+        if missing:
+            raise ValueError(f"key does not cover result pairs: {sorted(missing)}")
     if pack is None:
         return
     if pack.get("id") != pack_id:
@@ -433,17 +465,58 @@ def _cross_check(results: list[dict], pack: dict | None, key: dict | None) -> No
     item_ids = {item.get("id") for item in items if isinstance(item, dict) and item.get("id")}
     if item_ids != set(results[0].get("order") or []):
         raise ValueError("results do not rank the items in this pack")
+    # Cut indexes must point inside the pack's lines when the pack carries
+    # them; an invented index/text must not be scored as evidence.
+    lines_by_item = {
+        item.get("id"): item["lines"]
+        for item in items
+        if isinstance(item, dict) and item.get("id") and isinstance(item.get("lines"), list)
+    }
+    pack_pairs = pack.get("pairs") if isinstance(pack.get("pairs"), list) else []
+    pair_side_lines: dict[str, dict[str, list]] = {}
+    for pair in pack_pairs:
+        if not isinstance(pair, dict) or not pair.get("id"):
+            continue
+        sides = {}
+        for side in ("a", "b"):
+            side_obj = pair.get(side)
+            if isinstance(side_obj, dict) and isinstance(side_obj.get("lines"), list):
+                sides[side] = side_obj["lines"]
+        if sides:
+            pair_side_lines[pair["id"]] = sides
+    for result in results:
+        cuts = result.get("cuts") if isinstance(result.get("cuts"), dict) else {}
+        for item_id, cut in cuts.items():
+            lines = lines_by_item.get(item_id)
+            index = cut.get("index") if isinstance(cut, dict) else None
+            if lines is not None and type(index) is int and not 0 <= index < len(lines):
+                raise ValueError(
+                    f"cut index {index} out of range for item {item_id!r} "
+                    f"({len(lines)} lines) in {result.get('tester', '?')}"
+                )
+        for pair in _dict_pairs(result):
+            pair_cuts = pair.get("cuts") if isinstance(pair.get("cuts"), dict) else {}
+            for side, cut in pair_cuts.items():
+                lines = pair_side_lines.get(pair.get("id"), {}).get(side)
+                index = cut.get("index") if isinstance(cut, dict) else None
+                if lines is not None and type(index) is int and not 0 <= index < len(lines):
+                    raise ValueError(
+                        f"pair {pair.get('id')!r} cut index {index} out of range on side "
+                        f"{side!r} ({len(lines)} lines) in {result.get('tester', '?')}"
+                    )
     if pack.get("pairs") is not None:
-        pack_pairs = pack.get("pairs") if isinstance(pack.get("pairs"), list) else []
         pack_pair_ids = {
             pair.get("id") for pair in pack_pairs if isinstance(pair, dict) and pair.get("id")
-        }
-        result_pair_ids = {
-            pair.get("id") for result in results for pair in _dict_pairs(result) if pair.get("id")
         }
         unknown = result_pair_ids - pack_pair_ids
         if unknown:
             raise ValueError(f"results contain pairs not in this pack: {sorted(unknown)}")
+        if key_pairs is not None and set(key_pairs) != pack_pair_ids:
+            raise ValueError(
+                "key pairs do not match this pack's pairs "
+                f"(missing in key: {sorted(pack_pair_ids - set(key_pairs))}, "
+                f"extra in key: {sorted(set(key_pairs) - pack_pair_ids)})"
+            )
 
 
 def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | None = None) -> dict:
@@ -755,6 +828,21 @@ def self_test() -> int:
     assert "invalid choice" in _load_error(bad_choice, "choice.json")
     unknown_cut = {**base, "cuts": {"zzz": {"index": 0, "text": "x"}}}
     assert "not in order" in _load_error(unknown_cut, "cut.json")
+    assert "not a" in _load_error({**base, "version": True}, "boolver.json")
+    assert "not in order" in _load_error({**base, "topics": {"zzz": 3}}, "topics.json")
+    assert "not in order" in _load_error(
+        {**base, "ratings": {"zzz": {"natural": 3}}}, "ratings.json"
+    )
+    bad_side = {
+        **base,
+        "pairs": [{"id": "p1", "choice": "a", "cuts": {"x": {"index": 0, "text": "t"}}}],
+    }
+    assert "cuts need" in _load_error(bad_side, "side.json")
+    bad_text = {
+        **base,
+        "pairs": [{"id": "p1", "choice": "a", "cuts": {"a": {"index": 0, "text": 123}}}],
+    }
+    assert "cuts need" in _load_error(bad_text, "text.json")
 
     tied = pair_table(
         [
@@ -802,6 +890,68 @@ def self_test() -> int:
             assert "not in this pack" in str(exc), exc
         else:
             raise AssertionError("pairs against an empty-pairs pack were accepted")
+        # A key that does not cover the result pairs must not score arms 0-0.
+        pack_with_pair = {
+            "id": "real",
+            "items": [{"id": "x"}, {"id": "y"}],
+            "pairs": [{"id": "p1"}],
+        }
+        try:
+            score(paired, pack_with_pair, out, {"pack": "real", "pairs": {}, "arms": {}})
+        except ValueError as exc:
+            assert "does not cover" in str(exc), exc
+        else:
+            raise AssertionError("a key missing a result pair was accepted")
+        try:
+            score(
+                paired,
+                pack_with_pair,
+                out,
+                {
+                    "pack": "real",
+                    "pairs": {
+                        "p1": {"a": "left", "b": "right"},
+                        "p2": {"a": "left", "b": "right"},
+                    },
+                    "arms": {},
+                },
+            )
+        except ValueError as exc:
+            assert "do not match this pack" in str(exc), exc
+        else:
+            raise AssertionError("a key with pairs outside the pack was accepted")
+        # Invented weakest-line evidence outside the pack lines is refused.
+        lined_pack = {
+            "id": "real",
+            "items": [
+                {"id": "x", "lines": ["one", "two"]},
+                {"id": "y", "lines": ["three", "four"]},
+            ],
+        }
+        invented = [{**good_results[0], "cuts": {"x": {"index": 9999, "text": "invented"}}}]
+        try:
+            score(invented, lined_pack, out)
+        except ValueError as exc:
+            assert "out of range" in str(exc), exc
+        else:
+            raise AssertionError("an out-of-range cut index was accepted")
+        pair_pack = {
+            "id": "real",
+            "items": [{"id": "x"}, {"id": "y"}],
+            "pairs": [{"id": "p1", "a": {"lines": ["only"]}, "b": {"lines": ["one", "two"]}}],
+        }
+        bad_pair_cut = [
+            {
+                **good_results[0],
+                "pairs": [{"id": "p1", "choice": "a", "cuts": {"a": {"index": 5, "text": "nope"}}}],
+            }
+        ]
+        try:
+            score(bad_pair_cut, pair_pack, out)
+        except ValueError as exc:
+            assert "out of range" in str(exc), exc
+        else:
+            raise AssertionError("an out-of-range pair cut index was accepted")
         csv_path = Path(tmp) / "cuts.csv"
         write_csv(csv_path, [{"item": "=cmd|calc", "text": "plain"}], ["item", "text"])
         assert csv_path.read_text(encoding="utf-8").splitlines()[1].startswith("'=cmd"), (
