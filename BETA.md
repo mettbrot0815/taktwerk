@@ -81,16 +81,14 @@ It compares the local version with `main` and never installs anything.
 ## First session, 15 minutes
 
 1. **A German rap song, no brief.** Say only: "Use Taktwerk. I want a German rap
-   song." It should ask one line first — QUICK or DEEP, with QUICK as the default —
-   then start the short brief wizard and ask you the questions it
-   needs — who sings, frame, tempo and feel, length, and a load-bearing detail.
-   For an autobiographical song that detail should be true; for fiction it
-   should belong to the invented world. You define the song; it must not choose
-   the topic or scene before asking. If it
-   writes without the wizard, that is the bug. A first draft comes back in QUICK:
-   one pass, no checker run and no second reader — that is expected, not a
-   failure. Then read the result aloud and note the first line that sounds like
-   paper rather than speech.
+   song." It should ask one line first — DEEP or QUICK, with DEEP as the default
+   (silence means DEEP) — then at most four short questions: theme and who
+   sings to whom, mood/genre/tempo, hook sung or rapped plus ad-libs yes/few/no,
+   and anything else you care about (or "egal"). You define the song; it must
+   not choose the topic or scene before asking. If it writes without the
+   wizard, that is the bug. The first draft comes back DEEP: hook candidates
+   tested internally, checker pass, second look — then read the result aloud
+   and note the first line that sounds like paper rather than speech.
 2. **Your own text.** Paste four lines you wrote and say `prüf das` (or `check
    this`). That is a DEEP request: it should diagnose and run the checker, not
    rewrite. If your agent supports subagents, it may also run a fresh-context
