@@ -240,7 +240,7 @@ def align_lyric(lyric_text: str, heard_words: list[dict]) -> dict:
             if i not in matched_lyric and i not in uncertain_lyric
         ]
         uncertain = [lyric_tokens[i] for i in positions if i in uncertain_lyric]
-        matched = len(positions) - len(missing)
+        matched = sum(1 for i in positions if i in matched_lyric)
         per_line.append(
             {
                 "line": index + 1,
@@ -265,6 +265,65 @@ def align_lyric(lyric_text: str, heard_words: list[dict]) -> dict:
     }
 
 
+def _sibling_separate_venv(executable: Path) -> Path | None:
+    """The Demucs venv paired with a venv interpreter (setup_tools rule).
+
+    <venv>/Scripts/python.exe or <venv>/bin/python -> <venv>-separate next
+    to it. A bare interpreter path (no Scripts/bin parent) has no sibling.
+    """
+    exe = Path(executable)
+    if exe.parent.name not in ("Scripts", "bin"):
+        return None
+    venv = exe.parent.parent
+    return venv.parent / f"{venv.name}-separate"
+
+
+def _venv_pythons(venv: Path) -> list[Path]:
+    return [venv / "Scripts" / "python.exe", venv / "bin" / "python"]
+
+
+def _has_demucs(python: Path) -> bool:
+    """Filesystem probe only; importing demucs would pull in torch."""
+    try:
+        same = python.resolve() == Path(sys.executable).resolve()
+    except OSError:
+        same = False
+    if same:
+        import importlib.util
+
+        try:
+            return importlib.util.find_spec("demucs") is not None
+        except (ImportError, ValueError):
+            return False
+    venv = python.parent.parent
+    if (venv / "Lib" / "site-packages" / "demucs").is_dir():
+        return True
+    return any(p.is_dir() for p in (venv / "lib").glob("python*/site-packages/demucs"))
+
+
+def _demucs_python() -> Path:
+    """Pick the interpreter that can run Demucs.
+
+    Order: the sibling separate venv of the running interpreter (where
+    setup_tools.py --venv <custom> --separate installs it), then the
+    default tools/.venv-separate, then this interpreter. A skeleton venv
+    without Demucs installed does not shadow an interpreter that has it.
+    """
+    candidates: list[Path] = []
+    sibling = _sibling_separate_venv(Path(sys.executable))
+    if sibling is not None:
+        candidates += _venv_pythons(sibling)
+    candidates += _venv_pythons(ROOT / "tools" / ".venv-separate")
+    candidates.append(Path(sys.executable))
+    existing = [c for c in dict.fromkeys(candidates) if c.is_file()]
+    if not existing:
+        return Path(sys.executable)
+    for candidate in existing:
+        if _has_demucs(candidate):
+            return candidate
+    return existing[0]
+
+
 def separate_vocals(path: Path) -> Path:
     """Isolate vocals with Demucs (--two-stems vocals) into a temp folder.
 
@@ -275,12 +334,7 @@ def separate_vocals(path: Path) -> Path:
 
     # Demucs lives in its own venv (torch 2.2.2 + NumPy 1.x); prefer it over
     # the interpreter running this script, which may have neither installed.
-    candidates = [
-        ROOT / "tools" / ".venv-separate" / "Scripts" / "python.exe",
-        ROOT / "tools" / ".venv-separate" / "bin" / "python",
-        Path(sys.executable),
-    ]
-    demucs_python = next((c for c in candidates if c.is_file()), Path(sys.executable))
+    demucs_python = _demucs_python()
     out_dir = Path(tempfile.mkdtemp(prefix="taktwerk-stems-"))
     try:
         subprocess.run(
@@ -333,7 +387,7 @@ def vocal_active_share(path: Path, window_s: float = 0.5, threshold_db: float = 
     peak = max(frames) if frames else 0.0
     if peak <= 0:
         return 0.0
-    active = sum(1 for rms in frames if 20 * math.log10(rms / peak) > threshold_db) if peak else 0
+    active = sum(1 for rms in frames if rms > 0 and 20 * math.log10(rms / peak) > threshold_db)
     return round(active / len(frames), 3) if frames else 0.0
 
 
@@ -487,6 +541,19 @@ def self_test(lite: bool = False) -> int:
     )
     assert uncertain["matched"] == 3 and uncertain["uncertain"] == 1, uncertain
     assert uncertain["lines"][0]["uncertain"] == ["gehe"], uncertain
+    # Per-line matched must agree with the top level: uncertain tokens are
+    # not matched, so this line is weak (0.75), not perfect.
+    assert uncertain["lines"][0]["matched"] == 3, uncertain
+    assert uncertain["lines"][0]["share"] == 0.75, uncertain
+    assert uncertain["lines"][0]["missing"] == [], uncertain
+    # Demucs sibling-venv derivation mirrors setup_tools.separate_venv_for.
+    assert _sibling_separate_venv(Path("tools/.venv/Scripts/python.exe")) == Path(
+        "tools/.venv-separate"
+    )
+    assert _sibling_separate_venv(Path("somewhere/myvenv/bin/python")) == Path(
+        "somewhere/myvenv-separate"
+    )
+    assert _sibling_separate_venv(Path("python3")) is None
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0
@@ -517,6 +584,15 @@ def self_test(lite: bool = False) -> int:
                 handle.writeframes(frames)
         assert vocal_active_share(tone) == 1.0
         assert vocal_active_share(silence) == 0.0
+        # Mixed loud/silent stem: silent windows must not divide by zero.
+        mixed = Path(tmp) / "mixed.wav"
+        with wave.open(str(mixed), "wb") as handle:
+            handle.setnchannels(1)
+            handle.setsampwidth(2)
+            handle.setframerate(22050)
+            half = b"".join(struct.pack("<h", 16000) for _ in range(22050))
+            handle.writeframes(half + b"\x00\x00" * 22050)
+        assert vocal_active_share(mixed) == 0.5
     print("self-test ok")
     return 0
 
