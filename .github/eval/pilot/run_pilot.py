@@ -256,6 +256,19 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
     }
 
 
+def load_meta(path: Path) -> list[dict]:
+    """Load an existing run-meta.json, refusing malformed shapes by name."""
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError(f"{path}: run-meta must be a list of row objects")
+    for row in data:
+        if not isinstance(row, dict) or not {"tag", "case", "arm", "run"} <= set(row):
+            raise ValueError(f"{path}: malformed metadata row: {row!r}")
+    return data
+
+
 def valid_tags(cases) -> set[str]:
     return {f"{case}-{arm}{n}" for case in cases for arm in ("A", "B") for n in RUNS}
 
@@ -284,6 +297,22 @@ def self_test() -> int:
     tags = valid_tags(CASES)
     assert "W01-A1" in tags and "W99-A1" not in tags
     assert len(tags) == 30
+    with tempfile.TemporaryDirectory() as tmp:
+        meta_path = Path(tmp) / "run-meta.json"
+        meta_path.write_text('{"tag": "W01-A1"}', encoding="utf-8")
+        try:
+            load_meta(meta_path)
+        except ValueError as exc:
+            assert "must be a list" in str(exc), exc
+        else:
+            raise AssertionError("dict-shaped run-meta was accepted")
+        meta_path.write_text('[{"tag": "W01-A1"}]', encoding="utf-8")
+        try:
+            load_meta(meta_path)
+        except ValueError as exc:
+            assert "malformed" in str(exc), exc
+        else:
+            raise AssertionError("incomplete metadata row was accepted")
     print("self-test ok")
     return 0
 
@@ -329,7 +358,11 @@ def main() -> int:
             print(f"unknown tags: {', '.join(unknown)}", file=sys.stderr)
             return 2
     meta_path = out / "run-meta.json"
-    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else []
+    try:
+        meta = load_meta(meta_path)
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     meta = [m for m in meta if not only or m["tag"] not in only]
 
     failures: list[str] = []
