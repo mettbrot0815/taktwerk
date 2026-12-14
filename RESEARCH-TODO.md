@@ -76,6 +76,11 @@ what the tool reports, and it says so.
 - [ ] **B7 Ranking data consistency.** T01 has `nicht-rangehen` ranked #1 while
       rated 1/1/1/1, with `rho=+0.62`. Resolve the inconsistency or mark the run
       unusable before citing it as evidence.
+- [ ] **B8 Persona labels and voice assignment.** `Zwei Mieter - Noir` take 2
+      renders as a two-voice duet while the lyric uses `[Verse 1: Animus, hard]`
+      style headers. One case, cause unverified: the Style prompt may have asked
+      for it. Test the same lyric with plain `[Verse]` headers before writing any
+      guidance about persona names assigning voices.
 
 ## Track C - Commercial
 
@@ -107,8 +112,6 @@ what the tool reports, and it says so.
 
 ## Blocked on you
 
-- [ ] Listen to `Zwei Mieter — Noir` take 2 at 0:49 and 1:44. Descript omits
-      „und ich wohn dazwischen“ twice; Whisper hears it. One listen settles it.
 - [ ] Native-review details: who, when, which passages, read or rapped,
       findings. Without them B1 stays open.
 - [ ] Gmail app password for the read-only tool.
@@ -127,4 +130,7 @@ what the tool reports, and it says so.
 - 2026-12-14: no Suno downloader tooling; owner-supplied files only (ToS and
   §95a UrhG risk).
 - 2026-12-14: ASR output is model output, never a verdict; the ear decides.
+- 2026-12-14: hear check passed on `Zwei Mieter - Noir` take 2. „und ich wohn
+  dazwischen“ is audible at both hook ends; the Descript omission was
+  segmentation. Owner confirms two distinct voices in take 2.
 - 2026-12-14: extend `take_check.py` rather than ship a parallel audio script.
