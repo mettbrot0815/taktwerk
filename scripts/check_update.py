@@ -54,7 +54,11 @@ def format_version(version: tuple[int, int, int] | None) -> str:
 
 
 def local_version() -> tuple[int, int, int] | None:
-    return parse_version((ROOT / "SKILL.md").read_text(encoding="utf-8"))
+    try:
+        text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+    except OSError:
+        return None
+    return parse_version(text)
 
 
 def fetch(url: str, timeout: float) -> str:

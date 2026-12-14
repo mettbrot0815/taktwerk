@@ -21,6 +21,7 @@ Python 3.12+.
 """
 
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -440,11 +441,22 @@ def main(argv: list[str]) -> int:
     try:
         for raw in paths:
             path = Path(raw)
-            files = (
-                sorted(p for p in path.rglob("*") if p.suffix.lower() in (".txt", ".md"))
-                if path.is_dir()
-                else [path]
-            )
+            if path.is_dir():
+                files = []
+                for dirpath, dirnames, filenames in os.walk(path, followlinks=False):
+                    dirnames[:] = [d for d in dirnames if not (Path(dirpath) / d).is_symlink()]
+                    files.extend(
+                        Path(dirpath) / name
+                        for name in filenames
+                        if Path(name).suffix.lower() in (".txt", ".md")
+                        and not (Path(dirpath) / name).is_symlink()
+                    )
+                files.sort()
+                if len(files) > 10000:
+                    print(f"{path}: index too large ({len(files)} files > 10000)", file=sys.stderr)
+                    return 1
+            else:
+                files = [path]
             for file in files:
                 content, note = read_text(file)
                 if content is None:

@@ -82,7 +82,8 @@ def check_source(job: dict, base: Path, errors: list[str], warnings: list[str]) 
         errors.append(f"source path invalid: {source} ({exc})")
         return
     if target != root and root not in target.parents:
-        warnings.append(f"source {source!r} leaves the package folder")
+        errors.append(f"source {source!r} leaves the package folder")
+        return
     if not target.is_file():
         errors.append(f"source not found: {source}")
         return
@@ -483,6 +484,15 @@ def self_test() -> int:
 
         _, _, reports = validate_jobs([dict(good, source="lyrics/missing.txt")], root)
         assert any("source not found" in e for e in reports[0][1]), reports[0][1]
+
+        escape = dict(good, source="../outside.txt")
+        pkg = root / "pkg"
+        pkg.mkdir(exist_ok=True)
+        (root / "outside.txt").write_text(
+            source_text.replace("Down to the River", "Outside"), encoding="utf-8"
+        )
+        _, _, reports = validate_jobs([escape], pkg)
+        assert any("leaves the package folder" in e for e in reports[0][1]), reports[0][1]
 
         absolute = str(root / "lyrics" / "river-song.txt")
         _, _, reports = validate_jobs([dict(good, source=absolute)], root)
