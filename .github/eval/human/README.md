@@ -22,6 +22,21 @@ twice*; the page enforces stage order per person but cannot enforce days —
 space the sittings when you can, and never discuss round-2 choices before
 all votes are in.
 
+**Hosting it (free, temporary):** a copy lives at `docs/session.html`, served
+by GitHub Pages from `main` at
+`https://mettbrot0815.github.io/taktwerk/session.html` (enable once under
+Settings → Pages → Deploy from branch `main` `/docs` if it is not live yet).
+Keep the two copies in sync: edit `.github/eval/human/session.html`, then
+re-copy it to `docs/session.html`. Static hosting collects **no** data by
+itself — participants still download their export files and send them back.
+If you want answers to arrive automatically, create a free form endpoint
+(e.g. Formspree), paste its URL into `FORM_ENDPOINT` at the top of the
+script in both copies, and commit; exports then additionally POST each
+stage's answers there (the download stays as the participant's copy).
+Tell participants before the session which of the two paths is active.
+The page itself contains no blinding key and no texts — round-2 pack files
+still go to each listener person-to-person.
+
 ## What this produces
 
 | Session | People | Time | Output |
