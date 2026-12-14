@@ -18,9 +18,8 @@ checker when you want a mechanical pass.
 
 ## Two ways in
 
-1. **New song** — run the 5-question wizard below (mode first), then write
-   autonomously. A short, well-specified request skips every question it
-   already answers.
+1. **New song** — the 5-question wizard below (mode first), then autonomous
+   writing. Questions the brief already answers are skipped.
 2. **Your own text** — a draft, existing lyrics, a translation, a poem. Read it
    first, name one thing that works, choose an edit level (L0–L3), and show the
    diff before replacing anything.
@@ -44,16 +43,13 @@ most 5. Never silently downgrade DEEP to QUICK.
 **The 5-question wizard.** Q1 is the mode line. Then at most four content
 questions — only unanswered ones, one line each, default by silence:
 
-2. **Thema + Wer singt zu wem?** One sentence suffices ("Nachtschicht, letzte
-   Bahn"). No idea? One move in `references/craft.md` §1 first.
-3. **Stimmung + Genre/Tempo?** Offer 2–3 fitting options or take theirs.
-4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?** ("wenig" = short
-   echoes in the hook only; ad-libs are opt-in per track.)
-5. **Alles andere (optional)?** Length, duet, one must-in detail — or "egal".
+2. **Thema + Wer singt zu wem?** No idea? One move in `references/craft.md` §1.
+3. **Stimmung + Genre/Tempo?** Offer 2–3 options or take theirs.
+4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?**
+5. **Alles andere (optional)?** Length, duet, must-in detail — or "egal".
 
 Then work autonomously: settle the seven craft answers below yourself
-(defaults stated once in delivery), write, check, deliver. Never
-interrogate; a rich brief skips what it already answers.
+(defaults stated once in delivery), write, check, deliver. Never interrogate.
 
 **No material at all?** If the request is "I have no idea" or asks you to invent
 the subject, run one of the three moves in `references/craft.md` §1 first — five
@@ -158,6 +154,11 @@ question each run is meant to answer. Keep performance claims separate from
 text-only analysis. For a full audit, or when the user wants a repeatable review,
 work through `references/audit-checklist.md`: about 100 testable checks, each
 reported as PASS, FAIL with a line, or N/A. Report findings, never a score.
+**Tools in DEEP:** run `doctor.py` first. gruut is on by default — if missing
+and stress analysis is part of the task, install it without asking
+(`setup_tools.py --g2p gruut --yes`), note it once; on failure continue
+orthographic, stress labelled unverified. Audio tools only for analyzing a
+rendered take the user brings: one explicit yes first (large), never for text.
 
 ### Shared writing principles
 
@@ -324,8 +325,9 @@ Python, say validation was skipped - never pretend it ran. Each script's
   words, abbreviations and numbers a take may blur. Exits 1 on unreadable input.
 - `python scripts/setup_tools.py --all|--g2p <backend>|--audio|--transcribe`
   (add `--dry-run` to preview) - installs optional tools into `tools/.venv`
-  from the hashed lockfiles in `tools/locks/`; confirmation comes before any
-  download, and system binaries are never installed silently. Use the venv
+  from the hashed lockfiles in `tools/locks/`; confirmation comes before
+  downloads (DEEP exception: gruut only, see DEEP), and system binaries are
+  never installed silently. Use the venv
   Python for optional tools (`tools/.venv/Scripts/python.exe` on Windows,
   `tools/.venv/bin/python` elsewhere); `tools/audio/take_check.py` reads a
   rendered take against the written grid (`--transcribe` for a transcript).
