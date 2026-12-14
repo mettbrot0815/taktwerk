@@ -160,8 +160,9 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   Both are gitignored and not part of the package.
 - `examples/`: a full German rap song (`Kaliber`), a German Deutschpop song, a
   16-bar German rap verse (checked with `--verse-only`), an English indie-folk
-  song, four annotated 8-bar rap teaching passages, and a validated
-  `jobs-example.json` package. See `examples/README.md` for fixture roles and
+  song, and a validated `jobs-example.json` package. The four annotated 8-bar
+  rap passages and technique examples live in `.github/eval/fixtures/` (not
+  shipped since 5.23.0). See `examples/README.md` for fixture roles and
   review status. Automated structure checks pass; the German rap passages are
   not gold-standard examples until native rappers review their idiom, rhyme
   and performance.
@@ -174,16 +175,17 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   `.editorconfig`, cross-platform core CI (Windows, Ubuntu and macOS) for
   ruff, skill validation, core self-tests and examples; Windows
   `optional-tools` job for gruut, librosa and faster-whisper smoke tests;
-  Dependabot (majors off).
-  Secret scanning runs in pre-commit, not CI.
+  Dependabot (actions monthly, pip weekly; majors off). Secret scanning runs
+  in pre-commit and in the CI `secret-scan` job.
 - Installed locally as a junction:
   `~/.config/opencode/skills/taktwerk` → this folder. Edits are live
   without reinstalling.
 
 ## Open quality evidence
 
-The German-rap implementation baseline shipped in 5.11.7; the current release
-line is 5.23.0. What remains open is evidence, not an unmerged feature branch:
+The German-rap implementation baseline shipped in 5.11.7; the current
+candidate is 5.23.1 (last tagged release: 5.23.0). What remains open is
+evidence, not an unmerged feature branch:
 
 - **Native review.** No independent native German rapper has yet reviewed the
   four replacement 8-bar candidates or the technique examples aloud; they are
@@ -198,46 +200,21 @@ line is 5.23.0. What remains open is evidence, not an unmerged feature branch:
   A was rhyme-crosschecked, so the baseline is unverified rather than clean. The
   other twelve cases are unrun, and this is neither native review nor a
   performance test.
-- **Performance.** One matched Suno pair has been measured: `Zwei Mieter - Noir`,
-  takes 1 and 2, v6, 86 BPM, owner-supplied files, 2026-12-14. Demucs vocal
-  separation plus Whisper `large-v3-turbo`, cross-checked against a Descript
-  transcript, put word match at 94.4/95.5 % (Whisper) and 98.6/96.1 %
-  (Descript); no section is missing and take 2 is 7 s longer with 2 s more vocal
-  and 5 s more instrumental. The owner's ear resolved the open line on
-  2026-12-14: „und ich wohn dazwischen“ is present at both hook ends in take 2,
-  so the Descript omission was segmentation. The same listen confirms two
-  distinct voices in take 2. Pocket and delivery are still unjudged, and one
-  pair is not a rule.
+- **Performance.** One matched Suno pair has been measured (2026-12-14,
+  `Zwei Mieter - Noir` takes 1-2). Full numbers, method, and limits: Suno
+  evidence below and `QUALITY-TODO.md`. Pocket and delivery are still
+  unjudged, and one pair is not a rule.
 
 A clean checker run, a green CI matrix or a second-reader verdict closes none of
 these.
 
 ## Verified before handover
 
-```sh
-pre-commit run --all-files
-python scripts/doctor.py
-python scripts/check_song.py --self-test
-python scripts/check_jobs.py --self-test
-python scripts/check_update.py --self-test
-python scripts/rhyme_lab.py --self-test
-python scripts/flow_check.py --self-test
-python scripts/check_rap_examples.py --self-test
-python scripts/check_rap_examples.py
-python scripts/pronunciation_sheet.py --self-test
-python scripts/setup_tools.py --self-test
-python scripts/package_beta.py --self-test
-python scripts/validate_skill.py . --project
-python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
-python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
-python scripts/check_jobs.py --strict examples/jobs-example.json
-python tools/audio/take_check.py --self-test
-```
-
-All listed commands passed on the development host on 2026-12-11. CI runs
-the core self-tests (including rhyme lab and flow checker) on Windows, Ubuntu
-and macOS; the G2P/audio smoke tests run in `optional-tools`. Secret scanning
-runs in pre-commit, not CI.
+Run the canonical list in `RELEASE.md` section 3. Last full run on the
+development host: 2026-12-14, all commands passed (the audio self-test ran
+in `tools/.venv`). CI runs the core and eval self-tests on Windows, Ubuntu
+and macOS; the G2P/audio smoke tests run in `optional-tools`; secret
+scanning runs in pre-commit and in the CI `secret-scan` job.
 
 ## Decisions
 
@@ -499,16 +476,8 @@ pre-commit install
 python scripts/doctor.py
 python scripts/setup_tools.py --dry-run --all
 python scripts/setup_tools.py --all
-python scripts/check_song.py --self-test
-python scripts/check_jobs.py --self-test
-python scripts/check_update.py --self-test
-python scripts/rhyme_lab.py --self-test
-python scripts/flow_check.py --self-test
-python scripts/pronunciation_sheet.py --self-test
-python scripts/setup_tools.py --self-test
-python scripts/package_beta.py --self-test
-python scripts/check_jobs.py --strict examples/jobs-example.json
-python scripts/validate_skill.py . --project
 ```
+
+Verification commands: `RELEASE.md` section 3 (canonical list).
 
 Update protocol and review checklist: `AGENTS.md`.
