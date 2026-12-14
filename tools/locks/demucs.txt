@@ -378,9 +378,9 @@ numpy==1.26.4 \
     # via
     #   -r tools/requirements-separate.txt
     #   demucs
-nvidia-cublas-cu12==12.1.3.1 ; platform_machine == 'x86_64' and sys_platform == 'linux' \
-    --hash=sha256:2b964d60e8cf11b5e1073d179d85fa340c120e99b3067558f3cf98dd69d02906 \
-    --hash=sha256:ee53ccca76a6fc08fb9701aa95b6ceb242cdaab118c3bb152af4e579af792728
+nvidia-cublas-cu12==12.9.3.13 ; platform_machine == 'x86_64' and sys_platform == 'linux' \
+    --hash=sha256:918a8781956115d34b1db49e0e7b7befba8d101661c4b560ed4d42e0e17bebc3 \
+    --hash=sha256:d7d51055f161b317c7105ddaae90e71eda059026074ffef93cf7cde2886bfe72
     # via
     #   nvidia-cudnn-cu12
     #   nvidia-cusolver-cu12
