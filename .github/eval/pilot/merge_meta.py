@@ -36,7 +36,7 @@ def read_rows(path: Path) -> list[dict]:
 
 def _add(rows: dict[str, dict], row: dict, source: Path) -> None:
     tag = row.get("tag")
-    if tag is None or (isinstance(tag, str) and not tag):
+    if tag is None or (isinstance(tag, str) and not tag.strip()):
         return
     if not isinstance(tag, str):
         raise ValueError(f"{source}: metadata tag must be a string, got {tag!r}")
@@ -141,6 +141,10 @@ def self_test() -> int:
             assert "must be a string" in str(exc), exc
         else:
             raise AssertionError("non-string metadata tag was accepted")
+        # A whitespace-only tag is a junk row, skipped like a missing tag.
+        junk: dict[str, dict] = {}
+        _add(junk, {"tag": " ", "case": "W01"}, root / "junk.json")
+        assert junk == {}, junk
     print("self-test ok")
     return 0
 

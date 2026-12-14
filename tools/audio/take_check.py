@@ -272,9 +272,12 @@ def _sibling_separate_venv(executable: Path) -> Path | None:
     to it. A bare interpreter path (no Scripts/bin parent) has no sibling.
     """
     exe = Path(executable)
-    if exe.parent.name not in ("Scripts", "bin"):
+    if exe.parent.name.casefold() not in ("scripts", "bin"):
         return None
-    venv = exe.parent.parent
+    # Resolve the venv directory (never the interpreter file: POSIX venv
+    # bin/python symlinks to the base interpreter, setup_tools resolves
+    # the directory too, so install and lookup agree under aliases).
+    venv = exe.parent.parent.resolve()
     return venv.parent / f"{venv.name}-separate"
 
 
@@ -283,12 +286,13 @@ def _venv_pythons(venv: Path) -> list[Path]:
 
 
 def _has_demucs(python: Path) -> bool:
-    """Filesystem probe only; importing demucs would pull in torch."""
-    try:
-        same = python.resolve() == Path(sys.executable).resolve()
-    except OSError:
-        same = False
-    if same:
+    """Filesystem probe only; importing demucs would pull in torch.
+
+    Identity with the running interpreter is plain path equality, never
+    resolve() equality: on POSIX every venv's bin/python resolves to the
+    same base interpreter, which would conflate distinct venvs.
+    """
+    if python == Path(sys.executable):
         import importlib.util
 
         try:
@@ -546,14 +550,24 @@ def self_test(lite: bool = False) -> int:
     assert uncertain["lines"][0]["matched"] == 3, uncertain
     assert uncertain["lines"][0]["share"] == 0.75, uncertain
     assert uncertain["lines"][0]["missing"] == [], uncertain
-    # Demucs sibling-venv derivation mirrors setup_tools.separate_venv_for.
-    assert _sibling_separate_venv(Path("tools/.venv/Scripts/python.exe")) == Path(
-        "tools/.venv-separate"
+    # Demucs sibling-venv derivation mirrors setup_tools.separate_venv_for
+    # (venv directory resolved, Scripts/bin matched case-insensitively).
+    assert (
+        _sibling_separate_venv(Path("tools/.venv/Scripts/python.exe"))
+        == Path("tools/.venv-separate").resolve()
     )
-    assert _sibling_separate_venv(Path("somewhere/myvenv/bin/python")) == Path(
-        "somewhere/myvenv-separate"
+    assert (
+        _sibling_separate_venv(Path("somewhere/myvenv/bin/python"))
+        == Path("somewhere/myvenv-separate").resolve()
     )
+    assert _sibling_separate_venv(Path("x/scripts/python.exe")) == Path("x-separate").resolve()
     assert _sibling_separate_venv(Path("python3")) is None
+    with tempfile.TemporaryDirectory() as fake_tmp:
+        fake_venv = Path(fake_tmp) / "fakevenv"
+        fake_python = fake_venv / "Scripts" / "python.exe"
+        assert _has_demucs(fake_python) is False
+        (fake_venv / "Lib" / "site-packages" / "demucs").mkdir(parents=True)
+        assert _has_demucs(fake_python) is True
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0
