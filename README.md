@@ -221,7 +221,8 @@ python scripts/doctor.py
 - `faster-whisper` — an optional timestamped transcript of a rendered take.
 
 `phonemizer` is the alternative G2P backend and needs the eSpeak NG system
-binary. On Windows, `python scripts/setup_tools.py --g2p phonemizer
+binary. `epitran` is a third backend without stress marks (results stay
+`unknown` stress). On Windows, `python scripts/setup_tools.py --g2p phonemizer
 --espeak-portable` extracts the official MSI into `tools/espeak/` without admin.
 The wizard prints system install commands instead of running them.
 

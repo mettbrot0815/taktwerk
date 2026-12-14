@@ -31,6 +31,9 @@ from collections import Counter
 from pathlib import Path
 
 V6 = {"title": 80, "style": 1000, "exclude": 1000, "lyrics": 5000}
+# Lyrics and jobs packages are orders of magnitude below this; the cap turns a
+# hostile or mistaken multi-gigabyte input into a named error, not an OOM.
+MAX_FILE_BYTES = 5 * 1024 * 1024
 
 SECTIONS = {
     # structural
@@ -152,7 +155,9 @@ NUM_WORDS = re.compile(
     r"\b(?:null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|"
     r"zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|"
     r"achtzehn|neunzehn|zwanzig|dreißig|vierzig|fünfzig|sechzig|"
-    r"siebzig|achtzig|neunzig|hundert|tausend|million(?:en)?|"
+    r"siebzig|achtzig|neunzig|"
+    r"(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)hundert|"
+    r"hundert|tausend|million(?:en)?|"
     r"(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)und"
     r"(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)|"
     r"one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
@@ -349,6 +354,8 @@ def read_text(path: Path) -> tuple[str | None, str | None]:
         data = path.read_bytes()
     except OSError as exc:
         return None, f"cannot read: {exc}"
+    if len(data) > MAX_FILE_BYTES:
+        return None, f"file too large ({len(data)} bytes > {MAX_FILE_BYTES}); split or trim it"
     if data.startswith(UTF32_BOMS):
         return None, "UTF-32 file; save it as UTF-8"
     if data.startswith(UTF16_BOMS):
@@ -371,30 +378,61 @@ def load_song(path: Path) -> tuple[dict | None, str | None]:
     return parse(text), note
 
 
+FIELDS = (("TITLE:", "title"), ("STYLE:", "style"), ("EXCLUDE:", "exclude"))
+
+
 def parse(text: str) -> dict:
-    title = style = exclude = ""
+    """Split TITLE/STYLE/EXCLUDE from the lyric body.
+
+    Fields are single-line and belong to the header block at the top.
+    Duplicates, a field line inside the lyric, and a header value continued
+    on the next physical line are recorded in ``field_errors`` (surfaced as
+    errors by ``check``) instead of silently overwriting or stealing lines.
+    Other consumers that only read ``lyrics`` are unaffected.
+    """
+    values: dict[str, str] = {"title": "", "style": "", "exclude": ""}
+    seen: dict[str, int] = {}
+    field_errors: list[str] = []
     body: list[str] = []
     started = False
-    for raw in text.splitlines():
+    header_open = True
+    previous_field: str | None = None
+    for lineno, raw in enumerate(text.splitlines(), 1):
         line = raw.rstrip()
         upper = line.strip().upper()
-        if upper.startswith("TITLE:"):
-            title = line.split(":", 1)[1].strip()
-        elif upper.startswith("STYLE:"):
-            style = line.split(":", 1)[1].strip()
-        elif upper.startswith("EXCLUDE:"):
-            exclude = line.split(":", 1)[1].strip()
-        elif not line.strip():
+        field = next((name for name, _ in FIELDS if upper.startswith(name)), None)
+        if field is not None:
+            key = dict(FIELDS)[field]
+            if started or not header_open:
+                field_errors.append(
+                    f"{field} inside the lyrics at line {lineno}; fields belong at the top"
+                )
+            elif key in seen:
+                field_errors.append(
+                    f"duplicate {field} at line {lineno} (first at line {seen[key]})"
+                )
+            else:
+                seen[key] = lineno
+                values[key] = line.split(":", 1)[1].strip()
+            previous_field = field
+            continue
+        if not line.strip():
             if started:
                 body.append("")
-        else:
-            started = True
-            body.append(line)
+            # Blank lines inside the header block are harmless; they only end
+            # the "continued on the next line" detection.
+            previous_field = None
+            continue
+        if header_open and seen and previous_field and not started:
+            field_errors.append(f"{previous_field} continues on line {lineno}; keep it on one line")
+        started = True
+        header_open = False
+        previous_field = None
+        body.append(line)
     return {
-        "title": title,
-        "style": style,
-        "exclude": exclude,
+        **values,
         "lyrics": "\n".join(body).strip(),
+        "field_errors": field_errors,
     }
 
 
@@ -513,18 +551,26 @@ def number_lines(lines: list[str]) -> list[str]:
     return hits
 
 
+def _digit_tokens(text: str) -> set[str]:
+    """Digit tokens with thousand separators normalised (1.000 -> 1000)."""
+    tokens = set()
+    for match in re.finditer(r"\d{1,3}(?:[.,]\d{3})+(?!\d)|\d+", text):
+        tokens.add(re.sub(r"[.,]", "", match.group()))
+    return tokens
+
+
 def number_tokens(lines: list[str]) -> set[str]:
     tokens: set[str] = set()
     for line in lines:
         if line.startswith("[") or line.startswith("("):
             continue
-        tokens.update(re.findall(r"\d+", line))
+        tokens.update(_digit_tokens(line))
         tokens.update(t.lower() for t in NUM_WORDS.findall(line))
     return tokens
 
 
 def number_tokens_any(text: str) -> set[str]:
-    tokens: set[str] = set(re.findall(r"\d+", text))
+    tokens = _digit_tokens(text)
     tokens.update(t.lower() for t in NUM_WORDS.findall(text))
     return tokens
 
@@ -544,6 +590,7 @@ def check(
         return [note or "cannot read"], []
     if note:
         warnings.append(f"read as {note}; re-save the file as UTF-8")
+    errors.extend(song.get("field_errors") or [])
     title, style, exclude, lyrics = (
         song["title"],
         song["style"],
@@ -1286,6 +1333,29 @@ def self_test() -> int:
         "siebzehn",
         "einundzwanzig",
     }
+    assert number_tokens(["einhundert Jahre", "zweihundert Jahre"]) == {
+        "einhundert",
+        "zweihundert",
+    }
+    assert number_tokens(["1.000 Jahre", "2,500 Euro"]) == {"1000", "2500"}
+    assert number_tokens(["1987 war das"]) == {"1987"}
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "fields.txt"
+        duplicate = good.replace("STYLE:", "TITLE: Doppelganger\nSTYLE:", 1)
+        p.write_text(duplicate, encoding="utf-8")
+        assert any("duplicate TITLE:" in e for e in check(p)[0]), check(p)[0]
+        inside = good.replace("The door is open and the room is cold", "STYLE: not a lyric line")
+        p.write_text(inside, encoding="utf-8")
+        assert any("inside the lyrics" in e for e in check(p)[0]), check(p)[0]
+        wrapped = good.replace(
+            "shouted male lead, gang vocals, raw live mix, bright room, 1990s",
+            "shouted male lead, gang vocals,\nraw live mix, bright room, 1990s",
+        )
+        p.write_text(wrapped, encoding="utf-8")
+        assert any("continues on line" in e for e in check(p)[0]), check(p)[0]
+        oversized = Path(tmp) / "big.txt"
+        oversized.write_bytes(b"x" * (MAX_FILE_BYTES + 1))
+        assert any("too large" in e for e in check(oversized)[0]), check(oversized)[0]
     print("self-test ok")
     return 0
 

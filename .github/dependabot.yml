@@ -8,3 +8,14 @@ updates:
       # Majors change action inputs; review those by hand, not on a timer.
       - dependency-name: "*"
         update-types: [version-update:semver-major]
+  # Direct pins are the single source; after a bump, regenerate the hashed
+  # locks in tools/locks/ (command in scripts/setup_tools.py header) and
+  # re-run the optional-tools CI job before merging.
+  - package-ecosystem: pip
+    directory: /tools
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /tools/audio
+    schedule:
+      interval: weekly

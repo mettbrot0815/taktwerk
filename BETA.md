@@ -143,8 +143,8 @@ Tell us if the skill pretends otherwise.
 - **Syllable counts are approximate.** It understands diphthongs and hiatus but
   cannot know every pronunciation.
 - **The main checker does not analyse or score rhyme.** `rhyme_lab.py` finds
-  candidates: orthographic mode uses spelling; `--g2p gruut` or
-  `--g2p phonemizer` uses IPA and anchors at a marked stress nucleus when the
+  candidates: orthographic mode uses spelling; `--g2p gruut`/`--g2p phonemizer`/
+  `--g2p epitran` use IPA and anchor at a marked stress nucleus when the
   backend supplies one. An unmarked stress is reported as unknown. It can
   inspect a pronunciation model's stress marks, but cannot hear how a rapper
   performs the word, final devoicing, accent, cadence or whether the rhyme
