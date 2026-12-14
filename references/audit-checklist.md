@@ -17,6 +17,22 @@ Three tiers:
 Labels: items are craft practice unless the text says otherwise. Nothing here
 certifies native idiom, rhyme or performance.
 
+## Contents
+
+- Context the audit needs
+- Common misreadings
+- A. Package and length
+- B. Structure
+- C. German naturalness
+- D. Prosody, stress and flow
+- E. Rhyme
+- F. Image, meaning and voice
+- G. Hook
+- H. Slop and cliché
+- I. Claims and rights
+- How to report
+- Calibration - 2026-12-13
+
 ## Context the audit needs
 
 Some items cannot be judged from the lyric alone. Ask for the missing piece, or

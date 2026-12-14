@@ -57,9 +57,10 @@ full-block replacement candidates are written but not certified; their
 annotations were re-audited and corrected. Continue with native review, spoken
 performance checks and repeated evaluation runs.
 
-- [x] Audit every bar in `references/rap-examples.md` for spoken German,
+- [x] Audit every bar in `.github/eval/fixtures/rap-examples.md` (formerly
+  `references/rap-examples.md`) for spoken German,
   meaning, rhyme, stress, register and mode fit; record findings in
-  `references/rap-examples-audit.md`. This is an editorial audit, not native-speaker certification.
+  `.github/eval/fixtures/rap-examples-audit.md`. This is an editorial audit, not native-speaker certification.
 - [x] Replace all four weak teaching passages as complete 8-bar blocks in
   `.github/eval/fixtures/rap-examples.md`; retain the old line-level audit as historical
   diagnosis. The new passages are editorial candidates, not certified examples,
@@ -71,22 +72,24 @@ performance checks and repeated evaluation runs.
 - [ ] Native German listener review and read-aloud/rap performance check for
   each candidate passage; revise any line that fails either test. Required before
   any passage is shipped as teaching material again, not before the next release.
+- [x] Page-only native edit of the `Kaliber` verse and hook by the owner,
+  2026-12-14. Not independent and not read aloud; the gate above remains open.
 - [x] Mark the four old drafts as provisional diagnostics and withdraw their
   overconfident annotations; replace them with complete editorial candidates.
   Mechanical validation is not a native-ear verdict.
 - [x] Re-read the full German rap fixtures in `examples/`, including
   `Kaliber` and the 16-bar example; record findings in
-  `references/rap-fixture-audit.md`. Keep storytelling benchmarks separate
+  `.github/eval/fixtures/rap-fixture-audit.md`. Keep storytelling benchmarks separate
   from technical-rhyme benchmarks.
-- [ ] Repair the fixture defects recorded in `references/rap-fixture-audit.md`
+- [ ] Repair the fixture defects recorded in `.github/eval/fixtures/rap-fixture-audit.md`
   and `.github/eval/fixtures/rap-examples.md`: `Kaliber`'s `trotzdem` hook, the
   `kein Wort in seinem Leben` filler and the unrhymed sister-call stretch; and
   `Laufzettel`'s lack of a working end rhyme. Each rewrite waits for a native
   reader of the changed lines. A battle example without a rhyme is a
   repositioning problem as much as a line problem.
 - [x] Preserve deliberately flawed lines as diagnostic negatives with
-  line-level findings and repair direction in `references/rap-examples-audit.md`
-  and `references/rap-fixture-audit.md`; curated positive/negative teaching
+  line-level findings and repair direction in `.github/eval/fixtures/rap-examples-audit.md`
+  and `.github/eval/fixtures/rap-fixture-audit.md`; curated positive/negative teaching
   pairs remain a later task.
 
 Acceptance: no example is called a gold standard solely because it is original,
@@ -183,6 +186,9 @@ commercial follow-ups are queued in `RESEARCH-TODO.md`, not here.
 - [ ] Use the next user-supplied render to test the exact Style prompt, model and
   plan, pronunciation, actual tempo, flow, doubletime interpretation, section
   adherence and take-to-take variation.
+- [ ] In the next Kaliber take, listen for the `hier` rhyme (line 7) and the
+  `im Flur` / `Am Haken` list effect (lines 18-19). Both are page-level
+  concerns, not confirmed defects.
 - [ ] Keep lyric defects separate from performance/render defects.
 - [ ] Record observations as one-off evidence unless repeated tests support a
   broader claim.
@@ -239,8 +245,10 @@ Later documentation-only commits do not change this code baseline.
   real. Whether the duet comes from the Style prompt or from the persona names in
   the section headers is unverified. ASR stays model output, not a verdict on
   pronunciation or pocket.
-- [ ] Re-run the release checks on the final candidate and inspect the packaged
-  install artifact.
+- [x] Re-run the release checks on the final candidate and inspect the packaged
+  install artifact. Done for the 5.23.0 tag (2026-12-14, see Track D1 in
+  `RESEARCH-TODO.md`); the reusable gate is `RELEASE.md` sections 3-4.
+  This 5.11.9 section is historical.
 - [ ] Rhyme-claim rule experiment: guidance shipped in 5.12.0, effect **not yet
   measured**. The
   2026-12-11 pilot's judges reported that the skill arm over-claimed rhyme spans
@@ -263,6 +271,7 @@ Later documentation-only commits do not change this code baseline.
 - [ ] Decide explicitly whether evidence supports a beta maintenance release,
   a broader public beta announcement, or continued beta status. Do not remove
   the beta label or claim general superiority without evidence.
+  (Still open; tracked once as D4 in `RESEARCH-TODO.md` - decide there.)
 
 Release policy: automated validation, editorial review, native-speaker review,
 blind text evaluation and rendered performance are separate evidence classes.

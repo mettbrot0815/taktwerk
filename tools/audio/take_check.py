@@ -63,6 +63,8 @@ def analyze(
     import librosa
     import numpy as np
 
+    if path.stat().st_size > 250 * 1024 * 1024:
+        raise ValueError(f"audio file too large ({path.stat().st_size} bytes > 250 MiB)")
     samples, sr = librosa.load(str(path), sr=22050, mono=True)
     duration = float(len(samples) / sr)
     tempo, beat_times = librosa.beat.beat_track(
@@ -181,8 +183,11 @@ def self_test() -> int:
     try:
         import librosa  # noqa: F401
     except ImportError:
-        print("self-test skipped: librosa not installed; run python scripts/setup_tools.py --audio")
-        return 0
+        print(
+            "self-test FAILED: librosa not installed; run python scripts/setup_tools.py --audio",
+            file=sys.stderr,
+        )
+        return 1
     with tempfile.TemporaryDirectory() as tmp:
         click = Path(tmp) / "click.wav"
         write_click(click, bpm=90, seconds=8.0)
@@ -247,9 +252,18 @@ def main(argv: list[str]) -> int:
             file=sys.stderr,
         )
         return 1
+    except Exception as exc:  # soundfile/librosa errors on corrupt input
+        print(f"audio analysis failed: {exc}", file=sys.stderr)
+        return 1
     transcript = None
     if args.transcribe:
-        transcript = transcribe(path, args.model, args.language)
+        try:
+            transcript = transcribe(path, args.model, args.language)
+        except SystemExit:
+            raise
+        except Exception as exc:
+            print(f"transcription failed: {exc}", file=sys.stderr)
+            return 1
     return report(path, data, transcript, args.json)
 
 

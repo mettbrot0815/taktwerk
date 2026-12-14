@@ -35,19 +35,30 @@ LABELS = ("perfect", "near", "assonance", "stem", "suffix", "not")
 
 
 def read_csv(path: Path) -> list[dict]:
-    with path.open(encoding="utf-8", newline="") as handle:
+    with path.open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
 
 
 def load_labels(path: Path | None) -> dict[str, str]:
     if path is None or not path.exists():
         return {}
-    out = {}
+    out: dict[str, str] = {}
+    seen: set[str] = set()
     for row in read_csv(path):
         pair_id = (row.get("id") or "").strip()
         label = (row.get("label") or "").strip().lower()
-        if pair_id and label in LABELS:
-            out[pair_id] = label
+        if not pair_id:
+            if any((value or "").strip() for value in row.values()):
+                raise ValueError(f"{path}: row without an id: {row!r}")
+            continue
+        if pair_id in seen:
+            raise ValueError(f"{path}: duplicate id {pair_id!r}")
+        seen.add(pair_id)
+        if not label:
+            continue  # blank template row
+        if label not in LABELS:
+            raise ValueError(f"{path}: {pair_id} has unknown label {label!r}")
+        out[pair_id] = label
     return out
 
 
@@ -84,11 +95,28 @@ def predict(pair_a: str, pair_b: str, backend=None) -> str:
 def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
     predictions = []
     errors = []
+    seen: set[str] = set()
     for row in rows:
-        pair_id = row["id"]
-        want = truth.get(pair_id) or (row.get("stratum") or "").strip().lower()
+        if not isinstance(row, dict):
+            raise ValueError(f"pair row must be an object: {row!r}")
+        pair_id = row.get("id")
+        if not isinstance(pair_id, str) or not pair_id.strip():
+            raise ValueError(f"pair row without an id: {row!r}")
+        if pair_id in seen:
+            raise ValueError(f"duplicate pair id {pair_id!r}")
+        seen.add(pair_id)
+        if not isinstance(row.get("pair_a"), str) or not isinstance(row.get("pair_b"), str):
+            raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
+        stratum = (
+            (row.get("stratum") or "").strip().lower()
+            if isinstance(row.get("stratum"), str)
+            else ""
+        )
+        want = truth.get(pair_id) or stratum
         if want not in LABELS:
-            continue
+            if stratum == "anchor":
+                continue
+            raise ValueError(f"pair {pair_id!r}: unknown expected category {want!r}")
         got = predict(row["pair_a"], row["pair_b"], backend)
         predictions.append((want, got))
         if want != got:
@@ -177,6 +205,37 @@ def self_test() -> int:
     assert data["total"] == 2
     assert data["correct"] == 1
     assert data["agreement"] == 0.5
+
+    # Loader boundary: BOM parses, duplicates and unknown labels are refused.
+    import tempfile
+
+    header = "id,pair_a,pair_b,label\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        bom = Path(tmp) / "bom.csv"
+        bom.write_text(header + "p1,Haus,Maus,perfect\n", encoding="utf-8-sig")
+        assert load_labels(bom) == {"p1": "perfect"}
+        dup = Path(tmp) / "dup.csv"
+        dup.write_text(header + "p1,Haus,Maus,perfect\np1,Haus,Maus,near\n", encoding="utf-8")
+        try:
+            load_labels(dup)
+        except ValueError as exc:
+            assert "duplicate" in str(exc), exc
+        else:
+            raise AssertionError("duplicate labels were accepted")
+        bad = Path(tmp) / "bad.csv"
+        bad.write_text(header + "p1,Haus,Maus,banana\n", encoding="utf-8")
+        try:
+            load_labels(bad)
+        except ValueError as exc:
+            assert "unknown label" in str(exc), exc
+        else:
+            raise AssertionError("unknown label was accepted")
+        try:
+            score([{"id": "p1", "pair_a": "Haus", "pair_b": "Maus", "stratum": "banana"}], {})
+        except ValueError as exc:
+            assert "unknown expected" in str(exc), exc
+        else:
+            raise AssertionError("unknown stratum was accepted")
     print("self-test ok")
     return 0
 
@@ -184,7 +243,7 @@ def self_test() -> int:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pairs", type=Path, default=HERE / "pairs.csv")
-    parser.add_argument("--adjudication", type=Path, default=HERE / "adjudication.csv")
+    parser.add_argument("--adjudication", type=Path, default=None)
     parser.add_argument(
         "--g2p",
         choices=("gruut", "phonemizer", "epitran"),
@@ -208,7 +267,13 @@ def main(argv: list[str]) -> int:
 
     try:
         rows = read_csv(args.pairs)
-        adjudicated = load_labels(args.adjudication)
+        if args.adjudication is None:
+            default_adj = HERE / "adjudication.csv"
+            adjudicated = load_labels(default_adj) if default_adj.exists() else {}
+        elif args.adjudication.exists():
+            adjudicated = load_labels(args.adjudication)
+        else:
+            raise ValueError(f"adjudication file not found: {args.adjudication}")
         data = score(rows, adjudicated, backend)
     except (OSError, KeyError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
