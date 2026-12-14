@@ -490,6 +490,17 @@ def norm_line(line: str) -> str:
     return re.sub(r"[^\wäöüß]+", " ", line.lower()).strip()
 
 
+def chorus_norm_lines(lines: list[str]) -> list[str]:
+    """Normalised chorus lines for repeat comparisons: one definition for
+    the differs/identical warnings and the JSON final-chorus delta alike.
+    Parenthetical and bracket lines are ignored by all three."""
+    return [
+        norm_line(line)
+        for line in lines
+        if line.strip() and not line.strip().startswith(("(", "["))
+    ]
+
+
 def body_lines(secs: list[tuple[str, list[str]]]) -> list[str]:
     return [
         line.strip()
@@ -587,14 +598,15 @@ def _digit_tokens(text: str) -> set[str]:
         if len(parts) > 2 and re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+[.,]\d{1,2}", raw):
             # thousand groups plus a decimal fraction
             whole = "".join(parts[:-1]).lstrip("0") or "0"
-            frac = parts[-1].rstrip("0") or "0"
-            tokens.add(f"{whole}.{frac}")
+            frac = parts[-1].rstrip("0")
+            tokens.add(f"{whole}.{frac}" if frac else whole)
         elif len(parts) > 2 or (len(parts) == 2 and len(parts[1]) == 3 and len(parts[0]) <= 3):
             tokens.add(raw.replace(".", "").replace(",", "").lstrip("0") or "0")
         elif len(parts) == 2:
+            # A fraction that is all zeros is the integer value (`3,0` == `3`).
             whole = parts[0].lstrip("0") or "0"
-            frac = parts[1].rstrip("0") or "0"
-            tokens.add(f"{whole}.{frac}")
+            frac = parts[1].rstrip("0")
+            tokens.add(f"{whole}.{frac}" if frac else whole)
         else:
             tokens.add(str(int(raw)))
     return tokens
@@ -730,16 +742,13 @@ def check(
             "Suno may sing it or drop it - move it before [End] or remove it"
         )
 
-    def norm(lines):
-        return [line.strip().lower() for line in lines if line.strip() and not line.startswith("(")]
-
     repeatable = [
         (name, lines) for name, lines in secs if section_kind(name) in ("chorus", "final chorus")
     ]
     if len(repeatable) > 1:
-        first = norm(repeatable[0][1])
+        first = chorus_norm_lines(repeatable[0][1])
         for i, (name, lines) in enumerate(repeatable[1:], 2):
-            other = norm(lines)
+            other = chorus_norm_lines(lines)
             diff = sum(1 for a, b in zip(first, other, strict=False) if a != b)
             diff += abs(len(first) - len(other))
             if diff > 1:
@@ -751,7 +760,11 @@ def check(
     first_chorus = next(
         (lines for name, lines in repeatable if section_kind(name) == "chorus"), None
     )
-    if finals and first_chorus is not None and norm(finals[-1]) == norm(first_chorus):
+    if (
+        finals
+        and first_chorus is not None
+        and chorus_norm_lines(finals[-1]) == chorus_norm_lines(first_chorus)
+    ):
         warnings.append(
             "[Final Chorus] is identical to the first chorus; change one line so it pays"
         )
@@ -765,9 +778,16 @@ def check(
             for line in lines
             if line.strip() and not line.strip().startswith(("(", "["))
         )
-        best_in_chorus = max(chorus_counts.values(), default=0)
-        # Warn only on a strict loss: a tie with a chorus line is fine.
-        if hook_norm not in chorus_counts and hook_count > best_in_chorus:
+        global_counts = Counter(norm_line(line) for line in body_lines(secs))
+        inside = chorus_counts.get(hook_norm, 0)
+        outside = hook_count - inside
+        best_other_global = max(
+            (global_counts[n] for n in chorus_counts if n != hook_norm), default=0
+        )
+        # Warn when the hook's repeats mostly sit outside the chorus and no
+        # other chorus line repeats as often (globally): ties and
+        # chorus-majority hooks stay silent.
+        if outside > inside and hook_count > best_other_global:
             warnings.append(f"most repeated line sits outside the chorus: {hook!r}")
     if title and title_hits(title, secs) == 0:
         warnings.append("title never appears in the lyric; fine if deliberate")
@@ -951,18 +971,10 @@ def analyze(
         chorus_avg = sum(syllables(line) for line in first) / len(first) if first else 0.0
     delta = None
     if finals and choruses:
-        # Same parenthetical-line filter as the identical-chorus check in
-        # check(), so delta 0 and "identical" cannot contradict each other.
-        first = [
-            norm_line(line)
-            for line in choruses[0]
-            if line.strip() and not line.strip().startswith(("(", "["))
-        ]
-        last = [
-            norm_line(line)
-            for line in finals[-1]
-            if line.strip() and not line.strip().startswith(("(", "["))
-        ]
+        # One shared definition (chorus_norm_lines) for the delta and the
+        # identical/differs warnings, so they cannot contradict each other.
+        first = chorus_norm_lines(choruses[0])
+        last = chorus_norm_lines(finals[-1])
         delta = sum(1 for a, b in zip(first, last, strict=False) if a != b) + abs(
             len(first) - len(last)
         )
@@ -1224,6 +1236,47 @@ def self_test() -> int:
         paren_data, _, paren_warns = analyze(p)
         assert paren_data["final_chorus_delta"] == 0, paren_data
         assert any("identical to the first chorus" in w for w in paren_warns), paren_warns
+        # Punctuation-only changes are the same chorus under the one shared
+        # definition: delta 0, identical warned, differs not warned.
+        punct_final = single.replace(
+            "[Final Chorus]\nWe go down to the river\nWe go down to the river",
+            "[Final Chorus]\nWe go down to the river!\nWe go down, to the river.",
+            1,
+        )
+        p.write_text(punct_final, encoding="utf-8")
+        punct_data, _, punct_warns = analyze(p)
+        assert punct_data["final_chorus_delta"] == 0, punct_data
+        assert any("identical to the first chorus" in w for w in punct_warns), punct_warns
+        assert not any("final chorus differs" in w for w in punct_warns), punct_warns
+        # Hook placement, global counts: a chorus line repeated as often
+        # globally (4 in chorus + 1 in verse) ties the verse refrain - no warn.
+        shared_tie = (
+            good.replace(
+                "The door is open and the room is cold\nA chair still holds your coat",
+                "Verse refrain line\n" * 4 + "Verse refrain line",
+                1,
+            )
+            .replace("We go down to the river", "Chorus shared line")
+            .replace(
+                "The kettle ticks and the window shakes",
+                "Chorus shared line",
+                1,
+            )
+        )
+        assert not any("outside the chorus" in w for w in warns_for(shared_tie))
+        # A hook repeated mostly outside the chorus still warns, even with
+        # one chorus appearance.
+        mostly_outside = good.replace(
+            "The door is open and the room is cold\nA chair still holds your coat",
+            "Mostly outside line\n" * 4 + "Mostly outside line",
+            1,
+        ).replace(
+            "[Chorus]\nWe go down to the river\nWe go down to the river\n\n[Verse 2]",
+            "[Chorus]\nMostly outside line\nWe go down to the river\n"
+            "We go down to the river\n\n[Verse 2]",
+            1,
+        )
+        assert any("outside the chorus" in w for w in warns_for(mostly_outside))
         german = (
             "TITLE: Test\n"
             "STYLE: German vocals, indie rock at 120 BPM, clean guitars, dry drums, "
@@ -1473,6 +1526,8 @@ def self_test() -> int:
     assert number_tokens(["1.234,56 Euro"]) == {"1234.56"}
     assert number_tokens(["1,234.56 Euro"]) == {"1234.56"}
     assert number_tokens(["1.234.567 Punkte"]) == {"1234567"}
+    assert number_tokens(["3,0 Sterne"]) == {"3"}
+    assert number_tokens(["1.000,00 Euro"]) == {"1000"}
     # A section header directly after the header fields is structure, not a
     # wrapped field value.
     tight = good.replace("\n\n[Verse 1]", "\n[Verse 1]", 1)
