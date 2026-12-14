@@ -142,6 +142,11 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   accepts non-string keys the way `merge()` writes them (canonical
   round-trip comparison); anchor template rows skip on any falsy or
   invisible-only present label, not just empty strings.
+- DEEP tools default: gruut (G2P stress analysis) installs automatically
+  on first DEEP use (`setup_tools.py --g2p gruut --yes`, small hashed
+  lock, noted once in delivery); audio tools (librosa/whisper/demucs)
+  stay opt-in for rendered-take analysis only, with one explicit yes
+  because of download size. Text work never needs audio installs.
 - Wizard flip: DEEP is now the default for new songs. The mode question
   comes first on every new song (silence means DEEP), followed by at most
   four content questions (theme/speaker, mood/genre/tempo, hook sung-or-
