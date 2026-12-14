@@ -218,5 +218,24 @@ cannot help. At n=30 only a preference of roughly 70% or more clears alpha 0.05.
 
 ## 10. Amendments
 
-Record every change here with date and reason. A change to the briefs or the
+### 2026-12-14T09:08:51+01:00 - key commitment
+
+The key was built from seed `657632110`. `key.json` has SHA-256
+`775AA47EC05D0D7735928693F19A3CC03FAA04630D64B33C9FA773DC81F33C6A`, recorded
+in `blind-test-2026-12-r2/KEY.sha256`. The seed and the key file stay out of the
+repository until all three returned files are in; this amendment and
+`KEY.sha256` are the dated commitment. The packs were built from this key, and
+at the time of this commit no listener has seen a pack.
+
+Balance: 7 skill-first, 8 baseline-first overall; every brief 2/1; T04 2/3,
+T05 3/2, T06 2/3. Pack stimuli hashes:
+
+- T04 `0F010E47C15FEAF2983EEABC262D44DA891D247CE7E0158BE46AE29DAB29D1F9`
+- T05 `A3F7FCCC4C3FA495F3B90971407DC2D9B4FD22EE98EBD11BBF99E8B504D926DE`
+- T06 `6987BE78FE612D03F419196015274FD1598F24ABC664D27E75F816997C24FE88`
+
+All 30 samples were generated at `7d1a02d` with no retry. The extraction ledger
+is signed. No brief, band or judgment count changed.
+
+Record any further change here with date and reason. A change to the briefs or the
 bands restarts the affected part.

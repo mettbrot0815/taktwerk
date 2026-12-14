@@ -39,6 +39,10 @@ at exit 0 with at least `--min-chars` characters (default 40), so a short W04 ho
 is not rejected. `make_blind.py` writes `key.json` and two blind packs per case:
 forward and reverse order.
 
+`--briefs <file.json>` replaces the built-in W01-W05 cases with a JSON object of
+`{"case id": "brief"}`, in iteration order. Round 2 uses this with
+`r2/briefs.json`; the built-in cases stay the round-1 set.
+
 The free endpoint can hang for minutes on a single call, and the runner is
 sequential. For a batch, run each tag as its own process with its own output
 directory — this is what the recorded 2026-12-11 run did:
