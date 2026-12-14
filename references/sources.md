@@ -354,6 +354,11 @@ it as proof.
 ## Format — Agent Skills
 
 - Directory layout, frontmatter constraints, progressive disclosure —
-  https://agentskills.io/specification
+  https://agentskills.io/specification (checked 2026-12-15: keeping
+  SKILL.md under 500 lines and ~5,000 tokens is *recommended*, not a host
+  cap; Anthropic's largest official skill bodies measure ~7,000-7,300
+  cl100k tokens. One concrete mechanism at 5,000: Claude Code re-attaches
+  only the first 5,000 tokens of a skill body after compaction —
+  https://code.claude.com/docs/en/skills#skill-content-lifecycle)
 - Skill authoring rationale (evaluation first, scripts as deterministic tools) —
   Anthropic, https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills

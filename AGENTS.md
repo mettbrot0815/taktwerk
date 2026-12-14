@@ -63,8 +63,11 @@ project: bands and projects consume it, they do not own it.
 
 ## Layout rules
 
-- `SKILL.md` stays under 500 lines and under ~5k tokens. Detail goes into
-  `references/` and is loaded on demand.
+- `SKILL.md` stays under 500 lines and ~5k tokens (Agent Skills
+  recommendation; `validate_skill.py` warns past ~5,000 chars/4 est. and
+  errors past ~8,000). Detail goes into `references/` and is loaded on
+  demand. Keep always-needed instructions early: Claude Code re-attaches
+  only the first 5,000 tokens of a skill body after compaction.
 - References stay one level deep, focused, and named for the question they
   answer.
 - Scripts are stdlib-only, Python 3.12+. Every core script except
@@ -144,5 +147,6 @@ project: bands and projects consume it, they do not own it.
       style change?
 - [ ] If the description changed, did every should-load trigger case load and
       every should-not-load case stay out?
-- [ ] Is `SKILL.md` still under 500 lines?
+- [ ] Is `SKILL.md` still under 500 lines (and, if over ~5,000 tokens est.,
+      is the validator warning accepted deliberately)?
 - [ ] Was the tree staged by path, not with `git add -A`?
