@@ -268,7 +268,8 @@ def load_meta(path: Path) -> list[dict]:
             not isinstance(row, dict)
             or not {"tag", "case", "arm", "run"} <= set(row)
             or not all(
-                isinstance(row[field], str) and row[field] for field in ("tag", "case", "arm")
+                isinstance(row[field], str) and row[field].strip()
+                for field in ("tag", "case", "arm")
             )
             or type(row["run"]) is not int
         ):
@@ -324,6 +325,7 @@ def self_test() -> int:
             '[{"tag": "W01-A1", "case": "W01", "arm": "A", "run": "1"}]',
             '[{"tag": ["W01-A1"], "case": "W01", "arm": "A", "run": 1}]',
             '[{"tag": "W01-A1", "case": "W01", "arm": "A", "run": true}]',
+            '[{"tag": " ", "case": "W01", "arm": "A", "run": 1}]',
         ):
             meta_path.write_text(payload, encoding="utf-8")
             try:
