@@ -57,7 +57,8 @@ full-block replacement candidates are written but not certified; their
 annotations were re-audited and corrected. Continue with native review, spoken
 performance checks and repeated evaluation runs.
 
-- [x] Audit every bar in `references/rap-examples.md` for spoken German,
+- [x] Audit every bar in `.github/eval/fixtures/rap-examples.md` (formerly
+  `references/rap-examples.md`) for spoken German,
   meaning, rhyme, stress, register and mode fit; record findings in
   `references/rap-examples-audit.md`. This is an editorial audit, not native-speaker certification.
 - [x] Replace all four weak teaching passages as complete 8-bar blocks in
@@ -239,8 +240,10 @@ Later documentation-only commits do not change this code baseline.
   real. Whether the duet comes from the Style prompt or from the persona names in
   the section headers is unverified. ASR stays model output, not a verdict on
   pronunciation or pocket.
-- [ ] Re-run the release checks on the final candidate and inspect the packaged
-  install artifact.
+- [x] Re-run the release checks on the final candidate and inspect the packaged
+  install artifact. Done for the 5.23.0 tag (2026-12-14, see Track D1 in
+  `RESEARCH-TODO.md`); the reusable gate is `RELEASE.md` sections 3-4.
+  This 5.11.9 section is historical.
 - [ ] Rhyme-claim rule experiment: guidance shipped in 5.12.0, effect **not yet
   measured**. The
   2026-12-11 pilot's judges reported that the skill arm over-claimed rhyme spans
@@ -263,6 +266,7 @@ Later documentation-only commits do not change this code baseline.
 - [ ] Decide explicitly whether evidence supports a beta maintenance release,
   a broader public beta announcement, or continued beta status. Do not remove
   the beta label or claim general superiority without evidence.
+  (Still open; tracked once as D4 in `RESEARCH-TODO.md` - decide there.)
 
 Release policy: automated validation, editorial review, native-speaker review,
 blind text evaluation and rendered performance are separate evidence classes.

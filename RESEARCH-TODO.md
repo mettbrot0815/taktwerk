@@ -295,29 +295,36 @@ scoring; the tool/report fix itself does not.
 
 ### Phase 7 - Docs truth and single-sourcing
 
-- [ ] **7.1 One verify block.** The command list exists in five drifted copies
+- [x] **7.1 One verify block.** The command list exists in five drifted copies
       (`AGENTS.md`, `RELEASE.md`, `HANDOVER.md` twice, `CONTRIBUTING.md`); each
       omits a different required self-test. Keep `RELEASE.md` canonical, link
       from the others, delete ~80 duplicated lines. CI yaml stays the machine
       copy.
-- [ ] **7.2 Fix the clean-install step.** `RELEASE.md` says to run the example
+- [x] **7.2 Fix the clean-install step.** `RELEASE.md` says to run the example
       lyrics from inside the extracted zip; since 5.23.0 the zip ships no
       examples. Run them from the repo checkout.
-- [ ] **7.3 Mark `RELEASE-READINESS.md` historical** (5.11.9, superseded by the
+- [x] **7.3 Mark `RELEASE-READINESS.md` historical** (5.11.9, superseded by the
       v5.23.0 tag) with a banner, or re-run its gate. This is Track D2 -
       do the banner now, the gate only at the next release decision (D4).
-- [ ] **7.4 One home for evidence status.** The same claims (no native review,
+- [x] **7.4 One home for evidence status.** The same claims (no native review,
       no blind win, beta label) are retold in six files, and the Noir render
       numbers appear five times. Keep the full narrative in `QUALITY-TODO.md`;
       reduce the rest to one-line pointers. Close the overtaken checkboxes in
       `QUALITY-TODO.md` (5.11.9 section) instead of duplicating them in Track D.
-- [ ] **7.5 Inventory drift.** Five tree inventories disagree with each other
+- [x] **7.5 Inventory drift.** Five tree inventories disagree with each other
       and with the packager (12 repo scripts vs 9 shipped). Keep inventories in
       `README.md` and `BETA-README.md` only; fix the stale claims that
       annotated passages live in `examples/` and that only two G2P backends
       exist.
 - **Done when:** a maintainer following any one file reaches the same required
   checks and the same current status.
+  Done 2026-12-14: canonical verify list lives only in `RELEASE.md` §3
+  (AGENTS/CONTRIBUTING/HANDOVER link to it; both HANDOVER copies removed);
+  clean-install step no longer expects examples inside the zip;
+  `RELEASE-READINESS.md` bannered historical; HANDOVER Noir numbers
+  single-sourced to its Suno-evidence section; QUALITY-TODO 5.11.9
+  checkboxes closed/pointed at D4; stale fixture-path and backend claims
+  corrected.
 
 ### Phase 8 - Lean, install trust, and branch cleanup
 
