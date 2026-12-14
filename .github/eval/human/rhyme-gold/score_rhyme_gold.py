@@ -41,15 +41,25 @@ def _text(row: dict, field: str) -> str:
     return value.strip() if isinstance(value, str) else ""
 
 
+_INVISIBLE = (
+    "\ufeff\u200b\u200c\u200d\u200e\u200f\u2060\u2061\u2062\u2063\u2064"
+    "\u2066\u2067\u2068\u2069\u206a\u206b\u206c\u206d\u206e\u206f\u061c"
+)
+
+
+def _strip_invisible(value: str) -> str:
+    """Single-pass end scan: whitespace and invisible format chars are
+    interchangeable at both ends, so interleavings count as empty."""
+    start, end = 0, len(value)
+    while start < end and (value[start].isspace() or value[start] in _INVISIBLE):
+        start += 1
+    while end > start and (value[end - 1].isspace() or value[end - 1] in _INVISIBLE):
+        end -= 1
+    return value[start:end]
+
+
 def _has_visible(text: str) -> bool:
-    """True when anything survives stripping whitespace + invisible chars
-    (interleaved sequences like ZWSP-space-ZWSP count as empty)."""
-    cleaned = text
-    while True:
-        new = cleaned.strip().strip("\ufeff\u200b\u200c\u200d\u200e\u200f\u2060")
-        if new == cleaned:
-            return bool(new)
-        cleaned = new
+    return bool(_strip_invisible(text))
 
 
 def load_labels(path: Path) -> dict[str, dict]:

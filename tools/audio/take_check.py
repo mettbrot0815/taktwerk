@@ -300,23 +300,41 @@ def _canonical_exe(path: Path) -> Path:
         return candidate
 
 
+def _lexical_abs(path: Path) -> Path:
+    """Absolute spelling without following the final-component symlink.
+
+    Bare names resolve through PATH first; `os.path.abspath` then only
+    normalizes `..` lexically, so a POSIX venv's bin/python keeps its own
+    venv directory instead of collapsing to the base install.
+    """
+    candidate = path
+    if str(path) == path.name:
+        found = shutil.which(str(path))
+        if found:
+            candidate = Path(found)
+    return Path(os.path.abspath(candidate))
+
+
 def _same_interpreter(python: Path) -> bool:
     """True when `python` is the interpreter running this process.
 
-    Plain equality, or: same canonical file *and* same venv directory.
-    Canonical-file equality alone would conflate distinct POSIX venvs,
-    whose bin/python all symlink to the base interpreter; venv-dir
-    equality keeps them apart while catching `..`/alias spellings and
-    separator-less names (`python.exe` from PATH launchers).
+    Plain equality, or: same canonical file *and* same lexical venv
+    directory. Canonicalising both sides first would make the venv-dir
+    comparison vacuous (equal files trivially share parents) and would
+    conflate distinct POSIX venvs, whose bin/python all symlink to the
+    base interpreter. A bare running name (`python.exe` from a PATH
+    launcher) carries no launch-time record, so identity is only claimed
+    for the identical bare spelling; everything else falls back to the
+    filesystem probe in `_has_demucs`.
     """
     running = Path(sys.executable)
     if python == running:
         return True
-    canonical_running = _canonical_exe(running)
-    canonical_candidate = _canonical_exe(python)
-    if canonical_candidate != canonical_running:
+    if str(running) == running.name:
         return False
-    return canonical_candidate.parent.parent == canonical_running.parent.parent
+    if _canonical_exe(python) != _canonical_exe(running):
+        return False
+    return _lexical_abs(python).parent.parent == _lexical_abs(running).parent.parent
 
 
 def _has_demucs(python: Path) -> bool:
@@ -607,14 +625,12 @@ def self_test(lite: bool = False) -> int:
             sys.executable = str(fake_venv / "Scripts" / ".." / "Scripts" / "python.exe")
             assert _same_interpreter(fake_python)
             assert not _same_interpreter(Path(fake_tmp) / "other" / "Scripts" / "python.exe")
-            # A separator-less running name resolves through PATH.
+            # A separator-less running name claims identity only for the
+            # identical bare spelling, never via a call-time PATH lookup.
             real_exe = Path(original_exe)
-            (fake_venv / "Scripts").mkdir(parents=True, exist_ok=True)
-            bare = fake_venv / "Scripts" / real_exe.name
-            bare.write_bytes(b"")
-            os.environ["PATH"] = str(fake_venv / "Scripts") + os.pathsep + original_path
             sys.executable = real_exe.name
-            assert _same_interpreter(bare)
+            assert _same_interpreter(Path(real_exe.name))
+            assert not _same_interpreter(Path(original_exe))
         finally:
             sys.executable = original_exe
             os.environ["PATH"] = original_path
