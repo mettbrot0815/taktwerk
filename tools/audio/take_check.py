@@ -35,7 +35,9 @@ import argparse
 import difflib
 import json
 import math
+import os
 import re
+import shutil
 import struct
 import sys
 import tempfile
@@ -285,24 +287,36 @@ def _venv_pythons(venv: Path) -> list[Path]:
     return [venv / "Scripts" / "python.exe", venv / "bin" / "python"]
 
 
+def _canonical_exe(path: Path) -> Path:
+    """Absolute resolved spelling; bare names resolve through PATH first."""
+    candidate = path
+    if str(path) == path.name:
+        found = shutil.which(str(path))
+        if found:
+            candidate = Path(found)
+    try:
+        return candidate.resolve()
+    except OSError:
+        return candidate
+
+
 def _same_interpreter(python: Path) -> bool:
     """True when `python` is the interpreter running this process.
 
-    Plain equality, or: same resolved file *and* same venv directory
-    (computed from the unresolved parent chain). Resolved-file equality
-    alone would conflate distinct POSIX venvs, whose bin/python all
-    symlink to the base interpreter; venv-dir equality keeps them apart
-    while catching `..`/alias spellings of the running interpreter.
+    Plain equality, or: same canonical file *and* same venv directory.
+    Canonical-file equality alone would conflate distinct POSIX venvs,
+    whose bin/python all symlink to the base interpreter; venv-dir
+    equality keeps them apart while catching `..`/alias spellings and
+    separator-less names (`python.exe` from PATH launchers).
     """
     running = Path(sys.executable)
     if python == running:
         return True
-    try:
-        if python.resolve() != running.resolve():
-            return False
-        return python.parent.parent.resolve() == running.parent.parent.resolve()
-    except OSError:
+    canonical_running = _canonical_exe(running)
+    canonical_candidate = _canonical_exe(python)
+    if canonical_candidate != canonical_running:
         return False
+    return canonical_candidate.parent.parent == canonical_running.parent.parent
 
 
 def _has_demucs(python: Path) -> bool:
@@ -588,12 +602,22 @@ def self_test(lite: bool = False) -> int:
         # An aliased spelling of the running interpreter is still the same
         # interpreter; a different venv path is not.
         original_exe = sys.executable
+        original_path = os.environ.get("PATH", "")
         try:
             sys.executable = str(fake_venv / "Scripts" / ".." / "Scripts" / "python.exe")
             assert _same_interpreter(fake_python)
             assert not _same_interpreter(Path(fake_tmp) / "other" / "Scripts" / "python.exe")
+            # A separator-less running name resolves through PATH.
+            real_exe = Path(original_exe)
+            (fake_venv / "Scripts").mkdir(parents=True, exist_ok=True)
+            bare = fake_venv / "Scripts" / real_exe.name
+            bare.write_bytes(b"")
+            os.environ["PATH"] = str(fake_venv / "Scripts") + os.pathsep + original_path
+            sys.executable = real_exe.name
+            assert _same_interpreter(bare)
         finally:
             sys.executable = original_exe
+            os.environ["PATH"] = original_path
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0

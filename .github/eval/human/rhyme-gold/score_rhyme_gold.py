@@ -41,6 +41,17 @@ def _text(row: dict, field: str) -> str:
     return value.strip() if isinstance(value, str) else ""
 
 
+def _has_visible(text: str) -> bool:
+    """True when anything survives stripping whitespace + invisible chars
+    (interleaved sequences like ZWSP-space-ZWSP count as empty)."""
+    cleaned = text
+    while True:
+        new = cleaned.strip().strip("\ufeff\u200b\u200c\u200d\u200e\u200f\u2060")
+        if new == cleaned:
+            return bool(new)
+        cleaned = new
+
+
 def load_labels(path: Path) -> dict[str, dict]:
     rows = read_csv(path, required=("id", "label"))
     out: dict[str, dict] = {}
@@ -118,8 +129,7 @@ def score(
             raise ValueError(f"duplicate pair id {pair_id!r}")
         seen.add(pair_id)
         pair_a, pair_b = _text(pair, "pair_a"), _text(pair, "pair_b")
-        invisible = "\ufeff\u200b\u200c\u200d\u2060"
-        if not pair_a.strip(invisible) or not pair_b.strip(invisible):
+        if not _has_visible(pair_a) or not _has_visible(pair_b):
             raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b")
         normalized.append((pair_id, pair_a, pair_b))
     rows = []
@@ -372,6 +382,12 @@ def self_test() -> int:
             assert "pair_a" in str(exc), exc
         else:
             raise AssertionError("a zero-width pair_a was scored")
+        try:
+            score([{"id": "p9", "pair_a": "\u200b \u200b", "pair_b": "y"}], a, b, {})
+        except ValueError as exc:
+            assert "pair_a" in str(exc), exc
+        else:
+            raise AssertionError("an interleaved-invisible pair_a was scored")
         # Whitespace around an id must not split the pair from its labels.
         spaced = root / "spaced.csv"
         spaced.write_text("id,pair_a,pair_b\np1 , x ,y\n", encoding="utf-8")

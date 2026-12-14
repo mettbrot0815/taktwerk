@@ -256,6 +256,16 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
     }
 
 
+def _strip_invisible(value: str) -> str:
+    """Strip whitespace and invisible format chars, interleaved-safe."""
+    cleaned = value
+    while True:
+        new = cleaned.strip().strip("\ufeff\u200b\u200c\u200d\u200e\u200f\u2060")
+        if new == cleaned:
+            return new
+        cleaned = new
+
+
 def load_meta(path: Path) -> list[dict]:
     """Load an existing run-meta.json, refusing malformed shapes by name."""
     if not path.exists():
@@ -267,15 +277,14 @@ def load_meta(path: Path) -> list[dict]:
         if (
             not isinstance(row, dict)
             or not {"tag", "case", "arm", "run"} <= set(row)
-            or not all(
-                isinstance(row[field], str) and row[field].strip()
-                for field in ("tag", "case", "arm")
-            )
             or type(row["run"]) is not int
         ):
             raise ValueError(f"{path}: malformed metadata row: {row!r}")
         for field in ("tag", "case", "arm"):
-            row[field] = row[field].strip()  # normalise padded values
+            value = row[field]
+            if not isinstance(value, str) or not _strip_invisible(value):
+                raise ValueError(f"{path}: malformed metadata row: {row!r}")
+            row[field] = _strip_invisible(value)  # normalise padded values
     return data
 
 
@@ -340,6 +349,20 @@ def self_test() -> int:
             '[{"tag": " W01-A1 ", "case": "W01", "arm": "A", "run": 1}]', encoding="utf-8"
         )
         assert load_meta(meta_path)[0]["tag"] == "W01-A1"
+        meta_path.write_text(
+            '[{"tag": "\\u200bW01-A1\\u200b", "case": "W01", "arm": "A", "run": 1}]',
+            encoding="utf-8",
+        )
+        assert load_meta(meta_path)[0]["tag"] == "W01-A1"
+        meta_path.write_text(
+            '[{"tag": "\\u200b", "case": "W01", "arm": "A", "run": 1}]', encoding="utf-8"
+        )
+        try:
+            load_meta(meta_path)
+        except ValueError as exc:
+            assert "malformed" in str(exc), exc
+        else:
+            raise AssertionError("zero-width-only tag was accepted")
     print("self-test ok")
     return 0
 
