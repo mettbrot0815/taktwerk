@@ -116,6 +116,10 @@ def build(
     # The key never lives inside the distributable form folder by default:
     # it lands in a sibling "<form>-key" directory next to it.
     key_path = key_out or (out_dir.parent / f"{out_dir.name}-key" / "key.json")
+    resolved_key = key_path.resolve()
+    resolved_out = out_dir.resolve()
+    if resolved_key == resolved_out or resolved_out in resolved_key.parents:
+        raise ValueError("key file must not be inside the form output folder")
     key_path.parent.mkdir(parents=True, exist_ok=True)
     html_path.write_text(html, encoding="utf-8", newline="\n")
     pack_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
