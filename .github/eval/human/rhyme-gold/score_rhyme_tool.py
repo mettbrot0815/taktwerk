@@ -34,15 +34,25 @@ import rhyme_lab  # noqa: E402
 LABELS = ("perfect", "near", "assonance", "stem", "suffix", "not")
 
 
+_INVISIBLE = (
+    "\ufeff\u200b\u200c\u200d\u200e\u200f\u2060\u2061\u2062\u2063\u2064"
+    "\u2066\u2067\u2068\u2069\u206a\u206b\u206c\u206d\u206e\u206f\u061c"
+)
+
+
+def _strip_invisible(value: str) -> str:
+    """Single-pass end scan: whitespace and invisible format chars are
+    interchangeable at both ends, so interleavings count as empty."""
+    start, end = 0, len(value)
+    while start < end and (value[start].isspace() or value[start] in _INVISIBLE):
+        start += 1
+    while end > start and (value[end - 1].isspace() or value[end - 1] in _INVISIBLE):
+        end -= 1
+    return value[start:end]
+
+
 def _has_visible(text: str) -> bool:
-    """True when anything survives stripping whitespace + invisible chars
-    (interleaved sequences like ZWSP-space-ZWSP count as empty)."""
-    cleaned = text
-    while True:
-        new = cleaned.strip().strip("\ufeff\u200b\u200c\u200d\u200e\u200f\u2060")
-        if new == cleaned:
-            return bool(new)
-        cleaned = new
+    return bool(_strip_invisible(text))
 
 
 def read_csv(path: Path, required: tuple[str, ...] = ()) -> list[dict]:
@@ -137,7 +147,7 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             if isinstance(row.get("stratum"), str)
             else ""
         )
-        if stratum == "anchor" and pair_id not in truth:
+        if stratum == "anchor" and not truth.get(pair_id):
             continue  # template row: never scored, junk words and all
         if not isinstance(row.get("pair_a"), str) or not isinstance(row.get("pair_b"), str):
             raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
@@ -302,6 +312,20 @@ def self_test() -> int:
         # Blank anchor/template rows are skipped before word validation.
         anchored = score([{"id": "p9", "pair_a": " ", "pair_b": "", "stratum": "anchor"}], {})
         assert anchored["total"] == 0, anchored
+        # A falsy truth label counts as no label for the template skip.
+        falsy_anchor = score(
+            [{"id": "p9", "pair_a": " ", "pair_b": "", "stratum": "anchor"}], {"p9": ""}
+        )
+        assert falsy_anchor["total"] == 0, falsy_anchor
+        try:
+            score(
+                [{"id": "p9", "pair_a": "\u2061", "pair_b": "Maus", "stratum": "perfect"}],
+                {},
+            )
+        except ValueError as exc:
+            assert "pair_a" in str(exc), exc
+        else:
+            raise AssertionError("a U+2061-only pair_a was scored")
         try:
             score([{"id": "p9", "pair_a": "\u200b", "pair_b": "Maus", "stratum": "perfect"}], {})
         except ValueError as exc:
