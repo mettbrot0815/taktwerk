@@ -49,7 +49,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--samples", default=".", help="directory holding <tag>.md files")
     ap.add_argument("--out", default=None, help="output directory (default: samples)")
-    ap.add_argument("--seed", type=int, default=20261211)
+    ap.add_argument(
+        "--seed",
+        type=int,
+        required=True,
+        help="private seed for the blind assignment; never commit it",
+    )
     args = ap.parse_args()
     root = Path(args.samples)
     out = Path(args.out or args.samples)

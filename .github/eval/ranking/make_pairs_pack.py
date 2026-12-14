@@ -3,7 +3,7 @@
 
 Usage:
   python make_pairs_pack.py --spec pairs.json
-  python make_pairs_pack.py --spec pairs.json --out dist/pairs --seed 13
+  python make_pairs_pack.py --spec pairs.json --out dist/pairs --seed <private>
   python make_pairs_pack.py --self-test
 
 The spec:
@@ -142,7 +142,12 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path)
     parser.add_argument("--out", type=Path, default=Path("dist") / "pairs")
-    parser.add_argument("--seed", type=int, default=13)
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="private seed for the A/B assignment; required unless --self-test",
+    )
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
 
@@ -150,6 +155,8 @@ def main(argv: list[str]) -> int:
         return self_test()
     if not args.spec:
         parser.error("--spec is required")
+    if args.seed is None:
+        parser.error("--seed is required for a real build; do not commit it")
     try:
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
         html_path, pack_path, key_path = build(spec, args.out, args.seed)
