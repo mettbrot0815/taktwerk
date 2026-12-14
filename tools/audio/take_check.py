@@ -315,14 +315,28 @@ def _lexical_abs(path: Path) -> Path:
     return Path(os.path.abspath(candidate))
 
 
+def _parent_dir(path: Path) -> str:
+    """Resolved immediate parent directory of the lexical absolute path.
+
+    The parent is resolved (directory junctions/symlinks followed) but
+    the final file component never is, so POSIX venv bin/python links
+    keep their own venv's bin directory while aliased spellings of the
+    same directory still compare equal.
+    """
+    try:
+        return os.path.normcase(str(_lexical_abs(path).parent.resolve()))
+    except OSError:
+        return os.path.normcase(str(_lexical_abs(path).parent))
+
+
 def _same_interpreter(python: Path) -> bool:
     """True when `python` is the interpreter running this process.
 
-    Plain equality, or: same canonical file *and* same lexical venv
-    directory. Canonicalising both sides first would make the venv-dir
-    comparison vacuous (equal files trivially share parents) and would
-    conflate distinct POSIX venvs, whose bin/python all symlink to the
-    base interpreter. A bare running name (`python.exe` from a PATH
+    Plain equality, or: same canonical file *and* same parent directory.
+    Canonicalising both sides first would make the parent comparison
+    vacuous (equal files trivially share parents) and would conflate
+    distinct POSIX venvs, whose bin/python all symlink to the base
+    interpreter. A bare running name (`python.exe` from a PATH
     launcher) carries no launch-time record, so identity is only claimed
     for the identical bare spelling; everything else falls back to the
     filesystem probe in `_has_demucs`.
@@ -334,7 +348,7 @@ def _same_interpreter(python: Path) -> bool:
         return False
     if _canonical_exe(python) != _canonical_exe(running):
         return False
-    return _lexical_abs(python).parent.parent == _lexical_abs(running).parent.parent
+    return _parent_dir(python) == _parent_dir(running)
 
 
 def _has_demucs(python: Path) -> bool:
@@ -634,6 +648,29 @@ def self_test(lite: bool = False) -> int:
         finally:
             sys.executable = original_exe
             os.environ["PATH"] = original_path
+        # The same venv spelled through a directory junction is the same
+        # interpreter; the parent-directory comparison must follow the
+        # junction without resolving the final file component.
+        import subprocess
+
+        fake_python.parent.mkdir(parents=True, exist_ok=True)
+        fake_python.write_bytes(b"")
+        alias = Path(fake_tmp) / "alias-venv"
+        try:
+            linked = subprocess.run(
+                ["cmd", "/c", "mklink", "/J", str(alias), str(fake_venv)],
+                capture_output=True,
+            )
+            junction_ok = linked.returncode == 0
+        except OSError:
+            junction_ok = False
+        if junction_ok:
+            original_exe = sys.executable
+            try:
+                sys.executable = str(fake_python)
+                assert _same_interpreter(alias / "Scripts" / "python.exe")
+            finally:
+                sys.executable = original_exe
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0
