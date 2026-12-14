@@ -510,7 +510,11 @@ def self_test() -> int:
 
         try:
             score(
-                [_HostileRow({"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"})],
+                [
+                    _HostileRow(
+                        {"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}
+                    )
+                ],
                 {},
             )
         except ValueError as exc:
