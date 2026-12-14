@@ -238,7 +238,7 @@ taktwerk/
 │                            # setup_tools, doctor, check_update, ranking_form,
 │                            # package_beta, validate_skill
 ├── tools/                   # optional G2P and audio
-├── examples/                # render fixtures, teaching drafts, review-status README
+├── examples/                # repository-only fixtures; not shipped in the package
 ├── BETA.md                  # 15-minute tester session and report form
 ├── HANDOVER.md              # maintainer state, decisions, next moves
 ├── QUALITY-TODO.md          # active German rap quality audit roadmap
@@ -262,9 +262,10 @@ or launch date. Interfaces and checks may change.
 - **No facts are invented.** Number claims must trace to a source you gave it.
   `--facts` checks whether detected number tokens occur in that source; it does
   not link a number to a particular claim or verify the source's truth.
-- **No lyrics from existing songs ship.** Examples are original. A reference may
-  quote up to two bars for criticism with source and notice; those quotations
-  are marked in `THIRD-PARTY.md` and excluded from the CC BY grant.
+- **No lyrics from existing songs ship.** Repository example fixtures are
+  original. They are evaluation material, not part of the package. A reference
+  may quote up to two bars for criticism with source and notice; those
+  quotations are marked in `THIRD-PARTY.md` and excluded from the CC BY grant.
 - **No Suno API client.** It writes text; you paste, your agent sends, or Suno
   MCP (beta) creates from the same fields.
 - **No moralising.** Hard language and profanity stay when the character and

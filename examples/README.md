@@ -1,5 +1,9 @@
 # Example inventory and review status
 
+These files are repository fixtures. They are **not shipped in the package**;
+the package carries the method, the references and the checkers. The fixtures
+exist for regression tests and render evidence. They are not teaching models.
+
 These files serve different purposes. Passing CI means that a package can be
 parsed and its structural expectations are met; it does **not** certify native
 German, rhyme quality, rap flow, originality or performance quality.
@@ -8,7 +12,7 @@ German, rhyme quality, rap flow, originality or performance quality.
 |---|---|---|---|
 | `example-de.txt` (`Kaliber`) | Full German narrative-rap package and historical Free-plan render fixture | Package structure, checker mechanics, render-package consistency; the source lyric and `jobs-example.json` are kept in sync | Independent native-rapper review of idiom, rhyme and performance; review whether the final open-drawer image is sufficiently prepared |
 | `example-de-rap-16.txt` (`Zeugenzeile`) | 16-line Free-plan `v6-mini` baseline from 9 Dec 2026; retain for render-adherence regression | 16 written lines and automated lyric checks; two historical takes were recorded in `HANDOVER.md` | It is not a gold-standard lyric. Story logic, phrase naturalness, end-rhyme design and native performance still need a focused rewrite/review |
-| `references/rap-examples.md` | Four original 8-bar teaching drafts: battle, storytelling, trap/melodic and street portrait | Each fenced package has one 8-line verse and an `[End]`; annotations describe intended rhyme choices | No independent native German rap panel has certified the wording, sound or pocket |
+| `.github/eval/fixtures/rap-examples.md` | Four original 8-bar teaching drafts: battle, storytelling, trap/melodic and street portrait (repository-only evaluation material) | Each fenced package has one 8-line verse and an `[End]`; annotations describe intended rhyme choices | No independent native German rap panel has certified the wording, sound or pocket |
 | `example-de-pop.txt` | German pop fixture, not a rap benchmark | Package and song-structure checks; standard spelling | Native singer review and rendered melody/pronunciation |
 | `example-en.txt` | English indie-folk fixture | Package and song-structure checks | Independent English-language songwriting review |
 | `jobs-example.json` | Example render package containing `Kaliber` and an English song | Schema, source freshness and lyric/package consistency | Whether the style metadata and actual takes behave as intended on every account tier |
