@@ -17,8 +17,10 @@ jobs:
         os: [windows-latest, ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Install linters
@@ -74,12 +76,17 @@ jobs:
   optional-tools:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Install optional tools
-        run: pip install "gruut>=2.4" "gruut-lang-de>=2.0" "librosa>=1.0" "soundfile>=0.13" "numpy>=2.0" "faster-whisper>=1.2" "av>=18,<19"
+        run: >-
+          pip install --require-hashes
+          -r tools/locks/gruut.txt -r tools/locks/audio.txt
+          -r tools/locks/transcribe.txt
       - name: Setup wizard self-test
         run: python scripts/setup_tools.py --self-test
       - name: Doctor
@@ -96,3 +103,14 @@ jobs:
         run: python tools/audio/take_check.py --self-test
       - name: Transcription import
         run: python -c "import av, faster_whisper; print(av.__version__, faster_whisper.__version__)"
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -20,6 +20,14 @@ Audio: librosa, soundfile, numpy. Transcription: faster-whisper (CPU int8 is
 fine; the first run downloads a model). PyAV is pinned below 19 because
 faster-whisper 1.2.1 still passes `metadata_errors`, which PyAV 19 removed.
 
+Every install goes through the hashed lockfiles in tools/locks/, generated
+from the exact direct pins in tools/requirements-g2p.txt and
+tools/audio/requirements*.txt with:
+  uv pip compile --python-version 3.12 --universal --generate-hashes \
+      --output-file tools/locks/<group>.txt <direct requirements>
+Bump a direct pin, regenerate that group's lock, and re-run --self-test.
+Confirmation is asked before anything is downloaded.
+
 Stdlib only; Python 3.12+. Exit 0 = ready, 1 = install failed, 2 = bad usage.
 """
 
@@ -33,14 +41,20 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-PACKAGES = {
-    "gruut": ["gruut>=2.4", "gruut-lang-de>=2.0"],
-    "phonemizer": ["phonemizer>=3.3"],
-    "epitran": ["epitran>=1.2"],
-    "audio": ["librosa>=1.0", "soundfile>=0.13", "numpy>=2.0"],
-    # PyAV 19 removed metadata_errors; faster-whisper 1.2.1 still passes it.
-    "transcribe": ["faster-whisper>=1.2", "av>=18,<19"],
+# Direct dependencies are pinned exactly in tools/requirements-g2p.txt and
+# tools/audio/requirements*.txt (the single source). Full transitive closures
+# with hashes live in tools/locks/<group>.txt, generated from those files:
+#   uv pip compile --python-version 3.12 --universal --generate-hashes ...
+# installs always use --require-hashes against these locks.
+LOCKS = {
+    "gruut": "gruut.txt",
+    "phonemizer": "phonemizer.txt",
+    "epitran": "epitran.txt",
+    "audio": "audio.txt",
+    "transcribe": "transcribe.txt",
 }
+# Kept for callers/tests that inspected the old spec table.
+PACKAGES = LOCKS
 ESPEAK_VERSION = "1.52.0"
 ESPEAK_URL = (
     f"https://github.com/espeak-ng/espeak-ng/releases/download/{ESPEAK_VERSION}/espeak-ng.msi"
@@ -86,7 +100,19 @@ def install_espeak_portable(dry_run: bool) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         msi = Path(tmp) / "espeak-ng.msi"
         out = Path(tmp) / "out"
-        urllib.request.urlretrieve(ESPEAK_URL, msi)
+        # Timed, streamed download with a hard size cap: a hung or ballooned
+        # asset fails here instead of hanging the installer forever.
+        request = urllib.request.Request(ESPEAK_URL, headers={"User-Agent": "taktwerk-setup"})
+        downloaded = 0
+        with urllib.request.urlopen(request, timeout=60) as response, msi.open("wb") as handle:
+            while True:
+                chunk = response.read(1024 * 1024)
+                if not chunk:
+                    break
+                downloaded += len(chunk)
+                if downloaded > 30 * 1024 * 1024:
+                    raise RuntimeError("eSpeak MSI download exceeded 30 MiB cap")
+                handle.write(chunk)
         digest = hashlib.sha256(msi.read_bytes()).hexdigest()
         if digest != ESPEAK_SHA256:
             raise RuntimeError(f"eSpeak MSI hash mismatch: {digest}")
@@ -119,23 +145,23 @@ def platform_commands(binary: str) -> list[str]:
     ]
 
 
+def lock_path(group: str) -> Path:
+    return root() / "tools" / "locks" / LOCKS[group]
+
+
 def selected(args) -> list[str]:
+    """Lock file paths for the requested groups, deduplicated."""
     if args.all:
-        g2p = "gruut"
-        audio = True
-        transcribe = True
+        groups = ["gruut", "audio", "transcribe"]
     else:
-        g2p = args.g2p
-        audio = args.audio
-        transcribe = args.transcribe
-    packages = []
-    if g2p and g2p != "none":
-        packages += PACKAGES[g2p]
-    if audio or transcribe:
-        packages += PACKAGES["audio"]
-    if transcribe:
-        packages += PACKAGES["transcribe"]
-    return list(dict.fromkeys(packages))
+        groups = []
+        if args.g2p and args.g2p != "none":
+            groups.append(args.g2p)
+        if args.audio or args.transcribe:
+            groups.append("audio")
+        if args.transcribe:
+            groups.append("transcribe")
+    return list(dict.fromkeys(str(lock_path(group)) for group in groups))
 
 
 def system_checks(g2p: str, audio: bool, transcribe: bool) -> list[tuple[str, bool, list[str]]]:
@@ -156,6 +182,14 @@ def self_test() -> int:
         assert python.name == "python" and "bin" in python.parts
     assert platform_commands("ffmpeg")
     assert PACKAGES["gruut"] and PACKAGES["audio"] and PACKAGES["transcribe"]
+    for group in LOCKS:
+        lock = lock_path(group)
+        assert lock.is_file(), lock
+        assert "--hash=sha256:" in lock.read_text(encoding="utf-8"), lock
+    transcribe_req = (root() / "tools/audio/requirements-transcribe.txt").read_text(
+        encoding="utf-8"
+    )
+    assert "av==18.1.1" in transcribe_req
     assert ESPEAK_VERSION in ESPEAK_URL
     assert len(ESPEAK_SHA256) == 64
     assert portable_espeak().name == "espeak"
@@ -200,12 +234,14 @@ def main(argv: list[str]) -> int:
 
     if args.self_test:
         return self_test()
+    if args.all and args.g2p not in ("none", "gruut"):
+        parser.error("--all installs gruut; pass --g2p without --all for another backend")
     if args.espeak_portable and not args.all and args.g2p == "none":
         args.g2p = "phonemizer"
 
     packages = selected(args)
-    if args.espeak_portable and "phonemizer>=3.3" not in packages:
-        packages += PACKAGES["phonemizer"]
+    if args.espeak_portable and str(lock_path("phonemizer")) not in packages:
+        packages.append(str(lock_path("phonemizer")))
     if not packages and not args.espeak_portable:
         parser.print_help()
         return 2
@@ -214,13 +250,7 @@ def main(argv: list[str]) -> int:
     python = venv_python(venv)
     print("Taktwerk optional tools")
     print(f"  venv: {venv}")
-    print(f"  install: {', '.join(packages) if packages else 'none'}")
-    if args.espeak_portable:
-        try:
-            install_espeak_portable(args.dry_run)
-        except (OSError, subprocess.CalledProcessError, RuntimeError) as exc:
-            print(f"eSpeak portable failed: {exc}", file=sys.stderr)
-            return 1
+    print(f"  install: {', '.join(packages) if packages else 'none'} (hash-verified locks)")
     checks = system_checks(
         args.g2p if not args.all else "gruut",
         args.audio or args.all,
@@ -259,13 +289,22 @@ def main(argv: list[str]) -> int:
             print("  cancelled")
             return 2
 
+    # Download/extract only after consent (dry-run returned above).
+    if args.espeak_portable:
+        try:
+            install_espeak_portable(args.dry_run)
+        except (OSError, subprocess.CalledProcessError, RuntimeError) as exc:
+            print(f"eSpeak portable failed: {exc}", file=sys.stderr)
+            return 1
+
     try:
         if not python.exists():
             run([sys.executable, "-m", "venv", str(venv)])
-        command = [str(python), "-m", "pip", "install"]
+        command = [str(python), "-m", "pip", "install", "--require-hashes"]
         if args.upgrade:
             command.append("--upgrade")
-        command += packages
+        for lock in packages:
+            command += ["-r", lock]
         run(command)
     except subprocess.CalledProcessError as exc:
         print(f"install failed: {exc}", file=sys.stderr)

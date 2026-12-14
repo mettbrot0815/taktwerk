@@ -29,6 +29,13 @@ were eval-tooling only; this release is the shipped-script half):
   outside the distributable form folder, and `ranking_form.py` honours
   `--out`, falls back to a built form only when building fails, and no
   longer claims the beta zip ships a form it does not ship.
+- Supply chain: optional-tool installs now go through per-group hashed
+  lockfiles in `tools/locks/` (generated with `uv pip compile` from the
+  exact direct pins, the single source), used with `--require-hashes` by
+  `setup_tools.py` and CI. Confirmation precedes any download; the eSpeak
+  download is timed and size-capped. GitHub Actions and pre-commit hooks
+  are pinned by commit SHA, checkout does not persist credentials, a
+  gitleaks job runs in CI, and Dependabot covers the pip files.
 
 - Published `v5.23.0`: annotated tag on `5b10b8f`, pre-release GitHub
   Release, zip asset `taktwerk-beta-5.23.0.zip` (194,552 bytes, SHA-256
