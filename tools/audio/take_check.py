@@ -311,6 +311,31 @@ def separate_vocals(path: Path) -> Path:
     return stems[0]
 
 
+def vocal_active_share(path: Path, window_s: float = 0.5, threshold_db: float = -40.0) -> float:
+    """Share of fixed windows whose RMS is within threshold_db of the peak.
+
+    Computed on a separated vocals stem: a rough "how much of the take has
+    audible voice" measure. Silence or near-silence returns 0.0. This is a
+    level heuristic, not vocal-activity detection.
+    """
+    import librosa
+    import numpy as np
+
+    samples, sr = librosa.load(str(path), sr=22050, mono=True)
+    window = max(1, int(sr * window_s))
+    if len(samples) == 0:
+        return 0.0
+    frames = [
+        float(np.sqrt(np.mean(samples[i : i + window] ** 2)))
+        for i in range(0, len(samples), window)
+    ]
+    peak = max(frames) if frames else 0.0
+    if peak <= 0:
+        return 0.0
+    active = sum(1 for rms in frames if 20 * math.log10(rms / peak) > threshold_db) if peak else 0
+    return round(active / len(frames), 3) if frames else 0.0
+
+
 def transcribe_words(path: Path, model: str, language: str) -> list[dict]:
     """Word-timestamped transcript via faster-whisper (openai-whisper fallback)."""
     try:
@@ -379,6 +404,8 @@ def report(
         )
     if data.get("separated_vocals"):
         print(f"  separated vocals: {data['separated_vocals']}")
+    if data.get("vocal_active_share") is not None:
+        print(f"  vocal-active share: {data['vocal_active_share']:.0%} of 0.5 s windows")
     for warning in data["warnings"]:
         print(f"  warn  {warning}")
     if transcript is not None:
@@ -475,6 +502,17 @@ def self_test() -> int:
         assert abs(data["tempo"] - 90) <= 8 or abs(data["tempo"] - 180) <= 8, data["tempo"]
         assert data["beats"] >= 8, data
         assert data["first_beat"] is not None
+        tone = Path(tmp) / "tone.wav"
+        silence = Path(tmp) / "silence.wav"
+        for target, amplitude in ((tone, 16000), (silence, 0)):
+            with wave.open(str(target), "wb") as handle:
+                handle.setnchannels(1)
+                handle.setsampwidth(2)
+                handle.setframerate(22050)
+                frames = b"".join(struct.pack("<h", amplitude) for _ in range(22050 * 2))
+                handle.writeframes(frames)
+        assert vocal_active_share(tone) == 1.0
+        assert vocal_active_share(silence) == 0.0
     print("self-test ok")
     return 0
 
@@ -558,6 +596,7 @@ def main(argv: list[str]) -> int:
         try:
             heard_path = separate_vocals(path)
             data["separated_vocals"] = str(heard_path)
+            data["vocal_active_share"] = vocal_active_share(heard_path)
         except RuntimeError as exc:
             print(f"separation failed: {exc}", file=sys.stderr)
             return 1

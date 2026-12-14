@@ -426,7 +426,9 @@ scoring; the tool/report fix itself does not.
       the base model, separated alignment scored 75% confident tokens
       (467/622, 38 uncertain) versus 83% ungated on the full mix - separation
       artifacts hurt the smaller ASR model here, so separation is an option
-      to try per take, not a default improvement.
+      to try per take, not a default improvement. Vocal-active share added
+      (0.5 s RMS windows over the separated stem, -40 dB relative threshold;
+      Noir take 1 stem: 87.6%).
 - [x] Decide the interface on top of the existing script, e.g.
       `take_check.py take.mp3 --lyric song.txt --separate --align [--json]`.
       One file, one report, no config. Done 2026-12-14 as written there.
