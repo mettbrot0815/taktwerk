@@ -80,7 +80,9 @@ def metadata_version(text: str) -> str | None:
                 end = value.find(value[0], 1)
                 token = value[1:end] if end > 0 else value[1:]
             else:
-                token = value.split()[0].split("#", 1)[0]
+                # A plain scalar keeps its # (YAML comments need a space
+                # before #): `1.2.3#x` is an invalid version token, not 1.2.3.
+                token = value.split()[0]
             return token.strip("\"'") or None
     return None
 
@@ -201,6 +203,7 @@ def self_test() -> int:
     assert parse_version('---\nmetadata:\n  nested:\n    version: "9.9.9"\n---\n') is None
     assert parse_version('---\nmetadata:\n    # comment\n  version: "1.2.3"\n---\n') == (1, 2, 3)
     assert parse_version("---\nmetadata:\n  version: # pinned\n---\n") is None
+    assert parse_version("---\nmetadata:\n  version: 1.2.3#x\n---\n") is None
     assert check((5, 12, 0), lambda: '---\nmetadata:\n  version: "5.12.0"\n---\n')["status"] == (
         "current"
     )

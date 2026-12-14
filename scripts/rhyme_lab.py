@@ -299,8 +299,8 @@ def echo_hits(
     Pairwise work is capped per group (stems precomputed once per word);
     a caller whose examined < total must say the scan was truncated.
     """
-    if limit < 0:
-        raise ValueError("echo pair limit must be >= 0")
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 0:
+        raise ValueError("echo pair limit must be a non-negative integer")
     prepared = [_prepare_echo(word) for word in words]
     total = len(words) * (len(words) - 1) // 2
     hits: list[tuple[str, str, str]] = []
@@ -587,6 +587,12 @@ def self_test() -> int:
         assert "limit" in str(exc), exc
     else:
         raise AssertionError("negative echo limit was accepted")
+    try:
+        echo_hits(["Haus", "Maus"], limit="5")  # type: ignore[arg-type]
+    except ValueError as exc:
+        assert "limit" in str(exc), exc
+    else:
+        raise AssertionError("string echo limit was accepted")
     print("self-test ok")
     return 0
 
