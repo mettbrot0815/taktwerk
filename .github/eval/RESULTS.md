@@ -9,6 +9,31 @@ One conversation per case, archived.
 > describes what that version did at the time; it is not a current requirement
 > that every finished lyric be checked. Current expectations live in `README.md`.
 
+## 2026-12-14 - Blind A/B German rap (final: no superiority claim)
+
+A hand-compiled sheet was decoded first and gave **12/15**. It was wrong. An
+earlier T01 file gave **8/15**, but the renamed correct T01 gives **7/15**; T01
+1/5, T02 3/5, T03 3/5; per brief 1/3, 3/3, 0/3, 2/3, 1/3. **12/15 and 8/15 are
+withdrawn.** The compiled sheet overcounted five skill preferences; its comments
+are the facilitator's summary, not listener text.
+
+By the pre-registered threshold, 7/15 is in the **0-8 stop-claim band**. The
+skill did not beat the baseline in this test. That is a no-superiority result,
+not proof the skill cannot help: a test this small can miss a moderate effect.
+
+- Raw T01/T02/T03 and the key are in `.github/eval/blind-test-2026-12/`; key
+  hash verified. The raw messages are in the final report.
+- W03 is 0/3; W01 and W05 are 1/3; W02 is 3/3; W04 is 2/3. Do not tune on the
+  one-listener differences.
+- Owner's ear: hooks weakest, flow/technique strong; not listener evidence.
+- Three skill-arm runs did not read `rap.md` (`W02-A2`, `W02-A3`, `W05-A2`).
+- No sales-copy quality claim.
+- Next round: each listener submits directly into their own form or file; a
+  script decodes. No hand-copying.
+
+Final record:
+[`BLIND-TEST-RESULT-2026-12.md`](BLIND-TEST-RESULT-2026-12.md)
+
 ## 2026-12-10 - OpenCode, DeepSeek V4.1 Flash (opencode-go)
 
 T12 full Deutschrap song (16er, Hook, 16er, Hook, Ende, boom-bap 90 BPM) on

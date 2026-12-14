@@ -53,7 +53,7 @@ Give the reviewer these files, unchanged, without the generation history:
 | `examples/example-de.txt` | Full song `Kaliber` | Idiom, hook, final image |
 | `examples/example-de-rap-16.txt` | 16-bar `Zeugenzeile` render fixture | Idiom and end-rhyme design, not render behaviour |
 
-Do not give the reviewer `references/rap-examples-audit.md` or
+Do not give the reviewer `.github/eval/fixtures/rap-examples-audit.md` or
 `rap-fixture-audit.md` first. Those files contain the maintainer's own diagnosis
 and would anchor the answer. Compare afterwards.
 
