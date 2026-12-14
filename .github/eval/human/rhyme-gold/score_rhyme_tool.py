@@ -148,9 +148,16 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             else ""
         )
         label = truth.get(pair_id)
-        present_blank = pair_id in truth and (
-            not label or (isinstance(label, str) and not _strip_invisible(label))
-        )
+        if isinstance(label, str):
+            label_blank = not _strip_invisible(label)
+        elif label is None:
+            label_blank = True
+        else:
+            try:
+                label_blank = not label
+            except Exception as exc:
+                raise ValueError(f"pair {pair_id!r}: unknown expected category {label!r}") from exc
+        present_blank = pair_id in truth and label_blank
         words_blank = not (
             isinstance(row.get("pair_a"), str)
             and isinstance(row.get("pair_b"), str)
@@ -159,6 +166,9 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         )
         if stratum == "anchor" and (pair_id not in truth or (present_blank and words_blank)):
             continue  # template row: never scored, junk words and all
+        if pair_id in truth and not present_blank and label not in LABELS:
+            # Name the invalid label itself, ahead of word validation.
+            raise ValueError(f"pair {pair_id!r}: unknown expected category {label!r}")
         if not isinstance(row.get("pair_a"), str) or not isinstance(row.get("pair_b"), str):
             raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
         pair_a = _strip_invisible(row["pair_a"])
@@ -344,6 +354,30 @@ def self_test() -> int:
                 assert "unknown expected" in str(exc), exc
             else:
                 raise AssertionError("present-blank anchor label was silently dropped")
+        # A truthy invalid label is named before word validation fires.
+        try:
+            score(
+                [{"id": "p9", "pair_a": " ", "pair_b": "", "stratum": "anchor"}],
+                {"p9": True},
+            )
+        except ValueError as exc:
+            assert "unknown expected category True" in str(exc), exc
+        else:
+            raise AssertionError("truthy invalid anchor label was not named")
+
+        class _BadBool:
+            def __bool__(self) -> bool:
+                raise RuntimeError("boom")
+
+        try:
+            score(
+                [{"id": "p9", "pair_a": " ", "pair_b": "", "stratum": "anchor"}],
+                {"p9": _BadBool()},
+            )
+        except ValueError as exc:
+            assert "unknown expected category" in str(exc), exc
+        else:
+            raise AssertionError("bool-raising label leaked a RuntimeError")
         # Trailing invisible chars on a word do not change its prediction.
         trailing = score(
             [{"id": "p9", "pair_a": "Haus\u2061", "pair_b": "Maus", "stratum": "perfect"}],

@@ -74,18 +74,40 @@ def _add(rows: dict[str, dict], row: dict, source: Path) -> None:
         raise ValueError(
             f"{source}: metadata row for tag {tag!r} is not JSON-serializable ({exc})"
         ) from exc
+
+    def _no_duplicate_keys(pairs: list) -> dict:
+        obj: dict = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"duplicate JSON key {key!r}")
+            obj[key] = value
+        return obj
+
+    try:
+        # Encoders can collide distinct keys (1 and "1") into duplicate
+        # JSON keys; reloading would silently drop the first value.
+        json.loads(dumped, object_pairs_hook=_no_duplicate_keys)
+    except ValueError as exc:
+        raise ValueError(
+            f"{source}: metadata row for tag {tag!r} has duplicate JSON keys ({exc})"
+        ) from exc
     if tag in rows:
 
         def _canonical(text: str) -> str:
-            return json.dumps(json.loads(text), sort_keys=True, ensure_ascii=False)
+            return json.dumps(
+                json.loads(text, object_pairs_hook=_no_duplicate_keys),
+                sort_keys=True,
+                ensure_ascii=False,
+            )
 
         try:
             stored_dumped = json.dumps(rows[tag], ensure_ascii=False)
+            canonical_stored = _canonical(stored_dumped)
         except (TypeError, ValueError, RecursionError) as exc:
             raise ValueError(
                 f"{source}: stored row for tag {tag!r} is not JSON-serializable ({exc})"
             ) from exc
-        if _canonical(stored_dumped) != _canonical(dumped):
+        if canonical_stored != _canonical(dumped):
             raise ValueError(f"duplicate tag {tag!r} with differing rows ({source})")
     rows[tag] = row
 
@@ -238,6 +260,13 @@ def self_test() -> int:
             assert "stored row" in str(exc), exc
         else:
             raise AssertionError("mutated stored row was accepted")
+        # Keys that stringify collidingly (1 and "1") must not slip through.
+        try:
+            _add({}, {"tag": "T", 1: "a", "1": "b"}, root / "junk.json")
+        except ValueError as exc:
+            assert "duplicate JSON keys" in str(exc), exc
+        else:
+            raise AssertionError("colliding JSON keys were accepted")
     print("self-test ok")
     return 0
 
