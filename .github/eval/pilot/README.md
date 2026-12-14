@@ -1,7 +1,12 @@
-# W01/W02 matched pilot
+# W01-W05 matched pilot
 
 Maintainer tooling for the smallest honest version of the German-rap benchmark:
-two registered cases, two arms, three generations each, blind page scoring.
+five registered cases, two arms, three generations each, blind page scoring.
+
+The five cases and the 15-judgment listener design are fixed in
+`../BLIND-TEST-PREREG-2026-12.md`. `make_blind.py` builds model-judge packs for
+W01-W05; the native-listener A/B packs use the separate set-of-three design
+described in the pre-registration.
 
 This folder is **not** part of the skill. It is not packaged, it is not imported
 by anything under `scripts/`, and a failed run here never affects the release
@@ -28,9 +33,15 @@ python .github/eval/pilot/make_blind.py --samples out/pilot
 ```
 
 `run_pilot.py` writes `<tag>.md` (the answer), `<tag>.jsonl` (the event stream),
-`<tag>.prompt.txt` (the exact prompt sent) and `run-meta.json` (exit code, tool
-list, read paths, session id, attempts). `make_blind.py` writes `key.json` and
-four blind packs: forward and reverse order for each case.
+`<tag>.prompt.txt` (the exact prompt sent) and `run-meta.json` (model, skill
+commit, exit code, tool list, read paths, session id, attempts). A run is accepted
+at exit 0 with at least `--min-chars` characters (default 40), so a short W04 hook
+is not rejected. `make_blind.py` writes `key.json` and two blind packs per case:
+forward and reverse order.
+
+`--briefs <file.json>` replaces the built-in W01-W05 cases with a JSON object of
+`{"case id": "brief"}`, in iteration order. Round 2 uses this with
+`r2/briefs.json`; the built-in cases stay the round-1 set.
 
 The free endpoint can hang for minutes on a single call, and the runner is
 sequential. For a batch, run each tag as its own process with its own output

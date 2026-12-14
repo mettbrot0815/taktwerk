@@ -111,15 +111,9 @@ publish them as a table, so the UI wins **(reported)**:
 ## 4. Style prompt
 
 The six-slot formula — language and voice, genre and tempo, instruments, vocal
-character, production, mood — lives in `genres.md` §1. Suno-specific rules:
-
-- **One lead genre.** Two is a blend; three is mush. Name the hybrid
-  (`folk-electronica`) instead of listing parents.
-- **Concrete production beats evaluative adjectives.** `dry close-mic drums`
-  steers; `amazing production` does not.
-- **Artist names are allowed.** One or two names pin a sound fast. Pair each with
-  the trait you actually want (`Fugazi-style dry guitars, 1990s Dischord mix`) so
-  the name has something concrete to steer. Do not stack a list of five.
+character, production, mood — lives in `genres.md` §1, including its rules for
+one lead genre, concrete production language, artist touchstones, and keeping
+the prompt tight (120-300 characters, 6-12 descriptors). Suno-specific rules:
 - **No negations in Style.** "No reverb" is unreliable and sometimes produces
   the opposite. Use Exclude.
 - **No section directions in Style.** A whispered bridge belongs in the bridge
@@ -129,10 +123,6 @@ character, production, mood — lives in `genres.md` §1. Suno-specific rules:
   language explicitly.
 - **BPM is guidance, not a lock.** `168 BPM` is clearer than `fast`, but do not
   expect sample-accurate tempo.
-- **Keep it tight.** In a public catalog of 21k Suno tracks, the median style
-  prompt was 9 descriptors / ~185 characters; high-traction tracks were shorter
-  than low-traction ones. 120–300 characters and 6–12 descriptors is the working
-  range. Fill to 400 only when each descriptor constrains something.
 - **Model adjustments:** v6 takes a detailed prompt; v6-wild works better with a
   shorter, clearer core; v6-mini needs the simplest version.
 

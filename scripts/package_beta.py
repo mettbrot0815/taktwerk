@@ -56,6 +56,12 @@ FILES = (
     ("tools/audio/take_check.py", "tools/audio/take_check.py"),
     ("tools/audio/requirements.txt", "tools/audio/requirements.txt"),
     ("tools/audio/requirements-transcribe.txt", "tools/audio/requirements-transcribe.txt"),
+    ("tools/requirements-g2p.txt", "tools/requirements-g2p.txt"),
+    ("tools/locks/gruut.txt", "tools/locks/gruut.txt"),
+    ("tools/locks/phonemizer.txt", "tools/locks/phonemizer.txt"),
+    ("tools/locks/epitran.txt", "tools/locks/epitran.txt"),
+    ("tools/locks/audio.txt", "tools/locks/audio.txt"),
+    ("tools/locks/transcribe.txt", "tools/locks/transcribe.txt"),
 )
 SCRIPT_FILES = (
     "check_song.py",
@@ -122,6 +128,8 @@ def self_test() -> int:
             assert "taktwerk/INSTALL.txt" in names
             assert "taktwerk/scripts/check_song.py" in names
             assert "taktwerk/scripts/check_update.py" in names
+            assert "taktwerk/tools/locks/gruut.txt" in names
+            assert "taktwerk/tools/requirements-g2p.txt" in names
             assert "taktwerk/scripts/validate_skill.py" in names
             assert not any(name.startswith("taktwerk/examples/") for name in names)
             assert "taktwerk/ranking.html" not in names
