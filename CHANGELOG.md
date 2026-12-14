@@ -106,6 +106,11 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   `isinstance(str)` but are not str storage, and made `str.__str__`
   raise `TypeError`) fail with the named validation errors for the id,
   stratum, pair words, and label alike instead of leaking.
+- Eighteenth sweep: `_plain_str` guards its own `isinstance` (a raising
+  `__class__` property must not leak past the guard that exists to catch
+  it), the label path captures str-ness exactly once, and a label that
+  claims `str` without str storage now fails closed by name instead of
+  silently downgrading to the author's stratum.
 - Thirteenth sweep: the renamed running-side venv claim now only
   discriminates when the candidate grandparent is meaningful (lexical
   Scripts/bin or itself marked), so a Scripts-level alias of the same
