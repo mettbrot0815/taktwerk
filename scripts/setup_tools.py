@@ -94,7 +94,7 @@ def espeak_available() -> bool:
     return shutil.which("espeak-ng") is not None or espeak_portable_present()
 
 
-def install_espeak_portable(dry_run: bool) -> None:
+def install_espeak_portable() -> None:
     if sys.platform != "win32":
         print("  portable eSpeak is Windows-only; use the system package manager")
         return
@@ -104,8 +104,6 @@ def install_espeak_portable(dry_run: bool) -> None:
         return
     print(f"  download: {ESPEAK_URL}")
     print(f"  extract: msiexec /a espeak-ng.msi /qn TARGETDIR=<temp>/out -> {target}")
-    if dry_run:
-        return
     target.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         msi = Path(tmp) / "espeak-ng.msi"
@@ -348,7 +346,7 @@ def main(argv: list[str]) -> int:
     # Download/extract only after consent (dry-run returned above).
     if args.espeak_portable:
         try:
-            install_espeak_portable(args.dry_run)
+            install_espeak_portable()
         except (OSError, subprocess.CalledProcessError, RuntimeError) as exc:
             print(f"eSpeak portable failed: {exc}", file=sys.stderr)
             return 1
