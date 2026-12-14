@@ -34,8 +34,7 @@ downgrade DEEP to QUICK.
   draft, hook candidates, rhyme/checker pass, second look, deliver
   title/style/exclude/lyrics + one render note.
 - **QUICK** — only on request: one draft, one self-check, deliver. No
-  subagents, repeated checker runs, IPA tables or extra rounds unless
-  asked. Name any real limitation and offer DEEP.
+  subagents or repeated checker runs unless asked.
 
 ## Before you write
 
@@ -43,16 +42,17 @@ downgrade DEEP to QUICK.
 questions — only unanswered ones, one line each, default by silence:
 
 2. **Thema + Wer singt zu wem?** No idea? `craft.md` §1 move.
-3. **Stimmung + Rap-Subgenre/Tempo?** Offer 2–3 German rap options only
-   (Boom-Bap, Trap, Storytelling, Battle, G-Funk, Horrorcore, Melodic Rap)
-   — never pop/other genres unless the user asks for them.
+3. **Wie hart trifft's? + Subgenre?** Meter 1 leise · 2 ruhig · 3 mittel ·
+   4 hart · 5 volle Härte, plus ein Gefühlswort (düster/traurig/wütend/
+   entspannt/euphorisch/egal) und Subgenre (Boom-Bap, Trap, Storytelling,
+   Battle, G-Funk, Horrorcore, Melodic Rap) — nie Pop, außer der User will
+   es. Die Zahl geht nie in den Style; Übersetzung nach Tabelle in
+   `references/suno.md`.
 4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?**
 5. **Alles andere (optional)?** Or "egal".
 
-Ask as plain chat lines the user can type into — never as closed choices
-without a free-text path ("oder tippe dein eigenes Thema"). Then work
-autonomously: settle the seven craft answers yourself, write, check,
-deliver. Never interrogate.
+Ask as typed lines, never closed choices without a free-text path. Then
+work autonomously, deliver. Never interrogate.
 
 **No material at all?** If the request is "I have no idea" or asks you to invent
 the subject, run one of the three moves in `references/craft.md` §1 first — five
