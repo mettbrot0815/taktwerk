@@ -54,6 +54,15 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   so caller rows are never mutated or aliased; invisible stripping is a
   single-pass end scan everywhere and covers U+2061-U+206F/U+061C; a falsy
   truth label counts as no label for anchor template rows.
+- Ninth sweep: interpreter identity compares grandparent (venv root) only
+  for Scripts/bin layouts, so install-root executables match their
+  directory aliases again while distinct venvs sharing one Scripts dir
+  stay apart; `merge_meta.py` rejects rows whose keys collide after JSON
+  stringification (duplicate JSON keys) instead of silently dropping a
+  value on reload; anchor truth labels are classified type-first, so
+  falsy/invisible-only labels count as blank for template rows while
+  truthy invalid labels (and labels whose truthiness raises) are named
+  in the error before word validation.
 - Seventh sweep: `take_check.py` interpreter identity compares resolved
   parent directories (junction-aliased spellings of one venv now match,
   distinct shallow install dirs no longer collapse); anchor template
