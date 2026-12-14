@@ -89,8 +89,8 @@
   </div>
 </header>
 <main>
-  <section class="card" id="setup-card">
-    <h2>Vorbereitung (Sitzungsleitung, einmalig)</h2>
+  <details class="card" id="setup-card" open>
+    <summary style="font-size:24px;font-weight:700;cursor:pointer">Vorbereitung (Sitzungsleitung, einmalig)</summary>
     <p>Lade die beiden Datensätze, die alle brauchen. Danach erscheinen die
     Schritte von selbst.</p>
     <p id="submit-note" class="muted"></p>
@@ -106,12 +106,14 @@
         <p id="setup-pack-status" class="muted">Noch nicht geladen.</p>
       </div>
     </div>
-  </section>
+  </details>
 
   <section class="card">
     <h2>1 · Wer bist du?</h2>
     <p class="muted">Tippe auf deinen Namen. Du siehst nur deine Schritte, in der
-    richtigen Reihenfolge.</p>
+    richtigen Reihenfolge. Bitte nacheinander an diesem Gerät arbeiten — die
+    Sitzungsleitung löscht die Antworten zwischen den Personen (Knopf ganz
+    unten) oder ihr nutzt getrennte Browser.</p>
     <div class="row" id="person-row"></div>
   </section>
 
@@ -152,6 +154,7 @@ const LABEL_INFO = {
   not:       ["Kein Reim", "Kein brauchbares Echo. Baum / Bein"],
 };
 const PERSONS = ["P1", "P2", "P3", "P4"];
+const EXPECTED_LISTENER = { P1: "T04", P2: "T05", P3: "T06" };
 const STAGES_FOR = {
   P1: ["round2", "rhyme", "ranking"],
   P2: ["round2", "rhyme", "ranking"],
@@ -169,8 +172,13 @@ const STAGE_TITLES = {
 function parseCsv(text) {
   const rows = [];
   let row = [], field = "", inQuotes = false;
-  const src = text.replace(/^﻿/, "");
-  for (let i = 0; i <= src.length; i++) {
+  const src = String(text).replace(/^﻿/, "");
+  const endRow = () => {
+    row.push(field); field = "";
+    if (row.length > 1 || row[0] !== "") rows.push(row);
+    row = [];
+  };
+  for (let i = 0; i < src.length; i++) {
     const ch = src[i];
     if (inQuotes) {
       if (ch === '"') {
@@ -181,14 +189,15 @@ function parseCsv(text) {
       inQuotes = true;
     } else if (ch === ",") {
       row.push(field); field = "";
-    } else if (ch === "\n" || i === src.length) {
-      row.push(field); field = "";
-      if (row.length > 1 || row[0] !== "") rows.push(row);
-      row = [];
-    } else if (ch !== "\r") {
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && src[i + 1] === "\n") i++;
+      endRow();
+    } else {
       field += ch;
     }
   }
+  // EOF: flush a pending row even if a quote was never closed.
+  if (field !== "" || row.length > 0) endRow();
   if (!rows.length) return [];
   const head = rows[0];
   return rows.slice(1).map(r => {
@@ -198,8 +207,37 @@ function parseCsv(text) {
   });
 }
 
+function csvHeaderError(text, required) {
+  const rows = parseCsv(text);
+  if (!rows.length) return "Die Datei ist leer oder hat keine Kopfzeile.";
+  const head = Object.keys(rows[0]);
+  const missing = required.filter(h => !head.includes(h));
+  if (missing.length) {
+    return `In der Kopfzeile fehlen: ${missing.join(", ")}. Bitte die richtige Datei wählen (Komma-getrennt, nicht Semikolon).`;
+  }
+  return null;
+}
+
+function sanitizePairsText(text) {
+  const err = csvHeaderError(text, ["id", "pair_a", "pair_b"]);
+  if (err) return { error: err };
+  const rows = parseCsv(text);
+  const clean = rows.map(p => ({
+    id: (p.id || "").trim(), pair_a: p.pair_a || "", pair_b: p.pair_b || "",
+    context: p.context || "",
+  })).filter(p => p.id);
+  const lines = ["id,pair_a,pair_b,context"];
+  for (const p of clean) {
+    lines.push([p.id, p.pair_a, p.pair_b, p.context].map(csvEscape).join(","));
+  }
+  return { text: lines.join("\n") + "\n", count: clean.length };
+}
+
 function csvEscape(v) {
-  const s = String(v === undefined || v === null ? "" : v);
+  let s = String(v === undefined || v === null ? "" : v);
+  // Spreadsheet formula cells (comment text starting with = + - @) get a
+  // leading apostrophe, mirroring the scorers' _csv_safe.
+  if (/^[=+\-@]/.test(s.trimStart())) s = "'" + s;
   return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 
@@ -236,6 +274,22 @@ function parsePack(text) {
     });
   }
   if (!briefs.length) return { error: "Keine Aufgaben (B01–B05) in der Datei gefunden. Wurde die richtige Datei gewählt?" };
+  const ids = briefs.map(b => b.id);
+  const expected = ["B01", "B02", "B03", "B04", "B05"];
+  const problems = [];
+  for (const id of expected) {
+    if (!ids.includes(id)) problems.push(`${id} fehlt`);
+  }
+  for (const id of new Set(ids)) {
+    if (ids.filter(x => x === id).length > 1) problems.push(`${id} ist doppelt`);
+  }
+  for (const b of briefs) {
+    if (b.setA.length !== 3) problems.push(`Set A bei ${b.id} hat ${b.setA.length} statt 3 Texte`);
+    if (b.setB.length !== 3) problems.push(`Set B bei ${b.id} hat ${b.setB.length} statt 3 Texte`);
+  }
+  if (problems.length) {
+    return { error: `Die Datei scheint unvollständig oder beschädigt zu sein: ${problems.join("; ")}. Bitte die richtige, vollständige Paket-Datei wählen.` };
+  }
   return { listener: lm ? lm[1] : "?", briefs };
 }
 
@@ -245,15 +299,17 @@ function buildCompletedPack(original, answers) {
   const head = original.slice(0, idx);
   let tail = original.slice(idx);
   for (const [id, a] of Object.entries(answers)) {
+    // Replacer functions: $-sequences in free text ($$, $&, $', $`) must
+    // be inserted literally, not interpreted by String.replace.
     if (a.choice) {
-      tail = tail.replace(new RegExp(`^${id}:\\s*.*$`, "m"), `${id}: ${a.choice}`);
+      tail = tail.replace(new RegExp(`^${id}:\\s*.*$`, "m"), () => `${id}: ${a.choice}`);
     }
     if (a.conf) {
-      tail = tail.replace(new RegExp(`^${id} conf:\\s*.*$`, "m"), `${id} conf: ${a.conf}`);
+      tail = tail.replace(new RegExp(`^${id} conf:\\s*.*$`, "m"), () => `${id} conf: ${a.conf}`);
     }
     if (a.reason && a.reason.trim()) {
       const oneLine = a.reason.trim().replace(/\s*\n\s*/g, " ");
-      tail = tail.replace(new RegExp(`^${id} reason:.*$`, "m"), `${id} reason: ${oneLine}`);
+      tail = tail.replace(new RegExp(`^${id} reason:.*$`, "m"), () => `${id} reason: ${oneLine}`);
     }
   }
   return head + tail;
@@ -273,16 +329,24 @@ function buildLabelsCsv(pairs, answers) {
 }
 
 function parseLabelsCsv(text) {
+  return parseLabelsCsvFull(text).labels;
+}
+
+function parseLabelsCsvFull(text) {
+  const headerErr = csvHeaderError(text, ["id", "label"]);
   const rows = parseCsv(text);
   const out = {};
+  const invalid = [];
   for (const r of rows) {
     const id = (r.id || "").trim();
     const label = (r.label || "").trim().toLowerCase();
-    if (id && label) out[id] = { label, confidence: (r.confidence || "").trim(),
-                                  line_end_ok: (r.line_end_ok || "").trim(),
-                                  comment: (r.comment || "").trim() };
+    if (!id || !label) continue;
+    if (!LABELS.includes(label)) { invalid.push({ id, label }); continue; }
+    out[id] = { label, confidence: (r.confidence || "").trim(),
+                line_end_ok: (r.line_end_ok || "").trim(),
+                comment: (r.comment || "").trim() };
   }
-  return out;
+  return { labels: out, invalid, headerError: headerErr };
 }
 
 function splitDisagreements(pairs, labelsA, labelsB) {
@@ -327,7 +391,7 @@ let S = {
 };
 function blankPerson() {
   return {
-    round2: { packText: "", fileName: "", listener: "", conditions: {}, answers: {}, done: false },
+    round2: { packText: "", fileName: "", listener: "", conditions: {}, listenerConfirmed: false, answers: {}, done: false },
     rhyme: { answers: {}, done: false },
     adjudication: { decisions: {}, done: false },
     b1: { name: "", date: "", mode: "", passages: {}, findings: {}, overall: "", done: false },
@@ -336,24 +400,64 @@ function blankPerson() {
 }
 for (const p of PERSONS) S.persons[p] = blankPerson();
 
+let saveWarned = false;
 function save() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { /* volles Lager: Export bleibt möglich */ }
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(S));
+  } catch (e) {
+    if (!saveWarned && typeof document !== "undefined") {
+      saveWarned = true;
+      setGlobalStatus("Speichern im Browser nicht möglich — bitte jede Aufgabe herunterladen und die Datei gut aufbewahren.", false);
+    }
+  }
+}
+function coerceTo(template, value) {
+  if (template === null) {
+    return (typeof value === "string" || value === null) ? value : null;
+  }
+  if (Array.isArray(template)) {
+    return Array.isArray(value) ? value : JSON.parse(JSON.stringify(template));
+  }
+  if (typeof template === "object") {
+    const fresh = () => JSON.parse(JSON.stringify(template));
+    if (!value || typeof value !== "object" || Array.isArray(value)) return fresh();
+    const keys = Object.keys(template);
+    if (keys.length === 0) return value; // freies Wörterbuch (Antworten)
+    const out = fresh();
+    for (const k of keys) {
+      if (k in value) out[k] = coerceTo(template[k], value[k]);
+    }
+    return out;
+  }
+  return typeof value === typeof template ? value : template;
+}
+function defaultState() {
+  const persons = {};
+  for (const p of PERSONS) persons[p] = blankPerson();
+  return { setup: { pairsText: "", packText: "" }, labelsFiles: { A: "", B: "" }, person: "P1", persons };
 }
 function load() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return;
     const parsed = JSON.parse(raw);
-    if (parsed && parsed.persons) S = Object.assign(S, parsed);
+    S = coerceTo(defaultState(), parsed);
+    if (!PERSONS.includes(S.person)) S.person = "P1";
     for (const p of PERSONS) {
-      if (!S.persons[p]) S.persons[p] = blankPerson();
-      else S.persons[p] = Object.assign(blankPerson(), S.persons[p]);
+      if (!S.persons[p] || typeof S.persons[p] !== "object") S.persons[p] = blankPerson();
     }
-  } catch (e) { /* kaputter Stand: frisch beginnen */ }
+  } catch (e) {
+    S = defaultState();
+  }
 }
 
 function pairsData() {
-  return S.setup.pairsText ? parseCsv(S.setup.pairsText) : [];
+  if (!S.setup.pairsText) return [];
+  // Only the four safe columns ever reach the UI or storage consumers:
+  // stratum/source (the sampling answer key) are dropped here as well.
+  return parseCsv(S.setup.pairsText).map(p => ({
+    id: p.id || "", pair_a: p.pair_a || "", pair_b: p.pair_b || "", context: p.context || "",
+  }));
 }
 function packData() {
   if (!S.setup.packText) return null;
@@ -382,18 +486,25 @@ function download(filename, text, type) {
   const a = document.createElement("a");
   a.href = url; a.download = filename;
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 function submitInBackground(stage, payload) {
+  if (!FORM_ENDPOINT) return Promise.resolve(true);
+  return fetch(FORM_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ stage, exportedAt: new Date().toISOString(), ...payload }),
+    keepalive: true,
+  }).then(r => r.ok).catch(() => false);
+}
+function reportSubmit(ok, failText) {
   if (!FORM_ENDPOINT) return;
-  try {
-    fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ stage, exportedAt: new Date().toISOString(), ...payload }),
-      keepalive: true,
-    }).catch(() => { /* Download bleibt der verlässliche Weg */ });
-  } catch (e) { /* Download bleibt der verlässliche Weg */ }
+  if (ok) setGlobalStatus("Zusätzlich an die Sitzungsleitung geschickt. Die heruntergeladene Datei ist deine Kopie.", true);
+  else setGlobalStatus(failText || "Datei heruntergeladen. Das automatische Senden hat nicht geklappt — bitte schicke die Datei selbst an die Sitzungsleitung.", false);
+}
+function setGlobalStatus(msg, ok) {
+  const node = document.getElementById("global-status");
+  if (node) { node.textContent = msg; node.className = "status " + (ok ? "ok" : "err"); }
 }
 function setStatus(node, msg, ok) {
   if (!node) return;
@@ -403,7 +514,7 @@ function setStatus(node, msg, ok) {
 function readFileInto(input, cb) {
   const f = input.files && input.files[0];
   if (!f) return;
-  f.text().then(cb).catch(() => cb(""));
+  f.text().then(cb).catch(() => cb(null)); // null = Lesefehler: alten Stand behalten
 }
 
 /* ============ Übersicht ============ */
@@ -497,9 +608,33 @@ function renderRound2(person, card) {
       card.appendChild(el("p", null, `Paket für ${parsed.listener} geladen — ${parsed.briefs.length} Aufgaben.`));
     }
   }
+  const expected = EXPECTED_LISTENER[person];
+  const listenerMismatch = parsed && !parsed.error && expected && parsed.listener !== expected;
+  const canVote = allConds && parsed && !parsed.error && (!listenerMismatch || st.listenerConfirmed);
+  if (listenerMismatch) {
+    const wb = el("div", "errbox");
+    wb.appendChild(el("p", null,
+      `Achtung: Diese Datei gehört zu ${parsed.listener}, aber du bist ${person} (für dich vorgesehen: ${expected}). ` +
+      "Bitte nur weitermachen, wenn die Sitzungsleitung dir diese Datei ausdrücklich gegeben hat."));
+    const lab = el("label", "checkline");
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = !!st.listenerConfirmed;
+    cb.addEventListener("change", () => { st.listenerConfirmed = cb.checked; save(); renderStages(); });
+    lab.appendChild(cb);
+    lab.appendChild(el("span", null, `Ja, ich fülle die Datei von ${parsed.listener} aus (von der Sitzungsleitung bestätigt).`));
+    wb.appendChild(lab);
+    card.appendChild(wb);
+  } else if (parsed && !parsed.error && expected) {
+    card.appendChild(el("p", null, `✓ Richtige Datei für ${person} (${expected}).`));
+  }
   fileIn.addEventListener("change", () => {
     readFileInto(fileIn, (text) => {
+      if (text === null) {
+        setStatus(status, "Die Datei konnte nicht gelesen werden. Bitte erneut versuchen.", false);
+        return;
+      }
       st.packText = text; st.fileName = (fileIn.files[0] || {}).name || "antwort.md";
+      st.listenerConfirmed = false;
       save(); renderStages();
     });
   });
@@ -524,7 +659,7 @@ function renderRound2(person, card) {
       const choiceRow = el("div", "row");
       for (const opt of ["A", "B"]) {
         const btn = el("button", "big-choice", `Ich nehme Set ${opt}`);
-        btn.disabled = !allConds;
+        btn.disabled = !canVote;
         btn.setAttribute("aria-pressed", String(st.answers[brief.id]?.choice === opt));
         btn.addEventListener("click", () => {
           st.answers[brief.id] = st.answers[brief.id] || {};
@@ -535,10 +670,12 @@ function renderRound2(person, card) {
       }
       bc.appendChild(choiceRow);
       if (!allConds) bc.appendChild(el("p", "muted", "Bitte oben die drei Häkchen setzen, dann kannst du wählen."));
+      else if (listenerMismatch && !st.listenerConfirmed) bc.appendChild(el("p", "muted", "Bitte oben bestätigen, dass diese Datei für dich bestimmt ist."));
       const confLab = el("label", null, "Wie sicher bist du? (freiwillig)");
       const seg = el("div", "seg");
       [["1", "1 = geraten"], ["2", "2 = ziemlich sicher"], ["3", "3 = ganz klar"]].forEach(([v, t]) => {
         const b = el("button", null, t);
+        b.disabled = !canVote;
         b.setAttribute("aria-pressed", String(st.answers[brief.id]?.conf === v));
         b.addEventListener("click", () => {
           st.answers[brief.id] = st.answers[brief.id] || {};
@@ -551,6 +688,7 @@ function renderRound2(person, card) {
       bc.appendChild(confLab); bc.appendChild(seg);
       const reasonLab = el("label", null, "Die schwächste Zeile oder ein Satz dazu (freiwillig)");
       const ta = document.createElement("textarea");
+      ta.disabled = !canVote;
       ta.value = st.answers[brief.id]?.reason || "";
       ta.placeholder = "z. B. „Die dritte Zeile in Set B wirkt gestellt.“";
       ta.addEventListener("input", () => {
@@ -566,6 +704,7 @@ function renderRound2(person, card) {
     exportBtn.addEventListener("click", () => {
       const missing = parsed.briefs.filter(b => !st.answers[b.id]?.choice).map(b => b.id);
       if (!allConds) { setStatus(status, "Bitte zuerst die drei Häkchen oben setzen.", false); return; }
+      if (listenerMismatch && !st.listenerConfirmed) { setStatus(status, "Bitte oben bestätigen, dass diese Datei für dich bestimmt ist.", false); return; }
       if (missing.length) {
         setStatus(status, `Noch nicht beantwortet: ${missing.join(", ")}. Bitte jede Aufgabe wählen.`, false);
         return;
@@ -573,10 +712,11 @@ function renderRound2(person, card) {
       if (!confirm("Wirklich fertig? Die gespeicherte Datei ist deine endgültige Antwort. Danach wird dieser Schritt als fertig markiert.")) return;
       const out = buildCompletedPack(st.packText, st.answers);
       download(st.fileName || "antwort.md", out);
-      submitInBackground("round2", { person, listener: parsed.listener, answers: st.answers });
+      submitInBackground("round2", { person, listener: parsed.listener, conditions: st.conditions, answers: st.answers })
+        .then(ok => reportSubmit(ok));
       st.done = true;
       save(); renderAll();
-      setStatus(status, "Gespeichert. Schicke die Datei an die Sitzungsleitung. Weiter geht es mit dem nächsten Schritt.", true);
+      setGlobalStatus("Download gestartet. Schicke die Datei an die Sitzungsleitung. Weiter geht es mit dem nächsten Schritt.", true);
     });
     exportRow.appendChild(exportBtn);
     card.appendChild(exportRow);
@@ -636,6 +776,7 @@ function renderRhyme(person, card) {
       grid.appendChild(b);
     }
     box.appendChild(grid);
+    box.appendChild(el("p", "muted", "Tipp: Erneut tippen löscht die Auswahl."));
     const confLab = el("label", null, "Wie sicher bist du? (freiwillig)");
     const seg = el("div", "seg");
     [["1", "1 = geraten"], ["2", "2 = ziemlich sicher"], ["3", "3 = ganz klar"]].forEach(([v, t]) => {
@@ -683,7 +824,7 @@ function renderRhyme(person, card) {
   const progressLine = el("p", null, "");
   const prevBtn = el("button", null, "← Zurück");
   const nextBtn = el("button", null, "Weiter →");
-  const jumpBtn = el("button", null, "Zu offenen Fragen springen");
+  const jumpBtn = el("button", null, "Zum nächsten offenen Paar springen");
   prevBtn.addEventListener("click", () => { if (shownIdx > 0) { shownIdx--; renderPair(); } });
   nextBtn.addEventListener("click", () => { if (shownIdx < pairs.length - 1) { shownIdx++; renderPair(); } });
   jumpBtn.addEventListener("click", () => {
@@ -702,15 +843,15 @@ function renderRhyme(person, card) {
     const missing = pairs.filter(p => !st.answers[p.id]?.label);
     if (missing.length) {
       setStatus(status,
-        `Noch ${missing.length} offen (z. B. ${missing.slice(0, 3).map(p => p.id).join(", ")}). Bitte erst alle beantworten — oder mit dem Knopf oben weiterspringen.`, false);
+        `Noch ${missing.length} offen (z. B. ${missing.slice(0, 3).map(p => p.id).join(", ")}). Bitte erst alle beantworten — der Knopf „Zum nächsten offenen Paar springen“ bringt dich weiter.`, false);
       return;
     }
     if (!confirm("Wirklich fertig? Alle Paare sind bewertet.")) return;
     download(`labels-${person}.csv`, buildLabelsCsv(pairs, st.answers), "text/csv;charset=utf-8");
-    submitInBackground("rhyme", { person, answers: st.answers });
+    submitInBackground("rhyme", { person, answers: st.answers }).then(ok => reportSubmit(ok));
     st.done = true;
     save(); renderAll();
-    setStatus(status, "Gespeichert. Weiter geht es mit dem nächsten Schritt.", true);
+    setGlobalStatus("Download gestartet. Weiter geht es mit dem nächsten Schritt.", true);
   });
   exportRow.appendChild(exportBtn);
   card.appendChild(exportRow);
@@ -736,6 +877,15 @@ function renderAdjudication(person, card) {
     const inp = document.createElement("input");
     inp.type = "file"; inp.accept = ".csv,text/csv";
     inp.addEventListener("change", () => readFileInto(inp, (text) => {
+      if (text === null) {
+        setGlobalStatus("Die Datei konnte nicht gelesen werden. Bitte erneut versuchen.", false);
+        return;
+      }
+      const herr = csvHeaderError(text, ["id", "label"]);
+      if (herr) {
+        setGlobalStatus(`Diese Datei passt nicht: ${herr}`, false);
+        return;
+      }
       S.labelsFiles[key] = text; save(); renderStages();
     }));
     wrap.appendChild(inp);
@@ -749,20 +899,53 @@ function renderAdjudication(person, card) {
     card.appendChild(el("p", "muted", "Sobald beide Dateien geladen sind, erscheinen hier nur die Paare mit Uneinigkeit."));
     return;
   }
-  const labelsA = parseLabelsCsv(S.labelsFiles.A);
-  const labelsB = parseLabelsCsv(S.labelsFiles.B);
+  const fullA = parseLabelsCsvFull(S.labelsFiles.A);
+  const fullB = parseLabelsCsvFull(S.labelsFiles.B);
+  const invalidAll = [...fullA.invalid, ...fullB.invalid];
+  if (fullA.headerError || fullB.headerError || invalidAll.length) {
+    const eb = el("div", "errbox");
+    eb.appendChild(el("p", null,
+      "Eine der beiden Bewertungs-Dateien ist ungültig und wird nicht verwendet:"));
+    if (fullA.headerError) eb.appendChild(el("p", null, `Person 1: ${fullA.headerError}`));
+    if (fullB.headerError) eb.appendChild(el("p", null, `Person 2: ${fullB.headerError}`));
+    if (invalidAll.length) {
+      eb.appendChild(el("p", null,
+        `Unbekannte Bewertung bei: ${invalidAll.slice(0, 8).map(x => `${x.id} („${x.label}“)`).join(", ")}${invalidAll.length > 8 ? " …" : ""}. ` +
+        "Bitte die Datei korrigieren (gültig: perfect, near, assonance, stem, suffix, not) und erneut laden."));
+    }
+    card.appendChild(eb);
+    return;
+  }
+  const labelsA = fullA.labels;
+  const labelsB = fullB.labels;
   const { agreed, disagreed } = splitDisagreements(pairs, labelsA, labelsB);
+  // Decisions for pairs that have become agreed (reloaded files) expire.
+  let droppedDecisions = 0;
+  for (const id of Object.keys(st.decisions)) {
+    if (agreed[id]) { delete st.decisions[id]; droppedDecisions++; }
+  }
+  if (droppedDecisions) save();
   card.appendChild(el("p", null,
     `Einig bei ${Object.keys(agreed).length} Paaren. Zu entscheiden: ${disagreed.length}.`));
+  const missingA = pairs.filter(p => !labelsA[p.id]).length;
+  const missingB = pairs.filter(p => !labelsB[p.id]).length;
+  if (missingA || missingB) {
+    card.appendChild(el("p", "muted",
+      `Hinweis: Person 1 fehlt bei ${missingA} Paaren, Person 2 bei ${missingB} Paaren.`));
+  }
+  if (droppedDecisions) {
+    card.appendChild(el("p", "muted",
+      `${droppedDecisions} alte Entscheidung(en) entfernt, weil diese Paare jetzt einig bewertet sind.`));
+  }
   const status = el("p", "status", ""); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
   for (const d of disagreed) {
     const box = el("div", "card");
     box.appendChild(el("h3", null, `${d.pair.pair_a} / ${d.pair.pair_b}`));
     if (d.pair.context) box.appendChild(el("p", "muted", `Zusammenhang: ${d.pair.context}`));
     box.appendChild(el("p", null,
-      `Person 1: ${d.a ? LABEL_INFO[d.a.label][0] : "keine Antwort"}${d.a && d.a.comment ? " — „" + d.a.comment + "“" : ""}`));
+      `Person 1: ${d.a ? (LABEL_INFO[d.a.label] || [d.a.label])[0] : "keine Antwort"}${d.a && d.a.comment ? " — „" + d.a.comment + "“" : ""}`));
     box.appendChild(el("p", null,
-      `Person 2: ${d.b ? LABEL_INFO[d.b.label][0] : "keine Antwort"}${d.b && d.b.comment ? " — „" + d.b.comment + "“" : ""}`));
+      `Person 2: ${d.b ? (LABEL_INFO[d.b.label] || [d.b.label])[0] : "keine Antwort"}${d.b && d.b.comment ? " — „" + d.b.comment + "“" : ""}`));
     const grid = el("div", "label-grid");
     for (const key of LABELS) {
       const [title, desc] = LABEL_INFO[key];
@@ -778,6 +961,7 @@ function renderAdjudication(person, card) {
       grid.appendChild(b);
     }
     box.appendChild(grid);
+    box.appendChild(el("p", "muted", "Tipp: Erneut tippen löscht die Auswahl."));
     card.appendChild(box);
   }
   const exportRow = el("div", "row");
@@ -794,10 +978,10 @@ function renderAdjudication(person, card) {
       else if (agreed[p.id]) answers[p.id] = { label: agreed[p.id] };
     }
     download("adjudikation.csv", buildLabelsCsv(pairs, answers), "text/csv;charset=utf-8");
-    submitInBackground("adjudication", { person, answers });
+    submitInBackground("adjudication", { person, answers }).then(ok => reportSubmit(ok));
     st.done = true;
     save(); renderAll();
-    setStatus(status, "Gespeichert. Weiter geht es mit der Rangliste.", true);
+    setGlobalStatus("Download gestartet. Weiter geht es mit der Rangliste.", true);
   });
   exportRow.appendChild(exportBtn);
   card.appendChild(exportRow);
@@ -812,7 +996,7 @@ function renderB1(person, card) {
     "Lies (oder sprich/rappe) die Texte laut durch und halte fest, was dir auffällt: " +
     "Stellen, die nicht natürlich klingen, und Stellen, die gut funktionieren. Schreib in deinen eigenen Worten."));
   const status = el("p", "status", ""); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-  const nameLab = el("label", null, "Dein Name oder Code (für das Protokoll)");
+  const nameLab = el("label", null, "Dein Tester-Code (kein voller Name nötig)");
   const nameIn = document.createElement("input");
   nameIn.type = "text"; nameIn.value = st.name || "";
   nameIn.placeholder = "z. B. dein Name oder ein Code wie R1";
@@ -870,6 +1054,8 @@ function renderB1(person, card) {
     if (!checked.length) { setStatus(status, "Bitte mindestens einen geprüften Text anhaken.", false); return; }
     if (!st.mode) { setStatus(status, "Bitte wählen, wie du geprüft hast.", false); return; }
     if (!st.overall.trim()) { setStatus(status, "Bitte noch den Gesamteindruck schreiben.", false); return; }
+    const blankFindings = checked.filter(n => !(st.findings[n] || "").trim());
+    if (blankFindings.length && !confirm(`Bei ${blankFindings.join(", ")} hast du noch nichts geschrieben. Trotzdem so speichern?`)) return;
     const modeText = { laut: "laut vorgelesen", gerappt: "gerappt / im Rhythmus gesprochen", still: "still gelesen" }[st.mode];
     let md = `# Native-Prüfung (B1)\n\n- Person: ${st.name.trim()}\n- Datum: ${st.date || new Date().toISOString().slice(0, 10)}\n- Geprüft: ${modeText}\n- Texte: ${checked.join(", ")}\n`;
     for (const name of checked) {
@@ -880,10 +1066,10 @@ function renderB1(person, card) {
     submitInBackground("b1", {
       person, name: st.name.trim(), date: st.date, mode: st.mode,
       passages: checked, findings: st.findings, overall: st.overall.trim(),
-    });
+    }).then(ok => reportSubmit(ok));
     st.done = true;
     save(); renderAll();
-    setStatus(status, "Gespeichert. Weiter geht es mit der Rangliste.", true);
+    setGlobalStatus("Download gestartet. Weiter geht es mit der Rangliste.", true);
   });
   exportRow.appendChild(exportBtn);
   card.appendChild(exportRow);
@@ -901,6 +1087,7 @@ function renderRanking(person, card) {
     return;
   }
   const items = pack.items || [];
+  if (!st.tester) { st.tester = person; save(); }
   if (!st.order || st.order.length !== items.length) {
     st.order = items.map(i => i.id);
     st.started = new Date().toISOString();
@@ -946,8 +1133,13 @@ function renderRanking(person, card) {
     const pre = el("pre", null, (item.lines || []).join("\n"));
     details.appendChild(pre);
     box.appendChild(details);
+    const selectableCount = lines.filter(l => l.trim() && !l.trim().startsWith("[")).length;
+    if (selectableCount === 0) {
+      box.appendChild(el("p", "muted", "Hinweis: Dieser Text hat keine auswählbare Zeile — bitte der Sitzungsleitung Bescheid geben."));
+    }
     const cutLab = el("label", null, "Schwächste Zeile");
     const sel = document.createElement("select");
+    if (selectableCount === 0) sel.disabled = true;
     const lines = item.lines || [];
     const ph = document.createElement("option");
     ph.value = ""; ph.textContent = "— bitte wählen —";
@@ -1013,9 +1205,9 @@ function renderRanking(person, card) {
         const d = el("div", "take grow");
         d.appendChild(el("h4", null, (obj && obj.label) || side.toUpperCase()));
         d.appendChild(el("pre", null, ((obj && obj.lines) || []).join("\n")));
-        box.appendChild(d);
+        row.appendChild(d);
       }
-      card.appendChild(box);
+      box.appendChild(row);
       const seg = el("div", "seg");
       for (const [v, t] of [["a", "Links ist besser"], ["tie", "Gleichstand"], ["b", "Rechts ist besser"]]) {
         const b = el("button", null, t);
@@ -1045,23 +1237,51 @@ function renderRanking(person, card) {
       setStatus(status, "Bitte einen Tester-Code mit 2–20 Zeichen (Buchstaben, Zahlen, _ oder -) eintragen.", false);
       return;
     }
-    const missingCuts = items.filter(i => !st.cuts[i.id]).map(i => i.label || i.id);
+    const orderOk = st.order.length === items.length && items.every(i => st.order.includes(i.id));
+    if (!orderOk) {
+      setStatus(status, "Die Reihenfolge passt nicht mehr zu den geladenen Texten. Bitte Reihenfolge prüfen (sie wurde zurückgesetzt).", false);
+      st.order = items.map(i => i.id);
+      save(); renderStages();
+      return;
+    }
+    // Cut text always re-derived from the CURRENT pack lines; stale cuts
+    // for ids not in the order are dropped instead of exported.
+    const cleanCuts = {};
+    for (const item of items) {
+      const cut = st.cuts[item.id];
+      const lines = item.lines || [];
+      if (cut && Number.isInteger(cut.index) && cut.index >= 0 && cut.index < lines.length) {
+        cleanCuts[item.id] = { index: cut.index, text: lines[cut.index] };
+      }
+    }
+    const hasSelectable = (item) => (item.lines || []).some(l => l.trim() && !l.trim().startsWith("["));
+    const missingCuts = items.filter(i => hasSelectable(i) && !cleanCuts[i.id]).map(i => i.label || i.id);
     if (missingCuts.length) {
       setStatus(status, `Noch schwächste Zeile wählen für: ${missingCuts.join(", ")}.`, false);
       return;
     }
+    const axes = ["natural", "craft", "voice", "memory"];
+    const missingRatings = items
+      .filter(i => axes.some(a => !(st.ratings[i.id] && st.ratings[i.id][a] >= 1)))
+      .map(i => i.label || i.id);
+    if (missingRatings.length) {
+      setStatus(status, `Noch Punkte geben für: ${missingRatings.slice(0, 3).join(", ")}${missingRatings.length > 3 ? " …" : ""} (alle vier Achsen, 1–5).`, false);
+      return;
+    }
+    const dupTester = PERSONS.filter(p => p !== person && ((S.persons[p].ranking.tester || "").trim() === tester));
+    if (dupTester.length && !confirm(`Tester-Code „${tester}“ ist auch bei ${dupTester.join(", ")} eingetragen. Trotzdem mit diesem Code speichern?`)) return;
     const missingPairs = pairs.filter(p => !st.pairs[p.id]?.choice).map(p => p.id);
     if (missingPairs.length) {
       setStatus(status, `Noch Direktvergleich offen: ${missingPairs.join(", ")}.`, false);
       return;
     }
     if (!confirm("Wirklich fertig? Bitte vorher die Reihenfolge noch einmal prüfen (oben = stärkster Text).")) return;
-    const result = buildRankingResult(tester, pack, st);
+    const result = buildRankingResult(tester, pack, { ...st, cuts: cleanCuts });
     download(`taktwerk-rank-${tester}-${pack.id}.json`, JSON.stringify(result, null, 2), "application/json");
-    submitInBackground("ranking", { person, result });
+    submitInBackground("ranking", { person, result }).then(ok => reportSubmit(ok));
     st.done = true;
     save(); renderAll();
-    setStatus(status, "Gespeichert. Schicke die JSON-Datei an die Sitzungsleitung.", true);
+    setGlobalStatus("Download gestartet. Schicke die JSON-Datei an die Sitzungsleitung. Sitzungsleitung: bitte jetzt unten „Alle Antworten löschen“, bevor die nächste Person startet.", true);
   });
   exportRow.appendChild(exportBtn);
   card.appendChild(exportRow);
@@ -1078,6 +1298,7 @@ const RENDERERS = {
 };
 function renderStages() {
   const holder = document.getElementById("stages");
+  const scrollY = window.scrollY;
   holder.innerHTML = "";
   const person = S.person;
   for (const stage of STAGES_FOR[person]) {
@@ -1104,12 +1325,18 @@ function renderStages() {
       if (!confirm("Antworten dieses Schritts wirklich löschen? Bereits gespeicherte Dateien bleiben unberührt.")) return;
       const fresh = blankPerson()[stage];
       S.persons[person][stage] = fresh;
+      // Later stages depended on this one: their exports no longer match
+      // the (now cleared) prerequisite, so their done flags expire too.
+      for (let i = stageIndex(person, stage) + 1; i < STAGES_FOR[person].length; i++) {
+        S.persons[person][STAGES_FOR[person][i]].done = false;
+      }
       save(); renderAll();
     });
     clearRow.appendChild(clearBtn);
     card.appendChild(clearRow);
     holder.appendChild(card);
   }
+  window.scrollTo(0, scrollY);
 }
 function renderSetup() {
   const ps = document.getElementById("setup-pairs-status");
@@ -1128,6 +1355,10 @@ function renderAll() {
   renderSetup();
   renderStages();
 }
+function collapseSetupIfReady() {
+  const d = document.getElementById("setup-card");
+  if (d && S.setup.pairsText && S.setup.packText) d.open = false;
+}
 function init() {
   load();
   const note = document.getElementById("submit-note");
@@ -1136,12 +1367,39 @@ function init() {
       ? "Zusätzlich zum Herunterladen werden deine Antworten automatisch an die Sitzungsleitung geschickt. Die heruntergeladene Datei ist deine Kopie."
       : "Deine Antworten werden nicht automatisch geschickt. Bitte lade am Ende jeder Aufgabe die Datei herunter und schicke sie an die Sitzungsleitung.";
   }
-  renderAll();
+  // Listeners first: even if the first render ever fails, file loading
+  // and the reset button stay usable as the recovery path.
   document.getElementById("setup-pairs").addEventListener("change", (e) => {
-    readFileInto(e.target, (text) => { S.setup.pairsText = text; save(); renderAll(); });
+    readFileInto(e.target, (text) => {
+      if (text === null) { setGlobalStatus("Die Datei konnte nicht gelesen werden. Bitte erneut versuchen.", false); return; }
+      const cleaned = sanitizePairsText(text);
+      if (cleaned.error) { setGlobalStatus(`Diese Datei passt nicht: ${cleaned.error}`, false); return; }
+      S.setup.pairsText = cleaned.text;
+      // New pairs invalidate every rhyme/adjudication answer downstream.
+      for (const p of PERSONS) {
+        S.persons[p].rhyme = blankPerson().rhyme;
+        S.persons[p].adjudication = blankPerson().adjudication;
+      }
+      save(); renderAll();
+      setGlobalStatus(`✓ ${cleaned.count} Reim-Paare geladen (Antwortschlüssel entfernt). Frühere Reim-Antworten wurden gelöscht.`, true);
+      collapseSetupIfReady();
+    });
   });
   document.getElementById("setup-pack").addEventListener("change", (e) => {
-    readFileInto(e.target, (text) => { S.setup.packText = text; save(); renderAll(); });
+    readFileInto(e.target, (text) => {
+      if (text === null) { setGlobalStatus("Die Datei konnte nicht gelesen werden. Bitte erneut versuchen.", false); return; }
+      let pack = null;
+      try { pack = JSON.parse(text); } catch (err) { /* unten gemeldet */ }
+      if (!pack || !Array.isArray(pack.items) || !pack.items.length || !pack.id) {
+        setGlobalStatus("Diese Datei ist keine gültige Ranglisten-Datei (pack.json mit id und items fehlt).", false);
+        return;
+      }
+      S.setup.packText = text;
+      for (const p of PERSONS) S.persons[p].ranking = blankPerson().ranking;
+      save(); renderAll();
+      setGlobalStatus(`✓ Rangliste geladen (${pack.items.length} Texte). Frühere Ranglisten-Antworten wurden gelöscht.`, true);
+      collapseSetupIfReady();
+    });
   });
   document.getElementById("reset-all").addEventListener("click", () => {
     if (!confirm("Alle Antworten in diesem Browser löschen? Bereits heruntergeladene Dateien bleiben auf deinem Gerät.")) return;
@@ -1151,6 +1409,18 @@ function init() {
     save(); renderAll();
     setStatus(document.getElementById("global-status"), "Alles gelöscht. Bitte Vorbereitung und Schritte neu laden.", true);
   });
+  try {
+    renderAll();
+  } catch (err) {
+    const holder = document.getElementById("stages");
+    if (holder) {
+      holder.innerHTML = "";
+      holder.appendChild(el("div", "errbox",
+        "Beim Anzeigen ist ein Fehler aufgetreten. Die Knöpfe oben und unten funktionieren weiterhin — " +
+        "bitte „Alle Antworten löschen“ unten benutzen und von vorne beginnen."));
+    }
+    setGlobalStatus("Anzeige-Fehler. Bitte unten „Alle Antworten löschen“ benutzen und neu starten.", false);
+  }
 }
 
 if (typeof document !== "undefined") {
@@ -1158,8 +1428,9 @@ if (typeof document !== "undefined") {
 }
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
-    parseCsv, csvEscape, parsePack, buildCompletedPack, buildLabelsCsv,
-    parseLabelsCsv, splitDisagreements, buildRankingResult, validateTester, LABELS,
+    parseCsv, csvEscape, csvHeaderError, sanitizePairsText, parsePack, buildCompletedPack,
+    buildLabelsCsv, parseLabelsCsv, parseLabelsCsvFull, splitDisagreements,
+    buildRankingResult, validateTester, LABELS,
   };
 }
 </script>
