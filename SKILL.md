@@ -27,46 +27,33 @@ checker when you want a mechanical pass.
 
 **Ask for the mode first — every new song.** One line, DEEP named as the
 default: `DEEP (full package: draft, hook variants, checker, second look) or
-QUICK (one fast draft)?` Silence, "egal", "mach einfach" or just answering
-the content questions means DEEP. Review/audit wording (`prüf`, `check`,
-`review`, `audit`) is DEEP without asking; an explicit `QUICK` or "kurz"
-switches. The mode line counts as question 1 of at most 5. Never silently
-turn a DEEP request into a QUICK pass; a user can switch modes at any time
-by saying QUICK or DEEP.
+QUICK (one fast draft)?` Silence, "egal", "mach einfach" or answering the
+content questions means DEEP. `prüf`/`check`/`review`/`audit` is DEEP without
+asking; explicit `QUICK`/"kurz" switches. The mode line is question 1 of at
+most 5. Never silently downgrade DEEP to QUICK.
 
-- **DEEP (default for new songs)** — the autonomous path: at most four more
-  content questions (below), then draft, internal hook candidates, rhyme
-  and checker pass, second look, and deliver the finished package (title,
-  style, exclude, lyrics) plus one short render note. No step-by-step
-  approvals and no holding the lyric hostage for more checks.
-- **QUICK** — only on request ("kurz", "schnell", QUICK): one draft, one
-  focused self-check, deliver. No subagents, repeated checker runs,
-  pronunciation tables or multi-round polishing unless asked. If a real
-  limitation remains after the one QUICK pass, state it briefly and offer
-  DEEP.
+- **DEEP (default)** — at most four more questions (below), then autonomous:
+  draft, hook candidates, rhyme/checker pass, second look, deliver the
+  finished package (title, style, exclude, lyrics) + one render note.
+- **QUICK** — only on request: one draft, one self-check, deliver. No
+  subagents, repeated checker runs, IPA tables or extra rounds unless
+  asked. Name any real limitation and offer DEEP.
 
 ## Before you write
 
-**The 5-question wizard.** Question 1 is the mode line above. Then ask at
-most four content questions — only ones the brief did not already answer,
-each in one line, each with a sensible default the user can accept by
-silence or "egal":
+**The 5-question wizard.** Q1 is the mode line. Then at most four content
+questions — only unanswered ones, one line each, default by silence:
 
-2. **Thema + Wer singt zu wem?** One sentence is enough (e.g. "Nachtschicht,
-   ich erzähle von der letzten Bahn"). No idea? Run one move in
-   `references/craft.md` §1 first, then ask.
-3. **Stimmung + Genre/Tempo?** Offer 2–3 fitting options (e.g. düsterer
-   Boom-Bap 90 · melancholischer Storytelling-Rap · aggressiver Trap) or
-   take theirs. Default: the genre that fits the theme.
-4. **Hook gesungen oder gerappt? Ad-libs: ja / wenig / nein?** (Ad-libs are
-   opt-in per track; "wenig" means short echoes in the hook only.)
-5. **Alles andere (optional)?** Length, feature/duet, one detail or line
-   that must be in, BPM — or just "egal". Skip silently what stays empty.
+2. **Thema + Wer singt zu wem?** One sentence suffices ("Nachtschicht, letzte
+   Bahn"). No idea? One move in `references/craft.md` §1 first.
+3. **Stimmung + Genre/Tempo?** Offer 2–3 fitting options or take theirs.
+4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?** ("wenig" = short
+   echoes in the hook only; ad-libs are opt-in per track.)
+5. **Alles andere (optional)?** Length, duet, one must-in detail — or "egal".
 
-After the wizard, work autonomously: determine the seven craft answers
-below yourself (defaults stated once in the delivery note), write, check,
-deliver. Interview when it helps; never interrogate. A rich brief skips
-every question it already answers.
+Then work autonomously: settle the seven craft answers below yourself
+(defaults stated once in delivery), write, check, deliver. Never
+interrogate; a rich brief skips what it already answers.
 
 **No material at all?** If the request is "I have no idea" or asks you to invent
 the subject, run one of the three moves in `references/craft.md` §1 first — five
