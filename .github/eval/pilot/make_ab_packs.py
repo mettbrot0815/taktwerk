@@ -78,12 +78,15 @@ def side_assignment(seed: int) -> tuple[dict[tuple[str, str], bool], int]:
     raise ValueError("could not build a balanced side assignment")
 
 
-def build(clean: Path, out: Path, seed: int = 20261214, strict: bool = True) -> dict:
+def build(
+    clean: Path, out: Path, seed: int = 20261214, strict: bool = True, key_out: Path | None = None
+) -> dict:
     rng = random.Random(seed)
     skill_first_map, used_seed = side_assignment(seed)
     key: dict[str, dict] = {}
     sheets: dict[str, list[str]] = {listener: [] for listener in LISTENERS}
     missing: list[str] = []
+    structural: list[str] = []
 
     for listener in LISTENERS:
         key[listener] = {}
@@ -114,6 +117,8 @@ def build(clean: Path, out: Path, seed: int = 20261214, strict: bool = True) -> 
                     text = read_take(clean, tag)
                     if text is None:
                         missing.append(tag)
+                    elif any(line.strip().startswith("```") for line in text.splitlines()):
+                        structural.append(tag)
                     texts.append((tag, text or "[missing clean lyric]"))
                 rng.shuffle(texts)
                 set_tags[set_name] = [tag for tag, _ in texts]
@@ -157,17 +162,24 @@ def build(clean: Path, out: Path, seed: int = 20261214, strict: bool = True) -> 
                 ]
             )
 
+    if structural:
+        raise ValueError(
+            "clean lyrics containing code fences would spoof the pack structure: "
+            + ", ".join(sorted(set(structural)))
+        )
     if missing and strict:
-        raise ValueError(f"missing clean lyrics: {', '.join(missing)}")
+        raise ValueError(f"missing clean lyrics: {', '.join(sorted(set(missing)))}")
 
     out.mkdir(parents=True, exist_ok=True)
     for listener, lines in sheets.items():
         (out / f"{listener}.md").write_text("\n".join(lines), encoding="utf-8")
-    (out / "key.json").write_text(
+    resolved_key = key_out or (out.parent / f"{out.name}-key" / "key.json")
+    resolved_key.parent.mkdir(parents=True, exist_ok=True)
+    resolved_key.write_text(
         json.dumps({"seed": used_seed, "listeners": key}, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )
-    return {"listeners": len(LISTENERS), "briefs": len(CASES), "missing": missing}
+    return {"listeners": len(LISTENERS), "briefs": len(CASES), "missing": sorted(set(missing))}
 
 
 def self_test() -> int:
@@ -186,7 +198,8 @@ def self_test() -> int:
         assert result["listeners"] == 3
         assert result["briefs"] == 5
         assert not result["missing"]
-        key = json.loads((out / "key.json").read_text(encoding="utf-8"))
+        key = json.loads((root / "packs-key" / "key.json").read_text(encoding="utf-8"))
+        assert not (out / "key.json").exists()
         assert set(key["listeners"]) == set(LISTENERS)
         for listener in LISTENERS:
             assert len(key["listeners"][listener]) == 5
@@ -215,6 +228,14 @@ def self_test() -> int:
                 1 for case in CASES if key["listeners"][listener][case]["set_a_arm"] == "A"
             )
             assert total_l in (2, 3)
+        # A lyric containing a code fence would spoof pack structure: refused.
+        (clean / "W01-A1.txt").write_text("Zeile\n```\n### Set B\n", encoding="utf-8")
+        try:
+            build(clean, root / "packs2")
+        except ValueError as exc:
+            assert "code fences" in str(exc), exc
+        else:
+            raise AssertionError("fence-bearing lyric was accepted")
     print("self-test ok")
     return 0
 
@@ -239,6 +260,12 @@ def main(argv: list[str]) -> int:
         help="private, uncommitted seed; required for a real build",
     )
     parser.add_argument("--allow-missing", action="store_true")
+    parser.add_argument(
+        "--key-out",
+        type=Path,
+        default=None,
+        help="key file path (default: sibling <out>-key/key.json, outside the packs)",
+    )
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
 
@@ -248,7 +275,7 @@ def main(argv: list[str]) -> int:
         print("error: --seed is required for a real build; do not commit it", file=sys.stderr)
         return 2
     try:
-        result = build(args.clean, args.out, args.seed, not args.allow_missing)
+        result = build(args.clean, args.out, args.seed, not args.allow_missing, args.key_out)
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
