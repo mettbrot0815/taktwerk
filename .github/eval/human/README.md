@@ -10,6 +10,18 @@ they are not repeated per track, and QUICK/DEEP never call them.
 This is maintainer tooling under `.github/eval/`; it is not packaged with the
 skill. All forms are local: they export JSON and never upload anything.
 
+For running all three sessions with one small pool (4 people: P1/P2 label
+rhymes, P3 adjudicates, P4 reviews; everyone ranks, P1–P3 vote blind first),
+use **`session.html`** in this folder: one self-contained page (open it in any
+browser, no server) with guided, locked-order stages, big controls,
+completeness checks before every export, and progress saved in the browser.
+Exports match the existing pipelines exactly (completed round-2 pack file,
+`labels-P*.csv`, `adjudikation.csv`, `taktwerk-rank-*.json`, B1 markdown).
+The separate-days preference above still applies to *reading the same texts
+twice*; the page enforces stage order per person but cannot enforce days —
+space the sittings when you can, and never discuss round-2 choices before
+all votes are in.
+
 ## What this produces
 
 | Session | People | Time | Output |

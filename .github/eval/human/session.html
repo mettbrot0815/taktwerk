@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taktwerk Session — alle Schritte an einem Tisch</title>
+<style>
+  :root { --bg:#f4f1ea; --card:#fffdf8; --ink:#1d1a16; --muted:#6b6459; --line:#ddd3c2;
+          --accent:#8a3324; --accent2:#14532d; --warn:#9a6b00; --err:#a1121c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:19px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header, main { max-width:980px; margin:0 auto; padding:16px; }
+  h1 { font-size:30px; margin:8px 0 4px; }
+  h2 { font-size:24px; margin:8px 0 8px; }
+  h3 { font-size:20px; margin:14px 0 6px; }
+  p { margin:8px 0; }
+  .muted { color:var(--muted); font-size:17px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:14px;
+          padding:18px 20px; margin:18px 0; }
+  .locked { opacity:.55; }
+  button { font:inherit; font-size:19px; min-height:56px; padding:10px 18px;
+           border-radius:12px; border:2px solid var(--line); background:#fff;
+           cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline:4px solid #2b6cb0; outline-offset:2px; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  button.good { background:var(--accent2); border-color:var(--accent2); color:#fff; font-weight:700; }
+  button.big-choice { flex:1; min-height:72px; font-size:24px; font-weight:800; }
+  button.big-choice[aria-pressed="true"] { background:var(--accent2); border-color:var(--accent2); color:#fff; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .grow { flex:1; min-width:220px; }
+  input[type=text], textarea, select { font:inherit; font-size:19px; padding:12px;
+    border:2px solid var(--line); border-radius:12px; width:100%; background:#fff; }
+  textarea { min-height:90px; }
+  label { display:block; font-weight:700; margin:12px 0 6px; }
+  .chip { display:inline-block; padding:3px 12px; border-radius:999px; font-size:15px;
+          font-weight:700; border:2px solid var(--line); background:#fff; }
+  .chip.done { background:#dcefe0; border-color:var(--accent2); color:var(--accent2); }
+  .chip.open { background:#fdeec9; border-color:var(--warn); color:#7a5500; }
+  .chip.locked { color:var(--muted); }
+  table.progress { border-collapse:collapse; width:100%; margin-top:10px; }
+  table.progress th, table.progress td { border:2px solid var(--line); padding:8px 10px; text-align:center; }
+  table.progress th { background:#efe7d8; }
+  .person-btn { flex:1; min-width:150px; text-align:left; }
+  .person-btn[aria-pressed="true"] { border-color:var(--accent); background:#fdeed9; }
+  .person-btn small { display:block; color:var(--muted); font-size:15px; font-weight:400; }
+  .take { background:#fff; border:2px solid var(--line); border-radius:12px; padding:12px 16px; }
+  .take h4 { margin:0 0 6px; font-size:17px; color:var(--muted); }
+  .take pre { margin:0; font:inherit; white-space:pre-wrap; }
+  .pair-word { font-size:34px; font-weight:800; text-align:center; }
+  .label-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:640px) { .label-grid { grid-template-columns:1fr; } }
+  .label-btn { min-height:84px; text-align:left; }
+  .label-btn b { display:block; font-size:21px; }
+  .label-btn span { display:block; font-size:15px; color:var(--muted); font-weight:400; }
+  .label-btn[aria-pressed="true"] { background:var(--accent2); border-color:var(--accent2); color:#fff; }
+  .label-btn[aria-pressed="true"] span { color:#e8f3ea; }
+  .seg { display:flex; gap:10px; flex-wrap:wrap; }
+  .seg button { flex:1; min-width:64px; }
+  .seg button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:800; }
+  .status { min-height:28px; font-weight:700; margin-top:10px; }
+  .status.err { color:var(--err); }
+  .status.ok { color:var(--accent2); }
+  .errbox { border:3px solid var(--err); border-radius:12px; padding:12px 16px; background:#fff5f5; }
+  .rank-item { border:2px solid var(--line); border-radius:12px; padding:12px 16px; margin:10px 0; background:#fff; }
+  .rank-item .rank-head { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .rank-item .rank-title { font-size:22px; font-weight:800; flex:1; min-width:180px; }
+  .move-btn { min-width:72px; font-size:22px; font-weight:800; }
+  details summary { cursor:pointer; font-weight:700; padding:8px 0; }
+  .checkline { display:flex; gap:12px; align-items:flex-start; margin:10px 0; font-size:19px; }
+  .checkline input { width:32px; height:32px; margin-top:2px; flex:none; }
+  footer { max-width:980px; margin:0 auto 40px; padding:0 16px; color:var(--muted); font-size:16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Session: alle Schritte an einem Tisch</h1>
+  <p class="muted">Vier Personen, fünf Aufgaben, ein Nachmittag. Alles bleibt in
+  diesem Browser — nichts wird hochgeladen. Am Ende jeder Aufgabe speicherst du
+  eine Datei und schickst sie an die Sitzungsleitung.</p>
+  <div class="card" id="overview-card">
+    <h2>Wer macht was — Stand</h2>
+    <div id="overview"></div>
+    <p class="muted">Ein Häkchen heißt: Datei gespeichert. Erst dann wird der
+    nächste Schritt freigeschaltet.</p>
+  </div>
+</header>
+<main>
+  <section class="card" id="setup-card">
+    <h2>Vorbereitung (Sitzungsleitung, einmalig)</h2>
+    <p>Lade die beiden Datensätze, die alle brauchen. Danach erscheinen die
+    Schritte von selbst.</p>
+    <div class="row">
+      <div class="grow">
+        <label for="setup-pairs">Reim-Paare laden <span class="muted">(rhyme-gold/pairs.csv)</span></label>
+        <input type="file" id="setup-pairs" accept=".csv,text/csv">
+        <p id="setup-pairs-status" class="muted">Noch nicht geladen.</p>
+      </div>
+      <div class="grow">
+        <label for="setup-pack">Rangliste laden <span class="muted">(pack.json aus der Ranglisten-Erzeugung)</span></label>
+        <input type="file" id="setup-pack" accept=".json,application/json">
+        <p id="setup-pack-status" class="muted">Noch nicht geladen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1 · Wer bist du?</h2>
+    <p class="muted">Tippe auf deinen Namen. Du siehst nur deine Schritte, in der
+    richtigen Reihenfolge.</p>
+    <div class="row" id="person-row"></div>
+  </section>
+
+  <div id="stages"></div>
+
+  <section class="card">
+    <h2>Zurücksetzen</h2>
+    <p class="muted">Löscht alle Antworten in diesem Browser (nicht die schon
+    gespeicherten Dateien). Nur benutzen, wenn wirklich von vorne begonnen
+    werden soll.</p>
+    <button id="reset-all">Alle Antworten löschen</button>
+    <p class="status" id="global-status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<footer>
+  Diese Seite ist Teil des Taktwerk-Eval-Kits (.github/eval/human/). Sie ersetzt
+  keine Einwilligung: Vor der Session klären die Sitzungsleitung und jede
+  Person, wer die gespeicherten Dateien bekommt und wie lange sie aufbewahrt
+  werden.
+</footer>
+
+<script>
+"use strict";
+/* ============ reine Kernfunktionen (ohne DOM, node-testbar) ============ */
+const ANSWER_HEADER = "## Deine Antwort";
+const LABELS = ["perfect", "near", "assonance", "stem", "suffix", "not"];
+const LABEL_INFO = {
+  perfect:   ["Perfekter Reim", "Betonter Vokal und alles danach gleich. Baum / Traum"],
+  near:      ["Fast ein Reim", "Fast gleich, aber ein Laut am Ende ist anders. Zug / Buch"],
+  assonance: ["Nur Vokale gleich", "Die Vokale klingen gleich, der Rest nicht. Wagen / Namen"],
+  stem:      ["Gleicher Wortstamm", "Gleicher Stamm, andere Vorsilbe. Bestellung / Vorstellung"],
+  suffix:    ["Nur die Endung gleich", "Gemeinsame Endung wie -ieren oder -ung. studieren / probieren"],
+  not:       ["Kein Reim", "Kein brauchbares Echo. Baum / Bein"],
+};
+const PERSONS = ["P1", "P2", "P3", "P4"];
+const STAGES_FOR = {
+  P1: ["round2", "rhyme", "ranking"],
+  P2: ["round2", "rhyme", "ranking"],
+  P3: ["round2", "adjudication", "ranking"],
+  P4: ["b1", "ranking"],
+};
+const STAGE_TITLES = {
+  round2: "Texte lesen und wählen",
+  rhyme: "Reim-Paare bewerten",
+  adjudication: "Bei Uneinigkeit entscheiden",
+  b1: "Texte prüfen und berichten",
+  ranking: "Rangliste erstellen",
+};
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+  const src = text.replace(/^﻿/, "");
+  for (let i = 0; i <= src.length; i++) {
+    const ch = src[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (src[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += ch;
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field); field = "";
+    } else if (ch === "\n" || i === src.length) {
+      row.push(field); field = "";
+      if (row.length > 1 || row[0] !== "") rows.push(row);
+      row = [];
+    } else if (ch !== "\r") {
+      field += ch;
+    }
+  }
+  if (!rows.length) return [];
+  const head = rows[0];
+  return rows.slice(1).map(r => {
+    const o = {};
+    head.forEach((h, idx) => { o[h] = r[idx] !== undefined ? r[idx] : ""; });
+    return o;
+  });
+}
+
+function csvEscape(v) {
+  const s = String(v === undefined || v === null ? "" : v);
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function parsePack(text) {
+  const parts = text.split(ANSWER_HEADER);
+  if (parts.length !== 2) {
+    return { error: `Die Datei muss genau einen Abschnitt „${ANSWER_HEADER}“ haben (gefunden: ${parts.length - 1}). Wurde die richtige Datei gewählt?` };
+  }
+  const [stimuli] = parts;
+  const lm = stimuli.match(/^Listener:\s*(\S+)/m) || text.match(/^Listener:\s*(\S+)/m);
+  const briefs = [];
+  const briefRe = /^##\s+(B0[1-5])\b[^\n]*$/gm;
+  const hits = [...stimuli.matchAll(briefRe)];
+  for (let i = 0; i < hits.length; i++) {
+    const start = hits[i].index;
+    const end = i + 1 < hits.length ? hits[i + 1].index : stimuli.length;
+    const section = stimuli.slice(start, end);
+    const title = hits[i][0].replace(/^##\s+/, "").trim();
+    const briefMatch = section.match(/\*\*Brief:\*\*\s*([\s\S]*?)(?=\n###\s)/);
+    const sets = { A: [], B: [] };
+    const setRe = /^###\s+Set\s+([AB])\s*$([\s\S]*?)(?=^###\s+Set\s+[AB]\s*$|^##\s|(?![\s\S]))/gm;
+    for (const sm of section.matchAll(setRe)) {
+      const setName = sm[1];
+      const body = sm[2];
+      const takeRe = /^####\s+Take\s+\d+\s*$([\s\S]*?)(?=^####\s+Take\s+\d+\s*$|^###\s+Set\s+[AB]\s*$|^##\s|(?![\s\S]))/gm;
+      for (const tm of body.matchAll(takeRe)) {
+        sets[setName].push(tm[1].replace(/\s+$/, ""));
+      }
+    }
+    briefs.push({
+      id: hits[i][1], title,
+      brief: briefMatch ? briefMatch[1].trim() : "",
+      setA: sets.A, setB: sets.B,
+    });
+  }
+  if (!briefs.length) return { error: "Keine Aufgaben (B01–B05) in der Datei gefunden. Wurde die richtige Datei gewählt?" };
+  return { listener: lm ? lm[1] : "?", briefs };
+}
+
+function buildCompletedPack(original, answers) {
+  const idx = original.indexOf(ANSWER_HEADER);
+  if (idx < 0) throw new Error("Antwort-Abschnitt fehlt in der Vorlage.");
+  const head = original.slice(0, idx);
+  let tail = original.slice(idx);
+  for (const [id, a] of Object.entries(answers)) {
+    if (a.choice) {
+      tail = tail.replace(new RegExp(`^${id}:\\s*.*$`, "m"), `${id}: ${a.choice}`);
+    }
+    if (a.conf) {
+      tail = tail.replace(new RegExp(`^${id} conf:\\s*.*$`, "m"), `${id} conf: ${a.conf}`);
+    }
+    if (a.reason && a.reason.trim()) {
+      const oneLine = a.reason.trim().replace(/\s*\n\s*/g, " ");
+      tail = tail.replace(new RegExp(`^${id} reason:.*$`, "m"), `${id} reason: ${oneLine}`);
+    }
+  }
+  return head + tail;
+}
+
+const LABELS_HEADER = "id,pair_a,pair_b,context,label,confidence,line_end_ok,comment";
+function buildLabelsCsv(pairs, answers) {
+  const lines = [LABELS_HEADER];
+  for (const p of pairs) {
+    const a = answers[p.id] || {};
+    lines.push([
+      p.id, p.pair_a, p.pair_b, p.context || "",
+      a.label || "", a.conf || "", a.lineEnd || "", a.comment || "",
+    ].map(csvEscape).join(","));
+  }
+  return lines.join("\n") + "\n";
+}
+
+function parseLabelsCsv(text) {
+  const rows = parseCsv(text);
+  const out = {};
+  for (const r of rows) {
+    const id = (r.id || "").trim();
+    const label = (r.label || "").trim().toLowerCase();
+    if (id && label) out[id] = { label, confidence: (r.confidence || "").trim(),
+                                  line_end_ok: (r.line_end_ok || "").trim(),
+                                  comment: (r.comment || "").trim() };
+  }
+  return out;
+}
+
+function splitDisagreements(pairs, labelsA, labelsB) {
+  const agreed = {}, disagreed = [];
+  for (const p of pairs) {
+    const a = labelsA[p.id], b = labelsB[p.id];
+    if (a && b && a.label === b.label) agreed[p.id] = a.label;
+    else disagreed.push({ pair: p, a: a || null, b: b || null });
+  }
+  return { agreed, disagreed };
+}
+
+function buildRankingResult(tester, pack, state) {
+  const result = {
+    tool: "taktwerk-rank",
+    version: 1,
+    pack: pack.id,
+    tester,
+    started: state.started || new Date().toISOString(),
+    exported: new Date().toISOString(),
+    order: state.order.slice(),
+    cuts: state.cuts || {},
+    topics: state.topics || {},
+    ratings: state.ratings || {},
+    pairs: Object.entries(state.pairs || {}).map(([id, v]) => ({ id, ...v })),
+    notes: (state.notes || "").trim(),
+  };
+  return result;
+}
+
+function validateTester(code) {
+  return /^[A-Za-z0-9_-]{2,20}$/.test((code || "").trim());
+}
+
+/* ============ Zustand ============ */
+const STORE_KEY = "taktwerk-session-v1";
+let S = {
+  setup: { pairsText: "", packText: "" },
+  labelsFiles: { A: "", B: "" },
+  person: "P1",
+  persons: {},
+};
+function blankPerson() {
+  return {
+    round2: { packText: "", fileName: "", listener: "", conditions: {}, answers: {}, done: false },
+    rhyme: { answers: {}, done: false },
+    adjudication: { decisions: {}, done: false },
+    b1: { name: "", date: "", mode: "", passages: {}, findings: {}, overall: "", done: false },
+    ranking: { tester: "", order: null, cuts: {}, ratings: {}, topics: {}, pairs: {}, notes: "", started: "", done: false },
+  };
+}
+for (const p of PERSONS) S.persons[p] = blankPerson();
+
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { /* volles Lager: Export bleibt möglich */ }
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.persons) S = Object.assign(S, parsed);
+    for (const p of PERSONS) {
+      if (!S.persons[p]) S.persons[p] = blankPerson();
+      else S.persons[p] = Object.assign(blankPerson(), S.persons[p]);
+    }
+  } catch (e) { /* kaputter Stand: frisch beginnen */ }
+}
+
+function pairsData() {
+  return S.setup.pairsText ? parseCsv(S.setup.pairsText) : [];
+}
+function packData() {
+  if (!S.setup.packText) return null;
+  try { return JSON.parse(S.setup.packText); } catch (e) { return null; }
+}
+function stageDone(person, stage) {
+  return !!(S.persons[person] && S.persons[person][stage] && S.persons[person][stage].done);
+}
+function stageIndex(person, stage) { return STAGES_FOR[person].indexOf(stage); }
+function stageUnlocked(person, stage) {
+  const idx = stageIndex(person, stage);
+  if (idx <= 0) return true;
+  return stageDone(person, STAGES_FOR[person][idx - 1]);
+}
+
+/* ============ kleine Helfer ============ */
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function download(filename, text, type) {
+  const blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function setStatus(node, msg, ok) {
+  if (!node) return;
+  node.textContent = msg;
+  node.className = "status " + (ok ? "ok" : "err");
+}
+function readFileInto(input, cb) {
+  const f = input.files && input.files[0];
+  if (!f) return;
+  f.text().then(cb).catch(() => cb(""));
+}
+
+/* ============ Übersicht ============ */
+function renderOverview() {
+  const holder = document.getElementById("overview");
+  holder.innerHTML = "";
+  const table = el("table", "progress");
+  const head = el("tr");
+  head.appendChild(el("th", null, "Person"));
+  for (const st of ["round2", "rhyme", "adjudication", "b1", "ranking"]) {
+    head.appendChild(el("th", null, STAGE_TITLES[st]));
+  }
+  table.appendChild(head);
+  for (const p of PERSONS) {
+    const tr = el("tr");
+    tr.appendChild(el("td", null, p));
+    for (const st of ["round2", "rhyme", "adjudication", "b1", "ranking"]) {
+      const td = el("td");
+      if (!STAGES_FOR[p].includes(st)) {
+        td.appendChild(el("span", "chip locked", "—"));
+      } else if (stageDone(p, st)) {
+        td.appendChild(el("span", "chip done", "✓ fertig"));
+      } else if (stageUnlocked(p, st)) {
+        td.appendChild(el("span", "chip open", "offen"));
+      } else {
+        td.appendChild(el("span", "chip locked", "gesperrt"));
+      }
+      tr.appendChild(td);
+    }
+    table.appendChild(tr);
+  }
+  holder.appendChild(table);
+  const prow = document.getElementById("person-row");
+  prow.innerHTML = "";
+  const captions = {
+    P1: "Texte wählen · Reime bewerten · Rangliste",
+    P2: "Texte wählen · Reime bewerten · Rangliste",
+    P3: "Texte wählen · Uneinigkeit entscheiden · Rangliste",
+    P4: "Texte prüfen (Review) · Rangliste",
+  };
+  for (const p of PERSONS) {
+    const b = el("button", "person-btn");
+    b.setAttribute("aria-pressed", String(S.person === p));
+    b.innerHTML = `<b>${p}</b><small>${captions[p]}</small>`;
+    b.addEventListener("click", () => { S.person = p; save(); renderAll(); });
+    prow.appendChild(b);
+  }
+}
+
+/* ============ Schritt: Round 2 ============ */
+function renderRound2(person, card) {
+  const st = S.persons[person].round2;
+  card.appendChild(el("h2", null, "Schritt 1: Texte lesen und wählen"));
+  const intro = el("p", null,
+    "Du bekommst fünf Aufgaben. Zu jeder Aufgabe stehen zwei Sets (A und B) mit je drei Texten. " +
+    "Lies alles in Ruhe. Wähle dann bei jeder Aufgabe das Set, das du lieber selbst geschrieben hättest. " +
+    "Ein Unentschieden gibt es nicht.");
+  card.appendChild(intro);
+  const condBox = el("div");
+  const conds = [
+    ["native", "Deutsch ist meine Mutter- oder nahezu Muttersprache."],
+    ["unknown", "Ich kenne diese Texte nicht."],
+    ["alone", "Ich arbeite allein, ohne KI oder Hilfe, und spreche mit niemandem über meine Auswahl, bis alle fertig sind."],
+  ];
+  for (const [key, text] of conds) {
+    const lab = el("label", "checkline");
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = !!st.conditions[key];
+    cb.addEventListener("change", () => { st.conditions[key] = cb.checked; save(); renderStages(); });
+    lab.appendChild(cb);
+    lab.appendChild(el("span", null, text));
+    condBox.appendChild(lab);
+  }
+  card.appendChild(condBox);
+  const allConds = conds.every(([k]) => st.conditions[k]);
+  const loadRow = el("div", "row");
+  const fileLab = el("label", null, "Deine Paket-Datei laden (T04.md, T05.md oder T06.md):");
+  const fileIn = document.createElement("input");
+  fileIn.type = "file"; fileIn.accept = ".md,text/markdown";
+  loadRow.appendChild(fileLab); loadRow.appendChild(fileIn);
+  card.appendChild(loadRow);
+  const status = el("p", "status", "");
+  status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
+  let parsed = null;
+  if (st.packText) {
+    parsed = parsePack(st.packText);
+    if (parsed.error) {
+      const eb = el("div", "errbox", parsed.error);
+      card.appendChild(eb);
+    } else {
+      card.appendChild(el("p", null, `Paket für ${parsed.listener} geladen — ${parsed.briefs.length} Aufgaben.`));
+    }
+  }
+  fileIn.addEventListener("change", () => {
+    readFileInto(fileIn, (text) => {
+      st.packText = text; st.fileName = (fileIn.files[0] || {}).name || "antwort.md";
+      save(); renderStages();
+    });
+  });
+  if (parsed && !parsed.error) {
+    const chosen = parsed.briefs.filter(b => st.answers[b.id] && st.answers[b.id].choice).length;
+    card.appendChild(el("p", null, `Fortschritt: ${chosen} von ${parsed.briefs.length} Aufgaben gewählt.`));
+    for (const brief of parsed.briefs) {
+      const bc = el("div", "card");
+      bc.appendChild(el("h3", null, brief.title));
+      if (brief.brief) bc.appendChild(el("p", "muted", brief.brief));
+      for (const [setName, takes] of [["A", brief.setA], ["B", brief.setB]]) {
+        const h = el("h3", null, `Set ${setName}`);
+        bc.appendChild(h);
+        takes.forEach((take, i) => {
+          const d = el("div", "take");
+          d.appendChild(el("h4", null, `Text ${i + 1}`));
+          const pre = el("pre", null, take);
+          d.appendChild(pre);
+          bc.appendChild(d);
+        });
+      }
+      const choiceRow = el("div", "row");
+      for (const opt of ["A", "B"]) {
+        const btn = el("button", "big-choice", `Ich nehme Set ${opt}`);
+        btn.disabled = !allConds;
+        btn.setAttribute("aria-pressed", String(st.answers[brief.id]?.choice === opt));
+        btn.addEventListener("click", () => {
+          st.answers[brief.id] = st.answers[brief.id] || {};
+          st.answers[brief.id].choice = opt;
+          save(); renderStages();
+        });
+        choiceRow.appendChild(btn);
+      }
+      bc.appendChild(choiceRow);
+      if (!allConds) bc.appendChild(el("p", "muted", "Bitte oben die drei Häkchen setzen, dann kannst du wählen."));
+      const confLab = el("label", null, "Wie sicher bist du? (freiwillig)");
+      const seg = el("div", "seg");
+      [["1", "1 = geraten"], ["2", "2 = ziemlich sicher"], ["3", "3 = ganz klar"]].forEach(([v, t]) => {
+        const b = el("button", null, t);
+        b.setAttribute("aria-pressed", String(st.answers[brief.id]?.conf === v));
+        b.addEventListener("click", () => {
+          st.answers[brief.id] = st.answers[brief.id] || {};
+          if (st.answers[brief.id].conf === v) delete st.answers[brief.id].conf;
+          else st.answers[brief.id].conf = v;
+          save(); renderStages();
+        });
+        seg.appendChild(b);
+      });
+      bc.appendChild(confLab); bc.appendChild(seg);
+      const reasonLab = el("label", null, "Die schwächste Zeile oder ein Satz dazu (freiwillig)");
+      const ta = document.createElement("textarea");
+      ta.value = st.answers[brief.id]?.reason || "";
+      ta.placeholder = "z. B. „Die dritte Zeile in Set B wirkt gestellt.“";
+      ta.addEventListener("input", () => {
+        st.answers[brief.id] = st.answers[brief.id] || {};
+        st.answers[brief.id].reason = ta.value;
+        save();
+      });
+      bc.appendChild(reasonLab); bc.appendChild(ta);
+      card.appendChild(bc);
+    }
+    const exportRow = el("div", "row");
+    const exportBtn = el("button", "primary", "Antworten speichern (fertige Datei herunterladen)");
+    exportBtn.addEventListener("click", () => {
+      const missing = parsed.briefs.filter(b => !st.answers[b.id]?.choice).map(b => b.id);
+      if (!allConds) { setStatus(status, "Bitte zuerst die drei Häkchen oben setzen.", false); return; }
+      if (missing.length) {
+        setStatus(status, `Noch nicht beantwortet: ${missing.join(", ")}. Bitte jede Aufgabe wählen.`, false);
+        return;
+      }
+      if (!confirm("Wirklich fertig? Die gespeicherte Datei ist deine endgültige Antwort. Danach wird dieser Schritt als fertig markiert.")) return;
+      const out = buildCompletedPack(st.packText, st.answers);
+      download(st.fileName || "antwort.md", out);
+      st.done = true;
+      save(); renderAll();
+      setStatus(status, "Gespeichert. Schicke die Datei an die Sitzungsleitung. Weiter geht es mit dem nächsten Schritt.", true);
+    });
+    exportRow.appendChild(exportBtn);
+    card.appendChild(exportRow);
+  }
+  card.appendChild(status);
+}
+
+/* ============ Schritt: Reime bewerten ============ */
+function renderRhyme(person, card) {
+  const st = S.persons[person].rhyme;
+  card.appendChild(el("h2", null, "Dein Schritt: Reim-Paare bewerten"));
+  card.appendChild(el("p", null,
+    "Du bekommst Wortpaare. Lies jedes Paar laut vor — nur nach dem Klang entscheiden, nicht nach der Schreibweise. " +
+    "Wähle die passende Antwort und sag, wie sicher du bist."));
+  const pairs = pairsData();
+  if (!S.setup.pairsText) {
+    card.appendChild(el("div", "errbox",
+      "Die Reim-Paare sind noch nicht geladen. Die Sitzungsleitung muss oben unter „Vorbereitung“ die Datei pairs.csv laden."));
+    return;
+  }
+  if (!pairs.length) {
+    card.appendChild(el("div", "errbox", "In der geladenen Datei wurden keine Paare gefunden."));
+    return;
+  }
+  const answered = pairs.filter(p => st.answers[p.id]?.label).length;
+  card.appendChild(el("p", null, `Fortschritt: ${answered} von ${pairs.length} Paaren bewertet.`));
+  const status = el("p", "status", ""); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
+  const navRow = el("div", "row");
+  let currentIdx = pairs.findIndex(p => !st.answers[p.id]?.label);
+  if (currentIdx < 0) currentIdx = pairs.length - 1;
+  let shownIdx = currentIdx;
+  const holder = el("div");
+  function renderPair() {
+    holder.innerHTML = "";
+    const p = pairs[shownIdx];
+    const a = st.answers[p.id] || {};
+    const box = el("div", "card");
+    box.appendChild(el("h3", null, `Paar ${shownIdx + 1} von ${pairs.length} · ${p.id}`));
+    if (p.context) box.appendChild(el("p", "muted", `Zusammenhang: ${p.context}`));
+    const words = el("div", "row");
+    words.appendChild(el("div", "pair-word grow", p.pair_a));
+    words.appendChild(el("div", "pair-word grow", p.pair_b));
+    box.appendChild(words);
+    box.appendChild(el("h3", null, "Wie klingt das Paar zusammen?"));
+    const grid = el("div", "label-grid");
+    for (const key of LABELS) {
+      const [title, desc] = LABEL_INFO[key];
+      const b = el("button", "label-btn");
+      b.setAttribute("aria-pressed", String(a.label === key));
+      b.innerHTML = `<b>${title}</b><span>${desc}</span>`;
+      b.addEventListener("click", () => {
+        st.answers[p.id] = st.answers[p.id] || {};
+        st.answers[p.id].label = st.answers[p.id].label === key ? "" : key;
+        if (!st.answers[p.id].label) delete st.answers[p.id].label;
+        save(); renderPair(); renderProgressLine();
+      });
+      grid.appendChild(b);
+    }
+    box.appendChild(grid);
+    const confLab = el("label", null, "Wie sicher bist du? (freiwillig)");
+    const seg = el("div", "seg");
+    [["1", "1 = geraten"], ["2", "2 = ziemlich sicher"], ["3", "3 = ganz klar"]].forEach(([v, t]) => {
+      const b = el("button", null, t);
+      b.setAttribute("aria-pressed", String(a.conf === v));
+      b.addEventListener("click", () => {
+        st.answers[p.id] = st.answers[p.id] || {};
+        if (st.answers[p.id].conf === v) delete st.answers[p.id].conf;
+        else st.answers[p.id].conf = v;
+        save(); renderPair();
+      });
+      seg.appendChild(b);
+    });
+    box.appendChild(confLab); box.appendChild(seg);
+    const leLab = el("label", null, "Würdest du das Paar am Ende eines Takts akzeptieren? (freiwillig)");
+    const leSeg = el("div", "seg");
+    [["yes", "Ja"], ["no", "Nein"]].forEach(([v, t]) => {
+      const b = el("button", null, t);
+      b.setAttribute("aria-pressed", String(a.lineEnd === v));
+      b.addEventListener("click", () => {
+        st.answers[p.id] = st.answers[p.id] || {};
+        if (st.answers[p.id].lineEnd === v) delete st.answers[p.id].lineEnd;
+        else st.answers[p.id].lineEnd = v;
+        save(); renderPair();
+      });
+      leSeg.appendChild(b);
+    });
+    box.appendChild(leLab); box.appendChild(leSeg);
+    const comLab = el("label", null, "Anmerkung (freiwillig)");
+    const ta = document.createElement("textarea");
+    ta.value = a.comment || "";
+    ta.placeholder = "Nur wenn dir etwas auffällt, z. B. Wortspiel oder gleiche Wörter.";
+    ta.addEventListener("input", () => {
+      st.answers[p.id] = st.answers[p.id] || {};
+      st.answers[p.id].comment = ta.value;
+      save();
+    });
+    box.appendChild(comLab); box.appendChild(ta);
+    holder.appendChild(box);
+  }
+  function renderProgressLine() {
+    const done = pairs.filter(p => st.answers[p.id]?.label).length;
+    progressLine.textContent = `Fortschritt: ${done} von ${pairs.length} bewertet.`;
+  }
+  const progressLine = el("p", null, "");
+  const prevBtn = el("button", null, "← Zurück");
+  const nextBtn = el("button", null, "Weiter →");
+  const jumpBtn = el("button", null, "Zu offenen Fragen springen");
+  prevBtn.addEventListener("click", () => { if (shownIdx > 0) { shownIdx--; renderPair(); } });
+  nextBtn.addEventListener("click", () => { if (shownIdx < pairs.length - 1) { shownIdx++; renderPair(); } });
+  jumpBtn.addEventListener("click", () => {
+    const n = pairs.findIndex(p => !st.answers[p.id]?.label);
+    if (n >= 0) { shownIdx = n; renderPair(); setStatus(status, `Weiter bei Paar ${n + 1} (${pairs[n].id}).`, true); }
+    else setStatus(status, "Alle Paare sind bewertet.", true);
+  });
+  navRow.appendChild(prevBtn); navRow.appendChild(nextBtn); navRow.appendChild(jumpBtn);
+  card.appendChild(progressLine);
+  card.appendChild(holder);
+  card.appendChild(navRow);
+  renderPair(); renderProgressLine();
+  const exportRow = el("div", "row");
+  const exportBtn = el("button", "primary", "Bewertungen speichern (CSV herunterladen)");
+  exportBtn.addEventListener("click", () => {
+    const missing = pairs.filter(p => !st.answers[p.id]?.label);
+    if (missing.length) {
+      setStatus(status,
+        `Noch ${missing.length} offen (z. B. ${missing.slice(0, 3).map(p => p.id).join(", ")}). Bitte erst alle beantworten — oder mit dem Knopf oben weiterspringen.`, false);
+      return;
+    }
+    if (!confirm("Wirklich fertig? Alle Paare sind bewertet.")) return;
+    download(`labels-${person}.csv`, buildLabelsCsv(pairs, st.answers), "text/csv;charset=utf-8");
+    st.done = true;
+    save(); renderAll();
+    setStatus(status, "Gespeichert. Weiter geht es mit dem nächsten Schritt.", true);
+  });
+  exportRow.appendChild(exportBtn);
+  card.appendChild(exportRow);
+  card.appendChild(status);
+}
+
+/* ============ Schritt: Adjudikation (P3) ============ */
+function renderAdjudication(person, card) {
+  const st = S.persons[person].adjudication;
+  card.appendChild(el("h2", null, "Dein Schritt: Bei Uneinigkeit entscheiden"));
+  card.appendChild(el("p", null,
+    "Zwei Personen haben dieselben Paare bewertet. Wo sie sich uneinig sind, entscheidest du allein. " +
+    "Wo sie sich einig sind, wird ihre gemeinsame Antwort übernommen."));
+  const pairs = pairsData();
+  if (!pairs.length) {
+    card.appendChild(el("div", "errbox", "Die Reim-Paare sind noch nicht geladen (oben unter „Vorbereitung“)."));
+    return;
+  }
+  const loadRow = el("div", "row");
+  const mk = (key, label) => {
+    const wrap = el("div", "grow");
+    wrap.appendChild(el("label", null, label));
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = ".csv,text/csv";
+    inp.addEventListener("change", () => readFileInto(inp, (text) => {
+      S.labelsFiles[key] = text; save(); renderStages();
+    }));
+    wrap.appendChild(inp);
+    wrap.appendChild(el("p", "muted", S.labelsFiles[key] ? "Geladen ✓" : "Noch nicht geladen."));
+    return wrap;
+  };
+  loadRow.appendChild(mk("A", "Bewertungen Person 1 (labels-P1.csv)"));
+  loadRow.appendChild(mk("B", "Bewertungen Person 2 (labels-P2.csv)"));
+  card.appendChild(loadRow);
+  if (!S.labelsFiles.A || !S.labelsFiles.B) {
+    card.appendChild(el("p", "muted", "Sobald beide Dateien geladen sind, erscheinen hier nur die Paare mit Uneinigkeit."));
+    return;
+  }
+  const labelsA = parseLabelsCsv(S.labelsFiles.A);
+  const labelsB = parseLabelsCsv(S.labelsFiles.B);
+  const { agreed, disagreed } = splitDisagreements(pairs, labelsA, labelsB);
+  card.appendChild(el("p", null,
+    `Einig bei ${Object.keys(agreed).length} Paaren. Zu entscheiden: ${disagreed.length}.`));
+  const status = el("p", "status", ""); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
+  for (const d of disagreed) {
+    const box = el("div", "card");
+    box.appendChild(el("h3", null, `${d.pair.pair_a} / ${d.pair.pair_b}`));
+    if (d.pair.context) box.appendChild(el("p", "muted", `Zusammenhang: ${d.pair.context}`));
+    box.appendChild(el("p", null,
+      `Person 1: ${d.a ? LABEL_INFO[d.a.label][0] : "keine Antwort"}${d.a && d.a.comment ? " — „" + d.a.comment + "“" : ""}`));
+    box.appendChild(el("p", null,
+      `Person 2: ${d.b ? LABEL_INFO[d.b.label][0] : "keine Antwort"}${d.b && d.b.comment ? " — „" + d.b.comment + "“" : ""}`));
+    const grid = el("div", "label-grid");
+    for (const key of LABELS) {
+      const [title, desc] = LABEL_INFO[key];
+      const b = el("button", "label-btn");
+      b.setAttribute("aria-pressed", String(st.decisions[d.pair.id]?.label === key));
+      b.innerHTML = `<b>${title}</b><span>${desc}</span>`;
+      b.addEventListener("click", () => {
+        st.decisions[d.pair.id] = st.decisions[d.pair.id] || {};
+        st.decisions[d.pair.id].label = st.decisions[d.pair.id].label === key ? "" : key;
+        if (!st.decisions[d.pair.id].label) delete st.decisions[d.pair.id].label;
+        save(); renderStages();
+      });
+      grid.appendChild(b);
+    }
+    box.appendChild(grid);
+    card.appendChild(box);
+  }
+  const exportRow = el("div", "row");
+  const exportBtn = el("button", "primary", "Entscheidungen speichern (CSV herunterladen)");
+  exportBtn.addEventListener("click", () => {
+    const missing = disagreed.filter(d => !st.decisions[d.pair.id]?.label);
+    if (missing.length) {
+      setStatus(status, `Noch ${missing.length} offen (z. B. ${missing.slice(0, 3).map(d => d.pair.id).join(", ")}).`, false);
+      return;
+    }
+    const answers = {};
+    for (const p of pairs) {
+      if (st.decisions[p.id]?.label) answers[p.id] = st.decisions[p.id];
+      else if (agreed[p.id]) answers[p.id] = { label: agreed[p.id] };
+    }
+    download("adjudikation.csv", buildLabelsCsv(pairs, answers), "text/csv;charset=utf-8");
+    st.done = true;
+    save(); renderAll();
+    setStatus(status, "Gespeichert. Weiter geht es mit der Rangliste.", true);
+  });
+  exportRow.appendChild(exportBtn);
+  card.appendChild(exportRow);
+  card.appendChild(status);
+}
+
+/* ============ Schritt: B1 Review (P4) ============ */
+function renderB1(person, card) {
+  const st = S.persons[person].b1;
+  card.appendChild(el("h2", null, "Dein Schritt: Texte prüfen und berichten"));
+  card.appendChild(el("p", null,
+    "Lies (oder sprich/rappe) die Texte laut durch und halte fest, was dir auffällt: " +
+    "Stellen, die nicht natürlich klingen, und Stellen, die gut funktionieren. Schreib in deinen eigenen Worten."));
+  const status = el("p", "status", ""); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
+  const nameLab = el("label", null, "Dein Name oder Code (für das Protokoll)");
+  const nameIn = document.createElement("input");
+  nameIn.type = "text"; nameIn.value = st.name || "";
+  nameIn.placeholder = "z. B. dein Name oder ein Code wie R1";
+  nameIn.addEventListener("input", () => { st.name = nameIn.value; save(); });
+  card.appendChild(nameLab); card.appendChild(nameIn);
+  const dateLab = el("label", null, "Datum");
+  const dateIn = document.createElement("input");
+  dateIn.type = "text"; dateIn.value = st.date || new Date().toISOString().slice(0, 10);
+  dateIn.addEventListener("input", () => { st.date = dateIn.value; save(); });
+  card.appendChild(dateLab); card.appendChild(dateIn);
+  card.appendChild(el("h3", null, "Welche Texte hast du geprüft?"));
+  const passageNames = ["Laufzettel", "Rückgabe", "Nicht rangehen", "Spätschicht", "Zeugenzeile", "Kaliber"];
+  for (const name of passageNames) {
+    const lab = el("label", "checkline");
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = !!st.passages[name];
+    cb.addEventListener("change", () => { st.passages[name] = cb.checked; save(); renderStages(); });
+    lab.appendChild(cb);
+    lab.appendChild(el("span", null, name));
+    card.appendChild(lab);
+  }
+  card.appendChild(el("h3", null, "Wie hast du geprüft?"));
+  const modes = [
+    ["laut", "Laut vorgelesen"],
+    ["gerappt", "Gerappt / im Rhythmus gesprochen"],
+    ["still", "Still gelesen"],
+  ];
+  const modeSeg = el("div", "seg");
+  for (const [v, t] of modes) {
+    const b = el("button", null, t);
+    b.setAttribute("aria-pressed", String(st.mode === v));
+    b.addEventListener("click", () => { st.mode = st.mode === v ? "" : v; save(); renderStages(); });
+    modeSeg.appendChild(b);
+  }
+  card.appendChild(modeSeg);
+  const checked = passageNames.filter(n => st.passages[n]);
+  for (const name of checked) {
+    const lab = el("label", null, `Was fällt dir bei „${name}“ auf?`);
+    const ta = document.createElement("textarea");
+    ta.value = st.findings[name] || "";
+    ta.placeholder = "Starke Stellen, holprige Stellen, unnatürliche Wörter — gern mit Zeile zitieren.";
+    ta.addEventListener("input", () => { st.findings[name] = ta.value; save(); });
+    card.appendChild(lab); card.appendChild(ta);
+  }
+  const ovLab = el("label", null, "Insgesamt: Was ist dir am wichtigsten?");
+  const ov = document.createElement("textarea");
+  ov.value = st.overall || "";
+  ov.placeholder = "Dein Gesamteindruck in ein paar Sätzen.";
+  ov.addEventListener("input", () => { st.overall = ov.value; save(); });
+  card.appendChild(ovLab); card.appendChild(ov);
+  const exportRow = el("div", "row");
+  const exportBtn = el("button", "primary", "Bericht speichern");
+  exportBtn.addEventListener("click", () => {
+    if (!st.name.trim()) { setStatus(status, "Bitte Name oder Code eintragen.", false); return; }
+    if (!checked.length) { setStatus(status, "Bitte mindestens einen geprüften Text anhaken.", false); return; }
+    if (!st.mode) { setStatus(status, "Bitte wählen, wie du geprüft hast.", false); return; }
+    if (!st.overall.trim()) { setStatus(status, "Bitte noch den Gesamteindruck schreiben.", false); return; }
+    const modeText = { laut: "laut vorgelesen", gerappt: "gerappt / im Rhythmus gesprochen", still: "still gelesen" }[st.mode];
+    let md = `# Native-Prüfung (B1)\n\n- Person: ${st.name.trim()}\n- Datum: ${st.date || new Date().toISOString().slice(0, 10)}\n- Geprüft: ${modeText}\n- Texte: ${checked.join(", ")}\n`;
+    for (const name of checked) {
+      md += `\n## ${name}\n\n${(st.findings[name] || "").trim() || "(keine Anmerkung)"}\n`;
+    }
+    md += `\n## Gesamteindruck\n\n${st.overall.trim()}\n`;
+    download("b1-review.md", md);
+    st.done = true;
+    save(); renderAll();
+    setStatus(status, "Gespeichert. Weiter geht es mit der Rangliste.", true);
+  });
+  exportRow.appendChild(exportBtn);
+  card.appendChild(exportRow);
+  card.appendChild(status);
+}
+
+/* ============ Schritt: Ranking ============ */
+function renderRanking(person, card) {
+  const st = S.persons[person].ranking;
+  card.appendChild(el("h2", null, "Letzter Schritt: Rangliste erstellen"));
+  const pack = packData();
+  if (!pack) {
+    card.appendChild(el("div", "errbox",
+      "Die Ranglisten-Daten sind noch nicht geladen. Die Sitzungsleitung muss oben unter „Vorbereitung“ die pack.json laden."));
+    return;
+  }
+  const items = pack.items || [];
+  if (!st.order || st.order.length !== items.length) {
+    st.order = items.map(i => i.id);
+    st.started = new Date().toISOString();
+  }
+  const byId = Object.fromEntries(items.map(i => [i.id, i]));
+  card.appendChild(el("p", null,
+    "Lies zuerst alle Texte (aufklappen). Dann sortiere sie: oben der stärkste Text, unten der schwächste. " +
+    "Sortiere nach Ausführung, nicht nach Thema. Wähle pro Text die schwächste Zeile und gib Punkte von 1 (schwach) bis 5 (stark)."));
+  const status = el("p", "status", ""); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
+  const codeLab = el("label", null, "Dein Tester-Code (2–20 Zeichen: Buchstaben, Zahlen, _ oder -)");
+  const codeIn = document.createElement("input");
+  codeIn.type = "text"; codeIn.value = st.tester || person;
+  codeIn.addEventListener("input", () => { st.tester = codeIn.value; save(); });
+  card.appendChild(codeLab); card.appendChild(codeIn);
+  const list = el("div");
+  st.order.forEach((id, idx) => {
+    const item = byId[id];
+    if (!item) return;
+    const box = el("div", "rank-item");
+    const head = el("div", "rank-head");
+    head.appendChild(el("span", "rank-title", `${idx + 1}. ${item.label || id}`));
+    if (idx > 0) {
+      const up = el("button", "move-btn", "↑");
+      up.setAttribute("aria-label", `${item.label || id} nach oben`);
+      up.addEventListener("click", () => {
+        [st.order[idx - 1], st.order[idx]] = [st.order[idx], st.order[idx - 1]];
+        save(); renderStages();
+      });
+      head.appendChild(up);
+    }
+    if (idx < st.order.length - 1) {
+      const down = el("button", "move-btn", "↓");
+      down.setAttribute("aria-label", `${item.label || id} nach unten`);
+      down.addEventListener("click", () => {
+        [st.order[idx + 1], st.order[idx]] = [st.order[idx], st.order[idx + 1]];
+        save(); renderStages();
+      });
+      head.appendChild(down);
+    }
+    box.appendChild(head);
+    const details = document.createElement("details");
+    details.appendChild(el("summary", null, "Text anzeigen"));
+    const pre = el("pre", null, (item.lines || []).join("\n"));
+    details.appendChild(pre);
+    box.appendChild(details);
+    const cutLab = el("label", null, "Schwächste Zeile");
+    const sel = document.createElement("select");
+    const lines = item.lines || [];
+    const ph = document.createElement("option");
+    ph.value = ""; ph.textContent = "— bitte wählen —";
+    sel.appendChild(ph);
+    lines.forEach((line, li) => {
+      if (!line.trim() || line.trim().startsWith("[")) return;
+      const o = document.createElement("option");
+      o.value = String(li);
+      o.textContent = `Zeile ${li + 1}: ${line.trim().slice(0, 70)}`;
+      sel.appendChild(o);
+    });
+    if (st.cuts[id] && st.cuts[id].index !== undefined) sel.value = String(st.cuts[id].index);
+    sel.addEventListener("change", () => {
+      const val = parseInt(sel.value, 10);
+      if (Number.isNaN(val)) delete st.cuts[id];
+      else st.cuts[id] = { index: val, text: lines[val] };
+      save();
+    });
+    box.appendChild(cutLab); box.appendChild(sel);
+    for (const axis of ["natural", "craft", "voice", "memory"]) {
+      const names = { natural: "Natürlichkeit", craft: "Handwerk", voice: "Stimme", memory: "Bleibt hängen" };
+      const lab = el("label", null, `${names[axis]} (1 = schwach bis 5 = stark)`);
+      const seg = el("div", "seg");
+      for (let v = 1; v <= 5; v++) {
+        const b = el("button", null, String(v));
+        const cur = st.ratings[id] && st.ratings[id][axis];
+        b.setAttribute("aria-pressed", String(cur === v));
+        b.addEventListener("click", () => {
+          st.ratings[id] = st.ratings[id] || {};
+          if (st.ratings[id][axis] === v) delete st.ratings[id][axis];
+          else st.ratings[id][axis] = v;
+          save(); renderStages();
+        });
+        seg.appendChild(b);
+      }
+      box.appendChild(lab); box.appendChild(seg);
+    }
+    const topicLab = el("label", null, "Thema interessiert dich? (freiwillig, 1–5)");
+    const tseg = el("div", "seg");
+    for (let v = 1; v <= 5; v++) {
+      const b = el("button", null, String(v));
+      b.setAttribute("aria-pressed", String(st.topics[id] === v));
+      b.addEventListener("click", () => {
+        if (st.topics[id] === v) delete st.topics[id];
+        else st.topics[id] = v;
+        save(); renderStages();
+      });
+      tseg.appendChild(b);
+    }
+    box.appendChild(topicLab); box.appendChild(tseg);
+    list.appendChild(box);
+  });
+  card.appendChild(list);
+  const pairs = pack.pairs || [];
+  if (pairs.length) {
+    card.appendChild(el("h3", null, "Direktvergleich"));
+    card.appendChild(el("p", "muted", "Welcher Text ist besser?"));
+    for (const pair of pairs) {
+      const box = el("div", "card");
+      box.appendChild(el("h3", null, pair.id));
+      const row = el("div", "row");
+      for (const [side, obj] of [["a", pair.a], ["b", pair.b]]) {
+        const d = el("div", "take grow");
+        d.appendChild(el("h4", null, (obj && obj.label) || side.toUpperCase()));
+        d.appendChild(el("pre", null, ((obj && obj.lines) || []).join("\n")));
+        box.appendChild(d);
+      }
+      card.appendChild(box);
+      const seg = el("div", "seg");
+      for (const [v, t] of [["a", "Links ist besser"], ["tie", "Gleichstand"], ["b", "Rechts ist besser"]]) {
+        const b = el("button", null, t);
+        b.setAttribute("aria-pressed", String(st.pairs[pair.id]?.choice === v));
+        b.addEventListener("click", () => {
+          st.pairs[pair.id] = st.pairs[pair.id] || {};
+          st.pairs[pair.id].choice = st.pairs[pair.id].choice === v ? "" : v;
+          if (!st.pairs[pair.id].choice) delete st.pairs[pair.id].choice;
+          save(); renderStages();
+        });
+        seg.appendChild(b);
+      }
+      box.appendChild(seg);
+      card.appendChild(box);
+    }
+  }
+  const notesLab = el("label", null, "Anmerkungen (freiwillig)");
+  const notes = document.createElement("textarea");
+  notes.value = st.notes || "";
+  notes.addEventListener("input", () => { st.notes = notes.value; save(); });
+  card.appendChild(notesLab); card.appendChild(notes);
+  const exportRow = el("div", "row");
+  const exportBtn = el("button", "primary", "Rangliste speichern (JSON herunterladen)");
+  exportBtn.addEventListener("click", () => {
+    const tester = (st.tester || "").trim();
+    if (!validateTester(tester)) {
+      setStatus(status, "Bitte einen Tester-Code mit 2–20 Zeichen (Buchstaben, Zahlen, _ oder -) eintragen.", false);
+      return;
+    }
+    const missingCuts = items.filter(i => !st.cuts[i.id]).map(i => i.label || i.id);
+    if (missingCuts.length) {
+      setStatus(status, `Noch schwächste Zeile wählen für: ${missingCuts.join(", ")}.`, false);
+      return;
+    }
+    const missingPairs = pairs.filter(p => !st.pairs[p.id]?.choice).map(p => p.id);
+    if (missingPairs.length) {
+      setStatus(status, `Noch Direktvergleich offen: ${missingPairs.join(", ")}.`, false);
+      return;
+    }
+    if (!confirm("Wirklich fertig? Bitte vorher die Reihenfolge noch einmal prüfen (oben = stärkster Text).")) return;
+    const result = buildRankingResult(tester, pack, st);
+    download(`taktwerk-rank-${tester}-${pack.id}.json`, JSON.stringify(result, null, 2), "application/json");
+    st.done = true;
+    save(); renderAll();
+    setStatus(status, "Gespeichert. Schicke die JSON-Datei an die Sitzungsleitung.", true);
+  });
+  exportRow.appendChild(exportBtn);
+  card.appendChild(exportRow);
+  card.appendChild(status);
+}
+
+/* ============ Bühne rendern ============ */
+const RENDERERS = {
+  round2: renderRound2,
+  rhyme: renderRhyme,
+  adjudication: renderAdjudication,
+  b1: renderB1,
+  ranking: renderRanking,
+};
+function renderStages() {
+  const holder = document.getElementById("stages");
+  holder.innerHTML = "";
+  const person = S.person;
+  for (const stage of STAGES_FOR[person]) {
+    const card = el("section", "card");
+    const unlocked = stageUnlocked(person, stage);
+    if (!unlocked) card.classList.add("locked");
+    const head = el("div", "row");
+    head.appendChild(el("h2", null, `${stageIndex(person, stage) + 1} · ${STAGE_TITLES[stage]}`));
+    head.appendChild(el("span",
+      stageDone(person, stage) ? "chip done" : "chip open",
+      stageDone(person, stage) ? "✓ fertig" : (unlocked ? "offen" : "gesperrt")));
+    card.appendChild(head);
+    if (!unlocked) {
+      const prev = STAGES_FOR[person][stageIndex(person, stage) - 1];
+      card.appendChild(el("p", "muted",
+        `Dieser Schritt wird freigeschaltet, sobald „${STAGE_TITLES[prev]}“ gespeichert ist. ` +
+        "So kann nichts durcheinandergeraten."));
+    } else {
+      RENDERERS[stage](person, card);
+    }
+    const clearRow = el("div", "row");
+    const clearBtn = el("button", null, "Antworten dieses Schritts löschen");
+    clearBtn.addEventListener("click", () => {
+      if (!confirm("Antworten dieses Schritts wirklich löschen? Bereits gespeicherte Dateien bleiben unberührt.")) return;
+      const fresh = blankPerson()[stage];
+      S.persons[person][stage] = fresh;
+      save(); renderAll();
+    });
+    clearRow.appendChild(clearBtn);
+    card.appendChild(clearRow);
+    holder.appendChild(card);
+  }
+}
+function renderSetup() {
+  const ps = document.getElementById("setup-pairs-status");
+  const ks = document.getElementById("setup-pack-status");
+  if (ps) ps.textContent = S.setup.pairsText
+    ? `✓ Geladen (${pairsData().length} Paare).` : "Noch nicht geladen.";
+  if (ks) {
+    const pack = packData();
+    ks.textContent = S.setup.packText
+      ? (pack ? `✓ Geladen (${(pack.items || []).length} Texte, ${pack.id}).` : "Datei konnte nicht gelesen werden.")
+      : "Noch nicht geladen.";
+  }
+}
+function renderAll() {
+  renderOverview();
+  renderSetup();
+  renderStages();
+}
+function init() {
+  load();
+  renderAll();
+  document.getElementById("setup-pairs").addEventListener("change", (e) => {
+    readFileInto(e.target, (text) => { S.setup.pairsText = text; save(); renderAll(); });
+  });
+  document.getElementById("setup-pack").addEventListener("change", (e) => {
+    readFileInto(e.target, (text) => { S.setup.packText = text; save(); renderAll(); });
+  });
+  document.getElementById("reset-all").addEventListener("click", () => {
+    if (!confirm("Alle Antworten in diesem Browser löschen? Bereits heruntergeladene Dateien bleiben auf deinem Gerät.")) return;
+    localStorage.removeItem(STORE_KEY);
+    S = { setup: { pairsText: "", packText: "" }, labelsFiles: { A: "", B: "" }, person: "P1", persons: {} };
+    for (const p of PERSONS) S.persons[p] = blankPerson();
+    save(); renderAll();
+    setStatus(document.getElementById("global-status"), "Alles gelöscht. Bitte Vorbereitung und Schritte neu laden.", true);
+  });
+}
+
+if (typeof document !== "undefined") {
+  init();
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    parseCsv, csvEscape, parsePack, buildCompletedPack, buildLabelsCsv,
+    parseLabelsCsv, splitDisagreements, buildRankingResult, validateTester, LABELS,
+  };
+}
+</script>
+</body>
+</html>
