@@ -8,6 +8,7 @@ Usage:
   python tools/audio/take_check.py take.wav --lyric song.txt --align
   python tools/audio/take_check.py take.wav --json
   python tools/audio/take_check.py --self-test
+  python tools/audio/take_check.py --self-test-align
 
 Install the optional audio tools first:
   python scripts/setup_tools.py --audio
@@ -433,7 +434,7 @@ def report(
     return 0
 
 
-def self_test() -> int:
+def self_test(lite: bool = False) -> int:
     # Human report must survive a lyric with zero countable lines
     # (beat_ratio is None in that case).
     import contextlib
@@ -486,6 +487,9 @@ def self_test() -> int:
     )
     assert uncertain["matched"] == 3 and uncertain["uncertain"] == 1, uncertain
     assert uncertain["lines"][0]["uncertain"] == ["gehe"], uncertain
+    if lite:
+        print("alignment self-test ok (model-free; librosa/ASR skipped)")
+        return 0
     try:
         import librosa  # noqa: F401
     except ImportError:
@@ -550,10 +554,17 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--language", default="de")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument(
+        "--self-test-align",
+        action="store_true",
+        help="model-free alignment/report self-test only (no librosa, no ASR)",
+    )
     args = parser.parse_args(argv)
 
     if args.self_test:
         return self_test()
+    if args.self_test_align:
+        return self_test(lite=True)
     if args.align and not args.lyric:
         parser.error("--align needs --lyric")
     if args.separate and not (args.transcribe or args.align):

@@ -437,18 +437,23 @@ scoring; the tool/report fix itself does not.
       alignment against the lyric → per-line match and missing/extra words.
       Alignment + reporting done; Demucs invocation wired but its end-to-end
       run (torch install) not yet exercised.
-- [ ] Report duration, estimated tempo and beats, vocal-active share, mean
+- [~] Report duration, estimated tempo and beats, vocal-active share, mean
       word match, per-line misses, and a verdict line that names the limit.
+      Done except the verdict wording: report ends with the measurement
+      disclaimer; vocal-active share and per-line misses are in.
 - [x] Fix the default `--model tiny` (`take_check.py`). `tiny` hallucinated in a
       loop on sung German over a beat; the default is now `base`, transcription
       uses beam 5 plus VAD, and docstring and README say why (2026-12-14).
-- [ ] Decide whether take comparison (`--compare other.mp3`) is in scope or a
+- [x] Decide whether take comparison (`--compare other.mp3`) is in scope or a
       second call. Default: out, keep the first version single-file.
+      Decided 2026-12-14: out of scope for v1. Compare two takes by running
+      the tool twice and diffing the JSON reports.
 - [x] Add `tools/audio/README.md` notes for install, model download and the
       honest limit: ASR output is a heuristic, not a verdict on pronunciation,
       mix or pocket. Done 2026-12-14 with the alignment/separation flags.
-- [ ] Add a model-free `--self-test` path for alignment and report shape, and
-      state that ASR is skipped.
+- [x] Add a model-free `--self-test` path for alignment and report shape, and
+      state that ASR is skipped. Done 2026-12-14: `--self-test-align` runs the
+      alignment/report asserts without librosa or any model download.
 - [ ] Reproduce the recorded numbers on the `Zwei Mieter — Noir` pair within a
       stated tolerance, and record the run.
 
