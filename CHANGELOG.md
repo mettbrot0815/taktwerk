@@ -84,6 +84,13 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   created entry (`lexists`), and the rhyme scorer captures truth
   presence/label exactly once so split-mapping spoofs cannot smuggle a
   second label into the fallback path.
+- Thirteenth sweep: the renamed running-side venv claim now only
+  discriminates when the candidate grandparent is meaningful (lexical
+  Scripts/bin or itself marked), so a Scripts-level alias of the same
+  marked venv matches again; the `pyvenv.cfg` marker counts only regular
+  files again (dangling links/directories claim nothing); truth labels
+  and stratum are normalized to plain `str` at capture, closing
+  str-subclass eq spoofs and raising-strip stratum objects.
 - Seventh sweep: `take_check.py` interpreter identity compares resolved
   parent directories (junction-aliased spellings of one venv now match,
   distinct shallow install dirs no longer collapse); anchor template
