@@ -569,10 +569,17 @@ what the tool reports, and it says so.
 
 ## Blocked on you
 
+- [ ] Send the round-2 packs (`out/blind-test-r2/send/T04.md`-`T06.md`, one
+      file per listener, never the key). Do not rebuild them. Save returns
+      verbatim; decode only after all three are in.
 - [ ] Native-review details: who, when, which passages, read or rapped,
       findings. Without them B1 stays open.
+- [ ] B6 testers: recruit ranking (4-6), rhyme labellers (2 + adjudicator)
+      and blind A/B (3); agree consent/payment before sessions run.
 - [ ] Gmail app password for the read-only tool.
 - [ ] Agensi reply (waiting on them), and the go/no-go on commercial spend.
+- [ ] Release call for the untagged 5.23.2 candidate (RELEASE.md sections
+      6-7), and whether to re-run the `npx skills add` install check.
 
 ## Parked, not queued
 
