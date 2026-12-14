@@ -5,6 +5,7 @@ Usage:
   python tools/audio/take_check.py take.wav
   python tools/audio/take_check.py take.wav --bpm 90 --lyric song.txt
   python tools/audio/take_check.py take.wav --transcribe --model base
+  python tools/audio/take_check.py take.wav --lyric song.txt --align
   python tools/audio/take_check.py take.wav --json
   python tools/audio/take_check.py --self-test
 
@@ -18,12 +19,22 @@ listening to, then judge by ear. The default model is `base`; `tiny` is not
 recommended for sung German because it can loop, and `large-v3-turbo` is the
 reference when a line-level check matters.
 
+`--align` additionally transcribes with word timestamps (large-v3-turbo
+unless --model is given) and sequence-aligns the heard words against the
+lyric lines: overall and per-line match shares, missing tokens, and extra
+heard words. Sung-vocal ASR is unreliable - treat alignment as a finding
+aid ("listen at this line"), never as a pronunciation verdict. Vocal
+separation (Demucs) is deliberately not bundled: it pulls in torch-scale
+dependencies for a heuristic gain; align on the full mix first.
+
 Stdlib-only until it imports librosa; Python 3.12+.
 """
 
 import argparse
+import difflib
 import json
 import math
+import re
 import struct
 import sys
 import tempfile
@@ -158,9 +169,184 @@ def transcribe(path: Path, model: str, language: str) -> list[dict]:
     ]
 
 
-def report(path: Path, data: dict, transcript: list[dict] | None, as_json: bool) -> int:
+def normalize_token(word: str) -> str:
+    """Fold case, punctuation and German spelling variants for matching."""
+    folded = word.casefold().replace("ß", "ss")
+    for source, target in (("ä", "ae"), ("ö", "oe"), ("ü", "ue")):
+        folded = folded.replace(source, target)
+    return re.sub(r"[^a-z0-9]+", "", folded)
+
+
+def tokenize(text: str) -> list[str]:
+    return [
+        token
+        for token in (normalize_token(w) for w in re.findall(r"[A-Za-zÄÖÜäöüß0-9]+", text))
+        if token
+    ]
+
+
+def lyric_lines(text: str) -> list[str]:
+    song = check_song.parse(text)
+    lines = []
+    for _name, section_lines in check_song.sections(song["lyrics"]):
+        for line in section_lines:
+            stripped = line.strip()
+            if stripped and not stripped.startswith(("(", "[")):
+                lines.append(stripped)
+    return lines
+
+
+def align_lyric(lyric_text: str, heard_words: list[dict]) -> dict:
+    """Sequence-align heard word tokens against lyric lines.
+
+    Returns per-line match shares and missing tokens. This is an ASR
+    heuristic on sung input: a low share means "listen here", not "wrong".
+    """
+    lines = lyric_lines(lyric_text)
+    lyric_tokens: list[str] = []
+    token_line: list[int] = []
+    for index, line in enumerate(lines):
+        for token in tokenize(line):
+            lyric_tokens.append(token)
+            token_line.append(index)
+    heard_tokens = [
+        token for token in (normalize_token(str(w.get("word", ""))) for w in heard_words) if token
+    ]
+    heard_probs = [
+        w.get("probability") if isinstance(w.get("probability"), (int, float)) else None
+        for w in heard_words
+        if normalize_token(str(w.get("word", "")))
+    ]
+    matcher = difflib.SequenceMatcher(a=lyric_tokens, b=heard_tokens, autojunk=False)
+    matched_lyric: set[int] = set()
+    matched_heard: set[int] = set()
+    uncertain_lyric: set[int] = set()
+    for a_start, b_start, size in matcher.get_matching_blocks():
+        for offset in range(size):
+            a_index, b_index = a_start + offset, b_start + offset
+            matched_heard.add(b_index)
+            prob = heard_probs[b_index] if b_index < len(heard_probs) else None
+            if prob is not None and prob < 0.5:
+                uncertain_lyric.add(a_index)
+            else:
+                matched_lyric.add(a_index)
+    per_line = []
+    for index, line in enumerate(lines):
+        positions = [i for i, owner in enumerate(token_line) if owner == index]
+        missing = [lyric_tokens[i] for i in positions if i not in matched_lyric]
+        uncertain = [lyric_tokens[i] for i in positions if i in uncertain_lyric]
+        matched = len(positions) - len(missing)
+        per_line.append(
+            {
+                "line": index + 1,
+                "text": line,
+                "tokens": len(positions),
+                "matched": matched,
+                "share": round(matched / len(positions), 3) if positions else 1.0,
+                "missing": missing,
+                "uncertain": uncertain,
+            }
+        )
+    total = len(lyric_tokens)
+    matched_total = len(matched_lyric)
+    return {
+        "lyric_tokens": total,
+        "heard_tokens": len(heard_tokens),
+        "matched": matched_total,
+        "uncertain": len(uncertain_lyric),
+        "share": round(matched_total / total, 3) if total else 0.0,
+        "extra_heard_words": len(heard_tokens) - len(matched_heard),
+        "lines": per_line,
+    }
+
+
+def separate_vocals(path: Path) -> Path:
+    """Isolate vocals with Demucs (--two-stems vocals) into a temp folder.
+
+    Returns the vocals.wav path. The temp folder is left for the caller to
+    inspect or delete; separation on CPU takes roughly 1.5x track length.
+    """
+    import subprocess
+
+    out_dir = Path(tempfile.mkdtemp(prefix="taktwerk-stems-"))
+    try:
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "demucs",
+                "--two-stems",
+                "vocals",
+                "-o",
+                str(out_dir),
+                str(path),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=3600,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise RuntimeError(
+            "vocal separation failed (install with: python scripts/setup_tools.py --separate): "
+            f"{exc}"
+        ) from exc
+    stems = sorted(out_dir.rglob("vocals.wav"))
+    if not stems:
+        raise RuntimeError("Demucs produced no vocals.wav")
+    return stems[0]
+
+
+def transcribe_words(path: Path, model: str, language: str) -> list[dict]:
+    """Word-timestamped transcript via faster-whisper (openai-whisper fallback)."""
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        try:
+            import whisper
+        except ImportError as exc:
+            raise SystemExit(
+                "alignment needs faster-whisper or openai-whisper; "
+                "run python scripts/setup_tools.py --transcribe"
+            ) from exc
+        engine = whisper.load_model(model)
+        result = engine.transcribe(str(path), language=language, beam_size=5, word_timestamps=True)
+        return [
+            {"word": w["word"].strip(), "start": round(w["start"], 2), "end": round(w["end"], 2)}
+            for segment in result["segments"]
+            for w in segment.get("words") or []
+        ]
+    engine = WhisperModel(model, device="cpu", compute_type="int8")
+    segments, _ = engine.transcribe(
+        str(path), language=language, beam_size=5, vad_filter=True, word_timestamps=True
+    )
+    return [
+        {
+            "word": w.word.strip(),
+            "start": round(w.start, 2),
+            "end": round(w.end, 2),
+            "probability": round(w.probability, 3) if w.probability is not None else None,
+        }
+        for segment in segments
+        for w in (segment.words or [])
+        if w.word.strip()
+    ]
+
+
+def report(
+    path: Path,
+    data: dict,
+    transcript: list[dict] | None,
+    as_json: bool,
+    alignment: dict | None = None,
+) -> int:
     if as_json:
-        print(json.dumps({"analysis": data, "transcript": transcript}, ensure_ascii=False))
+        print(
+            json.dumps(
+                {"analysis": data, "transcript": transcript, "alignment": alignment},
+                ensure_ascii=False,
+            )
+        )
         return 0
     print(f"{path}: {data['duration']:.2f} s, tempo {data['tempo']:.1f} BPM, {data['beats']} beats")
     if "expected_seconds" in data:
@@ -175,11 +361,61 @@ def report(path: Path, data: dict, transcript: list[dict] | None, as_json: bool)
         print("  transcript (model output; the ear decides):")
         for segment in transcript:
             print(f"    [{segment['start']:6.2f} -> {segment['end']:6.2f}] {segment['text']}")
+    if alignment is not None:
+        print(
+            f"  alignment: {alignment['matched']}/{alignment['lyric_tokens']} lyric tokens "
+            f"heard ({alignment['share']:.0%}), {alignment.get('uncertain', 0)} uncertain, "
+            f"{alignment['extra_heard_words']} extra heard words"
+        )
+        weak = [row for row in alignment["lines"] if row["share"] < 0.999]
+        for row in weak[:10]:
+            missing = ", ".join(row["missing"][:8]) or "-"
+            uncertain = ", ".join(row.get("uncertain", [])[:8])
+            suffix = f" uncertain: {uncertain};" if uncertain else ""
+            print(
+                f"    line {row['line']}: {row['share']:.0%} "
+                f"(missing: {missing};{suffix}) {row['text']}"
+            )
+        if len(weak) > 10:
+            print(f"    ... and {len(weak) - 10} more lines below full match")
     print("  measurement only; judge the take by ear.")
     return 0
 
 
 def self_test() -> int:
+    # Alignment logic is pure stdlib and runs without any model download.
+    lyric = "[Verse 1]\nIch zähl die Stunden bis der Morgen kommt\nWir gehen nach Haus\n[End]\n"
+    heard = [
+        {"word": w, "start": 0.0, "end": 0.1}
+        for w in "Ich zähl die Stunden bis der Morgen kommt wir gehen nach Haus".split()
+    ]
+    perfect = align_lyric(lyric, heard)
+    assert perfect["share"] == 1.0 and perfect["extra_heard_words"] == 0, perfect
+    partial = align_lyric(lyric, heard[:-3])
+    assert partial["lines"][1]["matched"] == 1, partial
+    assert partial["lines"][1]["missing"] == ["gehen", "nach", "haus"], partial
+    folded = align_lyric(
+        "[Verse 1]\nSchön und heiß\n[End]\n",
+        [
+            {"word": "schoen", "start": 0.0, "end": 0.1},
+            {"word": "und", "start": 0.0, "end": 0.1},
+            {"word": "heiss", "start": 0.0, "end": 0.1},
+            {"word": "extra", "start": 0.0, "end": 0.1},
+        ],
+    )
+    assert folded["share"] == 1.0 and folded["extra_heard_words"] == 1, folded
+    # Low-probability heard words count as uncertain, not matched.
+    uncertain = align_lyric(
+        "[Verse 1]\nIch gehe nach Haus\n[End]\n",
+        [
+            {"word": "ich", "start": 0.0, "end": 0.1, "probability": 0.9},
+            {"word": "gehe", "start": 0.0, "end": 0.1, "probability": 0.2},
+            {"word": "nach", "start": 0.0, "end": 0.1, "probability": 0.9},
+            {"word": "haus", "start": 0.0, "end": 0.1, "probability": 0.9},
+        ],
+    )
+    assert uncertain["matched"] == 3 and uncertain["uncertain"] == 1, uncertain
+    assert uncertain["lines"][0]["uncertain"] == ["gehe"], uncertain
     try:
         import librosa  # noqa: F401
     except ImportError:
@@ -214,9 +450,21 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--bars-per-line", type=float, default=1.0)
     parser.add_argument("--transcribe", action="store_true")
     parser.add_argument(
+        "--separate",
+        action="store_true",
+        help="isolate vocals with Demucs before transcribing/aligning "
+        "(needs --transcribe or --align)",
+    )
+    parser.add_argument(
+        "--align",
+        action="store_true",
+        help="word-timestamp transcript aligned against --lyric (needs --lyric)",
+    )
+    parser.add_argument(
         "--model",
-        default="base",
-        help="Whisper model (base, small, medium, large-v3-turbo); 'tiny' loops on sung German",
+        default=None,
+        help="Whisper model (default: base; large-v3-turbo with --align); "
+        "'tiny' loops on sung German",
     )
     parser.add_argument("--language", default="de")
     parser.add_argument("--json", action="store_true")
@@ -225,6 +473,10 @@ def main(argv: list[str]) -> int:
 
     if args.self_test:
         return self_test()
+    if args.align and not args.lyric:
+        parser.error("--align needs --lyric")
+    if args.separate and not (args.transcribe or args.align):
+        parser.error("--separate needs --transcribe or --align")
     if not args.audio:
         parser.print_help()
         return 2
@@ -256,15 +508,38 @@ def main(argv: list[str]) -> int:
         print(f"audio analysis failed: {exc}", file=sys.stderr)
         return 1
     transcript = None
+    alignment = None
+    model = args.model or ("large-v3-turbo" if args.align else "base")
+    heard_path = path
+    if args.separate:
+        try:
+            heard_path = separate_vocals(path)
+            data["separated_vocals"] = str(heard_path)
+        except RuntimeError as exc:
+            print(f"separation failed: {exc}", file=sys.stderr)
+            return 1
     if args.transcribe:
         try:
-            transcript = transcribe(path, args.model, args.language)
+            transcript = transcribe(heard_path, model, args.language)
         except SystemExit:
             raise
         except Exception as exc:
             print(f"transcription failed: {exc}", file=sys.stderr)
             return 1
-    return report(path, data, transcript, args.json)
+    if args.align:
+        try:
+            heard = transcribe_words(heard_path, model, args.language)
+            lyric_text, lyric_note = check_song.read_text(Path(args.lyric))
+            if lyric_text is None:
+                print(f"lyric unreadable: {lyric_note}", file=sys.stderr)
+                return 1
+            alignment = align_lyric(lyric_text, heard)
+        except SystemExit:
+            raise
+        except Exception as exc:
+            print(f"alignment failed: {exc}", file=sys.stderr)
+            return 1
+    return report(path, data, transcript, args.json, alignment)
 
 
 if __name__ == "__main__":
