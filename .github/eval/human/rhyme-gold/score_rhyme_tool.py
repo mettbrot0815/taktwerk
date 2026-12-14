@@ -149,11 +149,8 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         if pair_id in seen:
             raise ValueError(f"duplicate pair id {pair_id!r}")
         seen.add(pair_id)
-        stratum = (
-            (row.get("stratum") or "").strip().lower()
-            if isinstance(row.get("stratum"), str)
-            else ""
-        )
+        raw_stratum = row.get("stratum")
+        stratum = str(raw_stratum).strip().lower() if isinstance(raw_stratum, str) else ""
         # Capture presence and label exactly once: a mapping whose get /
         # __contains__ change answers between calls must not smuggle a
         # second, spoofed label into the fallback below.
@@ -162,6 +159,8 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             label = truth.get(pair_id) if present else None
         except Exception as exc:
             raise ValueError(f"pair {pair_id!r}: truth lookup failed ({_safe_repr(exc)})") from exc
+        if isinstance(label, str):
+            label = str(label)  # plain str: subclass eq/getitem cannot spoof
         if isinstance(label, str):
             label_blank = not _strip_invisible(label)
         elif label is None:
@@ -454,6 +453,22 @@ def self_test() -> int:
             assert "unknown expected category" in str(exc), exc
         else:
             raise AssertionError("eq-spoofing label was scored as perfect")
+
+        class _EvilStr(str):
+            def __eq__(self, other: object) -> bool:
+                return other == "perfect"
+
+            __hash__ = str.__hash__
+
+        try:
+            score(
+                [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "near"}],
+                {"p9": _EvilStr("banana")},
+            )
+        except ValueError as exc:
+            assert "unknown expected category 'banana'" in str(exc), exc
+        else:
+            raise AssertionError("str-subclass spoof was scored")
 
         class _SplitDict(dict):
             def __contains__(self, key: object) -> bool:
