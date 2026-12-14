@@ -31,7 +31,6 @@ ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM = "https://raw.githubusercontent.com/mettbrot0815/taktwerk/main/SKILL.md"
 MAX_BYTES = 128_000
 DEFAULT_TIMEOUT = 5.0
-VERSION_RE = re.compile(r'^[ \t]*version:[ \t]*"?(\d+)\.(\d+)\.(\d+)"?[ \t]*$', re.M)
 EXIT = {"current": 0, "ahead": 0, "update": 1, "error": 2}
 FETCH_ERRORS = (OSError, ValueError, UnicodeError, http.client.HTTPException)
 
@@ -45,8 +44,44 @@ def frontmatter(text: str) -> str:
     return text[3:end] if end >= 0 else ""
 
 
+def metadata_version(text: str) -> str | None:
+    """Direct metadata.version from YAML frontmatter, or None.
+
+    Only a version at the metadata block's own child indent counts; a
+    nested mapping's version or a sibling block's version is not it.
+    """
+    block = frontmatter(text)
+    if not block:
+        return None
+    in_metadata = False
+    child_indent: str | None = None
+    for line in block.splitlines():
+        stripped = line.lstrip(" \t")
+        if not stripped:
+            continue
+        indent = line[: len(line) - len(stripped)]
+        if not in_metadata:
+            if not indent and stripped.startswith("metadata:"):
+                in_metadata = True
+            continue
+        if not indent:
+            break
+        if child_indent is None:
+            child_indent = indent
+        if len(indent) < len(child_indent):
+            break
+        if indent == child_indent and stripped.startswith("version:"):
+            value = stripped[len("version:") :].strip()
+            token = value.split()[0].strip("\"'") if value else ""
+            return token or None
+    return None
+
+
 def parse_version(text: str) -> tuple[int, int, int] | None:
-    match = VERSION_RE.search(frontmatter(text))
+    raw = metadata_version(text)
+    if raw is None:
+        return None
+    match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", raw)
     return tuple(int(part) for part in match.groups()) if match else None
 
 
@@ -73,9 +108,12 @@ class _HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
     """Refuse redirects away from HTTPS (to http/ftp/file targets)."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001 - stdlib signature
-        if urllib.parse.urlparse(newurl).scheme.lower() != "https":
+        # Resolve first: relative Locations (/newpath, next, //host/x) inherit
+        # the request URL; only the joined target must stay HTTPS.
+        joined = urllib.parse.urljoin(req.full_url, newurl)
+        if urllib.parse.urlparse(joined).scheme.lower() != "https":
             return None
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        return super().redirect_request(req, fp, code, msg, headers, joined)
 
 
 def fetch(url: str, timeout: float) -> str:
@@ -148,6 +186,11 @@ def self_test() -> int:
     assert parse_version('---\r\nmetadata:\r\n  version: "5.12.0"\r\n---\r\n') == (5, 12, 0)
     assert parse_version("---\nname: x\n---\n") is None
     assert parse_version("no frontmatter") is None
+    # Sibling-block and nested versions are not metadata.version.
+    assert parse_version(
+        '---\nother:\n  version: "9.9.9"\nmetadata:\n  version: "1.2.3"\n---\n'
+    ) == (1, 2, 3)
+    assert parse_version('---\nmetadata:\n  nested:\n    version: "9.9.9"\n---\n') is None
     assert check((5, 12, 0), lambda: '---\nmetadata:\n  version: "5.12.0"\n---\n')["status"] == (
         "current"
     )
@@ -177,6 +220,11 @@ def self_test() -> int:
     assert (
         handler.redirect_request(req, None, 302, "Found", {}, "https://example.com/b") is not None
     )
+    # Relative Locations resolve against the request URL and stay HTTPS.
+    relative = handler.redirect_request(req, None, 302, "Found", {}, "/newpath")
+    assert relative is not None and relative.full_url == "https://example.com/newpath"
+    bare = handler.redirect_request(req, None, 302, "Found", {}, "next")
+    assert bare is not None and bare.full_url == "https://example.com/next"
     assert json.dumps(bad)
     print("self-test ok")
     return 0

@@ -44,19 +44,49 @@ def root() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
+def metadata_version(text: str) -> str | None:
+    """Direct metadata.version from YAML frontmatter, or None.
+
+    Only a version at the metadata block's own child indent counts; a
+    nested mapping's version or a sibling block's version is not it.
+    """
+    normalized = text.replace("\r\n", "\n")
+    if not normalized.startswith("---"):
+        return None
+    end = normalized.find("\n---", 3)
+    if end < 0:
+        return None
+    block = normalized[3:end]
+    in_metadata = False
+    child_indent: str | None = None
+    for line in block.splitlines():
+        stripped = line.lstrip(" \t")
+        if not stripped:
+            continue
+        indent = line[: len(line) - len(stripped)]
+        if not in_metadata:
+            if not indent and stripped.startswith("metadata:"):
+                in_metadata = True
+            continue
+        if not indent:
+            break
+        if child_indent is None:
+            child_indent = indent
+        if len(indent) < len(child_indent):
+            break
+        if indent == child_indent and stripped.startswith("version:"):
+            value = stripped[len("version:") :].strip()
+            token = value.split()[0].strip("\"'") if value else ""
+            return token or None
+    return None
+
+
 def skill_version() -> str:
     try:
         text = (root() / "SKILL.md").read_text(encoding="utf-8")
     except OSError:
         return "?"
-    if not text.startswith("---"):
-        return "?"
-    end = text.find("\n---", 3)
-    frontmatter = text[3:end] if end >= 0 else ""
-    match = re.search(
-        r"^metadata:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*\"?([^\s\"]+)", frontmatter, re.M
-    )
-    return match.group(1) if match else "?"
+    return metadata_version(text) or "?"
 
 
 def core_missing() -> list[str]:
@@ -170,6 +200,12 @@ def report() -> dict:
 
 
 def self_test() -> int:
+    assert metadata_version('---\nmetadata:\n  version: "1.2.3"\n---\n') == "1.2.3"
+    assert metadata_version('---\nmetadata:\n  nested:\n    version: "9.9.9"\n---\n') is None
+    assert (
+        metadata_version('---\nother:\n  version: "9.9.9"\nmetadata:\n  version: "1.2.3"\n---\n')
+        == "1.2.3"
+    )
     data = report()
     assert data["skill"] == "taktwerk"
     assert isinstance(data["version"], str) and data["version"]

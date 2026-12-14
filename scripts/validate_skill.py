@@ -24,6 +24,44 @@ REF_RE = re.compile(
 COUNT_RE = re.compile(r"\b(\d+)\s+(?:genre\s+cards|experimental\s+recipes|recipes)\b")
 
 
+def metadata_version(text: str) -> str | None:
+    """Direct metadata.version from YAML frontmatter, or None.
+
+    Only a version at the metadata block's own child indent counts; a
+    nested mapping's version (metadata:\\n  nested:\\n    version:) or a
+    sibling block's version is not the skill version.
+    """
+    normalized = text.replace("\r\n", "\n")
+    if not normalized.startswith("---"):
+        return None
+    end = normalized.find("\n---", 3)
+    if end < 0:
+        return None
+    block = normalized[3:end]
+    in_metadata = False
+    child_indent: str | None = None
+    for line in block.splitlines():
+        stripped = line.lstrip(" \t")
+        if not stripped:
+            continue
+        indent = line[: len(line) - len(stripped)]
+        if not in_metadata:
+            if not indent and stripped.startswith("metadata:"):
+                in_metadata = True
+            continue
+        if not indent:
+            break
+        if child_indent is None:
+            child_indent = indent
+        if len(indent) < len(child_indent):
+            break
+        if indent == child_indent and stripped.startswith("version:"):
+            value = stripped[len("version:") :].strip()
+            token = value.split()[0].strip("\"'") if value else ""
+            return token or None
+    return None
+
+
 def frontmatter(text: str) -> tuple[dict, str]:
     if not text.startswith("---"):
         return {}, text
@@ -99,10 +137,7 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
                 if not (skill / ref).exists():
                     errors.append(f"{ref_file.name}: referenced file missing: {ref}")
 
-    end = text.find("\n---", 3) if text.startswith("---") else -1
-    fm = text[3:end] if end >= 0 else ""
-    m = re.search(r"^metadata:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*\"?([^\s\"]+)", fm, re.M)
-    version = m.group(1) if m else ""
+    version = metadata_version(text) or ""
     if not version:
         errors.append("missing metadata.version")
 
@@ -200,6 +235,25 @@ def self_test() -> int:
         assert any("missing metadata.version" in e for e in check_skill(wrong_key)[0]), check_skill(
             wrong_key
         )[0]
+        # A nested mapping's version is not metadata.version.
+        nested = make(
+            "nestedver",
+            "---\nname: nestedver\ndescription: a test skill\n"
+            'metadata:\n  nested:\n    version: "9.9.9"\n---\nBody.\n',
+        )
+        assert any("missing metadata.version" in e for e in check_skill(nested)[0]), check_skill(
+            nested
+        )[0]
+        # A sibling block's version before the real one must not win.
+        sibling = make(
+            "siblingver",
+            "---\nname: siblingver\ndescription: a test skill\n"
+            'other:\n  version: "9.9.9"\nmetadata:\n  version: "1.2.3"\n---\nBody.\n',
+        )
+        assert metadata_version((sibling / "SKILL.md").read_text(encoding="utf-8")) == "1.2.3"
+        assert not any("missing metadata.version" in e for e in check_skill(sibling)[0]), (
+            check_skill(sibling)[0]
+        )
         xml = make(
             "xmlskill",
             _skill_text(name="xmlskill").replace(
