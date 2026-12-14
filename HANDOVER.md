@@ -111,20 +111,23 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 The binding workflow since 5.11.7, defined in `SKILL.md`:
 
-- **The wizard asks for the mode once.** Unless the request already settles it
-  (`prüf`, `check`, `review` is DEEP; `schreib`, `improve`, `mach` is QUICK), the
-  first line is `QUICK or DEEP?` with QUICK named as the default. Silence means
-  QUICK. Do not silently pick a mode.
-- **QUICK — default for ordinary writing.** A normal verse, 16er, hook or
-  straightforward rewrite gets one complete draft, one focused self-check by
+- **The wizard asks for the mode first, every new song, max 5 questions
+  total.** First line is `DEEP or QUICK?` with DEEP named as the default;
+  silence/"egal" means DEEP. At most four content questions follow (theme +
+  speaker, mood/genre/tempo, hook sung-or-rapped + ad-libs yes/few/no,
+  optional extras), each with a sensible default; then the agent works
+  autonomously and delivers the finished package. Review/audit wording is
+  DEEP without asking; explicit QUICK/"kurz" switches.
+- **QUICK — only on request.** One complete draft, one focused self-check by
   reading, and delivery. No subagent, no repeated checker calls, no IPA/G2P or
   pronunciation tables, no unrequested rhyme report, no multiple edit rounds.
   A brief that explicitly asks for rhyme analysis wins; the claims are checked
   against the rap minimum and anything unverifiable is labelled.
-- **DEEP — only on request.** A review, audit, benchmark or technical validation
-  the user asks for, or the user naming DEEP. For a complex or risky task,
-  recommend DEEP and say why; do not start it unasked. If one QUICK pass cannot
-  fix a material problem cleanly, name the limit and offer DEEP. DEEP may use the
+- **DEEP — default for new songs; also review/audit on request.** After the
+  wizard questions the agent drafts, tests hook candidates internally, runs
+  the checker pass and a second look where useful, then delivers. If one
+  QUICK pass cannot fix a material problem cleanly, name the limit and offer
+  DEEP. DEEP may use the
   checkers, line-level diagnosis and, when the host supports it, a fresh-context
   second reader.
 - A user can name a mode at any time. Never silently turn a QUICK request into a
