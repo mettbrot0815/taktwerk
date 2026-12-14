@@ -29,9 +29,11 @@ certify idiom, rhyme or performance.
 | Does Taktwerk beat a plain prompt? | Session 3 same-brief A/B, **not** the example ranking |
 | Do two native labellers agree on a rhyme label? | Session 2 stratified labels and kappa |
 
-Session 2 does **not** score `rhyme_lab` against the labels. The labels measure
-inter-rater agreement; they are not a tool-accuracy test. A tool scorer does not
-exist yet. Do not claim the checker is validated until one does.
+Session 2 has two separate outputs. `score_rhyme_gold.py` measures inter-rater
+agreement. `score_rhyme_tool.py` compares `rhyme_lab` with the adjudicated
+labels. Neither is native review, and a tool score is not a quality verdict.
+Without adjudication, the tool scorer falls back to the sampling key and is a
+calibration check only.
 
 The example ranking is editorial calibration. It cannot answer whether the skill
 writes better rap, because the topics differ and the set is small.
@@ -143,6 +145,18 @@ Report agreement, Cohen's kappa and the disagreement list. If a third person
 adjudicates, put their labels in `adjudication.csv` with a reason and re-run.
 Do not average the two labels; keep the disagreement visible.
 
+Then check the tool against the adjudicated labels:
+
+```sh
+python .github/eval/human/rhyme-gold/score_rhyme_tool.py \
+  --adjudication .github/eval/human/rhyme-gold/adjudication.csv
+```
+
+It prints a confusion matrix, per-label precision and recall, and the errors.
+`unknown` means the orthographic fallback could not decide; it is not a rhyme
+verdict. Without `adjudication.csv` it falls back to the `stratum` sampling key
+and says so — do not cite that run as validation.
+
 ## Session 3 — blind A/B and line cuts
 
 This is the skill-quality gate: the **same brief** written by two arms, shown
@@ -215,5 +229,6 @@ A green CI run, a model judge or a checker self-test closes none of this.
 - [ ] At least 10 same-brief pairs built; `key.json` kept hidden.
 - [ ] Three listeners get the blind packs in different orders.
 - [ ] Results scored; `summary.md` and CSVs stored under `out/`.
-- [ ] `RESULTS.md` updated with n, method, agreement and limits.
+- [ ] Tool scored with `score_rhyme_tool.py`; confusion matrix stored.
+- [ ] `RESULTS.md` updated with n, method, agreement, tool accuracy and limits.
 - [ ] Disagreements kept, not averaged away.
