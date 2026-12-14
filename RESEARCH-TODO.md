@@ -31,8 +31,9 @@ phase, items are in dependency order; do not skip ahead.
       the seed out of every tracked file and terminal log. Rebuild packs and
       key, replace `out/blind-test-r2/send/`, update `KEY.sha256`, and record an
       amendment that contains the new hash only - never the new seed.
-      Done 2026-12-14: rebuilt at `61864097...E47`; the new seed is printed
-      nowhere.
+      Done 2026-12-14: rebuilt twice before distribution while the builder
+      gained ledger enforcement; final commitment `12FDB5E8...421D60F`. The
+      new seed is printed nowhere.
 - [x] **0.3 Re-verify the rebuilt packs.** Dry-run `decode.py` on synthetic
       full-file and answer-only replies; confirm the key hash commitment changed
       and the old packs are gone from `send/`.
@@ -89,31 +90,31 @@ Files: `.github/eval/ranking/score_rankings.py`,
 Files: `.github/eval/pilot/r2/extract.py`, `make_packs.py`, `r2lib.py`,
 `decode.py`, `merge.py`; `.github/eval/pilot/merge_meta.py`, `run_pilot.py`.
 
-- [ ] **2.1 Extraction must not trim-to-count.** `trim_preamble` deletes a
+- [x] **2.1 Extraction must not trim-to-count.** `trim_preamble` deletes a
       genuine first lyric line ending in `:` while keeping trailing prose, and
       still marks the row `ok`. Wrong counts flag for a deletions-only override;
       pick the first qualifying fence, not the longest. Record every inline
       transformation (number stripping, stress normalisation) in the ledger;
       flag standalone stressed-caps tokens (`VERGESSEN`) and annotation-like
       lines for override instead of silently keeping the latter.
-- [ ] **2.2 Override validation.** Reject overrides with blank lines, fence or
+- [x] **2.2 Override validation.** Reject overrides with blank lines, fence or
       heading lines, or the `## Deine Antwort` header - today all three pass
       extraction and break packs or decode later.
-- [ ] **2.3 Enforce the ledger in `make_packs.py`.** Require `--ledger`; refuse
+- [x] **2.3 Enforce the ledger in `make_packs.py`.** Require `--ledger`; refuse
       unless `signed_off` and every clean file's SHA-256 matches; verify the
       briefs file content against the committed copy. Today neither is checked.
-- [ ] **2.4 Answer classification by content, not header count.** An
+- [x] **2.4 Answer classification by content, not header count.** An
       answer-only reply *with* the heading must be answer-only; a full file with
       a duplicate heading must hard-error even under `--allow-answer-only`.
       Record duplicate `conf:` lines as problems, downgrade conf-format issues
       to warnings, accept reason continuation lines, and copy reasons into the
       decode result rows.
-- [ ] **2.5 Decode robustness.** Validate the key schema up front (a raw
+- [x] **2.5 Decode robustness.** Validate the key schema up front (a raw
       `build_key` output without `"packs"` today raises `KeyError`); require
       the submissions path to be a directory; surface unknown declared
       listeners (e.g. `T99`, lowercase `t05`) instead of silently ignoring or
       reporting a bare "missing".
-- [ ] **2.6 Provenance merges fail closed.** `merge.py`: `skill_loaded` must
+- [x] **2.6 Provenance merges fail closed.** `merge.py`: `skill_loaded` must
       match the arm, model must be consistent, case/arm/run must match the
       folder tag, missing `.prompt.txt`/`.jsonl` is a problem (exit 1).
       `merge_meta.py`: refuse to overwrite an existing `run-meta.json` with an
@@ -121,14 +122,19 @@ Files: `.github/eval/pilot/r2/extract.py`, `make_packs.py`, `r2lib.py`,
       validate `--only` tags and `--attempts >= 1`, return 1 when any row
       failed, guard `parse_events` against non-dict `part`/non-string `text`,
       catch `OSError` per attempt.
-- [ ] **2.7 Fix the prereg answer-block example** (`W01...` codes that the
+- [x] **2.7 Fix the prereg answer-block example** (`W01...` codes that the
       parser rejects) to `B01...B05` by amendment - documentation correction,
       design unchanged.
-- [ ] **2.8 Tests for `run_pilot.py`, `r2/make_packs.py`, `r2/merge.py`.** None
+- [x] **2.8 Tests for `run_pilot.py`, `r2/make_packs.py`, `r2/merge.py`.** None
       exist and none run in CI. Cover `parse_events`, tag validation, merge
       provenance checks, and the classification triggers in 2.4.
 - **Done when:** each trigger in 2.1-2.6 fails loudly with a named file/reason,
   and the r2 self-tests in CI cover them.
+  Done 2026-12-14: all triggers covered by self-tests (extract, decode
+  classification both directions, ledger tamper/unsigned refusal, merge
+  provenance, typo-root overwrite refusal, unknown-tag exit 2). Clean sample
+  hashes are unchanged by the extraction rewrite (verified against the
+  previous ledger); the ledger was rebuilt and re-signed.
 
 ### Phase 3 - Core validator correctness
 
