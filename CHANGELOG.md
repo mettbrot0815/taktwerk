@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Published `v5.23.1`: annotated tag on `b73845d`, pre-release GitHub
+  Release, zip asset `taktwerk-beta-5.23.1.zip` (333,090 bytes, SHA-256
+  `E761719FFDD5F74D7773F7FBBC0F16D6161A43E8B1370BCE7AF9587F2379063A`).
+  Beta label intact. The `npx skills add` install check was not re-run for
+  this release (stated in the release notes); the packaged-zip
+  clean-install test is the installation evidence.
+
 ## 5.23.1 - 2026-12-14
 
 Validator hardening from the full-repo audit (Phases 1-3 of `RESEARCH-TODO.md`
