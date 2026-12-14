@@ -72,10 +72,23 @@ def main() -> int:
     ap.add_argument("--model", default="opencode/deepseek-v4.1-flash-free")
     ap.add_argument("--skill-commit", default="")
     ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="overwrite an existing key and packs (seed rotation)",
+    )
     opts = ap.parse_args()
 
     samples = Path(opts.samples)
+    key_path = Path(opts.key)
+    out = Path(opts.out)
+    if (key_path.exists() or any((out / f"{x}.md").exists() for x in ("T04", "T05", "T06"))) and (
+        not opts.force
+    ):
+        raise SystemExit("key or packs already exist; pass --force to rebuild (seed rotation)")
     briefs = json.loads(Path(opts.briefs).read_text(encoding="utf-8"))
+    if not isinstance(briefs, dict) or not all(isinstance(value, str) for value in briefs.values()):
+        raise SystemExit("briefs file must be an object mapping case ids to strings")
     if list(briefs) != list(CASES):
         raise SystemExit(f"briefs file must define {CASES} in order")
     clean, missing = {}, []
@@ -95,9 +108,10 @@ def main() -> int:
     if missing:
         raise SystemExit(f"missing clean samples: {', '.join(missing)}")
 
-    seed = opts.seed if opts.seed is not None else secrets.randbelow(1_000_000_000)
+    # 128-bit draw; the seed itself is never printed or committed. Only the key
+    # hash below is the public commitment.
+    seed = opts.seed if opts.seed is not None else secrets.randbelow(1 << 128)
     key = build_key(seed, briefs, opts.model, opts.skill_commit)
-    out = Path(opts.out)
     out.mkdir(parents=True, exist_ok=True)
     key["packs"] = {}
     for listener in key["listeners"]:
@@ -109,13 +123,11 @@ def main() -> int:
             "sha256": sha256_text(stimuli),
             "bytes": len(pack.encode("utf-8")),
         }
-    key_path = Path(opts.key)
     key_path.parent.mkdir(parents=True, exist_ok=True)
     key_path.write_text(json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out / "HANDOUT.md").write_text(HANDOUT, encoding="utf-8", newline="\n")
 
     digest = hashlib.sha256(key_path.read_bytes()).hexdigest().upper()
-    print(f"seed {seed}")
     print(f"key  {key_path}  sha256 {digest}")
     for listener in key["listeners"]:
         print(f"{listener}  {key['packs'][listener]['bytes']:>7} bytes  {out / (listener + '.md')}")

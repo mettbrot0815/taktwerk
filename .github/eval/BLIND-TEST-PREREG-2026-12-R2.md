@@ -218,24 +218,37 @@ cannot help. At n=30 only a preference of roughly 70% or more clears alpha 0.05.
 
 ## 10. Amendments
 
-### 2026-12-14T09:08:51+01:00 - key commitment
+### 2026-12-14T09:08:51+01:00 - key commitment (superseded before distribution)
 
-The key was built from seed `657632110`. `key.json` has SHA-256
-`775AA47EC05D0D7735928693F19A3CC03FAA04630D64B33C9FA773DC81F33C6A`, recorded
-in `blind-test-2026-12-r2/KEY.sha256`. The seed and the key file stay out of the
-repository until all three returned files are in; this amendment and
-`KEY.sha256` are the dated commitment. The packs were built from this key, and
-at the time of this commit no listener has seen a pack.
-
-Balance: 7 skill-first, 8 baseline-first overall; every brief 2/1; T04 2/3,
-T05 3/2, T06 2/3. Pack stimuli hashes:
-
-- T04 `0F010E47C15FEAF2983EEABC262D44DA891D247CE7E0158BE46AE29DAB29D1F9`
-- T05 `A3F7FCCC4C3FA495F3B90971407DC2D9B4FD22EE98EBD11BBF99E8B504D926DE`
-- T06 `6987BE78FE612D03F419196015274FD1598F24ABC664D27E75F816997C24FE88`
+The first commitment printed its seed in this file. That disclosed the A/B
+mapping to anyone reading the repository, so the commitment was withdrawn
+before any pack was sent (owner confirmed 2026-12-14: no listener had received
+a pack). The packs built from it were destroyed and rebuilt below. The old
+seed remains in git history; that is why the replacement uses a fresh seed
+that is never printed or committed.
 
 All 30 samples were generated at `7d1a02d` with no retry. The extraction ledger
 is signed. No brief, band or judgment count changed.
+
+### 2026-12-14T10:37:54+01:00 - rotated key commitment
+
+The key was rebuilt from a fresh 128-bit seed drawn with `secrets` and never
+printed. `key.json` has SHA-256
+`6186409700B00479BDCF51FBD6CA8DB03FF883A687B807EC618A80CB76DF0E47`, recorded
+in `blind-test-2026-12-r2/KEY.sha256`. The seed and the key file stay out of
+the repository until all three returned files are in; this amendment and
+`KEY.sha256` are the dated commitment. `make_packs.py` no longer prints the
+seed and refuses to overwrite an existing key or packs without `--force`.
+
+Balance: 7 skill-first, 8 baseline-first overall; every brief 2/1; T04 3/2,
+T05 2/3, T06 2/3. Pack stimuli hashes:
+
+- T04 `4C3BC6679255A0CB63658E71554430AB32EB2F179E05D021BD9A741C2FB38E6E`
+- T05 `6333E088299ADD16EDE2F46FDDFFCE3A027D2620F072172881C999B1648E60DB`
+- T06 `EEAA2CB22B51D7480BFE391425FAD9666E71A21DA51830A47E19EF54D498F511`
+
+A synthetic all-B dry run decoded against this key and hash before
+distribution. No brief, band or judgment count changed.
 
 ### 2026-12-14 - answer-only fallback, before distribution
 
