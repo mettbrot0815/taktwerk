@@ -23,9 +23,73 @@ do not own it.
   Phase 0 audit findings; 5.13-5.17 added the update check and the rating
   battery; 5.21.0 moved the example passages to the eval fixtures; 5.22.x added
   and calibrated the 109-item audit checklist; 5.23.0 removed the examples and
-  the ranking form from the package. The CI run for each change is recorded on
-  its PR.
+  the ranking form from the package. After the tag, audit cycles 2-18 landed
+  as Batches D-U (PRs #70-#91) and the version was bumped to the unreleased
+  5.23.2 candidate (see the `CHANGELOG.md` 5.23.2 entry). The CI run for each
+  change is recorded on its PR.
 - License: text CC BY 4.0, code MIT
+
+## Next session — open items
+
+Written 2026-12-14 at `main` after PR #91 (5.23.2 candidate, untagged).
+Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
+
+**Blocked on the owner:**
+
+- Send the round-2 listener packs (`out/blind-test-r2/send/T04.md`-`T06.md`,
+  one file per listener; never send the key). Do not rebuild them - they are
+  built for the committed final key. On return: save each file exactly as it
+  arrives, open the key only when all three are in, then `decode.py`.
+  Round 1 finished 7/15 (no superiority claim); round 2 is pre-registered
+  with per-brief bands plus a pooled >=20/30 secondary in
+  `.github/eval/BLIND-TEST-PREREG-2026-12-R2.md`.
+- **B1 native reviewer** (packet `.github/eval/NATIVE-REVIEW.md`): name one
+  native German rapper/listener with date and findings. Gates B2 fixture
+  repairs and every native-evidence claim.
+- **B6 human validation sessions** (kit `.github/eval/human/`): ranking
+  (4-6 people), rhyme labels (2 + adjudicator), blind A/B (3). Needs tester
+  codes, consent and payment agreed first.
+- **Track C**: Agensi follow-up (questions sent 2026-12-13, no reply);
+  DPMA/EUIPO trademark search for `taktwerk` (classes 9, 16, 41, 42) plus
+  domain check before any brand spend; Gmail app password for the idle
+  read-only mailbox tool; KYC/USt-IdNr only when a paid listing is real.
+
+**Decisions pending (owner go/no-go):**
+
+- **B4 rhyme-claim experiment**: the rule shipped in 5.12.0; its effect is
+  unmeasured. Re-run W02 with the same harness, cross-check both arms with
+  one script, compare over-claim rates. Pre-register prompts/bands before
+  generating; do not claim improvement on this sample alone.
+- **B3 evaluation ledger**: 12 of 14 registered cases unrun (3 generations
+  per writing case, 3 passes per review case, every sample kept).
+  `.github/eval/RESULTS.md` holds the rows.
+- **B8 persona headers**: render the same `Zwei Mieter - Noir` lyric with
+  plain `[Verse]` headers before writing any guidance (needs a Suno render
+  decision; take 2's duet cause is unverified).
+- **Release 5.23.2**: candidate is in the tree, untagged. Tagging follows
+  `RELEASE.md` sections 6-7 (option 2, beta label intact) once the owner
+  calls it; blockers for anything broader are B1, a completed round 2 and a
+  listened render. The `npx skills add` install check was not re-run for
+  5.23.1 (stated in its release notes) - run it or state it again next time.
+  If the skill is installed elsewhere as a copy (not a junction), refresh
+  that copy from the new zip.
+
+**Loop state if resumed:**
+
+- Audit cycles 2-18 are done (Batches D-U, PRs #70-#91, each merged on green
+  CI). Findings shrank to hostile-object edges in
+  `.github/eval/human/rhyme-gold/score_rhyme_tool.py` and interpreter-
+  identity aliasing in `tools/audio/take_check.py`; plain inputs show zero
+  differential vs parent since cycle 12. Next suggested step: cycle 19 over
+  the Batch U diff, same pattern (Muse Ember subagent, reproduced defects
+  only, no edits by the auditor).
+- Known accepted residuals: interpreter identity is directional for
+  install-root/Scripts-junction layouts (documented in code, pinned by
+  self-tests).
+- Infra note: the macOS CI runner was cancelled mid-flight several times
+  with zero steps executed (15m1s pattern); `gh run rerun --failed` passes
+  in seconds. Verify `conclusion: cancelled` + empty steps via the API
+  before treating a macOS fail as code.
 
 ## Hard rules
 
