@@ -63,6 +63,14 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   that cannot be copied or serialized fail with a named `ValueError`;
   CSV neutralisation uses the full invisible-character set in both
   scorers.
+- Eighth sweep: `take_check.py` interpreter identity also compares the
+  resolved grandparent (venv root), so venvs sharing one resolved
+  Scripts directory stay distinct while whole-venv junctions still
+  match, and the junction self-test now runs on POSIX via symlinks;
+  `merge_meta.py` wraps stored-row serialization failures by name and
+  accepts non-string keys the way `merge()` writes them (canonical
+  round-trip comparison); anchor template rows skip on any falsy or
+  invisible-only present label, not just empty strings.
 
 ## 5.23.1 - 2026-12-14
 
