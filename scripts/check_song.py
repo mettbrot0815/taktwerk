@@ -413,10 +413,12 @@ def parse(text: str) -> dict:
                 field_errors.append(
                     f"{field} inside the lyrics at line {lineno}; fields belong at the top"
                 )
+                previous_field = None
             elif key in seen:
                 field_errors.append(
                     f"duplicate {field} at line {lineno} (first at line {seen[key]})"
                 )
+                previous_field = None
             else:
                 seen[key] = lineno
                 values[key] = line.split(":", 1)[1].strip()
@@ -568,17 +570,31 @@ def number_lines(lines: list[str]) -> list[str]:
 def _digit_tokens(text: str) -> set[str]:
     """Digit tokens: thousand separators normalised, decimals kept decimal.
 
-    `1.000`/`2,500` -> `1000`/`2500`; `3,5` -> `3.5`; leading zeros dropped
-    per component so dates written either way tokenise consistently.
+    `1.000`/`2,500` -> `1000`/`2500`; `3,5` and `3,50` -> `3.5`;
+    `3,05` -> `3.05` (fraction leading zeros are significant, trailing
+    zeros are not); `1.234,56`/`1,234.56` -> `1234.56`.
     """
     tokens = set()
-    for match in re.finditer(r"\d{1,3}(?:[.,]\d{3})+(?!\d)|\d+[.,]\d{1,2}(?!\d)|\d+", text):
+    pattern = (
+        r"\d{1,3}(?:[.,]\d{3})+[.,]\d{1,2}(?!\d)"
+        r"|\d{1,3}(?:[.,]\d{3})+(?!\d)"
+        r"|\d+[.,]\d{1,2}(?!\d)"
+        r"|\d+"
+    )
+    for match in re.finditer(pattern, text):
         raw = match.group()
-        if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", raw):
-            tokens.add(re.sub(r"[.,]", "", raw).lstrip("0") or "0")
-        elif "." in raw or "," in raw:
-            whole, frac = re.split(r"[.,]", raw, maxsplit=1)
-            tokens.add(f"{int(whole)}.{int(frac)}")
+        parts = re.split(r"[.,]", raw)
+        if len(parts) > 2 and re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+[.,]\d{1,2}", raw):
+            # thousand groups plus a decimal fraction
+            whole = "".join(parts[:-1]).lstrip("0") or "0"
+            frac = parts[-1].rstrip("0") or "0"
+            tokens.add(f"{whole}.{frac}")
+        elif len(parts) > 2 or (len(parts) == 2 and len(parts[1]) == 3 and len(parts[0]) <= 3):
+            tokens.add(raw.replace(".", "").replace(",", "").lstrip("0") or "0")
+        elif len(parts) == 2:
+            whole = parts[0].lstrip("0") or "0"
+            frac = parts[1].rstrip("0") or "0"
+            tokens.add(f"{whole}.{frac}")
         else:
             tokens.add(str(int(raw)))
     return tokens
@@ -743,10 +759,15 @@ def check(
     if hook_norm and hook_count == 1 and not verse_only:
         warnings.append("no line repeats; the hook may be buried")
     elif hook_norm and chorus_sections:
-        in_chorus = any(
-            hook_norm in [norm_line(line) for line in lines] for _, lines in chorus_sections
+        chorus_counts = Counter(
+            norm_line(line)
+            for _, lines in chorus_sections
+            for line in lines
+            if line.strip() and not line.strip().startswith(("(", "["))
         )
-        if not in_chorus:
+        best_in_chorus = max(chorus_counts.values(), default=0)
+        # Warn only on a strict loss: a tie with a chorus line is fine.
+        if hook_norm not in chorus_counts and hook_count > best_in_chorus:
             warnings.append(f"most repeated line sits outside the chorus: {hook!r}")
     if title and title_hits(title, secs) == 0:
         warnings.append("title never appears in the lyric; fine if deliberate")
@@ -930,8 +951,18 @@ def analyze(
         chorus_avg = sum(syllables(line) for line in first) / len(first) if first else 0.0
     delta = None
     if finals and choruses:
-        first = [norm_line(line) for line in choruses[0] if line.strip()]
-        last = [norm_line(line) for line in finals[-1] if line.strip()]
+        # Same parenthetical-line filter as the identical-chorus check in
+        # check(), so delta 0 and "identical" cannot contradict each other.
+        first = [
+            norm_line(line)
+            for line in choruses[0]
+            if line.strip() and not line.strip().startswith(("(", "["))
+        ]
+        last = [
+            norm_line(line)
+            for line in finals[-1]
+            if line.strip() and not line.strip().startswith(("(", "["))
+        ]
         delta = sum(1 for a, b in zip(first, last, strict=False) if a != b) + abs(
             len(first) - len(last)
         )
@@ -1174,6 +1205,25 @@ def self_test() -> int:
             1,
         )
         assert any("outside the chorus" in w for w in warns_for(verse_repeat))
+        # A tie with a chorus line is not a loss: verse refrain x4 ties the
+        # chorus hook x4 (2 per chorus, two choruses) and must not warn.
+        verse_tie = good.replace(
+            "The door is open and the room is cold\nA chair still holds your coat",
+            "Same line again\nSame line again\nSame line again\nSame line again",
+            1,
+        )
+        assert not any("outside the chorus" in w for w in warns_for(verse_tie))
+        # Parenthetical lines are ignored by both the identical-final-chorus
+        # warning and the JSON delta, so the two cannot contradict.
+        paren_final = single.replace(
+            "We go down to the river\nWe go down to the river\n\n[Verse 2]",
+            "We go down to the river\nWe go down to the river\n(yeah yeah)\n\n[Verse 2]",
+            1,
+        )
+        p.write_text(paren_final, encoding="utf-8")
+        paren_data, _, paren_warns = analyze(p)
+        assert paren_data["final_chorus_delta"] == 0, paren_data
+        assert any("identical to the first chorus" in w for w in paren_warns), paren_warns
         german = (
             "TITLE: Test\n"
             "STYLE: German vocals, indie rock at 120 BPM, clean guitars, dry drums, "
@@ -1416,7 +1466,13 @@ def self_test() -> int:
     }
     assert number_tokens(["1.000 Jahre", "2,500 Euro"]) == {"1000", "2500"}
     assert number_tokens(["1987 war das"]) == {"1987"}
-    assert number_tokens(["3,5 Sterne", "01.05.1987"]) == {"3.5", "1.5", "1987"}
+    # Fraction leading zeros are significant (3,05 != 3,5); trailing are not.
+    assert number_tokens(["3,05 Sterne"]) == {"3.05"}
+    assert number_tokens(["3,50 Sterne"]) == {"3.5"}
+    assert number_tokens(["3,5 Sterne", "01.05.1987"]) == {"3.5", "1.05", "1987"}
+    assert number_tokens(["1.234,56 Euro"]) == {"1234.56"}
+    assert number_tokens(["1,234.56 Euro"]) == {"1234.56"}
+    assert number_tokens(["1.234.567 Punkte"]) == {"1234567"}
     # A section header directly after the header fields is structure, not a
     # wrapped field value.
     tight = good.replace("\n\n[Verse 1]", "\n[Verse 1]", 1)
@@ -1438,6 +1494,11 @@ def self_test() -> int:
         )
         p.write_text(wrapped, encoding="utf-8")
         assert any("continues on line" in e for e in check(p)[0]), check(p)[0]
+        # A duplicate field must not leave a stale "previous field" behind:
+        # the plain line after it starts the body, it is not a continuation.
+        dup_errors = parse("TITLE: One\nTITLE: Dup\nplain wrapped line\n")["field_errors"]
+        assert any("duplicate TITLE:" in e for e in dup_errors), dup_errors
+        assert not any("continues on line" in e for e in dup_errors), dup_errors
         oversized = Path(tmp) / "big.txt"
         oversized.write_bytes(b"x" * (MAX_FILE_BYTES + 1))
         assert any("too large" in e for e in check(oversized)[0]), check(oversized)[0]

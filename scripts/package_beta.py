@@ -14,7 +14,6 @@ README.md.
 Stdlib only; Python 3.12+. Exit 0 = built or self-test passed, 2 = bad usage.
 """
 
-import re
 import sys
 import tempfile
 import zipfile
@@ -80,10 +79,10 @@ SCRIPT_FILES = (
 
 def version(root: Path) -> str:
     text = (root / "SKILL.md").read_text(encoding="utf-8")
-    match = re.search(r'^\s+version:\s*"?([^\s"]+)', text, re.M)
-    if not match:
+    found = validate_skill.metadata_version(text)
+    if not found:
         raise SystemExit("no metadata.version in SKILL.md")
-    return match.group(1)
+    return found
 
 
 def entries(root: Path) -> list[tuple[Path, str]]:
@@ -120,6 +119,15 @@ def build(output: Path) -> Path:
 
 def self_test() -> int:
     with tempfile.TemporaryDirectory() as tmp:
+        # Version naming must use the scoped metadata.version, never a
+        # sibling block's version that happens to come first.
+        vroot = Path(tmp) / "vroot"
+        vroot.mkdir()
+        (vroot / "SKILL.md").write_text(
+            '---\nother:\n  version: "9.9.9"\nmetadata:\n  version: "1.2.3"\n---\nBody\n',
+            encoding="utf-8",
+        )
+        assert version(vroot) == "1.2.3"
         out = build(Path(tmp) / "taktwerk-beta.zip")
         with zipfile.ZipFile(out) as zf:
             names = zf.namelist()
