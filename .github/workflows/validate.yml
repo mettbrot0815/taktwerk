@@ -65,6 +65,7 @@ jobs:
           python .github/eval/pilot/make_ab_packs.py --self-test
           python .github/eval/pilot/merge_meta.py --self-test
           python .github/eval/pilot/run_pilot.py --self-test
+          python .github/eval/pilot/make_blind.py --self-test
           python .github/eval/pilot/r2/extract.py --self-test
           python .github/eval/pilot/r2/decode.py --self-test
           python .github/eval/pilot/r2/make_packs.py --self-test

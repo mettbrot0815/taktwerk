@@ -189,30 +189,30 @@ Files: `scripts/check_song.py`, `scripts/check_jobs.py`,
 Files: `.github/eval/ranking/make_pack.py`, `make_pairs_pack.py`,
 `.github/eval/pilot/make_ab_packs.py`, `make_blind.py`, `scripts/ranking_form.py`.
 
-- [ ] **4.1 `make_pack.validate` rejects corrupting packs.** Duplicate pair
+- [x] **4.1 `make_pack.validate` rejects corrupting packs.** Duplicate pair
       ids, ids containing `:` (the form splits cut attributes on `:`), missing
       pack `id`, non-string lines, and `pairs: null` (today a crash) must be
       validation errors. `len(pack["items"])` after writing files also crashes
       pairs-only packs - move the summary inside the try.
-- [ ] **4.2 Fence binding.** Bound the example-fence search at the next heading;
+- [x] **4.2 Fence binding.** Bound the example-fence search at the next heading;
       today a missing fence silently puts the next example's lyric under the
       wrong label and validation passes.
-- [ ] **4.3 Payload escaping.** Replace only `</` today; a lyric containing
+- [x] **4.3 Payload escaping.** Replace only `</` today; a lyric containing
       `<!--<script>` puts the JSON block into the script-data double-escaped
       state and kills the form. Escape `<` as `\u003c` in the payload.
-- [ ] **4.4 Keys never ship with forms.** `make_pairs_pack.py` writes `key.json`
+- [x] **4.4 Keys never ship with forms.** `make_pairs_pack.py` writes `key.json`
       into the distributable folder (same pattern in `make_ab_packs.py` and
       `make_blind.py` defaults). Require an explicit `--key-out` outside it.
-- [ ] **4.5 `make_ab_packs` fence breakout.** A clean lyric containing a fence
+- [x] **4.5 `make_ab_packs` fence breakout.** A clean lyric containing a fence
       line injects fake Set headings into every sheet. Reject fence/heading
       lines in clean texts; dedupe the tripled missing-tag error.
-- [ ] **4.6 `make_blind` honesty.** The narration filter misses
+- [x] **4.6 `make_blind` honesty.** The narration filter misses
       “I'll load the Taktwerk skill first” and skill-naming headings; a
       narration-only sample yields an empty labelled pack; rerunning into a
       stale `--out` leaves old packs beside a fresh key. Widen the filter
       (recorded as deletions), skip+flag empty-after-strip samples, refuse a
       non-empty output folder.
-- [ ] **4.7 `ranking_form.py` truth.** Docstring claims the beta zip ships a
+- [x] **4.7 `ranking_form.py` truth.** Docstring claims the beta zip ships a
       ready form; the packager asserts it ships neither the form nor this
       script. `locate()` tries the builder before the existing `dist/` form, so
       the `dist` branch is unreachable and `--out` is ignored when a prebuilt
