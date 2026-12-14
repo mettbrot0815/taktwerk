@@ -429,14 +429,23 @@ scoring; the tool/report fix itself does not.
       to try per take, not a default improvement. Vocal-active share added
       (0.5 s RMS windows over the separated stem, -40 dB relative threshold;
       Noir take 1 stem: 87.6%).
+      Update 2026-12-14 (large model, separated): `take_check.py --separate
+      --align --model large-v3-turbo --bpm 86` on both Noir takes: take 1
+      585/622 lyric tokens confidently heard (94.0%, 3 uncertain, 39 extra
+      heard words; vocal-active share 88%), take 2 579/622 (93.1%, 4
+      uncertain, 46 extra; vocal-active share 86%). Against the recorded
+      reference pipeline (94.4% / 95.5% Whisper word match, see HANDOVER.md)
+      that is -0.4 and -2.4 percentage points - inside the +/-3 point
+      tolerance stated here, with the counting differences named: this tool
+      counts low-confidence tokens as uncertain, not matched.
 - [x] Decide the interface on top of the existing script, e.g.
       `take_check.py take.mp3 --lyric song.txt --separate --align [--json]`.
       One file, one report, no config. Done 2026-12-14 as written there.
 - [~] Port the validated pipeline: Demucs `htdemucs --two-stems=vocals` →
       faster-whisper `large-v3-turbo` (German, beam 5, VAD) → word-level
       alignment against the lyric → per-line match and missing/extra words.
-      Alignment + reporting done; Demucs invocation wired but its end-to-end
-      run (torch install) not yet exercised.
+      Alignment + reporting done; Demucs end-to-end exercised 2026-12-14 on
+      both Noir takes at the large model (see the progress note above).
 - [~] Report duration, estimated tempo and beats, vocal-active share, mean
       word match, per-line misses, and a verdict line that names the limit.
       Done except the verdict wording: report ends with the measurement
@@ -454,8 +463,11 @@ scoring; the tool/report fix itself does not.
 - [x] Add a model-free `--self-test` path for alignment and report shape, and
       state that ASR is skipped. Done 2026-12-14: `--self-test-align` runs the
       alignment/report asserts without librosa or any model download.
-- [ ] Reproduce the recorded numbers on the `Zwei Mieter — Noir` pair within a
-      stated tolerance, and record the run.
+- [x] Reproduce the recorded numbers on the `Zwei Mieter — Noir` pair within a
+      stated tolerance, and record the run. Done 2026-12-14 with a stated
+      tolerance of +/-3 percentage points on confident word match: take 1
+      94.0% and take 2 93.1% against the recorded 94.4% / 95.5% (see the
+      progress note above for uncertain/extra counts).
 
 Constraints: optional tool under `tools/`, never required by the core, no
 network beyond the first model download, no CI job. Missing packages fail with
