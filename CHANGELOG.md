@@ -89,6 +89,11 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   "perfect" or leak a raising `__str__`); stratum and pair words are
   captured once and normalized the same way, and hostile row mappings
   fail with a named row-lookup `ValueError`.
+- Fifteenth sweep: the rhyme scorer captures the row `id` inside the same
+  guarded lookup (a raising `get("id")` now fails by name), error
+  messages render rows via the safe-repr helper (a raising `__repr__` no
+  longer defeats the `ValueError`), and label truthiness is read exactly
+  once so stateful labels cannot leak on the second interrogation.
 - Thirteenth sweep: the renamed running-side venv claim now only
   discriminates when the candidate grandparent is meaningful (lexical
   Scripts/bin or itself marked), so a Scripts-level alias of the same
