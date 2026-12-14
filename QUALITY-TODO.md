@@ -251,7 +251,11 @@ Later documentation-only commits do not change this code baseline.
 - [x] Re-run the release checks on the final candidate and inspect the packaged
   install artifact. Done for the 5.23.0 tag (2026-12-14, see Track D1 in
   `RESEARCH-TODO.md`); the reusable gate is `RELEASE.md` sections 3-4.
-  This 5.11.9 section is historical.
+  Re-run on the 5.23.1 candidate (2026-12-14): full canonical list green
+  locally (pre-commit, all core and eval self-tests, `--project` validation,
+  example and jobs checks), package inspected (41 entries, no caches, venvs
+  or repo-only folders), and the clean-install test passed inside the
+  extracted zip. This 5.11.9 section is historical.
 - [ ] Rhyme-claim rule experiment: guidance shipped in 5.12.0, effect **not yet
   measured**. The
   2026-12-11 pilot's judges reported that the skill arm over-claimed rhyme spans
