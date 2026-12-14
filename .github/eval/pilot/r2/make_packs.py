@@ -40,10 +40,28 @@ def verify_ledger(ledger_path: Path, samples: Path) -> dict[str, str]:
     """Return {tag: clean_sha256} or refuse: signed ledger, hashes matching."""
     if not ledger_path.is_file():
         raise SystemExit(f"extraction ledger not found: {ledger_path}")
-    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    try:
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise SystemExit(f"extraction ledger is unreadable: {ledger_path} ({exc})") from exc
+    if not isinstance(ledger, dict):
+        raise SystemExit(f"{ledger_path}: extraction ledger must be a JSON object")
+    samples_rows = ledger.get("samples")
+    if not isinstance(samples_rows, list):
+        raise SystemExit(f"{ledger_path}: ledger samples must be a list of row objects")
+    rows: dict[str, dict] = {}
+    for row in samples_rows:
+        if (
+            not isinstance(row, dict)
+            or not isinstance(row.get("tag"), str)
+            or not isinstance(row.get("clean_sha256"), str)
+        ):
+            raise SystemExit(f"{ledger_path}: malformed ledger sample row: {row!r}")
+        if row["tag"] in rows:
+            raise SystemExit(f"{ledger_path}: duplicate ledger tag {row['tag']!r}")
+        rows[row["tag"]] = row
     if not ledger.get("ok") or not ledger.get("signed_off"):
         raise SystemExit("extraction ledger is not signed off; run extract.py build + sign first")
-    rows = {row.get("tag"): row for row in ledger.get("samples") or []}
     expected_tags = [f"{case}-{arm}{n}" for case in CASES for arm in ("A", "B") for n in (1, 2, 3)]
     missing = [tag for tag in expected_tags if tag not in rows]
     if missing:
@@ -240,6 +258,31 @@ def self_test() -> int:
             assert "not signed off" in str(exc), exc
         else:
             raise AssertionError("unsigned ledger was accepted")
+        # Malformed ledger shapes are refused by name, never a traceback.
+        malformed = [
+            ("[1, 2]", "must be a JSON object"),
+            ('{"ok": true, "signed_off": true, "samples": {"B01-A1": {}}}', "must be a list"),
+            ('{"ok": true, "signed_off": true, "samples": ["oops"]}', "malformed"),
+            (
+                json.dumps(
+                    {
+                        "ok": True,
+                        "signed_off": True,
+                        "samples": [rows[0], rows[0]],
+                    }
+                ),
+                "duplicate",
+            ),
+            ("not json at all", "unreadable"),
+        ]
+        for payload, expected in malformed:
+            ledger.write_text(payload, encoding="utf-8")
+            try:
+                verify_ledger(ledger, clean_dir)
+            except SystemExit as exc:
+                assert expected in str(exc), (expected, exc)
+            else:
+                raise AssertionError(f"malformed ledger was accepted: {payload[:40]}")
     print("self-test ok")
     return 0
 
