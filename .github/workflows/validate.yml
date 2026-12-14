@@ -73,6 +73,8 @@ jobs:
           python .github/eval/pilot/r2/decode.py --self-test
           python .github/eval/pilot/r2/make_packs.py --self-test
           python .github/eval/pilot/r2/merge.py --self-test
+      - name: Take-check alignment self-test (model-free)
+        run: python tools/audio/take_check.py --self-test-align
 
   optional-tools:
     runs-on: windows-latest
