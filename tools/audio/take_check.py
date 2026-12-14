@@ -363,14 +363,22 @@ def _same_interpreter(python: Path) -> bool:
     if _parent_dir(python) != _parent_dir(running):
         return False
 
-    # Grandparent (venv root) discrimination only applies to the standard
-    # Scripts/bin layout; for an exe directly in an install root the
-    # grandparent is the root's parent and compares meaninglessly.
+    # Grandparent (venv root) discrimination applies when either side
+    # looks like a Scripts/bin layout, by lexical *or* resolved parent
+    # name - a renamed segment must not bypass it. For an exe directly
+    # in an install root the grandparent is the root's parent and
+    # compares meaninglessly, so it only discriminates when a grandparent
+    # actually carries a venv marker (pyvenv.cfg).
     def _in_scripts_bin(path: Path) -> bool:
-        return _lexical_abs(path).parent.name.casefold() in ("scripts", "bin")
+        names = {_lexical_abs(path).parent.name, Path(_parent_dir(path)).name}
+        return any(name.casefold() in ("scripts", "bin") for name in names)
 
-    if _in_scripts_bin(python) and _in_scripts_bin(running):
-        return _grandparent_dir(python) == _grandparent_dir(running)
+    def _has_venv_marker(path: Path) -> bool:
+        return (Path(_grandparent_dir(path)) / "pyvenv.cfg").is_file()
+
+    if _in_scripts_bin(python) or _in_scripts_bin(running):
+        if _has_venv_marker(python) or _has_venv_marker(running):
+            return _grandparent_dir(python) == _grandparent_dir(running)
     return True
 
 
@@ -714,6 +722,36 @@ def self_test(lite: bool = False) -> int:
                 assert _same_interpreter(root_alias / "python.exe")
             finally:
                 sys.executable = original_exe
+        # The alias in a DIFFERENT parent directory still matches (the
+        # grandparent check must not fire for install-root layouts), while
+        # distinct marked venvs sharing one Scripts dir stay distinct.
+        elsewhere = Path(fake_tmp) / "elsewhere"
+        elsewhere.mkdir(parents=True, exist_ok=True)
+        moved_alias = elsewhere / "alias2"
+        if _link(install_root, moved_alias):
+            original_exe = sys.executable
+            try:
+                sys.executable = str(root_exe)
+                assert _same_interpreter(moved_alias / "python.exe")
+            finally:
+                sys.executable = original_exe
+        venv_b = Path(fake_tmp) / "venvB"
+        (venv_b / "Scripts").mkdir(parents=True, exist_ok=True)
+        (venv_b / "pyvenv.cfg").write_text("", encoding="utf-8")
+        (fake_venv / "pyvenv.cfg").write_text("", encoding="utf-8")
+        shared_scripts = Path(fake_tmp) / "shared" / "Scripts"
+        shared_scripts.mkdir(parents=True, exist_ok=True)
+        (shared_scripts / "python.exe").write_bytes(b"")
+        original_exe = sys.executable
+        try:
+            sys.executable = str(shared_scripts / "python.exe")
+            # venvB/foo junctions to the shared Scripts dir: resolved
+            # parent matches, but the venv roots differ and both carry
+            # markers, so the grandchildren must discriminate.
+            if _link(shared_scripts, venv_b / "foo"):
+                assert not _same_interpreter(venv_b / "foo" / "python.exe")
+        finally:
+            sys.executable = original_exe
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0
