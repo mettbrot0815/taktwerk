@@ -141,23 +141,23 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
     seen: set[str] = set()
     for row in rows:
         if not isinstance(row, dict):
-            raise ValueError(f"pair row must be an object: {row!r}")
-        raw_id = row.get("id")
-        if not isinstance(raw_id, str) or not str.__str__(raw_id).strip():
-            raise ValueError(f"pair row without an id: {row!r}")
-        pair_id = str.__str__(raw_id).strip()
-        if pair_id in seen:
-            raise ValueError(f"duplicate pair id {pair_id!r}")
-        seen.add(pair_id)
+            raise ValueError(f"pair row must be an object: {_safe_repr(row)}")
         # Capture row fields exactly once, plain-normalized via
         # str.__str__ (bypasses overridden __str__/__eq__/__getitem__):
         # hostile mappings/values must not smuggle a second answer in.
         try:
+            raw_id = row.get("id")
             raw_stratum = row.get("stratum")
             raw_a = row.get("pair_a")
             raw_b = row.get("pair_b")
         except Exception as exc:
-            raise ValueError(f"pair {pair_id!r}: row lookup failed ({_safe_repr(exc)})") from exc
+            raise ValueError(f"row lookup failed ({_safe_repr(exc)})") from exc
+        if not isinstance(raw_id, str) or not str.__str__(raw_id).strip():
+            raise ValueError(f"pair row without an id: {_safe_repr(row)}")
+        pair_id = str.__str__(raw_id).strip()
+        if pair_id in seen:
+            raise ValueError(f"duplicate pair id {pair_id!r}")
+        seen.add(pair_id)
         stratum = str.__str__(raw_stratum).strip().lower() if isinstance(raw_stratum, str) else ""
         if isinstance(raw_a, str):
             raw_a = str.__str__(raw_a)
@@ -173,17 +173,22 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             raise ValueError(f"pair {pair_id!r}: truth lookup failed ({_safe_repr(exc)})") from exc
         if isinstance(label, str):
             label = str.__str__(label)  # plain str: subclass hooks cannot spoof
+        # Truthiness is read exactly once: a stateful label must not be
+        # re-interrogated by the fallback below.
         if isinstance(label, str):
             label_blank = not _strip_invisible(label)
+            label_truthy = bool(label)
         elif label is None:
             label_blank = True
+            label_truthy = False
         else:
             try:
-                label_blank = not label
+                label_truthy = bool(label)
             except Exception as exc:
                 raise ValueError(
                     f"pair {pair_id!r}: unknown expected category {_safe_repr(label)}"
                 ) from exc
+            label_blank = not label_truthy
         present_blank = present and label_blank
         words_blank = not (
             isinstance(raw_a, str)
@@ -211,7 +216,9 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         pair_b = _strip_invisible(raw_b)
         if not _has_visible(pair_a) or not _has_visible(pair_b):
             raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b strings")
-        want = validated_label if validated_label is not None else (label or stratum)
+        want = (
+            validated_label if validated_label is not None else (label if label_truthy else stratum)
+        )
         if not isinstance(want, str) or want not in LABELS:
             # Anchor rows without a truth label already continued above;
             # reaching here means truth itself carries an invalid label.
@@ -521,6 +528,52 @@ def self_test() -> int:
             assert "row lookup failed" in str(exc), exc
         else:
             raise AssertionError("hostile row get leaked a RuntimeError")
+
+        class _HostileIdRow(dict):
+            def get(self, key, default=None):  # noqa: ANN001 - hostile row probe
+                if key == "id":
+                    raise RuntimeError("id-get-boom")
+                return super().get(key, default)
+
+        try:
+            score(
+                [
+                    _HostileIdRow(
+                        {"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}
+                    )
+                ],
+                {},
+            )
+        except ValueError as exc:
+            assert "row lookup failed" in str(exc), exc
+        else:
+            raise AssertionError("hostile id get leaked a RuntimeError")
+
+        class _BadReprRow(dict):
+            def __repr__(self) -> str:
+                raise RuntimeError("repr-boom")
+
+        try:
+            score([_BadReprRow({"id": "  ", "pair_a": "Haus", "pair_b": "Maus"})], {})
+        except ValueError as exc:
+            assert "without an id" in str(exc), exc
+        else:
+            raise AssertionError("repr-raising row leaked a RuntimeError")
+
+        class _Flip:
+            calls = 0
+
+            def __bool__(self) -> bool:
+                type(self).calls += 1
+                if type(self).calls == 1:
+                    return False
+                raise RuntimeError("second-bool-boom")
+
+        flip_scored = score(
+            [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
+            {"p9": _Flip()},
+        )
+        assert flip_scored["total"] == 1 and flip_scored["correct"] == 1, flip_scored
 
         class _SplitDict(dict):
             def __contains__(self, key: object) -> bool:
