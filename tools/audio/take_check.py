@@ -368,7 +368,15 @@ def report(
             f"  grid: {data['lines']} lines, expected {data['expected_seconds']:.2f} s; "
             f"overhead {data['overhead_seconds']:+.2f} s"
         )
-        print(f"  beat ratio {data['beat_ratio']:.2f} of the written grid (approx.)")
+        ratio = data.get("beat_ratio")
+        print(
+            "  beat ratio "
+            + (
+                f"{ratio:.2f} of the written grid (approx.)"
+                if ratio is not None
+                else "n/a (no countable lyric lines)"
+            )
+        )
     if data.get("separated_vocals"):
         print(f"  separated vocals: {data['separated_vocals']}")
     for warning in data["warnings"]:
@@ -399,6 +407,25 @@ def report(
 
 
 def self_test() -> int:
+    # Human report must survive a lyric with zero countable lines
+    # (beat_ratio is None in that case).
+    import contextlib
+    import io
+
+    empty_grid = {
+        "duration": 1.0,
+        "tempo": 90.0,
+        "beats": 0,
+        "lines": 0,
+        "expected_seconds": 0.0,
+        "overhead_seconds": 1.0,
+        "beat_ratio": None,
+        "warnings": [],
+    }
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        assert report(Path("x.wav"), empty_grid, None, False) == 0
+    assert "beat ratio n/a" in buffer.getvalue(), buffer.getvalue()
     # Alignment logic is pure stdlib and runs without any model download.
     lyric = "[Verse 1]\nIch zähl die Stunden bis der Morgen kommt\nWir gehen nach Haus\n[End]\n"
     heard = [
