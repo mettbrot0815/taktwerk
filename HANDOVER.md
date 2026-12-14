@@ -48,7 +48,11 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
   repairs and every native-evidence claim.
 - **B6 human validation sessions** (kit `.github/eval/human/`): ranking
   (4-6 people), rhyme labels (2 + adjudicator), blind A/B (3). Needs tester
-  codes, consent and payment agreed first.
+  codes, consent and payment agreed first. The compressed 4-person pool
+  (P1/P2 vote + label, P3 votes + adjudicates, P4 reviews, everyone ranks)
+  can be run through the guided `session.html` interface there (locked
+  stage order, exports feed the existing scorers); the separate-days
+  preference and the round-2 no-discussion rule still apply.
 - **Track C**: Agensi follow-up (questions sent 2026-12-13, no reply);
   DPMA/EUIPO trademark search for `taktwerk` (classes 9, 16, 41, 42) plus
   domain check before any brand spend; Gmail app password for the idle
