@@ -143,14 +143,26 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         if not isinstance(row, dict):
             raise ValueError(f"pair row must be an object: {row!r}")
         raw_id = row.get("id")
-        if not isinstance(raw_id, str) or not raw_id.strip():
+        if not isinstance(raw_id, str) or not str.__str__(raw_id).strip():
             raise ValueError(f"pair row without an id: {row!r}")
-        pair_id = raw_id.strip()
+        pair_id = str.__str__(raw_id).strip()
         if pair_id in seen:
             raise ValueError(f"duplicate pair id {pair_id!r}")
         seen.add(pair_id)
-        raw_stratum = row.get("stratum")
-        stratum = str(raw_stratum).strip().lower() if isinstance(raw_stratum, str) else ""
+        # Capture row fields exactly once, plain-normalized via
+        # str.__str__ (bypasses overridden __str__/__eq__/__getitem__):
+        # hostile mappings/values must not smuggle a second answer in.
+        try:
+            raw_stratum = row.get("stratum")
+            raw_a = row.get("pair_a")
+            raw_b = row.get("pair_b")
+        except Exception as exc:
+            raise ValueError(f"pair {pair_id!r}: row lookup failed ({_safe_repr(exc)})") from exc
+        stratum = str.__str__(raw_stratum).strip().lower() if isinstance(raw_stratum, str) else ""
+        if isinstance(raw_a, str):
+            raw_a = str.__str__(raw_a)
+        if isinstance(raw_b, str):
+            raw_b = str.__str__(raw_b)
         # Capture presence and label exactly once: a mapping whose get /
         # __contains__ change answers between calls must not smuggle a
         # second, spoofed label into the fallback below.
@@ -160,7 +172,7 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         except Exception as exc:
             raise ValueError(f"pair {pair_id!r}: truth lookup failed ({_safe_repr(exc)})") from exc
         if isinstance(label, str):
-            label = str(label)  # plain str: subclass eq/getitem cannot spoof
+            label = str.__str__(label)  # plain str: subclass hooks cannot spoof
         if isinstance(label, str):
             label_blank = not _strip_invisible(label)
         elif label is None:
@@ -174,10 +186,10 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
                 ) from exc
         present_blank = present and label_blank
         words_blank = not (
-            isinstance(row.get("pair_a"), str)
-            and isinstance(row.get("pair_b"), str)
-            and _has_visible(row["pair_a"])
-            and _has_visible(row["pair_b"])
+            isinstance(raw_a, str)
+            and isinstance(raw_b, str)
+            and _has_visible(raw_a)
+            and _has_visible(raw_b)
         )
         if stratum == "anchor" and (not present or (present_blank and words_blank)):
             continue  # template row: never scored, junk words and all
@@ -193,10 +205,10 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
                 # Name the invalid label itself, ahead of word validation.
                 raise ValueError(f"pair {pair_id!r}: unknown expected category {_safe_repr(label)}")
             validated_label = label
-        if not isinstance(row.get("pair_a"), str) or not isinstance(row.get("pair_b"), str):
+        if not isinstance(raw_a, str) or not isinstance(raw_b, str):
             raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
-        pair_a = _strip_invisible(row["pair_a"])
-        pair_b = _strip_invisible(row["pair_b"])
+        pair_a = _strip_invisible(raw_a)
+        pair_b = _strip_invisible(raw_b)
         if not _has_visible(pair_a) or not _has_visible(pair_b):
             raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b strings")
         want = validated_label if validated_label is not None else (label or stratum)
@@ -469,6 +481,46 @@ def self_test() -> int:
             assert "unknown expected category 'banana'" in str(exc), exc
         else:
             raise AssertionError("str-subclass spoof was scored")
+
+        class _StrSpoof(str):
+            def __str__(self) -> str:
+                return "perfect"
+
+        # __str__ overrides must not rewrite the underlying label value.
+        try:
+            score(
+                [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "near"}],
+                {"p9": _StrSpoof("banana")},
+            )
+        except ValueError as exc:
+            assert "unknown expected category 'banana'" in str(exc), exc
+        else:
+            raise AssertionError("str-spoofed label was accepted")
+        spoof_scored = score(
+            [{"id": "p9", "pair_a": _StrSpoof("Haus"), "pair_b": "Maus", "stratum": "perfect"}],
+            {},
+        )
+        assert spoof_scored["correct"] == 1 and spoof_scored["errors"] == [], spoof_scored
+
+        class _HostileRow(dict):
+            def get(self, key, default=None):  # noqa: ANN001 - hostile row probe
+                if key == "stratum":
+                    raise RuntimeError("get-boom")
+                return super().get(key, default)
+
+        try:
+            score(
+                [
+                    _HostileRow(
+                        {"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}
+                    )
+                ],
+                {},
+            )
+        except ValueError as exc:
+            assert "row lookup failed" in str(exc), exc
+        else:
+            raise AssertionError("hostile row get leaked a RuntimeError")
 
         class _SplitDict(dict):
             def __contains__(self, key: object) -> bool:
