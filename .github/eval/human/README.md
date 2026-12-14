@@ -8,7 +8,9 @@ These are one-time evidence sessions. They are not part of the song workflow,
 they are not repeated per track, and QUICK/DEEP never call them.
 
 This is maintainer tooling under `.github/eval/`; it is not packaged with the
-skill. All forms are local: they export JSON and never upload anything.
+skill. All forms are local and export files the participant sends back;
+nothing is uploaded unless the facilitator configured the session page's
+optional form endpoint (see the hosting note below session.html).
 
 For running all three sessions with one small pool (4 people: P1/P2 label
 rhymes, P3 adjudicates, P4 reviews; everyone ranks, P1–P3 vote blind first),
