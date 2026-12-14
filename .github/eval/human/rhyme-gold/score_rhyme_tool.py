@@ -149,7 +149,7 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         )
         label = truth.get(pair_id)
         present_blank = pair_id in truth and (
-            label is None or (isinstance(label, str) and not label.strip())
+            not label or (isinstance(label, str) and not _strip_invisible(label))
         )
         words_blank = not (
             isinstance(row.get("pair_a"), str)
@@ -327,8 +327,14 @@ def self_test() -> int:
             [{"id": "p9", "pair_a": " ", "pair_b": "", "stratum": "anchor"}], {"p9": ""}
         )
         assert falsy_anchor["total"] == 0, falsy_anchor
+        # Invisible-only labels also count as blank for template rows.
+        invisible_anchor = score(
+            [{"id": "p9", "pair_a": " ", "pair_b": "", "stratum": "anchor"}],
+            {"p9": "\u200b"},
+        )
+        assert invisible_anchor["total"] == 0, invisible_anchor
         # A present-but-blank label on a REAL anchor pair is an error.
-        for blank_label in ("", " "):
+        for blank_label in ("", " ", "\u200b", 0):
             try:
                 score(
                     [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "anchor"}],
