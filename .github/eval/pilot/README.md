@@ -28,9 +28,9 @@ python .github/eval/pilot/make_blind.py --samples out/pilot
 ```
 
 `run_pilot.py` writes `<tag>.md` (the answer), `<tag>.jsonl` (the event stream),
-`<tag>.prompt.txt` (the exact prompt sent) and `run-meta.json` (exit code, tool
-list, read paths, session id, attempts). `make_blind.py` writes `key.json` and
-four blind packs: forward and reverse order for each case.
+`<tag>.prompt.txt` (the exact prompt sent) and `run-meta.json` (model, exit code,
+tool list, read paths, session id, attempts). `make_blind.py` writes `key.json`
+and four blind packs: forward and reverse order for each case.
 
 The free endpoint can hang for minutes on a single call, and the runner is
 sequential. For a batch, run each tag as its own process with its own output
