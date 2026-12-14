@@ -184,6 +184,22 @@ Even 12+ is 15 page-only judgments from three listeners on one model. It is a
 reason to run a larger test, not a reason to put "beats a plain prompt" on a
 sales page.
 
+### Known limitations
+
+- **Fixed brief order.** Every listener sees W01–W05 in the same order. Take
+  order within a set and the A/B side are randomised; brief order is not, so
+  fatigue and order effects are not controlled. The packs are not rebuilt; this
+  is recorded as a limitation.
+- **Crossed judgments, not independent observations.** Three listeners judge the
+  same five briefs. The independent stimulus unit is the brief; the listeners are
+  raters. The 12/15 count is directional, not a precise p-value.
+- **Page-only, one model, three listeners, five briefs.** No render, performance
+  or native-ear validation.
+- **Loading gap.** Three skill-arm runs did not read `references/rap.md`
+  (`W02-A2`, `W02-A3`, `W05-A2`). They stay in as shipped behavior.
+- **Separate loading gate.** This experiment does not close the formal ten-run
+  `rap.md` loading test; that evidence is tracked separately.
+
 ## 8. Checklist
 
 - [ ] Briefs frozen and copied verbatim.
