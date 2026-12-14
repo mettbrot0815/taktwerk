@@ -44,6 +44,8 @@ def metadata_version(text: str) -> str | None:
         stripped = line.lstrip(" \t")
         if not stripped:
             continue
+        if stripped.startswith("#"):
+            continue  # YAML comments may sit at any indentation
         indent = line[: len(line) - len(stripped)]
         if not in_metadata:
             if not indent and stripped.startswith("metadata:"):
@@ -57,8 +59,14 @@ def metadata_version(text: str) -> str | None:
             break
         if indent == child_indent and stripped.startswith("version:"):
             value = stripped[len("version:") :].strip()
-            token = value.split()[0].strip("\"'") if value else ""
-            return token or None
+            if not value or value.startswith("#"):
+                return None
+            if value[:1] in ('"', "'"):
+                end = value.find(value[0], 1)
+                token = value[1:end] if end > 0 else value[1:]
+            else:
+                token = value.split()[0].split("#", 1)[0]
+            return token.strip("\"'") or None
     return None
 
 
@@ -253,6 +261,17 @@ def self_test() -> int:
         assert metadata_version((sibling / "SKILL.md").read_text(encoding="utf-8")) == "1.2.3"
         assert not any("missing metadata.version" in e for e in check_skill(sibling)[0]), (
             check_skill(sibling)[0]
+        )
+        # YAML comments at any indentation must not break the block scan.
+        commented = make(
+            "commentver",
+            "---\nname: commentver\ndescription: a test skill\n"
+            "metadata:\n    # deep comment\n  author: x\n # shallow\n"
+            '  version: "1.2.3"\n---\nBody.\n',
+        )
+        assert metadata_version((commented / "SKILL.md").read_text(encoding="utf-8")) == "1.2.3"
+        assert not any("missing metadata.version" in e for e in check_skill(commented)[0]), (
+            check_skill(commented)[0]
         )
         xml = make(
             "xmlskill",

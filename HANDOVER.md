@@ -13,7 +13,7 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.23.1, public beta
+- Version: 5.23.2, public beta (unreleased candidate; 5.23.1 is the latest tag)
 - Git state: `main` contains 5.23.1 (2026-12-14), tagged `v5.23.1` (annotated,
   on `b73845d`) with a pre-release GitHub Release and the zip asset
   `taktwerk-beta-5.23.1.zip` (333,090 bytes, SHA-256 `E761719F…37906A`).

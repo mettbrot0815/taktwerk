@@ -59,6 +59,8 @@ def metadata_version(text: str) -> str | None:
         stripped = line.lstrip(" \t")
         if not stripped:
             continue
+        if stripped.startswith("#"):
+            continue  # YAML comments may sit at any indentation
         indent = line[: len(line) - len(stripped)]
         if not in_metadata:
             if not indent and stripped.startswith("metadata:"):
@@ -72,8 +74,14 @@ def metadata_version(text: str) -> str | None:
             break
         if indent == child_indent and stripped.startswith("version:"):
             value = stripped[len("version:") :].strip()
-            token = value.split()[0].strip("\"'") if value else ""
-            return token or None
+            if not value or value.startswith("#"):
+                return None
+            if value[:1] in ('"', "'"):
+                end = value.find(value[0], 1)
+                token = value[1:end] if end > 0 else value[1:]
+            else:
+                token = value.split()[0].split("#", 1)[0]
+            return token.strip("\"'") or None
     return None
 
 
@@ -191,6 +199,8 @@ def self_test() -> int:
         '---\nother:\n  version: "9.9.9"\nmetadata:\n  version: "1.2.3"\n---\n'
     ) == (1, 2, 3)
     assert parse_version('---\nmetadata:\n  nested:\n    version: "9.9.9"\n---\n') is None
+    assert parse_version('---\nmetadata:\n    # comment\n  version: "1.2.3"\n---\n') == (1, 2, 3)
+    assert parse_version("---\nmetadata:\n  version: # pinned\n---\n") is None
     assert check((5, 12, 0), lambda: '---\nmetadata:\n  version: "5.12.0"\n---\n')["status"] == (
         "current"
     )

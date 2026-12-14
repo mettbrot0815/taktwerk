@@ -111,8 +111,9 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     for row in rows:
-        if (row.get("attempts") or 1) > 1:
-            print(f"retry  {row.get('tag')} attempts={row['attempts']}")
+        attempts = row.get("attempts")
+        if type(attempts) is int and attempts > 1:
+            print(f"retry  {row.get('tag')} attempts={attempts}")
         if row.get("arm") == "A" and not row.get("reads"):
             print(f"no read {row.get('tag')}  tools={row.get('tools')}")
     print(f"{len(rows)}/30 samples in {out}")
@@ -156,6 +157,15 @@ def self_test() -> int:
         rows, problems = collect(par, out)
         assert len(rows) == 1, rows
         assert any("B01-A1" in p for p in problems), problems
+        # A non-integer attempts value must not crash main()'s retry report.
+        import contextlib
+        import io
+
+        good_row = {**good, "attempts": "2"}
+        (folder / "run-meta.json").write_text(json.dumps([good_row]), encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = main(["--par", str(par), "--out", str(out)])
+        assert rc == 1, rc  # problems for the 29 missing tags, but no crash
     print("self-test ok")
     return 0
 

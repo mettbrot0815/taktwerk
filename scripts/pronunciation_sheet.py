@@ -151,6 +151,8 @@ def self_test() -> int:
     # Unknown options are usage errors (2), not unreadable files (1).
     assert main(["--bogus"]) == 2
     assert main([]) == 2
+    # "--" ends option parsing; a dash-leading path after it is a file (1).
+    assert main(["--", "-no-such-song.txt"]) == 1
     print("self-test ok")
     return 0
 
@@ -163,12 +165,18 @@ def main(argv: list[str]) -> int:
         return 0
     if "--self-test" in argv:
         return self_test()
-    as_json = "--json" in argv
-    unknown = [arg for arg in argv if arg.startswith("-") and arg != "--json"]
+    # "--" ends option parsing: dash-leading filenames after it are paths.
+    if "--" in argv:
+        split = list(argv).index("--")
+        options, rest = list(argv[:split]), list(argv[split + 1 :])
+    else:
+        options, rest = list(argv), []
+    as_json = "--json" in options
+    unknown = [arg for arg in options if arg.startswith("-") and arg != "--json"]
     if unknown:
         print(f"unknown option {unknown[0]!r}; see --help", file=sys.stderr)
         return 2
-    paths = [arg for arg in argv if arg != "--json"]
+    paths = [arg for arg in options if arg != "--json"] + rest
     if not paths:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
         return 2

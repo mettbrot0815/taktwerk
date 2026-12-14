@@ -125,6 +125,8 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
         pair_a = row["pair_a"].strip()
         pair_b = row["pair_b"].strip()
+        if not pair_a or not pair_b:
+            raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b strings")
         stratum = (
             (row.get("stratum") or "").strip().lower()
             if isinstance(row.get("stratum"), str)
@@ -278,6 +280,12 @@ def self_test() -> int:
         )
         assert spaced["total"] == 1 and spaced["correct"] == 0, spaced
         assert spaced["errors"][0]["truth"] == "not", spaced
+        try:
+            score([{"id": "p9", "pair_a": "  ", "pair_b": "Maus", "stratum": "perfect"}], {})
+        except ValueError as exc:
+            assert "pair_a" in str(exc), exc
+        else:
+            raise AssertionError("a blank pair_a was scored")
     print("self-test ok")
     return 0
 
