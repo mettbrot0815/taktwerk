@@ -353,9 +353,11 @@ object per file.
 Files are read as UTF-8, then Windows-1252 with a warning; UTF-16 is rejected.
 Exit 1 = real error; warnings are judgement calls.
 
-`scripts/rhyme_lab.py` groups line endings by written vowel and quantity; with
-`--g2p gruut` or `--g2p phonemizer`, it anchors at the last marked IPA stress
-when present and labels unmarked stress unknown. It is a candidate finder, not a
+`scripts/rhyme_lab.py` groups line endings by written vowel, quantity and
+stress level, and annotates word-building echoes; with
+`--g2p gruut`, `--g2p phonemizer` or `--g2p epitran` (no stress marks), it
+anchors at the last marked IPA stress when present and labels unmarked stress
+unknown. It is a candidate finder, not a
 verdict; `--internal` includes words inside the line.
 `scripts/flow_check.py` estimates syllables/second against a rap-pocket profile
 (`--profile boom-bap-relaxed|boom-bap-technical|boom-bap-dense|trap-half-time|trap-conversational|trap-fast`)
