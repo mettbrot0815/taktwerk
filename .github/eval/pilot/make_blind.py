@@ -57,7 +57,7 @@ def main() -> None:
 
     rng = random.Random(args.seed)  # fixed seed: the assignment is reproducible
     packs, key, dropped = {}, {}, {}
-    for case in ("W01", "W02"):
+    for case in ("W01", "W02", "W03", "W04", "W05"):
         items = []
         for arm in ("A", "B"):
             for n in (1, 2, 3):
