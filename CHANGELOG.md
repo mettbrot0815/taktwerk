@@ -57,6 +57,26 @@ were eval-tooling only; this release is the shipped-script half):
   are pinned by commit SHA, checkout does not persist credentials, a
   gitleaks job runs in CI, and Dependabot covers the pip files.
 
+- Render check (`tools/audio/take_check.py`): word-level lyric alignment
+  (`--align`, probability-gated with uncertain tokens counted separately),
+  optional Demucs vocal separation (`--separate`) in its own venv
+  (`tools/.venv-separate`, since torch 2.2.2 needs NumPy 1.x while the main
+  venv keeps NumPy 2.x), a vocal-active share over the separated stem, and a
+  model-free `--self-test-align`. On the `Zwei Mieter - Noir` pair with
+  large-v3-turbo on separated vocals: 94.0% / 93.1% confident lyric tokens,
+  against the recorded 94.4% / 95.5% reference pipeline.
+- Hashed lockfiles renamed `tools/locks/*.txt` -> `*.lock` so Dependabot
+  proposes direct-pin bumps only; generated lock contents are no longer
+  scanned as requirements.
+- Second full audit sweep (core and eval tooling): scoped
+  `metadata.version` parsing in `validate_skill.py`, `doctor.py`,
+  `check_update.py` and `package_beta.py`; decimal number tokens keep
+  fraction leading zeros (`3,05` != `3,5`) and normalise thousand+decimal
+  forms; HTTPS-only redirect following (relative Locations resolved) in the
+  update check and the eSpeak download; bounded `rhyme_lab` echo scan and
+  `--index` walk; ranking scorer key-coverage and cut-bound checks;
+  ledger/metadata shape validation with named errors throughout.
+
 - Published `v5.23.0`: annotated tag on `5b10b8f`, pre-release GitHub
   Release, zip asset `taktwerk-beta-5.23.0.zip` (194,552 bytes, SHA-256
   `CFD298C255B8A1DAB61CF5AB1C2BFA5961EC7F2F68FA30E39DD766B273EB8AC9`).
