@@ -86,8 +86,8 @@ jobs:
       - name: Install optional tools
         run: >-
           pip install --require-hashes
-          -r tools/locks/gruut.txt -r tools/locks/audio.txt
-          -r tools/locks/transcribe.txt
+          -r tools/locks/gruut.lock -r tools/locks/audio.lock
+          -r tools/locks/transcribe.lock
       - name: Setup wizard self-test
         run: python scripts/setup_tools.py --self-test
       - name: Doctor
