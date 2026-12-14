@@ -65,7 +65,9 @@ def metadata_version(text: str) -> str | None:
                 end = value.find(value[0], 1)
                 token = value[1:end] if end > 0 else value[1:]
             else:
-                token = value.split()[0].split("#", 1)[0]
+                # A plain scalar keeps its # (YAML comments need a space
+                # before #): `1.2.3#x` is an invalid version token, not 1.2.3.
+                token = value.split()[0]
             return token.strip("\"'") or None
     return None
 

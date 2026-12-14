@@ -340,7 +340,12 @@ def labels(pack: dict | None) -> tuple[dict, dict]:
 def _csv_safe(value: object) -> object:
     """Neutralise spreadsheet formula cells from untrusted tester text."""
     if isinstance(value, str):
-        stripped = value.lstrip(" \t\r\n\x0b\x0c\x1c\x1d\x1e\x1f\xa0\ufeff\u200b")
+        stripped = value
+        while True:
+            new = stripped.lstrip().lstrip("\ufeff\u200b\u200c\u200d\u200e\u200f\u2060")
+            if new == stripped:
+                break
+            stripped = new
         if stripped[:1] in ("=", "+", "-", "@"):
             return "'" + value
     return value
@@ -490,16 +495,27 @@ def _cross_check(results: list[dict], pack: dict | None, key: dict | None) -> No
             pair_side_lines[pair["id"]] = sides
 
     def _check_cut(lines: list | None, cut: object, what: str) -> None:
-        index = cut.get("index") if isinstance(cut, dict) else None
-        if lines is None or type(index) is not int:
+        if lines is None:
             return
+        index = cut.get("index") if isinstance(cut, dict) else None
+        if type(index) is not int:
+            raise ValueError(f"{what} cut needs an integer index")
         if not 0 <= index < len(lines):
             raise ValueError(f"{what} cut index {index} out of range ({len(lines)} lines)")
-        line_text = lines[index] if isinstance(lines[index], str) else ""
-        # The index must point at a real lyric line and carry its exact
-        # text: in-range index + invented text is still invented evidence.
-        if line_text.strip().startswith("[") or (
-            isinstance(cut, dict) and "text" in cut and cut["text"] != line_text
+        line_text = lines[index] if isinstance(lines[index], str) else None
+        # The index must point at a real lyric line carrying its text:
+        # in-range index + invented text is still invented evidence.
+        # Text comparison strips surrounding whitespace (pack-version
+        # trailing-space drift must not abort an otherwise valid run).
+        if (
+            line_text is None
+            or not line_text.strip()
+            or line_text.strip().startswith("[")
+            or (
+                isinstance(cut, dict)
+                and "text" in cut
+                and not (isinstance(cut["text"], str) and cut["text"].strip() == line_text.strip())
+            )
         ):
             raise ValueError(f"{what} cut at line {index + 1} does not match the pack line")
 
@@ -855,6 +871,8 @@ def self_test() -> int:
     falsy_cuts = {**base, "pairs": [{"id": "p1", "choice": "a", "cuts": []}]}
     assert "cuts need" in _load_error(falsy_cuts, "falsycuts.json")
     assert _csv_safe("\u00a0=cmd") == "'\u00a0=cmd"
+    assert _csv_safe("\u2003=cmd") == "'\u2003=cmd"
+    assert _csv_safe("\u200d=cmd") == "'\u200d=cmd"
 
     tied = pair_table(
         [
@@ -972,6 +990,28 @@ def self_test() -> int:
             assert "does not match" in str(exc), exc
         else:
             raise AssertionError("a cut with invented text was accepted")
+        # A cut without an integer index, or at a blank pack line, is refused.
+        no_index = [{**good_results[0], "cuts": {"x": {"text": "one"}}}]
+        try:
+            score(no_index, lined_pack, out)
+        except ValueError as exc:
+            assert "integer index" in str(exc), exc
+        else:
+            raise AssertionError("a cut without an index was accepted")
+        blank_pack = {
+            "id": "real",
+            "items": [
+                {"id": "x", "lines": ["one", "", "three"]},
+                {"id": "y", "lines": ["four", "five"]},
+            ],
+        }
+        blank_cut = [{**good_results[0], "cuts": {"x": {"index": 1, "text": ""}}}]
+        try:
+            score(blank_cut, blank_pack, out)
+        except ValueError as exc:
+            assert "does not match" in str(exc), exc
+        else:
+            raise AssertionError("a cut at a blank pack line was accepted")
         # An arms-only key (no pairs) still scores ranking-only results.
         arms_only = score(
             good_results,
