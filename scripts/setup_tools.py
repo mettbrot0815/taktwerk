@@ -60,6 +60,9 @@ ESPEAK_URL = (
     f"https://github.com/espeak-ng/espeak-ng/releases/download/{ESPEAK_VERSION}/espeak-ng.msi"
 )
 ESPEAK_SHA256 = "7f673c709ea5dd579d3b5ebb98688cc575328a6ab7438d2bc405b88cedaeafb9"
+# SHA-256 of libespeak-ng.dll extracted from that MSI (1.52.0). A pre-existing
+# extraction is only trusted when it matches; otherwise it is re-extracted.
+ESPEAK_DLL_SHA256 = "e737572df0a35a32b7bd444537c661c1c916b13b0b91351030c7f1d531307beb"
 
 
 def root() -> Path:
@@ -77,7 +80,13 @@ def portable_espeak() -> Path:
 
 
 def espeak_portable_present() -> bool:
-    return (portable_espeak() / "eSpeak NG" / "libespeak-ng.dll").is_file()
+    dll = portable_espeak() / "eSpeak NG" / "libespeak-ng.dll"
+    if not dll.is_file():
+        return False
+    try:
+        return hashlib.sha256(dll.read_bytes()).hexdigest() == ESPEAK_DLL_SHA256
+    except OSError:
+        return False
 
 
 def espeak_available() -> bool:
@@ -192,6 +201,7 @@ def self_test() -> int:
     assert "av==18.1.1" in transcribe_req
     assert ESPEAK_VERSION in ESPEAK_URL
     assert len(ESPEAK_SHA256) == 64
+    assert len(ESPEAK_DLL_SHA256) == 64
     assert portable_espeak().name == "espeak"
     assert isinstance(espeak_portable_present(), bool)
     assert json.dumps(PACKAGES)

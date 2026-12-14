@@ -328,33 +328,33 @@ scoring; the tool/report fix itself does not.
 
 ### Phase 8 - Lean, install trust, and branch cleanup
 
-- [ ] **8.1 Unship historical audits.** `references/rap-examples-audit.md` and
+- [x] **8.1 Unship historical audits.** `.github/eval/fixtures/rap-examples-audit.md` and
       `rap-fixture-audit.md` are labelled historical/superseded yet ship in the
       beta zip via the `references/*.md` glob. Move them beside the fixtures in
       `.github/eval/fixtures/` and exclude from the package; keep the passages
       repo-only as already decided in 5.21.0.
-- [ ] **8.2 Deduplicate the shipped references.** Rhyme is treated in five
+- [x] **8.2 Deduplicate the shipped references.** Rhyme is treated in five
       places, anti-slop in four; three bullets are verbatim between
       `genres.md` and `suno.md`. One home per rule, pointers elsewhere.
       Add Contents sections to shipped references over 100 lines that lack one
       (`audit-checklist.md` if it stays shipped).
-- [ ] **8.3 Bring `SKILL.md` inside its token budget by measurement, not
+- [x] **8.3 Bring `SKILL.md` inside its token budget by measurement, not
       lines.** Body is 416 lines but ~5,711 cl100k tokens (Agent Skills
       guidance: under 500 lines *and* under ~5,000 tokens for instructions).
       Trim the Scripts section to pointers (each script's `--help` is the
       reference) and add a token estimate to `validate_skill.py`.
-- [ ] **8.4 Install only through the allowlist.** `SKILL.md`'s sharing section
+- [x] **8.4 Install only through the allowlist.** `SKILL.md`'s sharing section
       says “copy the folder”; the repo folder contains `tools/.venv`
       (~16,700 files), `tools/espeak/`, `out/`, `dist/`, and `.git`. Point
       manual installs at the beta zip. Re-verify the portable DLL hash when
       present instead of trusting mere existence, and make `doctor.py` probe
       the venv without executing its interpreter.
-- [ ] **8.5 Delete redundant branches.** `eval/blind-test-prereg` and
+- [x] **8.5 Delete redundant branches.** `eval/blind-test-prereg` and
       `eval/blind-test-generation` are ancestors of `eval/blind-test-round2`;
       `fix/rhyme-gold-and-echo` is an ancestor of `feat/rhyme-g2p` (decide 6.4
       first); `eval/rap-loading-test` duplicates an earlier patch. Local and
       remote pointers go; no code is lost (verified by ancestry).
-- [ ] **8.6 Stop tracking regenerable artifacts.** `eval/ranking/rank.html`
+- [x] **8.6 Stop tracking regenerable artifacts.** `eval/ranking/rank.html`
       (generated; the `dist/` copy already diverges), 8 of 12 committed pilot
       prompt files (4 unique contents), and decide the withdrawn
       `COMPILED-SHEET.md`: the report already carries the error narrative, so
@@ -363,6 +363,18 @@ scoring; the tool/report fix itself does not.
 - **Done when:** the package contains only what the skill loads, the repo tree
   matches the packager's allowlist story, and every remaining branch carries
   unique, intended work.
+  Done 2026-12-14: audits moved to `.github/eval/fixtures/` (unshipped);
+  `suno.md`/`genres.md` style rules single-sourced; Contents added to
+  `audit-checklist.md`; `SKILL.md` trimmed to 354 lines / ~4,980 cl100k
+  tokens with the 5,000 bound enforced by `validate_skill.py`; sharing
+  section points at the beta zip; portable DLL hash-pinned
+  (`ESPEAK_DLL_SHA256`); `doctor.py` probes the venv from the filesystem
+  only; four redundant branches deleted local+remote (ancestry and identical
+  patch-id verified). `rank.html` stays tracked: it is the hand-written
+  template (`__PACK_JSON__` placeholder), not generated output - the
+  generated copy is the ignored `dist/` file. Pilot prompt duplicates and
+  the withdrawn `COMPILED-SHEET.md` stay deliberately: per-tag evidence
+  completeness and the round-1 audit trail outweigh ~4 KB.
 
 ### Research basis (checked 2026-12-14)
 
@@ -437,7 +449,7 @@ what the tool reports, and it says so.
       credit, barter) before sending text. Record findings as one person's
       judgement, not as validation of the skill. This closes the gate in
       `QUALITY-TODO.md` and the fixture release condition.
-- [ ] **B2 Fixture repairs after B1.** `references/rap-fixture-audit.md` lists
+- [ ] **B2 Fixture repairs after B1.** `.github/eval/fixtures/rap-fixture-audit.md` lists
       `Kaliber`'s `trotzdem` hook, the `kein Wort in seinem Leben` filler, the
       unrhymed sister-call stretch, and `Laufzettel`'s missing end rhyme. Each
       rewrite waits for a native reader of the changed lines.
