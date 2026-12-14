@@ -172,18 +172,33 @@ DECOR = str.maketrans("", "", "`*_ ")
 
 
 def parse_answer(text: str) -> dict:
-    """Parse the answer block. Strict on values, tolerant of markdown decoration.
+    """Parse the answer block. Strict on choices, tolerant elsewhere.
 
-    A returned file carries the full pack; an answer-only reply carries just the
-    declared listener and the five choices. The mode is recorded so the decode can
-    say whether the stimuli could be verified.
+    Classification is by content, not by heading count alone:
+    - one heading with a non-empty prefix  -> a returned pack file;
+    - one heading with an empty prefix, or no heading -> answer-only text;
+    - more than one heading -> ``ambiguous`` (always refused by the decode,
+      even with the answer-only flag: a tampered file must not downgrade
+      itself into the exception path).
+    Confidence annotations and trailing notes are warnings, not fatal;
+    an invalid or duplicate *choice* stays a problem.
     """
-    try:
-        _, answer = split_pack(text)
-        mode = "file"
-    except ValueError:
-        answer = normalise(text)
+    normalised = normalise(text)
+    parts = normalised.split(ANSWER_HEADER)
+    problems: list[str] = []
+    if len(parts) == 2:
+        prefix, body = parts
+        mode = "answer-only" if not prefix.strip() else "file"
+        answer = ANSWER_HEADER + body
+    elif len(parts) == 1:
+        body = parts[0]
         mode = "answer-only"
+        answer = body
+    else:
+        body = parts[1]
+        mode = "ambiguous"
+        problems.append("multiple answer headings")
+        answer = ANSWER_HEADER + body
     listener = None
     match = re.search(r"^Listener:\s*(\S+)\s*$", answer, flags=re.M)
     if match:
@@ -191,34 +206,47 @@ def parse_answer(text: str) -> dict:
     choices: dict[str, str] = {}
     confidence: dict[str, int] = {}
     reasons: dict[str, str] = {}
-    problems: list[str] = []
+    warnings: list[str] = []
+    current_reason: str | None = None
     for line in answer.splitlines():
         line = line.strip()
         if not line:
             continue
         m = CHOICE_RE.match(line)
         if m:
-            value = m.group(2).translate(DECOR).upper()
-            if value in ("A", "B"):
+            current_reason = None
+            raw_value = m.group(2).strip().strip("*_` ")
+            picked = re.match(r"([AB])\b", raw_value.upper())
+            value = raw_value.translate(DECOR).upper()
+            if picked and (len(value) == 1 or not value[1:2].isalpha()):
                 if m.group(1) in choices:
                     problems.append(f"duplicate choice for {m.group(1)}")
-                choices[m.group(1)] = value
+                choices[m.group(1)] = picked.group(1)
             elif value not in ("", "_"):
                 problems.append(f"{m.group(1)}: not A or B: {m.group(2)!r}")
             continue
         m = CONF_RE.match(line)
         if m:
-            value = m.group(2).translate(DECOR)
-            if value in ("1", "2", "3"):
-                confidence[m.group(1)] = int(value)
-            elif value not in ("", "_"):
-                problems.append(f"{m.group(1)} conf: not 1-3: {m.group(2)!r}")
+            current_reason = None
+            raw_value = m.group(2).strip().strip("*_` ")
+            picked = re.match(r"([123])\b", raw_value)
+            if picked:
+                if m.group(1) in confidence:
+                    warnings.append(f"duplicate confidence for {m.group(1)}; last one wins")
+                confidence[m.group(1)] = int(picked.group(1))
+            elif raw_value not in ("", "_"):
+                warnings.append(f"{m.group(1)} conf: not 1-3: {m.group(2)!r} (ignored)")
             continue
         m = REASON_RE.match(line)
         if m:
+            current_reason = m.group(1)
             value = m.group(2).strip()
             if value and value != "_":
                 reasons[m.group(1)] = value
+            continue
+        if current_reason and not line.startswith("Listener:"):
+            existing = reasons.get(current_reason, "")
+            reasons[current_reason] = f"{existing} {line}".strip()
     return {
         "listener": listener,
         "mode": mode,
@@ -226,6 +254,7 @@ def parse_answer(text: str) -> dict:
         "confidence": confidence,
         "reasons": reasons,
         "problems": problems,
+        "warnings": warnings,
     }
 
 

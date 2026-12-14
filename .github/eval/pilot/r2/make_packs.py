@@ -30,6 +30,38 @@ from r2lib import (  # noqa: E402
     sha256_text,
 )
 
+# Canonical SHA-256 (indent=1 JSON of the five briefs in CASES order) of the
+# frozen briefs. Changing a brief requires a pre-registration amendment and a
+# new value here, in the same commit.
+EXPECTED_BRIEFS_SHA256 = "3236C63AE3B0A9345BD8BD8A85FCB09D266406CE3C0FCE9FF6FCD988F24B5A27"
+
+
+def verify_ledger(ledger_path: Path, samples: Path) -> dict[str, str]:
+    """Return {tag: clean_sha256} or refuse: signed ledger, hashes matching."""
+    if not ledger_path.is_file():
+        raise SystemExit(f"extraction ledger not found: {ledger_path}")
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    if not ledger.get("ok") or not ledger.get("signed_off"):
+        raise SystemExit("extraction ledger is not signed off; run extract.py build + sign first")
+    rows = {row.get("tag"): row for row in ledger.get("samples") or []}
+    expected_tags = [f"{case}-{arm}{n}" for case in CASES for arm in ("A", "B") for n in (1, 2, 3)]
+    missing = [tag for tag in expected_tags if tag not in rows]
+    if missing:
+        raise SystemExit(f"extraction ledger is missing samples: {', '.join(missing)}")
+    hashes: dict[str, str] = {}
+    for tag in expected_tags:
+        path = samples / f"{tag}.txt"
+        if not path.is_file():
+            raise SystemExit(f"clean sample not found: {path}")
+        actual = (
+            hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest().upper()
+        )
+        if actual != rows[tag].get("clean_sha256"):
+            raise SystemExit(f"{tag}: clean file does not match the signed ledger")
+        hashes[tag] = actual
+    return hashes
+
+
 HANDOUT = """# Blind-test round 2 - handout
 
 Send one file per listener. Do not send `key.json` and do not say which side is
@@ -63,12 +95,13 @@ die Auswahl, bis alle drei zurück sind. Danke!
 """
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--samples", default="out/blind-test-r2/clean")
     ap.add_argument("--briefs", default=str(Path(__file__).with_name("briefs.json")))
     ap.add_argument("--out", default="out/blind-test-r2/packs")
     ap.add_argument("--key", default="out/blind-test-r2/key.json")
+    ap.add_argument("--ledger", default="out/blind-test-r2/extraction.json")
     ap.add_argument("--model", default="opencode/deepseek-v4.1-flash-free")
     ap.add_argument("--skill-commit", default="")
     ap.add_argument("--seed", type=int, default=None)
@@ -77,8 +110,11 @@ def main() -> int:
         action="store_true",
         help="overwrite an existing key and packs (seed rotation)",
     )
-    opts = ap.parse_args()
+    ap.add_argument("--self-test", action="store_true")
+    opts = ap.parse_args(argv)
 
+    if opts.self_test:
+        return self_test()
     samples = Path(opts.samples)
     key_path = Path(opts.key)
     out = Path(opts.out)
@@ -91,6 +127,14 @@ def main() -> int:
         raise SystemExit("briefs file must be an object mapping case ids to strings")
     if list(briefs) != list(CASES):
         raise SystemExit(f"briefs file must define {CASES} in order")
+    canonical = json.dumps({case: briefs[case] for case in CASES}, ensure_ascii=False, indent=1)
+    briefs_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest().upper()
+    if briefs_hash != EXPECTED_BRIEFS_SHA256:
+        raise SystemExit(
+            "briefs do not match the frozen pre-registered text "
+            f"(sha256 {briefs_hash}); amend the pre-registration first"
+        )
+    verify_ledger(Path(opts.ledger), samples)
     clean, missing = {}, []
     for case in CASES:
         for arm in ("A", "B"):
@@ -131,6 +175,72 @@ def main() -> int:
     print(f"key  {key_path}  sha256 {digest}")
     for listener in key["listeners"]:
         print(f"{listener}  {key['packs'][listener]['bytes']:>7} bytes  {out / (listener + '.md')}")
+    return 0
+
+
+def self_test() -> int:
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        clean_dir = root / "clean"
+        clean_dir.mkdir()
+        rows = []
+        for case in CASES:
+            for arm in ("A", "B"):
+                for n in (1, 2, 3):
+                    tag = f"{case}-{arm}{n}"
+                    text = "\n".join(f"Zeile {i} {tag}" for i in range(EXPECTED_LINES[case])) + "\n"
+                    (clean_dir / f"{tag}.txt").write_text(text, encoding="utf-8", newline="\n")
+                    rows.append(
+                        {
+                            "tag": tag,
+                            "clean_sha256": hashlib.sha256(text.encode("utf-8"))
+                            .hexdigest()
+                            .upper(),
+                        }
+                    )
+        ledger = root / "extraction.json"
+        ledger.write_text(
+            json.dumps({"ok": True, "signed_off": True, "samples": rows}), encoding="utf-8"
+        )
+        briefs = Path(__file__).with_name("briefs.json")
+        args = [
+            "--samples",
+            str(clean_dir),
+            "--briefs",
+            str(briefs),
+            "--out",
+            str(root / "packs"),
+            "--key",
+            str(root / "key.json"),
+            "--ledger",
+            str(ledger),
+            "--seed",
+            "42",
+            "--force",
+        ]
+        assert main(args) == 0
+        assert (root / "packs" / "T04.md").is_file()
+        # Tampering with a clean file after sign-off is refused.
+        (clean_dir / "B01-A1.txt").write_text("tampered\n", encoding="utf-8")
+        try:
+            main(args)
+        except SystemExit as exc:
+            assert "does not match" in str(exc), exc
+        else:
+            raise AssertionError("tampered clean sample was accepted")
+        # An unsigned ledger is refused before any hash check.
+        ledger.write_text(
+            json.dumps({"ok": True, "signed_off": False, "samples": rows}), encoding="utf-8"
+        )
+        try:
+            verify_ledger(ledger, clean_dir)
+        except SystemExit as exc:
+            assert "not signed off" in str(exc), exc
+        else:
+            raise AssertionError("unsigned ledger was accepted")
+    print("self-test ok")
     return 0
 
 

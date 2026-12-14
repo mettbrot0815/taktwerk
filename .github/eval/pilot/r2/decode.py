@@ -54,7 +54,7 @@ def collect_submissions(folder: Path) -> tuple[dict[str, dict], list[str]]:
         try:
             text = path.read_text(encoding="utf-8-sig")
             parsed = parse_answer(text)
-        except (UnicodeDecodeError, ValueError) as exc:
+        except (UnicodeDecodeError, ValueError, OSError) as exc:
             warnings.append(f"{path.name}: skipped ({exc})")
             continue
         listener = parsed["listener"]
@@ -72,6 +72,34 @@ def collect_submissions(folder: Path) -> tuple[dict[str, dict], list[str]]:
     return found, warnings
 
 
+def _validate_key(key: object) -> None:
+    """Name structural key problems as DecodeError, never as KeyError."""
+    if not isinstance(key, dict):
+        raise DecodeError("key file must contain a JSON object")
+    listeners = key.get("listeners")
+    packs = key.get("packs")
+    if not isinstance(listeners, dict) or not listeners:
+        raise DecodeError("key file has no listeners object")
+    if not isinstance(packs, dict):
+        raise DecodeError("key file has no packs object (was it built by make_packs.py?)")
+    for listener, per_case in listeners.items():
+        if not isinstance(per_case, dict):
+            raise DecodeError(f"key: {listener} must map cases to assignments")
+        if listener not in packs or not isinstance(packs.get(listener), dict):
+            raise DecodeError(f"key: no pack hash for {listener}")
+        if not packs[listener].get("sha256"):
+            raise DecodeError(f"key: pack hash missing for {listener}")
+        for case in CASES:
+            entry = per_case.get(case)
+            if not isinstance(entry, dict):
+                raise DecodeError(f"key: no assignment for {listener} {case}")
+            for field in ("set_a_arm", "set_b_arm"):
+                if entry.get(field) not in ("A", "B"):
+                    raise DecodeError(f"key: {listener} {case} {field} must be A or B")
+            if entry.get("set_a_arm") == entry.get("set_b_arm"):
+                raise DecodeError(f"key: {listener} {case} assigns both sets to one arm")
+
+
 def score(
     packs: Path,
     submissions: Path,
@@ -84,16 +112,29 @@ def score(
     if expect_hash and key_hash != expect_hash.strip().upper():
         raise DecodeError(f"key hash {key_hash} does not match the commitment {expect_hash}")
     key = json.loads(raw.decode("utf-8"))
+    _validate_key(key)
     if not packs.exists():
         raise DecodeError(f"pack folder not found: {packs}")
+    if submissions.is_dir():
+        submission_dir = submissions
+    elif submissions.is_file():
+        submission_dir = submissions.parent
+    else:
+        raise DecodeError(f"submissions not found: {submissions}")
 
-    found, warnings = collect_submissions(
-        submissions if submissions.is_dir() else submissions.parent
-    )
+    found, warnings = collect_submissions(submission_dir)
+    for declared in sorted(set(found) - set(key["listeners"])):
+        warnings.append(
+            f"{found[declared]['path'].name}: declares unknown listener {declared!r}; ignored"
+        )
     rows = []
     missing = [x for x in key["listeners"] if x not in found]
     if missing:
-        raise DecodeError(f"missing returned files for: {', '.join(missing)}")
+        declared = ", ".join(sorted(found)) or "none"
+        raise DecodeError(
+            f"missing returned files for: {', '.join(missing)} "
+            f"(declared Listener codes found: {declared})"
+        )
 
     for listener in key["listeners"]:
         entry = found[listener]
@@ -110,6 +151,11 @@ def score(
                 f"{listener}: the pack file does not match the key; rebuild the packs"
             )
         verified = parsed["mode"] == "file"
+        if parsed["mode"] == "ambiguous":
+            raise DecodeError(
+                f"{listener}: multiple 'Deine Antwort' headings; refusing to "
+                "downgrade a returned file to the answer-only path"
+            )
         if verified:
             if normalise(text).count(ANSWER_HEADER) != 1:
                 raise DecodeError(f"{listener}: answer heading missing or duplicated")
@@ -125,10 +171,9 @@ def score(
                 f"{listener}: only the answer block came back; "
                 "rerun with --allow-answer-only to accept it"
             )
-        if parsed["listener"] != listener:
-            raise DecodeError(f"{listener}: file declares {parsed['listener']}")
         if parsed["problems"]:
             raise DecodeError(f"{listener}: " + "; ".join(parsed["problems"]))
+        warnings.extend(f"{listener}: {warning}" for warning in parsed.get("warnings", []))
         absent = [case for case in CASES if case not in parsed["choices"]]
         if absent:
             raise DecodeError(f"{listener}: no choice for {', '.join(absent)}")
@@ -143,6 +188,7 @@ def score(
                     "chosen_arm": side_arm,
                     "skill": side_arm == "A",
                     "confidence": parsed["confidence"].get(case),
+                    "reason": parsed["reasons"].get(case, ""),
                     "source": entry["path"].name,
                     "stimuli_verified": verified,
                 }
@@ -283,6 +329,55 @@ def self_test() -> int:
         assert parse_answer("Listener: T04\n" + ANSWER_HEADER + "\nB01: **A**\n")["choices"] == {
             "B01": "A"
         }
+
+        # Classification by content: answer-only WITH its heading is accepted
+        # under the flag; a full file with a duplicate heading never is.
+        headed = ANSWER_HEADER + "\n" + answer_only
+        (submissions / "T05-answer.txt").write_text(headed, encoding="utf-8")
+        result = score(packs, submissions, key_path, None, allow_answer_only=True)
+        assert result["stimuli_verified"]["T05"] is False
+        (submissions / "T05-answer.txt").write_text(answer_only + "\n", encoding="utf-8")
+        duplicate = (packs / "T05.md").read_text(encoding="utf-8") + "\n" + ANSWER_HEADER + "\n"
+        for case, side in targets["T05"].items():
+            duplicate = re.sub(rf"^{case}: _", f"{case}: {side}", duplicate, count=1, flags=re.M)
+        (submissions / "T05-answer.txt").unlink()
+        (submissions / "T05.md").write_text(duplicate, encoding="utf-8")
+        try:
+            score(packs, submissions, key_path, None, allow_answer_only=True)
+        except DecodeError as exc:
+            assert "multiple" in str(exc), exc
+        else:
+            raise AssertionError("duplicate-heading file was accepted")
+        (submissions / "T05.md").unlink()
+        (submissions / "T05-answer.txt").write_text(answer_only + "\n", encoding="utf-8")
+
+        # Confidence annotations and reason continuations are captured, not fatal.
+        annotated = parse_answer(
+            "Listener: T04\nB01: A (knapp)\nB01 conf: 2 (klar)\nB01 conf: 3\n"
+            "B01 reason: erste Zeile\nzweite Zeile\n"
+        )
+        assert annotated["choices"] == {"B01": "A"}, annotated
+        assert annotated["confidence"] == {"B01": 3}
+        assert annotated["reasons"]["B01"] == "erste Zeile zweite Zeile"
+        assert annotated["warnings"], annotated
+
+        # Unknown declared listeners are named in warnings, not ignored.
+        (submissions / "extra.md").write_text(
+            "Listener: T99\nB01: A\nB02: A\nB03: A\nB04: A\nB05: A\n", encoding="utf-8"
+        )
+        result = score(packs, submissions, key_path, None, allow_answer_only=True)
+        assert any("T99" in warning for warning in result["warnings"]), result["warnings"]
+        (submissions / "extra.md").unlink()
+
+        # A key without packs hashes is a named DecodeError, not a KeyError.
+        bare_key = root / "bare-key.json"
+        bare_key.write_text(json.dumps(build_key(7, briefs, "m", "c")), encoding="utf-8")
+        try:
+            score(packs, submissions, bare_key, None, allow_answer_only=True)
+        except DecodeError as exc:
+            assert "packs" in str(exc), exc
+        else:
+            raise AssertionError("packs-less key was accepted")
     print("self-test ok")
     return 0
 
@@ -311,7 +406,7 @@ def main() -> int:
             opts.expect_key_sha256 or None,
             allow_answer_only=opts.allow_answer_only,
         )
-    except DecodeError as exc:
+    except (DecodeError, OSError, ValueError) as exc:
         print(f"cannot score: {exc}")
         return 2
     print(report(result))

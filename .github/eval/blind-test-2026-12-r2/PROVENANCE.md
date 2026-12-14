@@ -20,16 +20,16 @@
   could be added, dropped or changed. `verify_overrides.py` is local tooling.
 - **Key:** rotated before distribution after the first commitment printed its
   seed. The current seed is never printed or committed. SHA-256
-  `6186409700B00479BDCF51FBD6CA8DB03FF883A687B807EC618A80CB76DF0E47`,
+  `12FDB5E85FF594204CBE5126472F18CC2FDC2D9FD0C9721310CE0FCAA421D60F`,
   recorded in `KEY.sha256` before distribution. `key.json` itself is committed
   only after all three returned files are in. The owner confirmed on
-  2026-12-14 that no listener had received a pack built from the withdrawn key.
-- **Balance:** 7 skill-first and 8 baseline-first judgments overall; every brief
-  2/1; T04 3/2, T05 2/3, T06 2/3.
+  2026-12-14 that no listener had received a pack built from a withdrawn key.
+- **Balance:** 8 skill-first and 7 baseline-first judgments overall; every brief
+  2/1; T04 3/2, T05 3/2, T06 2/3.
 - **Pack stimuli SHA-256:**
-  - T04 `4C3BC6679255A0CB63658E71554430AB32EB2F179E05D021BD9A741C2FB38E6E`
-  - T05 `6333E088299ADD16EDE2F46FDDFFCE3A027D2620F072172881C999B1648E60DB`
-  - T06 `EEAA2CB22B51D7480BFE391425FAD9666E71A21DA51830A47E19EF54D498F511`
+  - T04 `E4CBF6BAB65EC61FB313335023B9B602AE21537F3CD99479630CB7814D27E5C5`
+  - T05 `B4DE10606044F179EA3283C573C9F0BE6C6482DDE43EE9FD2CE3D09BA5FFFCCD`
+  - T06 `B6AC52B921139AB784F21B9B432CD347A6D81D35595117E3C6F44827F1CF847D`
 - **Packs:** one file per listener, 18,057 characters each. The three files
   differ only in the A/B side, the take order and the declared listener code.
 - **Names:** no listener name is in the repository. Listeners are T04-T06.
