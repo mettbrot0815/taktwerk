@@ -364,11 +364,14 @@ def _same_interpreter(python: Path) -> bool:
         return False
 
     # Grandparent (venv root) discrimination applies when both sides are
-    # lexically Scripts/bin layouts, or when the candidate claims a venv
+    # lexically Scripts/bin layouts, when the candidate claims a venv
     # root (pyvenv.cfg marker) from a Scripts/bin-shaped parent (lexical
-    # or resolved name). A renamed running-side segment alone must not
-    # discriminate: the candidate may be the same venv reached through a
-    # Scripts-level alias, whose lexical grandparent is meaningless.
+    # or resolved name), or when the *running* side makes the same claim
+    # through a renamed segment. A renamed running-side segment with no
+    # marker must not discriminate: the candidate may be the same venv
+    # reached through a Scripts-level alias, whose lexical grandparent
+    # is meaningless. (Directional by design; the install-root mirror
+    # layouts are isomorphic and cannot both be satisfied.)
     def _lexical_in_scripts_bin(path: Path) -> bool:
         return _lexical_abs(path).parent.name.casefold() in ("scripts", "bin")
 
@@ -377,11 +380,17 @@ def _same_interpreter(python: Path) -> bool:
         return any(name.casefold() in ("scripts", "bin") for name in names)
 
     def _has_venv_marker(path: Path) -> bool:
-        return (Path(_grandparent_dir(path)) / "pyvenv.cfg").exists()
+        # lexists: a created marker entry counts even if dangling/dir-shaped.
+        return os.path.lexists(Path(_grandparent_dir(path)) / "pyvenv.cfg")
 
     both_lexical = _lexical_in_scripts_bin(python) and _lexical_in_scripts_bin(running)
     candidate_claims_venv = _has_venv_marker(python) and _in_scripts_bin(python)
-    if both_lexical or candidate_claims_venv:
+    running_claims_renamed = (
+        _has_venv_marker(running)
+        and _in_scripts_bin(running)
+        and not _lexical_in_scripts_bin(running)
+    )
+    if both_lexical or candidate_claims_venv or running_claims_renamed:
         return _grandparent_dir(python) == _grandparent_dir(running)
     return True
 
@@ -754,6 +763,12 @@ def self_test(lite: bool = False) -> int:
             # markers, so the grandchildren must discriminate.
             if _link(shared_scripts, venv_b / "foo"):
                 assert not _same_interpreter(venv_b / "foo" / "python.exe")
+                # Swapped direction: the renamed running side claims its
+                # marked venv through the resolved Scripts name, so the
+                # discrimination must fire there too.
+                sys.executable = str(venv_b / "foo" / "python.exe")
+                assert not _same_interpreter(shared_scripts / "python.exe")
+                sys.executable = str(shared_scripts / "python.exe")
         finally:
             sys.executable = original_exe
         # Two unmarked roots both lexically named Scripts still
