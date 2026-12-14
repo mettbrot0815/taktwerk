@@ -3,7 +3,7 @@
 
 Usage:
   python make_pairs_pack.py --spec pairs.json
-  python make_pairs_pack.py --spec pairs.json --out dist/pairs --seed 13
+  python make_pairs_pack.py --spec pairs.json --out dist/pairs --seed <private>
   python make_pairs_pack.py --self-test
 
 The spec:
@@ -45,12 +45,20 @@ def lines_of(value) -> list[str]:
     if isinstance(value, str):
         return [line.strip() for line in value.splitlines() if line.strip()]
     if isinstance(value, list):
-        return [str(line).strip() for line in value if str(line).strip()]
+        if not all(isinstance(line, str) for line in value):
+            raise ValueError("each side must be a list of string lines or a block of text")
+        return [line.strip() for line in value if line.strip()]
     raise ValueError("each side must be a list of lines or a block of text")
 
 
-def build(spec: dict, out_dir: Path, seed: int) -> tuple[Path, Path, Path]:
-    pairs = spec.get("pairs") or []
+def build(
+    spec: dict, out_dir: Path, seed: int, key_out: Path | None = None
+) -> tuple[Path, Path, Path]:
+    if not isinstance(spec, dict):
+        raise ValueError("spec must be a JSON object")
+    pairs = spec.get("pairs")
+    if not isinstance(pairs, list):
+        raise ValueError("spec pairs must be a list")
     if len(pairs) < 2:
         raise ValueError("spec needs at least two pairs")
     rng = random.Random(seed)
@@ -58,6 +66,8 @@ def build(spec: dict, out_dir: Path, seed: int) -> tuple[Path, Path, Path]:
     key_pairs = {}
     seen = set()
     for pair in pairs:
+        if not isinstance(pair, dict):
+            raise ValueError("every pair must be an object")
         pair_id = str(pair.get("id") or "").strip()
         if not pair_id:
             raise ValueError("every pair needs an id")
@@ -81,6 +91,10 @@ def build(spec: dict, out_dir: Path, seed: int) -> tuple[Path, Path, Path]:
         key_pairs[pair_id] = {"a": a_side, "b": b_side}
 
     arms = spec.get("arms") or {"left": "left", "right": "right"}
+    if not isinstance(arms, dict) or not all(
+        isinstance(arms.get(side), str) and arms.get(side) for side in ("left", "right")
+    ):
+        raise ValueError("spec arms must name string labels for left and right")
     pack = {
         "id": str(spec.get("id") or f"pairs-{date.today().isoformat()}"),
         "title": str(spec.get("title") or "Taktwerk — blinder A/B-Test"),
@@ -99,7 +113,10 @@ def build(spec: dict, out_dir: Path, seed: int) -> tuple[Path, Path, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     html_path = out_dir / "rank.html"
     pack_path = out_dir / "pack.json"
-    key_path = out_dir / "key.json"
+    # The key never lives inside the distributable form folder by default:
+    # it lands in a sibling "<form>-key" directory next to it.
+    key_path = key_out or (out_dir.parent / f"{out_dir.name}-key" / "key.json")
+    key_path.parent.mkdir(parents=True, exist_ok=True)
     html_path.write_text(html, encoding="utf-8", newline="\n")
     pack_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     key_path.write_text(json.dumps(key, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -121,8 +138,11 @@ def self_test() -> int:
         ],
     }
     with tempfile.TemporaryDirectory() as tmp:
-        html_path, pack_path, key_path = build(spec, Path(tmp), seed=13)
+        form_dir = Path(tmp) / "form"
+        html_path, pack_path, key_path = build(spec, form_dir, seed=13)
         assert html_path.is_file() and pack_path.is_file() and key_path.is_file()
+        assert key_path.parent == Path(tmp) / "form-key", key_path
+        assert form_dir not in key_path.parents
         key = json.loads(key_path.read_text(encoding="utf-8"))
         assert key["arms"] == {"left": "Taktwerk", "right": "Baseline"}
         assert set(key["pairs"]) == {"b01", "b02"}
@@ -134,6 +154,25 @@ def self_test() -> int:
         assert [pair["a"]["label"] for pair in pack["pairs"]] == ["A", "A"]
         assert "Baseline" not in pack_path.read_text(encoding="utf-8")
         assert "Taktwerk" not in json.dumps(pack["pairs"], ensure_ascii=False)
+        nested = {
+            **spec,
+            "pairs": [
+                {"id": "b01", "left": [["x"]], "right": ["y"]},
+                {"id": "b02", "left": ["y"], "right": ["z"]},
+            ],
+        }
+        try:
+            build(nested, Path(tmp) / "nested", seed=13)
+        except ValueError as exc:
+            assert "string lines" in str(exc), exc
+        else:
+            raise AssertionError("nested list lines were accepted")
+        try:
+            build({"pairs": "nope"}, Path(tmp) / "bad", seed=13)
+        except ValueError as exc:
+            assert "must be a list" in str(exc), exc
+        else:
+            raise AssertionError("string-shaped pairs were accepted")
     print("self-test ok")
     return 0
 
@@ -142,7 +181,18 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path)
     parser.add_argument("--out", type=Path, default=Path("dist") / "pairs")
-    parser.add_argument("--seed", type=int, default=13)
+    parser.add_argument(
+        "--key-out",
+        type=Path,
+        default=None,
+        help="key file path (default: sibling <out>-key/key.json, outside the form)",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="private seed for the A/B assignment; required unless --self-test",
+    )
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
 
@@ -150,9 +200,11 @@ def main(argv: list[str]) -> int:
         return self_test()
     if not args.spec:
         parser.error("--spec is required")
+    if args.seed is None:
+        parser.error("--seed is required for a real build; do not commit it")
     try:
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
-        html_path, pack_path, key_path = build(spec, args.out, args.seed)
+        html_path, pack_path, key_path = build(spec, args.out, args.seed, args.key_out)
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

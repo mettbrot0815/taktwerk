@@ -47,7 +47,7 @@ python .github/eval/ranking/make_pack.py --pack my-pack.json --out dist/ranking
 For the skill-quality gate, pair two arms on the **same brief**:
 
 ```sh
-python .github/eval/ranking/make_pairs_pack.py --spec pairs.json --out dist/pairs --seed 13
+python .github/eval/ranking/make_pairs_pack.py --spec pairs.json --out dist/pairs --seed <private>
 ```
 
 The spec has `arms` and `pairs` with `left`/`right` text; the builder randomizes

@@ -1,24 +1,29 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: cef0300fd0fc4d2a87a85fa2093c6b283ea36f4b # v5.0.0
     hooks:
+      # Frozen round-1 evidence: raw replies are byte-hashed in
+      # PROVENANCE.md; line-ending/EOF normalisation would break the hashes.
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
+        exclude: ^\.github/eval/(blind-test-2026-12/|BLIND-TEST-RESULT-2026-12\.md$)
       - id: end-of-file-fixer
+        exclude: ^\.github/eval/(blind-test-2026-12/|BLIND-TEST-RESULT-2026-12\.md$)
       - id: check-yaml
       - id: check-added-large-files
       - id: check-merge-conflict
       - id: mixed-line-ending
         args: [--fix=lf]
+        exclude: ^\.github/eval/(blind-test-2026-12/|BLIND-TEST-RESULT-2026-12\.md$)
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.20
+    rev: c59bba8fb259db0fec2bbb77ad8ba51ea7341b56 # v0.15.20
     hooks:
       - id: ruff
         args: [--fix]
       - id: ruff-format
 
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # v8.30.1
     hooks:
       - id: gitleaks

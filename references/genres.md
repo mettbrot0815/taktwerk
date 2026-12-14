@@ -41,8 +41,9 @@ Rules that hold in Suno:
   steers; `amazing production` does not. Mood words (`dark`, `euphoric`) work;
   judgements (`beautiful`, `high quality`) do not.
 - **Artist names are allowed as touchstones.** One or two names pin a sound fast;
-  add the era, instrument and vocal trait you mean, so the descriptors do the
-  work and the name does not carry the whole prompt.
+  add the era, instrument and vocal trait you mean (`Fugazi-style dry guitars,
+  1990s Dischord mix`), so the descriptors do the work and the name does not
+  carry the whole prompt. Do not stack a list of five.
 - **Negatives belong in the Exclude field**, not as "no reverb" inside Style.
 - **Keep it tight.** In a public catalog of 21k Suno tracks, the median style
   prompt was 9 descriptors / ~185 characters; high-traction tracks were shorter
