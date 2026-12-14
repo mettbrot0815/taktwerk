@@ -57,12 +57,12 @@ FILES = (
     ("tools/audio/requirements.txt", "tools/audio/requirements.txt"),
     ("tools/audio/requirements-transcribe.txt", "tools/audio/requirements-transcribe.txt"),
     ("tools/requirements-g2p.txt", "tools/requirements-g2p.txt"),
-    ("tools/locks/gruut.txt", "tools/locks/gruut.txt"),
-    ("tools/locks/phonemizer.txt", "tools/locks/phonemizer.txt"),
-    ("tools/locks/epitran.txt", "tools/locks/epitran.txt"),
-    ("tools/locks/audio.txt", "tools/locks/audio.txt"),
-    ("tools/locks/transcribe.txt", "tools/locks/transcribe.txt"),
-    ("tools/locks/demucs.txt", "tools/locks/demucs.txt"),
+    ("tools/locks/gruut.lock", "tools/locks/gruut.lock"),
+    ("tools/locks/phonemizer.lock", "tools/locks/phonemizer.lock"),
+    ("tools/locks/epitran.lock", "tools/locks/epitran.lock"),
+    ("tools/locks/audio.lock", "tools/locks/audio.lock"),
+    ("tools/locks/transcribe.lock", "tools/locks/transcribe.lock"),
+    ("tools/locks/demucs.lock", "tools/locks/demucs.lock"),
     ("tools/requirements-separate.txt", "tools/requirements-separate.txt"),
 )
 SCRIPT_FILES = (
@@ -130,7 +130,7 @@ def self_test() -> int:
             assert "taktwerk/INSTALL.txt" in names
             assert "taktwerk/scripts/check_song.py" in names
             assert "taktwerk/scripts/check_update.py" in names
-            assert "taktwerk/tools/locks/gruut.txt" in names
+            assert "taktwerk/tools/locks/gruut.lock" in names
             assert "taktwerk/tools/requirements-g2p.txt" in names
             assert "taktwerk/scripts/validate_skill.py" in names
             assert not any(name.startswith("taktwerk/examples/") for name in names)

@@ -24,7 +24,7 @@ Every install goes through the hashed lockfiles in tools/locks/, generated
 from the exact direct pins in tools/requirements-g2p.txt and
 tools/audio/requirements*.txt with:
   uv pip compile --python-version 3.12 --universal --generate-hashes \
-      --output-file tools/locks/<group>.txt <direct requirements>
+      --output-file tools/locks/<group>.lock <direct requirements>
 Bump a direct pin, regenerate that group's lock, and re-run --self-test.
 Confirmation is asked before anything is downloaded.
 
@@ -43,16 +43,16 @@ from pathlib import Path
 
 # Direct dependencies are pinned exactly in tools/requirements-g2p.txt and
 # tools/audio/requirements*.txt (the single source). Full transitive closures
-# with hashes live in tools/locks/<group>.txt, generated from those files:
+# with hashes live in tools/locks/<group>.lock, generated from those files:
 #   uv pip compile --python-version 3.12 --universal --generate-hashes ...
 # installs always use --require-hashes against these locks.
 LOCKS = {
-    "gruut": "gruut.txt",
-    "phonemizer": "phonemizer.txt",
-    "epitran": "epitran.txt",
-    "audio": "audio.txt",
-    "transcribe": "transcribe.txt",
-    "demucs": "demucs.txt",
+    "gruut": "gruut.lock",
+    "phonemizer": "phonemizer.lock",
+    "epitran": "epitran.lock",
+    "audio": "audio.lock",
+    "transcribe": "transcribe.lock",
+    "demucs": "demucs.lock",
 }
 # Kept for callers/tests that inspected the old spec table.
 PACKAGES = LOCKS
