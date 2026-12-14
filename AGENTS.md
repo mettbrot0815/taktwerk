@@ -101,29 +101,9 @@ project: bands and projects consume it, they do not own it.
 4. If a claim changed, update `references/sources.md`.
 5. If the `description` in `SKILL.md` changed, run the trigger cases in
    `.github/eval/` before pushing.
-6. Verify:
-
-   ```sh
-   pre-commit run --all-files
-   python scripts/doctor.py
-   python scripts/check_song.py --self-test
-   python scripts/check_jobs.py --self-test
-   python scripts/check_update.py --self-test
-   python scripts/ranking_form.py --self-test
-   python scripts/rhyme_lab.py --self-test
-   python scripts/flow_check.py --self-test
-   python scripts/check_rap_examples.py
-   python scripts/check_rap_examples.py --self-test
-   python scripts/pronunciation_sheet.py --self-test
-   python scripts/setup_tools.py --self-test
-   python scripts/package_beta.py --self-test
-   python scripts/validate_skill.py . --project
-   python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
-   python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
-   python scripts/check_jobs.py --strict examples/jobs-example.json
-   ```
-
-   CI also runs the eval-tool self-tests under `.github/eval/`.
+6. Verify with the canonical list in `RELEASE.md` section 3 (Required
+   automated checks), starting with `pre-commit run --all-files`. That list
+   is the single source; do not copy it into other documents.
 
 7. Stage by path and commit in imperative mood, one concern per commit, e.g.
    `Add ska-punk card and tighten the prosody rules`. Never `git add -A` while

@@ -48,6 +48,8 @@ pre-commit run --all-files
 python scripts/doctor.py
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
+python scripts/check_update.py --self-test
+python scripts/ranking_form.py --self-test
 python scripts/rhyme_lab.py --self-test
 python scripts/flow_check.py --self-test
 python scripts/check_rap_examples.py --self-test
@@ -56,14 +58,31 @@ python scripts/pronunciation_sheet.py --self-test
 python scripts/setup_tools.py --self-test
 python scripts/package_beta.py --self-test
 python scripts/validate_skill.py . --project
+python scripts/validate_skill.py --self-test
 python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
 python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
 python scripts/check_jobs.py --strict examples/jobs-example.json
-python tools/audio/take_check.py --self-test
+python tools/audio/take_check.py --self-test   # needs the optional audio tools
+python .github/eval/ranking/make_pack.py --self-test
+python .github/eval/ranking/make_pairs_pack.py --self-test
+python .github/eval/ranking/score_rankings.py --self-test
+python .github/eval/human/rhyme-gold/check_rhyme_set.py --self-test
+python .github/eval/human/rhyme-gold/score_rhyme_gold.py --self-test
+python .github/eval/pilot/make_ab_packs.py --self-test
+python .github/eval/pilot/merge_meta.py --self-test
+python .github/eval/pilot/run_pilot.py --self-test
+python .github/eval/pilot/make_blind.py --self-test
+python .github/eval/pilot/r2/extract.py --self-test
+python .github/eval/pilot/r2/decode.py --self-test
+python .github/eval/pilot/r2/make_packs.py --self-test
+python .github/eval/pilot/r2/merge.py --self-test
 ```
 
+This is the canonical list. `AGENTS.md`, `CONTRIBUTING.md`, and `HANDOVER.md`
+link here instead of repeating it.
+
 `pre-commit` runs `gitleaks`; a secret finding is removed and rotated, never
-allowlisted.
+allowlisted. CI also runs a dedicated secret-scan job.
 
 ## 4. Package
 
@@ -71,9 +90,11 @@ allowlisted.
 - [ ] Inspect the archive: no `.git`, no `__pycache__`, no `tools/.venv`, no
       `study/`, no `out/`, no `dist/`.
 - [ ] Extract into an empty directory and re-run
-      `python scripts/validate_skill.py .` plus the core self-tests and the four
-      example lyrics from *inside* the extracted folder. This is the clean-install
-      test; it catches a file that is imported but not packaged.
+      `python scripts/validate_skill.py .` plus the shipped core self-tests
+      from *inside* the extracted folder. This is the clean-install test; it
+      catches a file that is imported but not packaged. The example lyrics
+      are not in the zip (since 5.23.0) - run those from the repo checkout
+      using section 3.
 - [ ] Confirm `INSTALL.txt` and the packaged `README.md` name the supported
       agents and the Python requirement.
 

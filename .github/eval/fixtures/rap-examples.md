@@ -6,7 +6,7 @@ candidates, not gold standards: no native-speaker certification or spoken
 performance test is recorded. The annotations describe intended craft, not
 measured delivery.
 
-The old findings remain in [rap-examples-audit.md](../../../references/rap-examples-audit.md) as a
+The old findings remain in [rap-examples-audit.md](rap-examples-audit.md) as a
 record of what was wrong with the previous drafts. Do not treat those findings
 as descriptions of these replacement passages.
 

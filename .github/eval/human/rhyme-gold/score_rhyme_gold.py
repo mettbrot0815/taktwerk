@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import csv
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -25,27 +26,59 @@ HERE = Path(__file__).resolve().parent
 
 
 def read_csv(path: Path) -> list[dict]:
-    with path.open(encoding="utf-8", newline="") as handle:
+    with path.open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def _text(row: dict, field: str) -> str:
+    value = row.get(field)
+    return value.strip() if isinstance(value, str) else ""
 
 
 def load_labels(path: Path) -> dict[str, dict]:
     rows = read_csv(path)
-    out = {}
+    out: dict[str, dict] = {}
+    seen: set[str] = set()
     for row in rows:
-        pair_id = (row.get("id") or "").strip()
-        label = (row.get("label") or "").strip().lower()
-        if not pair_id or not label:
+        pair_id = _text(row, "id")
+        if not pair_id:
+            if any(_text(row, field) for field in row):
+                raise ValueError(f"{path}: row without an id: {row!r}")
             continue
+        if pair_id in seen:
+            raise ValueError(f"{path}: duplicate id {pair_id!r}")
+        seen.add(pair_id)
+        label = _text(row, "label").lower()
+        if not label:
+            continue  # blank session template row: recorded id, no judgement yet
         if label not in LABELS:
             raise ValueError(f"{path}: {pair_id} has unknown label {label!r}")
+        confidence = _text(row, "confidence")
+        if confidence not in ("", "1", "2", "3"):
+            raise ValueError(f"{path}: {pair_id} has invalid confidence {confidence!r}")
+        line_end = _text(row, "line_end_ok").lower()
+        if line_end not in ("", "yes", "no"):
+            raise ValueError(f"{path}: {pair_id} has invalid line_end_ok {line_end!r}")
         out[pair_id] = {
             "label": label,
-            "confidence": (row.get("confidence") or "").strip(),
-            "line_end_ok": (row.get("line_end_ok") or "").strip().lower(),
-            "comment": (row.get("comment") or "").strip(),
+            "confidence": confidence,
+            "line_end_ok": line_end,
+            "comment": _text(row, "comment"),
         }
     return out
+
+
+def load_pairs(path: Path) -> list[dict]:
+    rows = read_csv(path)
+    seen: set[str] = set()
+    for row in rows:
+        pair_id = _text(row, "id")
+        if not pair_id or not _text(row, "pair_a") or not _text(row, "pair_b"):
+            raise ValueError(f"{path}: every pair needs id, pair_a and pair_b: {row!r}")
+        if pair_id in seen:
+            raise ValueError(f"{path}: duplicate pair id {pair_id!r}")
+        seen.add(pair_id)
+    return rows
 
 
 def kappa(pairs: list[tuple[str, str]]) -> float | None:
@@ -64,6 +97,12 @@ def kappa(pairs: list[tuple[str, str]]) -> float | None:
 def score(
     pairs_rows: list[dict], a: dict[str, dict], b: dict[str, dict], adjudication: dict
 ) -> dict:
+    seen: set[str] = set()
+    for pair in pairs_rows:
+        pair_id = pair["id"]
+        if pair_id in seen:
+            raise ValueError(f"duplicate pair id {pair_id!r}")
+        seen.add(pair_id)
     rows = []
     missing = []
     for pair in pairs_rows:
@@ -103,16 +142,24 @@ def score(
     }
 
 
+def _csv_safe(value: object) -> object:
+    if isinstance(value, str):
+        stripped = value.lstrip(" \t\r\n")
+        if stripped[:1] in ("=", "+", "-", "@"):
+            return "'" + value
+    return value
+
+
 def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({field: _csv_safe(row.get(field, "")) for field in fields} for row in rows)
 
 
 def markdown_table(headers: list[str], rows: list[list[object]]) -> str:
     def cell(value: object) -> str:
-        return str(value).replace("|", "\\|").replace("\n", " ")
+        return str(value).replace("|", "\\|").replace("\r", " ").replace("\n", " ")
 
     lines = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
     lines += ["| " + " | ".join(cell(value) for value in row) + " |" for row in rows]
@@ -120,10 +167,16 @@ def markdown_table(headers: list[str], rows: list[list[object]]) -> str:
 
 
 def run(pairs_path: Path, a_path: Path, b_path: Path, adj_path: Path | None, out_dir: Path) -> dict:
-    pairs_rows = read_csv(pairs_path)
+    pairs_rows = load_pairs(pairs_path)
     a = load_labels(a_path)
     b = load_labels(b_path)
-    adjudication = load_labels(adj_path) if adj_path and adj_path.exists() else {}
+    if adj_path is None:
+        default_adj = HERE / "adjudication.csv"
+        adjudication = load_labels(default_adj) if default_adj.exists() else {}
+    elif adj_path.exists():
+        adjudication = load_labels(adj_path)
+    else:
+        raise ValueError(f"adjudication file not found: {adj_path}")
     data = score(pairs_rows, a, b, adjudication)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -222,6 +275,56 @@ def self_test() -> int:
     assert abs(data["kappa"] - 9 / 13) < 1e-9
     assert data["count_a"]["perfect"] == 1
     assert data["count_b"]["suffix"] == 1
+
+    # Loader boundary: BOM, duplicates, invalid confidence/line-end values,
+    # and an explicitly named missing adjudication file must all fail loudly.
+    header = "id,pair_a,pair_b,label,confidence,line_end_ok,comment\n"
+
+    def _labels_error(body: str, encoding: str = "utf-8") -> str:
+        folder = Path(tempfile.mkdtemp())
+        target = folder / "labels.csv"
+        target.write_text(header + body, encoding=encoding)
+        try:
+            load_labels(target)
+        except ValueError as exc:
+            return str(exc)
+        raise AssertionError("invalid label sheet was accepted")
+
+    _load_error = _labels_error
+    assert "duplicate" in _load_error("p1,x,y,perfect,1,yes,\np1,x,y,near,1,yes,\n")
+    assert "confidence" in _load_error("p1,x,y,perfect,banana,yes,\n")
+    assert "line_end_ok" in _load_error("p1,x,y,perfect,1,maybe,\n")
+    assert "without an id" in _load_error(",x,y,perfect,1,yes,\n")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        bom = root / "bom.csv"
+        bom.write_text(header + "p1,x,y,perfect,1,yes,\n", encoding="utf-8-sig")
+        assert load_labels(bom)["p1"]["label"] == "perfect"
+        pairs_file = root / "pairs.csv"
+        pairs_file.write_text(
+            "id,pair_a,pair_b,context,source,stratum\np1,x,y,, ,perfect\np1,x,y,, ,perfect\n",
+            encoding="utf-8",
+        )
+        try:
+            load_pairs(pairs_file)
+        except ValueError as exc:
+            assert "duplicate" in str(exc), exc
+        else:
+            raise AssertionError("duplicate pair ids were accepted")
+        valid_pairs = root / "valid-pairs.csv"
+        valid_pairs.write_text(
+            "id,pair_a,pair_b,context,source,stratum\np1,x,y,, ,perfect\n",
+            encoding="utf-8",
+        )
+        try:
+            run(valid_pairs, bom, bom, root / "missing-adjudication.csv", root / "out")
+        except ValueError as exc:
+            assert "not found" in str(exc), exc
+        else:
+            raise AssertionError("missing explicit adjudication was treated as none")
+        csv_path = root / "out.csv"
+        write_csv(csv_path, [{"id": "=cmd"}], ["id"])
+        assert csv_path.read_text(encoding="utf-8").splitlines()[1].startswith("'=cmd")
     print("self-test ok")
     return 0
 
@@ -231,7 +334,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--pairs", type=Path, default=HERE / "pairs.csv")
     parser.add_argument("--labels-a", type=Path, default=HERE / "labels-A.csv")
     parser.add_argument("--labels-b", type=Path, default=HERE / "labels-B.csv")
-    parser.add_argument("--adjudication", type=Path, default=HERE / "adjudication.csv")
+    parser.add_argument("--adjudication", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=Path("out") / "rhyme-gold")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)

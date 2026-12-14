@@ -21,6 +21,7 @@ import argparse
 import csv
 import json
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -29,15 +30,22 @@ HERE = Path(__file__).resolve().parent
 
 
 def counts(path: Path) -> Counter:
-    with path.open(encoding="utf-8", newline="") as handle:
+    with path.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
     if not rows:
         raise ValueError(f"{path} has no rows")
-    if "stratum" not in rows[0]:
-        raise ValueError(f"{path} has no stratum column")
+    if "stratum" not in rows[0] or "id" not in rows[0]:
+        raise ValueError(f"{path} has no id/stratum column")
     known = set(LABELS) | {"anchor"}
     counter = Counter()
+    seen: set[str] = set()
     for row in rows:
+        pair_id = (row.get("id") or "").strip()
+        if not pair_id:
+            raise ValueError(f"{path}: row without an id is not counted: {row!r}")
+        if pair_id in seen:
+            raise ValueError(f"{path}: duplicate id {pair_id!r}")
+        seen.add(pair_id)
         stratum = (row.get("stratum") or "").strip().lower()
         if stratum not in known:
             raise ValueError(f"{row.get('id')!r} has unknown stratum {stratum!r}")
@@ -62,6 +70,20 @@ def self_test() -> int:
     assert data["rows"][0]["count"] == 2 and data["rows"][0]["short"] == 0
     assert data["rows"][1]["short"] == 1
     assert data["anchors"] == 1
+    header = "id,pair_a,pair_b,stratum\n"
+
+    def _counts_error(body: str) -> str:
+        folder = Path(tempfile.mkdtemp())
+        target = folder / "pairs.csv"
+        target.write_text(header + body, encoding="utf-8")
+        try:
+            counts(target)
+        except ValueError as exc:
+            return str(exc)
+        raise AssertionError("invalid pairs sheet was accepted")
+
+    assert "duplicate" in _counts_error("p1,x,y,perfect\np1,x,y,near\n")
+    assert "without an id" in _counts_error(",x,y,perfect\n")
     print("self-test ok")
     return 0
 
@@ -76,6 +98,8 @@ def main(argv: list[str]) -> int:
 
     if args.self_test:
         return self_test()
+    if args.target < 0:
+        parser.error("--target must be >= 0")
     try:
         data = report(counts(args.pairs), args.target)
     except (OSError, ValueError) as exc:
