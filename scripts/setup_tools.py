@@ -178,6 +178,28 @@ def selected(args) -> list[str]:
     return list(dict.fromkeys(str(lock_path(group)) for group in groups))
 
 
+def separate_venv_for(venv: Path) -> Path:
+    """Demucs gets its own venv: torch 2.2.2 needs NumPy 1.x, the main venv
+    keeps NumPy 2.x for librosa. One venv cannot satisfy both locks."""
+    default_main = (root() / "tools" / ".venv").resolve()
+    if venv.resolve() == default_main:
+        return root() / "tools" / ".venv-separate"
+    return venv.parent / f"{venv.name}-separate"
+
+
+def install_jobs(args, packages: list[str]) -> list[tuple[Path, list[str]]]:
+    """(venv, lock paths) pairs: demucs alone in its venv, the rest together."""
+    demucs_lock = str(lock_path("demucs"))
+    jobs: list[tuple[Path, list[str]]] = []
+    main_locks = [p for p in packages if p != demucs_lock]
+    main_venv = Path(args.venv).resolve()
+    if main_locks:
+        jobs.append((main_venv, main_locks))
+    if demucs_lock in packages:
+        jobs.append((separate_venv_for(main_venv), [demucs_lock]))
+    return jobs
+
+
 def system_checks(g2p: str, audio: bool, transcribe: bool) -> list[tuple[str, bool, list[str]]]:
     checks = []
     if audio or transcribe:
@@ -204,6 +226,9 @@ def self_test() -> int:
         encoding="utf-8"
     )
     assert "av==18.1.1" in transcribe_req
+    assert separate_venv_for(root() / "tools" / ".venv") == root() / "tools" / ".venv-separate"
+    custom = separate_venv_for(Path("somewhere") / "myvenv")
+    assert custom.name == "myvenv-separate", custom
     assert ESPEAK_VERSION in ESPEAK_URL
     assert len(ESPEAK_SHA256) == 64
     assert len(ESPEAK_DLL_SHA256) == 64
@@ -268,9 +293,11 @@ def main(argv: list[str]) -> int:
 
     venv = Path(args.venv).resolve()
     python = venv_python(venv)
+    jobs = install_jobs(args, packages)
     print("Taktwerk optional tools")
-    print(f"  venv: {venv}")
-    print(f"  install: {', '.join(packages) if packages else 'none'} (hash-verified locks)")
+    for job_venv, job_locks in jobs:
+        print(f"  venv: {job_venv}")
+        print(f"  install: {', '.join(job_locks)} (hash-verified locks)")
     checks = system_checks(
         args.g2p if not args.all else "gruut",
         args.audio or args.all,
@@ -293,6 +320,15 @@ def main(argv: list[str]) -> int:
         print("  transcription: the first run downloads a model; start with tiny")
     if not venv.exists():
         print(f"  create: {sys.executable} -m venv {venv}")
+    for job_venv, job_locks in jobs:
+        if not job_venv.exists():
+            print(f"  create: {sys.executable} -m venv {job_venv}")
+        pip_command = [str(venv_python(job_venv)), "-m", "pip", "install", "--require-hashes"]
+        if args.upgrade:
+            pip_command.append("--upgrade")
+        for lock in job_locks:
+            pip_command += ["-r", lock]
+        print("+ " + " ".join(pip_command))
     if args.dry_run:
         print("  dry run: nothing installed")
         return 0
@@ -318,14 +354,16 @@ def main(argv: list[str]) -> int:
             return 1
 
     try:
-        if not python.exists():
-            run([sys.executable, "-m", "venv", str(venv)])
-        command = [str(python), "-m", "pip", "install", "--require-hashes"]
-        if args.upgrade:
-            command.append("--upgrade")
-        for lock in packages:
-            command += ["-r", lock]
-        run(command)
+        for job_venv, job_locks in jobs:
+            job_python = venv_python(job_venv)
+            if not job_python.exists():
+                run([sys.executable, "-m", "venv", str(job_venv)])
+            command = [str(job_python), "-m", "pip", "install", "--require-hashes"]
+            if args.upgrade:
+                command.append("--upgrade")
+            for lock in job_locks:
+                command += ["-r", lock]
+            run(command)
     except subprocess.CalledProcessError as exc:
         print(f"install failed: {exc}", file=sys.stderr)
         return 1
@@ -339,6 +377,9 @@ def main(argv: list[str]) -> int:
         print(f"    {python} tools/audio/take_check.py take.wav --lyric song.txt --bpm 90")
     if args.transcribe or args.all:
         print(f"    {python} tools/audio/take_check.py take.wav --transcribe")
+    if getattr(args, "separate", False):
+        sep_python = venv_python(separate_venv_for(venv))
+        print(f"  separation venv: {sep_python} (take_check.py --separate finds it automatically)")
     return 0
 
 

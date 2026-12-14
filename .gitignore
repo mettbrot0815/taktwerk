@@ -13,4 +13,5 @@ study/
 dist/
 out/
 tools/.venv/
+tools/.venv-separate/
 tools/espeak/
