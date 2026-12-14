@@ -266,7 +266,7 @@ def self_test() -> int:
         commented = make(
             "commentver",
             "---\nname: commentver\ndescription: a test skill\n"
-            'metadata:\n    # deep comment\n  author: x\n # shallow\n'
+            "metadata:\n    # deep comment\n  author: x\n # shallow\n"
             '  version: "1.2.3"\n---\nBody.\n',
         )
         assert metadata_version((commented / "SKILL.md").read_text(encoding="utf-8")) == "1.2.3"
