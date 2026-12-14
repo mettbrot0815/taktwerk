@@ -64,11 +64,11 @@ def verify_ledger(ledger_path: Path, samples: Path) -> dict[str, str]:
         raise SystemExit("extraction ledger is not signed off; run extract.py build + sign first")
     expected_tags = [f"{case}-{arm}{n}" for case in CASES for arm in ("A", "B") for n in (1, 2, 3)]
     missing = [tag for tag in expected_tags if tag not in rows]
-    if missing:
-        raise SystemExit(f"extraction ledger is missing samples: {', '.join(missing)}")
     extra = sorted(set(rows) - set(expected_tags))
     if extra:
         raise SystemExit(f"extraction ledger contains unknown samples: {', '.join(extra)}")
+    if missing:
+        raise SystemExit(f"extraction ledger is missing samples: {', '.join(missing)}")
     hashes: dict[str, str] = {}
     for tag in expected_tags:
         path = samples / f"{tag}.txt"

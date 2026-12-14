@@ -31,6 +31,14 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   or skipped by name; CSV formula neutralisation covers NBSP/ZWSP/control
   prefixes; `rhyme_lab --index` caps directory entries too;
   `pronunciation_sheet.py` honours `--` as end-of-options.
+- Fourth sweep over the same fixes: `--` also bounds flag parsing in
+  `pronunciation_sheet.py`; Demucs interpreter identity survives aliased
+  spellings; `attempts` provenance validated in the round-2 merge;
+  unquoted `version: 1.2.3#x` is an invalid token again (YAML plain
+  scalars keep their `#`); ranking cut checks require integer indexes and
+  non-blank lyric lines; the hook warning only lets majority-inside chorus
+  lines suppress it and stays off in verse-only mode; CSV neutralisation
+  covers the full Unicode space/format prefix family.
 
 ## 5.23.1 - 2026-12-14
 

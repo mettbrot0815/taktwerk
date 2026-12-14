@@ -40,6 +40,7 @@ def _add(rows: dict[str, dict], row: dict, source: Path) -> None:
         return
     if not isinstance(tag, str):
         raise ValueError(f"{source}: metadata tag must be a string, got {tag!r}")
+    tag = tag.strip()  # padded tags must not bypass duplicate detection
     if tag in rows and json.dumps(rows[tag], sort_keys=True, ensure_ascii=False) != json.dumps(
         row, sort_keys=True, ensure_ascii=False
     ):
@@ -145,6 +146,14 @@ def self_test() -> int:
         junk: dict[str, dict] = {}
         _add(junk, {"tag": " ", "case": "W01"}, root / "junk.json")
         assert junk == {}, junk
+        _add(junk, {"tag": " W01-A1 ", "case": "W01"}, root / "junk.json")
+        assert list(junk) == ["W01-A1"], junk
+        try:
+            _add(junk, {"tag": "W01-A1", "case": "W02"}, root / "junk.json")
+        except ValueError as exc:
+            assert "duplicate tag" in str(exc), exc
+        else:
+            raise AssertionError("padded duplicate tag was accepted")
     print("self-test ok")
     return 0
 
