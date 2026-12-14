@@ -60,6 +60,7 @@ jobs:
           python .github/eval/ranking/score_rankings.py --self-test
           python .github/eval/human/rhyme-gold/check_rhyme_set.py --self-test
           python .github/eval/human/rhyme-gold/score_rhyme_gold.py --self-test
+          python .github/eval/pilot/make_ab_packs.py --self-test
 
   optional-tools:
     runs-on: windows-latest
