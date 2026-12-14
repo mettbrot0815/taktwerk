@@ -12,11 +12,20 @@ skill. All forms are local and export files the participant sends back;
 nothing is uploaded unless the facilitator configured the session page's
 optional form endpoint (see the hosting note below session.html).
 
+For an informal round with no assigned roles, the page opens in **simple
+mode**: enter any code (e.g. T01), load one round-2 pack (T04/T05/T06), and
+vote left/right on endless A/B take pairs (random orientation, reshuffled
+each round); votes download as one JSON (`ab-<code>.json`) whenever the
+participant taps “Meine Stimmen speichern”. That mode is *not* the
+pre-registered round-2 protocol — the per-set vote there stays the official
+one. The full utility is one tap away (toggle at the top).
+
 For running all three sessions with one small pool (4 people: P1/P2 label
 rhymes, P3 adjudicates, P4 reviews; everyone ranks, P1–P3 vote blind first),
-use **`session.html`** in this folder: one self-contained page (open it in any
-browser, no server) with guided, locked-order stages, big controls,
-completeness checks before every export, and progress saved in the browser.
+use the **ausführliche Session** in **`session.html`** in this folder: one
+self-contained page (open it in any browser, no server) with guided,
+locked-order stages, big controls, completeness checks before every export,
+and progress saved in the browser.
 Exports match the existing pipelines exactly (completed round-2 pack file,
 `labels-P*.csv`, `adjudikation.csv`, `taktwerk-rank-*.json`, B1 markdown).
 The separate-days preference above still applies to *reading the same texts
