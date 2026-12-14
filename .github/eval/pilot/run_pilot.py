@@ -147,7 +147,7 @@ def parse_events(path: Path) -> tuple[list[str], list[str], list[str], set[str]]
 
 def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
     tag = f"{case}-{arm}{n}"
-    prompt = (ARM_A if arm == "A" else ARM_B).format(brief=CASES[case])
+    prompt = (ARM_A if arm == "A" else ARM_B).format(brief=opts.cases[case])
     workdir = Path(tempfile.mkdtemp(prefix=f"taktwerk-{tag}-"))
 
     last = {"exit": None, "chars": 0, "tools": [], "reads": [], "session": "", "stderr": ""}
@@ -233,6 +233,11 @@ def main() -> int:
     ap.add_argument("--out", default=".", help="directory for samples and run-meta.json")
     ap.add_argument("--only", default="", help="comma-separated tags, e.g. W01-A1,W02-B3")
     ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument(
+        "--briefs",
+        default=None,
+        help="JSON file mapping case ids to briefs; defaults to the built-in W01-W05",
+    )
     ap.add_argument("--opencode", default=None)
     ap.add_argument("--attempts", type=int, default=8)
     ap.add_argument("--timeout", type=int, default=1800, help="per-call timeout in seconds")
@@ -244,6 +249,11 @@ def main() -> int:
     )
     opts = ap.parse_args()
     opts.opencode = find_opencode(opts.opencode)
+    opts.cases = CASES
+    if opts.briefs:
+        opts.cases = json.loads(Path(opts.briefs).read_text(encoding="utf-8"))
+        if not opts.cases:
+            raise SystemExit(f"no cases in {opts.briefs}")
     out = Path(opts.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -252,7 +262,7 @@ def main() -> int:
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else []
     meta = [m for m in meta if not only or m["tag"] not in only]
 
-    for case in CASES:
+    for case in opts.cases:
         for arm in ("A", "B"):
             for n in RUNS:
                 tag = f"{case}-{arm}{n}"
