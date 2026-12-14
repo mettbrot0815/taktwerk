@@ -147,6 +147,13 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
+- Token budget retiered in `validate_skill.py`: the Agent Skills ~5,000
+  figure is a recommendation, not a cap (checked 2026-12-15 against the
+  specification and Anthropic's own ~7,000-token skill bodies), so the
+  validator now warns past ~5,000 chars/4 est. and errors only past
+  ~8,000, keeping the 500-line rule as the hard guardrail. The estimate
+  itself was already accurate (within ~3% of tiktoken on this file);
+  the success line now reports the estimate.
 - Mood meter in the wizard: question 3 now asks a fully-labelled 1–5
   intensity number (1 leise · 2 ruhig · 3 mittel · 4 hart · 5 volle Härte)
   plus an optional feeling word and the German-rap-only subgenre options;
