@@ -4,7 +4,7 @@
 Usage:
   python tools/audio/take_check.py take.wav
   python tools/audio/take_check.py take.wav --bpm 90 --lyric song.txt
-  python tools/audio/take_check.py take.wav --transcribe --model tiny
+  python tools/audio/take_check.py take.wav --transcribe --model base
   python tools/audio/take_check.py take.wav --json
   python tools/audio/take_check.py --self-test
 
@@ -14,7 +14,9 @@ Install the optional audio tools first:
 
 This is a measurement, not a verdict. Beat tracking is an estimate; the
 transcript is a model output, not a native ear. Use it to find a take worth
-listening to, then judge by ear.
+listening to, then judge by ear. The default model is `base`; `tiny` is not
+recommended for sung German because it can loop, and `large-v3-turbo` is the
+reference when a line-level check matters.
 
 Stdlib-only until it imports librosa; Python 3.12+.
 """
@@ -133,7 +135,7 @@ def transcribe(path: Path, model: str, language: str) -> list[dict]:
                 "run python scripts/setup_tools.py --transcribe"
             ) from exc
         engine = whisper.load_model(model)
-        result = engine.transcribe(str(path), language=language)
+        result = engine.transcribe(str(path), language=language, beam_size=5)
         return [
             {
                 "start": round(segment["start"], 2),
@@ -143,7 +145,7 @@ def transcribe(path: Path, model: str, language: str) -> list[dict]:
             for segment in result["segments"]
         ]
     engine = WhisperModel(model, device="cpu", compute_type="int8")
-    segments, _ = engine.transcribe(str(path), language=language)
+    segments, _ = engine.transcribe(str(path), language=language, beam_size=5, vad_filter=True)
     return [
         {
             "start": round(segment.start, 2),
@@ -206,7 +208,11 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--syllables-per-bar", type=int, default=16)
     parser.add_argument("--bars-per-line", type=float, default=1.0)
     parser.add_argument("--transcribe", action="store_true")
-    parser.add_argument("--model", default="tiny", help="Whisper model (tiny, base, small, ...)")
+    parser.add_argument(
+        "--model",
+        default="base",
+        help="Whisper model (base, small, medium, large-v3-turbo); 'tiny' loops on sung German",
+    )
     parser.add_argument("--language", default="de")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--self-test", action="store_true")
