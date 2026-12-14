@@ -25,9 +25,15 @@ LABELS = ("perfect", "near", "assonance", "stem", "suffix", "not")
 HERE = Path(__file__).resolve().parent
 
 
-def read_csv(path: Path) -> list[dict]:
+def read_csv(path: Path, required: tuple[str, ...] = ()) -> list[dict]:
     with path.open(encoding="utf-8-sig", newline="") as handle:
-        return list(csv.DictReader(handle))
+        reader = csv.DictReader(handle)
+        if reader.fieldnames is None:
+            raise ValueError(f"{path}: empty CSV (no header row)")
+        missing = [name for name in required if name not in reader.fieldnames]
+        if missing:
+            raise ValueError(f"{path}: missing columns: {', '.join(missing)}")
+        return list(reader)
 
 
 def _text(row: dict, field: str) -> str:
@@ -36,7 +42,7 @@ def _text(row: dict, field: str) -> str:
 
 
 def load_labels(path: Path) -> dict[str, dict]:
-    rows = read_csv(path)
+    rows = read_csv(path, required=("id", "label"))
     out: dict[str, dict] = {}
     seen: set[str] = set()
     for row in rows:
@@ -69,7 +75,7 @@ def load_labels(path: Path) -> dict[str, dict]:
 
 
 def load_pairs(path: Path) -> list[dict]:
-    rows = read_csv(path)
+    rows = read_csv(path, required=("id", "pair_a", "pair_b"))
     seen: set[str] = set()
     for row in rows:
         pair_id = _text(row, "id")
@@ -300,6 +306,14 @@ def self_test() -> int:
         bom = root / "bom.csv"
         bom.write_text(header + "p1,x,y,perfect,1,yes,\n", encoding="utf-8-sig")
         assert load_labels(bom)["p1"]["label"] == "perfect"
+        no_label_col = root / "nolabel.csv"
+        no_label_col.write_text("id,comment\np1,x\n", encoding="utf-8")
+        try:
+            load_labels(no_label_col)
+        except ValueError as exc:
+            assert "missing columns" in str(exc), exc
+        else:
+            raise AssertionError("label sheet without label column was accepted")
         pairs_file = root / "pairs.csv"
         pairs_file.write_text(
             "id,pair_a,pair_b,context,source,stratum\np1,x,y,, ,perfect\np1,x,y,, ,perfect\n",

@@ -200,7 +200,7 @@ def parse_answer(text: str) -> dict:
         problems.append("multiple answer headings")
         answer = ANSWER_HEADER + body
     listener = None
-    match = re.search(r"^Listener:\s*(\S+)\s*$", answer, flags=re.M)
+    match = re.search(r"^Listener:\s*(\S+)", answer, flags=re.M)
     if match:
         listener = match.group(1).strip()
     choices: dict[str, str] = {}

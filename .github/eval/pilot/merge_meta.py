@@ -144,7 +144,7 @@ def main(argv: list[str]) -> int:
         return self_test()
     try:
         merged = merge(args.root, args.existing, args.out)
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(f"merged {len(merged)} rows into {args.out}")
