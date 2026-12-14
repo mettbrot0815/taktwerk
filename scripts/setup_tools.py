@@ -38,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -94,6 +95,16 @@ def espeak_available() -> bool:
     return shutil.which("espeak-ng") is not None or espeak_portable_present()
 
 
+class _HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse redirects away from HTTPS (mirrors check_update.py)."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001 - stdlib signature
+        joined = urllib.parse.urljoin(req.full_url, newurl)
+        if urllib.parse.urlparse(joined).scheme.lower() != "https":
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, joined)
+
+
 def install_espeak_portable() -> None:
     if sys.platform != "win32":
         print("  portable eSpeak is Windows-only; use the system package manager")
@@ -111,8 +122,9 @@ def install_espeak_portable() -> None:
         # Timed, streamed download with a hard size cap: a hung or ballooned
         # asset fails here instead of hanging the installer forever.
         request = urllib.request.Request(ESPEAK_URL, headers={"User-Agent": "taktwerk-setup"})
+        opener = urllib.request.build_opener(_HttpsOnlyRedirect())
         downloaded = 0
-        with urllib.request.urlopen(request, timeout=60) as response, msi.open("wb") as handle:
+        with opener.open(request, timeout=60) as response, msi.open("wb") as handle:
             while True:
                 chunk = response.read(1024 * 1024)
                 if not chunk:
@@ -232,6 +244,11 @@ def self_test() -> int:
     assert len(ESPEAK_DLL_SHA256) == 64
     assert portable_espeak().name == "espeak"
     assert isinstance(espeak_portable_present(), bool)
+    handler = _HttpsOnlyRedirect()
+    req = urllib.request.Request("https://example.com/a.msi")
+    assert handler.redirect_request(req, None, 302, "Found", {}, "http://127.0.0.1/x") is None
+    relative = handler.redirect_request(req, None, 302, "Found", {}, "/b.msi")
+    assert relative is not None and relative.full_url == "https://example.com/b.msi"
     assert json.dumps(PACKAGES)
     print("self-test ok")
     return 0

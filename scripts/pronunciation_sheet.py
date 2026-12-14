@@ -148,6 +148,9 @@ def self_test() -> int:
     assert "abbreviation" in rows["ki"]["reasons"], rows["ki"]
     assert "number" in rows["25"]["reasons"], rows["25"]
     assert "sch" in rows["heiß"]["reasons"] or "umlaut" in rows["heiß"]["reasons"]
+    # Unknown options are usage errors (2), not unreadable files (1).
+    assert main(["--bogus"]) == 2
+    assert main([]) == 2
     print("self-test ok")
     return 0
 
@@ -161,6 +164,10 @@ def main(argv: list[str]) -> int:
     if "--self-test" in argv:
         return self_test()
     as_json = "--json" in argv
+    unknown = [arg for arg in argv if arg.startswith("-") and arg != "--json"]
+    if unknown:
+        print(f"unknown option {unknown[0]!r}; see --help", file=sys.stderr)
+        return 2
     paths = [arg for arg in argv if arg != "--json"]
     if not paths:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
