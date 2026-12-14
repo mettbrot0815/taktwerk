@@ -299,6 +299,8 @@ def echo_hits(
     Pairwise work is capped per group (stems precomputed once per word);
     a caller whose examined < total must say the scan was truncated.
     """
+    if limit < 0:
+        raise ValueError("echo pair limit must be >= 0")
     prepared = [_prepare_echo(word) for word in words]
     total = len(words) * (len(words) - 1) // 2
     hits: list[tuple[str, str, str]] = []
@@ -579,6 +581,12 @@ def self_test() -> int:
     capped_hits, capped_examined, capped_total = echo_hits([f"wort{i}" for i in range(10)], limit=5)
     assert capped_examined == 5 and capped_total == 45, (capped_examined, capped_total)
     assert len(capped_hits) <= 5
+    try:
+        echo_hits(["Haus", "Maus"], limit=-1)
+    except ValueError as exc:
+        assert "limit" in str(exc), exc
+    else:
+        raise AssertionError("negative echo limit was accepted")
     print("self-test ok")
     return 0
 
@@ -637,6 +645,9 @@ def main(argv: list[str]) -> int:
                     # matching files: a tree of millions of other files must
                     # not be traversed in full before the cap can trigger.
                     visited += len(dirnames)
+                    if visited > 10000:
+                        too_large = True
+                        break
                     for name in filenames:
                         visited += 1
                         if visited > 10000:

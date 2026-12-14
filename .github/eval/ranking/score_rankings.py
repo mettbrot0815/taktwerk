@@ -104,7 +104,8 @@ def _validate_result(data: object, path: Path) -> None:
         choice = pair.get("choice")
         if choice is not None and choice not in ("a", "b", "tie"):
             raise ValueError(f"{path}: pair {pair['id']}: invalid choice {choice!r}")
-        pair_cuts = pair.get("cuts") or {}
+        raw_pair_cuts = pair.get("cuts")
+        pair_cuts = {} if raw_pair_cuts is None else raw_pair_cuts
         if not isinstance(pair_cuts, dict) or not all(
             side in ("a", "b")
             and isinstance(c, dict)
@@ -339,7 +340,7 @@ def labels(pack: dict | None) -> tuple[dict, dict]:
 def _csv_safe(value: object) -> object:
     """Neutralise spreadsheet formula cells from untrusted tester text."""
     if isinstance(value, str):
-        stripped = value.lstrip(" \t\r\n\x0b\x0c\ufeff")
+        stripped = value.lstrip(" \t\r\n\x0b\x0c\x1c\x1d\x1e\x1f\xa0\ufeff\u200b")
         if stripped[:1] in ("=", "+", "-", "@"):
             return "'" + value
     return value
@@ -446,7 +447,10 @@ def _cross_check(results: list[dict], pack: dict | None, key: dict | None) -> No
     }
     key_pairs = None
     if key is not None:
-        key_pairs = key.get("pairs")
+        # An arms-only key (no pairs) is valid for ranking-only results;
+        # coverage/equality below still bind whenever pairs actually exist.
+        raw_key_pairs = key.get("pairs")
+        key_pairs = {} if raw_key_pairs is None else raw_key_pairs
         if not isinstance(key_pairs, dict):
             raise ValueError("key pairs must be an object")
         for pair_id, side in key_pairs.items():
@@ -484,26 +488,31 @@ def _cross_check(results: list[dict], pack: dict | None, key: dict | None) -> No
                 sides[side] = side_obj["lines"]
         if sides:
             pair_side_lines[pair["id"]] = sides
+
+    def _check_cut(lines: list | None, cut: object, what: str) -> None:
+        index = cut.get("index") if isinstance(cut, dict) else None
+        if lines is None or type(index) is not int:
+            return
+        if not 0 <= index < len(lines):
+            raise ValueError(f"{what} cut index {index} out of range ({len(lines)} lines)")
+        line_text = lines[index] if isinstance(lines[index], str) else ""
+        # The index must point at a real lyric line and carry its exact
+        # text: in-range index + invented text is still invented evidence.
+        if line_text.strip().startswith("[") or (
+            isinstance(cut, dict) and "text" in cut and cut["text"] != line_text
+        ):
+            raise ValueError(f"{what} cut at line {index + 1} does not match the pack line")
+
     for result in results:
+        tester = result.get("tester", "?")
         cuts = result.get("cuts") if isinstance(result.get("cuts"), dict) else {}
         for item_id, cut in cuts.items():
-            lines = lines_by_item.get(item_id)
-            index = cut.get("index") if isinstance(cut, dict) else None
-            if lines is not None and type(index) is int and not 0 <= index < len(lines):
-                raise ValueError(
-                    f"cut index {index} out of range for item {item_id!r} "
-                    f"({len(lines)} lines) in {result.get('tester', '?')}"
-                )
+            _check_cut(lines_by_item.get(item_id), cut, f"item {item_id!r} in {tester}:")
         for pair in _dict_pairs(result):
             pair_cuts = pair.get("cuts") if isinstance(pair.get("cuts"), dict) else {}
             for side, cut in pair_cuts.items():
                 lines = pair_side_lines.get(pair.get("id"), {}).get(side)
-                index = cut.get("index") if isinstance(cut, dict) else None
-                if lines is not None and type(index) is int and not 0 <= index < len(lines):
-                    raise ValueError(
-                        f"pair {pair.get('id')!r} cut index {index} out of range on side "
-                        f"{side!r} ({len(lines)} lines) in {result.get('tester', '?')}"
-                    )
+                _check_cut(lines, cut, f"pair {pair.get('id')!r} side {side!r} in {tester}:")
     if pack.get("pairs") is not None:
         pack_pair_ids = {
             pair.get("id") for pair in pack_pairs if isinstance(pair, dict) and pair.get("id")
@@ -843,6 +852,9 @@ def self_test() -> int:
         "pairs": [{"id": "p1", "choice": "a", "cuts": {"a": {"index": 0, "text": 123}}}],
     }
     assert "cuts need" in _load_error(bad_text, "text.json")
+    falsy_cuts = {**base, "pairs": [{"id": "p1", "choice": "a", "cuts": []}]}
+    assert "cuts need" in _load_error(falsy_cuts, "falsycuts.json")
+    assert _csv_safe("\u00a0=cmd") == "'\u00a0=cmd"
 
     tied = pair_table(
         [
@@ -952,6 +964,22 @@ def self_test() -> int:
             assert "out of range" in str(exc), exc
         else:
             raise AssertionError("an out-of-range pair cut index was accepted")
+        # In-range index with invented text is still invented evidence.
+        invented_text = [{**good_results[0], "cuts": {"x": {"index": 0, "text": "invented"}}}]
+        try:
+            score(invented_text, lined_pack, out)
+        except ValueError as exc:
+            assert "does not match" in str(exc), exc
+        else:
+            raise AssertionError("a cut with invented text was accepted")
+        # An arms-only key (no pairs) still scores ranking-only results.
+        arms_only = score(
+            good_results,
+            {"id": "real", "items": [{"id": "x"}, {"id": "y"}]},
+            out,
+            {"pack": "real", "arms": {"left": "L", "right": "R"}},
+        )
+        assert arms_only["ranks"], arms_only
         csv_path = Path(tmp) / "cuts.csv"
         write_csv(csv_path, [{"item": "=cmd|calc", "text": "plain"}], ["item", "text"])
         assert csv_path.read_text(encoding="utf-8").splitlines()[1].startswith("'=cmd"), (

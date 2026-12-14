@@ -117,7 +117,10 @@ def score(
         if pair_id in seen:
             raise ValueError(f"duplicate pair id {pair_id!r}")
         seen.add(pair_id)
-        normalized.append((pair_id, _text(pair, "pair_a"), _text(pair, "pair_b")))
+        pair_a, pair_b = _text(pair, "pair_a"), _text(pair, "pair_b")
+        if not pair_a or not pair_b:
+            raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b")
+        normalized.append((pair_id, pair_a, pair_b))
     rows = []
     missing = []
     for pair_id, pair_a, pair_b in normalized:
@@ -158,7 +161,7 @@ def score(
 
 def _csv_safe(value: object) -> object:
     if isinstance(value, str):
-        stripped = value.lstrip(" \t\r\n\x0b\x0c\ufeff")
+        stripped = value.lstrip(" \t\r\n\x0b\x0c\x1c\x1d\x1e\x1f\xa0\ufeff\u200b")
         if stripped[:1] in ("=", "+", "-", "@"):
             return "'" + value
     return value
@@ -349,6 +352,13 @@ def self_test() -> int:
         assert csv_path.read_text(encoding="utf-8").splitlines()[1].startswith("'=cmd")
         assert _csv_safe("\x0b=cmd") == "'\x0b=cmd"
         assert _csv_safe("\ufeff=cmd") == "'\ufeff=cmd"
+        assert _csv_safe("\u00a0=cmd") == "'\u00a0=cmd"
+        try:
+            score([{"id": "p9"}], a, b, {})
+        except ValueError as exc:
+            assert "pair_a" in str(exc), exc
+        else:
+            raise AssertionError("a pair without pair_a/pair_b was scored")
         # Whitespace around an id must not split the pair from its labels.
         spaced = root / "spaced.csv"
         spaced.write_text("id,pair_a,pair_b\np1 , x ,y\n", encoding="utf-8")

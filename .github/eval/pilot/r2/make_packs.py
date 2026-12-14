@@ -60,12 +60,15 @@ def verify_ledger(ledger_path: Path, samples: Path) -> dict[str, str]:
         if row["tag"] in rows:
             raise SystemExit(f"{ledger_path}: duplicate ledger tag {row['tag']!r}")
         rows[row["tag"]] = row
-    if not ledger.get("ok") or not ledger.get("signed_off"):
+    if ledger.get("ok") is not True or ledger.get("signed_off") is not True:
         raise SystemExit("extraction ledger is not signed off; run extract.py build + sign first")
     expected_tags = [f"{case}-{arm}{n}" for case in CASES for arm in ("A", "B") for n in (1, 2, 3)]
     missing = [tag for tag in expected_tags if tag not in rows]
     if missing:
         raise SystemExit(f"extraction ledger is missing samples: {', '.join(missing)}")
+    extra = sorted(set(rows) - set(expected_tags))
+    if extra:
+        raise SystemExit(f"extraction ledger contains unknown samples: {', '.join(extra)}")
     hashes: dict[str, str] = {}
     for tag in expected_tags:
         path = samples / f"{tag}.txt"
@@ -274,6 +277,20 @@ def self_test() -> int:
                 "duplicate",
             ),
             ("not json at all", "unreadable"),
+            (
+                json.dumps({"ok": "false", "signed_off": "no", "samples": rows}),
+                "not signed off",
+            ),
+            (
+                json.dumps(
+                    {
+                        "ok": True,
+                        "signed_off": True,
+                        "samples": rows + [{"tag": "ZZZ-extra", "clean_sha256": "AB"}],
+                    }
+                ),
+                "unknown samples",
+            ),
         ]
         for payload, expected in malformed:
             ledger.write_text(payload, encoding="utf-8")
