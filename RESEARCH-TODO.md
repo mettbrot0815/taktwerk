@@ -420,6 +420,13 @@ scoring; the tool/report fix itself does not.
       implemented and smoke-tested on the Noir pair (83% tokens heard, base
       model, full mix). Vocal-active share and a demucs end-to-end run are
       still open.
+      Update 2026-12-14: Demucs end-to-end exercised via its own venv
+      (`tools/.venv-separate`, torch 2.2.2 + NumPy 1.26; the shared venv's
+      NumPy 2.x is ABI-incompatible with torch 2.2.2). On Noir take 1 with
+      the base model, separated alignment scored 75% confident tokens
+      (467/622, 38 uncertain) versus 83% ungated on the full mix - separation
+      artifacts hurt the smaller ASR model here, so separation is an option
+      to try per take, not a default improvement.
 - [x] Decide the interface on top of the existing script, e.g.
       `take_check.py take.mp3 --lyric song.txt --separate --align [--json]`.
       One file, one report, no config. Done 2026-12-14 as written there.
