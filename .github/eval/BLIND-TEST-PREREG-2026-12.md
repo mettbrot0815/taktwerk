@@ -96,9 +96,11 @@ For each listener and each brief, build one pack:
 - set A: three takes from one arm;
 - set B: three takes from the other arm.
 
-Randomise the A/B side per listener and brief. Keep the key outside the pack.
-Balance the order across the three listeners so each arm appears first about the
-same number of times.
+Assign the A/B side with a balanced random assignment from a private,
+uncommitted seed: eight skill-first and seven baseline-first judgments overall, a
+2/1 split in every brief, and a 2/3 or 3/2 split for every listener. The seed and
+key are not published; the SHA-256 of `key.json` is the commitment. The listener
+sheets never show the side.
 
 Each take is extracted **by hand** before any listener sees a pack. The rules are
 identical for both arms:
@@ -182,6 +184,28 @@ listener saw one. The 30-sample design, the 15 judgments and the 12/15 pass mark
 are unchanged. Lyrics are extracted by hand under the rules in section 4:
 deletions only, stress capitals normalised, identical rules for both arms. The
 extraction ledger and the line-count check are prerequisites for building packs.
+
+### 2026-12-14 — W01 reruns
+
+`W01-A1`, `W01-B1`, `W01-B2` and `W01-B3` were re-run after the harness commits so
+all 30 metadata rows carry one skill commit, `e56aee2`. The W01 samples were
+replaced before any listener saw a pack. No other sample changed.
+
+### 2026-12-14 — three skill-arm runs without `rap.md`
+
+`W02-A2`, `W02-A3` and `W05-A2` loaded `SKILL.md` but did not read
+`references/rap.md`. They remain in the test as shipped behavior. They were not
+rerun until they loaded; that would select on the tool outcome and overstate the
+skill arm. This lowers the skill arm's expected quality and is recorded as a
+limitation.
+
+### 2026-12-14 — balanced random side assignment
+
+The alternating side rule is replaced with a balanced random assignment from a
+private, uncommitted seed. Overall: eight skill-first, seven baseline-first.
+Every brief has a 2/1 split; every listener has a 2/3 or 3/2 split. The seed and
+`key.json` are not published; the SHA-256 of `key.json` is the commitment. The
+listener sheets show only Set A and Set B.
 
 Record any further change here with date and reason. A change to the briefs or the
 pass mark restarts the affected part.
