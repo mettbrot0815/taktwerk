@@ -59,14 +59,24 @@ def _plain_str(value: object) -> str | None:
     """Plain-str copy of a real str value, else None.
 
     `__class__`-spoofed objects pass isinstance but are not str storage;
-    str.__str__ on them raises TypeError, which must not leak.
+    str.__str__ on them raises TypeError, which must not leak. The
+    isinstance itself is inside the try: a `__class__` property that
+    raises must not leak either.
     """
-    if not isinstance(value, str):
-        return None
     try:
+        if not isinstance(value, str):
+            return None
         return str.__str__(value)
     except Exception:
         return None
+
+
+def _is_str(value: object) -> bool:
+    """Guarded isinstance(str): a raising `__class__` reads as not-str."""
+    try:
+        return isinstance(value, str)
+    except Exception:
+        return False
 
 
 def _safe_repr(value: object) -> str:
@@ -193,11 +203,17 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             label = truth.get(pair_id) if present else None
         except Exception as exc:
             raise ValueError(f"pair {pair_id!r}: truth lookup failed ({_safe_repr(exc)})") from exc
-        if isinstance(label, str):
-            label = _plain_str(label)  # plain str or None: subclass hooks cannot spoof
+        label_is_str = _is_str(label)
+        if label_is_str:
+            plain_label = _plain_str(label)
+            if plain_label is None:
+                # Claimed str but no str storage: fail closed by name
+                # rather than downgrading to the author's stratum.
+                raise ValueError(f"pair {pair_id!r}: unknown expected category {_safe_repr(label)}")
+            label = plain_label  # plain str: subclass hooks cannot spoof
         # Truthiness is read exactly once: a stateful label must not be
         # re-interrogated by the fallback below.
-        if isinstance(label, str):
+        if label_is_str:
             label_blank = not _strip_invisible(label)
             label_truthy = bool(label)
         elif label is None:
@@ -611,11 +627,32 @@ def self_test() -> int:
             assert "without an id" in str(exc), exc
         else:
             raise AssertionError("class-spoofed id leaked a TypeError")
-        spoof_label_scored = score(
-            [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
-            {"p9": _SpoofStrObj()},
-        )
-        assert spoof_label_scored["correct"] == 1, spoof_label_scored
+        # A spoofed (storage-less) label fails closed by name instead of
+        # silently downgrading to the author's stratum.
+        try:
+            score(
+                [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
+                {"p9": _SpoofStrObj()},
+            )
+        except ValueError as exc:
+            assert "unknown expected category" in str(exc), exc
+        else:
+            raise AssertionError("class-spoofed label was silently scored")
+
+        class _RaisingClass:
+            @property
+            def __class__(self):  # type: ignore[override]
+                raise RuntimeError("class-boom")
+
+        try:
+            score(
+                [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
+                {"p9": _RaisingClass()},
+            )
+        except ValueError as exc:
+            assert "unknown expected category" in str(exc), exc
+        else:
+            raise AssertionError("raising-__class__ label leaked a RuntimeError")
 
         class _Flip:
             calls = 0
