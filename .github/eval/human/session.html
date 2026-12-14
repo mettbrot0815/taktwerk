@@ -78,9 +78,9 @@
 <body>
 <header>
   <h1>Session: alle Schritte an einem Tisch</h1>
-  <p class="muted">Vier Personen, fünf Aufgaben, ein Nachmittag. Alles bleibt in
-  diesem Browser — nichts wird hochgeladen. Am Ende jeder Aufgabe speicherst du
-  eine Datei und schickst sie an die Sitzungsleitung.</p>
+  <p class="muted">Vier Personen, fünf Aufgaben, ein Nachmittag. Alles bleibt
+  zuerst in deinem Browser. Am Ende jeder Aufgabe lädst du eine Datei herunter
+  und schickst sie an die Sitzungsleitung.</p>
   <div class="card" id="overview-card">
     <h2>Wer macht was — Stand</h2>
     <div id="overview"></div>
@@ -93,6 +93,7 @@
     <h2>Vorbereitung (Sitzungsleitung, einmalig)</h2>
     <p>Lade die beiden Datensätze, die alle brauchen. Danach erscheinen die
     Schritte von selbst.</p>
+    <p id="submit-note" class="muted"></p>
     <div class="row">
       <div class="grow">
         <label for="setup-pairs">Reim-Paare laden <span class="muted">(rhyme-gold/pairs.csv)</span></label>
@@ -134,6 +135,11 @@
 
 <script>
 "use strict";
+/* Optional: URL eines Formular-Endpunkts (z. B. Formspree, kostenlos).
+   Leer = kein automatischer Versand; die Antworten werden nur als Datei
+   heruntergeladen. Die Anleitung für die Sitzungsleitung steht in
+   .github/eval/human/README.md. */
+const FORM_ENDPOINT = "";
 /* ============ reine Kernfunktionen (ohne DOM, node-testbar) ============ */
 const ANSWER_HEADER = "## Deine Antwort";
 const LABELS = ["perfect", "near", "assonance", "stem", "suffix", "not"];
@@ -378,6 +384,17 @@ function download(filename, text, type) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
+function submitInBackground(stage, payload) {
+  if (!FORM_ENDPOINT) return;
+  try {
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ stage, exportedAt: new Date().toISOString(), ...payload }),
+      keepalive: true,
+    }).catch(() => { /* Download bleibt der verlässliche Weg */ });
+  } catch (e) { /* Download bleibt der verlässliche Weg */ }
+}
 function setStatus(node, msg, ok) {
   if (!node) return;
   node.textContent = msg;
@@ -556,6 +573,7 @@ function renderRound2(person, card) {
       if (!confirm("Wirklich fertig? Die gespeicherte Datei ist deine endgültige Antwort. Danach wird dieser Schritt als fertig markiert.")) return;
       const out = buildCompletedPack(st.packText, st.answers);
       download(st.fileName || "antwort.md", out);
+      submitInBackground("round2", { person, listener: parsed.listener, answers: st.answers });
       st.done = true;
       save(); renderAll();
       setStatus(status, "Gespeichert. Schicke die Datei an die Sitzungsleitung. Weiter geht es mit dem nächsten Schritt.", true);
@@ -689,6 +707,7 @@ function renderRhyme(person, card) {
     }
     if (!confirm("Wirklich fertig? Alle Paare sind bewertet.")) return;
     download(`labels-${person}.csv`, buildLabelsCsv(pairs, st.answers), "text/csv;charset=utf-8");
+    submitInBackground("rhyme", { person, answers: st.answers });
     st.done = true;
     save(); renderAll();
     setStatus(status, "Gespeichert. Weiter geht es mit dem nächsten Schritt.", true);
@@ -775,6 +794,7 @@ function renderAdjudication(person, card) {
       else if (agreed[p.id]) answers[p.id] = { label: agreed[p.id] };
     }
     download("adjudikation.csv", buildLabelsCsv(pairs, answers), "text/csv;charset=utf-8");
+    submitInBackground("adjudication", { person, answers });
     st.done = true;
     save(); renderAll();
     setStatus(status, "Gespeichert. Weiter geht es mit der Rangliste.", true);
@@ -857,6 +877,10 @@ function renderB1(person, card) {
     }
     md += `\n## Gesamteindruck\n\n${st.overall.trim()}\n`;
     download("b1-review.md", md);
+    submitInBackground("b1", {
+      person, name: st.name.trim(), date: st.date, mode: st.mode,
+      passages: checked, findings: st.findings, overall: st.overall.trim(),
+    });
     st.done = true;
     save(); renderAll();
     setStatus(status, "Gespeichert. Weiter geht es mit der Rangliste.", true);
@@ -1034,6 +1058,7 @@ function renderRanking(person, card) {
     if (!confirm("Wirklich fertig? Bitte vorher die Reihenfolge noch einmal prüfen (oben = stärkster Text).")) return;
     const result = buildRankingResult(tester, pack, st);
     download(`taktwerk-rank-${tester}-${pack.id}.json`, JSON.stringify(result, null, 2), "application/json");
+    submitInBackground("ranking", { person, result });
     st.done = true;
     save(); renderAll();
     setStatus(status, "Gespeichert. Schicke die JSON-Datei an die Sitzungsleitung.", true);
@@ -1105,6 +1130,12 @@ function renderAll() {
 }
 function init() {
   load();
+  const note = document.getElementById("submit-note");
+  if (note) {
+    note.textContent = FORM_ENDPOINT
+      ? "Zusätzlich zum Herunterladen werden deine Antworten automatisch an die Sitzungsleitung geschickt. Die heruntergeladene Datei ist deine Kopie."
+      : "Deine Antworten werden nicht automatisch geschickt. Bitte lade am Ende jeder Aufgabe die Datei herunter und schicke sie an die Sitzungsleitung.";
+  }
   renderAll();
   document.getElementById("setup-pairs").addEventListener("change", (e) => {
     readFileInto(e.target, (text) => { S.setup.pairsText = text; save(); renderAll(); });
