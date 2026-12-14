@@ -62,6 +62,8 @@ jobs:
           python .github/eval/human/rhyme-gold/score_rhyme_gold.py --self-test
           python .github/eval/pilot/make_ab_packs.py --self-test
           python .github/eval/pilot/merge_meta.py --self-test
+          python .github/eval/pilot/r2/extract.py --self-test
+          python .github/eval/pilot/r2/decode.py --self-test
 
   optional-tools:
     runs-on: windows-latest
