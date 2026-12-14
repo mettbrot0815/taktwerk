@@ -337,12 +337,18 @@ def labels(pack: dict | None) -> tuple[dict, dict]:
     return item_labels, pair_labels
 
 
+_INVISIBLE = (
+    "\ufeff\u200b\u200c\u200d\u200e\u200f\u2060\u2061\u2062\u2063\u2064"
+    "\u2066\u2067\u2068\u2069\u206a\u206b\u206c\u206d\u206e\u206f\u061c"
+)
+
+
 def _csv_safe(value: object) -> object:
     """Neutralise spreadsheet formula cells from untrusted tester text."""
     if isinstance(value, str):
         stripped = value
         while True:
-            new = stripped.lstrip().lstrip("\ufeff\u200b\u200c\u200d\u200e\u200f\u2060")
+            new = stripped.lstrip().lstrip(_INVISIBLE)
             if new == stripped:
                 break
             stripped = new
@@ -873,6 +879,7 @@ def self_test() -> int:
     assert _csv_safe("\u00a0=cmd") == "'\u00a0=cmd"
     assert _csv_safe("\u2003=cmd") == "'\u2003=cmd"
     assert _csv_safe("\u200d=cmd") == "'\u200d=cmd"
+    assert _csv_safe("\u2061=cmd") == "'\u2061=cmd"
 
     tied = pair_table(
         [

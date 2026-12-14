@@ -184,7 +184,7 @@ def _csv_safe(value: object) -> object:
     if isinstance(value, str):
         stripped = value
         while True:
-            new = stripped.lstrip().lstrip("\ufeff\u200b\u200c\u200d\u200e\u200f\u2060")
+            new = stripped.lstrip().lstrip(_INVISIBLE)
             if new == stripped:
                 break
             stripped = new
@@ -380,6 +380,7 @@ def self_test() -> int:
         assert _csv_safe("\ufeff=cmd") == "'\ufeff=cmd"
         assert _csv_safe("\u00a0=cmd") == "'\u00a0=cmd"
         assert _csv_safe("\u2003=cmd") == "'\u2003=cmd"
+        assert _csv_safe("\u2061=cmd") == "'\u2061=cmd"
         try:
             score([{"id": "p9"}], a, b, {})
         except ValueError as exc:

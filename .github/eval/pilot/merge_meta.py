@@ -61,11 +61,18 @@ def _add(rows: dict[str, dict], row: dict, source: Path) -> None:
     if not tag:
         return  # whitespace/invisible-only tag: junk row, skipped
     # Store a normalized copy: the caller's dict is never mutated or aliased.
-    row = copy.deepcopy(row)
+    try:
+        row = copy.deepcopy(row)
+    except Exception as exc:  # uncopyable values (locks, handles) in direct calls
+        raise ValueError(f"{source}: metadata row cannot be copied ({exc})") from exc
     row["tag"] = tag
-    if tag in rows and json.dumps(rows[tag], sort_keys=True, ensure_ascii=False) != json.dumps(
-        row, sort_keys=True, ensure_ascii=False
-    ):
+    try:
+        dumped = json.dumps(row, sort_keys=True, ensure_ascii=False)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            f"{source}: metadata row for tag {tag!r} is not JSON-serializable ({exc})"
+        ) from exc
+    if tag in rows and json.dumps(rows[tag], sort_keys=True, ensure_ascii=False) != dumped:
         raise ValueError(f"duplicate tag {tag!r} with differing rows ({source})")
     rows[tag] = row
 
@@ -197,6 +204,13 @@ def self_test() -> int:
             assert "duplicate tag" in str(exc), exc
         else:
             raise AssertionError("aliased row mutation was accepted")
+        # Unserializable values fail by name at _add time, not as TypeError.
+        try:
+            _add({}, {"tag": "T", "v": {1, 2}}, root / "junk.json")
+        except ValueError as exc:
+            assert "JSON-serializable" in str(exc), exc
+        else:
+            raise AssertionError("unserializable row was accepted")
     print("self-test ok")
     return 0
 
