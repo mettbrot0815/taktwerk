@@ -56,20 +56,31 @@ def _validate_result(data: object, path: Path) -> None:
     pairs = data.get("pairs") or []
     if len(order) < 2 and not pairs:
         raise ValueError(f"{path}: order is too short and there are no pairs")
-    topics = data.get("topics") or {}
+    raw_topics = data.get("topics")
+    topics = {} if raw_topics is None else raw_topics
     if not isinstance(topics, dict) or not all(_valid_rating(v) for v in topics.values()):
         raise ValueError(f"{path}: topics must be numbers in {RATING_RANGE[0]}-{RATING_RANGE[1]}")
-    ratings = data.get("ratings") or {}
+    raw_ratings = data.get("ratings")
+    ratings = {} if raw_ratings is None else raw_ratings
     if not isinstance(ratings, dict):
         raise ValueError(f"{path}: ratings must be an object of objects")
     for item, per_axis in ratings.items():
         if not isinstance(per_axis, dict) or not all(_valid_rating(v) for v in per_axis.values()):
             raise ValueError(f"{path}: ratings.{item} must be numbers in 1-5")
-    cuts = data.get("cuts") or {}
+    raw_cuts = data.get("cuts")
+    cuts = {} if raw_cuts is None else raw_cuts
     if not isinstance(cuts, dict):
         raise ValueError(f"{path}: cuts must be an object")
+    unknown_cuts = set(cuts) - set(order)
+    if unknown_cuts:
+        raise ValueError(f"{path}: cuts for items not in order: {sorted(unknown_cuts)}")
     for item, cut in cuts.items():
-        if not isinstance(cut, dict) or type(cut.get("index")) is not int or cut["index"] < 0:
+        if (
+            not isinstance(cut, dict)
+            or type(cut.get("index")) is not int
+            or cut["index"] < 0
+            or ("text" in cut and not isinstance(cut["text"], str))
+        ):
             raise ValueError(f"{path}: cuts.{item} needs a non-negative integer index")
     if not isinstance(pairs, list):
         raise ValueError(f"{path}: pairs must be a list")
@@ -312,7 +323,7 @@ def labels(pack: dict | None) -> tuple[dict, dict]:
 def _csv_safe(value: object) -> object:
     """Neutralise spreadsheet formula cells from untrusted tester text."""
     if isinstance(value, str):
-        stripped = value.lstrip(" \t\r\n")
+        stripped = value.lstrip(" \t\r\n\x0b\x0c\ufeff")
         if stripped[:1] in ("=", "+", "-", "@"):
             return "'" + value
     return value
@@ -420,13 +431,13 @@ def _cross_check(results: list[dict], pack: dict | None, key: dict | None) -> No
         raise ValueError(f"pack id {pack.get('id')!r} does not match results pack {pack_id!r}")
     items = pack.get("items") if isinstance(pack.get("items"), list) else []
     item_ids = {item.get("id") for item in items if isinstance(item, dict) and item.get("id")}
-    if item_ids and item_ids != set(results[0].get("order") or []):
+    if item_ids != set(results[0].get("order") or []):
         raise ValueError("results do not rank the items in this pack")
-    pack_pairs = pack.get("pairs") if isinstance(pack.get("pairs"), list) else []
-    pack_pair_ids = {
-        pair.get("id") for pair in pack_pairs if isinstance(pair, dict) and pair.get("id")
-    }
-    if pack_pair_ids:
+    if pack.get("pairs") is not None:
+        pack_pairs = pack.get("pairs") if isinstance(pack.get("pairs"), list) else []
+        pack_pair_ids = {
+            pair.get("id") for pair in pack_pairs if isinstance(pair, dict) and pair.get("id")
+        }
         result_pair_ids = {
             pair.get("id") for result in results for pair in _dict_pairs(result) if pair.get("id")
         }
@@ -742,6 +753,8 @@ def self_test() -> int:
     assert "duplicate pair" in _load_error(dup_pairs, "dup.json")
     bad_choice = {**base, "pairs": [{"id": "p1", "choice": "x"}]}
     assert "invalid choice" in _load_error(bad_choice, "choice.json")
+    unknown_cut = {**base, "cuts": {"zzz": {"index": 0, "text": "x"}}}
+    assert "not in order" in _load_error(unknown_cut, "cut.json")
 
     tied = pair_table(
         [
@@ -778,6 +791,17 @@ def self_test() -> int:
             assert "belongs to pack" in str(exc), exc
         else:
             raise AssertionError("a wrong-pack key was accepted")
+        paired = [{**good_results[0], "pairs": [{"id": "p1", "choice": "a"}]}]
+        try:
+            score(
+                paired,
+                {"id": "real", "items": [{"id": "x"}, {"id": "y"}], "pairs": []},
+                out,
+            )
+        except ValueError as exc:
+            assert "not in this pack" in str(exc), exc
+        else:
+            raise AssertionError("pairs against an empty-pairs pack were accepted")
         csv_path = Path(tmp) / "cuts.csv"
         write_csv(csv_path, [{"item": "=cmd|calc", "text": "plain"}], ["item", "text"])
         assert csv_path.read_text(encoding="utf-8").splitlines()[1].startswith("'=cmd"), (
