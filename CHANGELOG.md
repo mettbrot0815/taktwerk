@@ -46,6 +46,14 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   rejects invisible-only metadata fields and normalizes invisible-padded
   ones; an anchor row carrying an invalid truth label in the rhyme tool
   scorer now errors instead of silently leaving the denominator.
+- Sixth sweep: `take_check.py` interpreter identity compares lexical venv
+  directories (canonical-file equality alone conflated distinct POSIX
+  venvs) and only claims identity for separator-less running names under
+  the identical bare spelling; `merge_meta.py` normalizes
+  invisible-padded tags, skips invisible-only ones, and stores deep copies
+  so caller rows are never mutated or aliased; invisible stripping is a
+  single-pass end scan everywhere and covers U+2061-U+206F/U+061C; a falsy
+  truth label counts as no label for anchor template rows.
 
 ## 5.23.1 - 2026-12-14
 

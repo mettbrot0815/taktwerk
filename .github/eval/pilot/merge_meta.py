@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
 import tempfile
@@ -34,14 +35,34 @@ def read_rows(path: Path) -> list[dict]:
     raise ValueError(f"{path}: metadata must be an object or a list of objects")
 
 
+_INVISIBLE = (
+    "\ufeff\u200b\u200c\u200d\u200e\u200f\u2060\u2061\u2062\u2063\u2064"
+    "\u2066\u2067\u2068\u2069\u206a\u206b\u206c\u206d\u206e\u206f\u061c"
+)
+
+
+def _strip_invisible(value: str) -> str:
+    """Single-pass end scan over whitespace + invisible format chars."""
+    start, end = 0, len(value)
+    while start < end and (value[start].isspace() or value[start] in _INVISIBLE):
+        start += 1
+    while end > start and (value[end - 1].isspace() or value[end - 1] in _INVISIBLE):
+        end -= 1
+    return value[start:end]
+
+
 def _add(rows: dict[str, dict], row: dict, source: Path) -> None:
     tag = row.get("tag")
-    if tag is None or (isinstance(tag, str) and not tag.strip()):
+    if tag is None:
         return
     if not isinstance(tag, str):
         raise ValueError(f"{source}: metadata tag must be a string, got {tag!r}")
-    tag = tag.strip()  # padded tags must not bypass duplicate detection
-    row["tag"] = tag  # normalize the stored row, not just the dict key
+    tag = _strip_invisible(tag)  # padded tags must not bypass dedup
+    if not tag:
+        return  # whitespace/invisible-only tag: junk row, skipped
+    # Store a normalized copy: the caller's dict is never mutated or aliased.
+    row = copy.deepcopy(row)
+    row["tag"] = tag
     if tag in rows and json.dumps(rows[tag], sort_keys=True, ensure_ascii=False) != json.dumps(
         row, sort_keys=True, ensure_ascii=False
     ):
@@ -158,6 +179,24 @@ def self_test() -> int:
             assert "duplicate tag" in str(exc), exc
         else:
             raise AssertionError("padded duplicate tag was accepted")
+        # Invisible-padded tags normalize the same way; invisible-only skip.
+        inv: dict[str, dict] = {}
+        _add(inv, {"tag": "\u200bW01-A1\u200b", "case": "W01"}, root / "junk.json")
+        assert list(inv) == ["W01-A1"] and inv["W01-A1"]["tag"] == "W01-A1", inv
+        _add(inv, {"tag": "\u200b", "case": "W01"}, root / "junk.json")
+        assert list(inv) == ["W01-A1"], inv
+        # Stored rows are copies: mutating the caller's dict afterwards
+        # must surface as a differing duplicate, not silently rewrite.
+        shared = {"tag": " W02-B1 ", "v": 1}
+        _add(inv, shared, root / "junk.json")
+        assert shared["tag"] == " W02-B1 ", shared  # caller's row untouched
+        shared["v"] = 2
+        try:
+            _add(inv, shared, root / "junk.json")
+        except ValueError as exc:
+            assert "duplicate tag" in str(exc), exc
+        else:
+            raise AssertionError("aliased row mutation was accepted")
     print("self-test ok")
     return 0
 
