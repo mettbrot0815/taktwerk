@@ -34,6 +34,18 @@ not proof the skill cannot help: a test this small can miss a moderate effect.
 Final record:
 [`BLIND-TEST-RESULT-2026-12.md`](BLIND-TEST-RESULT-2026-12.md)
 
+## 2026-12-14 - `rap.md` loading gate (pass, 20/20)
+
+Five round-2 rap briefs × 2 takes × 2 models, skill arm only, forced load:
+`opencode-go/deepseek-v4.1-flash` 10/10 and `opencode-go/muse-ember-1.1-free`
+10/10 read `references/rap.md`, all exit 0 on the first attempt. The DeepSeek
+free endpoint exhausted its quota after 1 slot; its slots restarted in full
+on the Go endpoint (amendment in the gate record). This closes the ten-slot
+gate in `QUALITY-TODO.md`; it measures loading only, not lyric quality.
+
+Full record: [`LOADING-GATE-2026-12-14.md`](LOADING-GATE-2026-12-14.md);
+metadata in `loading-gate-2026-12-14/`.
+
 ## 2026-12-10 - OpenCode, DeepSeek V4.1 Flash (opencode-go)
 
 T12 full Deutschrap song (16er, Hook, 16er, Hook, Ende, boom-bap 90 BPM) on

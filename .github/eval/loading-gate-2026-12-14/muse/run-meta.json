@@ -1,0 +1,212 @@
+[
+ {
+  "tag": "B01-A1",
+  "model": "opencode-go/muse-ember-1.1-free",
+  "case": "B01",
+  "arm": "A",
+  "run": 1,
+  "session": "ses_d8bd66e31ffeQ74gs4G2L6fQdo",
+  "exit": 0,
+  "chars": 1004,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "63c3ce617e741b390d23d3ae8be8f75aa85e4fc0",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "B01-A2",
+  "model": "opencode-go/muse-ember-1.1-free",
+  "case": "B01",
+  "arm": "A",
+  "run": 2,
+  "session": "ses_d8bd4b34effegU8v3epxlEmeDZ",
+  "exit": 0,
+  "chars": 972,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "63c3ce617e741b390d23d3ae8be8f75aa85e4fc0",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "B02-A1",
+  "model": "opencode-go/muse-ember-1.1-free",
+  "case": "B02",
+  "arm": "A",
+  "run": 1,
+  "session": "ses_d8bd3e726ffeSmuBlOWBvPGAJA",
+  "exit": 0,
+  "chars": 1023,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "63c3ce617e741b390d23d3ae8be8f75aa85e4fc0",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "B02-A2",
+  "model": "opencode-go/muse-ember-1.1-free",
+  "case": "B02",
+  "arm": "A",
+  "run": 2,
+  "session": "ses_d8bd303ffffeH4T7WfzXVUOZo5",
+  "exit": 0,
+  "chars": 1236,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "63c3ce617e741b390d23d3ae8be8f75aa85e4fc0",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "B03-A1",
+  "model": "opencode-go/muse-ember-1.1-free",
+  "case": "B03",
+  "arm": "A",
+  "run": 1,
+  "session": "ses_d8bd23d2affeEa0ukwETx1dnJf",
+  "exit": 0,
+  "chars": 555,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "63c3ce617e741b390d23d3ae8be8f75aa85e4fc0",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "B03-A2",
+  "model": "opencode-go/muse-ember-1.1-free",
+  "case": "B03",
+  "arm": "A",
+  "run": 2,
+  "session": "ses_d8bd22be4ffe8Bih08w3pblu57",
+  "exit": 0,
+  "chars": 577,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "63c3ce617e741b390d23d3ae8be8f75aa85e4fc0",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "B04-A1",
+  "model": "opencode-go/muse-ember-1.1-free",
+  "case": "B04",
+  "arm": "A",
+  "run": 1,
+  "session": "ses_d8bd17d3dffeJ6I63Vnbks31xX",
+  "exit": 0,
+  "chars": 235,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "63c3ce617e741b390d23d3ae8be8f75aa85e4fc0",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "B04-A2",
+  "model": "opencode-go/muse-ember-1.1-free",
+  "case": "B04",
+  "arm": "A",
+  "run": 2,
+  "session": "ses_d8bd1329dffeu7TKXV8ac62q3w",
+  "exit": 0,
+  "chars": 390,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "63c3ce617e741b390d23d3ae8be8f75aa85e4fc0",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "B05-A1",
+  "model": "opencode-go/muse-ember-1.1-free",
+  "case": "B05",
+  "arm": "A",
+  "run": 1,
+  "session": "ses_d8bd10db9ffeCpwM9mpodhl03T",
+  "exit": 0,
+  "chars": 536,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "63c3ce617e741b390d23d3ae8be8f75aa85e4fc0",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "B05-A2",
+  "model": "opencode-go/muse-ember-1.1-free",
+  "case": "B05",
+  "arm": "A",
+  "run": 2,
+  "session": "ses_d8bd1050cffe82vZOw7eO773qJ",
+  "exit": 0,
+  "chars": 546,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "63c3ce617e741b390d23d3ae8be8f75aa85e4fc0",
+  "attempts": 1,
+  "stderr": ""
+ }
+]

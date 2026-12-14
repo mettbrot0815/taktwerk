@@ -221,13 +221,16 @@ Later documentation-only commits do not change this code baseline.
 - [x] Record all pilot generations and reviewer decisions; retain failures. No
   sample was re-run for being weak; the only re-runs replaced calls that produced
   no answer at all.
-- [ ] Close the W02 loading gap: run ten rap slots across two models and confirm
+- [x] Close the W02 loading gap: run ten rap slots across two models and confirm
   every `run-meta.json` entry lists `references/rap.md` under `reads`. The 5.12.0
   wording is the fix under test; one probe is not the gate, and until it passes,
   W02 is a test of `SKILL.md` plus the rap minimum, not of the reference. A
   2026-12-13 probe read `rap.md` on the first attempt on two models
   (`deepseek-v4.1-flash-free`, which also read `rap-technique-examples.md`, and
   `deepseek-v4-pro`). Two of ten slots are not the gate.
+  Done 2026-12-14: 20/20 across `opencode-go/deepseek-v4.1-flash` and
+  `opencode-go/muse-ember-1.1-free` (5 round-2 briefs × 2 takes each, all first
+  attempts). See `.github/eval/LOADING-GATE-2026-12-14.md`.
 - [ ] Obtain independent native German review before any example passage is
   shipped again. `.github/eval/NATIVE-REVIEW.md` is the prepared packet; no
   reviewer recruited, and the skill ships no example until one is.
