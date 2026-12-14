@@ -233,7 +233,11 @@ def align_lyric(lyric_text: str, heard_words: list[dict]) -> dict:
     per_line = []
     for index, line in enumerate(lines):
         positions = [i for i, owner in enumerate(token_line) if owner == index]
-        missing = [lyric_tokens[i] for i in positions if i not in matched_lyric]
+        missing = [
+            lyric_tokens[i]
+            for i in positions
+            if i not in matched_lyric and i not in uncertain_lyric
+        ]
         uncertain = [lyric_tokens[i] for i in positions if i in uncertain_lyric]
         matched = len(positions) - len(missing)
         per_line.append(
