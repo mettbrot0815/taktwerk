@@ -1,9 +1,8 @@
 # Research and tooling TODO
 
-Queue for work that is not part of the German-rap lyric pass and not in any
-release. Order agreed on 2026-12-14: **A → B → C**. D and E were added the same
-day after a full sweep of unchecked items, stale status files and the release
-artifacts.
+Queue for work that is not part of the German-rap lyric pass. Order agreed on
+2026-12-14: **A → B → C**. D and E were added the same day after a full sweep of
+unchecked items, stale status files and the release artifacts.
 
 Status key: `[x]` done and recorded; `[~]` in progress; `[ ]` not started.
 An item is done when its stated evidence exists, not when the idea is written
@@ -95,18 +94,26 @@ what the tool reports, and it says so.
 
 ## Track D - Release and docs debt
 
-- [ ] **D1 No tags, no releases.** `dist/` holds 21 beta zips from 5.10.4 to
-      5.22.5; `git tag` is empty and `gh release list` returns nothing.
-      `RELEASE.md` promises an annotated tag and a GitHub Release. Decide:
-      tag 5.22.5 now (nothing is published, so no tag gets moved), or drop the
-      tag step and declare the zip the distribution. Do not leave the checklist
-      promising something that never happens.
+- [ ] **D1 No tags, no releases.** `dist/` holds one current beta zip (5.23.0)
+      and 21 archived zips from 5.10.4 to 5.22.5 in `dist/archive/`; `git tag`
+      is empty and `gh release list` returns nothing. `RELEASE.md` promises an
+      annotated tag and a GitHub Release. Decide: tag 5.23.0 now (nothing is
+      published, so no tag gets moved), or drop the tag step and declare the
+      5.23.0 zip the distribution. Do not leave the checklist promising
+      something that never happens.
 - [ ] **D2 `RELEASE-READINESS.md` is stuck at 5.11.9** and its header says later
       versions must re-collect evidence. Either run the gate on the current line
       or mark the file historical and point to `RELEASE.md`.
-- [x] **D3 `HANDOVER.md` was stale.** Refreshed 2026-12-14: release line 5.22.5,
-      `RESEARCH-TODO.md` pointer, the measured Noir pair in the open evidence and
-      in the Suno section, and the resolved `tiny` default in the decisions.
+- [x] **D3 `HANDOVER.md` was stale.** Refreshed 2026-12-14 for 5.23.0: release
+      line, git state, `RESEARCH-TODO.md` pointer, the measured Noir pair in the
+      open evidence and in the Suno section, and the resolved `tiny` default in
+      the decisions.
+- [x] **D5 Package scope contradiction.** 5.23.0 (PR #44) removed `examples/`,
+      `ranking.html`, `ranking_form.py` and `check_rap_examples.py` from the
+      package, put `tools/` Python under MIT, fixed the examples link and named
+      the update GET in the privacy section. The fixtures stay in the repository.
+      A rebuild from `5b10b8f` is byte-identical; zip SHA-256
+      `CFD298C255B8A1DAB61CF5AB1C2BFA5961EC7F2F68FA30E39DD766B273EB8AC9`.
 - [ ] **D4 Beta status decision.** Maintenance release, broader public beta
       announcement, or stay beta. Evidence decides; no label change on vibes.
 
