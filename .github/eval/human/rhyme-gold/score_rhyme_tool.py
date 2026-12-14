@@ -69,6 +69,8 @@ def predict(pair_a: str, pair_b: str, backend=None) -> str:
     Stem and suffix are therefore supported only while that heuristic remains
     in the scorer; the IPA path alone cannot predict them.
     """
+    if pair_a.casefold() == pair_b.casefold():
+        return "not"  # rubric: a repeated word is not a rhyme
     kind = rhyme_lab.echo(pair_a, pair_b)
     if kind in ("stem", "suffix"):
         return kind
@@ -83,6 +85,13 @@ def predict(pair_a: str, pair_b: str, backend=None) -> str:
     if not left or not right:
         return "unknown"
     result = rhyme_lab.compare(left, right)
+    if (
+        result == "exact"
+        and left["stress"] != "unknown"
+        and right["stress"] != "unknown"
+        and left["stress"] != right["stress"]
+    ):
+        return "near"  # primary vs secondary is the weaker claim, never perfect
     return {
         "exact": "perfect",
         "near": "near",
@@ -145,7 +154,11 @@ def fmt(value: float | None) -> str:
 
 
 def report(data: dict, source: str, predictor: str, truth_kind: str) -> None:
-    metric = "Agreement with expected category" if truth_kind == "expected" else "Accuracy"
+    metric = {
+        "expected": "Agreement with expected category",
+        "adjudicated": "Accuracy",
+        "mixed": "Agreement (mixed ground truth)",
+    }[truth_kind]
     row_name = "expected" if truth_kind == "expected" else "truth"
     print(f"Ground truth: {source}")
     print(f"Predictor: {predictor}")
@@ -194,6 +207,9 @@ def self_test() -> int:
 
     assert predict("Haus", "Maus", fake) == "perfect"
     assert predict("Tag", "Takt", fake) == "not"
+    assert predict("bist", "bist") == "not"  # rubric: repeated word is not a rhyme
+    mixed_backend = {"Haus": "ˈhaʊs", "Maus": "ˌmaʊs"}
+    assert predict("Haus", "Maus", lambda w: mixed_backend[w]) == "near"
 
     data = score(
         [
@@ -280,7 +296,16 @@ def main(argv: list[str]) -> int:
         return 2
 
     if adjudicated:
-        report(data, "adjudication.csv (native labels)", predictor, "adjudicated")
+        row_ids = {row.get("id") for row in rows if isinstance(row, dict)}
+        if row_ids and row_ids <= set(adjudicated):
+            report(data, "adjudication.csv (native labels)", predictor, "adjudicated")
+        else:
+            report(
+                data,
+                "adjudication.csv (partial) + stratum fallback — NOT pure native accuracy",
+                predictor,
+                "mixed",
+            )
     else:
         report(
             data,

@@ -72,6 +72,9 @@ def filtered(text: str) -> tuple[list[str], list[str], list[str]]:
         stripped = raw.strip()
         if not stripped:
             continue
+        if FENCE.match(stripped):
+            deleted.append(raw)
+            continue
         # Bold-only lines are annotation titles in these samples
         # (**8 Bars ...**, **Reimanalyse**). Deleting one is recorded in
         # `deleted`; if it was really a lyric line, the count mismatch flags
@@ -112,6 +115,8 @@ def pick_block(text: str, expected: int) -> tuple[list[str], list[str], list[str
             continue
         if current is not None:
             current.append(line)
+    if current is not None:
+        blocks.append("\n".join(current))
     for block in blocks:
         kept, deleted, notes = filtered(block)
         if len(kept) == expected:
@@ -302,6 +307,12 @@ def self_test() -> int:
         bad.write_text("Eins\n## Deine Antwort\nDrei\nVier\n", encoding="utf-8")
         row, _ = extract_one("B04-A1", "raw", 4, bad)
         assert not row["ok"] and row["flags"], row
+    # Unclosed fence with a bold-only first line: no bogus fence word may be
+    # counted as a lyric line; the sample must flag for an override.
+    unclosed = "```text\n**Echte Zeile eins**\nZwei\nDrei\nVier\n"
+    row, clean = extract_one("B04-B1", unclosed, 4, None)
+    assert not row["ok"], row
+    assert clean.splitlines()[0] != "text", clean
     print("self-test ok")
     return 0
 

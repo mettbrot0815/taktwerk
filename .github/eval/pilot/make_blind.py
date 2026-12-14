@@ -85,7 +85,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
 
     rng = random.Random(args.seed)  # fixed seed: the assignment is reproducible
-    packs, key, dropped, empty = {}, {}, {}, []
+    packs, key, dropped, empty, fence_rejected = {}, {}, {}, [], []
     for case in ("W01", "W02", "W03", "W04", "W05"):
         items = []
         for arm in ("A", "B"):
@@ -100,6 +100,9 @@ def main() -> None:
                 if not text:
                     empty.append(tag)
                     continue
+                if any(line.strip().startswith("```") for line in text.splitlines()):
+                    fence_rejected.append(tag)
+                    continue
                 sid = "".join(rng.choice(ALPHABET) for _ in range(4))
                 while sid in key:
                     sid = "".join(rng.choice(ALPHABET) for _ in range(4))
@@ -107,10 +110,6 @@ def main() -> None:
                 items.append((sid, arm, text))
         rng.shuffle(items)
         packs[case] = items
-
-    (out / "key.json").write_text(
-        json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-    )
 
     written: set[str] = set()
     for case, items in packs.items():
@@ -135,6 +134,11 @@ def main() -> None:
         if stale.name not in written:
             stale.unlink()
             removed += 1
+    # Key last: a crash while writing packs must never leave a fresh key
+    # beside stale packs it does not describe.
+    (out / "key.json").write_text(
+        json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
 
     print(
         json.dumps(
@@ -143,6 +147,7 @@ def main() -> None:
                 "key": len(key),
                 "narration_lines_dropped": dropped,
                 "empty_after_strip": empty,
+                "fence_rejected": fence_rejected,
                 "stale_packs_removed": removed,
             },
             ensure_ascii=False,
