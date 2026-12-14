@@ -61,6 +61,9 @@ def collect_submissions(folder: Path) -> tuple[dict[str, dict], list[str]]:
         if not listener:
             warnings.append(f"{path.name}: skipped (no Listener: line)")
             continue
+        if not parsed["choices"]:
+            warnings.append(f"{path.name}: skipped (no choice lines)")
+            continue
         if listener in found:
             raise DecodeError(
                 f"{listener}: two returned files ({found[listener]['path'].name}, {path.name})"
@@ -69,7 +72,13 @@ def collect_submissions(folder: Path) -> tuple[dict[str, dict], list[str]]:
     return found, warnings
 
 
-def score(packs: Path, submissions: Path, key_path: Path, expect_hash: str | None) -> dict:
+def score(
+    packs: Path,
+    submissions: Path,
+    key_path: Path,
+    expect_hash: str | None,
+    allow_answer_only: bool = False,
+) -> dict:
     raw = key_path.read_bytes()
     key_hash = hashlib.sha256(raw).hexdigest().upper()
     if expect_hash and key_hash != expect_hash.strip().upper():
@@ -100,14 +109,21 @@ def score(packs: Path, submissions: Path, key_path: Path, expect_hash: str | Non
             raise DecodeError(
                 f"{listener}: the pack file does not match the key; rebuild the packs"
             )
-        if normalise(text).count(ANSWER_HEADER) != 1:
-            raise DecodeError(f"{listener}: answer heading missing or duplicated")
-        stimuli, _ = split_pack(text)
-        actual = sha256_text(stimuli)
-        if actual != expected:
+        verified = parsed["mode"] == "file"
+        if verified:
+            if normalise(text).count(ANSWER_HEADER) != 1:
+                raise DecodeError(f"{listener}: answer heading missing or duplicated")
+            stimuli, _ = split_pack(text)
+            actual = sha256_text(stimuli)
+            if actual != expected:
+                raise DecodeError(
+                    f"{listener}: the stimuli section was edited "
+                    f"(hash {actual[:12]} != {expected[:12]})"
+                )
+        elif not allow_answer_only:
             raise DecodeError(
-                f"{listener}: the stimuli section was edited "
-                f"(hash {actual[:12]} != {expected[:12]})"
+                f"{listener}: only the answer block came back; "
+                "rerun with --allow-answer-only to accept it"
             )
         if parsed["listener"] != listener:
             raise DecodeError(f"{listener}: file declares {parsed['listener']}")
@@ -128,6 +144,7 @@ def score(packs: Path, submissions: Path, key_path: Path, expect_hash: str | Non
                     "skill": side_arm == "A",
                     "confidence": parsed["confidence"].get(case),
                     "source": entry["path"].name,
+                    "stimuli_verified": verified,
                 }
             )
 
@@ -152,6 +169,10 @@ def score(packs: Path, submissions: Path, key_path: Path, expect_hash: str | Non
         "confidence_3": {
             "n": len(high),
             "skill": sum(1 for r in high if r["skill"]),
+        },
+        "stimuli_verified": {
+            x: all(r["stimuli_verified"] for r in rows if r["listener"] == x)
+            for x in key["listeners"]
         },
         "rows": rows,
         "warnings": warnings,
@@ -241,6 +262,24 @@ def self_test() -> int:
         result = score(packs, submissions, key_path, None)
         assert result["total"] == 7
 
+        # answer-only fallback: refused by default, accepted on request, and
+        # recorded as unverified
+        (submissions / "T05.md").unlink()
+        answer_only = "Listener: T05\n\n" + "\n".join(
+            f"{case}: {side}" for case, side in targets["T05"].items()
+        )
+        (submissions / "T05-answer.txt").write_text(answer_only + "\n", encoding="utf-8")
+        try:
+            score(packs, submissions, key_path, None)
+        except DecodeError as exc:
+            assert "answer block" in str(exc), exc
+        else:
+            raise AssertionError("answer-only file was accepted without the flag")
+        result = score(packs, submissions, key_path, None, allow_answer_only=True)
+        assert result["total"] == 7
+        assert result["stimuli_verified"]["T05"] is False
+        assert result["stimuli_verified"]["T04"] is True
+
         assert parse_answer("Listener: T04\n" + ANSWER_HEADER + "\nB01: **A**\n")["choices"] == {
             "B01": "A"
         }
@@ -254,6 +293,11 @@ def main() -> int:
     ap.add_argument("--submissions", default="out/blind-test-r2/submissions")
     ap.add_argument("--key", default="out/blind-test-r2/key.json")
     ap.add_argument("--expect-key-sha256", default="")
+    ap.add_argument(
+        "--allow-answer-only",
+        action="store_true",
+        help="accept a reply that carries only the declared listener and the choices",
+    )
     ap.add_argument("--json", default="")
     ap.add_argument("--self-test", action="store_true")
     opts = ap.parse_args()
@@ -265,11 +309,15 @@ def main() -> int:
             Path(opts.submissions),
             Path(opts.key),
             opts.expect_key_sha256 or None,
+            allow_answer_only=opts.allow_answer_only,
         )
     except DecodeError as exc:
         print(f"cannot score: {exc}")
         return 2
     print(report(result))
+    unverified = [x for x, ok in result["stimuli_verified"].items() if not ok]
+    if unverified:
+        print("answer-only, stimuli not verifiable: " + ", ".join(unverified))
     if result["warnings"]:
         print("\nwarnings: " + "; ".join(result["warnings"]))
     if opts.json:
