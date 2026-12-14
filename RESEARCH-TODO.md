@@ -473,9 +473,11 @@ what the tool reports, and it says so.
       output, re-run W02 with the same harness, cross-check **both** arms with
       the same script, compare over-claim rate. Do not claim improvement on this
       sample alone.
-- [ ] **B5 W02 loading gap.** Ten rap slots across two models, every
+- [x] **B5 W02 loading gap.** Ten rap slots across two models, every
       `run-meta.json` lists `references/rap.md` under `reads`. Two of ten probes
       passed on 2026-12-13; that is not the gate.
+      Done 2026-12-14: 20/20 (10 per model, DeepSeek Go flash + Muse Ember),
+      all first attempts. Record: `.github/eval/LOADING-GATE-2026-12-14.md`.
 - [ ] **B6 Human validation sessions.** Kit is ready in `.github/eval/human/`;
       nothing run. Three sessions, ~2 h total: ranking (4-6 people), rhyme
       labels (2 + adjudicator), blind A/B (3). Needs tester codes, consent and
