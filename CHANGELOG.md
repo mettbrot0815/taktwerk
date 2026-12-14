@@ -147,10 +147,12 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
-- Mood meter in the wizard: question 3 now asks a 1–5 intensity number
-  (1 quiet/dark · 3 medium energy · 5 full hardness) alongside the
-  German-rap-only subgenre options; the agent translates the number into
-  style descriptors and cue hardness.
+- Mood meter in the wizard: question 3 now asks a fully-labelled 1–5
+  intensity number (1 leise · 2 ruhig · 3 mittel · 4 hart · 5 volle Härte)
+  plus an optional feeling word and the German-rap-only subgenre options;
+  the number never enters the Style prompt — `references/suno.md` gained
+  the translation table (vocal/drums/bass swaps per level, feeling-word
+  mapping, research-backed valence/arousal split in `sources.md`).
 - Wizard flip: DEEP is now the default for new songs. The mode question
   comes first on every new song (silence means DEEP), followed by at most
   four content questions (theme/speaker, mood/genre/tempo, hook sung-or-
