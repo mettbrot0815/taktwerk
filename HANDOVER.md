@@ -14,9 +14,10 @@ do not own it.
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
 - Version: 5.23.1, public beta
-- Git state: `main` contains 5.23.0 (2026-12-14), tagged `v5.23.0` (annotated,
-  on `5b10b8f`) with a pre-release GitHub Release and the zip asset
-  `taktwerk-beta-5.23.0.zip` (SHA-256 `CFD298C2…EB8AC9`). It follows 5.22.5 (PR #38,
+- Git state: `main` contains 5.23.1 (2026-12-14), tagged `v5.23.1` (annotated,
+  on `b73845d`) with a pre-release GitHub Release and the zip asset
+  `taktwerk-beta-5.23.1.zip` (333,090 bytes, SHA-256 `E761719F…37906A`).
+  5.23.1 follows 5.23.0 (tagged `v5.23.0` on `5b10b8f`, same day) and 5.22.5 (PR #38,
   2026-12-13, `e82e8a1`) and the render-evidence work in PRs #42/#43. The 5.11.9
   code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closed the mechanical
   Phase 0 audit findings; 5.13-5.17 added the update check and the rating
