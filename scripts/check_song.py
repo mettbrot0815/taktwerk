@@ -725,6 +725,40 @@ def check(
             warnings.append(f"most repeated line sits outside the chorus: {hook!r}")
     if title and title_hits(title, secs) == 0:
         warnings.append("title never appears in the lyric; fine if deliberate")
+    elif title and chorus_sections and title_hits(title, chorus_sections) == 0:
+        warnings.append(
+            "title never appears in the chorus; a title phrase at the hook's "
+            "first or last line is easier to remember (fine if deliberate)"
+        )
+
+    def _syllables(lines: list[str]) -> list[int]:
+        return [
+            syllables(line)
+            for line in lines
+            if line.strip() and not line.strip().startswith(("(", "["))
+        ]
+
+    verse_syllables = [
+        count
+        for name, lines in secs
+        if section_kind(name).startswith("verse")
+        for count in _syllables(lines)
+    ]
+    chorus_syllables = [count for _name, lines in chorus_sections for count in _syllables(lines)]
+    is_rap = rap_profile or bool(style and RAP_STYLE.search(style))
+    if verse_syllables and chorus_syllables and not is_rap:
+        verse_avg = sum(verse_syllables) / len(verse_syllables)
+        chorus_avg = sum(chorus_syllables) / len(chorus_syllables)
+        if chorus_avg > verse_avg + 2:
+            warnings.append(
+                f"chorus averages {chorus_avg:.1f} syllables vs verse {verse_avg:.1f}; "
+                "sung hooks usually stay simpler than verses (spoken hooks excepted)"
+            )
+    if chorus_syllables and max(chorus_syllables) - min(chorus_syllables) > 10:
+        warnings.append(
+            f"chorus line lengths vary widely ({min(chorus_syllables)}-{max(chorus_syllables)} "
+            "syllables); a repeated melodic shape usually keeps a tighter pattern"
+        )
 
     seen: set[str] = set()
     for name, lines in secs:
@@ -1091,6 +1125,24 @@ def self_test() -> int:
         )
         assert any("final chorus differs" in w for w in warns_for(two_off))
         assert any("title never appears" in w for w in warns_for(good))
+        dense_chorus = (
+            "TITLE: River Song\n"
+            "STYLE: English vocals, pop at 112 BPM, bright piano, warm bass, live drums, "
+            "clear male lead, modern radio mix, hopeful\n"
+            "EXCLUDE: metal\n\n"
+            "[Verse 1]\nRiver Song tonight\nShort line here\n\n"
+            "[Chorus]\nThis is a very much longer chorus line that keeps going on\n"
+            "Another quite extended chorus line follows right after it here now\n\n"
+            "[Verse 2]\nRiver Song tonight\nShort line here\n\n"
+            "[Chorus]\nThis is a very much longer chorus line that keeps going on\n"
+            "Another quite extended chorus line follows right after it here now\n\n"
+            "[End]\n"
+        )
+        dense_warns = warns_for(dense_chorus)
+        assert any("chorus averages" in w for w in dense_warns), dense_warns
+        assert any("title never appears in the chorus" in w for w in dense_warns), dense_warns
+        rap_dense = dense_chorus.replace("pop at 112 BPM", "Deutschrap at 90 BPM, boom-bap drums")
+        assert not any("chorus averages" in w for w in warns_for(rap_dense))
         verse_repeat = good.replace(
             "The door is open and the room is cold\nA chair still holds your coat",
             "Same line again\nSame line again\nSame line again\nSame line again\nSame line again",

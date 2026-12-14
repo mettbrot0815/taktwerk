@@ -62,6 +62,8 @@ FILES = (
     ("tools/locks/epitran.txt", "tools/locks/epitran.txt"),
     ("tools/locks/audio.txt", "tools/locks/audio.txt"),
     ("tools/locks/transcribe.txt", "tools/locks/transcribe.txt"),
+    ("tools/locks/demucs.txt", "tools/locks/demucs.txt"),
+    ("tools/requirements-separate.txt", "tools/requirements-separate.txt"),
 )
 SCRIPT_FILES = (
     "check_song.py",

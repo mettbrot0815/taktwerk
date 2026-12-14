@@ -52,6 +52,7 @@ LOCKS = {
     "epitran": "epitran.txt",
     "audio": "audio.txt",
     "transcribe": "transcribe.txt",
+    "demucs": "demucs.txt",
 }
 # Kept for callers/tests that inspected the old spec table.
 PACKAGES = LOCKS
@@ -162,6 +163,8 @@ def selected(args) -> list[str]:
     """Lock file paths for the requested groups, deduplicated."""
     if args.all:
         groups = ["gruut", "audio", "transcribe"]
+        if getattr(args, "separate", False):
+            groups.append("demucs")
     else:
         groups = []
         if args.g2p and args.g2p != "none":
@@ -170,6 +173,8 @@ def selected(args) -> list[str]:
             groups.append("audio")
         if args.transcribe:
             groups.append("transcribe")
+        if getattr(args, "separate", False):
+            groups.append("demucs")
     return list(dict.fromkeys(str(lock_path(group)) for group in groups))
 
 
@@ -230,6 +235,11 @@ def main(argv: list[str]) -> int:
     )
     parser.add_argument("--audio", action="store_true", help="librosa, soundfile, numpy")
     parser.add_argument("--transcribe", action="store_true", help="faster-whisper")
+    parser.add_argument(
+        "--separate",
+        action="store_true",
+        help="Demucs vocal separation for take_check.py --separate (torch-scale; not in --all)",
+    )
     parser.add_argument("--venv", default=str(root() / "tools" / ".venv"))
     parser.add_argument("--dry-run", action="store_true", help="print the commands only")
     parser.add_argument("--yes", action="store_true", help="do not ask for confirmation")

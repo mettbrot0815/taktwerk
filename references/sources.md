@@ -285,6 +285,23 @@ it as proof.
   Kaliber render on 2026-12-10: a four-line summary hook was sung, and a spoken
   cue plus the oil image read better to Suno's listening agent. No controlled
   test; a native ear still decides.
+- Contiguous (immediate) repetition and familiarity drive earworms; choruses
+  are the usual carrier — E. Schubert, "Why do some songs get stuck in our
+  heads so easily?" *The Conversation*, 2025-10-08, summarizing Jakubowski et
+  al. and the involuntary-musical-imagery review (PMC7704448).
+  https://theconversation.com/why-do-some-songs-get-stuck-in-our-heads-so-easily-the-science-of-earworms-265863
+  Research summary; pop context. Checked 2026-12-14. Supports repeating the
+  hook fragment without delay; it does not guarantee any given hook sticks.
+- Hook-candidate workflow (10-20 candidates, say/hum/recall tests, title at
+  hook start or end, final-line payoff) — Lyric Cloud, "How to Write a Strong
+  Song Chorus", 2026-11-19. https://lyric.cloud/how-to-write-a-song-chorus
+  Practitioner framework, opinion. Checked 2026-12-14.
+- Sung-chorus syllable budgets (roughly 5-8 per line in pop contexts,
+  fewer than the verse), open vowels on sustained notes, read-aloud test —
+  SOUNDSLANKA, "Suno Lyrics: Write Words AI Sings Well", 2026-11-13.
+  https://soundslankamusic.com/2026/11/suno-lyrics-writing-guide.html
+  Practitioner guide for Suno specifically; ranges are genre-relative
+  starting points, not measurements. Checked 2026-12-14.
 - The fresh-context second reader in `references/subagent-review.md` is our
   practice, not a measured quality gain. It catches anchoring, over-explanation
   and stock detail better than stress or pronunciation; two model passes can

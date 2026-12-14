@@ -411,16 +411,23 @@ scoring; the tool/report fix itself does not.
 
 ## Track A - Render check tool
 
-- [ ] Extend `tools/audio/take_check.py` instead of adding a second script. It
+- [~] Extend `tools/audio/take_check.py` instead of adding a second script. It
       already reports duration, tempo, beat grid, lyric/bar arithmetic and an
       optional transcript. Missing: vocal separation, word-level alignment,
       vocal-active share, plain verdict.
-- [ ] Decide the interface on top of the existing script, e.g.
+      Progress 2026-12-14: word-level alignment (`--align`) and Demucs
+      separation hook (`--separate`, hashed lock in `tools/locks/demucs.txt`)
+      implemented and smoke-tested on the Noir pair (83% tokens heard, base
+      model, full mix). Vocal-active share and a demucs end-to-end run are
+      still open.
+- [x] Decide the interface on top of the existing script, e.g.
       `take_check.py take.mp3 --lyric song.txt --separate --align [--json]`.
-      One file, one report, no config.
-- [ ] Port the validated pipeline: Demucs `htdemucs --two-stems=vocals` →
+      One file, one report, no config. Done 2026-12-14 as written there.
+- [~] Port the validated pipeline: Demucs `htdemucs --two-stems=vocals` →
       faster-whisper `large-v3-turbo` (German, beam 5, VAD) → word-level
       alignment against the lyric → per-line match and missing/extra words.
+      Alignment + reporting done; Demucs invocation wired but its end-to-end
+      run (torch install) not yet exercised.
 - [ ] Report duration, estimated tempo and beats, vocal-active share, mean
       word match, per-line misses, and a verdict line that names the limit.
 - [x] Fix the default `--model tiny` (`take_check.py`). `tiny` hallucinated in a
@@ -428,9 +435,9 @@ scoring; the tool/report fix itself does not.
       uses beam 5 plus VAD, and docstring and README say why (2026-12-14).
 - [ ] Decide whether take comparison (`--compare other.mp3`) is in scope or a
       second call. Default: out, keep the first version single-file.
-- [ ] Add `tools/audio/README.md` notes for install, model download and the
+- [x] Add `tools/audio/README.md` notes for install, model download and the
       honest limit: ASR output is a heuristic, not a verdict on pronunciation,
-      mix or pocket.
+      mix or pocket. Done 2026-12-14 with the alignment/separation flags.
 - [ ] Add a model-free `--self-test` path for alignment and report shape, and
       state that ASR is skipped.
 - [ ] Reproduce the recorded numbers on the `Zwei Mieter — Noir` pair within a
