@@ -112,6 +112,43 @@ stays. The strongest hook is often a line already in the song, not a new
 explanation. In rap, "sing" can mean "say it on the beat"; a spoken hook is
 valid.
 
+**Candidates before chorus.** *(Practice)* For a hook-led song, write the
+hook candidates before filling the section: eight to twelve short phrases
+(title variants, a direct statement, a question, an image — "Koffer im Flur,
+ich wohne nur zu Besuch" beats "Ich habe mein Leben nicht ausgepackt"). In
+QUICK, draft at least three silently. Test each candidate three ways before
+choosing: say it aloud at speed (one breath, natural stress), hum it on one
+note (does the rhythm survive without melody?), and recall it after one
+hearing without looking (the repeatable-after-one-play test). Choose the
+phrase that is easiest to remember *and* faithful to the song's feeling —
+not the cleverest on paper. A phrase that works only in speech but
+fights every melody needs its rhythm rebuilt, not a better rhyme.
+
+**Repeat without delay.** *(Research)* Contiguous repetition — the same
+fragment repeated immediately — is the feature most consistently linked to
+hooks sticking, with familiarity through exposure doing the rest. So repeat
+the hook line back-to-back at least once, or bring the chorus straight back
+after a short gap, instead of stating it once per section and hoping. Vary
+on later repeats (final chorus: one line changes, the rest stays verbatim);
+exact repetition with no variation reads as filler.
+
+**Sung hooks sing differently.** *(Practice)* A sung chorus usually carries
+*fewer* syllables per line than the verse (pop ballads often 5-8; genre and
+tempo move the range — measure against your own verse, do not obey a universal
+number), puts the important words on strong beats and long notes, and ends
+lines on open vowels that can be sustained. Long words and consonant clusters
+in a sung hook are where renders garble or rush. A spoken rap hook is under
+no such constraint: rhythmic consonants and verse density are its tools.
+Judge each hook by its own mode, and say in the header which mode it is.
+
+**Placement and payoff.** Put the title phrase at the hook's first or last
+line, not buried mid-chorus. Write the final chorus line early: it is the
+destination (decision, image, consequence), and the lines before it set it
+up. Hearing symptoms and their usual causes: middle words mumbled or
+swallowed → lines too long or too clustered; chorus indistinguishable from a
+verse → no simplification/lift versus the verse; verse remembered, chorus
+forgotten → no single repeatable line, or the hook stated only once.
+
 ## 3. Structure and the arc
 
 Each section does a different job. A song where every section means the same
