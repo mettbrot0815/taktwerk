@@ -41,4 +41,30 @@ quota failure, not counted in the gate. Muse Ember slots are unchanged.
 
 ## Results
 
-Filled in after generation. The gate passes only at 20/20.
+**GATE PASS — 20/20 slots.**
+
+| Model | Slots | Exit 0 | Skill loaded | `rap.md` in reads | Attempts |
+|---|---:|---:|---:|---:|---:|
+| `opencode-go/deepseek-v4.1-flash` | 10 | 10 | 10 | 10 | all 1 |
+| `opencode-go/muse-ember-1.1-free` | 10 | 10 | 10 | 10 | all 1 |
+
+Every slot read exactly `references/rap.md` (the junction path in metadata
+resolves to this repo) and nothing else beyond the forced skill load. Full
+metadata: `loading-gate-2026-12-14/deepseek/run-meta.json` and
+`loading-gate-2026-12-14/muse/run-meta.json` in this directory. Generated
+answers stay local under `out/loading-gate/`; the metadata is the evidence
+for a loading claim.
+
+Notes:
+
+- Runs executed at skill commit `63c3ce6` (this branch, on top of main
+  `2fd5b73`). The rap-required wording in `SKILL.md` is unchanged at the
+  current main; later merges changed examples, hooks guidance, and tools,
+  not the loading instruction under test.
+- The first DeepSeek batch on the free endpoint produced 1 success before
+  the free quota was exhausted (see amendment); those artifacts are retained
+  locally as `deepseek-free-exhausted-2026-12-14/` and are not counted.
+- This gate uses the five round-2 briefs (all rap lanes), not the original
+  W02 brief alone. B02 is the same technical-boom-bap lane as W02 with a new
+  topic. The claim supported is: forced-load rap requests read `rap.md` on
+  both models at this skill text. It says nothing about lyric quality.
