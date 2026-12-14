@@ -67,13 +67,26 @@ def _add(rows: dict[str, dict], row: dict, source: Path) -> None:
         raise ValueError(f"{source}: metadata row cannot be copied ({exc})") from exc
     row["tag"] = tag
     try:
-        dumped = json.dumps(row, sort_keys=True, ensure_ascii=False)
-    except (TypeError, ValueError) as exc:
+        # No sort_keys: non-string keys serialize the way merge() writes
+        # them (converted to strings), so they stay accepted.
+        dumped = json.dumps(row, ensure_ascii=False)
+    except (TypeError, ValueError, RecursionError) as exc:
         raise ValueError(
             f"{source}: metadata row for tag {tag!r} is not JSON-serializable ({exc})"
         ) from exc
-    if tag in rows and json.dumps(rows[tag], sort_keys=True, ensure_ascii=False) != dumped:
-        raise ValueError(f"duplicate tag {tag!r} with differing rows ({source})")
+    if tag in rows:
+
+        def _canonical(text: str) -> str:
+            return json.dumps(json.loads(text), sort_keys=True, ensure_ascii=False)
+
+        try:
+            stored_dumped = json.dumps(rows[tag], ensure_ascii=False)
+        except (TypeError, ValueError, RecursionError) as exc:
+            raise ValueError(
+                f"{source}: stored row for tag {tag!r} is not JSON-serializable ({exc})"
+            ) from exc
+        if _canonical(stored_dumped) != _canonical(dumped):
+            raise ValueError(f"duplicate tag {tag!r} with differing rows ({source})")
     rows[tag] = row
 
 
@@ -211,6 +224,20 @@ def self_test() -> int:
             assert "JSON-serializable" in str(exc), exc
         else:
             raise AssertionError("unserializable row was accepted")
+        # Non-string keys serialize like merge() writes them: accepted, and
+        # the string-keyed twin canonicalizes to the same row.
+        keyed: dict[str, dict] = {}
+        _add(keyed, {"tag": "T", 1: "a"}, root / "junk.json")
+        _add(keyed, {"tag": "T", "1": "a"}, root / "junk.json")
+        assert list(keyed) == ["T"], keyed
+        # A stored row mutated into unserializable shape fails by name.
+        keyed["T"]["v"] = {1, 2}
+        try:
+            _add(keyed, {"tag": "T", "1": "a"}, root / "junk.json")
+        except ValueError as exc:
+            assert "stored row" in str(exc), exc
+        else:
+            raise AssertionError("mutated stored row was accepted")
     print("self-test ok")
     return 0
 
