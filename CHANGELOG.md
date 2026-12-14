@@ -101,6 +101,11 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   later field; `_safe_repr` plain-normalizes its result so a hostile
   `__format__` on a repr-returning subclass cannot defeat the error
   being built.
+- Seventeenth sweep: plain-str normalization goes through a guarded
+  `_plain_str` helper, so `__class__`-spoofed objects (which pass
+  `isinstance(str)` but are not str storage, and made `str.__str__`
+  raise `TypeError`) fail with the named validation errors for the id,
+  stratum, pair words, and label alike instead of leaking.
 - Thirteenth sweep: the renamed running-side venv claim now only
   discriminates when the candidate grandparent is meaningful (lexical
   Scripts/bin or itself marked), so a Scripts-level alias of the same
