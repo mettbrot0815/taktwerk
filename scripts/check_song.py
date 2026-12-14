@@ -1423,9 +1423,7 @@ def self_test() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         tight_path = Path(tmp) / "tight.txt"
         tight_path.write_text(tight, encoding="utf-8")
-        assert not any(
-            "continues on line" in e for e in check(tight_path)[0]
-        ), check(tight_path)[0]
+        assert not any("continues on line" in e for e in check(tight_path)[0]), check(tight_path)[0]
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp) / "fields.txt"
         duplicate = good.replace("STYLE:", "TITLE: Doppelganger\nSTYLE:", 1)
