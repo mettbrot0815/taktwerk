@@ -90,10 +90,11 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 - Known accepted residuals: interpreter identity is directional for
   install-root/Scripts-junction layouts (documented in code, pinned by
   self-tests).
-- Infra note: the macOS CI runner was cancelled mid-flight several times
-  with zero steps executed (15m1s pattern); `gh run rerun --failed` passes
-  in seconds. Verify `conclusion: cancelled` + empty steps via the API
-  before treating a macOS fail as code.
+- Infra note: macOS support was dropped 2026-12-14 (owner decision) after
+  the macOS CI runner repeatedly cancelled mid-flight with zero steps
+  executed (15m1s pattern); it is out of the CI matrix and the tested-
+  platform claim. The core remains portable Python and may work on macOS,
+  but it is unsupported and untested there.
 
 ## Hard rules
 
