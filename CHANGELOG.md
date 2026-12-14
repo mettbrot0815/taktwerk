@@ -39,6 +39,13 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   non-blank lyric lines; the hook warning only lets majority-inside chorus
   lines suppress it and stays off in verse-only mode; CSV neutralisation
   covers the full Unicode space/format prefix family.
+- Fifth sweep: `merge_meta.py` normalizes a padded tag in the stored row
+  itself, not just the dict key; both rhyme scorers reject interleaved
+  invisible-only pair words; `take_check.py` interpreter identity also
+  matches separator-less names resolved through PATH; `run_pilot.py`
+  rejects invisible-only metadata fields and normalizes invisible-padded
+  ones; an anchor row carrying an invalid truth label in the rhyme tool
+  scorer now errors instead of silently leaving the denominator.
 
 ## 5.23.1 - 2026-12-14
 

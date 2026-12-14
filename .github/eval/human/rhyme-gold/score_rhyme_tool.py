@@ -34,6 +34,17 @@ import rhyme_lab  # noqa: E402
 LABELS = ("perfect", "near", "assonance", "stem", "suffix", "not")
 
 
+def _has_visible(text: str) -> bool:
+    """True when anything survives stripping whitespace + invisible chars
+    (interleaved sequences like ZWSP-space-ZWSP count as empty)."""
+    cleaned = text
+    while True:
+        new = cleaned.strip().strip("\ufeff\u200b\u200c\u200d\u200e\u200f\u2060")
+        if new == cleaned:
+            return bool(new)
+        cleaned = new
+
+
 def read_csv(path: Path, required: tuple[str, ...] = ()) -> list[dict]:
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -132,13 +143,12 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
         pair_a = row["pair_a"].strip()
         pair_b = row["pair_b"].strip()
-        invisible = "\ufeff\u200b\u200c\u200d\u2060"
-        if not pair_a.strip(invisible) or not pair_b.strip(invisible):
+        if not _has_visible(pair_a) or not _has_visible(pair_b):
             raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b strings")
         want = truth.get(pair_id) or stratum
         if want not in LABELS:
-            if stratum == "anchor":
-                continue
+            # Anchor rows without a truth label already continued above;
+            # reaching here means truth itself carries an invalid label.
             raise ValueError(f"pair {pair_id!r}: unknown expected category {want!r}")
         got = predict(pair_a, pair_b, backend)
         predictions.append((want, got))
@@ -298,6 +308,25 @@ def self_test() -> int:
             assert "pair_a" in str(exc), exc
         else:
             raise AssertionError("a zero-width pair_a was scored")
+        try:
+            score(
+                [{"id": "p9", "pair_a": "\u200b \u200b", "pair_b": "Maus", "stratum": "perfect"}],
+                {},
+            )
+        except ValueError as exc:
+            assert "pair_a" in str(exc), exc
+        else:
+            raise AssertionError("an interleaved-invisible pair_a was scored")
+        # An anchor row WITH an invalid truth label must error, not vanish.
+        try:
+            score(
+                [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "anchor"}],
+                {"p9": "banana"},
+            )
+        except ValueError as exc:
+            assert "unknown expected" in str(exc), exc
+        else:
+            raise AssertionError("invalid anchor truth label was silently dropped")
     print("self-test ok")
     return 0
 
