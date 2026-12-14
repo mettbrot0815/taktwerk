@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the W01/W02 matched pilot: Taktwerk arm (A) vs neutral arm (B).
+"""Run the W01-W05 matched pilot: Taktwerk arm (A) vs neutral arm (B).
 
 Standard library only. This is maintainer tooling, not part of the skill: it is
 not packaged and the core scripts never import it.
@@ -53,6 +53,21 @@ CASES = {
         "Arbeitszeit. Die Sätze müssen auch ohne Beat natürliches Deutsch sein. "
         "Markiere die Reimstellen, die lexikalische Betonung und die tatsächlich "
         "übereinstimmenden Lautfolgen."
+    ),
+    "W03": (
+        "Schreib acht Battle-Rap-Bars gegen jemanden, der ständig fremde Punchlines "
+        "zitiert und sich dafür feiern lässt. Keine Gewaltandrohung, keine leeren "
+        "Beleidigungen. Der letzte Zweizeiler soll den Angle zuspitzen."
+    ),
+    "W04": (
+        "Schreib einen kurzen, melodisch rappbaren Deutschrap-Hook mit vier Zeilen. "
+        "Eine wiederholte Zeile ist ausdrücklich erwünscht. Thema: einen Anruf nicht "
+        "annehmen, obwohl man auf ihn wartet. Keine Reimpflicht."
+    ),
+    "W05": (
+        "Schreib acht Bars als beobachtendes Porträt einer Person nach der "
+        "Spätschicht. Keine Kriminalität, keine Markennamen, kein künstlicher "
+        "Dialekt. Die Person soll durch Handlung und Wortwahl erkennbar werden."
     ),
 }
 
@@ -214,7 +229,7 @@ def main() -> int:
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else []
     meta = [m for m in meta if not only or m["tag"] not in only]
 
-    for case in ("W01", "W02"):
+    for case in CASES:
         for arm in ("A", "B"):
             for n in RUNS:
                 tag = f"{case}-{arm}{n}"

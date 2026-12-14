@@ -1,4 +1,4 @@
-# Judge brief for the W01/W02 pilot
+# Judge brief for the W01-W05 pilot
 
 Diagnostic, not human evidence. This brief is given to a fresh agent session
 together with **one** blind pack. It has to be a fresh session: an agent that has
