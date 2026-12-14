@@ -508,9 +508,15 @@ what the tool reports, and it says so.
       nothing run. Three sessions, ~2 h total: ranking (4-6 people), rhyme
       labels (2 + adjudicator), blind A/B (3). Needs tester codes, consent and
       payment agreed, then results scored into `RESULTS.md`.
-- [ ] **B7 Ranking data consistency.** T01 has `nicht-rangehen` ranked #1 while
-      rated 1/1/1/1, with `rho=+0.62`. Resolve the inconsistency or mark the run
-      unusable before citing it as evidence.
+- [x] **B7 Ranking data consistency - resolved 2026-12-14 by marking the run
+      unusable.** The scored summary (`out/ranking-live/summary.md`, pack
+      `examples-2026-12-13`, single tester `t01`) ranks `nicht-rangehen` #1
+      while rating it 1/1/1/1 (mean 1.0, the lowest), with `rho=+0.62`; the
+      scorer's own data checks flag both facts. Whether the order or the
+      ratings were entered inverted cannot be settled from the file, and
+      reversing either half retroactively would fabricate data. The run is
+      therefore not evidence for any ranking claim and is not cited as one;
+      a usable ranking needs a fresh session (B6).
 - [ ] **B8 Persona labels and voice assignment.** `Zwei Mieter - Noir` take 2
       renders as a two-voice duet while the lyric uses `[Verse 1: Animus, hard]`
       style headers. One case, cause unverified: the Style prompt may have asked
@@ -538,9 +544,11 @@ what the tool reports, and it says so.
       intact) was chosen. `dist/` still holds one current zip plus 21 archived
       zips; the release asset is the public copy. The `npx skills add`
       re-install from `RELEASE.md` §8 was not run.
-- [ ] **D2 `RELEASE-READINESS.md` is stuck at 5.11.9** and its header says later
-      versions must re-collect evidence. Either run the gate on the current line
-      or mark the file historical and point to `RELEASE.md`.
+- [x] **D2 `RELEASE-READINESS.md` is stuck at 5.11.9** and its header says later
+      versions must re-collect evidence. Resolved 2026-12-14: the file is
+      bannered historical/superseded and points to `RELEASE.md` +
+      `QUALITY-TODO.md` for later candidates (banner refreshed for the
+      5.23.1 line); its 5.11.9 body stays as the period record.
 - [x] **D3 `HANDOVER.md` was stale.** Refreshed 2026-12-14 for 5.23.0: release
       line, git state, `RESEARCH-TODO.md` pointer, the measured Noir pair in the
       open evidence and in the Suno section, and the resolved `tiny` default in
@@ -551,8 +559,13 @@ what the tool reports, and it says so.
       the update GET in the privacy section. The fixtures stay in the repository.
       A rebuild from `5b10b8f` is byte-identical; zip SHA-256
       `CFD298C255B8A1DAB61CF5AB1C2BFA5961EC7F2F68FA30E39DD766B273EB8AC9`.
-- [ ] **D4 Beta status decision.** Maintenance release, broader public beta
-      announcement, or stay beta. Evidence decides; no label change on vibes.
+- [~] **D4 Beta status decision.** Decided 2026-12-14 for the maintenance
+      path: `RELEASE.md` option 2 (verified beta maintenance release, beta
+      label intact) was taken for both 5.23.0 and 5.23.1, each on a green CI
+      run with a clean-install-tested zip. Still open: any broader public
+      beta announcement or stable label - blocked on B1 (native review),
+      B6/round-2 evidence and a listened render (RELEASE.md section 6);
+      no label change on vibes.
 
 ## Blocked on you
 
