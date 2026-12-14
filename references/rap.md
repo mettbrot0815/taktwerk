@@ -350,6 +350,14 @@ rhythmic consonants and short phrases; Schlager hooks favour sustained open
 vowels. The hook's job is memorability, not title repetition, so do not force the
 title into every chorus. *(Convention)*
 
+Test hook candidates the way `craft.md` Gate 3 describes (say it, hum it,
+recall it after one hearing) and repeat the chosen fragment without delay at
+least once — immediate repetition is what sticks. For a *sung* rap/trap hook,
+keep lines shorter and simpler than the verse and land keywords on long notes;
+for a *spoken* hook, density can match the verses. If a render garbles the
+hook's middle words, the usual cause is syllable/cluster overload in that
+section, not the style prompt.
+
 A four-line narrative quatrain can work as a hook when it has a repeatable
 phrase, a strong point of view or an image that stays. If it only retells the
 plot, it may feel like a summary; if the last line merely settles a transaction,
