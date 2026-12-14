@@ -121,17 +121,20 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         if pair_id in seen:
             raise ValueError(f"duplicate pair id {pair_id!r}")
         seen.add(pair_id)
-        if not isinstance(row.get("pair_a"), str) or not isinstance(row.get("pair_b"), str):
-            raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
-        pair_a = row["pair_a"].strip()
-        pair_b = row["pair_b"].strip()
-        if not pair_a or not pair_b:
-            raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b strings")
         stratum = (
             (row.get("stratum") or "").strip().lower()
             if isinstance(row.get("stratum"), str)
             else ""
         )
+        if stratum == "anchor" and pair_id not in truth:
+            continue  # template row: never scored, junk words and all
+        if not isinstance(row.get("pair_a"), str) or not isinstance(row.get("pair_b"), str):
+            raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
+        pair_a = row["pair_a"].strip()
+        pair_b = row["pair_b"].strip()
+        invisible = "\ufeff\u200b\u200c\u200d\u2060"
+        if not pair_a.strip(invisible) or not pair_b.strip(invisible):
+            raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b strings")
         want = truth.get(pair_id) or stratum
         if want not in LABELS:
             if stratum == "anchor":
@@ -286,6 +289,15 @@ def self_test() -> int:
             assert "pair_a" in str(exc), exc
         else:
             raise AssertionError("a blank pair_a was scored")
+        # Blank anchor/template rows are skipped before word validation.
+        anchored = score([{"id": "p9", "pair_a": " ", "pair_b": "", "stratum": "anchor"}], {})
+        assert anchored["total"] == 0, anchored
+        try:
+            score([{"id": "p9", "pair_a": "\u200b", "pair_b": "Maus", "stratum": "perfect"}], {})
+        except ValueError as exc:
+            assert "pair_a" in str(exc), exc
+        else:
+            raise AssertionError("a zero-width pair_a was scored")
     print("self-test ok")
     return 0
 

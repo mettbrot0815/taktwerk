@@ -506,7 +506,7 @@ def body_lines(secs: list[tuple[str, list[str]]]) -> list[str]:
         line.strip()
         for _, lines in secs
         for line in lines
-        if line.strip() and not line.startswith(("(", "["))
+        if line.strip() and not line.strip().startswith(("(", "["))
     ]
 
 
@@ -771,7 +771,7 @@ def check(
     hook, hook_count, hook_norm = hook_of(secs)
     if hook_norm and hook_count == 1 and not verse_only:
         warnings.append("no line repeats; the hook may be buried")
-    elif hook_norm and chorus_sections:
+    elif hook_norm and chorus_sections and not verse_only:
         chorus_counts = Counter(
             norm_line(line)
             for _, lines in chorus_sections
@@ -781,11 +781,19 @@ def check(
         global_counts = Counter(norm_line(line) for line in body_lines(secs))
         inside = chorus_counts.get(hook_norm, 0)
         outside = hook_count - inside
+        # Only lines repeated mostly inside the chorus can suppress the
+        # warning: a chorus line whose own repeats mostly sit outside
+        # inflates its global count without being a chorus hook.
         best_other_global = max(
-            (global_counts[n] for n in chorus_counts if n != hook_norm), default=0
+            (
+                global_counts[n]
+                for n in chorus_counts
+                if n != hook_norm and chorus_counts[n] * 2 > global_counts[n]
+            ),
+            default=0,
         )
         # Warn when the hook's repeats mostly sit outside the chorus and no
-        # other chorus line repeats as often (globally): ties and
+        # majority-inside chorus line repeats as often (globally): ties and
         # chorus-majority hooks stay silent.
         if outside > inside and hook_count > best_other_global:
             warnings.append(f"most repeated line sits outside the chorus: {hook!r}")
@@ -1277,6 +1285,18 @@ def self_test() -> int:
             1,
         )
         assert any("outside the chorus" in w for w in warns_for(mostly_outside))
+        assert not any(
+            "outside the chorus" in w for w in warns_for(mostly_outside, verse_only=True)
+        )
+        # A chorus line whose own repeats sit half outside its chorus does
+        # not suppress the warning (its global count is inflated).
+        inflated = (
+            good.split("[Verse 1]")[0] + "[Verse 1]\nVerse refrain line\nVerse refrain line\n"
+            "Verse refrain line\nVerse refrain line\n\n"
+            + "[Chorus]\nShared chorus line\nShared chorus line\n\n"
+            + "[Verse 2]\nShared chorus line\nShared chorus line\n\n[End]\n"
+        )
+        assert any("outside the chorus" in w for w in warns_for(inflated))
         german = (
             "TITLE: Test\n"
             "STYLE: German vocals, indie rock at 120 BPM, clean guitars, dry drums, "

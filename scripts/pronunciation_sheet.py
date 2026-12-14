@@ -151,8 +151,11 @@ def self_test() -> int:
     # Unknown options are usage errors (2), not unreadable files (1).
     assert main(["--bogus"]) == 2
     assert main([]) == 2
-    # "--" ends option parsing; a dash-leading path after it is a file (1).
+    # "--" ends option parsing; a dash-leading path after it is a file (1),
+    # even when the filename spells a flag.
     assert main(["--", "-no-such-song.txt"]) == 1
+    assert main(["--", "--self-test"]) == 1
+    assert main(["--", "--help"]) == 1
     print("self-test ok")
     return 0
 
@@ -160,17 +163,18 @@ def self_test() -> int:
 def main(argv: list[str]) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    if any(arg in ("--help", "-h") for arg in argv):
-        print(__doc__.strip())
-        return 0
-    if "--self-test" in argv:
-        return self_test()
-    # "--" ends option parsing: dash-leading filenames after it are paths.
+    # "--" ends option parsing: dash-leading filenames after it are paths,
+    # and flag checks below apply to the options segment only.
     if "--" in argv:
         split = list(argv).index("--")
         options, rest = list(argv[:split]), list(argv[split + 1 :])
     else:
         options, rest = list(argv), []
+    if any(arg in ("--help", "-h") for arg in options):
+        print(__doc__.strip())
+        return 0
+    if "--self-test" in options:
+        return self_test()
     as_json = "--json" in options
     unknown = [arg for arg in options if arg.startswith("-") and arg != "--json"]
     if unknown:

@@ -274,6 +274,8 @@ def load_meta(path: Path) -> list[dict]:
             or type(row["run"]) is not int
         ):
             raise ValueError(f"{path}: malformed metadata row: {row!r}")
+        for field in ("tag", "case", "arm"):
+            row[field] = row[field].strip()  # normalise padded values
     return data
 
 
@@ -334,6 +336,10 @@ def self_test() -> int:
                 assert "malformed" in str(exc), exc
             else:
                 raise AssertionError(f"wrong-typed metadata row was accepted: {payload}")
+        meta_path.write_text(
+            '[{"tag": " W01-A1 ", "case": "W01", "arm": "A", "run": 1}]', encoding="utf-8"
+        )
+        assert load_meta(meta_path)[0]["tag"] == "W01-A1"
     print("self-test ok")
     return 0
 

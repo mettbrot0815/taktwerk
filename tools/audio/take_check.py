@@ -285,14 +285,29 @@ def _venv_pythons(venv: Path) -> list[Path]:
     return [venv / "Scripts" / "python.exe", venv / "bin" / "python"]
 
 
-def _has_demucs(python: Path) -> bool:
-    """Filesystem probe only; importing demucs would pull in torch.
+def _same_interpreter(python: Path) -> bool:
+    """True when `python` is the interpreter running this process.
 
-    Identity with the running interpreter is plain path equality, never
-    resolve() equality: on POSIX every venv's bin/python resolves to the
-    same base interpreter, which would conflate distinct venvs.
+    Plain equality, or: same resolved file *and* same venv directory
+    (computed from the unresolved parent chain). Resolved-file equality
+    alone would conflate distinct POSIX venvs, whose bin/python all
+    symlink to the base interpreter; venv-dir equality keeps them apart
+    while catching `..`/alias spellings of the running interpreter.
     """
-    if python == Path(sys.executable):
+    running = Path(sys.executable)
+    if python == running:
+        return True
+    try:
+        if python.resolve() != running.resolve():
+            return False
+        return python.parent.parent.resolve() == running.parent.parent.resolve()
+    except OSError:
+        return False
+
+
+def _has_demucs(python: Path) -> bool:
+    """Filesystem probe only; importing demucs would pull in torch."""
+    if _same_interpreter(python):
         import importlib.util
 
         try:
@@ -321,6 +336,8 @@ def _demucs_python() -> Path:
     candidates.append(Path(sys.executable))
     existing = [c for c in dict.fromkeys(candidates) if c.is_file()]
     if not existing:
+        if not sys.executable:
+            raise RuntimeError("no Python interpreter available to run Demucs")
         return Path(sys.executable)
     for candidate in existing:
         if _has_demucs(candidate):
@@ -568,6 +585,15 @@ def self_test(lite: bool = False) -> int:
         assert _has_demucs(fake_python) is False
         (fake_venv / "Lib" / "site-packages" / "demucs").mkdir(parents=True)
         assert _has_demucs(fake_python) is True
+        # An aliased spelling of the running interpreter is still the same
+        # interpreter; a different venv path is not.
+        original_exe = sys.executable
+        try:
+            sys.executable = str(fake_venv / "Scripts" / ".." / "Scripts" / "python.exe")
+            assert _same_interpreter(fake_python)
+            assert not _same_interpreter(Path(fake_tmp) / "other" / "Scripts" / "python.exe")
+        finally:
+            sys.executable = original_exe
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0
