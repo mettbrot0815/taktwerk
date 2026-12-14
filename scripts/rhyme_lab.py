@@ -314,6 +314,11 @@ def groups(findings: list[dict]) -> list[tuple[str, list[dict]]]:
     )
 
 
+def _pair_total(items: list[dict]) -> int:
+    words = {item["word"].lower() for item in items}
+    return len(words) * (len(words) - 1) // 2
+
+
 def relations(items: list[dict], limit: int = 20) -> list[dict]:
     """Pairwise compare() verdicts between distinct words, capped for output."""
     first_by_word: dict[str, dict] = {}
@@ -364,6 +369,8 @@ def report(text: str, label: str, internal: bool, use_backend, as_json: bool) ->
                                 for item in items
                             ],
                             "relations": relations(items),
+                            "relations_total": _pair_total(items),
+                            "relations_truncated": len(relations(items)) < _pair_total(items),
                         }
                         for key, items in rhyme_groups
                     ],
@@ -390,6 +397,9 @@ def report(text: str, label: str, internal: bool, use_backend, as_json: bool) ->
             print("    different codas: compare as near-rhyme candidates")
         for relation in relations(items):
             print(f"    pair {relation['a']}/{relation['b']}: {relation['relation']}")
+        total_pairs = _pair_total(items)
+        if total_pairs > 20:
+            print(f"    relations truncated: showing first 20 of {total_pairs} pairs")
         words = list(dict.fromkeys(item["word"] for item in items))
         for index, first in enumerate(words):
             for second in words[index + 1 :]:
@@ -576,18 +586,25 @@ def main(argv: list[str]) -> int:
             path = Path(raw)
             if path.is_dir():
                 files = []
-                for dirpath, dirnames, filenames in os.walk(path, followlinks=False):
-                    dirnames[:] = [d for d in dirnames if not (Path(dirpath) / d).is_symlink()]
-                    files.extend(
-                        Path(dirpath) / name
-                        for name in filenames
-                        if Path(name).suffix.lower() in (".txt", ".md")
-                        and not (Path(dirpath) / name).is_symlink()
-                    )
+                too_large = False
+                for dirpath, _dirnames, filenames in os.walk(path, followlinks=False):
+                    for name in filenames:
+                        candidate = Path(dirpath) / name
+                        if (
+                            candidate.suffix.lower() in (".txt", ".md")
+                            and not candidate.is_symlink()
+                        ):
+                            files.append(candidate)
+                            if len(files) > 10000:
+                                too_large = True
+                                break
+                    if too_large:
+                        break
+                if too_large:
+                    print(f"{path}: index too large (>10000 files); skipped", file=sys.stderr)
+                    exit_code = 1
+                    continue
                 files.sort()
-                if len(files) > 10000:
-                    print(f"{path}: index too large ({len(files)} files > 10000)", file=sys.stderr)
-                    return 1
             else:
                 files = [path]
             for file in files:
