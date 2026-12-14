@@ -343,8 +343,9 @@ def _grandparent_dir(path: Path) -> str:
 def _same_interpreter(python: Path) -> bool:
     """True when `python` is the interpreter running this process.
 
-    Plain equality, or: same canonical file *and* same parent and
-    grandparent (venv root) directories. Canonicalising both sides first
+    Plain equality, or: same canonical file *and* same parent directory
+    (plus same grandparent/venv-root for Scripts/bin layouts).
+    Canonicalising both sides first
     would make the directory comparisons vacuous (equal files trivially
     share parents); comparing only the parent would conflate distinct
     venvs sharing one resolved Scripts dir. A bare running name
@@ -359,9 +360,18 @@ def _same_interpreter(python: Path) -> bool:
         return False
     if _canonical_exe(python) != _canonical_exe(running):
         return False
-    return _parent_dir(python) == _parent_dir(running) and _grandparent_dir(
-        python
-    ) == _grandparent_dir(running)
+    if _parent_dir(python) != _parent_dir(running):
+        return False
+
+    # Grandparent (venv root) discrimination only applies to the standard
+    # Scripts/bin layout; for an exe directly in an install root the
+    # grandparent is the root's parent and compares meaninglessly.
+    def _in_scripts_bin(path: Path) -> bool:
+        return _lexical_abs(path).parent.name.casefold() in ("scripts", "bin")
+
+    if _in_scripts_bin(python) and _in_scripts_bin(running):
+        return _grandparent_dir(python) == _grandparent_dir(running)
+    return True
 
 
 def _has_demucs(python: Path) -> bool:
@@ -669,23 +679,39 @@ def self_test(lite: bool = False) -> int:
         fake_python.parent.mkdir(parents=True, exist_ok=True)
         fake_python.write_bytes(b"")
         alias = Path(fake_tmp) / "alias-venv"
-        try:
-            if sys.platform == "win32":
-                linked = subprocess.run(
-                    ["cmd", "/c", "mklink", "/J", str(alias), str(fake_venv)],
-                    capture_output=True,
-                )
-                junction_ok = linked.returncode == 0 and alias.is_dir()
-            else:
-                os.symlink(fake_venv, alias, target_is_directory=True)
-                junction_ok = alias.is_dir()
-        except OSError:
-            junction_ok = False
-        if junction_ok:
+
+        def _link(src: Path, dst: Path) -> bool:
+            try:
+                if sys.platform == "win32":
+                    linked = subprocess.run(
+                        ["cmd", "/c", "mklink", "/J", str(dst), str(src)],
+                        capture_output=True,
+                    )
+                    return linked.returncode == 0 and dst.is_dir()
+                os.symlink(src, dst, target_is_directory=True)
+                return dst.is_dir()
+            except OSError:
+                return False
+
+        if _link(fake_venv, alias):
             original_exe = sys.executable
             try:
                 sys.executable = str(fake_python)
                 assert _same_interpreter(alias / "Scripts" / "python.exe")
+            finally:
+                sys.executable = original_exe
+        # An exe directly in an install root (no Scripts/bin parent) also
+        # matches its directory-aliased spelling, by parent comparison.
+        install_root = Path(fake_tmp) / "install"
+        install_root.mkdir(parents=True, exist_ok=True)
+        root_exe = install_root / "python.exe"
+        root_exe.write_bytes(b"")
+        root_alias = Path(fake_tmp) / "alias-install"
+        if _link(install_root, root_alias):
+            original_exe = sys.executable
+            try:
+                sys.executable = str(root_exe)
+                assert _same_interpreter(root_alias / "python.exe")
             finally:
                 sys.executable = original_exe
     if lite:
