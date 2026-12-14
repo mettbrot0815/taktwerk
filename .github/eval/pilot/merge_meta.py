@@ -36,8 +36,10 @@ def read_rows(path: Path) -> list[dict]:
 
 def _add(rows: dict[str, dict], row: dict, source: Path) -> None:
     tag = row.get("tag")
-    if not tag:
+    if tag is None or (isinstance(tag, str) and not tag):
         return
+    if not isinstance(tag, str):
+        raise ValueError(f"{source}: metadata tag must be a string, got {tag!r}")
     if tag in rows and json.dumps(rows[tag], sort_keys=True, ensure_ascii=False) != json.dumps(
         row, sort_keys=True, ensure_ascii=False
     ):
@@ -56,7 +58,11 @@ def merge(root: Path, existing: Path | None, out: Path) -> list[dict]:
             _add(rows, row, meta_path)
     merged = sorted(
         rows.values(),
-        key=lambda r: (r.get("case", ""), r.get("arm", ""), r.get("run", 0)),
+        key=lambda r: (
+            str(r.get("case") or ""),
+            str(r.get("arm") or ""),
+            r.get("run") if type(r.get("run")) is int else 0,
+        ),
     )
     if not merged and out.is_file():
         try:
@@ -124,6 +130,17 @@ def self_test() -> int:
             assert "must be an object" in str(exc), exc
         else:
             raise AssertionError("string metadata was accepted")
+        # An unhashable/non-string tag is a named error, not a TypeError.
+        (par / "W02-B1" / "run-meta.json").write_text(
+            json.dumps([{"tag": ["W02-B1"], "case": "W02", "arm": "B", "run": 1}]),
+            encoding="utf-8",
+        )
+        try:
+            merge(par, None, root / "badtag.json")
+        except ValueError as exc:
+            assert "must be a string" in str(exc), exc
+        else:
+            raise AssertionError("non-string metadata tag was accepted")
     print("self-test ok")
     return 0
 
