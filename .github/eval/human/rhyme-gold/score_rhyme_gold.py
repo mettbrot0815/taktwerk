@@ -77,14 +77,19 @@ def load_labels(path: Path) -> dict[str, dict]:
 def load_pairs(path: Path) -> list[dict]:
     rows = read_csv(path, required=("id", "pair_a", "pair_b"))
     seen: set[str] = set()
+    out: list[dict] = []
     for row in rows:
         pair_id = _text(row, "id")
-        if not pair_id or not _text(row, "pair_a") or not _text(row, "pair_b"):
+        pair_a, pair_b = _text(row, "pair_a"), _text(row, "pair_b")
+        if not pair_id or not pair_a or not pair_b:
             raise ValueError(f"{path}: every pair needs id, pair_a and pair_b: {row!r}")
         if pair_id in seen:
             raise ValueError(f"{path}: duplicate pair id {pair_id!r}")
         seen.add(pair_id)
-    return rows
+        # Normalise whitespace at the loader boundary so a stray space in
+        # the CSV can never split an id from its labels.
+        out.append({**row, "id": pair_id, "pair_a": pair_a, "pair_b": pair_b})
+    return out
 
 
 def kappa(pairs: list[tuple[str, str]]) -> float | None:
@@ -104,15 +109,18 @@ def score(
     pairs_rows: list[dict], a: dict[str, dict], b: dict[str, dict], adjudication: dict
 ) -> dict:
     seen: set[str] = set()
+    normalized: list[tuple[str, str, str]] = []
     for pair in pairs_rows:
-        pair_id = pair["id"]
+        pair_id = _text(pair, "id") if isinstance(pair, dict) else ""
+        if not pair_id:
+            raise ValueError(f"pair row without an id: {pair!r}")
         if pair_id in seen:
             raise ValueError(f"duplicate pair id {pair_id!r}")
         seen.add(pair_id)
+        normalized.append((pair_id, _text(pair, "pair_a"), _text(pair, "pair_b")))
     rows = []
     missing = []
-    for pair in pairs_rows:
-        pair_id = pair["id"]
+    for pair_id, pair_a, pair_b in normalized:
         left = a.get(pair_id)
         right = b.get(pair_id)
         if not left or not right:
@@ -122,8 +130,8 @@ def score(
         rows.append(
             {
                 "id": pair_id,
-                "pair_a": pair["pair_a"],
-                "pair_b": pair["pair_b"],
+                "pair_a": pair_a,
+                "pair_b": pair_b,
                 "label_a": left["label"],
                 "label_b": right["label"],
                 "agree": left["label"] == right["label"],
@@ -150,7 +158,7 @@ def score(
 
 def _csv_safe(value: object) -> object:
     if isinstance(value, str):
-        stripped = value.lstrip(" \t\r\n")
+        stripped = value.lstrip(" \t\r\n\x0b\x0c\ufeff")
         if stripped[:1] in ("=", "+", "-", "@"):
             return "'" + value
     return value
@@ -339,6 +347,15 @@ def self_test() -> int:
         csv_path = root / "out.csv"
         write_csv(csv_path, [{"id": "=cmd"}], ["id"])
         assert csv_path.read_text(encoding="utf-8").splitlines()[1].startswith("'=cmd")
+        assert _csv_safe("\x0b=cmd") == "'\x0b=cmd"
+        assert _csv_safe("\ufeff=cmd") == "'\ufeff=cmd"
+        # Whitespace around an id must not split the pair from its labels.
+        spaced = root / "spaced.csv"
+        spaced.write_text("id,pair_a,pair_b\np1 , x ,y\n", encoding="utf-8")
+        loaded = load_pairs(spaced)
+        assert loaded == [{**loaded[0], "id": "p1", "pair_a": "x", "pair_b": "y"}], loaded
+        spaced_data = score([{"id": " p1", "pair_a": "x", "pair_b": "y"}], a, b, {})
+        assert spaced_data["n"] == 1 and spaced_data["missing"] == [], spaced_data
     print("self-test ok")
     return 0
 

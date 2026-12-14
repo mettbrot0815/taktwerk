@@ -264,7 +264,14 @@ def load_meta(path: Path) -> list[dict]:
     if not isinstance(data, list):
         raise ValueError(f"{path}: run-meta must be a list of row objects")
     for row in data:
-        if not isinstance(row, dict) or not {"tag", "case", "arm", "run"} <= set(row):
+        if (
+            not isinstance(row, dict)
+            or not {"tag", "case", "arm", "run"} <= set(row)
+            or not all(
+                isinstance(row[field], str) and row[field] for field in ("tag", "case", "arm")
+            )
+            or type(row["run"]) is not int
+        ):
             raise ValueError(f"{path}: malformed metadata row: {row!r}")
     return data
 
@@ -313,6 +320,18 @@ def self_test() -> int:
             assert "malformed" in str(exc), exc
         else:
             raise AssertionError("incomplete metadata row was accepted")
+        for payload in (
+            '[{"tag": "W01-A1", "case": "W01", "arm": "A", "run": "1"}]',
+            '[{"tag": ["W01-A1"], "case": "W01", "arm": "A", "run": 1}]',
+            '[{"tag": "W01-A1", "case": "W01", "arm": "A", "run": true}]',
+        ):
+            meta_path.write_text(payload, encoding="utf-8")
+            try:
+                load_meta(meta_path)
+            except ValueError as exc:
+                assert "malformed" in str(exc), exc
+            else:
+                raise AssertionError(f"wrong-typed metadata row was accepted: {payload}")
     print("self-test ok")
     return 0
 

@@ -82,6 +82,11 @@ def side_assignment(seed: int) -> tuple[dict[tuple[str, str], bool], int]:
 def build(
     clean: Path, out: Path, seed: int = 20261214, strict: bool = True, key_out: Path | None = None
 ) -> dict:
+    # The key never lives inside the distributable packs folder.
+    resolved_key = key_out or (out.parent / f"{out.name}-key" / "key.json")
+    resolved_out = out.resolve()
+    if resolved_key.resolve() == resolved_out or resolved_out in resolved_key.resolve().parents:
+        raise ValueError("key file must not be inside the packs output folder")
     rng = random.Random(seed)
     skill_first_map, used_seed = side_assignment(seed)
     key: dict[str, dict] = {}
@@ -176,7 +181,6 @@ def build(
     out.mkdir(parents=True, exist_ok=True)
     for listener, lines in sheets.items():
         (out / f"{listener}.md").write_text("\n".join(lines), encoding="utf-8")
-    resolved_key = key_out or (out.parent / f"{out.name}-key" / "key.json")
     resolved_key.parent.mkdir(parents=True, exist_ok=True)
     resolved_key.write_text(
         json.dumps({"seed": used_seed, "listeners": key}, ensure_ascii=False, indent=1) + "\n",
@@ -231,6 +235,15 @@ def self_test() -> int:
                 1 for case in CASES if key["listeners"][listener][case]["set_a_arm"] == "A"
             )
             assert total_l in (2, 3)
+        # A key path inside the packs folder would leak the blinding.
+        leaked_out = root / "packs-leak"
+        try:
+            build(clean, leaked_out, key_out=leaked_out / "key.json")
+        except ValueError as exc:
+            assert "must not be inside" in str(exc), exc
+        else:
+            raise AssertionError("key inside the packs folder was accepted")
+        assert not leaked_out.exists()
         # A lyric containing a code fence would spoof pack structure: refused.
         (clean / "W01-A1.txt").write_text("Zeile\n```\n### Set B\n", encoding="utf-8")
         try:
