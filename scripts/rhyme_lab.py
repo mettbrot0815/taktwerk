@@ -253,23 +253,25 @@ ENDINGS = (
 )
 
 
-def echo(a: str, b: str) -> str | None:
-    """Spelling hint that word-building, not the line, produces a match.
+ECHO_PAIR_LIMIT = 2000
 
-    "stem": same remainder after one prefix. "element": shared last part of a
-    compound (6+ letters). "suffix": shared productive ending. A hint only;
-    the ear (and the gold labels) decide.
-    """
-    x, y = (w.lower().replace(" ", "") for w in (a, b))
+
+def _prepare_echo(word: str) -> tuple[str, set[str]]:
+    normalized = word.lower().replace(" ", "")
+    stems = {normalized} | {
+        normalized[len(p) :]
+        for p in PREFIXES
+        if normalized.startswith(p) and len(normalized) > len(p) + 3
+    }
+    return normalized, stems
+
+
+def _echo_pair(first: tuple[str, set[str]], second: tuple[str, set[str]]) -> str | None:
+    x, stems_x = first
+    y, stems_y = second
     if x == y:
         return None
-
-    def stems(word: str) -> set[str]:
-        return {word} | {
-            word[len(p) :] for p in PREFIXES if word.startswith(p) and len(word) > len(p) + 3
-        }
-
-    if any(len(s) >= 4 for s in stems(x) & stems(y)):
+    if any(len(s) >= 4 for s in stems_x & stems_y):
         return "stem"
     shared = 0
     while shared < min(len(x), len(y)) and x[-1 - shared] == y[-1 - shared]:
@@ -277,6 +279,41 @@ def echo(a: str, b: str) -> str | None:
     if any(x.endswith(e) and y.endswith(e) for e in ENDINGS):
         return "suffix"
     return "element" if shared >= 6 else None
+
+
+def echo(a: str, b: str) -> str | None:
+    """Spelling hint that word-building, not the line, produces a match.
+
+    "stem": same remainder after one prefix. "element": shared last part of a
+    compound (6+ letters). "suffix": shared productive ending. A hint only;
+    the ear (and the gold labels) decide.
+    """
+    return _echo_pair(_prepare_echo(a), _prepare_echo(b))
+
+
+def echo_hits(
+    words: list[str], limit: int = ECHO_PAIR_LIMIT
+) -> tuple[list[tuple[str, str, str]], int, int]:
+    """Bounded echo scan: (hits, examined_pairs, total_pairs).
+
+    Pairwise work is capped per group (stems precomputed once per word);
+    a caller whose examined < total must say the scan was truncated.
+    """
+    prepared = [_prepare_echo(word) for word in words]
+    total = len(words) * (len(words) - 1) // 2
+    hits: list[tuple[str, str, str]] = []
+    examined = 0
+    for index, first in enumerate(words):
+        if examined >= limit:
+            break
+        for second_index in range(index + 1, len(words)):
+            if examined >= limit:
+                break
+            examined += 1
+            kind = _echo_pair(prepared[index], prepared[second_index])
+            if kind:
+                hits.append((kind, first, words[second_index]))
+    return hits, examined, total
 
 
 def collect(text: str, internal: bool, use_backend) -> list[dict]:
@@ -401,14 +438,14 @@ def report(text: str, label: str, internal: bool, use_backend, as_json: bool) ->
         if total_pairs > 20:
             print(f"    relations truncated: showing first 20 of {total_pairs} pairs")
         words = list(dict.fromkeys(item["word"] for item in items))
-        for index, first in enumerate(words):
-            for second in words[index + 1 :]:
-                kind = echo(first, second)
-                if kind:
-                    print(
-                        f"    {kind} echo: {first} / {second} - "
-                        "possible word-building echo; the ear decides"
-                    )
+        hits, examined, echo_total = echo_hits(words)
+        for kind, first, second in hits:
+            print(
+                f"    {kind} echo: {first} / {second} - "
+                "possible word-building echo; the ear decides"
+            )
+        if examined < echo_total:
+            print(f"    echo scan truncated: first {examined} of {echo_total} pairs")
         if items and items[0]["stress"] == "secondary":
             print("    secondary stress only: weaker match; do not sell as the required multi")
     if not rhyme_groups:
@@ -535,6 +572,13 @@ def self_test() -> int:
     assert any("secondary" in key for key in stress_labels), stress_labels
     rel = relations([ipa_signature("Haus", fake), ipa_signature("Maus", fake)])
     assert rel == [{"a": "Haus", "b": "Maus", "relation": "exact"}], rel
+    # Echo scan is bounded: examined pairs stop at the limit and say so.
+    hits, examined, total = echo_hits(["Berechnung", "Verrechnung", "Haus", "Maus"])
+    assert ("stem", "Berechnung", "Verrechnung") in hits, hits
+    assert examined == total == 6, (examined, total)
+    capped_hits, capped_examined, capped_total = echo_hits([f"wort{i}" for i in range(10)], limit=5)
+    assert capped_examined == 5 and capped_total == 45, (capped_examined, capped_total)
+    assert len(capped_hits) <= 5
     print("self-test ok")
     return 0
 
@@ -587,21 +631,27 @@ def main(argv: list[str]) -> int:
             if path.is_dir():
                 files = []
                 too_large = False
-                for dirpath, _dirnames, filenames in os.walk(path, followlinks=False):
+                visited = 0
+                for dirpath, dirnames, filenames in os.walk(path, followlinks=False):
+                    # Cap total entries walked (every suffix), not just the
+                    # matching files: a tree of millions of other files must
+                    # not be traversed in full before the cap can trigger.
+                    visited += len(dirnames)
                     for name in filenames:
+                        visited += 1
+                        if visited > 10000:
+                            too_large = True
+                            break
                         candidate = Path(dirpath) / name
                         if (
                             candidate.suffix.lower() in (".txt", ".md")
                             and not candidate.is_symlink()
                         ):
                             files.append(candidate)
-                            if len(files) > 10000:
-                                too_large = True
-                                break
                     if too_large:
                         break
                 if too_large:
-                    print(f"{path}: index too large (>10000 files); skipped", file=sys.stderr)
+                    print(f"{path}: index too large (>10000 entries); skipped", file=sys.stderr)
                     exit_code = 1
                     continue
                 files.sort()
