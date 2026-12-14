@@ -248,8 +248,9 @@ Validate the package before handing it over:
 python scripts/check_jobs.py jobs.json
 ```
 
-`--strict` makes warnings fail; use it when accepting a handoff. An example
-package lives in `examples/jobs-example.json`.
+`--strict` makes warnings fail; use it when accepting a handoff. The repository
+carries one worked package at `examples/jobs-example.json`; it is evaluation
+material and not part of the shipped skill.
 
 - `order` is a positive integer and unique in the file. `id` is unique lowercase
   kebab-case, so it survives a filename and an idempotency key.

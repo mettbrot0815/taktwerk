@@ -1,11 +1,11 @@
 ---
 name: taktwerk
 description: Write, critique, rework and validate German and English song lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
-license: CC-BY-4.0 for text, MIT for scripts
+license: CC-BY-4.0 for text, MIT for code
 compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.22.5"
+  version: "5.23.0"
 ---
 
 # Taktwerk
@@ -301,9 +301,11 @@ it natively at L1/L2 — do not translate it again.
   log, repair without rerolling, Voices/Studio, troubleshooting, render packages
   and their validator, rights.
 - `references/sources.md` — every number, its source, and its confidence.
-- `examples/` — two German rap songs (a full song and a 16-bar verse), a
-  Deutschpop song, one English song, and a validated `jobs-example.json` render
-  package.
+
+Example lyrics and render fixtures are repository evaluation material. They are
+not shipped, not teaching models, and never a normative reference. A DEEP audit
+uses `references/audit-checklist.md`; it does not compare the draft to an
+example.
 
 ## Scripts
 
@@ -316,15 +318,6 @@ reports Python, core files and optional packages.
 `metadata.version`, fetches the same field from `main`, and reports current,
 update or ahead. It is read-only and never installs. Run it only when the user
 asks whether the skill is current.
-
-### Start the ranking (one-time validation)
-
-When the user says "start the ranking", "rank the examples" or asks for the
-tester form, run `python scripts/ranking_form.py` from the skill root and open
-the printed path or give the user the link. This is a one-time calibration of
-the teaching examples, not a step in writing a song: never offer it after a
-normal verse or as part of QUICK/DEEP. The form is local: it exports JSON and
-uploads nothing. Do not fill it in for them or send the data anywhere.
 
 `scripts/check_song.py` is stdlib-only and standalone:
 

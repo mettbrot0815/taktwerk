@@ -13,14 +13,16 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.22.5, public beta
-- Git state: `main` contains 5.22.5 (PR #38, 2026-12-13, `e82e8a1`). The 5.11.9
+- Version: 5.23.0, public beta
+- Git state: `main` contains 5.23.0 (2026-12-14). It follows 5.22.5 (PR #38,
+  2026-12-13, `e82e8a1`) and the render-evidence work in PRs #42/#43. The 5.11.9
   code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closed the mechanical
-  Phase 0 audit findings; 5.13-5.17 added the update check, the one-time ranking
-  form and the rating battery; 5.21.0 moved the example passages to the eval
-  fixtures; 5.22.x added and calibrated the 109-item audit checklist. The CI run
-  for each change is recorded on its PR.
-- License: text CC BY 4.0, scripts MIT
+  Phase 0 audit findings; 5.13-5.17 added the update check and the rating
+  battery; 5.21.0 moved the example passages to the eval fixtures; 5.22.x added
+  and calibrated the 109-item audit checklist; 5.23.0 removed the examples and
+  the ranking form from the package. The CI run for each change is recorded on
+  its PR.
+- License: text CC BY 4.0, code MIT
 
 ## Hard rules
 

@@ -67,14 +67,6 @@ git -C ~/.config/opencode/skills/taktwerk pull
 A symlink or junction to a git checkout should always use `git pull`. The
 installer tracks a content hash and can report an update for a current dev copy.
 
-## Ranking the examples (one-time)
-
-`ranking.html` in this package is a one-time, optional ranking form for the
-teaching examples. It is not part of writing a song and is not repeated per
-track. Enter a code, sort the texts (strongest at the top), pick the weakest line
-in each, and rate naturalness, craft, voice, memorability and topic interest.
-Export JSON and send it back with your report.
-
 ## What is inside
 
 ```
@@ -83,13 +75,10 @@ taktwerk/
 ├── INSTALL.txt
 ├── SKILL.md              # the method, loaded on use
 ├── BETA.md               # first session and report form
-├── ranking.html          # 20-minute ranking form for the examples
 ├── references/           # craft, rap, anti-slop, review, second reader, genres, Suno, sources
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
-│                         # check_rap_examples, setup_tools, doctor, check_update,
-│                         # ranking_form, validate_skill
+│                         # setup_tools, doctor, check_update, validate_skill
 ├── tools/                # optional G2P and audio; install into tools/.venv
-├── examples/             # render fixtures, teaching drafts and review-status README
 ├── CHANGELOG.md
 ├── THIRD-PARTY.md
 └── LICENSE
@@ -107,7 +96,9 @@ taktwerk/
   authority. `flow_check.py` estimates density against editorial
   syllables/second presets; it cannot hear pocket, syncopation or breath.
 - Annotated rap examples are teaching drafts, not native-perfect reference
-  lyrics. See `examples/README.md` for their role and review status.
+  lyrics. The package ships no example lyrics; the audit checklist in
+  `references/audit-checklist.md` is the review instrument. Repository fixtures
+  are evaluation material and are not shipped.
 - Bar adherence in a German rap render is take-dependent; one of two baseline
   takes dropped lines.
 
@@ -120,8 +111,6 @@ python scripts/check_jobs.py --self-test
 python scripts/check_update.py --self-test
 python scripts/rhyme_lab.py --self-test
 python scripts/flow_check.py --self-test
-python scripts/check_rap_examples.py
-python scripts/check_rap_examples.py --self-test
 python scripts/setup_tools.py --self-test
 python tools/audio/take_check.py --self-test
 ```
