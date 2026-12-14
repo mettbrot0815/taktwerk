@@ -33,9 +33,11 @@ python .github/eval/pilot/make_blind.py --samples out/pilot
 ```
 
 `run_pilot.py` writes `<tag>.md` (the answer), `<tag>.jsonl` (the event stream),
-`<tag>.prompt.txt` (the exact prompt sent) and `run-meta.json` (model, exit code,
-tool list, read paths, session id, attempts). `make_blind.py` writes `key.json`
-and two blind packs per case: forward and reverse order.
+`<tag>.prompt.txt` (the exact prompt sent) and `run-meta.json` (model, skill
+commit, exit code, tool list, read paths, session id, attempts). A run is accepted
+at exit 0 with at least `--min-chars` characters (default 40), so a short W04 hook
+is not rejected. `make_blind.py` writes `key.json` and two blind packs per case:
+forward and reverse order.
 
 The free endpoint can hang for minutes on a single call, and the runner is
 sequential. For a batch, run each tag as its own process with its own output

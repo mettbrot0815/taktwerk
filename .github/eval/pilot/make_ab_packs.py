@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -41,12 +42,51 @@ CASE_LABELS = {
 }
 
 
+ANNOTATION_HEADING = re.compile(
+    r"^\s*(#{1,6}\s*|\*\*)(reim|reim-markierung|reimprotokoll|schnell-check|"
+    r"lexikalische betonung|silben|betonung|ipa|rhyme|stress|analyse|notation)\b",
+    re.IGNORECASE,
+)
+
+
+def lyrics_only(text: str) -> str:
+    """Strip rhyme tables, stress marks and agent notes for both arms alike.
+
+    The listener judges the lyric, not the annotation volume. The extractor is
+    deliberately conservative: it cuts at a marked annotation heading, drops
+    markdown headings and table rows, and removes bold/bracket formatting. If it
+    would leave almost nothing, it falls back to the narration-stripped text so a
+    short hook cannot disappear.
+    """
+    lines: list[str] = []
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        stripped = line.strip()
+        if not stripped:
+            lines.append("")
+            continue
+        if ANNOTATION_HEADING.match(stripped) or stripped.lower().startswith("silben:"):
+            break
+        if re.match(r"^#{1,6}\s", stripped):
+            continue
+        if stripped.startswith("|") or stripped.startswith("```"):
+            continue
+        if stripped.startswith("**") and stripped.endswith("**") and len(stripped) < 100:
+            continue
+        line = re.sub(r"^\s*\d+[\.\)]\s+", "", line)
+        line = line.replace("**", "").replace("__", "").replace("`", "")
+        line = re.sub(r"\[([^\]]+)\]", r"\1", line)
+        lines.append(line.strip())
+    cleaned = re.sub(r"\n{3,}", "\n\n", "\n".join(lines).strip())
+    return cleaned if cleaned else text.strip()
+
+
 def read_take(samples: Path, tag: str) -> str | None:
     path = samples / f"{tag}.md"
-    if not path.exists() or path.stat().st_size < 100:
+    if not path.exists() or path.stat().st_size < 40:
         return None
     text, _ = strip_narration(path.read_text(encoding="utf-8"))
-    return text
+    return lyrics_only(text)
 
 
 def build(samples: Path, out: Path, seed: int = 20261214, strict: bool = True) -> dict:
@@ -63,6 +103,8 @@ def build(samples: Path, out: Path, seed: int = 20261214, strict: bool = True) -
                 "",
                 "Read only this file. Five briefs follow. For each brief, two",
                 "writers answered with three takes each, shown as Set A and Set B.",
+                "Rhyme tables, stress marks and other annotations were removed for",
+                "both sides; judge the lyrics, not the annotation volume.",
                 "Choose the set you would rather have written: A or B.",
                 "Do not guess who wrote what. Page-only reading is allowed; note it",
                 "in the comment if it matters.",
@@ -140,6 +182,12 @@ def build(samples: Path, out: Path, seed: int = 20261214, strict: bool = True) -
 
 
 def self_test() -> int:
+    annotated = "## 8 Bars\n1. Erster [Reim]\n2. Zweiter\n\n## Reim-Markierung\n- IPA /oːɡən/\n"
+    clean = lyrics_only(annotated)
+    assert "Reim-Markierung" not in clean
+    assert "IPA" not in clean
+    assert "Erster Reim" in clean
+
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         samples = root / "samples"
@@ -148,10 +196,13 @@ def self_test() -> int:
         for case in CASES:
             for arm in ("A", "B"):
                 for n in RUNS:
-                    (samples / f"{case}-{arm}{n}.md").write_text(
-                        f"{case} {arm}{n}\nline two\nline three\n" * 4,
-                        encoding="utf-8",
-                    )
+                    text = f"{case} {arm}{n}\nline two\nline three\n" * 4
+                    if case == "W04" and arm == "A" and n == 1:
+                        text = (
+                            "## 8 Bars\n1. Hook line [Reim]\n2. Hook line two\n\n"
+                            "## Reim-Markierung\n- IPA\n"
+                        )
+                    (samples / f"{case}-{arm}{n}.md").write_text(text, encoding="utf-8")
         result = build(samples, out)
         assert result["listeners"] == 3
         assert result["briefs"] == 5
@@ -163,6 +214,7 @@ def self_test() -> int:
             sheet = (out / f"{listener}.md").read_text(encoding="utf-8")
             assert "Taktwerk" not in sheet
             assert "baseline" not in sheet.lower()
+            assert "Reim-Markierung" not in sheet
             assert sheet.count("### Set A") == 5
             assert sheet.count("### Set B") == 5
             for case in CASES:
