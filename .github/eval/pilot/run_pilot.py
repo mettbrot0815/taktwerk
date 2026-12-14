@@ -181,6 +181,7 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
 
     return {
         "tag": tag,
+        "model": opts.model,
         "case": case,
         "arm": arm,
         "run": n,
