@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Audio: `take_check.py` now defaults to `base` instead of `tiny` (tiny loops on
+  sung German over a beat) and transcribes with beam 5 plus VAD; README and
+  docstring updated. Optional tool only, no core change.
+- Refresh `HANDOVER.md` to 5.22.5: current release line, the measured Noir pair,
+  the resolved model default and the `RESEARCH-TODO.md` pointer.
 - Add `RESEARCH-TODO.md`: full open-work inventory in four tracks (render tool,
   native/eval evidence, commercial, release debt) plus what blocks on the owner.
   Sweep found 21 beta zips but no tags or GitHub releases, `RELEASE-READINESS.md`

@@ -14,11 +14,12 @@ do not own it.
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
 - Version: 5.22.5, public beta
-- Git state: `main` contains version 5.22.4 (PR #37, 2026-12-13); 5.22.5 records the
-  second calibration run and the missing-preposition catch. The 5.11.9
+- Git state: `main` contains 5.22.5 (PR #38, 2026-12-13, `e82e8a1`). The 5.11.9
   code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closed the mechanical
-  Phase 0 audit findings; 5.13–5.17 added the update check, the one-time ranking
-  form and the rating battery. The CI run for each change is recorded on its PR.
+  Phase 0 audit findings; 5.13-5.17 added the update check, the one-time ranking
+  form and the rating battery; 5.21.0 moved the example passages to the eval
+  fixtures; 5.22.x added and calibrated the 109-item audit checklist. The CI run
+  for each change is recorded on its PR.
 - License: text CC BY 4.0, scripts MIT
 
 ## Hard rules
@@ -79,6 +80,8 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 - `.github/eval/fixtures/`: positive candidate passages and technique demonstrations. Evaluation material, not shipped, not teaching models.
 - `references/german-rap-quality.md`: German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath questions, mode-relative quality questions and performance-status labels.
 - `QUALITY-TODO.md`: active quality-audit roadmap and remaining evidence gaps.
+- `RESEARCH-TODO.md`: queued tooling, evidence, commercial and release-debt work
+  outside the lyric pass, with what blocks on the owner.
 - `references/review.md`: diagnosis order, L0–L3 worked examples in German and
   English, diff format, keep-list, translation and machine-text handling.
 - `references/subagent-review.md`: the fresh-context second reader — a DEEP tool:
@@ -176,11 +179,12 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 ## Open quality evidence
 
 The German-rap implementation baseline shipped in 5.11.7; the current release
-line is 5.17.0. What remains open is evidence, not an unmerged feature branch:
+line is 5.22.5. What remains open is evidence, not an unmerged feature branch:
 
 - **Native review.** No independent native German rapper has yet reviewed the
   four replacement 8-bar candidates or the technique examples aloud; they are
-  editorial candidates, not gold standards (`QUALITY-TODO.md`, P0).
+  editorial candidates, not gold standards (`QUALITY-TODO.md`, P0, and
+  `RESEARCH-TODO.md` B1).
 - **Independent evaluation.** A matched W01/W02 pilot ran on 2026-12-11: two
   arms (Taktwerk vs a neutral rapper persona), three generations each, one pinned
   model, two blind reads per sample. The samples, prompts, key and both judge
@@ -190,9 +194,14 @@ line is 5.17.0. What remains open is evidence, not an unmerged feature branch:
   A was rhyme-crosschecked, so the baseline is unverified rather than clean. The
   other twelve cases are unrun, and this is neither native review nor a
   performance test.
-- **Performance.** No rendered take has been checked for pocket, delivery or bar
-  adherence against the written labels; the Suno evidence below stays anecdotal
-  and model-dependent (separate follow-up in `QUALITY-TODO.md`).
+- **Performance.** One matched Suno pair has been measured: `Zwei Mieter - Noir`,
+  takes 1 and 2, v6, 86 BPM, owner-supplied files, 2026-12-14. Demucs vocal
+  separation plus Whisper `large-v3-turbo`, cross-checked against a Descript
+  transcript, put word match at 94.4/95.5 % (Whisper) and 98.6/96.1 %
+  (Descript); no section is missing and take 2 is 7 s longer with 2 s more vocal
+  and 5 s more instrumental. One line in take 2 is unresolved („und ich wohn
+  dazwischen“, around 0:49 and 1:44); the ear decides. Pocket, delivery and bar
+  adherence are still unjudged by a listener, and one pair is not a rule.
 
 A clean checker run, a green CI matrix or a second-reader verdict closes none of
 these.
@@ -297,8 +306,10 @@ runs in pre-commit, not CI.
   fixed faster-whisper ships.
 - **Audio is a measurement, not a verdict.** `take_check.py` reports duration,
   tempo, beat count and the difference from the written grid, and can transcribe
-  a take. Beat tracking is an estimate and the transcript is a model output; the
-  ear still decides.
+  a take. The transcription default is `base`; `tiny` loops on sung German over a
+  beat (observed 2026-12-14), and `large-v3-turbo` is the reference when a
+  line-level check matters. Beat tracking is an estimate and the transcript is a
+  model output; the ear still decides.
 - **The second reader is a DEEP tool.** A fresh-context subagent gets the brief,
   the text and the checker output and returns `SHIP / REVISE / REJECT` with line
   numbers. It may not rewrite. QUICK runs none; a normal verse, hook or
@@ -355,7 +366,9 @@ step-by-step gate in `RELEASE.md`, and the matched comparison protocol in
 3. Obtain independent native German review of the four teaching examples and
    the technical annotations. Until then they remain editorial candidates.
 4. Run matched Suno performance checks only when credits/access permit; record
-   text quality and render quality separately.
+   text quality and render quality separately. The first pair is measured
+   (2026-12-14); the reusable render-check tool is queued in `RESEARCH-TODO.md`,
+   and pocket and delivery still need an ear.
 5. Re-run the complete release checks, inspect the beta package and verify
    installation instructions before changing the public release status.
 6. Make release claims only at the level supported by recorded evidence.
@@ -395,6 +408,17 @@ is the test. Links stay in the local working notes.
 `feature_not_on_plan` on the Free plan; sending it with sliders and forced vocal
 gender gets the same refusal. Retry plain; the style prompt and header have to
 carry the exclusions.
+
+**Matched premium pair, 2026-12-14 (`Zwei Mieter - Noir`, v6, 86 BPM,
+owner-supplied MP3s):** take 1 244.8 s / 342 beats, take 2 251.8 s / 354 beats;
+vocal activity 73.8 % / 72.6 %. Demucs `htdemucs` vocal stem, Whisper
+`large-v3-turbo` (German, beam 5, VAD), word-level alignment: 94.4 % / 95.5 % of
+lyric words matched, no section missing. A Descript transcript of the same takes
+scored 98.6 % / 96.1 %. Take 2 is 7 s longer with 2 s more vocal and 5 s more
+instrumental. **Open:** in take 2 the Descript transcript omits „und ich wohn
+dazwischen“ at the end of the first two hooks (around 0:49 and 1:44); Whisper
+hears it at 38-49 s and 1:43-1:45. One listen decides. This is one pair, not a
+rule; method and limits are recorded in `QUALITY-TODO.md`.
 
 **Still pending:** compound rushing under stress; `ch`, `r` and final devoicing;
 parenthetical ad-libs; `[Verse]` vs `[Strophe]`; dialect tags; three verses at
