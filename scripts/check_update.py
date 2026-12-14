@@ -69,9 +69,19 @@ def valid_url(url: str) -> bool:
     return parsed.scheme.lower() == "https" and bool(parsed.netloc)
 
 
+class _HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse redirects away from HTTPS (to http/ftp/file targets)."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001 - stdlib signature
+        if urllib.parse.urlparse(newurl).scheme.lower() != "https":
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def fetch(url: str, timeout: float) -> str:
     request = urllib.request.Request(url, headers={"User-Agent": "taktwerk-update-check"})
-    with urllib.request.urlopen(request, timeout=timeout) as response:
+    opener = urllib.request.build_opener(_HttpsOnlyRedirect())
+    with opener.open(request, timeout=timeout) as response:
         raw = response.read(MAX_BYTES + 1)
     if len(raw) > MAX_BYTES:
         raise ValueError(f"response larger than {MAX_BYTES} bytes")
@@ -160,6 +170,13 @@ def self_test() -> int:
     assert not valid_url("file:///C:/Users/x/SKILL.md")
     assert not valid_url("http://127.0.0.1:9/SKILL.md")
     assert not valid_url("https://")
+    handler = _HttpsOnlyRedirect()
+    req = urllib.request.Request("https://example.com/a")
+    assert handler.redirect_request(req, None, 302, "Found", {}, "http://127.0.0.1/x") is None
+    assert handler.redirect_request(req, None, 302, "Found", {}, "ftp://x/y") is None
+    assert (
+        handler.redirect_request(req, None, 302, "Found", {}, "https://example.com/b") is not None
+    )
     assert json.dumps(bad)
     print("self-test ok")
     return 0
