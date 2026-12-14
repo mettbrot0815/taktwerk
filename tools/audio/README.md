@@ -2,7 +2,13 @@
 
 Optional. Reads a rendered take and reports duration, tempo, beat count and the
 difference from the written bar grid. With `--transcribe`, it uses
-faster-whisper (CPU int8) to produce a timestamped transcript.
+faster-whisper (CPU int8) to produce a timestamped transcript. With
+`--align --lyric`, it word-timestamp-transcribes (large-v3-turbo by default)
+and sequence-aligns the heard words against the lyric: overall and per-line
+match shares, missing tokens, low-confidence (uncertain) tokens, and extra
+heard words. Add `--separate` to isolate vocals with Demucs first
+(`python scripts/setup_tools.py --separate`; torch-scale install, CPU render
+takes roughly 1.5x track length).
 
 This is a measurement, not a verdict. Beat tracking is an estimate; the
 transcript is a model output, not a native ear. Use it to find the take worth
@@ -34,6 +40,8 @@ PyAV, so transcription does not need a system ffmpeg.
 tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav
 tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --bpm 90 --lyric song.txt
 tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --transcribe
+tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --lyric song.txt --align
+tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --lyric song.txt --align --separate
 tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --json
 ```
 
@@ -49,7 +57,12 @@ run downloads the model.
 - `expected_seconds`, `overhead_seconds`, `beat_ratio` — only when `--bpm` and
   `--lyric` are given; the comparison is approximate. The lyric grid retains
   the legacy `--syllables-per-bar` capacity and does not rate delivery density.
-- `transcript` — timestamped segments when `--transcribe` is used.
+- `transcript` - timestamped segments when `--transcribe` is used.
+- `alignment` - when `--align` is used: token match share overall and per
+  line, missing and low-confidence tokens, extra heard words. Sung-vocal ASR
+  is a heuristic: a low share means "listen at this line", not proof a word
+  was not sung. Separation with `--separate` improves the input; it does not
+  turn ASR into a pronunciation verdict.
 
 ## Dependency note
 

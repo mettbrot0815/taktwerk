@@ -27,7 +27,13 @@ certify idiom, rhyme or performance.
 |---|---|
 | Are the teaching examples any good? | Session 1 ranking, weakest line and topic interest |
 | Does Taktwerk beat a plain prompt? | Session 3 same-brief A/B, **not** the example ranking |
-| Is `rhyme_lab` accurate? | Session 2 stratified labels and kappa |
+| Do two native labellers agree on a rhyme label? | Session 2 stratified labels and kappa |
+
+Session 2 has two separate outputs. `score_rhyme_gold.py` measures inter-rater
+agreement. `score_rhyme_tool.py` compares `rhyme_lab` with the adjudicated
+labels. Neither is native review, and a tool score is not a quality verdict.
+Without adjudication, the tool scorer falls back to the sampling key and is a
+calibration check only.
 
 The example ranking is editorial calibration. It cannot answer whether the skill
 writes better rap, because the topics differ and the set is small.
@@ -102,13 +108,16 @@ reverse it.
 
 ## Session 2 — rhyme labels
 
-**Materials:** `rhyme-gold/rubric.md`, `rhyme-gold/pairs.csv`,
-`rhyme-gold/labels-A.csv`, `rhyme-gold/labels-B.csv`.
+**Materials:** `rhyme-gold/rubric.md`, `rhyme-gold/labels-A.csv`,
+`rhyme-gold/labels-B.csv`.
 
-Give each labeller the rubric and one label file. They must work independently
-and must not see the skill, the checker output or each other's sheet. They read
-each pair aloud and choose one of six labels: `perfect`, `near`, `assonance`,
-`stem`, `suffix`, `not`. Then confidence 1–3 and line-end `yes`/`no`.
+Give each labeller the rubric and one label file. Do **not** give them
+`rhyme-gold/pairs.csv`: it carries the `stratum` column, which is the sampling
+answer key. The context phrase they need is already in the label sheet. They
+must work independently and must not see the skill, the checker output or each
+other's sheet. They read each pair aloud and choose one of six labels:
+`perfect`, `near`, `assonance`, `stem`, `suffix`, `not`. Then confidence 1–3 and
+line-end `yes`/`no`.
 
 The starter set has 50 anchors and is deliberately skewed toward the disputed
 cases; it is a regression set, not a balanced sample. Check the balance:
@@ -135,6 +144,18 @@ python .github/eval/human/rhyme-gold/score_rhyme_gold.py \
 Report agreement, Cohen's kappa and the disagreement list. If a third person
 adjudicates, put their labels in `adjudication.csv` with a reason and re-run.
 Do not average the two labels; keep the disagreement visible.
+
+Then check the tool against the adjudicated labels:
+
+```sh
+python .github/eval/human/rhyme-gold/score_rhyme_tool.py \
+  --adjudication .github/eval/human/rhyme-gold/adjudication.csv
+```
+
+It prints a confusion matrix, per-label precision and recall, and the errors.
+`unknown` means the orthographic fallback could not decide; it is not a rhyme
+verdict. Without `adjudication.csv` it falls back to the `stratum` sampling key
+and says so — do not cite that run as validation.
 
 ## Session 3 — blind A/B and line cuts
 
@@ -208,5 +229,6 @@ A green CI run, a model judge or a checker self-test closes none of this.
 - [ ] At least 10 same-brief pairs built; `key.json` kept hidden.
 - [ ] Three listeners get the blind packs in different orders.
 - [ ] Results scored; `summary.md` and CSVs stored under `out/`.
-- [ ] `RESULTS.md` updated with n, method, agreement and limits.
+- [ ] Tool scored with `score_rhyme_tool.py`; confusion matrix stored.
+- [ ] `RESULTS.md` updated with n, method, agreement, tool accuracy and limits.
 - [ ] Disagreements kept, not averaged away.
