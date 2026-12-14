@@ -38,6 +38,22 @@ from pathlib import Path
 
 RUNS = (1, 2, 3)
 DEFAULT_MODEL = "opencode/deepseek-v4.1-flash-free"
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def skill_commit() -> str:
+    """Record the skill commit so a sample cannot drift from its source."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        return result.stdout.strip() if result.returncode == 0 else "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
 
 CASES = {
     "W01": (
@@ -183,7 +199,7 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
             "session": ",".join(sorted(s for s in sessions if s)),
             "stderr": proc.stderr.decode("utf-8", errors="replace")[-300:],
         }
-        if proc.returncode == 0 and len(answer) > 200:
+        if proc.returncode == 0 and len(answer) >= opts.min_chars:
             out = Path(opts.out)
             (out / f"{tag}.jsonl").write_text(raw, encoding="utf-8")
             (out / f"{tag}.prompt.txt").write_text(prompt + "\n", encoding="utf-8")
@@ -206,6 +222,7 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
         "tools": last["tools"],
         "reads": last["reads"],
         "skill_loaded": "skill" in last["tools"],
+        "skill_commit": skill_commit(),
         "attempts": last.get("attempts"),
         "stderr": last["stderr"],
     }
@@ -219,6 +236,12 @@ def main() -> int:
     ap.add_argument("--opencode", default=None)
     ap.add_argument("--attempts", type=int, default=8)
     ap.add_argument("--timeout", type=int, default=1800, help="per-call timeout in seconds")
+    ap.add_argument(
+        "--min-chars",
+        type=int,
+        default=40,
+        help="minimum answer length; a short W04 hook must pass (default 40)",
+    )
     opts = ap.parse_args()
     opts.opencode = find_opencode(opts.opencode)
     out = Path(opts.out)

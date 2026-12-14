@@ -63,7 +63,7 @@ def main() -> None:
             for n in (1, 2, 3):
                 tag = f"{case}-{arm}{n}"
                 path = root / f"{tag}.md"
-                if not path.exists() or path.stat().st_size < 100:
+                if not path.exists() or path.stat().st_size < 40:
                     continue
                 text, d = strip_narration(path.read_text(encoding="utf-8"))
                 if d:

@@ -100,6 +100,11 @@ Randomise the A/B side per listener and brief. Keep the key outside the pack.
 Balance the order across the three listeners so each arm appears first about the
 same number of times.
 
+Each take is **lyrics only**. Rhyme tables, stress marks, IPA, headings and agent
+notes are stripped for both arms; otherwise the skill arm could win on annotation
+volume. The brief is shown; the arm is not. A short W04 hook is valid: the
+harness accepts answers from 40 characters, not 200.
+
 The listener sees only the brief, the two sets and the instruction:
 
 > Two writers answered the same brief. Each side has three takes. Which set would
