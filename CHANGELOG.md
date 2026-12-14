@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Published `v5.23.0`: annotated tag on `5b10b8f`, pre-release GitHub
+  Release, zip asset `taktwerk-beta-5.23.0.zip` (194,552 bytes, SHA-256
+  `CFD298C255B8A1DAB61CF5AB1C2BFA5961EC7F2F68FA30E39DD766B273EB8AC9`).
+  `HANDOVER.md` and `RESEARCH-TODO.md` record the tag and release. No skill file
+  changed.
+
 ## 5.23.0 - 2026-12-14
 
 Package scope change: the shipped skill is the method and the checkers, not an
