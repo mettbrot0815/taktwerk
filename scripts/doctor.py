@@ -49,7 +49,13 @@ def skill_version() -> str:
         text = (root() / "SKILL.md").read_text(encoding="utf-8")
     except OSError:
         return "?"
-    match = re.search(r'^\s+version:\s*"?([^\s"]+)', text, re.M)
+    if not text.startswith("---"):
+        return "?"
+    end = text.find("\n---", 3)
+    frontmatter = text[3:end] if end >= 0 else ""
+    match = re.search(
+        r"^metadata:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*\"?([^\s\"]+)", frontmatter, re.M
+    )
     return match.group(1) if match else "?"
 
 
@@ -92,14 +98,23 @@ def venv_probe() -> dict:
     """
     venv = root() / "tools" / ".venv"
     python = venv_python(venv)
-    if not python.exists():
+    if not venv.is_dir():
         return {"path": str(venv), "exists": False, "packages": {}, "error": ""}
-    site_packages: list[Path] = []
-    for cand in (venv / "Lib" / "site-packages", venv / "lib"):
-        if cand.is_dir():
-            site_packages.append(cand)
-            cursor = list(cand.glob("python*/site-packages")) if cand.name == "lib" else []
-            site_packages.extend(cursor)
+    # Only the site-packages for the venv's own Python version count; stale
+    # python3.11/ trees from an older interpreter must not report as present.
+    version = (sys.version_info.major, sys.version_info.minor)
+    cfg = venv / "pyvenv.cfg"
+    if cfg.is_file():
+        match = re.search(
+            r"version(?:_info)?\s*=\s*(\d+)\.(\d+)",
+            cfg.read_text(encoding="utf-8", errors="replace"),
+        )
+        if match:
+            version = (int(match.group(1)), int(match.group(2)))
+    site_packages = [
+        venv / "Lib" / "site-packages",
+        venv / "lib" / f"python{version[0]}.{version[1]}" / "site-packages",
+    ]
     packages: dict[str, bool] = {}
     for name in OPTIONAL_NAMES:
         found = False
@@ -195,7 +210,7 @@ def print_human(data: dict) -> None:
         if venv["error"]:
             print(f"    probe error: {venv['error']}")
     print(f"  {data['host_note']}")
-    print("  next: " + data["commands"][0])
+    print("  next: " + (data["commands"][0] if data["commands"] else "none (core scripts missing)"))
 
 
 def main(argv: list[str]) -> int:
