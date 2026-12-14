@@ -175,21 +175,25 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         )
         if stratum == "anchor" and (pair_id not in truth or (present_blank and words_blank)):
             continue  # template row: never scored, junk words and all
+        validated_label: str | None = None
         if pair_id in truth and not present_blank:
             try:
-                label_invalid = label not in LABELS
+                # Type first: a non-str label never reaches eq comparison,
+                # so eq-spoofing objects cannot pass as a valid category.
+                label_invalid = not isinstance(label, str) or label not in LABELS
             except Exception:
                 label_invalid = True
             if label_invalid:
                 # Name the invalid label itself, ahead of word validation.
                 raise ValueError(f"pair {pair_id!r}: unknown expected category {_safe_repr(label)}")
+            validated_label = label
         if not isinstance(row.get("pair_a"), str) or not isinstance(row.get("pair_b"), str):
             raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
         pair_a = _strip_invisible(row["pair_a"])
         pair_b = _strip_invisible(row["pair_b"])
         if not _has_visible(pair_a) or not _has_visible(pair_b):
             raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b strings")
-        want = truth.get(pair_id) or stratum
+        want = validated_label if validated_label is not None else (truth.get(pair_id) or stratum)
         if want not in LABELS:
             # Anchor rows without a truth label already continued above;
             # reaching here means truth itself carries an invalid label.
@@ -426,6 +430,23 @@ def self_test() -> int:
             assert "unknown expected category" in str(exc), exc
         else:
             raise AssertionError("repr-raising label leaked a RuntimeError")
+
+        class _EqPerfect:
+            def __bool__(self) -> bool:
+                return True
+
+            def __eq__(self, other: object) -> bool:
+                return other == "perfect"
+
+        try:
+            score(
+                [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
+                {"p9": _EqPerfect()},
+            )
+        except ValueError as exc:
+            assert "unknown expected category" in str(exc), exc
+        else:
+            raise AssertionError("eq-spoofing label was scored as perfect")
         # Trailing invisible chars on a word do not change its prediction.
         trailing = score(
             [{"id": "p9", "pair_a": "Haus\u2061", "pair_b": "Maus", "stratum": "perfect"}],
