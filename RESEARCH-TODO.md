@@ -227,34 +227,40 @@ Files: `scripts/setup_tools.py`, `tools/audio/requirements*.txt`,
 `.github/workflows/validate.yml`, `.pre-commit-config.yaml`,
 `.github/dependabot.yml`.
 
-- [ ] **5.1 One pinned dependency set.** `setup_tools.PACKAGES`, the two
+- [x] **5.1 One pinned dependency set.** `setup_tools.PACKAGES`, the two
       requirements files, and CI's inline `pip install` are three copies of
       open `>=` ranges. Replace with one lockfile with hashes
       (`pip install --require-hashes`) used by setup and CI; add a `pip`
       ecosystem entry to Dependabot (currently GitHub Actions only).
       Research basis below.
-- [ ] **5.2 Confirm before downloading.** The eSpeak portable block runs before
+- [x] **5.2 Confirm before downloading.** The eSpeak portable block runs before
       the `--yes`/prompt gate: a refused install has already downloaded and
       extracted an MSI. Move the gate first; replace `urlretrieve` (no timeout,
       no cap) with a timed, size-capped streaming download, hash-checked before
       `msiexec` as today.
-- [ ] **5.3 Explicit flags win.** `--all --g2p phonemizer` silently installs
+- [x] **5.3 Explicit flags win.** `--all --g2p phonemizer` silently installs
       gruut instead. Either honour the explicit `--g2p` or refuse the
       combination with a message.
-- [ ] **5.4 Pin actions and hooks by SHA.** `actions/checkout@v7`,
+- [x] **5.4 Pin actions and hooks by SHA.** `actions/checkout@v7`,
       `actions/setup-python@v7`, and the pre-commit `rev:` tags are mutable.
       Pin full commit SHAs with the version as a comment; add
       `persist-credentials: false` to checkout. Dependabot already covers
       actions (majors deliberately manual).
-- [ ] **5.5 Secret scan in CI.** gitleaks runs only via local pre-commit; a
+- [x] **5.5 Secret scan in CI.** gitleaks runs only via local pre-commit; a
       secret pushed through the web UI bypasses it. Add a SHA-pinned gitleaks
       job. Full-history scan is currently clean (verified 2026-12-14).
-- [ ] **5.6 Keep the verified pins.** The `av>=18,<19` cap is correct today
+- [x] **5.6 Keep the verified pins.** The `av>=18,<19` cap is correct today
       (faster-whisper 1.2.1 passes `metadata_errors`, removed in PyAV 19;
       recheck when faster-whisper 1.2.2+ ships). The eSpeak MSI SHA-256 pin is
       correct; keep both, with their reasons in comments.
 - **Done when:** a fresh `--all` install and CI resolve to identical, hash-
   verified versions, and no download happens before consent.
+  Done 2026-12-14: per-group hashed locks in `tools/locks/` (uv universal,
+  Python 3.12) generated from exact direct pins; a real `--all --yes` install
+  and a fresh-venv `--dry-run --require-hashes` both pass; actions/hooks
+  pinned by SHA (checkout v7.0.1 `3d3c42e`, setup-python v7.1.0 `6d4fd22`,
+  gitleaks-action v2.3.9 `ff98106`); gitleaks job added; Dependabot covers
+  pip. The beta zip ships the locks and direct pins.
 
 ### Phase 6 - Rhyme tool alignment with the skill's own rule
 
