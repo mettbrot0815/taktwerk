@@ -94,7 +94,12 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     """Return (errors, stats) for one skill folder."""
     path = skill / "SKILL.md"
     if not path.exists():
-        return [f"no SKILL.md in {skill}"], {"lines": 0, "description": 0}
+        return [f"no SKILL.md in {skill}"], {
+            "lines": 0,
+            "description": 0,
+            "tokens_est": 0,
+            "warnings": [],
+        }
     text = path.read_text(encoding="utf-8")
     meta, body = frontmatter(text)
     errors: list[str] = []
@@ -128,11 +133,23 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     lines = len(text.splitlines())
     if lines > 500:
         errors.append(f"SKILL.md is {lines} lines; keep it under 500")
-    # Rough token estimate (~4 chars/token). The Agent Skills guidance is
-    # <500 lines and <~5,000 instruction tokens.
+    # Rough token estimate (~4 chars/token). The Agent Skills specification
+    # recommends <500 lines and <~5,000 instruction tokens, but that is a
+    # recommendation, not a host cap (agentskills.io/specification, checked
+    # 2026-12-15; Anthropic's largest official skill bodies measure ~7,000
+    # cl100k tokens). Warn past the recommendation; error only past the
+    # project cap so the line limit stays the binding guardrail.
     token_estimate = len(body) // 4
-    if token_estimate > 5000:
-        errors.append(f"SKILL.md body is ~{token_estimate} tokens; keep instructions under ~5,000")
+    warnings: list[str] = []
+    if token_estimate > 8000:
+        errors.append(
+            f"SKILL.md body is ~{token_estimate} tokens (chars/4 est.); keep it under ~8,000"
+        )
+    elif token_estimate > 5000:
+        warnings.append(
+            f"SKILL.md body is ~{token_estimate} tokens (chars/4 est.); the spec recommends "
+            "under ~5,000 - move detail to references/ if this grows"
+        )
 
     for ref in sorted(set(REF_RE.findall(body + "\n" + desc))):
         if not (skill / ref).exists():
@@ -199,7 +216,12 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
                             f"{doc} says {hit.group(1)} genre cards/recipes; genres.md has {cards}"
                         )
 
-    return errors, {"lines": lines, "description": len(desc), "tokens_est": token_estimate}
+    return errors, {
+        "lines": lines,
+        "description": len(desc),
+        "tokens_est": token_estimate,
+        "warnings": warnings,
+    }
 
 
 def _skill_text(name: str = "taktwerk", version: str = '"1.0.0"', extra: str = "") -> str:
@@ -286,6 +308,18 @@ def self_test() -> int:
             "refskill", _skill_text(name="refskill", extra="See references/nope.md.")
         )
         assert any("referenced file missing" in e for e in check_skill(missing_ref)[0])
+        # Token budget: warn past the spec's ~5,000 recommendation, error
+        # only past the 8,000 project cap (chars/4 estimate).
+        assert not check_skill(good)[1].get("warnings")
+        warn_skill = make("warnskill", _skill_text(name="warnskill", extra="word " * 5000))
+        warn_errors, warn_stats = check_skill(warn_skill)
+        assert not warn_errors, warn_errors
+        assert warn_stats["tokens_est"] > 5000, warn_stats
+        assert any("5,000" in w for w in warn_stats.get("warnings", [])), warn_stats
+        big_skill = make("bigskill", _skill_text(name="bigskill", extra="word " * 8000))
+        big_errors, big_stats = check_skill(big_skill)
+        assert big_stats["tokens_est"] > 8000, big_stats
+        assert any("8,000" in e for e in big_errors), big_errors
         ref_in_reference = make("refskill2", _skill_text(name="refskill2"))
         refs = ref_in_reference / "references"
         refs.mkdir()
@@ -339,11 +373,16 @@ def main(argv: list[str]) -> int:
         print(f"no SKILL.md in {skill}", file=sys.stderr)
         return 2
     errors, stats = check_skill(skill, project)
+    for warning in stats.get("warnings", []):
+        print(f"WARN {warning}")
     if errors:
         for error in errors:
             print(f"ERROR {error}")
         return 1
-    print(f"{skill.name}: valid ({stats['lines']} lines, {stats['description']} char description)")
+    print(
+        f"{skill.name}: valid ({stats['lines']} lines, {stats['description']} char description, "
+        f"~{stats.get('tokens_est', 0)} tokens est)"
+    )
     return 0
 
 
