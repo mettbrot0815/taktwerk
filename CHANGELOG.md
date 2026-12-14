@@ -34,6 +34,12 @@ were eval-tooling only; this release is the shipped-script half):
   pairwise `compare()` verdicts and word-building echo hints (stem/suffix/
   compound element, landed from `fix/rhyme-gold-and-echo`), and JSON groups
   carry `stress` and `relations`.
+- Lean/install: historical audits moved out of the shipped references,
+  duplicated style rules single-sourced, `SKILL.md` trimmed under the
+  5,000-token budget (validator-enforced), installs pointed at the beta
+  zip instead of hand-copying a repo folder, the portable eSpeak DLL is
+  hash-verified before trust, `doctor.py` probes the venv without executing
+  its interpreter, and four redundant branch pointers were deleted.
 - Supply chain: optional-tool installs now go through per-group hashed
   lockfiles in `tools/locks/` (generated with `uv pip compile` from the
   exact direct pins, the single source), used with `--require-hashes` by

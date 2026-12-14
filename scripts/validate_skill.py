@@ -81,11 +81,10 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     if lines > 500:
         errors.append(f"SKILL.md is {lines} lines; keep it under 500")
     # Rough token estimate (~4 chars/token). The Agent Skills guidance is
-    # <500 lines and <~5,000 instruction tokens; Phase 8 tightens this bound
-    # once the body is trimmed below it.
+    # <500 lines and <~5,000 instruction tokens.
     token_estimate = len(body) // 4
-    if token_estimate > 6500:
-        errors.append(f"SKILL.md body is ~{token_estimate} tokens; keep instructions under ~6,500")
+    if token_estimate > 5000:
+        errors.append(f"SKILL.md body is ~{token_estimate} tokens; keep instructions under ~5,000")
 
     for ref in sorted(set(REF_RE.findall(body + "\n" + desc))):
         if not (skill / ref).exists():
