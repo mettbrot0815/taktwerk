@@ -104,6 +104,10 @@ def _add(rows: dict[str, dict], row: dict, source: Path) -> None:
             stored_dumped = json.dumps(rows[tag], ensure_ascii=False)
             canonical_stored = _canonical(stored_dumped)
         except (TypeError, ValueError, RecursionError) as exc:
+            if "duplicate JSON key" in str(exc):
+                raise ValueError(
+                    f"{source}: stored row for tag {tag!r} has duplicate JSON keys ({exc})"
+                ) from exc
             raise ValueError(
                 f"{source}: stored row for tag {tag!r} is not JSON-serializable ({exc})"
             ) from exc
@@ -260,6 +264,16 @@ def self_test() -> int:
             assert "stored row" in str(exc), exc
         else:
             raise AssertionError("mutated stored row was accepted")
+        # A stored row mutated into colliding keys is named as such.
+        colliding: dict[str, dict] = {}
+        _add(colliding, {"tag": "T", 1: "a"}, root / "junk.json")
+        colliding["T"]["1"] = "b"
+        try:
+            _add(colliding, {"tag": "T", 1: "a"}, root / "junk.json")
+        except ValueError as exc:
+            assert "duplicate JSON keys" in str(exc) and "stored row" in str(exc), exc
+        else:
+            raise AssertionError("stored duplicate keys were accepted")
         # Keys that stringify collidingly (1 and "1") must not slip through.
         try:
             _add({}, {"tag": "T", 1: "a", "1": "b"}, root / "junk.json")
