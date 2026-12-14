@@ -94,13 +94,14 @@ what the tool reports, and it says so.
 
 ## Track D - Release and docs debt
 
-- [ ] **D1 No tags, no releases.** `dist/` holds one current beta zip (5.23.0)
-      and 21 archived zips from 5.10.4 to 5.22.5 in `dist/archive/`; `git tag`
-      is empty and `gh release list` returns nothing. `RELEASE.md` promises an
-      annotated tag and a GitHub Release. Decide: tag 5.23.0 now (nothing is
-      published, so no tag gets moved), or drop the tag step and declare the
-      5.23.0 zip the distribution. Do not leave the checklist promising
-      something that never happens.
+- [x] **D1 No tags, no releases - done 2026-12-14.** `v5.23.0` is an annotated
+      tag on `5b10b8f`; the GitHub Release is marked pre-release and carries
+      `taktwerk-beta-5.23.0.zip` (194,552 bytes, SHA-256
+      `CFD298C255B8A1DAB61CF5AB1C2BFA5961EC7F2F68FA30E39DD766B273EB8AC9`).
+      `RELEASE.md` option 2 (verified beta maintenance release, beta label
+      intact) was chosen. `dist/` still holds one current zip plus 21 archived
+      zips; the release asset is the public copy. The `npx skills add`
+      re-install from `RELEASE.md` §8 was not run.
 - [ ] **D2 `RELEASE-READINESS.md` is stuck at 5.11.9** and its header says later
       versions must re-collect evidence. Either run the gate on the current line
       or mark the file historical and point to `RELEASE.md`.
