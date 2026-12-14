@@ -55,6 +55,20 @@ def _has_visible(text: str) -> bool:
     return bool(_strip_invisible(text))
 
 
+def _plain_str(value: object) -> str | None:
+    """Plain-str copy of a real str value, else None.
+
+    `__class__`-spoofed objects pass isinstance but are not str storage;
+    str.__str__ on them raises TypeError, which must not leak.
+    """
+    if not isinstance(value, str):
+        return None
+    try:
+        return str.__str__(value)
+    except Exception:
+        return None
+
+
 def _safe_repr(value: object) -> str:
     try:
         # Plain-normalize: a __repr__ returning a str subclass with a
@@ -151,9 +165,10 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             raw_id = row.get("id")
         except Exception as exc:
             raise ValueError(f"row lookup failed ({_safe_repr(exc)})") from exc
-        if not isinstance(raw_id, str) or not str.__str__(raw_id).strip():
+        plain_id = _plain_str(raw_id)
+        pair_id = plain_id.strip() if plain_id is not None else ""
+        if not pair_id:
             raise ValueError(f"pair row without an id: {_safe_repr(row)}")
-        pair_id = str.__str__(raw_id).strip()
         if pair_id in seen:
             raise ValueError(f"duplicate pair id {pair_id!r}")
         seen.add(pair_id)
@@ -166,11 +181,10 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             raw_b = row.get("pair_b")
         except Exception as exc:
             raise ValueError(f"pair {pair_id!r}: row lookup failed ({_safe_repr(exc)})") from exc
-        stratum = str.__str__(raw_stratum).strip().lower() if isinstance(raw_stratum, str) else ""
-        if isinstance(raw_a, str):
-            raw_a = str.__str__(raw_a)
-        if isinstance(raw_b, str):
-            raw_b = str.__str__(raw_b)
+        plain_stratum = _plain_str(raw_stratum)
+        stratum = plain_stratum.strip().lower() if plain_stratum is not None else ""
+        raw_a = _plain_str(raw_a)
+        raw_b = _plain_str(raw_b)
         # Capture presence and label exactly once: a mapping whose get /
         # __contains__ change answers between calls must not smuggle a
         # second, spoofed label into the fallback below.
@@ -180,7 +194,7 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         except Exception as exc:
             raise ValueError(f"pair {pair_id!r}: truth lookup failed ({_safe_repr(exc)})") from exc
         if isinstance(label, str):
-            label = str.__str__(label)  # plain str: subclass hooks cannot spoof
+            label = _plain_str(label)  # plain str or None: subclass hooks cannot spoof
         # Truthiness is read exactly once: a stateful label must not be
         # re-interrogated by the fallback below.
         if isinstance(label, str):
@@ -582,6 +596,26 @@ def self_test() -> int:
             assert "without an id" in str(exc), exc
         else:
             raise AssertionError("evil-format repr leaked a RuntimeError")
+
+        class _SpoofStrObj:
+            @property
+            def __class__(self):  # type: ignore[override]
+                return str
+
+        try:
+            score(
+                [{"id": _SpoofStrObj(), "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
+                {},
+            )
+        except ValueError as exc:
+            assert "without an id" in str(exc), exc
+        else:
+            raise AssertionError("class-spoofed id leaked a TypeError")
+        spoof_label_scored = score(
+            [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
+            {"p9": _SpoofStrObj()},
+        )
+        assert spoof_label_scored["correct"] == 1, spoof_label_scored
 
         class _Flip:
             calls = 0
