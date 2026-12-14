@@ -32,8 +32,9 @@ project: bands and projects consume it, they do not own it.
   own lyric, never a whole lyric, and never anyone else's.
 - **Suno only, German first.** English is the second language; no third language
   without a native tester. No other engines or cross-engine portability claims;
-  no generic "AI music" wording. Core scripts are tested across Windows, Linux
-  and macOS, which is an operating-system support claim, not engine portability.
+  no generic "AI music" wording. Core scripts are tested on Windows and Linux
+  (macOS support dropped 2026-12-14), which is an operating-system support
+  claim, not engine portability.
 - **Know which claim you are making.**
   - **Fact** (model, plan, limit, tag behaviour): a source in
     `references/sources.md`, a confidence label and the date checked. Prefer the
@@ -84,7 +85,7 @@ project: bands and projects consume it, they do not own it.
   allowlist entry to silence a finding; remove the secret and rotate it.
 - CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, all core
   self-tests, the beta-package self-test, annotated rap-example validation and
-  every example file on Windows, Ubuntu and macOS; a second
+  every example file on Windows and Ubuntu (macOS dropped 2026-12-14); a second
   Windows `optional-tools` job installs gruut/librosa/faster-whisper and runs
   the G2P and audio smoke tests. Secret scanning stays in pre-commit. No skipped
   steps.
