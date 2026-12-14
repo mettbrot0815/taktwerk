@@ -315,31 +315,42 @@ def _lexical_abs(path: Path) -> Path:
     return Path(os.path.abspath(candidate))
 
 
-def _parent_dir(path: Path) -> str:
-    """Resolved immediate parent directory of the lexical absolute path.
+def _resolved_dir(path: Path, levels: int) -> str:
+    """Resolved ancestor directory `levels` above the lexical path.
 
-    The parent is resolved (directory junctions/symlinks followed) but
+    Ancestors are resolved (directory junctions/symlinks followed) but
     the final file component never is, so POSIX venv bin/python links
-    keep their own venv's bin directory while aliased spellings of the
-    same directory still compare equal.
+    keep their own venv while aliased spellings of the same directory
+    still compare equal.
     """
+    ancestor = _lexical_abs(path)
+    for _ in range(levels):
+        ancestor = ancestor.parent
     try:
-        return os.path.normcase(str(_lexical_abs(path).parent.resolve()))
+        return os.path.normcase(str(ancestor.resolve()))
     except OSError:
-        return os.path.normcase(str(_lexical_abs(path).parent))
+        return os.path.normcase(str(ancestor))
+
+
+def _parent_dir(path: Path) -> str:
+    return _resolved_dir(path, 1)
+
+
+def _grandparent_dir(path: Path) -> str:
+    return _resolved_dir(path, 2)
 
 
 def _same_interpreter(python: Path) -> bool:
     """True when `python` is the interpreter running this process.
 
-    Plain equality, or: same canonical file *and* same parent directory.
-    Canonicalising both sides first would make the parent comparison
-    vacuous (equal files trivially share parents) and would conflate
-    distinct POSIX venvs, whose bin/python all symlink to the base
-    interpreter. A bare running name (`python.exe` from a PATH
-    launcher) carries no launch-time record, so identity is only claimed
-    for the identical bare spelling; everything else falls back to the
-    filesystem probe in `_has_demucs`.
+    Plain equality, or: same canonical file *and* same parent and
+    grandparent (venv root) directories. Canonicalising both sides first
+    would make the directory comparisons vacuous (equal files trivially
+    share parents); comparing only the parent would conflate distinct
+    venvs sharing one resolved Scripts dir. A bare running name
+    (`python.exe` from a PATH launcher) carries no launch-time record,
+    so identity is only claimed for the identical bare spelling;
+    everything else falls back to the filesystem probe in `_has_demucs`.
     """
     running = Path(sys.executable)
     if python == running:
@@ -348,7 +359,9 @@ def _same_interpreter(python: Path) -> bool:
         return False
     if _canonical_exe(python) != _canonical_exe(running):
         return False
-    return _parent_dir(python) == _parent_dir(running)
+    return _parent_dir(python) == _parent_dir(running) and _grandparent_dir(
+        python
+    ) == _grandparent_dir(running)
 
 
 def _has_demucs(python: Path) -> bool:
@@ -657,11 +670,15 @@ def self_test(lite: bool = False) -> int:
         fake_python.write_bytes(b"")
         alias = Path(fake_tmp) / "alias-venv"
         try:
-            linked = subprocess.run(
-                ["cmd", "/c", "mklink", "/J", str(alias), str(fake_venv)],
-                capture_output=True,
-            )
-            junction_ok = linked.returncode == 0
+            if sys.platform == "win32":
+                linked = subprocess.run(
+                    ["cmd", "/c", "mklink", "/J", str(alias), str(fake_venv)],
+                    capture_output=True,
+                )
+                junction_ok = linked.returncode == 0 and alias.is_dir()
+            else:
+                os.symlink(fake_venv, alias, target_is_directory=True)
+                junction_ok = alias.is_dir()
         except OSError:
             junction_ok = False
         if junction_ok:
