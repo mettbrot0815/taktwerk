@@ -53,33 +53,34 @@ phase, items are in dependency order; do not skip ahead.
 Files: `.github/eval/ranking/score_rankings.py`,
 `.github/eval/human/rhyme-gold/score_rhyme_gold.py` and `check_rhyme_set.py`.
 
-- [ ] **1.1 Schema-validate at load.** Dict root; `pack`/`tester` strings;
+- [x] **1.1 Schema-validate at load.** Dict root; `pack`/`tester` strings;
       `order: list[str]`; `topics`/`ratings`/`cuts` dicts of dicts; `pairs` list
       of dicts. Today a top-level list, `"ratings":{"a":5}`, or `"cuts":"abc"`
       raises an uncaught traceback; `main` catches only `OSError/ValueError`.
-- [ ] **1.2 Cross-check pack and key.** Require `results pack == pack["id"] ==
+- [x] **1.2 Cross-check pack and key.** Require `results pack == pack["id"] ==
       key["pack"]` and `set(order) == pack item ids`. Today fabricated items
       score cleanly and a wrong key silently inverts the arms.
-- [ ] **1.3 Pair-vote integrity.** Per tester: unique pair ids, choice in
+- [x] **1.3 Pair-vote integrity.** Per tester: unique pair ids, choice in
       `{a,b,tie}`. Today duplicate pairs double-count and invalid choices
       vanish from the total without a warning. Validate key pair arms are
       exactly `{left,right}`; a tied majority must report `tie`, not whichever
       file came first.
-- [ ] **1.4 Numeric ranges.** Ratings/topics: finite numbers in the form's
+- [x] **1.4 Numeric ranges.** Ratings/topics: finite numbers in the form's
       range (1-5). Today `true` counts as 1, `999` passes, `NaN` poisons a
       mean, and cut `index: true` is accepted as line 2. Emit per-metric counts
       or stop reporting one global `n`.
-- [ ] **1.5 Rhyme-gold loaders.** Open CSVs as `utf-8-sig` (an Excel BOM today
+- [x] **1.5 Rhyme-gold loaders.** Open CSVs as `utf-8-sig` (an Excel BOM today
       returns `{}` labels); reject duplicate ids, id-less rows, and unknown
       `confidence`/`line_end_ok` values; only the *default* adjudication path
       may be absent - an explicit missing `--adjudication` path must error.
-- [ ] **1.6 Output injection.** One shared `write_csv` (the two copies are
+- [x] **1.6 Output injection.** One shared `write_csv` (the two copies are
       byte-identical today): prefix cells starting with `= + - @` tab/CR/LF
       with `'`. Strip newlines/control chars from tester and pack names in
       `summary.md` headers. Research basis below.
-- [ ] **1.7 Loader-level tests.** The current self-tests build dicts in memory
+- [x] **1.7 Loader-level tests.** The current self-tests build dicts in memory
       and never touch `load_results` or the CSV loaders. Add tests for every
       trigger in 1.1-1.6 and wire them into CI's eval self-test step.
+- Done 2026-12-14: loader/cross-check/CSV tests pass in-cluster self-tests; real 2026-12-13 tester export still loads and scores.
 - **Done when:** every trigger above produces `error: <file>: <reason>` with
   exit 1, and a clean fabricated-items/wrong-key case is refused.
 

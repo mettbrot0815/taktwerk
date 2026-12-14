@@ -16,13 +16,79 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import statistics
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
 TOOL = "taktwerk-rank"
 VERSION = 1
+RATING_RANGE = (1, 5)
+
+
+def _valid_rating(value: object) -> bool:
+    return (
+        type(value) in (int, float)
+        and math.isfinite(value)
+        and RATING_RANGE[0] <= value <= RATING_RANGE[1]
+    )
+
+
+def _validate_result(data: object, path: Path) -> None:
+    """Reject malformed tester files at the load boundary, with the filename."""
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: top level must be a JSON object")
+    if data.get("tool") != TOOL or data.get("version") != VERSION:
+        raise ValueError(f"{path}: not a {TOOL} v{VERSION} result")
+    pack = data.get("pack")
+    if not isinstance(pack, str) or not pack.strip():
+        raise ValueError(f"{path}: missing pack id")
+    tester = data.get("tester")
+    if not isinstance(tester, str) or not tester.strip():
+        raise ValueError(f"{path}: missing tester")
+    order = data.get("order")
+    if not isinstance(order, list) or not all(isinstance(x, str) and x for x in order):
+        raise ValueError(f"{path}: order must be a list of item id strings")
+    if len(set(order)) != len(order):
+        raise ValueError(f"{path}: order contains duplicate item ids")
+    pairs = data.get("pairs") or []
+    if len(order) < 2 and not pairs:
+        raise ValueError(f"{path}: order is too short and there are no pairs")
+    topics = data.get("topics") or {}
+    if not isinstance(topics, dict) or not all(_valid_rating(v) for v in topics.values()):
+        raise ValueError(f"{path}: topics must be numbers in {RATING_RANGE[0]}-{RATING_RANGE[1]}")
+    ratings = data.get("ratings") or {}
+    if not isinstance(ratings, dict):
+        raise ValueError(f"{path}: ratings must be an object of objects")
+    for item, per_axis in ratings.items():
+        if not isinstance(per_axis, dict) or not all(_valid_rating(v) for v in per_axis.values()):
+            raise ValueError(f"{path}: ratings.{item} must be numbers in 1-5")
+    cuts = data.get("cuts") or {}
+    if not isinstance(cuts, dict):
+        raise ValueError(f"{path}: cuts must be an object")
+    for item, cut in cuts.items():
+        if not isinstance(cut, dict) or type(cut.get("index")) is not int or cut["index"] < 0:
+            raise ValueError(f"{path}: cuts.{item} needs a non-negative integer index")
+    if not isinstance(pairs, list):
+        raise ValueError(f"{path}: pairs must be a list")
+    seen_pairs: set[str] = set()
+    for pair in pairs:
+        if not isinstance(pair, dict) or not isinstance(pair.get("id"), str) or not pair["id"]:
+            raise ValueError(f"{path}: every pair needs a string id")
+        if pair["id"] in seen_pairs:
+            raise ValueError(f"{path}: duplicate pair id {pair['id']!r} for one tester")
+        seen_pairs.add(pair["id"])
+        choice = pair.get("choice")
+        if choice is not None and choice not in ("a", "b", "tie"):
+            raise ValueError(f"{path}: pair {pair['id']}: invalid choice {choice!r}")
+        pair_cuts = pair.get("cuts") or {}
+        if not isinstance(pair_cuts, dict) or not all(
+            isinstance(c, dict) and type(c.get("index")) is int and c["index"] >= 0
+            for c in pair_cuts.values()
+        ):
+            raise ValueError(f"{path}: pair {pair['id']}: cuts need integer indexes")
 
 
 def expand(paths: list[Path]) -> list[Path]:
@@ -43,22 +109,14 @@ def load_results(paths: list[Path]) -> list[dict]:
     seen = set()
     for path in files:
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
         except (OSError, json.JSONDecodeError) as exc:
             raise ValueError(f"{path}: {exc}") from exc
-        if data.get("tool") != TOOL or data.get("version") != VERSION:
-            raise ValueError(f"{path}: not a {TOOL} v{VERSION} result")
-        tester = str(data.get("tester", "")).strip()
-        if not tester:
-            raise ValueError(f"{path}: missing tester")
+        _validate_result(data, path)
+        tester = data["tester"].strip()
         if tester in seen:
-            raise ValueError(f"duplicate tester {tester!r}")
+            raise ValueError(f"{path}: duplicate tester {tester!r}")
         seen.add(tester)
-        order = data.get("order")
-        if not isinstance(order, list) or len(set(order)) != len(order):
-            raise ValueError(f"{path}: order must be a list of unique item ids")
-        if len(order) < 2 and not data.get("pairs"):
-            raise ValueError(f"{path}: order is too short and there are no pairs")
         data["_path"] = str(path)
         results.append(data)
     packs = {result.get("pack") for result in results}
@@ -77,8 +135,13 @@ def rank_table(results: list[dict]) -> list[dict]:
     rows = []
     for item in items:
         ranks = [result["order"].index(item) + 1 for result in results]
-        topics = [(result.get("topics") or {}).get(item) for result in results]
-        topics = [topic for topic in topics if isinstance(topic, (int, float))]
+
+        def _mapping(result: dict, field: str) -> dict:
+            value = result.get(field)
+            return value if isinstance(value, dict) else {}
+
+        topics = [_mapping(result, "topics").get(item) for result in results]
+        topics = [topic for topic in topics if _valid_rating(topic)]
         row = {
             "item": item,
             "n": m,
@@ -89,10 +152,13 @@ def rank_table(results: list[dict]) -> list[dict]:
             "sum_rank": sum(ranks),
             "topic_mean": sum(topics) / len(topics) if topics else None,
         }
-        for key in ("natural", "craft", "voice", "memory"):
-            values = [(result.get("ratings") or {}).get(item, {}).get(key) for result in results]
-            values = [value for value in values if isinstance(value, (int, float))]
-            row[f"{key}_mean"] = sum(values) / len(values) if values else None
+        for axis in ("natural", "craft", "voice", "memory"):
+            values = []
+            for result in results:
+                per_item = _mapping(result, "ratings").get(item)
+                if isinstance(per_item, dict) and _valid_rating(per_item.get(axis)):
+                    values.append(per_item[axis])
+            row[f"{axis}_mean"] = sum(values) / len(values) if values else None
         rows.append(row)
     rows.sort(key=lambda row: (row["mean"], row["item"]))
     return rows
@@ -115,11 +181,12 @@ def kendall_w(results: list[dict]) -> float | None:
 def cut_table(results: list[dict]) -> list[dict]:
     counts: dict[str, Counter] = defaultdict(Counter)
     for result in results:
-        for item, cut in (result.get("cuts") or {}).items():
+        cuts = result.get("cuts") if isinstance(result.get("cuts"), dict) else {}
+        for item, cut in cuts.items():
             if not isinstance(cut, dict):
                 continue
             index = cut.get("index")
-            if not isinstance(index, int) or index < 0:
+            if type(index) is not int or index < 0:
                 continue
             counts[item][(index, str(cut.get("text", "")))] += 1
     rows = []
@@ -132,30 +199,49 @@ def cut_table(results: list[dict]) -> list[dict]:
     return rows
 
 
+def _dict_pairs(result: dict) -> list[dict]:
+    pairs = result.get("pairs")
+    if not isinstance(pairs, list):
+        return []
+    return [pair for pair in pairs if isinstance(pair, dict)]
+
+
 def pair_table(results: list[dict], key: dict | None = None) -> list[dict]:
     pair_ids = sorted(
         {
             pair.get("id")
             for result in results
-            for pair in (result.get("pairs") or [])
-            if pair.get("id")
+            for pair in _dict_pairs(result)
+            if isinstance(pair.get("id"), str) and pair.get("id")
         }
     )
     keys = (key or {}).get("pairs", {})
-    arms = (key or {}).get("arms", {})
+    if not isinstance(keys, dict):
+        raise ValueError("key pairs must be an object")
+    raw_arms = (key or {}).get("arms", {})
+    arms = raw_arms if isinstance(raw_arms, dict) else {}
+    for pair_id in pair_ids:
+        side = keys.get(pair_id)
+        if side is not None and (
+            not isinstance(side, dict) or {side.get("a"), side.get("b")} != {"left", "right"}
+        ):
+            raise ValueError(f"key pair {pair_id!r}: a/b must map to left and right exactly once")
     rows = []
     for pair_id in pair_ids:
         choices = [
             pair.get("choice")
             for result in results
-            for pair in (result.get("pairs") or [])
+            for pair in _dict_pairs(result)
             if pair.get("id") == pair_id
         ]
         counts = Counter(choice for choice in choices if choice in ("a", "b", "tie"))
         total = sum(counts.values())
         if not total:
             continue
-        majority, count = counts.most_common(1)[0]
+        ranked = counts.most_common()
+        majority, count = ranked[0]
+        if len(ranked) > 1 and ranked[1][1] == count:
+            majority = "tie"
         side = keys.get(pair_id) or {}
         a_side, b_side = side.get("a"), side.get("b")
         row = {
@@ -183,13 +269,13 @@ def pair_table(results: list[dict], key: dict | None = None) -> list[dict]:
 def pair_cut_table(results: list[dict]) -> list[dict]:
     counts: dict[tuple[str, str], Counter] = defaultdict(Counter)
     for result in results:
-        for pair in result.get("pairs") or []:
-            cuts = pair.get("cuts") or {}
+        for pair in _dict_pairs(result):
+            cuts = pair.get("cuts") if isinstance(pair.get("cuts"), dict) else {}
             for side, cut in cuts.items():
                 if side not in ("a", "b") or not isinstance(cut, dict):
                     continue
                 index = cut.get("index")
-                if not isinstance(index, int) or index < 0:
+                if type(index) is not int or index < 0:
                     continue
                 counts[(str(pair.get("id")), side)][(index, str(cut.get("text", "")))] += 1
     rows = []
@@ -212,23 +298,36 @@ def pair_cut_table(results: list[dict]) -> list[dict]:
 def labels(pack: dict | None) -> tuple[dict, dict]:
     if not pack:
         return {}, {}
+    items = pack.get("items") if isinstance(pack.get("items"), list) else []
+    pairs = pack.get("pairs") if isinstance(pack.get("pairs"), list) else []
     item_labels = {
-        item.get("id"): item.get("label") or item.get("id") for item in pack.get("items", [])
+        item.get("id"): item.get("label") or item.get("id")
+        for item in items
+        if isinstance(item, dict)
     }
-    pair_labels = {pair.get("id"): pair for pair in pack.get("pairs", [])}
+    pair_labels = {pair.get("id"): pair for pair in pairs if isinstance(pair, dict)}
     return item_labels, pair_labels
+
+
+def _csv_safe(value: object) -> object:
+    """Neutralise spreadsheet formula cells from untrusted tester text."""
+    if isinstance(value, str):
+        stripped = value.lstrip(" \t\r\n")
+        if stripped[:1] in ("=", "+", "-", "@"):
+            return "'" + value
+    return value
 
 
 def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({field: _csv_safe(row.get(field, "")) for field in fields} for row in rows)
 
 
 def markdown_table(headers: list[str], rows: list[list[object]]) -> str:
     def cell(value: object) -> str:
-        return str(value).replace("|", "\\|").replace("\n", " ")
+        return str(value).replace("|", "\\|").replace("\r", " ").replace("\n", " ")
 
     lines = ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)]
     lines += ["| " + " | ".join(cell(value) for value in row) + " |" for row in rows]
@@ -243,9 +342,10 @@ RATING_KEYS = ("natural", "craft", "voice", "memory")
 
 
 def rating_mean(result: dict, item: str) -> float | None:
-    ratings = (result.get("ratings") or {}).get(item) or {}
-    values = [ratings.get(key) for key in RATING_KEYS]
-    values = [value for value in values if isinstance(value, (int, float))]
+    ratings = result.get("ratings") if isinstance(result.get("ratings"), dict) else {}
+    per_item = ratings.get(item) if isinstance(ratings.get(item), dict) else {}
+    values = [per_item.get(key) for key in RATING_KEYS]
+    values = [value for value in values if _valid_rating(value)]
     return sum(values) / len(values) if values else None
 
 
@@ -305,7 +405,38 @@ def data_checks(results: list[dict]) -> list[str]:
     return checks
 
 
+def _one_line(value: object) -> str:
+    return str(value).replace("\r", " ").replace("\n", " ")
+
+
+def _cross_check(results: list[dict], pack: dict | None, key: dict | None) -> None:
+    """Refuse to score results against a different pack or key than their own."""
+    pack_id = results[0].get("pack") if results else None
+    if key is not None and key.get("pack") != pack_id:
+        raise ValueError(f"key belongs to pack {key.get('pack')!r}, results belong to {pack_id!r}")
+    if pack is None:
+        return
+    if pack.get("id") != pack_id:
+        raise ValueError(f"pack id {pack.get('id')!r} does not match results pack {pack_id!r}")
+    items = pack.get("items") if isinstance(pack.get("items"), list) else []
+    item_ids = {item.get("id") for item in items if isinstance(item, dict) and item.get("id")}
+    if item_ids and item_ids != set(results[0].get("order") or []):
+        raise ValueError("results do not rank the items in this pack")
+    pack_pairs = pack.get("pairs") if isinstance(pack.get("pairs"), list) else []
+    pack_pair_ids = {
+        pair.get("id") for pair in pack_pairs if isinstance(pair, dict) and pair.get("id")
+    }
+    if pack_pair_ids:
+        result_pair_ids = {
+            pair.get("id") for result in results for pair in _dict_pairs(result) if pair.get("id")
+        }
+        unknown = result_pair_ids - pack_pair_ids
+        if unknown:
+            raise ValueError(f"results contain pairs not in this pack: {sorted(unknown)}")
+
+
 def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | None = None) -> dict:
+    _cross_check(results, pack, key)
     out_dir.mkdir(parents=True, exist_ok=True)
     ranks = rank_table(results)
     cuts = cut_table(results)
@@ -369,7 +500,9 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
         ],
     )
 
-    testers = ", ".join(sorted(result["tester"] for result in results))
+    testers = ", ".join(
+        _one_line(result["tester"]) for result in sorted(results, key=lambda r: r["tester"])
+    )
     rank_rows = [
         [
             position,
@@ -456,7 +589,7 @@ def score(results: list[dict], pack: dict | None, out_dir: Path, key: dict | Non
     lines = [
         "# Taktwerk ranking summary",
         "",
-        f"- Pack: `{results[0].get('pack')}`",
+        f"- Pack: `{_one_line(results[0].get('pack'))}`",
         f"- Testers: {len(results)} ({testers})",
         f"- Items: {len(ranks)}",
         f"- Kendall's W: {'n/a' if w is None else f'{w:.3f}'}",
@@ -587,6 +720,69 @@ def self_test() -> int:
     checks = data_checks(inverted)
     assert any("opposite" in check for check in checks), checks
     assert any("no weakest line" in check for check in checks), checks
+
+    # Loader boundary: malformed files are refused with the filename, and
+    # duplicate/invalid pair votes never reach the tables.
+    def _load_error(payload: object, name: str) -> str:
+        folder = Path(tempfile.mkdtemp())
+        target = folder / name
+        target.write_text(json.dumps(payload), encoding="utf-8")
+        try:
+            load_results([target])
+        except ValueError as exc:
+            return str(exc)
+        raise AssertionError(f"{name} was accepted")
+
+    base = {"tool": TOOL, "version": VERSION, "pack": "p", "tester": "T1", "order": ["a", "b"]}
+    assert "top level" in _load_error([1, 2], "list.json")
+    assert "topics" in _load_error({**base, "topics": {"a": True}}, "bool.json")
+    assert "ratings" in _load_error({**base, "ratings": {"a": {"natural": 999}}}, "range.json")
+    assert "ratings" in _load_error({**base, "ratings": {"a": 5}}, "scalar.json")
+    dup_pairs = {**base, "pairs": [{"id": "p1", "choice": "a"}, {"id": "p1", "choice": "a"}]}
+    assert "duplicate pair" in _load_error(dup_pairs, "dup.json")
+    bad_choice = {**base, "pairs": [{"id": "p1", "choice": "x"}]}
+    assert "invalid choice" in _load_error(bad_choice, "choice.json")
+
+    tied = pair_table(
+        [
+            {"pairs": [{"id": "p1", "choice": "a"}]},
+            {"pairs": [{"id": "p1", "choice": "b"}]},
+        ]
+    )
+    assert tied[0]["majority"] == "tie", tied
+    try:
+        pair_table(
+            [{"pairs": [{"id": "p1", "choice": "a"}]}],
+            {"pairs": {"p1": {"a": "banana", "b": "left"}}, "arms": {}},
+        )
+    except ValueError as exc:
+        assert "left and right" in str(exc), exc
+    else:
+        raise AssertionError("invalid key arms were accepted")
+
+    # Pack/key cross-checks and CSV neutralisation.
+    good_results = [
+        {"tool": TOOL, "version": VERSION, "pack": "real", "tester": "T1", "order": ["x", "y"]}
+    ]
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "out"
+        try:
+            score(good_results, {"id": "real", "items": [{"id": "other"}]}, out)
+        except ValueError as exc:
+            assert "do not rank" in str(exc), exc
+        else:
+            raise AssertionError("fabricated items were accepted against a pack")
+        try:
+            score(good_results, None, out, {"pack": "OTHER", "pairs": {}, "arms": {}})
+        except ValueError as exc:
+            assert "belongs to pack" in str(exc), exc
+        else:
+            raise AssertionError("a wrong-pack key was accepted")
+        csv_path = Path(tmp) / "cuts.csv"
+        write_csv(csv_path, [{"item": "=cmd|calc", "text": "plain"}], ["item", "text"])
+        assert csv_path.read_text(encoding="utf-8").splitlines()[1].startswith("'=cmd"), (
+            csv_path.read_text(encoding="utf-8")
+        )
     print("self-test ok")
     return 0
 
@@ -609,7 +805,7 @@ def main(argv: list[str]) -> int:
         pack = json.loads(args.pack.read_text(encoding="utf-8")) if args.pack else None
         key = json.loads(args.key.read_text(encoding="utf-8")) if args.key else None
         data = score(results, pack, args.out, key)
-    except (OSError, ValueError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(f"testers: {len(results)}")
