@@ -24,6 +24,11 @@ were eval-tooling only; this release is the shipped-script half):
 - `rhyme_lab.py --index` no longer follows symlinks and caps the file count;
   `tools/audio/take_check.py` caps input size, reports corrupt audio as a
   one-line error, and its self-test fails when librosa is missing.
+- Ranking/pack builders refuse corrupting inputs (slug ids, string lines,
+  fence-bound examples, `\u003c` payload escaping), write blinding keys
+  outside the distributable form folder, and `ranking_form.py` honours
+  `--out`, falls back to a built form only when building fails, and no
+  longer claims the beta zip ships a form it does not ship.
 
 - Published `v5.23.0`: annotated tag on `5b10b8f`, pre-release GitHub
   Release, zip asset `taktwerk-beta-5.23.0.zip` (194,552 bytes, SHA-256

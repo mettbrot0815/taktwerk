@@ -27,22 +27,41 @@ ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 # Deliberately narrow. A broad "starts with I'll" rule could eat a lyric line;
 # these patterns only match an agent announcing that it is about to load a skill.
 NARRATION = re.compile(
-    r"^(i'?ll (load|read|open|check) the skill|"
-    r"i (will|am going to) (load|read|open|check) the skill|"
-    r"loaded the skill|"
-    r"(lade|ich lade|als nächstes lade ich) (zuerst |jetzt )?(die |den )?skill)",
+    r"^(i'?ll (load|read|open|check) (the )?(?:\w+ )?skill\b|"
+    r"i (will|am going to) (load|read|open|check) (the )?(?:\w+ )?skill\b|"
+    r"loaded the skill\b|"
+    r"(lade|ich lade|als nächstes lade ich) (zuerst |jetzt )?(die |den )?skill\b)",
     re.IGNORECASE,
 )
+SKILL_HEADING = re.compile(r"^#{1,6}\s+.*\b(skill|taktwerk)\b", re.IGNORECASE)
 
 
 def strip_narration(text: str) -> tuple[str, int]:
     keep, dropped = [], 0
     for line in text.splitlines():
-        if line.strip() and NARRATION.match(line.strip()):
+        stripped = line.strip()
+        if stripped and (NARRATION.match(stripped) or SKILL_HEADING.match(stripped)):
             dropped += 1
             continue
         keep.append(line.rstrip())
     return "\n".join(keep).strip(), dropped
+
+
+def self_test() -> int:
+    text, dropped = strip_narration(
+        "I'll load the Taktwerk skill first.\n"
+        "## Taktwerk version\n"
+        "# Skill geladen\n"
+        "Echte Zeile eins\n"
+        "I'll load the truck tomorrow\n"
+    )
+    assert dropped == 3, (text, dropped)
+    assert "Echte Zeile eins" in text
+    assert "truck" in text
+    text, dropped = strip_narration("I'll load the skill first.\n")
+    assert text == "" and dropped == 1
+    print("self-test ok")
+    return 0
 
 
 def main() -> None:
@@ -52,16 +71,21 @@ def main() -> None:
     ap.add_argument(
         "--seed",
         type=int,
-        required=True,
-        help="private seed for the blind assignment; never commit it",
+        default=None,
+        help="private seed for the blind assignment; required unless --self-test",
     )
+    ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
+    if args.self_test:
+        raise SystemExit(self_test())
+    if args.seed is None:
+        ap.error("--seed is required for a real build; do not commit it")
     root = Path(args.samples)
     out = Path(args.out or args.samples)
     out.mkdir(parents=True, exist_ok=True)
 
     rng = random.Random(args.seed)  # fixed seed: the assignment is reproducible
-    packs, key, dropped = {}, {}, {}
+    packs, key, dropped, empty = {}, {}, {}, []
     for case in ("W01", "W02", "W03", "W04", "W05"):
         items = []
         for arm in ("A", "B"):
@@ -73,6 +97,9 @@ def main() -> None:
                 text, d = strip_narration(path.read_text(encoding="utf-8"))
                 if d:
                     dropped[tag] = d
+                if not text:
+                    empty.append(tag)
+                    continue
                 sid = "".join(rng.choice(ALPHABET) for _ in range(4))
                 while sid in key:
                     sid = "".join(rng.choice(ALPHABET) for _ in range(4))
@@ -85,6 +112,7 @@ def main() -> None:
         json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
 
+    written: set[str] = set()
     for case, items in packs.items():
         for order in ("forward", "reverse"):
             seq = items if order == "forward" else list(reversed(items))
@@ -97,7 +125,16 @@ def main() -> None:
             ]
             for sid, _arm, text in seq:
                 doc += [f"## Text {sid}", "", "```text", text, "```", ""]
-            (out / f"blind-{case}-{order}.md").write_text("\n".join(doc), encoding="utf-8")
+            name = f"blind-{case}-{order}.md"
+            (out / name).write_text("\n".join(doc), encoding="utf-8")
+            written.add(name)
+    # Remove packs from earlier runs so a stale pack can never sit beside a
+    # freshly written key that does not describe it.
+    removed = 0
+    for stale in out.glob("blind-*.md"):
+        if stale.name not in written:
+            stale.unlink()
+            removed += 1
 
     print(
         json.dumps(
@@ -105,6 +142,8 @@ def main() -> None:
                 "texts": {k: len(v) for k, v in packs.items()},
                 "key": len(key),
                 "narration_lines_dropped": dropped,
+                "empty_after_strip": empty,
+                "stale_packs_removed": removed,
             },
             ensure_ascii=False,
         )
