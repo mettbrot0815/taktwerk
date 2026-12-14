@@ -11,8 +11,10 @@ down.
 ## 2026-12-14 audit hardening - ordered execution list
 
 Source: full-repo audit at `71a21c4` (branch `eval/blind-test-round2`), findings
-reproduced locally unless noted. **This order preempts Tracks A-D below until
-Phase 2 is done.** Reason: Tracks A and B produce evidence (render checks,
+reproduced locally unless noted. **Status 2026-12-14: Phases 0-8 implemented**
+(see Done notes per phase; the only deferred half is 6.4's label scoring,
+which waits for Track B6). This order preempted Tracks A-D until Phase 2 was
+done. Reason: Tracks A and B produce evidence (render checks,
 native review, blind tests). Evidence produced through a pipeline that can
 fabricate, drop, or mislabel judgments is worse than no evidence. Inside a
 phase, items are in dependency order; do not skip ahead.
@@ -537,6 +539,9 @@ what the tool reports, and it says so.
   (Phases 0-8) preempts Tracks A-D until Phase 2 is done: evidence integrity
   first, then core correctness, supply chain, docs truth, lean cleanup. The
   round-2 seed rotation (Phase 0) blocks sending any pack.
+- 2026-12-14: Phases 0-8 implemented on `eval/blind-test-round2` (skill
+  5.23.1, unreleased). Tracks A-D resume below; B6 labels remain the gate for
+  rhyme-tool scoring (6.4) and B1/B5 evidence.
 
 - 2026-12-14: order A → B → C.
 - 2026-12-14: no Suno downloader tooling; owner-supplied files only (ToS and
