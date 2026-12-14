@@ -78,15 +78,6 @@ python scripts/check_update.py
 
 It compares the local version with `main` and never installs anything.
 
-## Ranking the examples (one-time)
-
-`ranking.html` is a one-time, optional form for the teaching examples. It is not
-part of writing a song and is not repeated per track. Open it, or tell your
-agent **„start the ranking“**, then enter a code, sort the texts (strongest at
-the top), pick the weakest line in each, and rate naturalness, craft, voice,
-memorability and topic interest. Export JSON and send it back with your report.
-It runs entirely in your browser.
-
 ## First session, 15 minutes
 
 1. **A German rap song, no brief.** Say only: "Use Taktwerk. I want a German rap
@@ -198,6 +189,11 @@ Your lyrics stay yours. Issues are public: do not paste a whole lyric, anyone
 else's lyrics, private paths, your Suno login, API keys or downloads. One line
 you wrote is enough to show the problem; a line number and a short description
 are usually better.
+
+The core makes one optional network call: `python scripts/check_update.py`
+performs a single read-only GET to `raw.githubusercontent.com` to compare the
+version. It sends no local data beyond the request, installs nothing and has no
+telemetry. Every other core script runs offline.
 
 ## Share
 
