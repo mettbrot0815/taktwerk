@@ -25,15 +25,14 @@ checker when you want a mechanical pass.
    diff before replacing anything.
 
 **Ask for the mode first — every new song.** One line, DEEP named as the
-default: `DEEP (full package) or QUICK (one fast draft)?` Silence, "egal",
-"mach einfach" or answering the
-content questions means DEEP. `prüf`/`check`/`review`/`audit` is DEEP without
-asking; explicit `QUICK`/"kurz" switches. The mode line is question 1 of at
-most 5. Never silently downgrade DEEP to QUICK.
+default: `DEEP (full package) or QUICK (one fast draft)?` Silence or "egal"
+means DEEP. `prüf`/`check`/`review`/`audit` is DEEP without
+asking; `QUICK`/"kurz" switches. Mode counts as Q1 of 5. Never silently
+downgrade DEEP to QUICK.
 
-- **DEEP (default)** — at most four more questions (below), then autonomous:
-  draft, hook candidates, rhyme/checker pass, second look, deliver the
-  finished package (title, style, exclude, lyrics) + one render note.
+- **DEEP (default)** — max. four more questions, then autonomous:
+  draft, hook candidates, rhyme/checker pass, second look, deliver
+  title/style/exclude/lyrics + one render note.
 - **QUICK** — only on request: one draft, one self-check, deliver. No
   subagents, repeated checker runs, IPA tables or extra rounds unless
   asked. Name any real limitation and offer DEEP.
@@ -44,9 +43,11 @@ most 5. Never silently downgrade DEEP to QUICK.
 questions — only unanswered ones, one line each, default by silence:
 
 2. **Thema + Wer singt zu wem?** No idea? `craft.md` §1 move.
-3. **Stimmung + Genre/Tempo?** Suggest 2–3 or take theirs.
+3. **Stimmung + Rap-Subgenre/Tempo?** Offer 2–3 German rap options only
+   (Boom-Bap, Trap, Storytelling, Battle, G-Funk, Horrorcore, Melodic Rap)
+   — never pop/other genres unless the user asks for them.
 4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?**
-5. **Alles andere (optional)?** Length, duet, must-in detail — or "egal".
+5. **Alles andere (optional)?** Or "egal".
 
 Ask as plain chat lines the user can type into — never as closed choices
 without a free-text path ("oder tippe dein eigenes Thema"). Then work
