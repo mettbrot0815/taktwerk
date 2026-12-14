@@ -416,7 +416,7 @@ scoring; the tool/report fix itself does not.
       optional transcript. Missing: vocal separation, word-level alignment,
       vocal-active share, plain verdict.
       Progress 2026-12-14: word-level alignment (`--align`) and Demucs
-      separation hook (`--separate`, hashed lock in `tools/locks/demucs.txt`)
+      separation hook (`--separate`, hashed lock in `tools/locks/demucs.lock`)
       implemented and smoke-tested on the Noir pair (83% tokens heard, base
       model, full mix). Vocal-active share and a demucs end-to-end run are
       still open.
