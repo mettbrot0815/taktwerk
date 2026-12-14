@@ -14,11 +14,14 @@ optional form endpoint (see the hosting note below session.html).
 
 For an informal round with no assigned roles, the page opens in **simple
 mode**: enter any code (e.g. T01), load one round-2 pack (T04/T05/T06), and
-vote left/right on endless A/B take pairs (random orientation, reshuffled
-each round); votes download as one JSON (`ab-<code>.json`) whenever the
-participant taps “Meine Stimmen speichern”. That mode is *not* the
-pre-registered round-2 protocol — the per-set vote there stays the official
-one. The full utility is one tap away (toggle at the top).
+vote Text 1/Text 2 on take pairs — tiered (first 15 pairs use every take
+exactly once, then the remaining 30), briefs interleaved, orientation
+randomized, sticky vote bar with undo, finish screen at 45 instead of
+silent reshuffling; votes download as one JSON (`ab-<code>-<timestamp>.json`,
+explicit take identities) whenever the participant taps “Meine Stimmen
+speichern”. That mode is *not* the pre-registered round-2 protocol — the
+per-set vote there stays the official one. The full utility is one tap away
+(small toggle at the top).
 
 For running all three sessions with one small pool (4 people: P1/P2 label
 rhymes, P3 adjudicates, P4 reviews; everyone ranks, P1–P3 vote blind first),
