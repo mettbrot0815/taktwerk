@@ -143,38 +143,46 @@ Files: `scripts/check_song.py`, `scripts/check_jobs.py`,
 `scripts/check_update.py`, `scripts/validate_skill.py`,
 `tools/audio/take_check.py`.
 
-- [ ] **3.1 Duplicate/wrapped fields are errors.** A second `TITLE:`/`STYLE:`/
+- [x] **3.1 Duplicate/wrapped fields are errors.** A second `TITLE:`/`STYLE:`/
       `EXCLUDE:` line silently overwrites the first and steals lyric lines;
       a wrapped STYLE loses its second line into the lyrics (`check_song.py`
       `parse`). Error on duplicates with line numbers; define multi-line STYLE
       or reject it explicitly.
-- [ ] **3.2 Number tokens.** `einhundert`/`zweihundert` produce no token (the
+- [x] **3.2 Number tokens.** `einhundert`/`zweihundert` produce no token (the
       `--facts` check never sees them); `1.000` becomes `1` and `000`. Add
       hundred-compounds and thousand-separator normalisation.
-- [ ] **3.3 Package escape is an error.** `check_jobs.py` warns but still reads
+- [x] **3.3 Package escape is an error.** `check_jobs.py` warns but still reads
       a `source` that leaves the package folder (including via symlink) and
       exits 0 non-strict. Error and return before reading.
-- [ ] **3.4 One exit-code contract.** `pronunciation_sheet.py` exits 0 on a
+- [x] **3.4 One exit-code contract.** `pronunciation_sheet.py` exits 0 on a
       missing file; `doctor.py`/`check_update.py` traceback when `SKILL.md` is
       missing (check_update promises exit 2); `take_check.py` tracebacks on
       corrupt audio and reports success when its self-test dependency is
       missing. Missing/unreadable input = one-line stderr error, exit 1;
       usage = exit 2.
-- [ ] **3.5 Size cap in `read_text`.** Reject files over a stated cap (lyrics
+- [x] **3.5 Size cap in `read_text`.** Reject files over a stated cap (lyrics
       and jobs are far below 5 MiB) with the existing save-as-UTF-8 style error,
       instead of loading unbounded bytes into every checker. Cap or skip
       symlinks in `rhyme_lab --index` recursion.
-- [ ] **3.6 `validate_skill` honesty.** The version search falls back to the
+- [x] **3.6 `validate_skill` honesty.** The version search falls back to the
       whole file when frontmatter is unclosed, masking a missing
       `metadata.version`; referenced-file checks cover only `SKILL.md`, not
       `references/*.md`. Search frontmatter only, check references' file links
       too, and add the missing `--self-test` with broken-fixture cases (wrong
       folder name, missing version, genre-count mismatch, XML in description).
-- [ ] **3.7 `doctor.py` completeness.** Its `CORE` list omits files its own
+- [x] **3.7 `doctor.py` completeness.** Its `CORE` list omits files its own
       `commands` list tells the user to run (`package_beta.py`). Either the
       list or the commands are wrong; make them agree.
 - **Done when:** each trigger above is a named error with the documented exit
   code, and `validate_skill.py --self-test` runs in CI like every other script.
+  Done 2026-12-14 in 5.23.1: duplicate/inside/continued fields, hundred and
+  thousand-separator tokens, package escape, exit codes (pronunciation missing
+  file exits 1; corrupt audio is a one-line error), 5 MiB read cap, symlink-free
+  index walk, and the new validator self-test (frontmatter-only version,
+  XML description, project-mode reference links, genre-count mismatch) pass.
+  Note: reference-link checking is project-mode only, because shipped
+  references legitimately name repo-only examples (package self-test caught
+  this).
 
 ### Phase 4 - Pack and form builders
 

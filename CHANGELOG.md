@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+## 5.23.1 - 2026-12-14
+
+Validator hardening from the full-repo audit (Phases 1-3 of `RESEARCH-TODO.md`
+were eval-tooling only; this release is the shipped-script half):
+
+- `check_song.py`: duplicate TITLE/STYLE/EXCLUDE lines, field lines inside
+  the lyric, and header values continued on the next line are now errors
+  instead of silent overwrites; number tokens cover `einhundert`-style
+  hundreds and normalise thousand separators (`1.000` -> `1000`); files over
+  5 MiB are rejected with a named error.
+- `check_jobs.py`: a `source` that leaves the package folder is an error
+  (previously a warning that still read the file).
+- `validate_skill.py`: gains `--self-test`; the version is read from
+  frontmatter only, referenced files inside `references/` are checked, XML
+  tags in the description are rejected, and an approximate body token count
+  is reported.
+- `pronunciation_sheet.py` exits 1 on unreadable input; `doctor.py` and
+  `check_update.py` no longer traceback when `SKILL.md` is missing;
+  `doctor.py` lists only self-test commands for scripts that are present.
+- `rhyme_lab.py --index` no longer follows symlinks and caps the file count;
+  `tools/audio/take_check.py` caps input size, reports corrupt audio as a
+  one-line error, and its self-test fails when librosa is missing.
+
 - Published `v5.23.0`: annotated tag on `5b10b8f`, pre-release GitHub
   Release, zip asset `taktwerk-beta-5.23.0.zip` (194,552 bytes, SHA-256
   `CFD298C255B8A1DAB61CF5AB1C2BFA5961EC7F2F68FA30E39DD766B273EB8AC9`).

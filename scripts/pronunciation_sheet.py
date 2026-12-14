@@ -165,14 +165,16 @@ def main(argv: list[str]) -> int:
     if not paths:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
         return 2
+    failed = False
     for raw in paths:
         path = Path(raw)
         text, note = read_text(path)
         if text is None:
             print(f"{path}: ERROR {note}", file=sys.stderr)
+            failed = True
             continue
         report(text, str(path), as_json)
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

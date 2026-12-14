@@ -46,7 +46,10 @@ def root() -> Path:
 
 
 def skill_version() -> str:
-    text = (root() / "SKILL.md").read_text(encoding="utf-8")
+    try:
+        text = (root() / "SKILL.md").read_text(encoding="utf-8")
+    except OSError:
+        return "?"
     match = re.search(r'^\s+version:\s*"?([^\s"]+)', text, re.M)
     return match.group(1) if match else "?"
 
@@ -127,13 +130,17 @@ def report() -> dict:
         "host_note": "The host agent decides whether shell commands may run; "
         "the skill only reports what is installed.",
         "commands": [
-            "python scripts/setup_tools.py --all",
-            "python scripts/check_song.py --self-test",
-            "python scripts/check_jobs.py --self-test",
-            "python scripts/rhyme_lab.py --self-test",
-            "python scripts/flow_check.py --self-test",
-            "python scripts/pronunciation_sheet.py --self-test",
-            "python scripts/package_beta.py --self-test",
+            command
+            for script, command in (
+                ("setup_tools.py", "python scripts/setup_tools.py --all"),
+                ("check_song.py", "python scripts/check_song.py --self-test"),
+                ("check_jobs.py", "python scripts/check_jobs.py --self-test"),
+                ("rhyme_lab.py", "python scripts/rhyme_lab.py --self-test"),
+                ("flow_check.py", "python scripts/flow_check.py --self-test"),
+                ("pronunciation_sheet.py", "python scripts/pronunciation_sheet.py --self-test"),
+                ("package_beta.py", "python scripts/package_beta.py --self-test"),
+            )
+            if (root() / "scripts" / script).is_file()
         ],
     }
 

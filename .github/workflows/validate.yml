@@ -29,6 +29,8 @@ jobs:
         run: ruff format --check .
       - name: Validate skill folder
         run: python scripts/validate_skill.py . --project
+      - name: Skill validator self-test
+        run: python scripts/validate_skill.py --self-test
       - name: Validator self-test
         run: python scripts/check_song.py --self-test
       - name: Jobs validator self-test
