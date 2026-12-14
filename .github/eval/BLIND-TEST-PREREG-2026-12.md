@@ -120,6 +120,26 @@ The automatic `lyrics_only` regex is withdrawn for the listener packs. It can cu
 a line or leave an annotation fragment. The brief is shown; the arm is not. A
 short W04 hook is valid: the harness accepts answers from 40 characters, not 200.
 
+### Key commitment
+
+Recorded **2026-12-14T07:00:44+01:00**, before the first listener saw a pack.
+
+`key.json` SHA-256:
+
+`72E42766BAEB29370156962AD38D697F94905C007DEDED30578A525408CAC794`
+
+The seed and key stay private. Do not open `key.json` until all 15 choices are in;
+verify this hash before decoding. This dated commitment shows the key was not
+changed after the packs were built.
+
+### Listener protocol
+
+- Save each reply exactly as it arrives, before reading any other reply.
+- Do not explain or hint. If a listener asks which set is which, say it will be
+  explained after all 15 choices are in.
+- Do not open `key.json` until all 15 choices are in; verify the hash above first.
+- If a listener does not return a choice, record it as missing; do not fill it in.
+
 The listener sees only the brief, the two sets and the instruction:
 
 > Two writers answered the same brief. Each side has three takes. Which set would
