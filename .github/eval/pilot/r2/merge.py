@@ -87,9 +87,9 @@ def collect(par: Path, out: Path) -> tuple[list[dict], list[str]]:
         problems.append(f"mixed models across samples: {', '.join(sorted(models))}")
     rows.sort(
         key=lambda r: (
-            r["case"],
-            r["arm"],
-            r["run"] if type(r["run"]) is int else 0,
+            str(r.get("case") or ""),
+            str(r.get("arm") or ""),
+            r["run"] if type(r.get("run")) is int else 0,
         )
     )
     return rows, problems
@@ -112,9 +112,9 @@ def main(argv: list[str] | None = None) -> int:
 
     for row in rows:
         if (row.get("attempts") or 1) > 1:
-            print(f"retry  {row['tag']} attempts={row['attempts']}")
-        if row["arm"] == "A" and not row.get("reads"):
-            print(f"no read {row['tag']}  tools={row.get('tools')}")
+            print(f"retry  {row.get('tag')} attempts={row['attempts']}")
+        if row.get("arm") == "A" and not row.get("reads"):
+            print(f"no read {row.get('tag')}  tools={row.get('tools')}")
     print(f"{len(rows)}/30 samples in {out}")
     if problems:
         print("\n".join(problems))
@@ -139,6 +139,23 @@ def self_test() -> int:
     assert any("does not match" in p for p in provenance_problems(wrong_slot, "B01-A1"))
     baseline = {**good, "tag": "B01-B1", "arm": "B", "run": 1, "skill_loaded": True}
     assert any("skill_loaded" in p for p in provenance_problems(baseline, "B01-B1"))
+    # A malformed meta row (no case/arm/run) yields named problems, not a
+    # KeyError from the final sort.
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        par = Path(tmp) / "par"
+        out = Path(tmp) / "out"
+        folder = par / "B01-A1"
+        folder.mkdir(parents=True)
+        out.mkdir()
+        (folder / "run-meta.json").write_text(
+            json.dumps([{"tag": "B01-A1", "exit": 0}]), encoding="utf-8"
+        )
+        (folder / "B01-A1.md").write_text("# an answer\n", encoding="utf-8")
+        rows, problems = collect(par, out)
+        assert len(rows) == 1, rows
+        assert any("B01-A1" in p for p in problems), problems
     print("self-test ok")
     return 0
 

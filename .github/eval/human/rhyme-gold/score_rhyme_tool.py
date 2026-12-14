@@ -34,9 +34,15 @@ import rhyme_lab  # noqa: E402
 LABELS = ("perfect", "near", "assonance", "stem", "suffix", "not")
 
 
-def read_csv(path: Path) -> list[dict]:
+def read_csv(path: Path, required: tuple[str, ...] = ()) -> list[dict]:
     with path.open(encoding="utf-8-sig", newline="") as handle:
-        return list(csv.DictReader(handle))
+        reader = csv.DictReader(handle)
+        if reader.fieldnames is None:
+            raise ValueError(f"{path}: empty CSV (no header row)")
+        missing = [name for name in required if name not in reader.fieldnames]
+        if missing:
+            raise ValueError(f"{path}: missing columns: {', '.join(missing)}")
+        return list(reader)
 
 
 def load_labels(path: Path | None) -> dict[str, str]:
@@ -44,7 +50,7 @@ def load_labels(path: Path | None) -> dict[str, str]:
         return {}
     out: dict[str, str] = {}
     seen: set[str] = set()
-    for row in read_csv(path):
+    for row in read_csv(path, required=("id", "label")):
         pair_id = (row.get("id") or "").strip()
         label = (row.get("label") or "").strip().lower()
         if not pair_id:
@@ -108,14 +114,17 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
     for row in rows:
         if not isinstance(row, dict):
             raise ValueError(f"pair row must be an object: {row!r}")
-        pair_id = row.get("id")
-        if not isinstance(pair_id, str) or not pair_id.strip():
+        raw_id = row.get("id")
+        if not isinstance(raw_id, str) or not raw_id.strip():
             raise ValueError(f"pair row without an id: {row!r}")
+        pair_id = raw_id.strip()
         if pair_id in seen:
             raise ValueError(f"duplicate pair id {pair_id!r}")
         seen.add(pair_id)
         if not isinstance(row.get("pair_a"), str) or not isinstance(row.get("pair_b"), str):
             raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
+        pair_a = row["pair_a"].strip()
+        pair_b = row["pair_b"].strip()
         stratum = (
             (row.get("stratum") or "").strip().lower()
             if isinstance(row.get("stratum"), str)
@@ -126,14 +135,14 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             if stratum == "anchor":
                 continue
             raise ValueError(f"pair {pair_id!r}: unknown expected category {want!r}")
-        got = predict(row["pair_a"], row["pair_b"], backend)
+        got = predict(pair_a, pair_b, backend)
         predictions.append((want, got))
         if want != got:
             errors.append(
                 {
                     "id": pair_id,
-                    "pair_a": row["pair_a"],
-                    "pair_b": row["pair_b"],
+                    "pair_a": pair_a,
+                    "pair_b": pair_b,
                     "truth": want,
                     "predicted": got,
                 }
@@ -252,6 +261,23 @@ def self_test() -> int:
             assert "unknown expected" in str(exc), exc
         else:
             raise AssertionError("unknown stratum was accepted")
+        # A label-less adjudication file is an error, not a silent fallback
+        # to the author's stratum.
+        no_label = Path(tmp) / "nolabel.csv"
+        no_label.write_text("id,comment\np1,x\n", encoding="utf-8")
+        try:
+            load_labels(no_label)
+        except ValueError as exc:
+            assert "missing columns" in str(exc), exc
+        else:
+            raise AssertionError("adjudication without a label column was accepted")
+        # Whitespace around a pair id must not hide the native label.
+        spaced = score(
+            [{"id": "p1 ", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
+            {"p1": "not"},
+        )
+        assert spaced["total"] == 1 and spaced["correct"] == 0, spaced
+        assert spaced["errors"][0]["truth"] == "not", spaced
     print("self-test ok")
     return 0
 
@@ -282,7 +308,7 @@ def main(argv: list[str]) -> int:
         predictor = f"{args.g2p} IPA"
 
     try:
-        rows = read_csv(args.pairs)
+        rows = read_csv(args.pairs, required=("id", "pair_a", "pair_b"))
         if args.adjudication is None:
             default_adj = HERE / "adjudication.csv"
             adjudicated = load_labels(default_adj) if default_adj.exists() else {}
@@ -296,7 +322,11 @@ def main(argv: list[str]) -> int:
         return 2
 
     if adjudicated:
-        row_ids = {row.get("id") for row in rows if isinstance(row, dict)}
+        row_ids = {
+            row.get("id").strip()
+            for row in rows
+            if isinstance(row, dict) and isinstance(row.get("id"), str)
+        }
         if row_ids and row_ids <= set(adjudicated):
             report(data, "adjudication.csv (native labels)", predictor, "adjudicated")
         else:
