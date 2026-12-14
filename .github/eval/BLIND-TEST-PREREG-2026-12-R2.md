@@ -134,14 +134,14 @@ The answer block is fixed:
 
 ```text
 Listener: T04
-W01: _
-W02: _
-W03: _
-W04: _
-W05: _
+B01: _
+B02: _
+B03: _
+B04: _
+B05: _
 ```
 
-Optional, per brief: `W01 conf: 1-3` and `W01 reason: ...` (one line). The choice
+Optional, per brief: `B01 conf: 1-3` and `B01 reason: ...` (one line). The choice
 is the judgment; the confidence and reason are secondary.
 
 Before the session each listener confirms:
@@ -234,18 +234,21 @@ is signed. No brief, band or judgment count changed.
 
 The key was rebuilt from a fresh 128-bit seed drawn with `secrets` and never
 printed. `key.json` has SHA-256
-`6186409700B00479BDCF51FBD6CA8DB03FF883A687B807EC618A80CB76DF0E47`, recorded
+`12FDB5E85FF594204CBE5126472F18CC2FDC2D9FD0C9721310CE0FCAA421D60F`, recorded
 in `blind-test-2026-12-r2/KEY.sha256`. The seed and the key file stay out of
 the repository until all three returned files are in; this amendment and
 `KEY.sha256` are the dated commitment. `make_packs.py` no longer prints the
 seed and refuses to overwrite an existing key or packs without `--force`.
+The packs were rebuilt once more while the pack builder gained ledger
+enforcement, still before distribution; this hash supersedes the first
+rotated commitment.
 
-Balance: 7 skill-first, 8 baseline-first overall; every brief 2/1; T04 3/2,
-T05 2/3, T06 2/3. Pack stimuli hashes:
+Balance: 8 skill-first, 7 baseline-first overall; every brief 2/1; T04 3/2,
+T05 3/2, T06 2/3. Pack stimuli hashes:
 
-- T04 `4C3BC6679255A0CB63658E71554430AB32EB2F179E05D021BD9A741C2FB38E6E`
-- T05 `6333E088299ADD16EDE2F46FDDFFCE3A027D2620F072172881C999B1648E60DB`
-- T06 `EEAA2CB22B51D7480BFE391425FAD9666E71A21DA51830A47E19EF54D498F511`
+- T04 `E4CBF6BAB65EC61FB313335023B9B602AE21537F3CD99479630CB7814D27E5C5`
+- T05 `B4DE10606044F179EA3283C573C9F0BE6C6482DDE43EE9FD2CE3D09BA5FFFCCD`
+- T06 `B6AC52B921139AB784F21B9B432CD347A6D81D35595117E3C6F44827F1CF847D`
 
 A synthetic all-B dry run decoded against this key and hash before
 distribution. No brief, band or judgment count changed.
@@ -260,6 +263,12 @@ listeners returned files and which returned answer blocks. The choices must be
 the listener's own text; the facilitator does not retype them. File mode stays
 the default because it also proves the stimuli were not edited. No listener had
 seen a pack when this was added.
+
+### 2026-12-14 - answer-block example codes corrected
+
+The example in section 5 used round-1 codes (`W01`...`W05`) that the round-2
+parser rejects. Corrected to `B01`...`B05`. Documentation correction only; the
+packs already contained the correct codes.
 
 Record any further change here with date and reason. A change to the briefs or the
 bands restarts the affected part.

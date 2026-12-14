@@ -20,15 +20,26 @@ from pathlib import Path
 CASES = ("B01", "B02", "B03", "B04", "B05")
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--par", default="out/blind-test-r2/par")
-    ap.add_argument("--out", default="out/blind-test-r2/samples")
-    opts = ap.parse_args()
-    par, out = Path(opts.par), Path(opts.out)
-    out.mkdir(parents=True, exist_ok=True)
+def provenance_problems(row: dict, tag: str) -> list[str]:
+    """Metadata must prove the run it claims: arm, skill use, model, slot."""
+    problems = []
+    case, arm, run_text = tag[:3], tag[4], tag[5:]
+    if row.get("case") != case or row.get("arm") != arm or str(row.get("run")) != run_text:
+        problems.append(f"{tag}: metadata slot does not match the folder tag")
+    expected_loaded = arm == "A"
+    if bool(row.get("skill_loaded")) != expected_loaded:
+        problems.append(
+            f"{tag}: skill_loaded={row.get('skill_loaded')!r} for arm {arm} "
+            f"(expected {expected_loaded})"
+        )
+    if not row.get("model"):
+        problems.append(f"{tag}: no model recorded")
+    return problems
 
+
+def collect(par: Path, out: Path) -> tuple[list[dict], list[str]]:
     rows, problems = [], []
+    models: set[str] = set()
     for case in CASES:
         for arm in ("A", "B"):
             for n in (1, 2, 3):
@@ -38,25 +49,55 @@ def main() -> int:
                 if not meta.exists():
                     problems.append(f"{tag}: no run-meta.json")
                     continue
-                entries = json.loads(meta.read_text(encoding="utf-8"))
-                row = next((r for r in entries if r.get("tag") == tag), None)
+                try:
+                    entries = json.loads(meta.read_text(encoding="utf-8"))
+                except (OSError, ValueError) as exc:
+                    problems.append(f"{tag}: unreadable run-meta.json ({exc})")
+                    continue
+                if not isinstance(entries, list):
+                    problems.append(f"{tag}: run-meta.json is not a list")
+                    continue
+                row = next(
+                    (r for r in entries if isinstance(r, dict) and r.get("tag") == tag), None
+                )
                 if row is None:
                     problems.append(f"{tag}: tag missing from metadata")
                     continue
                 if row.get("exit") != 0:
                     problems.append(f"{tag}: exit {row.get('exit')}")
                     continue
+                problems.extend(provenance_problems(row, tag))
+                if row.get("model"):
+                    models.add(str(row["model"]))
                 answer = folder / f"{tag}.md"
                 if not answer.exists() or not answer.read_text(encoding="utf-8").strip():
                     problems.append(f"{tag}: empty answer")
                     continue
+                for suffix in (".prompt.txt", ".jsonl"):
+                    if not (folder / f"{tag}{suffix}").exists():
+                        problems.append(f"{tag}: missing {tag}{suffix}")
                 for suffix in (".md", ".prompt.txt", ".jsonl"):
                     source = folder / f"{tag}{suffix}"
                     if source.exists():
                         shutil.copyfile(source, out / source.name)
                 rows.append(row)
-
+    if len(models) > 1:
+        problems.append(f"mixed models across samples: {', '.join(sorted(models))}")
     rows.sort(key=lambda r: (r["case"], r["arm"], r["run"]))
+    return rows, problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--par", default="out/blind-test-r2/par")
+    ap.add_argument("--out", default="out/blind-test-r2/samples")
+    ap.add_argument("--self-test", action="store_true")
+    opts = ap.parse_args(argv)
+    if opts.self_test:
+        return self_test()
+    par, out = Path(opts.par), Path(opts.out)
+    out.mkdir(parents=True, exist_ok=True)
+    rows, problems = collect(par, out)
     (out / "run-meta.json").write_text(
         json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
@@ -70,6 +111,27 @@ def main() -> int:
     if problems:
         print("\n".join(problems))
         return 1
+    return 0
+
+
+def self_test() -> int:
+    good = {
+        "tag": "B01-A1",
+        "case": "B01",
+        "arm": "A",
+        "run": 1,
+        "model": "m",
+        "skill_loaded": True,
+        "exit": 0,
+    }
+    assert provenance_problems(good, "B01-A1") == []
+    contaminated = {**good, "skill_loaded": False}
+    assert any("skill_loaded" in p for p in provenance_problems(contaminated, "B01-A1"))
+    wrong_slot = {**good, "run": 2}
+    assert any("does not match" in p for p in provenance_problems(wrong_slot, "B01-A1"))
+    baseline = {**good, "tag": "B01-B1", "arm": "B", "run": 1, "skill_loaded": True}
+    assert any("skill_loaded" in p for p in provenance_problems(baseline, "B01-B1"))
+    print("self-test ok")
     return 0
 
 

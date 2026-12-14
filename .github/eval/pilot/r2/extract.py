@@ -20,17 +20,26 @@ import hashlib
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from r2lib import CASES, EXPECTED_LINES, normalise  # noqa: E402
 
 ANNOTATION = re.compile(
-    r"^(reim\w*|silben\w*|betonung\w*|anmerkung\w*|hinweis\w*|tabelle\w*|"
+    r"^(reim(analyse|markier\w*|plan|schema|stellen)\b|rhyme\b|silben\w*|"
+    r"betonung\w*|anmerkung\w*|hinweis\w*|legende\b|tabelle\w*|"
     r"markierung\w*|prüfung\w*|selbstcheck\w*|metrik\w*|notizen?\w*|"
     r"bars?\s*(je|pro)\b|zeilen?\s*(je|pro)\b)",
     re.IGNORECASE,
 )
+# A kept line that still looks annotated must be flagged for an override,
+# never silently shipped as lyric text.
+SUSPECT = re.compile(
+    r"^(rhyme|verse|hook|chorus|note|legend)\b",
+    re.IGNORECASE,
+)
+STANDALONE_CAPS = re.compile(r"(?<![A-Za-zÄÖÜäöüß])[A-ZÄÖÜ]{2,}(?![A-Za-zÄÖÜäöüß])")
 HEADING = re.compile(r"^#{1,6}\s")
 BOLD_ONLY = re.compile(r"^\*\*[^*]+\*\*$")
 RULE = re.compile(r"^[-*_]{3,}$")
@@ -39,11 +48,6 @@ NUMBERED = re.compile(r"^\s*\d+[.)]\s+")
 BULLET = re.compile(r"^\s*[-*•]\s+")
 STRESS = re.compile(r"(?<=[a-zäöüß])([A-ZÄÖÜ]{2,})")
 FENCE = re.compile(r"^\s*```")
-PREAMBLE = re.compile(
-    r"^(hier|das sind|gerne|klar|okay|alles klar|na klar|natürlich|"
-    r"hier ist|hier kommt)\b",
-    re.IGNORECASE,
-)
 
 
 def normalise_stress(line: str) -> tuple[str, bool]:
@@ -68,7 +72,14 @@ def filtered(text: str) -> tuple[list[str], list[str], list[str]]:
         stripped = raw.strip()
         if not stripped:
             continue
-        if HEADING.match(stripped) or BOLD_ONLY.match(stripped) or RULE.match(stripped):
+        # Bold-only lines are annotation titles in these samples
+        # (**8 Bars ...**, **Reimanalyse**). Deleting one is recorded in
+        # `deleted`; if it was really a lyric line, the count mismatch flags
+        # the sample for an override instead of shipping a short lyric.
+        if BOLD_ONLY.match(stripped):
+            deleted.append(raw)
+            continue
+        if HEADING.match(stripped) or RULE.match(stripped):
             deleted.append(raw)
             continue
         if TABLE.match(stripped) or ANNOTATION.match(stripped):
@@ -78,9 +89,11 @@ def filtered(text: str) -> tuple[list[str], list[str], list[str]]:
         if not line:
             deleted.append(raw)
             continue
+        if line != stripped:
+            notes.append(f"{stripped} -> {line}")
         line, changed = normalise_stress(line)
         if changed:
-            notes.append(f"{raw.strip()} -> {line}")
+            notes.append(f"{stripped} -> {line}")
         kept.append(line)
     return kept, deleted, notes
 
@@ -99,7 +112,7 @@ def pick_block(text: str, expected: int) -> tuple[list[str], list[str], list[str
             continue
         if current is not None:
             current.append(line)
-    for block in sorted(blocks, key=lambda b: -len(b)):
+    for block in blocks:
         kept, deleted, notes = filtered(block)
         if len(kept) == expected:
             return kept, deleted, notes, "fence"
@@ -108,16 +121,29 @@ def pick_block(text: str, expected: int) -> tuple[list[str], list[str], list[str
     return kept, deleted, notes, "auto"
 
 
-def trim_preamble(kept: list[str], expected: int) -> tuple[list[str], list[str]]:
-    """Drop leading prose lines after the fact; recorded as deletions."""
-    dropped = []
-    while (
-        len(kept) > expected
-        and kept
-        and (kept[0].endswith(":") or PREAMBLE.match(kept[0]) or len(kept[0].split()) > 24)
-    ):
-        dropped.append(kept.pop(0))
-    return kept, dropped
+def suspect_lines(kept: list[str]) -> list[str]:
+    """Kept lines that still look like annotation or unnormalised stress."""
+    flags = []
+    for line in kept:
+        if SUSPECT.match(line):
+            flags.append(f"annotation-like line kept: {line}")
+        elif STANDALONE_CAPS.search(line):
+            flags.append(f"stressed-caps token kept: {line}")
+    return flags
+
+
+def structural_problems(lines: list[str]) -> list[str]:
+    """Problems that make a clean text unsafe to ship in a pack."""
+    problems = []
+    if any(not line.strip() for line in lines):
+        problems.append("blank internal line")
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("```") or stripped.startswith("#"):
+            problems.append(f"fence/heading line kept: {line}")
+        if "## Deine Antwort" in line:
+            problems.append("answer heading inside lyric text")
+    return problems
 
 
 def extract_one(tag: str, raw_text: str, expected: int, override: Path | None) -> tuple[dict, str]:
@@ -125,6 +151,7 @@ def extract_one(tag: str, raw_text: str, expected: int, override: Path | None) -
     if override is not None:
         clean = normalise(override.read_text(encoding="utf-8"))
         lines = clean.rstrip("\n").split("\n")
+        problems = structural_problems(lines)
         return (
             {
                 "tag": tag,
@@ -136,17 +163,15 @@ def extract_one(tag: str, raw_text: str, expected: int, override: Path | None) -
                 "method": "override",
                 "deleted": [],
                 "normalised": [],
-                "ok": len(lines) == expected,
+                "flags": problems,
+                "ok": len(lines) == expected and not problems,
             },
             clean,
         )
+    # No trim-to-count: a wrong count flags the sample for an override.
     kept, deleted, notes, method = pick_block(raw_text, expected)
-    if len(kept) > expected:
-        kept, extra = trim_preamble(kept, expected)
-        deleted += extra
-        if extra:
-            method += "+preamble"
     clean = ("\n".join(kept) + "\n") if kept else ""
+    flags = suspect_lines(kept) + structural_problems(kept)
     return (
         {
             "tag": tag,
@@ -158,7 +183,8 @@ def extract_one(tag: str, raw_text: str, expected: int, override: Path | None) -
             "method": method,
             "deleted": deleted[:400],
             "normalised": notes[:400],
-            "ok": len(kept) == expected,
+            "flags": flags[:400],
+            "ok": len(kept) == expected and not flags,
         },
         clean,
     )
@@ -244,6 +270,38 @@ def self_test() -> int:
     row, clean = extract_one("B04-B2", fenced, 4, None)
     assert row["ok"] and row["method"] == "fence", row
     assert clean == "A\nB\nC\nD\n", clean
+    # No trim-to-count: a colon-ending first lyric line is never deleted to
+    # force a match; the sample flags for an override instead.
+    colon_first = (
+        "Erste Zeile mit Doppelpunkt:\nZeile zwei\nZeile drei\n"
+        "Zeile vier\nKurzer Ausschweifungssatz am Ende\n"
+    )
+    row, clean = extract_one("B04-A1", colon_first, 4, None)
+    assert not row["ok"], row
+    assert clean.startswith("Erste Zeile mit Doppelpunkt:"), clean
+    # First qualifying fence wins, not the longest block.
+    two_fences = (
+        "```text\nEins\nZwei\nDrei\nVier\n```\n\n"
+        "```text\nWrong one\nWrong two\nWrong three\nWrong four\nWrong five\n```\n"
+    )
+    row, clean = extract_one("B04-B1", two_fences, 4, None)
+    assert row["ok"] and clean.startswith("Eins"), (row, clean)
+    # Standalone stressed caps stay visible as a flag, not clean text.
+    caps = "Ich hab es VERGESSEN\nZeile zwei\nZeile drei\nZeile vier\n"
+    row, _ = extract_one("B04-A2", caps, 4, None)
+    assert not row["ok"] and row["flags"], row
+    # Inline numbering removal is recorded in the ledger notes.
+    row, _ = extract_one("B02-A1", annotated, 8, None)
+    assert any("Ich leg den Zettel" in note for note in row["normalised"]), row["normalised"]
+    # Overrides with structural problems are not ok.
+    with tempfile.TemporaryDirectory() as tmp:
+        bad = Path(tmp) / "B04-A1.txt"
+        bad.write_text("Eins\n\nDrei\nVier\n", encoding="utf-8")
+        row, _ = extract_one("B04-A1", "raw", 4, bad)
+        assert not row["ok"] and row["flags"], row
+        bad.write_text("Eins\n## Deine Antwort\nDrei\nVier\n", encoding="utf-8")
+        row, _ = extract_one("B04-A1", "raw", 4, bad)
+        assert not row["ok"] and row["flags"], row
     print("self-test ok")
     return 0
 

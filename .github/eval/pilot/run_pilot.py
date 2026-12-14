@@ -103,6 +103,8 @@ def find_opencode(explicit: str | None) -> str:
         p = Path(explicit)
         if not p.exists():
             raise SystemExit(f"opencode executable not found: {explicit}")
+        if p.is_dir():
+            raise SystemExit(f"opencode path is a directory, not an executable: {explicit}")
         return str(p)
     appdata = Path(os.environ.get("APPDATA", ""))
     candidates = [
@@ -130,15 +132,24 @@ def parse_events(path: Path) -> tuple[list[str], list[str], list[str], set[str]]
             ev = json.loads(line)
         except json.JSONDecodeError:
             continue
-        part = ev.get("part") or {}
-        sessions.add(ev.get("sessionID", ""))
+        if not isinstance(ev, dict):
+            continue
+        part = ev.get("part") if isinstance(ev.get("part"), dict) else {}
+        session_id = ev.get("sessionID")
+        if isinstance(session_id, str):
+            sessions.add(session_id)
         if ev.get("type") == "text" and part.get("type") == "text":
-            texts.append(part.get("text", ""))
+            text_value = part.get("text")
+            if isinstance(text_value, str) and text_value.strip():
+                texts.append(text_value)
         elif part.get("type") == "tool":
             name = part.get("tool", "?")
+            if not isinstance(name, str):
+                name = "?"
             tools.append(name)
             if name == "read":
-                args = (part.get("state") or {}).get("input") or {}
+                state = part.get("state") if isinstance(part.get("state"), dict) else {}
+                args = state.get("input") if isinstance(state.get("input"), dict) else {}
                 target = args.get("path") or args.get("filePath") or args.get("file_path")
                 if isinstance(target, str) and target:
                     reads.append(target)
@@ -185,6 +196,23 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
             print(json.dumps({"tag": tag, "attempt": attempt, "event": "timeout"}), flush=True)
             time.sleep(min(3 * attempt, 15))
             continue
+        except OSError as exc:
+            # Missing/non-executable binary, permission errors: a failed
+            # attempt with a recorded reason, never a mid-batch traceback.
+            last = {
+                "exit": "spawn-error",
+                "chars": 0,
+                "tools": [],
+                "reads": [],
+                "session": "",
+                "stderr": str(exc)[-300:],
+            }
+            print(
+                json.dumps({"tag": tag, "attempt": attempt, "event": f"spawn-error: {exc}"}),
+                flush=True,
+            )
+            time.sleep(min(3 * attempt, 15))
+            continue
 
         raw = proc.stdout.decode("utf-8", errors="replace")
         events_path = workdir / "events.jsonl"
@@ -228,6 +256,38 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
     }
 
 
+def valid_tags(cases) -> set[str]:
+    return {f"{case}-{arm}{n}" for case in cases for arm in ("A", "B") for n in RUNS}
+
+
+def self_test() -> int:
+    with tempfile.TemporaryDirectory() as tmp:
+        events = Path(tmp) / "events.jsonl"
+        events.write_text(
+            "\n".join(
+                [
+                    '{"type":"text","sessionID":"s1","part":{"type":"text","text":null}}',
+                    '{"type":"text","sessionID":"s1","part":"oops"}',
+                    '{"type":"text","sessionID":"s1","part":{"type":"text","text":"Hallo"}}',
+                    '{"part":{"type":"tool","tool":"read","state":{"input":{"path":"x.md"}}}}',
+                    "not json at all",
+                    '{"type":"text","part":{"type":"text","text":42}}',
+                ]
+            ),
+            encoding="utf-8",
+        )
+        texts, tools, reads, sessions = parse_events(events)
+        assert texts == ["Hallo"], texts
+        assert tools == ["read"], tools
+        assert reads == ["x.md"], reads
+        assert sessions == {"s1"}, sessions
+    tags = valid_tags(CASES)
+    assert "W01-A1" in tags and "W99-A1" not in tags
+    assert len(tags) == 30
+    print("self-test ok")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default=".", help="directory for samples and run-meta.json")
@@ -247,7 +307,12 @@ def main() -> int:
         default=40,
         help="minimum answer length; a short W04 hook must pass (default 40)",
     )
+    ap.add_argument("--self-test", action="store_true")
     opts = ap.parse_args()
+    if opts.self_test:
+        return self_test()
+    if opts.attempts < 1:
+        ap.error("--attempts must be >= 1")
     opts.opencode = find_opencode(opts.opencode)
     opts.cases = CASES
     if opts.briefs:
@@ -258,10 +323,16 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
 
     only = [t.strip() for t in opts.only.split(",") if t.strip()] or None
+    if only:
+        unknown = [t for t in only if t not in valid_tags(opts.cases)]
+        if unknown:
+            print(f"unknown tags: {', '.join(unknown)}", file=sys.stderr)
+            return 2
     meta_path = out / "run-meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else []
     meta = [m for m in meta if not only or m["tag"] not in only]
 
+    failures: list[str] = []
     for case in opts.cases:
         for arm in ("A", "B"):
             for n in RUNS:
@@ -269,12 +340,17 @@ def main() -> int:
                 if only and tag not in only:
                     continue
                 row = run_one(case, arm, n, opts)
+                if row.get("exit") != 0:
+                    failures.append(tag)
                 meta = [m for m in meta if m["tag"] != tag] + [row]
                 meta.sort(key=lambda m: (m["case"], m["arm"], m["run"]))
                 meta_path.write_text(
                     json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8"
                 )
                 print(json.dumps(row, ensure_ascii=False), flush=True)
+    if failures:
+        print(f"failed tags: {', '.join(failures)}", file=sys.stderr)
+        return 1
     return 0
 
 
