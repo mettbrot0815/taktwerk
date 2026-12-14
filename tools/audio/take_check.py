@@ -380,15 +380,21 @@ def _same_interpreter(python: Path) -> bool:
         return any(name.casefold() in ("scripts", "bin") for name in names)
 
     def _has_venv_marker(path: Path) -> bool:
-        # lexists: a created marker entry counts even if dangling/dir-shaped.
-        return os.path.lexists(Path(_grandparent_dir(path)) / "pyvenv.cfg")
+        # A genuine pyvenv.cfg is a regular file (or a valid symlink to
+        # one); dangling links and directories do not claim a venv root.
+        return (Path(_grandparent_dir(path)) / "pyvenv.cfg").is_file()
 
     both_lexical = _lexical_in_scripts_bin(python) and _lexical_in_scripts_bin(running)
     candidate_claims_venv = _has_venv_marker(python) and _in_scripts_bin(python)
+    # The running-side term only discriminates when the candidate's
+    # grandparent is meaningful (lexical Scripts/bin or itself marked):
+    # a renamed alias candidate's lexical grandparent is just wherever
+    # the alias sits, and comparing it would falsely split one venv.
     running_claims_renamed = (
         _has_venv_marker(running)
         and _in_scripts_bin(running)
         and not _lexical_in_scripts_bin(running)
+        and (_lexical_in_scripts_bin(python) or _has_venv_marker(python))
     )
     if both_lexical or candidate_claims_venv or running_claims_renamed:
         return _grandparent_dir(python) == _grandparent_dir(running)
@@ -788,6 +794,24 @@ def self_test(lite: bool = False) -> int:
             sys.executable = str(venv_m / "Scripts" / "python.exe")
             if _link(venv_m / "Scripts", elsewhere / "link"):
                 assert _same_interpreter(elsewhere / "link" / "python.exe")
+            # Renamed+marked running side vs renamed-unmarked alias
+            # candidate sharing the same Scripts dir: still one venv.
+            if (venv_b / "foo").is_dir() and _link(shared_scripts, elsewhere / "linkS"):
+                sys.executable = str(venv_b / "foo" / "python.exe")
+                assert _same_interpreter(elsewhere / "linkS" / "python.exe")
+            # A dangling pyvenv.cfg entry claims no venv root.
+            venv_fake = Path(fake_tmp) / "venvFake"
+            venv_fake.mkdir(parents=True, exist_ok=True)
+            cfg_target = Path(fake_tmp) / "cfg-target"
+            cfg_target.mkdir(parents=True, exist_ok=True)
+            if _link(cfg_target, venv_fake / "pyvenv.cfg") and _link(
+                shared_scripts, venv_fake / "foo"
+            ):
+                import shutil as _shutil
+
+                _shutil.rmtree(cfg_target)
+                sys.executable = str(venv_fake / "foo" / "python.exe")
+                assert _same_interpreter(shared_scripts / "python.exe")
         finally:
             sys.executable = original_exe
     if lite:
