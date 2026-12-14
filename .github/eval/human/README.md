@@ -27,7 +27,11 @@ certify idiom, rhyme or performance.
 |---|---|
 | Are the teaching examples any good? | Session 1 ranking, weakest line and topic interest |
 | Does Taktwerk beat a plain prompt? | Session 3 same-brief A/B, **not** the example ranking |
-| Is `rhyme_lab` accurate? | Session 2 stratified labels and kappa |
+| Do two native labellers agree on a rhyme label? | Session 2 stratified labels and kappa |
+
+Session 2 does **not** score `rhyme_lab` against the labels. The labels measure
+inter-rater agreement; they are not a tool-accuracy test. A tool scorer does not
+exist yet. Do not claim the checker is validated until one does.
 
 The example ranking is editorial calibration. It cannot answer whether the skill
 writes better rap, because the topics differ and the set is small.
@@ -102,13 +106,16 @@ reverse it.
 
 ## Session 2 — rhyme labels
 
-**Materials:** `rhyme-gold/rubric.md`, `rhyme-gold/pairs.csv`,
-`rhyme-gold/labels-A.csv`, `rhyme-gold/labels-B.csv`.
+**Materials:** `rhyme-gold/rubric.md`, `rhyme-gold/labels-A.csv`,
+`rhyme-gold/labels-B.csv`.
 
-Give each labeller the rubric and one label file. They must work independently
-and must not see the skill, the checker output or each other's sheet. They read
-each pair aloud and choose one of six labels: `perfect`, `near`, `assonance`,
-`stem`, `suffix`, `not`. Then confidence 1–3 and line-end `yes`/`no`.
+Give each labeller the rubric and one label file. Do **not** give them
+`rhyme-gold/pairs.csv`: it carries the `stratum` column, which is the sampling
+answer key. The context phrase they need is already in the label sheet. They
+must work independently and must not see the skill, the checker output or each
+other's sheet. They read each pair aloud and choose one of six labels:
+`perfect`, `near`, `assonance`, `stem`, `suffix`, `not`. Then confidence 1–3 and
+line-end `yes`/`no`.
 
 The starter set has 50 anchors and is deliberately skewed toward the disputed
 cases; it is a regression set, not a balanced sample. Check the balance:
