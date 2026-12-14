@@ -1,7 +1,23 @@
 # Changelog
 
-## Unreleased
+## 5.23.0 - 2026-12-14
 
+Package scope change: the shipped skill is the method and the checkers, not an
+example pack.
+
+- The package no longer ships `examples/`, `ranking.html`, `ranking_form.py` or
+  `check_rap_examples.py`. The example lyrics and render fixtures stay in the
+  repository as regression and evaluation material. `SKILL.md` loses the ranking
+  section and no longer lists `examples/` as a reference; `BETA.md`,
+  `BETA-README.md`, `INSTALL.txt` and the package allowlist follow. The DEEP
+  audit checklist is the review instrument.
+- `LICENSE`: the Python files under `tools/` are now explicitly MIT; the CC BY
+  paragraph still covers the Markdown there.
+- `examples/README.md`: point the teaching-draft row at
+  `.github/eval/fixtures/rap-examples.md`, note that fixtures are repository-only,
+  and stop implying they ship. `references/suno-workflows.md` says the worked job
+  package is repository material.
+- `BETA.md`: privacy section now names the one opt-in read-only update GET.
 - Audio: `take_check.py` now defaults to `base` instead of `tiny` (tiny loops on
   sung German over a beat) and transcribes with beam 5 plus VAD; README and
   docstring updated. Optional tool only, no core change.

@@ -6,9 +6,10 @@ Usage:
   python package_beta.py --self-test
 
 The package is a zip with one top-level folder, taktwerk/. It contains the
-skill, its references, the stdlib checkers and the examples, plus a generated
-INSTALL.txt. Maintainer files, caches, git data and the repository README are
-excluded. BETA-README.md becomes the package README.md.
+skill, its references, the stdlib checkers and the optional tools, plus a
+generated INSTALL.txt. Maintainer files, the example fixtures, caches, git data
+and the repository README are excluded. BETA-README.md becomes the package
+README.md.
 
 Stdlib only; Python 3.12+. Exit 0 = built or self-test passed, 2 = bad usage.
 """
@@ -21,7 +22,6 @@ from pathlib import Path
 
 import validate_skill
 
-RANKING = Path(__file__).resolve().parent.parent / ".github" / "eval" / "ranking"
 ZIP_EPOCH = (2026, 1, 1, 0, 0, 0)
 INSTALL = """TAKTWERK - BETA INSTALL
 
@@ -37,8 +37,6 @@ INSTALL = """TAKTWERK - BETA INSTALL
 4. Read README.md, then BETA.md for the 15-minute session and the report form.
 5. To update: replace the whole folder with a newer package. Check first with
    python scripts/check_update.py.
-6. Optional, one-time: open ranking.html, or ask the agent to start the ranking,
-   to rank the teaching examples. Not part of writing a song.
 
 Python 3.12+ is needed for the checkers. The core needs no packages.
 Optional G2P/audio: python scripts/setup_tools.py --all (into tools/.venv).
@@ -63,8 +61,6 @@ SCRIPT_FILES = (
     "check_song.py",
     "check_jobs.py",
     "check_update.py",
-    "ranking_form.py",
-    "check_rap_examples.py",
     "validate_skill.py",
     "rhyme_lab.py",
     "flow_check.py",
@@ -89,9 +85,6 @@ def entries(root: Path) -> list[tuple[Path, str]]:
         for p in sorted((root / "references").glob("*.md"))
     ]
     files += [(root / "scripts" / name, f"scripts/{name}") for name in SCRIPT_FILES]
-    files += [
-        (p, f"examples/{p.name}") for p in sorted((root / "examples").iterdir()) if p.is_file()
-    ]
     for src, _ in files:
         if not src.is_file():
             raise SystemExit(f"missing package file: {src}")
@@ -105,23 +98,10 @@ def add_bytes(zf: zipfile.ZipFile, arc: str, data: bytes) -> None:
     zf.writestr(info, data)
 
 
-def ranking_html() -> bytes:
-    """Build the tester ranking form from the current examples."""
-    builder = RANKING / "make_pack.py"
-    if not builder.is_file():
-        raise SystemExit(f"missing ranking builder: {builder}")
-    if str(RANKING) not in sys.path:
-        sys.path.insert(0, str(RANKING))
-    import make_pack
-
-    return make_pack.render(make_pack.examples_pack(with_kaliber=False)).encode("utf-8")
-
-
 def build(output: Path) -> Path:
     root = Path(__file__).resolve().parent.parent
     output.parent.mkdir(parents=True, exist_ok=True)
     items = [(arc, src.read_bytes()) for src, arc in entries(root)]
-    items.append(("ranking.html", ranking_html()))
     items.append(("INSTALL.txt", INSTALL.encode("utf-8")))
     items.sort(key=lambda item: item[0])
     with zipfile.ZipFile(output, "w") as zf:
@@ -141,21 +121,22 @@ def self_test() -> int:
             assert "taktwerk/README.md" in names
             assert "taktwerk/INSTALL.txt" in names
             assert "taktwerk/scripts/check_song.py" in names
-            assert "taktwerk/scripts/check_rap_examples.py" in names
             assert "taktwerk/scripts/check_update.py" in names
-            assert "taktwerk/ranking.html" in names
-            assert "taktwerk/examples/README.md" in names
+            assert "taktwerk/scripts/validate_skill.py" in names
+            assert not any(name.startswith("taktwerk/examples/") for name in names)
+            assert "taktwerk/ranking.html" not in names
+            assert not any(name.startswith("taktwerk/scripts/ranking_form") for name in names)
+            assert not any(name.startswith("taktwerk/scripts/check_rap_examples") for name in names)
             assert not any("__pycache__" in name or ".ruff_cache" in name for name in names)
             assert not any(name.endswith("/") for name in names)
             zf.extractall(Path(tmp) / "x")
         package = Path(tmp) / "x" / "taktwerk"
         errors, _ = validate_skill.check_skill(package)
         assert not errors, errors
-        assert "Python 3.12" in (package / "INSTALL.txt").read_text(encoding="utf-8")
+        install = (package / "INSTALL.txt").read_text(encoding="utf-8")
+        assert "Python 3.12" in install
+        assert "ranking" not in install.lower()
         assert (package / "README.md").read_text(encoding="utf-8").startswith("# Taktwerk")
-        ranking = (package / "ranking.html").read_text(encoding="utf-8")
-        assert "taktwerk-rank" in ranking
-        assert "__PACK_JSON__" not in ranking
     print("self-test ok")
     return 0
 

@@ -28,9 +28,10 @@ listed in `THIRD-PARTY.md`.
 
 ## Code — MIT
 
-Everything under `scripts/`, `.github/`, and the repository configuration files
-(`.editorconfig`, `.gitattributes`, `.gitignore`, `.gitleaks.toml`,
-`.pre-commit-config.yaml`, `pyproject.toml`) is licensed under the MIT License.
+Everything under `scripts/`, `.github/`, the Python files under `tools/`, and
+the repository configuration files (`.editorconfig`, `.gitattributes`,
+`.gitignore`, `.gitleaks.toml`, `.pre-commit-config.yaml`, `pyproject.toml`) is
+licensed under the MIT License.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in

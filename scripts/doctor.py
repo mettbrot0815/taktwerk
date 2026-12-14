@@ -27,7 +27,6 @@ CORE = (
     "scripts/check_song.py",
     "scripts/check_jobs.py",
     "scripts/check_update.py",
-    "scripts/ranking_form.py",
     "scripts/rhyme_lab.py",
     "scripts/flow_check.py",
     "scripts/pronunciation_sheet.py",
