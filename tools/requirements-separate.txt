@@ -1,1 +1,5 @@
 demucs==4.1.0
+# demucs resolves torch 2.2.2, whose C ABI predates NumPy 2 ("Numpy is not
+# available" at runtime). The separation venv pins NumPy 1.x; the main venv
+# keeps NumPy 2.x for librosa. Never install both locks into one venv.
+numpy==1.26.4
