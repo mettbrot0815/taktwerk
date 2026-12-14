@@ -204,6 +204,79 @@ def compare(a: dict, b: dict) -> str | None:
     return "near"
 
 
+PREFIXES = (
+    "zurück",
+    "heraus",
+    "herein",
+    "hinaus",
+    "unter",
+    "über",
+    "durch",
+    "nach",
+    "raus",
+    "rein",
+    "ab",
+    "an",
+    "auf",
+    "aus",
+    "be",
+    "ein",
+    "ent",
+    "er",
+    "ge",
+    "her",
+    "hin",
+    "mit",
+    "um",
+    "un",
+    "ver",
+    "vor",
+    "weg",
+    "zer",
+    "zu",
+)
+ENDINGS = (
+    "ieren",
+    "ierung",
+    "ungen",
+    "ung",
+    "heiten",
+    "heit",
+    "keiten",
+    "keit",
+    "schaft",
+    "tionen",
+    "tion",
+    "lich",
+    "isch",
+)
+
+
+def echo(a: str, b: str) -> str | None:
+    """Spelling hint that word-building, not the line, produces a match.
+
+    "stem": same remainder after one prefix. "element": shared last part of a
+    compound (6+ letters). "suffix": shared productive ending.
+    """
+    x, y = (w.lower().replace(" ", "") for w in (a, b))
+    if x == y:
+        return None
+
+    def stems(word: str) -> set[str]:
+        return {word} | {
+            word[len(p) :] for p in PREFIXES if word.startswith(p) and len(word) > len(p) + 3
+        }
+
+    if any(len(s) >= 4 for s in stems(x) & stems(y)):
+        return "stem"
+    shared = 0
+    while shared < min(len(x), len(y)) and x[-1 - shared] == y[-1 - shared]:
+        shared += 1
+    if any(x.endswith(e) and y.endswith(e) for e in ENDINGS):
+        return "suffix"
+    return "element" if shared >= 6 else None
+
+
 def collect(text: str, internal: bool, use_backend) -> list[dict]:
     findings = []
     signature = ipa_signature if use_backend else orthographic
@@ -288,6 +361,18 @@ def report(text: str, label: str, internal: bool, use_backend, as_json: bool) ->
         codas = {item["coda"] for item in items}
         if len(codas) > 1:
             print("    different codas: compare as near-rhyme candidates")
+        words = list(dict.fromkeys(item["word"] for item in items))
+        for index, first in enumerate(words):
+            for second in words[index + 1 :]:
+                kind = echo(first, second)
+                if kind:
+                    print(
+                        f"    {kind} echo: {first} / {second} - "
+                        "possible word-building echo; the ear decides"
+                    )
+        weak = [item["word"] for item in items if item["stress"] == "secondary"]
+        if weak:
+            print(f"    secondary stress only: {', '.join(weak)} - weaker match")
     if not rhyme_groups:
         print("  no repeated vowel group found")
     print("  candidate finder, not a rhyme verdict.")
@@ -353,6 +438,11 @@ def self_test() -> int:
     check_pair("Tag", "Takt", "uncertain")
     check_pair("Licht", "Stift", "near")
     check_pair("lieben", "bleiben", None)
+    assert echo("Berechnung", "Verrechnung") == "stem"
+    assert echo("argumentieren", "dokumentieren") == "suffix"
+    assert echo("Minusstunden", "Überstunden") == "element"
+    assert echo("verschwunden", "gefunden") is None
+    assert echo("Herz", "Schmerz") is None
     assert orthographic("Feuer")["vowel"] == "oi"
     assert orthographic("Sicherungen")["vowel"] == "u"
     assert orthographic("Sicherungen")["length"] == "short"
