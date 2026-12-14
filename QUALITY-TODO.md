@@ -60,7 +60,7 @@ performance checks and repeated evaluation runs.
 - [x] Audit every bar in `.github/eval/fixtures/rap-examples.md` (formerly
   `references/rap-examples.md`) for spoken German,
   meaning, rhyme, stress, register and mode fit; record findings in
-  `references/rap-examples-audit.md`. This is an editorial audit, not native-speaker certification.
+  `.github/eval/fixtures/rap-examples-audit.md`. This is an editorial audit, not native-speaker certification.
 - [x] Replace all four weak teaching passages as complete 8-bar blocks in
   `.github/eval/fixtures/rap-examples.md`; retain the old line-level audit as historical
   diagnosis. The new passages are editorial candidates, not certified examples,
@@ -77,17 +77,17 @@ performance checks and repeated evaluation runs.
   Mechanical validation is not a native-ear verdict.
 - [x] Re-read the full German rap fixtures in `examples/`, including
   `Kaliber` and the 16-bar example; record findings in
-  `references/rap-fixture-audit.md`. Keep storytelling benchmarks separate
+  `.github/eval/fixtures/rap-fixture-audit.md`. Keep storytelling benchmarks separate
   from technical-rhyme benchmarks.
-- [ ] Repair the fixture defects recorded in `references/rap-fixture-audit.md`
+- [ ] Repair the fixture defects recorded in `.github/eval/fixtures/rap-fixture-audit.md`
   and `.github/eval/fixtures/rap-examples.md`: `Kaliber`'s `trotzdem` hook, the
   `kein Wort in seinem Leben` filler and the unrhymed sister-call stretch; and
   `Laufzettel`'s lack of a working end rhyme. Each rewrite waits for a native
   reader of the changed lines. A battle example without a rhyme is a
   repositioning problem as much as a line problem.
 - [x] Preserve deliberately flawed lines as diagnostic negatives with
-  line-level findings and repair direction in `references/rap-examples-audit.md`
-  and `references/rap-fixture-audit.md`; curated positive/negative teaching
+  line-level findings and repair direction in `.github/eval/fixtures/rap-examples-audit.md`
+  and `.github/eval/fixtures/rap-fixture-audit.md`; curated positive/negative teaching
   pairs remain a later task.
 
 Acceptance: no example is called a gold standard solely because it is original,

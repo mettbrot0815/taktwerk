@@ -79,8 +79,8 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   high-skill axis table, the German rap costumes, regional markers and a five-era
   listening shelf with no canon. Claims are labelled established / convention /
   judgement.
-- `references/rap-examples-audit.md`: line-level findings for the superseded teaching passages; historical diagnosis only.
-- `references/rap-fixture-audit.md`: editorial audit of the `Kaliber` and `Zeugenzeile` repository fixtures; neither is a gold standard.
+- `.github/eval/fixtures/rap-examples-audit.md`: line-level findings for the superseded teaching passages; historical diagnosis only.
+- `.github/eval/fixtures/rap-fixture-audit.md`: editorial audit of the `Kaliber` and `Zeugenzeile` repository fixtures; neither is a gold standard.
 - `.github/eval/fixtures/`: positive candidate passages and technique demonstrations. Evaluation material, not shipped, not teaching models.
 - `references/german-rap-quality.md`: German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath questions, mode-relative quality questions and performance-status labels.
 - `QUALITY-TODO.md`: active quality-audit roadmap and remaining evidence gaps.

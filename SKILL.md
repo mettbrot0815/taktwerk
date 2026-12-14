@@ -279,28 +279,18 @@ it natively at L1/L2 — do not translate it again.
 
 ## References
 
-- `references/craft.md` — voice, the three gates, structure arc and bar budget,
-  rhyme (German and English terms), prosody and melody-first, German stress and
-  cadence, revision protocol.
-- `references/anti-slop.md` — the six tests, the mechanisms behind AI-sounding
-  German (genitive metaphor, `in mir`, personified abstraction, machine
-  symmetry), the repair ladder with a worked rewrite, and what is *not* slop.
-- `references/rap.md` — the bar, rhyme ladder, phonetic distinctions, flow and stress, verse QA, mode-relative diagnosis and scene map.
-- `references/german-rap-quality.md` — German mouth test, rap-specific review order, sound-based rhyme checks, flow and breath diagnostics, mode-relative quality questions and honest performance-status labels.
-- `references/rap-examples-audit.md` and `references/rap-fixture-audit.md` - historical audits of superseded teaching passages and repository fixtures. Positive example passages live in `.github/eval/fixtures/` as evaluation material; they are not shipped and are not teaching models.
-- `references/audit-checklist.md` - about 100 testable checks for a DEEP audit: package and length, structure, German naturalness, prosody, rhyme, image, hook, slop, claims. Findings with line numbers, no score.
-- `references/review.md` — diagnosis order, L0–L3 worked examples in German and
-  English, the diff format and the keep-list.
-- `references/subagent-review.md` — the fresh-context second reader: when to
-  run it, what to pass, the verdict format and what not to let it do.
-- `references/genres.md` — style-prompt formula, descriptor vocabulary, and 36
-  genre cards with tempo, instruments, vocals, mix and excludes.
-- `references/suno.md` — v6 models and plans, Simple vs Custom, field limits,
-  sliders, section tags and cues, parentheses, Exclude.
-- `references/suno-workflows.md` — generate and judge, listening order and take
-  log, repair without rerolling, Voices/Studio, troubleshooting, render packages
-  and their validator, rights.
-- `references/sources.md` — every number, its source, and its confidence.
+- `references/craft.md` — voice, gates, structure, rhyme, prosody, German stress.
+- `references/anti-slop.md` — six tests, AI-sounding German mechanisms, repairs.
+- `references/rap.md` — bar, rhyme ladder, phonetics, flow, verse QA, modes.
+- `references/german-rap-quality.md` — mouth test, review order, rhyme/flow diagnostics.
+- Historical audits and positive passages: `.github/eval/fixtures/` (not shipped, not teaching models).
+- `references/audit-checklist.md` — ~100 DEEP-audit checks; findings, no score.
+- `references/review.md` — diagnosis order, L0–L3 examples, diff format.
+- `references/subagent-review.md` — fresh-context second reader protocol.
+- `references/genres.md` — style formula, vocabulary, 36 genre cards.
+- `references/suno.md` — v6 models/plans, modes, limits, sliders, tags, Exclude.
+- `references/suno-workflows.md` — generate/judge, take logs, repair, rights.
+- `references/sources.md` — every number, its source and confidence.
 
 Example lyrics and render fixtures are repository evaluation material. They are
 not shipped, not teaching models, and never a normative reference. A DEEP audit
@@ -310,93 +300,39 @@ example.
 ## Scripts
 
 The scripts are tools the host agent may run; the skill does not grant itself
-shell access. Every core script is stdlib-only, so a host with Python 3.12+
-needs no install. If the host blocks Python, the method still works as text; say
-validation was skipped instead of pretending it ran. `python scripts/doctor.py`
-reports Python, core files and optional packages.
-`scripts/check_update.py` is the opt-in update check: it reads
-`metadata.version`, fetches the same field from `main`, and reports current,
-update or ahead. It is read-only and never installs. Run it only when the user
-asks whether the skill is current.
+shell access. Core scripts are stdlib-only (Python 3.12+). If the host blocks
+Python, say validation was skipped - never pretend it ran. Each script's
+`--help` is its full reference; this section keeps only the contracts.
 
-`scripts/check_song.py` is stdlib-only and standalone:
-
-```sh
-python scripts/doctor.py
-python scripts/check_song.py song.txt
-python scripts/check_song.py lyrics/*.txt
-python scripts/check_song.py --lyrics-only draft.txt
-python scripts/check_song.py --verse-only verse.txt
-python scripts/check_song.py --rap verse.txt
-python scripts/check_song.py --facts source.txt song.txt
-python scripts/check_song.py --json song.txt
-python scripts/check_song.py --self-test
-```
-
-It checks limits, structure, chorus consistency, line length, number density,
-filler and slop, negations in Style, repeat shorthand and overlong section cues,
-stage directions sung inside parentheses, and text after `[End]`. It reports
-title mentions, the repeated hook, chorus shape, the final-chorus delta and
-section order. It warns
-when no line repeats or the most repeated line sits outside the chorus. For
-German lyrics it warns on transliterated umlauts, lines leaning English
-according to a small stop-word heuristic, a German lyric whose STYLE never says
-`German vocals`, German section tags, `du`/`Sie` mixing, selected calques and
-years written as digits. It cannot reliably detect word-level code-switching.
-It does not analyse rhyme: syllable counts are approximate and rhyme is an ear
-task.
-`--lyrics-only` reviews a pasted draft without requiring `TITLE`, `STYLE` or
-`EXCLUDE`; `--verse-only` accepts a bare 16er or any verse without a chorus or
-package; `--rap` forces the rap profile for a bare draft; `--facts` checks whether detected number tokens appear in a source file; it
-cannot verify the number's meaning, referent or truth. `--json` prints one JSON
-object per file.
-Files are read as UTF-8, then Windows-1252 with a warning; UTF-16 is rejected.
-Exit 1 = real error; warnings are judgement calls.
-
-`scripts/rhyme_lab.py` groups line endings by written vowel, quantity and
-stress level, and annotates word-building echoes; with
-`--g2p gruut`, `--g2p phonemizer` or `--g2p epitran` (no stress marks), it
-anchors at the last marked IPA stress when present and labels unmarked stress
-unknown. It is a candidate finder, not a
-verdict; `--internal` includes words inside the line.
-`scripts/flow_check.py` estimates syllables/second against a rap-pocket profile
-(`--profile boom-bap-relaxed|boom-bap-technical|boom-bap-dense|trap-half-time|trap-conversational|trap-fast`)
-or a custom `--target-sps`; `--bars 16` checks each verse against 16 bars.
-Profiles are editorial starting points, not genre standards, and the tool cannot
-hear stress, syncopation or delivery. `scripts/pronunciation_sheet.py` lists the `sch`/`tsch` clusters,
-consonant clusters, umlauts, English-looking words, abbreviations and numbers a
-take is most likely to blur. All three are stdlib-only; the IPA backend needs
-`tools/.venv`.
-
-Optional tools live in `tools/` and install into `tools/.venv`:
-
-```sh
-python scripts/setup_tools.py --all
-python scripts/setup_tools.py --dry-run --all
-```
-
-Use that venv's Python for them: `tools/.venv/Scripts/python.exe` on Windows,
-`tools/.venv/bin/python` on macOS/Linux. `--g2p gruut` turns `rhyme_lab.py` into
-IPA candidates (pure Python; no eSpeak binary). `tools/audio/take_check.py`
-reads a rendered take, estimates tempo and beats against the written grid, and
-`--transcribe` uses faster-whisper. `--g2p phonemizer` is the alternative and
-needs eSpeak NG; on Windows `--espeak-portable` extracts it into `tools/espeak/`
-with `msiexec /a`, no admin. The wizard prints the platform command otherwise.
-System binaries are never installed silently.
-
-`scripts/check_jobs.py` validates a `jobs.json` render package before handoff:
-
-```sh
-python scripts/check_jobs.py jobs.json
-python scripts/check_jobs.py --strict jobs.json
-python scripts/check_jobs.py --self-test
-```
-
-It checks the array shape, required and unknown keys, unique `id` and `order`,
-the model set, settings ranges and types, relative source paths, and missing or
-stale sources. Each lyric is checked with `check_song.py`, so one validator
-cannot pass what the other fails. `--strict` makes warnings fail, for accepting
-a handoff.
+- `python scripts/doctor.py` - Python, core files, optional packages.
+- `scripts/check_update.py` - opt-in, read-only version check against `main`;
+  run only when the user asks whether the skill is current. Exit 0 current or
+  ahead, 1 update available, 2 could not check.
+- `scripts/check_song.py song.txt` (also `--lyrics-only`, `--verse-only`,
+  `--rap`, `--facts source.txt song.txt`, `--json`, `--self-test`) - limits,
+  structure, chorus consistency, filler/slop, text after `[End]`, German
+  heuristics (transliterated umlauts, English-leaning lines, missing
+  `German vocals`, `du`/`Sie` mixing, calques, digit years). Duplicate or
+  misplaced TITLE/STYLE/EXCLUDE lines are errors. It does not analyse rhyme.
+  Files are UTF-8 (Windows-1252 fallback with a warning; UTF-16 rejected;
+  over 5 MiB rejected). Exit 1 = error; warnings are judgement calls.
+- `scripts/rhyme_lab.py` - candidate rhyme groups by vowel, quantity and
+  stress level, with echo hints; `--g2p gruut|phonemizer|epitran` (epitran
+  has no stress marks) anchors at marked IPA stress. Not a verdict.
+- `scripts/flow_check.py` - syllables/second against a rap-pocket profile or
+  `--target-sps`; profiles are editorial starting points, not standards.
+- `scripts/pronunciation_sheet.py` - clusters, umlauts, English-looking
+  words, abbreviations and numbers a take may blur. Exits 1 on unreadable input.
+- `python scripts/setup_tools.py --all|--g2p <backend>|--audio|--transcribe`
+  (add `--dry-run` to preview) - installs optional tools into `tools/.venv`
+  from the hashed lockfiles in `tools/locks/`; confirmation comes before any
+  download, and system binaries are never installed silently. Use the venv
+  Python for optional tools (`tools/.venv/Scripts/python.exe` on Windows,
+  `tools/.venv/bin/python` elsewhere); `tools/audio/take_check.py` reads a
+  rendered take against the written grid (`--transcribe` for a transcript).
+- `scripts/check_jobs.py [--strict] jobs.json` - render-package validation
+  (shape, keys, models, settings, in-package sources); each lyric is checked
+  with `check_song.py`. `--strict` makes warnings fail, for accepting a handoff.
 
 ## Working inside someone else's project
 
@@ -411,8 +347,9 @@ add credits, dependencies, or network calls the project does not already have.
 
 ## Sharing this skill
 
-Self-contained: copy the folder to `~/.config/opencode/skills/taktwerk` (or
-any Agent Skills directory) and it works. No project paths, no private data.
+Install from the allowlist-built beta zip, then move the extracted
+`taktwerk/` folder into your agent's skills directory. Do not copy a working repo folder by hand: it can contain
+venv, build output, and `.git`.
 Lyrics are original, user-owned, public domain or licensed; short third-party
 quotations, where present, are marked and excluded from the CC BY grant. Text
 CC BY 4.0, scripts MIT.
