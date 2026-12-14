@@ -20,6 +20,10 @@ updates:
       # PyAV 19 metadata_errors kwarg. Bump av only with faster-whisper.
       - dependency-name: "av"
         update-types: ["version-update:semver-major"]
+      # gruut 2.4.0 depends on jsonlines~=1.2.0; 4.x cannot resolve (CI-verified
+      # 2026-12-14, PR #51 reverted). Bump only with a gruut release allowing it.
+      - dependency-name: "jsonlines"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: pip
     directory: /tools/audio
     schedule:
