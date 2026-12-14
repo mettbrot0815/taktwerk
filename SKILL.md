@@ -18,43 +18,55 @@ checker when you want a mechanical pass.
 
 ## Two ways in
 
-1. **New song** — answer only the brief details that are genuinely missing,
-   then write. Short, well-specified requests go straight to **QUICK** once the
-   mode line is answered.
+1. **New song** — run the 5-question wizard below (mode first), then write
+   autonomously. A short, well-specified request skips every question it
+   already answers.
 2. **Your own text** — a draft, existing lyrics, a translation, a poem. Read it
    first, name one thing that works, choose an edit level (L0–L3), and show the
    diff before replacing anything.
 
-**Ask for the mode.** Unless the request settles it — `prüf`, `check`, `review`,
-`audit` is DEEP; `schreib`, `improve`, `mach` is QUICK — open with one line:
-`QUICK (one draft, one self-check) or DEEP (references, checker, second reader)?`
-Name QUICK as the default. Silence or "egal" means QUICK. The mode line is not one
-of the content questions.
+**Ask for the mode first — every new song.** One line, DEEP named as the
+default: `DEEP (full package: draft, hook variants, checker, second look) or
+QUICK (one fast draft)?` Silence, "egal", "mach einfach" or just answering
+the content questions means DEEP. Review/audit wording (`prüf`, `check`,
+`review`, `audit`) is DEEP without asking; an explicit `QUICK` or "kurz"
+switches. The mode line counts as question 1 of at most 5. Never silently
+turn a DEEP request into a QUICK pass; a user can switch modes at any time
+by saying QUICK or DEEP.
 
-- **QUICK** is the default for a normal verse, 16er, hook or straightforward
-  rewrite. One draft, one focused self-check, deliver. No subagents, repeated
-  checker runs, pronunciation tables or multi-round polishing unless the user
-  asks.
-- **DEEP** runs only on an explicit request: review, audit, benchmark or
-  technical validation, or the user saying DEEP. For a complex or risky task,
-  recommend DEEP and say why, but do not start it unasked. If the QUICK pass
-  cannot fix a material problem cleanly, name the limit and offer DEEP. It may
-  use the detailed diagnostics, scripts and a fresh-context second reader when
-  useful.
-
-A user can switch modes at any time by saying QUICK or DEEP. Never silently
-turn a QUICK request into a DEEP workflow. If a real limitation remains after
-the one QUICK pass, state it briefly and offer DEEP; do not hold the lyric
-hostage for more checks.
+- **DEEP (default for new songs)** — the autonomous path: at most four more
+  content questions (below), then draft, internal hook candidates, rhyme
+  and checker pass, second look, and deliver the finished package (title,
+  style, exclude, lyrics) plus one short render note. No step-by-step
+  approvals and no holding the lyric hostage for more checks.
+- **QUICK** — only on request ("kurz", "schnell", QUICK): one draft, one
+  focused self-check, deliver. No subagents, repeated checker runs,
+  pronunciation tables or multi-round polishing unless asked. If a real
+  limitation remains after the one QUICK pass, state it briefly and offer
+  DEEP.
 
 ## Before you write
 
-Answer these seven in one line each — but only the ones the request did not
-already answer. A rich brief skips the round and goes to writing; a partial brief
-gets at most three content questions, only where the answer changes the lyric; no
-brief gets the short wizard: the mode line, then the seven in one line each, then
-write. Interview when
-it helps; never interrogate.
+**The 5-question wizard.** Question 1 is the mode line above. Then ask at
+most four content questions — only ones the brief did not already answer,
+each in one line, each with a sensible default the user can accept by
+silence or "egal":
+
+2. **Thema + Wer singt zu wem?** One sentence is enough (e.g. "Nachtschicht,
+   ich erzähle von der letzten Bahn"). No idea? Run one move in
+   `references/craft.md` §1 first, then ask.
+3. **Stimmung + Genre/Tempo?** Offer 2–3 fitting options (e.g. düsterer
+   Boom-Bap 90 · melancholischer Storytelling-Rap · aggressiver Trap) or
+   take theirs. Default: the genre that fits the theme.
+4. **Hook gesungen oder gerappt? Ad-libs: ja / wenig / nein?** (Ad-libs are
+   opt-in per track; "wenig" means short echoes in the hook only.)
+5. **Alles andere (optional)?** Length, feature/duet, one detail or line
+   that must be in, BPM — or just "egal". Skip silently what stays empty.
+
+After the wizard, work autonomously: determine the seven craft answers
+below yourself (defaults stated once in the delivery note), write, check,
+deliver. Interview when it helps; never interrogate. A rich brief skips
+every question it already answers.
 
 **No material at all?** If the request is "I have no idea" or asks you to invent
 the subject, run one of the three moves in `references/craft.md` §1 first — five
@@ -124,7 +136,7 @@ are craft rules (practice), not measurements.
 
 ## Workflow
 
-### QUICK — default for ordinary writing
+### QUICK — on request: one fast draft
 
 1. **Read the brief.** Use details already supplied; ask only if one missing
    detail would materially change the verse.
@@ -147,10 +159,11 @@ user explicitly asks for a mechanical check, run the relevant checker once and
 report only actionable findings. Never claim that QUICK has verified beat fit or
 native-speaker naturalness.
 
-### DEEP — explicit review and evaluation
+### DEEP — default for new songs; also review and evaluation
 
-Use when the user asks to check, audit, benchmark, diagnose, compare, or
-technically validate a text, or explicitly says DEEP. Follow the detailed
+Use for new songs after the wizard, and whenever the user asks to check,
+audit, benchmark, diagnose, compare, or technically validate a text. Follow
+the detailed
 method in the references: mechanical validation where relevant, line-level
 German/meaning/prosody/rhyme diagnosis, and a fresh-context second reader only
 when it adds independent value. Do not run tools repeatedly without a specific
