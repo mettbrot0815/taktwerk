@@ -9,6 +9,29 @@
   this release (stated in the release notes); the packaged-zip
   clean-install test is the installation evidence.
 
+## 5.23.2 - 2026-12-14
+
+Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
+
+- `take_check.py` Demucs interpreter selection compares venv directories,
+  not resolved interpreter files (POSIX venv symlinks conflated distinct
+  venvs; junction aliases disagreed with `setup_tools.py`).
+- Scoped `metadata.version` parsing skips YAML comment lines at any
+  indentation and handles `version: # comment` / trailing `#pinned`.
+- `check_song.py`: one shared chorus-line definition for the
+  differs/identical warnings and the JSON final-chorus delta; the
+  outside-chorus hook warning compares global counts (ties and
+  chorus-majority hooks stay silent, mostly-outside hooks warn); decimal
+  tokens with an all-zero fraction normalise to the integer (`3,0` -> `3`).
+- Ranking scorer: arms-only keys (no `pairs`) score again when no pairs
+  exist; cut evidence must carry the pack line's exact text and point at a
+  lyric line, not a section header; falsy non-object pair cuts rejected.
+- Eval loaders: signed ledger requires literal `true` sign-off and rejects
+  unknown sample tags; blank pair words and whitespace-only tags rejected
+  or skipped by name; CSV formula neutralisation covers NBSP/ZWSP/control
+  prefixes; `rhyme_lab --index` caps directory entries too;
+  `pronunciation_sheet.py` honours `--` as end-of-options.
+
 ## 5.23.1 - 2026-12-14
 
 Validator hardening from the full-repo audit (Phases 1-3 of `RESEARCH-TODO.md`
