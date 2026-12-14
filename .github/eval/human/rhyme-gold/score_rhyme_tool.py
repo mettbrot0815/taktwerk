@@ -147,12 +147,22 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             if isinstance(row.get("stratum"), str)
             else ""
         )
-        if stratum == "anchor" and not truth.get(pair_id):
+        label = truth.get(pair_id)
+        present_blank = pair_id in truth and (
+            label is None or (isinstance(label, str) and not label.strip())
+        )
+        words_blank = not (
+            isinstance(row.get("pair_a"), str)
+            and isinstance(row.get("pair_b"), str)
+            and _has_visible(row["pair_a"])
+            and _has_visible(row["pair_b"])
+        )
+        if stratum == "anchor" and (pair_id not in truth or (present_blank and words_blank)):
             continue  # template row: never scored, junk words and all
         if not isinstance(row.get("pair_a"), str) or not isinstance(row.get("pair_b"), str):
             raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
-        pair_a = row["pair_a"].strip()
-        pair_b = row["pair_b"].strip()
+        pair_a = _strip_invisible(row["pair_a"])
+        pair_b = _strip_invisible(row["pair_b"])
         if not _has_visible(pair_a) or not _has_visible(pair_b):
             raise ValueError(f"pair {pair_id!r} needs non-empty pair_a and pair_b strings")
         want = truth.get(pair_id) or stratum
@@ -317,6 +327,23 @@ def self_test() -> int:
             [{"id": "p9", "pair_a": " ", "pair_b": "", "stratum": "anchor"}], {"p9": ""}
         )
         assert falsy_anchor["total"] == 0, falsy_anchor
+        # A present-but-blank label on a REAL anchor pair is an error.
+        for blank_label in ("", " "):
+            try:
+                score(
+                    [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "anchor"}],
+                    {"p9": blank_label},
+                )
+            except ValueError as exc:
+                assert "unknown expected" in str(exc), exc
+            else:
+                raise AssertionError("present-blank anchor label was silently dropped")
+        # Trailing invisible chars on a word do not change its prediction.
+        trailing = score(
+            [{"id": "p9", "pair_a": "Haus\u2061", "pair_b": "Maus", "stratum": "perfect"}],
+            {},
+        )
+        assert trailing["total"] == 1 and trailing["correct"] == 1, trailing
         try:
             score(
                 [{"id": "p9", "pair_a": "\u2061", "pair_b": "Maus", "stratum": "perfect"}],
