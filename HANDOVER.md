@@ -199,9 +199,11 @@ line is 5.22.5. What remains open is evidence, not an unmerged feature branch:
   separation plus Whisper `large-v3-turbo`, cross-checked against a Descript
   transcript, put word match at 94.4/95.5 % (Whisper) and 98.6/96.1 %
   (Descript); no section is missing and take 2 is 7 s longer with 2 s more vocal
-  and 5 s more instrumental. One line in take 2 is unresolved („und ich wohn
-  dazwischen“, around 0:49 and 1:44); the ear decides. Pocket, delivery and bar
-  adherence are still unjudged by a listener, and one pair is not a rule.
+  and 5 s more instrumental. The owner's ear resolved the open line on
+  2026-12-14: „und ich wohn dazwischen“ is present at both hook ends in take 2,
+  so the Descript omission was segmentation. The same listen confirms two
+  distinct voices in take 2. Pocket and delivery are still unjudged, and one
+  pair is not a rule.
 
 A clean checker run, a green CI matrix or a second-reader verdict closes none of
 these.
@@ -415,10 +417,12 @@ vocal activity 73.8 % / 72.6 %. Demucs `htdemucs` vocal stem, Whisper
 `large-v3-turbo` (German, beam 5, VAD), word-level alignment: 94.4 % / 95.5 % of
 lyric words matched, no section missing. A Descript transcript of the same takes
 scored 98.6 % / 96.1 %. Take 2 is 7 s longer with 2 s more vocal and 5 s more
-instrumental. **Open:** in take 2 the Descript transcript omits „und ich wohn
-dazwischen“ at the end of the first two hooks (around 0:49 and 1:44); Whisper
-hears it at 38-49 s and 1:43-1:45. One listen decides. This is one pair, not a
-rule; method and limits are recorded in `QUALITY-TODO.md`.
+instrumental. **Resolved by the owner's ear (2026-12-14):** „und ich wohn
+dazwischen“ is present at the end of both hooks in take 2, so Descript's
+omission was segmentation. The same listen confirms two distinct voices in take
+2; whether the Style prompt or the persona names in the section headers caused
+the duet is unverified. This is one pair, not a rule; method and limits are
+recorded in `QUALITY-TODO.md`.
 
 **Still pending:** compound rushing under stress; `ch`, `r` and final devoicing;
 parenthetical ad-libs; `[Verse]` vs `[Strophe]`; dialect tags; three verses at

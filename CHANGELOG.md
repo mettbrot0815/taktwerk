@@ -15,8 +15,9 @@
 - Render evidence: one matched Suno pair (`Zwei Mieter — Noir`, take 1 and 2,
   v6, 86 BPM) analysed with Demucs + Whisper large-v3-turbo and cross-checked
   against a Descript transcript. Word match 94.4/95.5 % (Whisper) and
-  98.6/96.1 % (Descript); both takes sing the text in order. One line unresolved:
-  Descript omits „und ich wohn dazwischen“ twice in take 2, Whisper hears it.
+  98.6/96.1 % (Descript); both takes sing the text in order. The one open line
+  is resolved by the owner's ear: „und ich wohn dazwischen“ is audible at both
+  hook ends in take 2, so Descript's omission was segmentation, not a Suno cut.
   Recorded in `QUALITY-TODO.md`; no skill file changed.
 
 ## 5.22.5 - 2026-12-13
