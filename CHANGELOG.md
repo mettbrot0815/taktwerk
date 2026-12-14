@@ -40,6 +40,15 @@ were eval-tooling only; this release is the shipped-script half):
   zip instead of hand-copying a repo folder, the portable eSpeak DLL is
   hash-verified before trust, `doctor.py` probes the venv without executing
   its interpreter, and four redundant branch pointers were deleted.
+- Hook craft upgraded from the 2026-12-14 research pass: `craft.md` Gate 3
+  gains a candidate-generation and singability-test workflow, contiguous
+  repetition, sung-vs-spoken hook budgets and placement/payoff rules;
+  `rap.md` hooks and the SKILL.md chorus rules say the same in short form.
+  `check_song.py` warns when a sung chorus is denser than its verses, when
+  chorus line lengths vary widely, and when the title never reaches the
+  chorus. Sources recorded in `references/sources.md`.
+- `check_update.py` accepts only https URLs (no `file://` or plaintext LAN
+  fetches through the one opt-in network call).
 - Supply chain: optional-tool installs now go through per-group hashed
   lockfiles in `tools/locks/` (generated with `uv pip compile` from the
   exact direct pins, the single source), used with `--require-hashes` by

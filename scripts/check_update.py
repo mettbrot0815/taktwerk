@@ -23,6 +23,7 @@ import http.client
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -59,6 +60,13 @@ def local_version() -> tuple[int, int, int] | None:
     except OSError:
         return None
     return parse_version(text)
+
+
+def valid_url(url: str) -> bool:
+    """HTTPS only: the one opt-in network call must never become a local-file
+    or plaintext fetch (file://, http:// to LAN hosts) by accident."""
+    parsed = urllib.parse.urlparse(url)
+    return parsed.scheme.lower() == "https" and bool(parsed.netloc)
 
 
 def fetch(url: str, timeout: float) -> str:
@@ -148,6 +156,10 @@ def self_test() -> int:
     down = check((5, 12, 0), offline)
     assert down["status"] == "error" and "network down" in down["message"]
     assert local_version() is not None
+    assert valid_url(UPSTREAM)
+    assert not valid_url("file:///C:/Users/x/SKILL.md")
+    assert not valid_url("http://127.0.0.1:9/SKILL.md")
+    assert not valid_url("https://")
     assert json.dumps(bad)
     print("self-test ok")
     return 0
@@ -192,6 +204,8 @@ def main(argv: list[str]) -> int:
         else:
             return usage(f"unknown option {arg!r}")
 
+    if not valid_url(url):
+        return usage("--url must be an https URL")
     local = local_version()
     if local is None:
         print("could not read metadata.version from SKILL.md", file=sys.stderr)

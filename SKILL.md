@@ -172,8 +172,9 @@ reported as PASS, FAIL with a line, or N/A. Report findings, never a score.
   headroom under the 5,000 ceiling. Say once that the render may compress. The
   user's target decides, not the default.
 - **Chorus first for hook-led songs.** If the song lives on a refrain, find the
-  hook line before the verses; a narrative or rap track can start with the
-  scene.
+  hook line before the verses (several candidates, tested for singability and
+  recall — `craft.md` Gate 3); a narrative or rap track can start with the
+  scene. Repeat the chosen fragment without delay at least once.
 - **Draft and cut** — verses carry scenes, pre-chorus turns, bridge flips,
   final chorus pays. Delete lines that explain, repeat the hook or exist only
   for a rhyme; do not cut deliberate repetition just because it repeats.
@@ -196,9 +197,8 @@ For a song being prepared for Suno:
 - Lyrics in Suno format: headers, cues, `[End]`, no commentary inside the block.
 - One line of assumptions, only where you decided for the user.
 - Then one line of shape and size, always: `3 verses x 12 + 3 hooks x 4 = 48
-  lines, ~2,800 characters`. Count every vocal line, `[End]` included, multiply
-  by 55, add 150 for tags and line breaks, and mark the result as an estimate
-  when no checker ran. Never report a character count you did not derive this way.
+  lines, ~2,800 characters` (vocal lines incl. `[End]` × 55, +150 for tags;
+  mark as estimate when no checker ran; never invent a count).
 - Validator result if a check was run: errors fixed, and each accepted warning
   with its reason.
 - Second-reader verdict if one was run, and one line on what you rejected.
@@ -206,11 +206,9 @@ For a song being prepared for Suno:
 
 ### Reviewing someone's text
 
-Hand back the level and scope in one line, one thing that already works, the
-revised text, and a short diff list: old line → new line → why. Keep every line
-you did not need to change; an L1 pass that rewrites the whole lyric is an L3
-pass in disguise. Worked examples, the diagnosis order and the diff template:
-`references/review.md`.
+Hand back the level/scope in one line, one thing that works, the revised
+text, and a short diff list (old → new → why). Keep unchanged lines; an L1
+that rewrites everything is L3 in disguise. Examples: `references/review.md`.
 
 **A check is not a rewrite.** When the request is `prüf`, `check`,
 `proofread` or "before I spend credits", return the diagnosis and the validator
@@ -229,8 +227,9 @@ one-line offer.
 - **Details must do something.** A specific noun is a prop until a character acts
   on it, refuses it, or pays for it.
 - **Chorus is a claim, not a summary.** It must survive the tenth listen and
-  fifty drunk people on the second. Change one line in the final chorus so the
-  repeat reveals something.
+  fifty drunk people on the second. Sung hooks usually simpler than verses;
+  spoken hooks may match verse density. Change one line in the final chorus
+  so the repeat reveals something.
 - **Count in bars, not characters.** In rap one bar usually carries one line, so
   a 16-bar verse is about 43 seconds at 90 BPM; a punchline usually lands on the
   last bar of a 4- or 8-bar block. If the user names a length, convert it to bars
