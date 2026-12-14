@@ -9,29 +9,9 @@ the layout rules and the full verification list.
 
 ## Before a pull request
 
-```sh
-pre-commit run --all-files
-python scripts/doctor.py
-python scripts/check_song.py --self-test
-python scripts/check_jobs.py --self-test
-python scripts/rhyme_lab.py --self-test
-python scripts/flow_check.py --self-test
-python scripts/check_rap_examples.py
-python scripts/check_rap_examples.py --self-test
-python scripts/pronunciation_sheet.py --self-test
-python scripts/setup_tools.py --self-test
-python scripts/package_beta.py --self-test
-python scripts/validate_skill.py . --project
-```
-
-Also run the examples:
-
-```sh
-python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
-python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
-python scripts/check_rap_examples.py
-python scripts/check_jobs.py --strict examples/jobs-example.json
-```
+Run the canonical verification list in `RELEASE.md` section 3 (Required
+automated checks), starting with `pre-commit run --all-files`. That list is
+the single source - do not copy it here, where it would drift.
 
 ## Rules
 

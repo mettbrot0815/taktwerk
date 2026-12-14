@@ -21,6 +21,7 @@ Python 3.12+.
 """
 
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -204,6 +205,80 @@ def compare(a: dict, b: dict) -> str | None:
     return "near"
 
 
+PREFIXES = (
+    "zurück",
+    "heraus",
+    "herein",
+    "hinaus",
+    "unter",
+    "über",
+    "durch",
+    "nach",
+    "raus",
+    "rein",
+    "ab",
+    "an",
+    "auf",
+    "aus",
+    "be",
+    "ein",
+    "ent",
+    "er",
+    "ge",
+    "her",
+    "hin",
+    "mit",
+    "um",
+    "un",
+    "ver",
+    "vor",
+    "weg",
+    "zer",
+    "zu",
+)
+ENDINGS = (
+    "ieren",
+    "ierung",
+    "ungen",
+    "ung",
+    "heiten",
+    "heit",
+    "keiten",
+    "keit",
+    "schaft",
+    "tionen",
+    "tion",
+    "lich",
+    "isch",
+)
+
+
+def echo(a: str, b: str) -> str | None:
+    """Spelling hint that word-building, not the line, produces a match.
+
+    "stem": same remainder after one prefix. "element": shared last part of a
+    compound (6+ letters). "suffix": shared productive ending. A hint only;
+    the ear (and the gold labels) decide.
+    """
+    x, y = (w.lower().replace(" ", "") for w in (a, b))
+    if x == y:
+        return None
+
+    def stems(word: str) -> set[str]:
+        return {word} | {
+            word[len(p) :] for p in PREFIXES if word.startswith(p) and len(word) > len(p) + 3
+        }
+
+    if any(len(s) >= 4 for s in stems(x) & stems(y)):
+        return "stem"
+    shared = 0
+    while shared < min(len(x), len(y)) and x[-1 - shared] == y[-1 - shared]:
+        shared += 1
+    if any(x.endswith(e) and y.endswith(e) for e in ENDINGS):
+        return "suffix"
+    return "element" if shared >= 6 else None
+
+
 def collect(text: str, internal: bool, use_backend) -> list[dict]:
     findings = []
     signature = ipa_signature if use_backend else orthographic
@@ -221,17 +296,40 @@ def collect(text: str, internal: bool, use_backend) -> list[dict]:
 
 
 def groups(findings: list[dict]) -> list[tuple[str, list[dict]]]:
-    grouped: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    """Group by vowel, quantity *and* stress level.
+
+    A secondary-stress match never lands in the primary group: the skill's
+    rap minimum treats it as the weaker claim and requires naming it.
+    """
+    grouped: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
     for finding in findings:
-        grouped[(finding["vowel"], finding["length"])].append(finding)
+        grouped[(finding["vowel"], finding["length"], finding["stress"])].append(finding)
     return sorted(
         (
-            (f"{vowel} ({length})", items)
-            for (vowel, length), items in grouped.items()
+            (f"{vowel} ({length}, {stress})", items)
+            for (vowel, length, stress), items in grouped.items()
             if len(items) > 1
         ),
         key=lambda item: (-len(item[1]), item[0]),
     )
+
+
+def relations(items: list[dict], limit: int = 20) -> list[dict]:
+    """Pairwise compare() verdicts between distinct words, capped for output."""
+    first_by_word: dict[str, dict] = {}
+    for item in items:
+        first_by_word.setdefault(item["word"].lower(), item)
+    words = list(first_by_word.values())
+    out = []
+    for index, first in enumerate(words):
+        for second in words[index + 1 :]:
+            verdict = compare(first, second)
+            if verdict is None:
+                continue
+            out.append({"a": first["word"], "b": second["word"], "relation": verdict})
+            if len(out) >= limit:
+                return out
+    return out
 
 
 def has_marked_stress(findings: list[dict], use_backend) -> bool:
@@ -253,6 +351,7 @@ def report(text: str, label: str, internal: bool, use_backend, as_json: bool) ->
                     "groups": [
                         {
                             "vowel": key,
+                            "stress": items[0]["stress"],
                             "words": [
                                 {
                                     "word": item["word"],
@@ -264,6 +363,7 @@ def report(text: str, label: str, internal: bool, use_backend, as_json: bool) ->
                                 }
                                 for item in items
                             ],
+                            "relations": relations(items),
                         }
                         for key, items in rhyme_groups
                     ],
@@ -288,6 +388,19 @@ def report(text: str, label: str, internal: bool, use_backend, as_json: bool) ->
         codas = {item["coda"] for item in items}
         if len(codas) > 1:
             print("    different codas: compare as near-rhyme candidates")
+        for relation in relations(items):
+            print(f"    pair {relation['a']}/{relation['b']}: {relation['relation']}")
+        words = list(dict.fromkeys(item["word"] for item in items))
+        for index, first in enumerate(words):
+            for second in words[index + 1 :]:
+                kind = echo(first, second)
+                if kind:
+                    print(
+                        f"    {kind} echo: {first} / {second} - "
+                        "possible word-building echo; the ear decides"
+                    )
+        if items and items[0]["stress"] == "secondary":
+            print("    secondary stress only: weaker match; do not sell as the required multi")
     if not rhyme_groups:
         print("  no repeated vowel group found")
     print("  candidate finder, not a rhyme verdict.")
@@ -353,6 +466,11 @@ def self_test() -> int:
     check_pair("Tag", "Takt", "uncertain")
     check_pair("Licht", "Stift", "near")
     check_pair("lieben", "bleiben", None)
+    assert echo("Berechnung", "Verrechnung") == "stem"
+    assert echo("argumentieren", "dokumentieren") == "suffix"
+    assert echo("Minusstunden", "Überstunden") == "element"
+    assert echo("verschwunden", "gefunden") is None
+    assert echo("Herz", "Schmerz") is None
     assert orthographic("Feuer")["vowel"] == "oi"
     assert orthographic("Sicherungen")["vowel"] == "u"
     assert orthographic("Sicherungen")["length"] == "short"
@@ -371,6 +489,7 @@ def self_test() -> int:
         "singen": "ˈzɪŋən",
         "unmarkiert": "ʊnmaʁkiːɐ̯t",
         "Straßenbahnschaffner": "ˈʃtʁaːsənˌbaːnʃafnɐ",
+        "Nebenbahnhof": "ˈneːbənˌbaːnhoːf",
     }
     fake = lambda word: ipa[word]  # noqa: E731
     assert ipa_signature("Haus", fake)["length"] == "diphthong"
@@ -391,6 +510,21 @@ def self_test() -> int:
     assert has_marked_stress([ipa_signature("Miete", fake)], fake)
     assert not has_marked_stress([ipa_signature("unmarkiert", fake)], fake)
     assert not has_marked_stress([], fake)
+    # Groups separate stress levels; relations carry the compare() verdict.
+    mixed = [
+        ipa_signature("Miete", fake),
+        ipa_signature("Liebe", fake),
+        ipa_signature("Straßenbahnschaffner", fake),
+        ipa_signature("Nebenbahnhof", fake),
+    ]
+    for item in mixed:
+        item["line"] = 1
+    grouped = groups(mixed)
+    stress_labels = [key for key, _ in grouped]
+    assert any("primary" in key for key in stress_labels), stress_labels
+    assert any("secondary" in key for key in stress_labels), stress_labels
+    rel = relations([ipa_signature("Haus", fake), ipa_signature("Maus", fake)])
+    assert rel == [{"a": "Haus", "b": "Maus", "relation": "exact"}], rel
     print("self-test ok")
     return 0
 
@@ -440,11 +574,22 @@ def main(argv: list[str]) -> int:
     try:
         for raw in paths:
             path = Path(raw)
-            files = (
-                sorted(p for p in path.rglob("*") if p.suffix.lower() in (".txt", ".md"))
-                if path.is_dir()
-                else [path]
-            )
+            if path.is_dir():
+                files = []
+                for dirpath, dirnames, filenames in os.walk(path, followlinks=False):
+                    dirnames[:] = [d for d in dirnames if not (Path(dirpath) / d).is_symlink()]
+                    files.extend(
+                        Path(dirpath) / name
+                        for name in filenames
+                        if Path(name).suffix.lower() in (".txt", ".md")
+                        and not (Path(dirpath) / name).is_symlink()
+                    )
+                files.sort()
+                if len(files) > 10000:
+                    print(f"{path}: index too large ({len(files)} files > 10000)", file=sys.stderr)
+                    return 1
+            else:
+                files = [path]
             for file in files:
                 content, note = read_text(file)
                 if content is None:
