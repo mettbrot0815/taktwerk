@@ -63,6 +63,14 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   falsy/invisible-only labels count as blank for template rows while
   truthy invalid labels (and labels whose truthiness raises) are named
   in the error before word validation.
+- Tenth sweep: the Scripts/bin grandparent gate now triggers when either
+  side looks like Scripts/bin lexically or by resolved parent name, and
+  only discriminates when a grandparent carries a `pyvenv.cfg` marker
+  (install roots named `bin` stay exempt); the junction self-test gains a
+  relocated-alias case; invalid truth labels that raise from `__eq__` or
+  `__repr__` surface as named `ValueError`s via a safe-repr helper;
+  stored rows with duplicate JSON keys are reported as such, not as
+  unserializable.
 - Seventh sweep: `take_check.py` interpreter identity compares resolved
   parent directories (junction-aliased spellings of one venv now match,
   distinct shallow install dirs no longer collapse); anchor template

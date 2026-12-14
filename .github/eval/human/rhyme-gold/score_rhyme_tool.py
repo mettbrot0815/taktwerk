@@ -55,6 +55,13 @@ def _has_visible(text: str) -> bool:
     return bool(_strip_invisible(text))
 
 
+def _safe_repr(value: object) -> str:
+    try:
+        return repr(value)
+    except Exception:
+        return object.__repr__(value)
+
+
 def read_csv(path: Path, required: tuple[str, ...] = ()) -> list[dict]:
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -156,7 +163,9 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
             try:
                 label_blank = not label
             except Exception as exc:
-                raise ValueError(f"pair {pair_id!r}: unknown expected category {label!r}") from exc
+                raise ValueError(
+                    f"pair {pair_id!r}: unknown expected category {_safe_repr(label)}"
+                ) from exc
         present_blank = pair_id in truth and label_blank
         words_blank = not (
             isinstance(row.get("pair_a"), str)
@@ -166,9 +175,14 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         )
         if stratum == "anchor" and (pair_id not in truth or (present_blank and words_blank)):
             continue  # template row: never scored, junk words and all
-        if pair_id in truth and not present_blank and label not in LABELS:
-            # Name the invalid label itself, ahead of word validation.
-            raise ValueError(f"pair {pair_id!r}: unknown expected category {label!r}")
+        if pair_id in truth and not present_blank:
+            try:
+                label_invalid = label not in LABELS
+            except Exception:
+                label_invalid = True
+            if label_invalid:
+                # Name the invalid label itself, ahead of word validation.
+                raise ValueError(f"pair {pair_id!r}: unknown expected category {_safe_repr(label)}")
         if not isinstance(row.get("pair_a"), str) or not isinstance(row.get("pair_b"), str):
             raise ValueError(f"pair {pair_id!r} needs pair_a and pair_b strings")
         pair_a = _strip_invisible(row["pair_a"])
@@ -179,7 +193,7 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         if want not in LABELS:
             # Anchor rows without a truth label already continued above;
             # reaching here means truth itself carries an invalid label.
-            raise ValueError(f"pair {pair_id!r}: unknown expected category {want!r}")
+            raise ValueError(f"pair {pair_id!r}: unknown expected category {_safe_repr(want)}")
         got = predict(pair_a, pair_b, backend)
         predictions.append((want, got))
         if want != got:
@@ -378,6 +392,40 @@ def self_test() -> int:
             assert "unknown expected category" in str(exc), exc
         else:
             raise AssertionError("bool-raising label leaked a RuntimeError")
+
+        class _BadEq:
+            def __bool__(self) -> bool:
+                return True
+
+            def __eq__(self, other: object) -> bool:
+                raise RuntimeError("eq-boom")
+
+        try:
+            score(
+                [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
+                {"p9": _BadEq()},
+            )
+        except ValueError as exc:
+            assert "unknown expected category" in str(exc), exc
+        else:
+            raise AssertionError("eq-raising label leaked a RuntimeError")
+
+        class _BadRepr:
+            def __bool__(self) -> bool:
+                return True
+
+            def __repr__(self) -> str:
+                raise RuntimeError("repr-boom")
+
+        try:
+            score(
+                [{"id": "p9", "pair_a": "Haus", "pair_b": "Maus", "stratum": "perfect"}],
+                {"p9": _BadRepr()},
+            )
+        except ValueError as exc:
+            assert "unknown expected category" in str(exc), exc
+        else:
+            raise AssertionError("repr-raising label leaked a RuntimeError")
         # Trailing invisible chars on a word do not change its prediction.
         trailing = score(
             [{"id": "p9", "pair_a": "Haus\u2061", "pair_b": "Maus", "stratum": "perfect"}],
