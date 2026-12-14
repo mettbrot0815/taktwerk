@@ -23,6 +23,7 @@ word stress and rap flow · Research — lyrics and popularity · Format — Age
 |---|---|---|
 | The v6 FAQ explicitly lists `v6` and `v6-wild` for Pro and Premier, and `v6-mini` for all plans. Platinum pricing promises access to the best models but does not name v6; verify the selector rather than infer the exact model gate | https://help.suno.com/en/articles/13924481 ; https://suno.com/pricing | Official; FAQ edited 9 Sep 2026; pricing page checked 2026-12-11 |
 | Models before v6 are retired for new generations; old songs stay playable, remixable, coverable, remasterable | same | Official |
+| v6.1 / v6.1-wild roll out to subscribers with cleaner/crisper vocals (more accurate word pronunciation across languages), more consistent fidelity over longer songs, less stem bleed, better following of longer/detailed and part-specific prompts, improved MIDI conditioning, and better adherence to bracket production cues including duet voice pickup; v6.1-wild adds more varied melodies per take | https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration | Official announcement checked 2026-12-14; Medium-high for the feature claims (vendor-reported, partly contested same-day by community reports of persisting end-of-song quality drift, r/SunoAI 2026-12-14) |
 | One generation = 2 takes = 10 credits; v6 costs the same as previous models; Max Mode and many image/video references cost more | same | Official |
 | Variety adjusts the style prompt; 0 keeps it as written | same | Official |
 | Max Mode: songs over two minutes, close covers, style transfer, voice consistency | same | Official |
@@ -62,6 +63,9 @@ word stress and rap flow · Research — lyrics and popularity · Format — Age
 | Free-plan render: a job sending `negative_style`, sliders and forced vocal gender was rejected with `feature_not_on_plan`; the plain title/style/lyrics/model retry worked; two `v6-mini` takes cost 10 credits | Our test, 2026-12-10 | Observed; one Free account |
 | Negatives in Style are unreliable; move them to Exclude | 585-generation test reported by MusicPrompt / HookGenius | Medium |
 | Section headers with a direction are the main v6 lever | Session Sheet, https://sessionsheet.com/blog/suno-v6-meta-tags | Medium-high |
+| Musical emotion separates into valence (dark↔bright) and arousal (intensity) as independent dimensions; arousal is strongly predicted by musical structure while valence is only weakly explained acoustically | Pring et al., Scientific Reports 2024 (750 excerpts, 1,513 raters), via PMC11557968 | Fact, high (instrumental excerpts, US raters; transfer to lyrics/prompting is judgement) |
+| Text-to-music systems convey high-arousal emotions most accurately and bias toward neutral/pleasant renditions | Go et al., AImoclips, arXiv:2509.00813 (2025), 12 emotion intents, 6 systems, 111 raters | Reported, medium (not Suno-specific) |
+| Fully-labelled 5-point scales suit non-expert respondents; concrete production directions (named drums, delivery verbs) beat abstract mood adjectives in Suno prompts, and swapping drums is the fastest hardness lever | TASO Likert guidance (Artino & Gehlbach); SunoMarket directorial-dynamics and rap guides 2026; ReplayedStudio v6 guide; RaoMusic 10-take test Oct 2026 | Practice, low-medium to medium-high per item (survey methodology transfers as judgement; guides are commercial/single-song tests) |
 | `[End]` prevents a fade or a bonus chorus | same | Medium |
 | Parentheses are sung (backing/ad-lib), not instructions | Session Sheet; Suno Songsmith metatag reference | Medium-high (two independent sources agree) |
 | Repeat shorthand (`[Chorus x2]`) is unreliable; paste the chorus | Session Sheet | Medium |
@@ -350,6 +354,11 @@ it as proof.
 ## Format — Agent Skills
 
 - Directory layout, frontmatter constraints, progressive disclosure —
-  https://agentskills.io/specification
+  https://agentskills.io/specification (checked 2026-12-15: keeping
+  SKILL.md under 500 lines and ~5,000 tokens is *recommended*, not a host
+  cap; Anthropic's largest official skill bodies measure ~7,000-7,300
+  cl100k tokens. One concrete mechanism at 5,000: Claude Code re-attaches
+  only the first 5,000 tokens of a skill body after compaction —
+  https://code.claude.com/docs/en/skills#skill-content-lifecycle)
 - Skill authoring rationale (evaluation first, scripts as deterministic tools) —
   Anthropic, https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
