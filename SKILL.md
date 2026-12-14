@@ -42,17 +42,17 @@ downgrade DEEP to QUICK.
 questions — only unanswered ones, one line each, default by silence:
 
 2. **Thema + Wer singt zu wem?** No idea? `craft.md` §1 move.
-3. **Mood-Meter + Subgenre/Tempo?** Meter 1–5 steuert, wie hart der Song
-   trifft (1 leise/düster · 3 mittlere Energie · 5 volle Härte) — eine Zahl
-   genügt; du übersetzt sie in Style-Deskriptoren und Cue-Härte. Subgenre:
-   2–3 German rap options only (Boom-Bap, Trap, Storytelling, Battle,
-   G-Funk, Horrorcore, Melodic Rap) — never pop unless asked.
+3. **Wie hart trifft's? + Subgenre?** Meter 1 leise · 2 ruhig · 3 mittel ·
+   4 hart · 5 volle Härte, plus ein Gefühlswort (düster/traurig/wütend/
+   entspannt/euphorisch/egal) und Subgenre (Boom-Bap, Trap, Storytelling,
+   Battle, G-Funk, Horrorcore, Melodic Rap) — nie Pop, außer der User will
+   es. Die Zahl geht nie in den Style; Übersetzung nach Tabelle in
+   `references/suno.md`.
 4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?**
 5. **Alles andere (optional)?** Or "egal".
 
-Ask as typed chat lines, never closed choices without a free-text path
-("oder tippe dein eigenes Thema"). Then work autonomously, deliver.
-Never interrogate.
+Ask as typed lines, never closed choices without a free-text path. Then
+work autonomously, deliver. Never interrogate.
 
 **No material at all?** If the request is "I have no idea" or asks you to invent
 the subject, run one of the three moves in `references/craft.md` §1 first — five

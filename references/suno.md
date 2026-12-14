@@ -235,6 +235,34 @@ Rules that keep cues working:
   land; one is a suggestion.
 - **Plan the arc before the headers**, so the quietest and loudest sections exist.
 
+### Mood meter (wizard Q3): translating the number
+
+The wizard collects a 1–5 intensity number plus an optional feeling word.
+**The number never enters the Style prompt** — models respond to concrete
+production directions, not scale numbers **(practice)**. Translate it with
+this table instead. The meter swaps only the Vocal/Drums/Bass intensity
+adjectives of the chosen genre card (`genres.md` §1); the card's instruments
+and BPM stay. A user-named BPM or tempo word overrides the translation, and
+the hook's sung-vs-rapped choice overrides the Vocal row for the hook only.
+Cue count stays 2–4 (§6 above); ad-libs follow the track's own ad-lib choice,
+never the meter alone.
+
+| Meter | Vocal (Style) | Drums / Bass (Style) | Bracket cues |
+|---|---|---|---|
+| 1 leise | intimate close-mic, half-spoken, restrained, dry | sparse drums, soft kick, muted bass, lots of space | 1–2 contrast cues: `[Verse: close-mic, sparse, no drums]` |
+| 2 ruhig | relaxed conversational rap, behind the beat | laid-back groove, soft hats, round bass | 2: `[Verse: laid-back, sparse hats]` `[Hook: direct, forward]` |
+| 3 mittel (default) | confident clear rap vocal, forward in mix | genre card as written | 2–3 section-change cues |
+| 4 hart | harder-edged, clipped consonants, projected hook | hard/clipped snare, saturated 808, driving bass | 3–4 hard cues, key cue repeated in Style: `[Hook: drums in, distorted 808, shouted rap hook]` |
+| 5 volle Härte | shouted/barked lead, gang shouts on hook | relentless distorted 808s, dense hats, hard compressed kick/snare | 3–4 cues naming the swap: `[Hook: full drums, distorted 808, gang shouts]` |
+
+Hardness comes from drum/bass character and delivery, not from raising BPM
+or syllable density (density + shouting garbles German diction). Feeling
+word mapping: `düster` → dark, minor-key, Exclude `cheerful, pop`;
+`traurig` → melancholic, sparse, held notes; `wütend` → aggressive,
+snarling delivery; `entspannt` → laid-back, warm; `euphorisch` → bright,
+wide chorus. Silence at Q3 means meter 3 plus a feeling word derived from
+theme/subgenre — never default to "neutral" **(practice)**.
+
 ### Repeat shorthand does not work
 
 `[Chorus x2]` may be ignored or sung as "times two". Paste the full chorus every
