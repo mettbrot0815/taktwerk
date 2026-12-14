@@ -15,7 +15,15 @@ updates:
     directory: /tools
     schedule:
       interval: weekly
+    ignore:
+      # av is pinned <19 on purpose: faster-whisper 1.2.1 passes the removed
+      # PyAV 19 metadata_errors kwarg. Bump av only with faster-whisper.
+      - dependency-name: "av"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: pip
     directory: /tools/audio
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: "av"
+        update-types: ["version-update:semver-major"]
