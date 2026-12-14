@@ -54,6 +54,15 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   so caller rows are never mutated or aliased; invisible stripping is a
   single-pass end scan everywhere and covers U+2061-U+206F/U+061C; a falsy
   truth label counts as no label for anchor template rows.
+- Seventh sweep: `take_check.py` interpreter identity compares resolved
+  parent directories (junction-aliased spellings of one venv now match,
+  distinct shallow install dirs no longer collapse); anchor template
+  rows skip only when their words are actually blank, so a
+  present-but-blank truth label on a real pair errors by name; pair
+  words are invisible-stripped before prediction; `merge_meta.py` rows
+  that cannot be copied or serialized fail with a named `ValueError`;
+  CSV neutralisation uses the full invisible-character set in both
+  scorers.
 
 ## 5.23.1 - 2026-12-14
 
