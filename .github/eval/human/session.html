@@ -73,6 +73,8 @@
   .checkline { display:flex; gap:12px; align-items:flex-start; margin:10px 0; font-size:19px; }
   .checkline input { width:32px; height:32px; margin-top:2px; flex:none; }
   footer { max-width:980px; margin:0 auto 40px; padding:0 16px; color:var(--muted); font-size:16px; }
+  body.mode-simple .strict-only { display:none; }
+  body.mode-strict #simple-mode { display:none; }
 </style>
 </head>
 <body>
@@ -81,7 +83,11 @@
   <p class="muted">Vier Personen, fünf Aufgaben, ein Nachmittag. Alles bleibt
   zuerst in deinem Browser. Am Ende jeder Aufgabe lädst du eine Datei herunter
   und schickst sie an die Sitzungsleitung.</p>
-  <div class="card" id="overview-card">
+  <div class="row" role="group" aria-label="Modus wählen">
+    <button id="mode-simple-btn" class="big-choice" aria-pressed="true">Einfach: nur A oder B wählen</button>
+    <button id="mode-strict-btn" class="big-choice" aria-pressed="false">Ausführliche Session (4 Personen)</button>
+  </div>
+  <div class="card strict-only" id="overview-card">
     <h2>Wer macht was — Stand</h2>
     <div id="overview"></div>
     <p class="muted">Ein Häkchen heißt: Datei gespeichert. Erst dann wird der
@@ -89,7 +95,35 @@
   </div>
 </header>
 <main>
-  <details class="card" id="setup-card" open>
+  <section class="card" id="simple-mode">
+    <h2>Einfach wählen: links oder rechts?</h2>
+    <p>Du siehst immer zwei Texte. Tippe auf den besseren — es geht sofort
+    weiter. Es gibt kein Richtig oder Falsch.</p>
+    <div class="row">
+      <div class="grow">
+        <label for="ab-code">Dein Code (beliebig, zum Beispiel T01)</label>
+        <input type="text" id="ab-code" maxlength="20" placeholder="z. B. T01" autocomplete="off">
+      </div>
+      <div class="grow">
+        <label for="ab-pack">Text-Datei laden (T04.md, T05.md oder T06.md)</label>
+        <input type="file" id="ab-pack" accept=".md,text/markdown">
+        <p id="ab-pack-status" class="muted">Noch keine Datei geladen.</p>
+      </div>
+    </div>
+    <div id="ab-stage"></div>
+    <div class="row">
+      <button id="ab-export" class="primary">Meine Stimmen speichern</button>
+      <button id="ab-restart">Von vorne beginnen (neue Reihenfolge)</button>
+    </div>
+    <p class="status" id="ab-status" role="status" aria-live="polite"></p>
+    <p class="muted">Das ist eine einfache Meinungsrunde — sie ersetzt nicht die
+    offizielle Abstimmung in der ausführlichen Session. Deine Stimmen werden
+    erst gespeichert, wenn du oben auf „Meine Stimmen speichern“ tippst (und
+    dann zusätzlich geschickt, falls unten in der Vorbereitung ein
+    Sende-Ziel eingerichtet ist).</p>
+  </section>
+
+  <details class="card strict-only" id="setup-card" open>
     <summary style="font-size:24px;font-weight:700;cursor:pointer">Vorbereitung (Sitzungsleitung, einmalig)</summary>
     <p>Lade die beiden Datensätze, die alle brauchen. Danach erscheinen die
     Schritte von selbst.</p>
@@ -108,7 +142,7 @@
     </div>
   </details>
 
-  <section class="card">
+  <section class="card strict-only">
     <h2>1 · Wer bist du?</h2>
     <p class="muted">Tippe auf deinen Namen. Du siehst nur deine Schritte, in der
     richtigen Reihenfolge. Bitte nacheinander an diesem Gerät arbeiten — die
@@ -117,9 +151,9 @@
     <div class="row" id="person-row"></div>
   </section>
 
-  <div id="stages"></div>
+  <div id="stages" class="strict-only"></div>
 
-  <section class="card">
+  <section class="card strict-only">
     <h2>Zurücksetzen</h2>
     <p class="muted">Löscht alle Antworten in diesem Browser (nicht die schon
     gespeicherten Dateien). Nur benutzen, wenn wirklich von vorne begonnen
@@ -434,7 +468,146 @@ function coerceTo(template, value) {
 function defaultState() {
   const persons = {};
   for (const p of PERSONS) persons[p] = blankPerson();
-  return { setup: { pairsText: "", packText: "" }, labelsFiles: { A: "", B: "" }, person: "P1", persons };
+  return { setup: { pairsText: "", packText: "" }, labelsFiles: { A: "", B: "" }, person: "P1", mode: "simple", persons };
+}
+
+/* ============ Einfach-Modus: endlos A oder B ============ */
+const AB_KEY = "taktwerk-ab-simple-v1";
+let AB = { tester: "", packText: "", fileName: "", votes: [], queue: [], round: 1 };
+function saveAb() {
+  try { localStorage.setItem(AB_KEY, JSON.stringify(AB)); } catch (e) { /* Export bleibt möglich */ }
+}
+function loadAb() {
+  try {
+    const raw = localStorage.getItem(AB_KEY);
+    if (!raw) return;
+    const p = JSON.parse(raw);
+    if (p && typeof p === "object") {
+      AB = {
+        tester: typeof p.tester === "string" ? p.tester : "",
+        packText: typeof p.packText === "string" ? p.packText : "",
+        fileName: typeof p.fileName === "string" ? p.fileName : "",
+        votes: Array.isArray(p.votes) ? p.votes : [],
+        queue: Array.isArray(p.queue) ? p.queue : [],
+        round: Number.isInteger(p.round) && p.round >= 1 ? p.round : 1,
+      };
+    }
+  } catch (e) { /* frisch beginnen */ }
+}
+function buildAbQueue(parsed, rnd) {
+  const random = typeof rnd === "function" ? rnd : Math.random;
+  const items = [];
+  for (const brief of parsed.briefs) {
+    for (let a = 0; a < brief.setA.length; a++) {
+      for (let b = 0; b < brief.setB.length; b++) {
+        items.push({ brief: brief.id, a, b, flip: random() < 0.5 });
+      }
+    }
+  }
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+function abParsed() {
+  if (!AB.packText) return null;
+  const p = parsePack(AB.packText);
+  return p.error ? null : p;
+}
+function ensureAbQueue(parsed) {
+  if (!AB.queue.length && parsed) {
+    AB.queue = buildAbQueue(parsed, Math.random);
+  }
+}
+function renderSimple() {
+  const holder = document.getElementById("ab-stage");
+  const packStatus = document.getElementById("ab-pack-status");
+  const codeIn = document.getElementById("ab-code");
+  if (!holder) return;
+  if (codeIn && document.activeElement !== codeIn) codeIn.value = AB.tester || "";
+  const parsed = AB.packText ? parsePack(AB.packText) : null;
+  if (packStatus) {
+    if (!AB.packText) packStatus.textContent = "Noch keine Datei geladen.";
+    else if (parsed && parsed.error) packStatus.textContent = "Datei konnte nicht gelesen werden — siehe Hinweis unten.";
+    else if (parsed) packStatus.textContent = `✓ ${parsed.listener} geladen (${parsed.briefs.length} Aufgaben).`;
+  }
+  holder.innerHTML = "";
+  if (parsed && parsed.error) {
+    holder.appendChild(el("div", "errbox", parsed.error));
+    return;
+  }
+  if (!parsed) {
+    holder.appendChild(el("p", "muted", "Lade oben eine Text-Datei (T04.md, T05.md oder T06.md), dann geht es los."));
+    return;
+  }
+  if (!validateTester(AB.tester)) {
+    holder.appendChild(el("p", "muted", "Trag oben deinen Code ein (z. B. T01) — danach kannst du wählen. Jeder kann jeden Code benutzen; er steht nur auf deinen Stimmen."));
+    return;
+  }
+  ensureAbQueue(parsed);
+  const item = AB.queue[0];
+  if (!item) return;
+  const brief = parsed.briefs.find(b => b.id === item.brief);
+  if (!brief) { AB.queue = []; saveAb(); renderSimple(); return; }
+  const leftSet = item.flip ? "B" : "A";
+  const rightSet = item.flip ? "A" : "B";
+  const leftText = (leftSet === "A" ? brief.setA[item.a] : brief.setB[item.b]) || "";
+  const rightText = (rightSet === "A" ? brief.setA[item.a] : brief.setB[item.b]) || "";
+  holder.appendChild(el("p", null,
+    `Stimmen bisher: ${AB.votes.length} · Runde ${AB.round} · noch ${AB.queue.length} Paare in dieser Runde`));
+  holder.appendChild(el("h3", null, brief.title));
+  if (brief.brief) holder.appendChild(el("p", "muted", brief.brief));
+  const row = el("div", "row");
+  for (const [side, text] of [["left", leftText], ["right", rightText]]) {
+    const d = el("div", "take grow");
+    d.appendChild(el("h4", null, side === "left" ? "Links" : "Rechts"));
+    d.appendChild(el("pre", null, text));
+    row.appendChild(d);
+  }
+  holder.appendChild(row);
+  const btnRow = el("div", "row");
+  for (const [choice, label] of [["left", "Links ist besser"], ["right", "Rechts ist besser"], ["skip", "Weiß nicht — weiter"]]) {
+    const b = el("button", choice === "skip" ? null : "big-choice", label);
+    b.addEventListener("click", () => {
+      AB.votes.push({
+        tester: AB.tester.trim(), ts: new Date().toISOString(),
+        brief: item.brief, a: item.a, b: item.b, flip: item.flip, choice,
+      });
+      AB.queue.shift();
+      if (!AB.queue.length) AB.round += 1;
+      saveAb();
+      // No per-vote POST: free form quotas are per submission — votes are
+      // sent batched when the participant taps "Meine Stimmen speichern".
+      renderSimple();
+    });
+    btnRow.appendChild(b);
+  }
+  holder.appendChild(btnRow);
+}
+function exportAbVotes() {
+  const status = document.getElementById("ab-status");
+  if (!validateTester(AB.tester)) { setStatus(status, "Bitte zuerst deinen Code eintragen (oben).", false); return; }
+  if (!AB.votes.length) { setStatus(status, "Noch keine Stimmen. Tippe zuerst links oder rechts.", false); return; }
+  const parsed = abParsed();
+  const payload = {
+    tool: "taktwerk-ab-simple", version: 1, tester: AB.tester.trim(),
+    exportedAt: new Date().toISOString(), listener: parsed ? parsed.listener : "?",
+    votes: AB.votes,
+  };
+  download(`ab-${payload.tester}.json`, JSON.stringify(payload, null, 2), "application/json");
+  submitInBackground("ab-simple", { person: payload.tester, result: payload })
+    .then(ok => reportSubmit(ok));
+  setStatus(status, `${AB.votes.length} Stimmen gespeichert. Schicke die Datei an die Sitzungsleitung — oder mach einfach weiter.`, true);
+}
+function setMode(mode) {
+  S.mode = mode === "strict" ? "strict" : "simple";
+  document.body.className = S.mode === "simple" ? "mode-simple" : "mode-strict";
+  const b1 = document.getElementById("mode-simple-btn");
+  const b2 = document.getElementById("mode-strict-btn");
+  if (b1) b1.setAttribute("aria-pressed", String(S.mode === "simple"));
+  if (b2) b2.setAttribute("aria-pressed", String(S.mode === "strict"));
+  save();
 }
 function load() {
   try {
@@ -1354,6 +1527,7 @@ function renderAll() {
   renderOverview();
   renderSetup();
   renderStages();
+  renderSimple();
 }
 function collapseSetupIfReady() {
   const d = document.getElementById("setup-card");
@@ -1361,6 +1535,33 @@ function collapseSetupIfReady() {
 }
 function init() {
   load();
+  loadAb();
+  setMode(S.mode || "simple");
+  document.getElementById("mode-simple-btn").addEventListener("click", () => setMode("simple"));
+  document.getElementById("mode-strict-btn").addEventListener("click", () => setMode("strict"));
+  document.getElementById("ab-code").addEventListener("input", (e) => {
+    AB.tester = e.target.value; saveAb(); renderSimple();
+  });
+  document.getElementById("ab-pack").addEventListener("change", (e) => {
+    readFileInto(e.target, (text) => {
+      const status = document.getElementById("ab-status");
+      if (text === null) { setStatus(status, "Die Datei konnte nicht gelesen werden. Bitte erneut versuchen.", false); return; }
+      const parsed = parsePack(text);
+      if (parsed.error) { setStatus(status, parsed.error, false); return; }
+      if (AB.votes.length && !confirm("Neue Datei laden? Deine bisherigen Stimmen im Einfach-Modus werden gelöscht.")) return;
+      AB.packText = text;
+      AB.fileName = (e.target.files[0] || {}).name || "antwort.md";
+      AB.votes = []; AB.queue = []; AB.round = 1;
+      saveAb(); renderSimple();
+      setStatus(status, `✓ ${parsed.listener} geladen. Du kannst sofort loslegen.`, true);
+    });
+  });
+  document.getElementById("ab-export").addEventListener("click", exportAbVotes);
+  document.getElementById("ab-restart").addEventListener("click", () => {
+    if (!confirm("Von vorne beginnen? Deine Stimmen im Einfach-Modus werden gelöscht (bereits gespeicherte Dateien bleiben).")) return;
+    AB.votes = []; AB.queue = []; AB.round = 1;
+    saveAb(); renderSimple();
+  });
   const note = document.getElementById("submit-note");
   if (note) {
     note.textContent = FORM_ENDPOINT
@@ -1430,7 +1631,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     parseCsv, csvEscape, csvHeaderError, sanitizePairsText, parsePack, buildCompletedPack,
     buildLabelsCsv, parseLabelsCsv, parseLabelsCsvFull, splitDisagreements,
-    buildRankingResult, validateTester, LABELS,
+    buildRankingResult, validateTester, buildAbQueue, LABELS,
   };
 }
 </script>
