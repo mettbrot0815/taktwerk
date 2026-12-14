@@ -100,10 +100,23 @@ Randomise the A/B side per listener and brief. Keep the key outside the pack.
 Balance the order across the three listeners so each arm appears first about the
 same number of times.
 
-Each take is **lyrics only**. Rhyme tables, stress marks, IPA, headings and agent
-notes are stripped for both arms; otherwise the skill arm could win on annotation
-volume. The brief is shown; the arm is not. A short W04 hook is valid: the
-harness accepts answers from 40 characters, not 200.
+Each take is extracted **by hand** before any listener sees a pack. The rules are
+identical for both arms:
+
+- **Deletions only.** Remove rhyme tables, stress marks, IPA, headings, line
+  numbers, agent notes, markdown formatting and annotation brackets. Do not add,
+  reorder or rewrite a word.
+- **Normalise stress capitals.** `beTROgen` becomes `betrogen`; remove `ˈ`, `ˌ`,
+  `**` and other stress notation. Keep ordinary German capitalisation, including
+  nouns. Record each normalisation in the extraction ledger.
+- **One extractor, one checker.** The checker compares the cleaned lines with the
+  raw sample, confirms the expected line count and signs the ledger. The raw file
+  stays untouched.
+- **Ambiguity:** keep the words, mark the doubt, and do not guess a missing line.
+
+The automatic `lyrics_only` regex is withdrawn for the listener packs. It can cut
+a line or leave an annotation fragment. The brief is shown; the arm is not. A
+short W04 hook is valid: the harness accepts answers from 40 characters, not 200.
 
 The listener sees only the brief, the two sets and the instruction:
 
@@ -162,5 +175,13 @@ sales page.
 
 ## 9. Amendments
 
-Record any change here with date and reason. A change to the briefs or the pass
-mark restarts the affected part.
+### 2026-12-14 — manual extraction
+
+The automatic `lyrics_only` regex is withdrawn for the listener packs before any
+listener saw one. The 30-sample design, the 15 judgments and the 12/15 pass mark
+are unchanged. Lyrics are extracted by hand under the rules in section 4:
+deletions only, stress capitals normalised, identical rules for both arms. The
+extraction ledger and the line-count check are prerequisites for building packs.
+
+Record any further change here with date and reason. A change to the briefs or the
+pass mark restarts the affected part.
