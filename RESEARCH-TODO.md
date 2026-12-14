@@ -19,10 +19,10 @@ phase, items are in dependency order; do not skip ahead.
 
 ### Phase 0 - Stop the line: round-2 blinding
 
-- [ ] **0.1 Establish distribution status.** Were the current T04-T06 packs
+- [x] **0.1 Establish distribution status.** Were the current T04-T06 packs
       already shown to any listener? Record the answer with date. Everything
-      below depends on it.
-- [ ] **0.2 Rotate the seed.** The current seed `657632110` is committed in
+      below depends on it. Done 2026-12-14: owner confirmed no pack had been sent.
+- [x] **0.2 Rotate the seed.** The first seed was committed in
       `.github/eval/BLIND-TEST-PREREG-2026-12-R2.md` and
       `.github/eval/blind-test-2026-12-r2/PROVENANCE.md`, and rebuilding from it
       reproduces the exact A/B mapping (verified). In
@@ -31,13 +31,17 @@ phase, items are in dependency order; do not skip ahead.
       the seed out of every tracked file and terminal log. Rebuild packs and
       key, replace `out/blind-test-r2/send/`, update `KEY.sha256`, and record an
       amendment that contains the new hash only - never the new seed.
-- [ ] **0.3 Re-verify the rebuilt packs.** Dry-run `decode.py` on synthetic
+      Done 2026-12-14: rebuilt at `61864097...E47`; the new seed is printed
+      nowhere.
+- [x] **0.3 Re-verify the rebuilt packs.** Dry-run `decode.py` on synthetic
       full-file and answer-only replies; confirm the key hash commitment changed
       and the old packs are gone from `send/`.
-- [ ] **0.4 If 0.1 says "already shown":** add a disclosure amendment (which
-      listeners, when) and treat round 2 as compromised - rerun with new
-      listeners instead of repairing the record afterwards.
-- [ ] **0.5 Legacy default seeds.** Make `--seed` required in
+      Done 2026-12-14: synthetic all-B replies decoded 15/15 against the new
+      hash; `send/` refreshed from the rebuilt packs.
+- [x] **0.4 Not triggered.** 0.1 established the packs were not shown, so no
+      disclosure or rerun was needed. Original item: if shown, add a disclosure
+      amendment and treat round 2 as compromised.
+- [x] **0.5 Legacy default seeds.** Make `--seed` required in
       `.github/eval/pilot/make_blind.py` (default `20261211`) and
       `.github/eval/ranking/make_pairs_pack.py` (default `13`), mirroring
       `make_ab_packs.py`. A documented default seed is a public answer key.
