@@ -172,8 +172,18 @@ DECOR = str.maketrans("", "", "`*_ ")
 
 
 def parse_answer(text: str) -> dict:
-    """Parse the answer block. Strict on values, tolerant of markdown decoration."""
-    _, answer = split_pack(text)
+    """Parse the answer block. Strict on values, tolerant of markdown decoration.
+
+    A returned file carries the full pack; an answer-only reply carries just the
+    declared listener and the five choices. The mode is recorded so the decode can
+    say whether the stimuli could be verified.
+    """
+    try:
+        _, answer = split_pack(text)
+        mode = "file"
+    except ValueError:
+        answer = normalise(text)
+        mode = "answer-only"
     listener = None
     match = re.search(r"^Listener:\s*(\S+)\s*$", answer, flags=re.M)
     if match:
@@ -211,6 +221,7 @@ def parse_answer(text: str) -> dict:
                 reasons[m.group(1)] = value
     return {
         "listener": listener,
+        "mode": mode,
         "choices": choices,
         "confidence": confidence,
         "reasons": reasons,

@@ -30,6 +30,10 @@ python .github/eval/pilot/r2/decode.py --expect-key-sha256 <hash> \
     --json out/blind-test-r2/result.json
 ```
 
+A reply that carries only the answer block is refused by default. Add
+`--allow-answer-only` if a listener could not return the file; the result then
+records that listener as `stimuli_verified: false`.
+
 `run_batch.py` (local, under `out/blind-test-r2/`, not committed) drove step 1
 with four workers and skipped tags that already had a usable answer.
 

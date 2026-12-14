@@ -237,5 +237,16 @@ T05 3/2, T06 2/3. Pack stimuli hashes:
 All 30 samples were generated at `7d1a02d` with no retry. The extraction ledger
 is signed. No brief, band or judgment count changed.
 
+### 2026-12-14 - answer-only fallback, before distribution
+
+If a listener cannot edit and return the file, they may reply with only the
+answer block: the `Listener:` line and the five choices. `decode.py` refuses
+such a reply unless `--allow-answer-only` is passed, records
+`stimuli_verified: false` for that listener, and the result reports which
+listeners returned files and which returned answer blocks. The choices must be
+the listener's own text; the facilitator does not retype them. File mode stays
+the default because it also proves the stimuli were not edited. No listener had
+seen a pack when this was added.
+
 Record any further change here with date and reason. A change to the briefs or the
 bands restarts the affected part.
