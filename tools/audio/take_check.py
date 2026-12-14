@@ -233,7 +233,11 @@ def align_lyric(lyric_text: str, heard_words: list[dict]) -> dict:
     per_line = []
     for index, line in enumerate(lines):
         positions = [i for i, owner in enumerate(token_line) if owner == index]
-        missing = [lyric_tokens[i] for i in positions if i not in matched_lyric]
+        missing = [
+            lyric_tokens[i]
+            for i in positions
+            if i not in matched_lyric and i not in uncertain_lyric
+        ]
         uncertain = [lyric_tokens[i] for i in positions if i in uncertain_lyric]
         matched = len(positions) - len(missing)
         per_line.append(
@@ -268,11 +272,19 @@ def separate_vocals(path: Path) -> Path:
     """
     import subprocess
 
+    # Demucs lives in its own venv (torch 2.2.2 + NumPy 1.x); prefer it over
+    # the interpreter running this script, which may have neither installed.
+    candidates = [
+        ROOT / "tools" / ".venv-separate" / "Scripts" / "python.exe",
+        ROOT / "tools" / ".venv-separate" / "bin" / "python",
+        Path(sys.executable),
+    ]
+    demucs_python = next((c for c in candidates if c.is_file()), Path(sys.executable))
     out_dir = Path(tempfile.mkdtemp(prefix="taktwerk-stems-"))
     try:
         subprocess.run(
             [
-                sys.executable,
+                str(demucs_python),
                 "-m",
                 "demucs",
                 "--two-stems",
@@ -286,6 +298,8 @@ def separate_vocals(path: Path) -> Path:
             text=True,
             timeout=3600,
         )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("vocal separation timed out after 3600 s") from exc
     except (OSError, subprocess.CalledProcessError) as exc:
         raise RuntimeError(
             "vocal separation failed (install with: python scripts/setup_tools.py --separate): "
@@ -355,6 +369,8 @@ def report(
             f"overhead {data['overhead_seconds']:+.2f} s"
         )
         print(f"  beat ratio {data['beat_ratio']:.2f} of the written grid (approx.)")
+    if data.get("separated_vocals"):
+        print(f"  separated vocals: {data['separated_vocals']}")
     for warning in data["warnings"]:
         print(f"  warn  {warning}")
     if transcript is not None:
