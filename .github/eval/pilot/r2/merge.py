@@ -24,6 +24,8 @@ def provenance_problems(row: dict, tag: str) -> list[str]:
     """Metadata must prove the run it claims: arm, skill use, model, slot."""
     problems = []
     case, arm, run_text = tag[:3], tag[4], tag[5:]
+    if type(row.get("run")) is not int:
+        problems.append(f"{tag}: run must be an integer, got {row.get('run')!r}")
     if row.get("case") != case or row.get("arm") != arm or str(row.get("run")) != run_text:
         problems.append(f"{tag}: metadata slot does not match the folder tag")
     expected_loaded = arm == "A"
@@ -83,7 +85,13 @@ def collect(par: Path, out: Path) -> tuple[list[dict], list[str]]:
                 rows.append(row)
     if len(models) > 1:
         problems.append(f"mixed models across samples: {', '.join(sorted(models))}")
-    rows.sort(key=lambda r: (r["case"], r["arm"], r["run"]))
+    rows.sort(
+        key=lambda r: (
+            r["case"],
+            r["arm"],
+            r["run"] if type(r["run"]) is int else 0,
+        )
+    )
     return rows, problems
 
 

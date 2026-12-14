@@ -48,7 +48,8 @@ class DecodeError(Exception):
 def collect_submissions(folder: Path) -> tuple[dict[str, dict], list[str]]:
     found: dict[str, dict] = {}
     warnings: list[str] = []
-    for path in sorted(folder.iterdir()):
+    paths = [folder] if folder.is_file() else sorted(folder.iterdir())
+    for path in paths:
         if not path.is_file() or path.suffix.lower() not in (".md", ".txt"):
             continue
         try:
@@ -115,10 +116,8 @@ def score(
     _validate_key(key)
     if not packs.exists():
         raise DecodeError(f"pack folder not found: {packs}")
-    if submissions.is_dir():
+    if submissions.is_dir() or submissions.is_file():
         submission_dir = submissions
-    elif submissions.is_file():
-        submission_dir = submissions.parent
     else:
         raise DecodeError(f"submissions not found: {submissions}")
 

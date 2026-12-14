@@ -27,6 +27,7 @@ sys.path.insert(0, str(HERE))
 from run_pilot import CASES  # noqa: E402
 
 LISTENERS = ("T01", "T02", "T03")
+EXPECTED_LINES = {"W01": 16, "W02": 8, "W03": 8, "W04": 4, "W05": 8}
 RUNS = (1, 2, 3)
 CASE_LABELS = {
     "W01": "Storytelling, 16 Bars",
@@ -119,6 +120,8 @@ def build(
                         missing.append(tag)
                     elif any(line.strip().startswith("```") for line in text.splitlines()):
                         structural.append(tag)
+                    elif len([x for x in text.splitlines() if x.strip()]) != EXPECTED_LINES[case]:
+                        structural.append(tag)
                     texts.append((tag, text or "[missing clean lyric]"))
                 rng.shuffle(texts)
                 set_tags[set_name] = [tag for tag, _ in texts]
@@ -164,7 +167,7 @@ def build(
 
     if structural:
         raise ValueError(
-            "clean lyrics containing code fences would spoof the pack structure: "
+            "clean lyrics with code fences or wrong line counts would corrupt the pack: "
             + ", ".join(sorted(set(structural)))
         )
     if missing and strict:
