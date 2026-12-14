@@ -1,9 +1,10 @@
 # Release readiness report
 
-> **Status:** this report covers the **5.11.9** candidate. Versions **5.12.0
-> through 5.17.0** change the checker, packaging and validation tooling, so their
-> evidence must be re-collected with `RELEASE.md` before a tag or a beta-label
-> change. Do not read this file as a current readiness claim.
+> **Historical - superseded.** This report covers the 5.11.9 candidate only.
+> It is not a current readiness claim and not a release gate. The tagged
+> release line is 5.23.0 (see `CHANGELOG.md`); the current candidate is
+> tracked in `RELEASE.md` (checklist) and `QUALITY-TODO.md` (evidence).
+> Kept for the 5.11.9 record; do not act on its conclusions.
 
 Dated evidence for the current release candidate. `RELEASE.md` is the reusable
 checklist; this file is the filled-in result for one candidate. Update it in
