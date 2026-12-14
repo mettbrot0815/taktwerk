@@ -94,6 +94,13 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   messages render rows via the safe-repr helper (a raising `__repr__` no
   longer defeats the `ValueError`), and label truthiness is read exactly
   once so stateful labels cannot leak on the second interrogation.
+- Sixteenth sweep: row-field capture is split again — the id is captured
+  and validated first (hostile `get("id")` still fails by name), then
+  stratum/pair fields under the pair-named row-lookup wrap, so
+  missing-id and duplicate errors are no longer masked by a hostile
+  later field; `_safe_repr` plain-normalizes its result so a hostile
+  `__format__` on a repr-returning subclass cannot defeat the error
+  being built.
 - Thirteenth sweep: the renamed running-side venv claim now only
   discriminates when the candidate grandparent is meaningful (lexical
   Scripts/bin or itself marked), so a Scripts-level alias of the same

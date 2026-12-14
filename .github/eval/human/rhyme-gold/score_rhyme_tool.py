@@ -57,7 +57,9 @@ def _has_visible(text: str) -> bool:
 
 def _safe_repr(value: object) -> str:
     try:
-        return repr(value)
+        # Plain-normalize: a __repr__ returning a str subclass with a
+        # hostile __format__ must not defeat the error being built.
+        return str.__str__(repr(value))
     except Exception:
         return object.__repr__(value)
 
@@ -142,14 +144,11 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
     for row in rows:
         if not isinstance(row, dict):
             raise ValueError(f"pair row must be an object: {_safe_repr(row)}")
-        # Capture row fields exactly once, plain-normalized via
-        # str.__str__ (bypasses overridden __str__/__eq__/__getitem__):
-        # hostile mappings/values must not smuggle a second answer in.
+        # Capture the id first (guarded), validate it, then capture the
+        # remaining fields under the pair-named wrap: hostile mappings
+        # must not mask the missing-id / duplicate errors.
         try:
             raw_id = row.get("id")
-            raw_stratum = row.get("stratum")
-            raw_a = row.get("pair_a")
-            raw_b = row.get("pair_b")
         except Exception as exc:
             raise ValueError(f"row lookup failed ({_safe_repr(exc)})") from exc
         if not isinstance(raw_id, str) or not str.__str__(raw_id).strip():
@@ -158,6 +157,15 @@ def score(rows: list[dict], truth: dict[str, str], backend=None) -> dict:
         if pair_id in seen:
             raise ValueError(f"duplicate pair id {pair_id!r}")
         seen.add(pair_id)
+        # Capture remaining row fields exactly once, plain-normalized via
+        # str.__str__ (bypasses overridden __str__/__eq__/__getitem__):
+        # hostile mappings/values must not smuggle a second answer in.
+        try:
+            raw_stratum = row.get("stratum")
+            raw_a = row.get("pair_a")
+            raw_b = row.get("pair_b")
+        except Exception as exc:
+            raise ValueError(f"pair {pair_id!r}: row lookup failed ({_safe_repr(exc)})") from exc
         stratum = str.__str__(raw_stratum).strip().lower() if isinstance(raw_stratum, str) else ""
         if isinstance(raw_a, str):
             raw_a = str.__str__(raw_a)
@@ -559,6 +567,21 @@ def self_test() -> int:
             assert "without an id" in str(exc), exc
         else:
             raise AssertionError("repr-raising row leaked a RuntimeError")
+
+        class _EvilFormatStr(str):
+            def __format__(self, spec: str = "") -> str:
+                raise RuntimeError("format-boom")
+
+        class _EvilReprRow(dict):
+            def __repr__(self) -> str:  # type: ignore[override]
+                return _EvilFormatStr("spoofed")  # type: ignore[return-value]
+
+        try:
+            score([_EvilReprRow({"id": " ", "pair_a": "Haus", "pair_b": "Maus"})], {})
+        except ValueError as exc:
+            assert "without an id" in str(exc), exc
+        else:
+            raise AssertionError("evil-format repr leaked a RuntimeError")
 
         class _Flip:
             calls = 0
