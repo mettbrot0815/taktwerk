@@ -84,6 +84,11 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   created entry (`lexists`), and the rhyme scorer captures truth
   presence/label exactly once so split-mapping spoofs cannot smuggle a
   second label into the fallback path.
+- Fourteenth sweep: plain-str normalization uses `str.__str__` (plain
+  `str()` dispatches overridden `__str__`, which could spoof a label to
+  "perfect" or leak a raising `__str__`); stratum and pair words are
+  captured once and normalized the same way, and hostile row mappings
+  fail with a named row-lookup `ValueError`.
 - Thirteenth sweep: the renamed running-side venv claim now only
   discriminates when the candidate grandparent is meaningful (lexical
   Scripts/bin or itself marked), so a Scripts-level alias of the same
