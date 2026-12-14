@@ -14,6 +14,7 @@ Stdlib only; Python 3.12+. Exit 0 = valid, 1 = problem, 2 = nothing to validate.
 
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -66,6 +67,8 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
         errors.append("missing description")
     elif len(desc) > 1024:
         errors.append(f"description {len(desc)} chars > 1024")
+    elif re.search(r"<[^>]+>", desc):
+        errors.append("description must not contain XML tags")
 
     compat = meta.get("compatibility", "")
     if len(compat) > 500:
@@ -77,12 +80,27 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     lines = len(text.splitlines())
     if lines > 500:
         errors.append(f"SKILL.md is {lines} lines; keep it under 500")
+    # Rough token estimate (~4 chars/token). The Agent Skills guidance is
+    # <500 lines and <~5,000 instruction tokens.
+    token_estimate = len(body) // 4
+    if token_estimate > 5000:
+        errors.append(f"SKILL.md body is ~{token_estimate} tokens; keep instructions under ~5,000")
 
     for ref in sorted(set(REF_RE.findall(body + "\n" + desc))):
         if not (skill / ref).exists():
             errors.append(f"referenced file missing: {ref}")
+    # References may legitimately name repo-only fixtures (examples/ is not
+    # shipped since 5.23.0), so link honesty inside references/ is a project
+    # check, not a package-format check.
+    references_dir = skill / "references"
+    if project and references_dir.is_dir():
+        for ref_file in sorted(references_dir.glob("*.md")):
+            for ref in sorted(set(REF_RE.findall(ref_file.read_text(encoding="utf-8")))):
+                if not (skill / ref).exists():
+                    errors.append(f"{ref_file.name}: referenced file missing: {ref}")
 
-    fm = text[3:].split("\n---", 1)[0]
+    end = text.find("\n---", 3) if text.startswith("---") else -1
+    fm = text[3:end] if end >= 0 else ""
     m = re.search(r'^\s+version:\s*"?([^\s"]+)', fm, re.M)
     version = m.group(1) if m else ""
     if not version:
@@ -136,7 +154,91 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
                             f"{doc} says {hit.group(1)} genre cards/recipes; genres.md has {cards}"
                         )
 
-    return errors, {"lines": lines, "description": len(desc)}
+    return errors, {"lines": lines, "description": len(desc), "tokens_est": token_estimate}
+
+
+def _skill_text(name: str = "taktwerk", version: str = '"1.0.0"', extra: str = "") -> str:
+    return (
+        "---\n"
+        f"name: {name}\n"
+        "description: a test skill for validation checks\n"
+        "metadata:\n"
+        f"  version: {version}\n"
+        "---\n"
+        f"Body text. {extra}\n"
+    )
+
+
+def self_test() -> int:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+
+        def make(folder: str, text: str) -> Path:
+            skill = root / folder
+            skill.mkdir(parents=True)
+            (skill / "SKILL.md").write_text(text, encoding="utf-8")
+            return skill
+
+        good = make("taktwerk", _skill_text())
+        errors, _ = check_skill(good)
+        assert not errors, errors
+        wrong_name = make("other-name", _skill_text())
+        assert any("must match folder" in e for e in check_skill(wrong_name)[0])
+        # A version-looking line in the body must not mask a missing frontmatter
+        # version (frontmatter here has no closing fence at all).
+        unclosed = make(
+            "unclosed",
+            '# No frontmatter\n\nmetadata:\n  version: "9.9.9"\n\nBody.\n',
+        )
+        (unclosed / "SKILL.md").write_text(
+            (unclosed / "SKILL.md").read_text(encoding="utf-8").replace("unclosed", "unclosed"),
+            encoding="utf-8",
+        )
+        unclosed_errors = check_skill(unclosed)[0]
+        assert any("missing metadata.version" in e for e in unclosed_errors), unclosed_errors
+        xml = make(
+            "xmlskill",
+            _skill_text(name="xmlskill").replace(
+                "a test skill for validation checks", "has <xml> tag"
+            ),
+        )
+        assert any("XML" in e for e in check_skill(xml)[0])
+        missing_ref = make(
+            "refskill", _skill_text(name="refskill", extra="See references/nope.md.")
+        )
+        assert any("referenced file missing" in e for e in check_skill(missing_ref)[0])
+        ref_in_reference = make("refskill2", _skill_text(name="refskill2"))
+        refs = ref_in_reference / "references"
+        refs.mkdir()
+        (refs / "guide.md").write_text("See scripts/nope.py for details.\n", encoding="utf-8")
+        assert not check_skill(ref_in_reference)[0]  # package mode: repo-only refs allowed
+        for required in ("README.md", "LICENSE", "CHANGELOG.md", "AGENTS.md", "HANDOVER.md"):
+            (ref_in_reference / required).write_text("", encoding="utf-8")
+        (ref_in_reference / "CHANGELOG.md").write_text("## 1.0.0\n", encoding="utf-8")
+        (ref_in_reference / "HANDOVER.md").write_text("Version: 1.0.0, beta\n", encoding="utf-8")
+        (ref_in_reference / "pyproject.toml").write_text(
+            '[project]\nname = "x"\nversion = "1.0.0"\n', encoding="utf-8"
+        )
+        assert any(
+            "guide.md: referenced file missing" in e
+            for e in check_skill(ref_in_reference, project=True)[0]
+        )
+        # Project mode: genre count in README must match genres.md cards.
+        project = make("projskill", _skill_text(name="projskill"))
+        for required in ("README.md", "LICENSE", "CHANGELOG.md", "AGENTS.md", "HANDOVER.md"):
+            (project / required).write_text("", encoding="utf-8")
+        (project / "README.md").write_text("This pack has 2 genre cards.\n", encoding="utf-8")
+        (project / "CHANGELOG.md").write_text("## 1.0.0\n\n- first\n", encoding="utf-8")
+        (project / "HANDOVER.md").write_text("Version: 1.0.0, beta\n", encoding="utf-8")
+        (project / "pyproject.toml").write_text(
+            '[project]\nname = "x"\nversion = "1.0.0"\n', encoding="utf-8"
+        )
+        (refs := project / "references").mkdir(exist_ok=True)
+        (refs / "genres.md").write_text("# Genres\n\n### One\n", encoding="utf-8")
+        project_errors = check_skill(project, project=True)[0]
+        assert any("genre cards" in e for e in project_errors), project_errors
+    print("self-test ok")
+    return 0
 
 
 def main(argv: list[str]) -> int:
@@ -145,8 +247,13 @@ def main(argv: list[str]) -> int:
     if any(arg in ("--help", "-h") for arg in argv):
         print(__doc__.strip())
         return 0
+    if "--self-test" in argv:
+        return self_test()
     project = "--project" in argv
     args = [arg for arg in argv if arg not in ("--project",)]
+    if len(args) > 1:
+        print("usage: validate_skill.py [skill_dir] [--project]", file=sys.stderr)
+        return 2
     root = Path(args[0] if args else ".").resolve()
     skill = root if root.name != "SKILL.md" else root.parent
     if not (skill / "SKILL.md").exists():
