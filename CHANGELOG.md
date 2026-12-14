@@ -71,6 +71,13 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   `__repr__` surface as named `ValueError`s via a safe-repr helper;
   stored rows with duplicate JSON keys are reported as such, not as
   unserializable.
+- Eleventh sweep: grandparent discrimination in `take_check.py` now
+  fires when both sides are lexically Scripts/bin, or when the candidate
+  claims a marked venv root - a renamed running-side segment no longer
+  discriminates a Scripts-level alias of the same venv, and unmarked
+  distinct Scripts roots still discriminate; `pyvenv.cfg` presence is
+  tested with `.exists()`; the rhyme scorer validates label type before
+  membership, so eq-spoofing labels cannot pass as a category.
 - Seventh sweep: `take_check.py` interpreter identity compares resolved
   parent directories (junction-aliased spellings of one venv now match,
   distinct shallow install dirs no longer collapse); anchor template
