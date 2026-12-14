@@ -29,6 +29,11 @@ were eval-tooling only; this release is the shipped-script half):
   outside the distributable form folder, and `ranking_form.py` honours
   `--out`, falls back to a built form only when building fails, and no
   longer claims the beta zip ships a form it does not ship.
+- `rhyme_lab.py`: groups now separate stress levels (a secondary-stress match
+  is labelled weaker, never merged into the primary group), the report prints
+  pairwise `compare()` verdicts and word-building echo hints (stem/suffix/
+  compound element, landed from `fix/rhyme-gold-and-echo`), and JSON groups
+  carry `stress` and `relations`.
 - Supply chain: optional-tool installs now go through per-group hashed
   lockfiles in `tools/locks/` (generated with `uv pip compile` from the
   exact direct pins, the single source), used with `--require-hashes` by

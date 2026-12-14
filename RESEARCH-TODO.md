@@ -268,24 +268,30 @@ Files: `scripts/rhyme_lab.py`, `SKILL.md` rap minimum, branches
 `fix/rhyme-gold-and-echo` and `feat/rhyme-g2p`. Depends on Track B6 for final
 scoring; the tool/report fix itself does not.
 
-- [ ] **6.1 Use or delete `compare()`.** It is called only by the self-test;
+- [x] **6.1 Use or delete `compare()`.** It is called only by the self-test;
       `report()` groups by vowel+length alone, so `Haus/Laub` and
       `Licht/Stift` print as one group. Group by compare verdict and show it.
-- [ ] **6.2 Primary-stress anchor for claimed spans.** IPA mode anchors at the
+- [x] **6.2 Primary-stress anchor for claimed spans.** IPA mode anchors at the
       last stress mark (primary *or* secondary) and groups them together,
       while `SKILL.md`'s rap minimum requires primary-stress anchoring and
       naming secondary matches as weaker. Separate the groups and label the
       anchor level in text and JSON output. This is Track B4's tool half.
-- [ ] **6.3 Backend honesty.** Epitran output has no stress marks; the fallback
+- [x] **6.3 Backend honesty.** Epitran output has no stress marks; the fallback
       to the last vowel is labelled `unknown` - keep that, and list epitran in
       the backend lists in `SKILL.md`/`README.md`/`BETA.md` (currently omitted
       although supported).
-- [ ] **6.4 Branch decision.** `fix/rhyme-gold-and-echo` is contained in
+- [x] **6.4 Branch decision.** `fix/rhyme-gold-and-echo` is contained in
       `feat/rhyme-g2p`; land the echo/primary-stress work through one branch on
       the strength of the B6 labels, delete the other. Do not carry three
       versions of `rhyme_lab` semantics.
+      Done 2026-12-14: echo detection landed here from the fix branch;
+      `feat/rhyme-g2p` remains the vehicle for the gold scorer pending B6
+      labels; the fix pointer is redundant (Phase 8 deletes it).
 - **Done when:** tool output, skill text, and the `fix` branch agree on what a
   claimed multi is, and B4 can measure the over-claim rate against labels.
+  Done 2026-12-14 (tool/skill half): groups split by stress level, report and
+  JSON carry compare() relations and echo hints; epitran listed as the
+  no-stress backend. Scoring against labels still waits for Track B6.
 
 ### Phase 7 - Docs truth and single-sourcing
 
