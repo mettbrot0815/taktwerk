@@ -181,7 +181,7 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 ## Open quality evidence
 
 The German-rap implementation baseline shipped in 5.11.7; the current release
-line is 5.22.5. What remains open is evidence, not an unmerged feature branch:
+line is 5.23.0. What remains open is evidence, not an unmerged feature branch:
 
 - **Native review.** No independent native German rapper has yet reviewed the
   four replacement 8-bar candidates or the technique examples aloud; they are
