@@ -2,7 +2,7 @@
 name: taktwerk
 description: Write, critique, rework and validate German and English song lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
 license: CC-BY-4.0 for text, MIT for code
-compatibility: Python 3.12+; core scripts tested on Windows, Linux and macOS. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
+compatibility: Python 3.12+; core scripts tested on Windows and Linux. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
   version: "5.23.2"
@@ -18,43 +18,42 @@ checker when you want a mechanical pass.
 
 ## Two ways in
 
-1. **New song** — answer only the brief details that are genuinely missing,
-   then write. Short, well-specified requests go straight to **QUICK** once the
-   mode line is answered.
+1. **New song** — run the 5-question wizard below (mode first), then write
+   autonomously. A short, well-specified request skips every question it
+   already answers.
 2. **Your own text** — a draft, existing lyrics, a translation, a poem. Read it
    first, name one thing that works, choose an edit level (L0–L3), and show the
    diff before replacing anything.
 
-**Ask for the mode.** Unless the request settles it — `prüf`, `check`, `review`,
-`audit` is DEEP; `schreib`, `improve`, `mach` is QUICK — open with one line:
-`QUICK (one draft, one self-check) or DEEP (references, checker, second reader)?`
-Name QUICK as the default. Silence or "egal" means QUICK. The mode line is not one
-of the content questions.
+**Ask for the mode first — every new song.** One line, DEEP named as the
+default: `DEEP (full package: draft, hook variants, checker, second look) or
+QUICK (one fast draft)?` Silence, "egal", "mach einfach" or answering the
+content questions means DEEP. `prüf`/`check`/`review`/`audit` is DEEP without
+asking; explicit `QUICK`/"kurz" switches. The mode line is question 1 of at
+most 5. Never silently downgrade DEEP to QUICK.
 
-- **QUICK** is the default for a normal verse, 16er, hook or straightforward
-  rewrite. One draft, one focused self-check, deliver. No subagents, repeated
-  checker runs, pronunciation tables or multi-round polishing unless the user
-  asks.
-- **DEEP** runs only on an explicit request: review, audit, benchmark or
-  technical validation, or the user saying DEEP. For a complex or risky task,
-  recommend DEEP and say why, but do not start it unasked. If the QUICK pass
-  cannot fix a material problem cleanly, name the limit and offer DEEP. It may
-  use the detailed diagnostics, scripts and a fresh-context second reader when
-  useful.
-
-A user can switch modes at any time by saying QUICK or DEEP. Never silently
-turn a QUICK request into a DEEP workflow. If a real limitation remains after
-the one QUICK pass, state it briefly and offer DEEP; do not hold the lyric
-hostage for more checks.
+- **DEEP (default)** — at most four more questions (below), then autonomous:
+  draft, hook candidates, rhyme/checker pass, second look, deliver the
+  finished package (title, style, exclude, lyrics) + one render note.
+- **QUICK** — only on request: one draft, one self-check, deliver. No
+  subagents, repeated checker runs, IPA tables or extra rounds unless
+  asked. Name any real limitation and offer DEEP.
 
 ## Before you write
 
-Answer these seven in one line each — but only the ones the request did not
-already answer. A rich brief skips the round and goes to writing; a partial brief
-gets at most three content questions, only where the answer changes the lyric; no
-brief gets the short wizard: the mode line, then the seven in one line each, then
-write. Interview when
-it helps; never interrogate.
+**The 5-question wizard.** Q1 is the mode line. Then at most four content
+questions — only unanswered ones, one line each, default by silence:
+
+2. **Thema + Wer singt zu wem?** One sentence suffices ("Nachtschicht, letzte
+   Bahn"). No idea? One move in `references/craft.md` §1 first.
+3. **Stimmung + Genre/Tempo?** Offer 2–3 fitting options or take theirs.
+4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?** ("wenig" = short
+   echoes in the hook only; ad-libs are opt-in per track.)
+5. **Alles andere (optional)?** Length, duet, one must-in detail — or "egal".
+
+Then work autonomously: settle the seven craft answers below yourself
+(defaults stated once in delivery), write, check, deliver. Never
+interrogate; a rich brief skips what it already answers.
 
 **No material at all?** If the request is "I have no idea" or asks you to invent
 the subject, run one of the three moves in `references/craft.md` §1 first — five
@@ -124,7 +123,7 @@ are craft rules (practice), not measurements.
 
 ## Workflow
 
-### QUICK — default for ordinary writing
+### QUICK — on request: one fast draft
 
 1. **Read the brief.** Use details already supplied; ask only if one missing
    detail would materially change the verse.
@@ -147,10 +146,11 @@ user explicitly asks for a mechanical check, run the relevant checker once and
 report only actionable findings. Never claim that QUICK has verified beat fit or
 native-speaker naturalness.
 
-### DEEP — explicit review and evaluation
+### DEEP — default for new songs; also review and evaluation
 
-Use when the user asks to check, audit, benchmark, diagnose, compare, or
-technically validate a text, or explicitly says DEEP. Follow the detailed
+Use for new songs after the wizard, and whenever the user asks to check,
+audit, benchmark, diagnose, compare, or technically validate a text. Follow
+the detailed
 method in the references: mechanical validation where relevant, line-level
 German/meaning/prosody/rhyme diagnosis, and a fresh-context second reader only
 when it adds independent value. Do not run tools repeatedly without a specific

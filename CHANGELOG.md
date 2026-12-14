@@ -142,6 +142,11 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   accepts non-string keys the way `merge()` writes them (canonical
   round-trip comparison); anchor template rows skip on any falsy or
   invisible-only present label, not just empty strings.
+- Wizard flip: DEEP is now the default for new songs. The mode question
+  comes first on every new song (silence means DEEP), followed by at most
+  four content questions (theme/speaker, mood/genre/tempo, hook sung-or-
+  rapped + ad-libs yes/few/no, optional extras); the agent then works
+  autonomously to a finished package. QUICK remains on explicit request.
 
 ## 5.23.1 - 2026-12-14
 
