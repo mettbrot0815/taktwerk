@@ -23,9 +23,9 @@ down.
       alignment against the lyric → per-line match and missing/extra words.
 - [ ] Report duration, estimated tempo and beats, vocal-active share, mean
       word match, per-line misses, and a verdict line that names the limit.
-- [ ] Fix the default `--model tiny` (`take_check.py`, line 209). `tiny`
-      hallucinates in a loop on sung German over a beat; `base` is the floor,
-      `large-v3-turbo` the reference. Update the docstring example too.
+- [x] Fix the default `--model tiny` (`take_check.py`). `tiny` hallucinated in a
+      loop on sung German over a beat; the default is now `base`, transcription
+      uses beam 5 plus VAD, and docstring and README say why (2026-12-14).
 - [ ] Decide whether take comparison (`--compare other.mp3`) is in scope or a
       second call. Default: out, keep the first version single-file.
 - [ ] Add `tools/audio/README.md` notes for install, model download and the
@@ -99,10 +99,9 @@ what the tool reports, and it says so.
 - [ ] **D2 `RELEASE-READINESS.md` is stuck at 5.11.9** and its header says later
       versions must re-collect evidence. Either run the gate on the current line
       or mark the file historical and point to `RELEASE.md`.
-- [ ] **D3 `HANDOVER.md` is stale.** It calls 5.17.0 the current release line
-      (main is 5.22.5) and says no rendered take was checked for pocket,
-      delivery or bar adherence (the Noir pair is now recorded). Refresh "Open
-      quality evidence" and "Suno evidence".
+- [x] **D3 `HANDOVER.md` was stale.** Refreshed 2026-12-14: release line 5.22.5,
+      `RESEARCH-TODO.md` pointer, the measured Noir pair in the open evidence and
+      in the Suno section, and the resolved `tiny` default in the decisions.
 - [ ] **D4 Beta status decision.** Maintenance release, broader public beta
       announcement, or stay beta. Evidence decides; no label change on vibes.
 
