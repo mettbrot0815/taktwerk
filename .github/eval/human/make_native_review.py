@@ -41,9 +41,7 @@ def rap_block(text: str, number: int) -> str:
 
 
 def technique_section(text: str, number: int) -> str:
-    match = re.search(
-        rf"^## {number}\..*?(?=^## \d+\.|\Z)", text, re.S | re.M
-    )
+    match = re.search(rf"^## {number}\..*?(?=^## \d+\.|\Z)", text, re.S | re.M)
     if not match:
         raise ValueError(f"no technique section {number}")
     return match.group(0).strip()
@@ -190,8 +188,7 @@ def build_items() -> list[dict]:
             "title": "Zeugenzeile",
             "subtitle": "16-Bar-Fixture · 90 BPM",
             "text": zeugenzeile,
-            "note": "Diese Zeile prüft Sprache und Endreim-Design, nicht das "
-            "Renderverhalten.",
+            "note": "Diese Zeile prüft Sprache und Endreim-Design, nicht das Renderverhalten.",
             "questions": [
                 "Wer spricht, worum geht es, was verändert sich?",
                 "Welche Zeilenenden hörst du als Reim, Near-Rhyme oder keinen Reim? "
@@ -249,7 +246,8 @@ def self_test() -> int:
     by_id = {item["id"]: item for item in items}
     assert "als wär er ein Beleg" in by_id["laufzettel"]["text"]
     assert "Du kannst den Auftritt auswendig — nur dich selbst nicht" in by_id["laufzettel"]["text"]
-    assert "Über dem Kiosk brennt noch Licht, die Straße bleibt still" in by_id["spaetschicht"]["text"]
+    spätschicht_text = by_id["spaetschicht"]["text"]
+    assert "Über dem Kiosk brennt noch Licht, die Straße bleibt still" in spätschicht_text
     assert "Die Stadt macht Überstunden" not in by_id["spaetschicht"]["text"]
     assert "’nen Tresen, eine Uhr" in by_id["kaliber"]["text"]
     assert "ich bind nicht mal die Schuhe" in by_id["kaliber"]["text"]
@@ -260,7 +258,9 @@ def self_test() -> int:
         assert item["annotations"], item["id"]
 
     # Rendering: one placeholder, embedded JSON parses back, '<' escaped.
-    template = f'<script type="application/json" id="native-review-data">{ITEMS_PLACEHOLDER}</script>'
+    template = (
+        f'<script type="application/json" id="native-review-data">{ITEMS_PLACEHOLDER}</script>'
+    )
     hostile = [{"id": "x", "text": "</script><script>alert(1)</script>"}]
     rendered = render(template, hostile)
     assert rendered.count("</script>") == 1
@@ -277,7 +277,11 @@ def self_test() -> int:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true", help="exit 1 if docs/native-review.html is stale")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="exit 1 if docs/native-review.html is stale",
+    )
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
     if args.self_test:
