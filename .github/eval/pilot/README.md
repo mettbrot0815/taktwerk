@@ -29,15 +29,17 @@ the paragraph above the brief.
 ```sh
 pip install --upgrade opencode   # or use an existing install
 python .github/eval/pilot/run_pilot.py --out out/pilot --model opencode/deepseek-v4.1-flash-free
-python .github/eval/pilot/make_blind.py --samples out/pilot
+python .github/eval/pilot/make_blind.py --samples out/pilot --seed <private>
 ```
 
 `run_pilot.py` writes `<tag>.md` (the answer), `<tag>.jsonl` (the event stream),
 `<tag>.prompt.txt` (the exact prompt sent) and `run-meta.json` (model, skill
 commit, exit code, tool list, read paths, session id, attempts). A run is accepted
 at exit 0 with at least `--min-chars` characters (default 40), so a short W04 hook
-is not rejected. `make_blind.py` writes `key.json` and two blind packs per case:
-forward and reverse order.
+is not rejected. `--seed` is required and private. `make_blind.py` writes two
+blind packs per case (forward and reverse order) into the samples folder and the
+key outside it (default sibling `out/pilot-key/key.json`; override with
+`--key-out`).
 
 `--briefs <file.json>` replaces the built-in W01-W05 cases with a JSON object of
 `{"case id": "brief"}`, in iteration order. Round 2 uses this with

@@ -12,7 +12,7 @@ that match the narration patterns *for every sample alike*; it never edits lyric
 text, never drops a line that could be lyric, and the untouched raw answer stays
 in `<tag>.md` and `<tag>.jsonl`. State it in the ledger when a sample was hit.
 
-Usage: python make_blind.py --samples ../../../out/pilot
+Usage: python make_blind.py --samples ../../../out/pilot --seed <private>
 """
 
 from __future__ import annotations
@@ -21,6 +21,8 @@ import argparse
 import json
 import random
 import re
+import sys
+import tempfile
 from pathlib import Path
 
 ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
@@ -47,6 +49,16 @@ def strip_narration(text: str) -> tuple[str, int]:
     return "\n".join(keep).strip(), dropped
 
 
+def resolve_key_path(out: Path, key_out: Path | None) -> Path:
+    """Keep the key outside the folder of blind packs."""
+    resolved_key = key_out or (out.parent / f"{out.name}-key" / "key.json")
+    resolved_out = out.resolve()
+    resolved = resolved_key.resolve()
+    if resolved == resolved_out or resolved_out in resolved.parents:
+        raise ValueError("key file must not be inside the packs output folder")
+    return resolved_key
+
+
 def self_test() -> int:
     text, dropped = strip_narration(
         "I'll load the Taktwerk skill first.\n"
@@ -60,6 +72,16 @@ def self_test() -> int:
     assert "truck" in text
     text, dropped = strip_narration("I'll load the skill first.\n")
     assert text == "" and dropped == 1
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        out = root / "packs"
+        assert resolve_key_path(out, None) == root / "packs-key" / "key.json"
+        try:
+            resolve_key_path(out, out / "key.json")
+        except ValueError as exc:
+            assert "inside" in str(exc)
+        else:
+            raise AssertionError("key inside the packs folder was accepted")
     print("self-test ok")
     return 0
 
@@ -74,6 +96,12 @@ def main() -> None:
         default=None,
         help="private seed for the blind assignment; required unless --self-test",
     )
+    ap.add_argument(
+        "--key-out",
+        type=Path,
+        default=None,
+        help="key file path (default: sibling <out>-key/key.json, outside the packs)",
+    )
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     if args.self_test:
@@ -82,6 +110,11 @@ def main() -> None:
         ap.error("--seed is required for a real build; do not commit it")
     root = Path(args.samples)
     out = Path(args.out or args.samples)
+    try:
+        key_path = resolve_key_path(out, args.key_out)
+    except ValueError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        raise SystemExit(2) from None
     out.mkdir(parents=True, exist_ok=True)
 
     rng = random.Random(args.seed)  # fixed seed: the assignment is reproducible
@@ -134,11 +167,15 @@ def main() -> None:
         if stale.name not in written:
             stale.unlink()
             removed += 1
-    # Key last: a crash while writing packs must never leave a fresh key
-    # beside stale packs it does not describe.
-    (out / "key.json").write_text(
-        json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-    )
+    # Key last and outside the packs folder: a crash while writing packs must
+    # never leave a fresh key beside stale packs it does not describe, and the
+    # packs can be shared without the mapping. Remove an old in-folder key from
+    # earlier builds so it cannot be mistaken for the new mapping.
+    legacy_key = out / "key.json"
+    if legacy_key.exists() and legacy_key.resolve() != key_path.resolve():
+        legacy_key.unlink()
+    key_path.parent.mkdir(parents=True, exist_ok=True)
+    key_path.write_text(json.dumps(key, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     print(
         json.dumps(

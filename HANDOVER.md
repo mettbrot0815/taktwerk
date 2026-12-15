@@ -33,7 +33,7 @@ do not own it.
 
 ## Next session — open items
 
-Written 2026-12-15 at `main` after PR #119 (v5.23.2 tagged 2026-12-15;
+Written 2026-12-15 at `main` after PR #120 (v5.23.2 tagged 2026-12-15;
 `main` has moved past it and is the canonical distribution — see the release
 item below).
 Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
@@ -110,7 +110,7 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
   diff, 2026-12-15) found only hostile-edge/legacy cases; fixed in PR #118
   (session reset clears simple-mode votes, embed fingerprint reseed,
   generator hardening, flow_check --bars warnings). Cycle 20 (whole-tree
-  review, 2026-12-15) fixed simple-mode undo across rounds, reset restoring
+  review, 2026-12-15, PR #120) fixed simple-mode undo across rounds, reset restoring
   the default mode and surviving blocked storage, stale strict-mode answers
   after an embedded-data refresh, and doc-support drift; Linux and macOS are
   now marked unsupported and the CI matrix is Windows-only (the `Protect

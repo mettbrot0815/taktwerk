@@ -228,19 +228,21 @@ Build a spec with one pair per brief (at least 10 briefs, mixed modes):
 ```
 
 ```sh
-python .github/eval/ranking/make_pairs_pack.py --spec pairs.json --out dist/pairs --seed 13
+python .github/eval/ranking/make_pairs_pack.py --spec pairs.json --out dist/pairs --seed <private>
 ```
 
-Each pair is randomly assigned to A/B. The form shows only A/B; `key.json` holds
-the mapping and stays outside the form. Give each listener a different seed
-order where possible, and never show the key.
+Each pair is randomly assigned to A/B. `--seed` is required and private. The
+form shows only A/B; the key holds the mapping and stays outside the form
+folder (default sibling `dist/pairs-key/key.json`; override with `--key-out`).
+Give each listener a different seed order where possible, and never show the
+key.
 
 Score:
 
 ```sh
 python .github/eval/ranking/score_rankings.py results/ \
   --pack dist/pairs/pack.json \
-  --key dist/pairs/key.json \
+  --key dist/pairs-key/key.json \
   --out out/pairs
 ```
 
