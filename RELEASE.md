@@ -9,7 +9,10 @@ Version policy, in one line: a bump in `metadata.version` and `pyproject.toml` i
 required when `SKILL.md`, `references/`, `scripts/`, `examples/` or the skill
 description change. Documentation outside the skill (`README.md`, `HANDOVER.md`,
 `QUALITY-TODO.md`, `.github/`) needs a line under `## Unreleased` in
-`CHANGELOG.md`, not a version bump.
+`CHANGELOG.md`, not a version bump. **Post-tag exception (owner decision
+2026-12-15):** `main` keeps the current `5.23.2` metadata over post-tag commits
+until the next tagged release; record changes in the current candidate or
+`Unreleased` entry and bump deliberately at the next tag.
 
 ## 1. Evidence classes
 
@@ -72,6 +75,8 @@ python .github/eval/human/rhyme-gold/score_rhyme_gold.py --self-test
 python .github/eval/human/rhyme-gold/score_rhyme_tool.py --self-test
 python .github/eval/human/make_session_page.py --self-test
 python .github/eval/human/make_session_page.py --check
+python .github/eval/human/make_native_review.py --self-test
+python .github/eval/human/make_native_review.py --check
 python .github/eval/pilot/make_ab_packs.py --self-test
 python .github/eval/pilot/merge_meta.py --self-test
 python .github/eval/pilot/run_pilot.py --self-test
@@ -100,7 +105,7 @@ allowlisted. CI also runs a dedicated secret-scan job.
       are not in the zip (since 5.23.0) - run those from the repo checkout
       using section 3.
 - [ ] Confirm `INSTALL.txt` and the packaged `README.md` name the supported
-      agents and the Python requirement.
+      agents, the Python requirement and the supported platform (Windows only).
 
 ## 5. CI
 
@@ -126,7 +131,7 @@ Blockers for option 3, until explicitly closed:
 
 ## 7. Publish
 
-- [ ] Merge the release PR; `main` is the tested line and stays linear.
+- [ ] Merge the release PR; `main` stays the tested line.
 - [ ] `git tag -a v<version> -m "Taktwerk <version>"` on the exact verified
       commit; push the tag.
 - [ ] Create the GitHub Release from that tag with the `CHANGELOG.md` entry as the

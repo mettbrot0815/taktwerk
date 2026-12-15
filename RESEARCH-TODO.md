@@ -491,8 +491,11 @@ what the tool reports, and it says so.
       Progress 2026-12-15: reviewer 1 (native German speaker, owner;
       Standarddeutsch, North/Middle German colouring) completed all eight
       items, read aloud/rapped at stated BPM. Independent except `Kaliber`
-      (prior page-only edit). Findings recorded in `RESULTS.md`; minimum three
-      independent reviewers not reached (1 of 3).
+      (prior page-only edit). Findings recorded in `RESULTS.md`; hosted
+      handout `docs/native-review.html` generated and CI-checked. Minimum
+      three independent reviewers per item not reached: the other seven items
+      need two more, `Kaliber` needs three independent non-owner reviewers;
+      recruiting three independent native speakers covers all eight.
 - [ ] **B2 Fixture repairs after B1.** `.github/eval/fixtures/rap-fixture-audit.md` lists
       `Kaliber`'s `trotzdem` hook, the `kein Wort in seinem Leben` filler, the
       unrhymed sister-call stretch, and `Laufzettel`'s missing end rhyme. Each
@@ -594,7 +597,7 @@ what the tool reports, and it says so.
       and blind A/B (3); agree consent/payment before sessions run.
 - [ ] Gmail app password for the read-only tool.
 - [ ] Agensi reply (waiting on them), and the go/no-go on commercial spend.
-- [ ] Release: `v5.23.2` tagged/published 2026-12-14, but the owner
+- [ ] Release: `v5.23.2` tagged/published 2026-12-15, but the owner
       deprioritised the zip on 2026-12-15 — updates ship via `main`
       (`npx skills add` / git clone), which is how the friend installs.
       Metadata version still reads 5.23.2 on `main`; bump deliberately at
