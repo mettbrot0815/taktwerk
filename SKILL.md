@@ -51,7 +51,8 @@ each answer**, never Q2–Q5 listed together:
    es. Die Zahl geht nie in den Style; Übersetzung nach Tabelle in
    `references/suno.md`.
 4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?**
-5. **Alles andere (optional)?** Or "egal".
+5. **Alles andere (optional)?** Length, duet, one must-in detail, explizite
+   Sprache ja/nein? Or "egal".
 
 Ask as typed lines, never closed choices without a free-text path.
 Silence or "egal" on the mode line means DEEP; on a content question,
@@ -286,7 +287,11 @@ one-line offer.
 - **Write the brief.** Preserve the user's subject, tone and fictional
   perspective when the request is permissible. Do not moralise or soften
   unnecessarily. Hard language and profanity are part of voice when the
-  character and genre carry them; do not replace them with euphemism. Follow
+  character and genre carry them; do not replace them with euphemism — ask
+  in Q5 whether explicit language is wanted, and in battle or other
+  confrontational writing use the exact word the punchline needs (a
+  motherfucker that fits the line stays a motherfucker); clean only when
+  the user said clean. Follow
   applicable safety requirements independently of Suno's moderation.
 
 ## Edit levels (state which one you are doing)
