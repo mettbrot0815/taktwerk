@@ -54,6 +54,12 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   (21); synced `jobs-example.json`, `NATIVE-REVIEW.md` questions/status,
   `RESULTS.md` follow-up record and `RESEARCH-TODO.md` B2. Recheck by native
   reviewers remains pending.
+- Factual correction from the B4 fact-check: `Posten` and `Kosten` both have
+  short open /ɔ/ (`[ˈpɔstn̩]`, `[ˈkɔstn̩]`) and are a clean two-syllable
+  internal rhyme on `[ɔstn̩]`; corrected `rap-technique-examples.md` §1/table,
+  `GERMAN-RAP-QUALITY.md` W14 pass/fail, `NATIVE-REVIEW.md` and the hosted
+  native-review question; retracted reviewer-1's confirmation of the old false
+  non-rhyme claim pending recheck.
 - `take_check.py` report verdict line: text and JSON reports now carry a
   `verdict` string that points at lines below full word match or states the
   measurement-only limit (never a pronunciation or take-quality verdict).
