@@ -30,6 +30,11 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   (now includes `score_rhyme_tool --self-test`, `make_session_page --self-test`
   and `--check`, and `take_check --self-test-align`), HANDOVER version/tag/
   CI state, BETA/BETA-README checks, and tool READMEs.
+- Eval-tool docs and blind-key placement: `make_blind.py` now writes its key
+  outside the packs folder by default (sibling `<out>-key/key.json`, or
+  `--key-out`), refuses a key path inside the packs folder, and cleans up an
+  old in-folder `key.json`; the ranking/human/pilot READMEs now name the
+  current fixture path, required private `--seed`, and outside-form key path.
 - `take_check.py` Demucs interpreter selection compares venv directories,
   not resolved interpreter files (POSIX venv symlinks conflated distinct
   venvs; junction aliases disagreed with `setup_tools.py`).
