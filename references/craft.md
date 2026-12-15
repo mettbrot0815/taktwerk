@@ -96,7 +96,10 @@ Read the line out loud. If you stumble or wince, the singer will too.
   through sorrow`.
 - **Profanity is register, not decoration.** If the character would swear, let
   them; if the line swears to sound tough, cut it. A euphemism in the mouth of
-  someone who would not use one is the bigger lie.
+  someone who would not use one is the bigger lie. Battle rap is the extreme
+  case: the insult is the material and the punchline lands on the exact word,
+  so softening it for politeness kills the bar — keep the word when the user
+  asked for explicit language or the genre/character carries it.
 - If a line only works on the page, rewrite it until it works in a mouth.
 
 ### Gate 3 — Hook
