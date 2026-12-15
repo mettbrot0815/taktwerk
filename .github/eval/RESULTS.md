@@ -59,6 +59,21 @@ edit makes this row non-independent.
   for `nicht`; `um` is missing. Unrhymed stretch otherwise works as documentary
   tone.
 
+### Follow-up edits after reviewer 1 (2026-12-15, pending native recheck)
+
+Applied to the fixtures after reviewer-1 findings; reviewer 1 and future
+reviewers should recheck the changed lines. Old text stays in git history
+(`f59c182`).
+
+- `Laufzettel` line 1: `… und nennst ihn einen Beleg` → `… als wär er ein Beleg`
+- `Laufzettel` line 8: `Du hast den Auftritt auswendig gelernt — nur nicht, wer du bist`
+  → `Du kannst den Auftritt auswendig — nur dich selbst nicht`
+- `Spätschicht` line 8: `Die Stadt macht Überstunden, keiner schreibt sie auf`
+  → `Über dem Kiosk brennt noch Licht, die Straße bleibt still`
+- `Kaliber` line 21: `… ich bind nicht mal die Schuh` → `… ich bind nicht mal die Schuhe`
+- `Kaliber` line 30: `… ein Empfang, eine Uhr` → `… ’nen Tresen, eine Uhr`
+- `Zeugenzeile` line 21: `Ich geh raus und dreh mich nicht` → `Ich geh raus und dreh mich nicht um`
+
 ## 2026-12-14 - Blind A/B German rap (final: no superiority claim)
 
 A hand-compiled sheet was decoded first and gave **12/15**. It was wrong. An
