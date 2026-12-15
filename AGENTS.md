@@ -70,9 +70,10 @@ project: bands and projects consume it, they do not own it.
   only the first 5,000 tokens of a skill body after compaction.
 - References stay one level deep, focused, and named for the question they
   answer.
-- Scripts are stdlib-only, Python 3.12+. Every core script except
-  `validate_skill.py` carries `--self-test`; `validate_skill.py` is exercised by
-  CI on this repo. A new script needs one of the two.
+- Scripts are stdlib-only, Python 3.12+. Every core script carries
+  `--self-test` (including `validate_skill.py`); `validate_skill.py` is also
+  exercised against this repo by CI. A new script needs its own `--self-test`
+  or a CI check.
 - Examples are complete and original. Automated validation checks package and
   line structure only; it does not certify native German, rhyme, flow or artistic
   quality. Do not call an example a gold standard until independent native
@@ -89,10 +90,10 @@ project: bands and projects consume it, they do not own it.
 - CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, all core
   self-tests, the beta-package self-test, annotated rap-example validation and
   every example file on Windows only (Linux and macOS unsupported since
-  2026-12-15); a second
-  Windows `optional-tools` job installs gruut/librosa/faster-whisper and runs
-  the G2P and audio smoke tests. Secret scanning stays in pre-commit. No skipped
-  steps.
+  2026-12-15); a second Windows `optional-tools` job installs
+  gruut/librosa/faster-whisper and runs the G2P and audio smoke tests. Secret
+  scanning runs in pre-commit and in the dedicated CI `secret-scan` job. No
+  skipped steps.
 
 ## Update protocol
 
@@ -102,7 +103,13 @@ project: bands and projects consume it, they do not own it.
    reference/genre = minor, wording = patch. A `HANDOVER.md`, eval record or
    changelog-only edit does not need a release; if it matters later, add a line
    under `Unreleased` at the top of `CHANGELOG.md`.
-3. Add a line to `CHANGELOG.md` under the new version with today's date.
+   **Post-tag exception (owner decision 2026-12-15):** `main` keeps the current
+   metadata version (`5.23.2`) over post-tag commits until the next tagged
+   release; record those changes under the current candidate entry (or
+   `Unreleased` if a new candidate section is opened), then bump deliberately
+   at the next tag.
+3. Add a line to `CHANGELOG.md` under the new/current version entry with today's
+   date.
 4. If a claim changed, update `references/sources.md`.
 5. If the `description` in `SKILL.md` changed, run the trigger cases in
    `.github/eval/` before pushing.
