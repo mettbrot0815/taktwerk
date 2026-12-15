@@ -17,7 +17,7 @@ do not own it.
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
 - Git state: `main` contains `v5.23.2` (pre-release GitHub Release) plus the
-  post-tag PRs through #119. 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
+  later audit and tooling PRs. 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
   bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
   2026-12-14), 5.22.5 (PR #38, 2026-12-13, `e82e8a1`) and the render-evidence
@@ -26,14 +26,14 @@ do not own it.
   added the update check and the rating battery; 5.21.0 moved the example
   passages to the eval fixtures; 5.22.x added and calibrated the 109-item audit
   checklist; 5.23.0 removed the examples and the ranking form from the package.
-  Audit cycles 2-19 landed as Batches D-U and PRs #116/#118 (see the
+  Audit cycles 2-20 landed as Batches D-U and PRs #116/#118/#120 (see the
   `CHANGELOG.md` 5.23.2 entry). The CI run for each change is recorded on its
   PR.
 - License: text CC BY 4.0, code MIT
 
 ## Next session — open items
 
-Written 2026-12-15 at `main` after PR #120 (v5.23.2 tagged 2026-12-15;
+Written 2026-12-15 at `main` after PR #123 (v5.23.2 tagged 2026-12-15;
 `main` has moved past it and is the canonical distribution — see the release
 item below).
 Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
@@ -110,11 +110,12 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
   diff, 2026-12-15) found only hostile-edge/legacy cases; fixed in PR #118
   (session reset clears simple-mode votes, embed fingerprint reseed,
   generator hardening, flow_check --bars warnings). Cycle 20 (whole-tree
-  review, 2026-12-15, PR #120) fixed simple-mode undo across rounds, reset restoring
-  the default mode and surviving blocked storage, stale strict-mode answers
-  after an embedded-data refresh, and doc-support drift; Linux and macOS are
-  now marked unsupported and the CI matrix is Windows-only (the `Protect
-  main` ruleset requires only `checks (windows-latest)`). Residual accepted:
+  review, 2026-12-15, PR #120) fixed simple-mode undo across rounds, reset
+  restoring the default mode and surviving blocked storage, stale strict-mode
+  answers after an embedded-data refresh, and doc-support drift; Linux and
+  macOS are now marked unsupported and the CI matrix is Windows-only (the
+  `Protect main` ruleset requires only `checks (windows-latest)`). Residual
+  accepted:
   version guards unreachable on Python <= 3.9 (loud traceback, doctor.py
   still gates cleanly).
 - Known accepted residuals: interpreter identity is directional for
@@ -256,8 +257,11 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   (`--json`, exit 0/1/2); one GET, never installs. The rest of the core stays
   offline.
 - `tools/g2p/README.md` and `tools/audio/README.md`: optional backends and the
-  take checker. `tools/audio/take_check.py` reports duration, tempo, beat grid
-  and an optional faster-whisper transcript.
+  take checker. `tools/audio/take_check.py` reports duration, tempo, beat grid,
+  optional faster-whisper transcript, word-level lyric alignment
+  (`--align`), optional Demucs vocal separation (`--separate`), vocal-active
+  share, and a limit-naming verdict line in text and JSON (never a quality or
+  pronunciation verdict).
 - `tools/.venv` is installed on this host (gruut, phonemizer, librosa,
   faster-whisper, `av==18.1.1`); `tools/espeak/` holds the portable eSpeak DLL.
   Both are gitignored and not part of the package.
