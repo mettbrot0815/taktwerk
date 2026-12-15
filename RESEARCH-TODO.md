@@ -411,10 +411,12 @@ scoring; the tool/report fix itself does not.
 
 ## Track A - Render check tool
 
-- [~] Extend `tools/audio/take_check.py` instead of adding a second script. It
+- [x] Extend `tools/audio/take_check.py` instead of adding a second script. It
       already reports duration, tempo, beat grid, lyric/bar arithmetic and an
       optional transcript. Missing: vocal separation, word-level alignment,
       vocal-active share, plain verdict.
+      Done 2026-12-15: all missing pieces landed (alignment, Demucs separation
+      hook and end-to-end run, vocal-active share, verdict line in text/JSON).
       Progress 2026-12-14: word-level alignment (`--align`) and Demucs
       separation hook (`--separate`, hashed lock in `tools/locks/demucs.lock`)
       implemented and smoke-tested on the Noir pair (83% tokens heard, base
@@ -441,11 +443,12 @@ scoring; the tool/report fix itself does not.
 - [x] Decide the interface on top of the existing script, e.g.
       `take_check.py take.mp3 --lyric song.txt --separate --align [--json]`.
       One file, one report, no config. Done 2026-12-14 as written there.
-- [~] Port the validated pipeline: Demucs `htdemucs --two-stems=vocals` →
+- [x] Port the validated pipeline: Demucs `htdemucs --two-stems=vocals` →
       faster-whisper `large-v3-turbo` (German, beam 5, VAD) → word-level
       alignment against the lyric → per-line match and missing/extra words.
-      Alignment + reporting done; Demucs end-to-end exercised 2026-12-14 on
-      both Noir takes at the large model (see the progress note above).
+      Done 2026-12-15: alignment + reporting landed and Demucs end-to-end was
+      exercised 2026-12-14 on both Noir takes at the large model (see the
+      progress note above).
 - [x] Report duration, estimated tempo and beats, vocal-active share, mean
       word match, per-line misses, and a verdict line that names the limit.
       Done 2026-12-15: text and JSON reports now carry a `verdict` line that
