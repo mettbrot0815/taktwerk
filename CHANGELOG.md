@@ -147,6 +147,10 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
+- Second-reader verdicts are written in the language of the lyrics
+  (German text → German verdict): the template previously never said so,
+  and a test reader returned an English verdict on a German text, losing
+  the idiom nuance the step exists for.
 - Second-reader protocol aligned with the DEEP promise: the reader is the
   expected second look for DEEP new songs (not only reviews), run with the
   `subagent-review.md` prompt in full on the checker-clean text — the
