@@ -190,6 +190,10 @@ explicit go for that render; a request to write is not a request to render.
   (`references/craft.md`). Budget it in bars: `2 verses x 16 + 3 hooks x 8 = 56`
   is about 3,200 characters in German rap, where renders start rushing. With no
   length named, three verses means 12 bars each: `3 x 12 + 3 x 4 = 48`, ~2,800.
+  An `[Intro]` (or `[Outro]`) is not a default section: add one only when it
+  does a job nothing else does — cold-open scene, spoken terms of the frame,
+  a blunt stop — otherwise start at Verse 1 or the hook. A formulaic
+  three-line fragment intro on every song is a tic, not a structure.
   For a long track at 4,000–5,000, go the other way — three 16s, full hooks, an
   intro and an outro, about **78–82 lines**, which lands near 4,500 and leaves
   headroom under the 5,000 ceiling. Say once that the render may compress. The
