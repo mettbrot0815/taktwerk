@@ -70,11 +70,14 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Decisions pending (owner go/no-go):**
 
-- **B4 rhyme-claim experiment**: the rule shipped in 5.12.0; its effect is
-  unmeasured. Pre-registered 2026-12-15 in
-  `.github/eval/BLIND-TEST-PREREG-2026-12-B4.md` (W02, 3 per arm,
-  `opencode-go/deepseek-v4.1-flash`, same rubric/bands both arms); generation
-  not started. Do not claim improvement on this sample alone.
+- **B4 rhyme-claim experiment: done 2026-12-15 (signal, exploratory).** Rule
+  shipped 5.12.0; pre-registered W02, 3 samples per arm,
+  `opencode-go/deepseek-v4.1-flash`, same rubric/bands both arms; arm A 0
+  over-claims/17 claims vs arm B 2/14 (2/3 samples had ≥1) → pre-registered
+  band **signal** (n=3, one brief/model; not a quality claim). Evidence in
+  `.github/eval/pilot/samples/2026-12-15-b4/`; a larger pre-registered
+  experiment would be needed before any broader claim. Side finding:
+  `Posten/Kosten` is a valid rhyme — fixture/W14 correction tracked separately.
 - **B3 evaluation ledger**: 12 of 14 registered cases unrun (3 generations
   per writing case, 3 passes per review case, every sample kept).
   `.github/eval/RESULTS.md` holds the rows.
