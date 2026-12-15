@@ -165,7 +165,10 @@ question each run is meant to answer. Keep performance claims separate from
 text-only analysis. For a full audit, or when the user wants a repeatable review,
 work through `references/audit-checklist.md`: about 100 testable checks, each
 reported as PASS, FAIL with a line, or N/A. Report findings, never a score.
-**Tools in DEEP:** run `doctor.py` first. gruut is on by default — if missing
+**Tools in DEEP:** run `doctor.py` first — if it reports Python < 3.12, no
+core script runs cleanly: report validation as skipped for that reason
+(never claim it ran) and name the fix (install Python 3.12+, or `py -3.12`
+on Windows when `python` resolves older). gruut is on by default — if missing
 and stress analysis is part of the task, install it without asking
 (`setup_tools.py --g2p gruut --yes`), note it once; on failure continue
 orthographic, stress labelled unverified. Audio tools only for analyzing a
@@ -318,7 +321,11 @@ example.
 
 The scripts are tools the host agent may run; the skill does not grant itself
 shell access. Core scripts are stdlib-only (Python 3.12+). If the host blocks
-Python, say validation was skipped - never pretend it ran. Each script's
+Python, say validation was skipped - never pretend it ran. Before any core
+script, `doctor.py` must report Python 3.12+ — that check is part of invoking
+the scripts, in QUICK too when a mechanical check was requested; on older
+Python the scripts themselves exit 2 with that message instead of failing
+mid-run. Each script's
 `--help` is its full reference; this section keeps only the contracts.
 
 - `python scripts/doctor.py` - Python, core files, optional packages.

@@ -260,6 +260,13 @@ def run(command: list[str]) -> None:
 
 
 def main(argv: list[str]) -> int:
+    if sys.version_info < (3, 12):
+        print(
+            "Python 3.12+ required (found "
+            f"{sys.version.split()[0]}); run scripts/doctor.py for the full report",
+            file=sys.stderr,
+        )
+        return 2
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(
