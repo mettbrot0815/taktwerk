@@ -147,6 +147,16 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
+- Audit cycle 19 fixes (sweep of the post-5.23.2 diff): the session
+  page's delete-all reset now also clears simple-mode votes and the embed
+  fingerprint and restores the default mode; regenerated embedded
+  datasets replace stored ones in returning browsers via fingerprint
+  instead of pinning the first seed forever; the page generator refuses
+  placeholder-carrying pack content and BOM/duplicate/ragged pairs CSVs
+  fail loudly; `flow_check.py` text mode keeps `--bars` warnings on the
+  no-lyrics path. All findings were hostile-edge/legacy cases; the
+  <= 3.9 guard limit stays a documented residual (loud failure, never a
+  silent pass).
 - Explicit language is asked, not assumed: wizard Q5 now names
   "explizite Sprache ja/nein", and the brief/battle rules state that
   confrontational writing keeps the exact word its punchline needs
