@@ -20,10 +20,13 @@ The legacy --syllables-per-bar option is an explicit fixed-capacity override.
 Stdlib only; Python 3.12+.
 """
 
+import contextlib
+import io
 import json
 import math
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 import check_song
@@ -135,6 +138,10 @@ def report(
                 )
     if bars is not None:
         warnings.extend(target_warnings(sections, bars, bars_per_line))
+    # No lyric lines (empty file or metadata only) is an error, not a pass:
+    # without this the report prints a vacuous "every line is within target"
+    # and exits 0, which an automated caller reads as a passed check.
+    no_lyrics = sum(len(section["lines"]) for section in sections) == 0
     if as_json:
         print(
             json.dumps(
@@ -149,6 +156,7 @@ def report(
                     "capacity_syllables": round(capacity, 1),
                     "legacy_syllables_per_bar": legacy_syllables_per_bar,
                     "bars_target": bars,
+                    "error": "no lyrics" if no_lyrics else None,
                     "sections": sections,
                     "warnings": warnings,
                     "limitations": [
@@ -159,7 +167,10 @@ def report(
                 ensure_ascii=False,
             )
         )
-        return 0
+        return 1 if no_lyrics else 0
+    if no_lyrics:
+        print(f"{label}: ERROR no lyrics (nothing to estimate)", file=sys.stderr)
+        return 1
     print(
         f"{label}: {bpm:g} BPM, {meter[0]}/{meter[1]}, bar {seconds:.2f} s, "
         f"{bars_per_line:g} bar/line, {allocated_seconds:.2f} s allocated"
@@ -240,6 +251,26 @@ def self_test() -> int:
     sections, _ = estimate(text, 90, (4, 4), relaxed_sps, 0.5)
     assert sections[0]["lines"][0]["bars_required"] > 0.5
     assert _density_warnings(sections, relaxed_sps)
+
+    # Empty and metadata-only inputs fail with exit 1 and no vacuous pass
+    # line; JSON mode reports the same as an "error" field.
+    with tempfile.TemporaryDirectory() as td:
+        empty = Path(td) / "empty.txt"
+        empty.write_text("", encoding="utf-8")
+        meta_only = Path(td) / "meta.txt"
+        meta_only.write_text("TITLE: Nur Titel\n", encoding="utf-8")
+        for path in (empty, meta_only):
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = main(["--bpm", "88", str(path)])
+            assert code == 1, path
+            assert "no lyrics" in err.getvalue()
+            assert "every line is within" not in out.getvalue()
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main(["--json", "--bpm", "88", str(empty)])
+        assert code == 1
+        assert json.loads(out.getvalue())["error"] == "no lyrics"
     print("self-test ok")
     return 0
 
@@ -375,17 +406,20 @@ def main(argv: list[str]) -> int:
             print(f"{path}: ERROR {note}", file=sys.stderr)
             exit_code = 1
             continue
-        report(
-            content,
-            str(path),
-            bpm,
-            meter,
-            target_sps,
-            profile_label,
-            bars_per_line,
-            as_json,
-            bars,
-            legacy_syllables_per_bar,
+        exit_code = max(
+            exit_code,
+            report(
+                content,
+                str(path),
+                bpm,
+                meter,
+                target_sps,
+                profile_label,
+                bars_per_line,
+                as_json,
+                bars,
+                legacy_syllables_per_bar,
+            ),
         )
     return exit_code
 
