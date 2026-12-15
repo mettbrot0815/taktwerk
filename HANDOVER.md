@@ -105,7 +105,11 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
   `.github/eval/human/rhyme-gold/score_rhyme_tool.py` and interpreter-
   identity aliasing in `tools/audio/take_check.py`; plain inputs show zero
   differential vs parent since cycle 12. Cycle 19 (sweep of the post-v5.23.2
-  diff) was spawned 2026-12-15 — record its outcome here when it lands.
+  diff, 2026-12-15) found only hostile-edge/legacy cases; fixed in PR #118
+  (session reset clears simple-mode votes, embed fingerprint reseed,
+  generator hardening, flow_check --bars warnings). Residual accepted:
+  version guards unreachable on Python <= 3.9 (loud traceback, doctor.py
+  still gates cleanly).
 - Known accepted residuals: interpreter identity is directional for
   install-root/Scripts-junction layouts (documented in code, pinned by
   self-tests).
