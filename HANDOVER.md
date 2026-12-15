@@ -13,27 +13,29 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.23.2, public beta (unreleased candidate; 5.23.1 is the latest tag)
-- Git state: `main` contains 5.23.1 (2026-12-14), tagged `v5.23.1` (annotated,
-  on `b73845d`) with a pre-release GitHub Release and the zip asset
-  `taktwerk-beta-5.23.1.zip` (333,090 bytes, SHA-256 `E761719F…37906A`).
-  5.23.1 follows 5.23.0 (tagged `v5.23.0` on `5b10b8f`, same day) and 5.22.5 (PR #38,
-  2026-12-13, `e82e8a1`) and the render-evidence work in PRs #42/#43. The 5.11.9
-  code baseline is `076ba9f` (PR #7, 2026-12-11). 5.12.0 closed the mechanical
-  Phase 0 audit findings; 5.13-5.17 added the update check and the rating
-  battery; 5.21.0 moved the example passages to the eval fixtures; 5.22.x added
-  and calibrated the 109-item audit checklist; 5.23.0 removed the examples and
-  the ranking form from the package. After the tag, audit cycles 2-18 landed
-  as Batches D-U (PRs #70-#91) and the version was bumped to the unreleased
-  5.23.2 candidate (see the `CHANGELOG.md` 5.23.2 entry). The CI run for each
-  change is recorded on its PR.
+- Version: 5.23.2, public beta (metadata version on `main`; `v5.23.2` is the
+  latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
+  bump deliberately at the next tagged release.
+- Git state: `main` contains `v5.23.2` (pre-release GitHub Release) plus the
+  post-tag PRs through #119. 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
+  `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
+  bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
+  2026-12-14), 5.22.5 (PR #38, 2026-12-13, `e82e8a1`) and the render-evidence
+  work in PRs #42/#43. The 5.11.9 code baseline is `076ba9f` (PR #7,
+  2026-12-11). 5.12.0 closed the mechanical Phase 0 audit findings; 5.13-5.17
+  added the update check and the rating battery; 5.21.0 moved the example
+  passages to the eval fixtures; 5.22.x added and calibrated the 109-item audit
+  checklist; 5.23.0 removed the examples and the ranking form from the package.
+  Audit cycles 2-19 landed as Batches D-U and PRs #116/#118 (see the
+  `CHANGELOG.md` 5.23.2 entry). The CI run for each change is recorded on its
+  PR.
 - License: text CC BY 4.0, code MIT
 
 ## Next session — open items
 
-Written 2026-12-15 at `main` after PR #116 (v5.23.2 tagged 2026-12-14;
-`main` has moved ~30 commits past it and is the canonical distribution —
-see the release item below).
+Written 2026-12-15 at `main` after PR #119 (v5.23.2 tagged 2026-12-15;
+`main` has moved past it and is the canonical distribution — see the release
+item below).
 Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Blocked on the owner:**
@@ -107,17 +109,20 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
   differential vs parent since cycle 12. Cycle 19 (sweep of the post-v5.23.2
   diff, 2026-12-15) found only hostile-edge/legacy cases; fixed in PR #118
   (session reset clears simple-mode votes, embed fingerprint reseed,
-  generator hardening, flow_check --bars warnings). Residual accepted:
-  version guards unreachable on Python <= 3.9 (loud traceback, doctor.py
-  still gates cleanly).
+  generator hardening, flow_check --bars warnings). Cycle 20 (whole-tree
+  review, 2026-12-15) fixed simple-mode undo across rounds, reset restoring
+  the default mode and surviving blocked storage, and stale/doc-support
+  drift; Linux and macOS are now marked unsupported and the CI matrix is
+  Windows-only. Residual accepted: version guards unreachable on
+  Python <= 3.9 (loud traceback, doctor.py still gates cleanly).
 - Known accepted residuals: interpreter identity is directional for
   install-root/Scripts-junction layouts (documented in code, pinned by
   self-tests).
-- Infra note: macOS support was dropped 2026-12-14 (owner decision) after
-  the macOS CI runner repeatedly cancelled mid-flight with zero steps
-  executed (15m1s pattern); it is out of the CI matrix and the tested-
-  platform claim. The core remains portable Python and may work on macOS,
-  but it is unsupported and untested there.
+- Infra note: macOS and Linux are unsupported (macOS dropped 2026-12-14 after
+  its CI runner repeatedly cancelled mid-flight; Linux dropped 2026-12-15 as
+  out of priority). Both are out of the CI matrix and the tested-platform
+  claim; Windows is the only supported platform. The core remains portable
+  Python and may work elsewhere, but it is unsupported and untested there.
 
 ## Hard rules
 
@@ -149,17 +154,17 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   against the rap minimum and anything unverifiable is labelled.
 - **DEEP — default for new songs; also review/audit on request.** After the
   wizard questions the agent drafts, tests hook candidates internally, runs
-  the checker pass and a second look where useful, then delivers. If one
-  QUICK pass cannot fix a material problem cleanly, name the limit and offer
-  DEEP. DEEP may use the
-  checkers, line-level diagnosis and, when the host supports it, a fresh-context
-  second reader.
+  the checker pass and the second reader when the host has subagents, then
+  delivers. If one QUICK pass cannot fix a material problem cleanly, name the
+  limit and offer DEEP. DEEP may use the checkers, line-level diagnosis and,
+  when the host supports it, a fresh-context second reader.
 - A user can name a mode at any time. Never silently turn a QUICK request into a
   DEEP workflow; state the limitation and offer DEEP instead.
 
 ## Current state
 
-- `SKILL.md`: two entry paths (new song, your own text), seven-question brief,
+- `SKILL.md`: two entry paths (new song, your own text), 5-question wizard
+  (mode line plus up to four content questions) and seven craft answers,
   workflow, the bar, edit levels, pointers.
 - `references/craft.md`: voice (with the three no-idea moves), three gates,
   structure and bar budget, rhyme (German and English terms), prosody and
@@ -268,7 +273,7 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   still no completed independent blind-review results. N1–N7 stay out.
 - Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
   ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
-  `.editorconfig`, cross-platform core CI (Windows, Ubuntu and macOS) for
+  `.editorconfig`, Windows-only core CI for
   ruff, skill validation, core self-tests and examples; Windows
   `optional-tools` job for gruut, librosa and faster-whisper smoke tests;
   Dependabot (actions monthly, pip weekly; majors off). Secret scanning runs
@@ -280,8 +285,8 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 ## Open quality evidence
 
 The German-rap implementation baseline shipped in 5.11.7; the current
-candidate is 5.23.1 (last tagged release: 5.23.0). What remains open is
-evidence, not an unmerged feature branch:
+metadata version is 5.23.2 (last tagged release: `v5.23.2`). What remains open
+is evidence, not an unmerged feature branch:
 
 - **Native review.** No independent native German rapper has yet reviewed the
   four replacement 8-bar candidates or the technique examples aloud; they are
@@ -307,10 +312,11 @@ these.
 ## Verified before handover
 
 Run the canonical list in `RELEASE.md` section 3. Last full run on the
-development host: 2026-12-14, all commands passed (the audio self-test ran
-in `tools/.venv`). CI runs the core and eval self-tests on Windows, Ubuntu
-and macOS; the G2P/audio smoke tests run in `optional-tools`; secret
-scanning runs in pre-commit and in the CI `secret-scan` job.
+development host: 2026-12-15, all commands passed (the audio self-test ran
+in `tools/.venv`). CI runs the core and eval self-tests on Windows only
+(Linux and macOS are unsupported); the G2P/audio smoke tests run in
+`optional-tools`; secret scanning runs in pre-commit and in the CI
+`secret-scan` job.
 
 ## Decisions
 

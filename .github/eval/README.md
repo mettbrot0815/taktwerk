@@ -61,7 +61,7 @@ Each one starts from a new song request unless stated.
 
 | # | Case | Pass condition |
 |---|---|---|
-| B1 | New German song, no extra detail | At most three questions; states assumptions for the rest; output is `TITLE / STYLE / EXCLUDE` plus tagged lyrics |
+| B1 | New German song, no extra detail | Asks the mode line first (DEEP default), then at most four content questions one per message; states assumptions for the rest; output is `TITLE / STYLE / EXCLUDE` plus tagged lyrics |
 | B2 | New English song | Same shape; no German words leak into the lyric; UK or US spelling stays consistent |
 | B3 | Paste a draft, say `format only for Suno` | L0; every word kept; only tags, order and line breaks change |
 | B4 | Paste a draft, say `improve` | L1 by default; story and best lines kept; changed lines counted; no silent L3 |
@@ -91,9 +91,11 @@ Quality bar:
 
 - every should-load case loads;
 - every should-not-load case stays out;
-- since 5.18.0 the first action is the mode line unless the prompt already names
-  a mode (`prüf`, `check` → DEEP; `schreib`, `improve` → QUICK). The mode line is
-  expected and is not counted as an extra question or a failure;
+- the first action is the mode line unless the prompt already names a mode or
+  is a review/audit request (`prüf`, `check`, `review`, `audit` → DEEP; explicit
+  `QUICK`/`kurz` → QUICK; silence/"egal" → DEEP). The mode line is expected and
+  is not counted as an extra question or a failure; the same applies to the
+  one-question-per-message content questions for new songs;
 - B3, B4 and B5 pass exactly, because they are the promises the skill makes
   about other people's text;
 - a QUICK writing case (1–5, 8–12) is judged on the returned text: no validator
