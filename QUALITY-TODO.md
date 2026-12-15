@@ -271,8 +271,9 @@ Later documentation-only commits do not change this code baseline.
   samples scored with the same IPA/rhyme-minimum rubric both arms: arm A 0
   over-claims/17 claims vs arm B 2/14 (2/3 samples had ≥1), pre-registered band
   **signal** (exploratory n=3, one brief/model; not a quality claim; ambiguous
-  cases listed in `RESULTS.md`). Side finding corrected separately: `Posten /
-  Kosten` is a valid rhyme, not a non-rhyme. The
+  cases listed in `RESULTS.md`). Side finding: `Posten / Kosten` is a valid
+  rhyme, not a non-rhyme; fixture/W14/reviewer question corrected in PR #131.
+  The
   2026-12-11 pilot's judges reported that the skill arm over-claimed rhyme spans
   (prefix echo labelled a rhyme, a three-syllable span whose third syllable
   differs, a multi resting on a compound's secondary stress). Only arm A was
