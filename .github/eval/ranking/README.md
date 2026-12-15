@@ -12,8 +12,8 @@ skill and core scripts never import it.
 
 ## Build a form
 
-Default pack: the four 8-bar examples in `references/rap-examples.md` and the
-16-bar `Zeugenzeile`.
+Default pack: the four 8-bar examples in `.github/eval/fixtures/rap-examples.md`
+and the 16-bar `Zeugenzeile`.
 
 ```sh
 python .github/eval/ranking/make_pack.py
@@ -50,9 +50,11 @@ For the skill-quality gate, pair two arms on the **same brief**:
 python .github/eval/ranking/make_pairs_pack.py --spec pairs.json --out dist/pairs --seed <private>
 ```
 
-The spec has `arms` and `pairs` with `left`/`right` text; the builder randomizes
-A/B per pair and writes `pack.json`, `rank.html` and a hidden `key.json`. The
-form shows only A/B. Score with `--key`, never with the key in the form.
+The spec has `arms` and `pairs` with `left`/`right` text; `--seed` is required
+and private. The builder randomizes A/B per pair and writes `pack.json`,
+`rank.html` and a hidden key outside the form folder (default sibling
+`dist/pairs-key/key.json`; override with `--key-out`). The form shows only A/B.
+Score with `--key`, never with the key in the form.
 
 ## Send it to testers
 
@@ -104,7 +106,7 @@ For a same-brief A/B pack, add the hidden key:
 ```sh
 python .github/eval/ranking/score_rankings.py results/ \
   --pack dist/pairs/pack.json \
-  --key dist/pairs/key.json \
+  --key dist/pairs-key/key.json \
   --out out/pairs
 ```
 
