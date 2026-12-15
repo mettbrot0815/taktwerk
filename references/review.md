@@ -249,11 +249,11 @@ it.
 
 ## 9. Hand back
 
-On a DEEP review, hand off with a fresh-context second reader if the host
-supports one (`subagent-review.md`); it returns a verdict and line numbers, not a
-rewrite. In a QUICK pass — and in DEEP without a subagent — work through the
-diagnosis order in §2 and the keep-list in §5 yourself, and say which one you
-did.
+On a DEEP task (a new song or a review), hand off with a fresh-context second
+reader if the host supports one (`subagent-review.md`); it returns a verdict
+and line numbers, not a rewrite. In a QUICK pass — and in DEEP without a
+subagent — work through the diagnosis order in §2 and the keep-list in §5
+yourself, and say which one you did.
 
 - Level and scope in one line.
 - The best line that survived.

@@ -31,21 +31,12 @@ tools/.venv/Scripts/python.exe scripts/rhyme_lab.py --g2p gruut song.txt
 `phonemizer` uses it as a G2P backend. It is only needed for this alternative;
 `gruut` does not use it.
 
-Windows:
+Windows is the only supported platform; Linux and macOS are not supported.
 
 ```sh
 winget install --id=eSpeak-NG.eSpeak-NG -e
 python scripts/setup_tools.py --g2p phonemizer
 ```
-
-macOS:
-
-```sh
-brew install espeak-ng
-```
-
-Debian/Ubuntu: `sudo apt install espeak-ng`; Fedora: `sudo dnf install
-espeak-ng`; Arch: `sudo pacman -S espeak-ng`.
 
 The wizard prints the system command but does not run it: the MSI needs an
 interactive elevation prompt, and a silent install fails with exit 1602 when

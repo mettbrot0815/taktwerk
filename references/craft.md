@@ -55,10 +55,12 @@ titles. Three moves, a minute each. Do one, not all three, then write.
    it. Two voices and a disagreement is a song; one voice describing a feeling is
    a diary entry.
 
-After a move you have material, not a theme. Run the seven questions and ask only
-the ones the material did not answer; the mode line (QUICK or DEEP) comes first
-and is not one of them. If the user rejects every start, ask one
-question — `Was soll der Song nicht sein?` — and build the frame from the answer.
+After a move you have material, not a theme. Still run the wizard: the mode
+line (QUICK or DEEP) comes first, then put the move's start into Q2 as the
+suggestion and ask only the unanswered content questions, one per message.
+Settle the seven craft answers yourself. If the user rejects every start, ask
+one question — `Was soll der Song nicht sein?` — and build the frame from the
+answer.
 
 ## 2. The three gates
 
