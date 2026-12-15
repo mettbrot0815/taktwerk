@@ -30,9 +30,9 @@ tools/.venv/Scripts/python.exe -m pip install -r tools/audio/requirements.txt
 tools/.venv/Scripts/python.exe -m pip install -r tools/audio/requirements-transcribe.txt
 ```
 
-On macOS/Linux the interpreter is `tools/.venv/bin/python`. ffmpeg is recommended
-for MP3/M4A; WAV works without it. `faster-whisper` bundles its own FFmpeg via
-PyAV, so transcription does not need a system ffmpeg.
+Windows is the only supported platform; Linux and macOS are not supported.
+ffmpeg is recommended for MP3/M4A; WAV works without it. `faster-whisper`
+bundles its own FFmpeg via PyAV, so transcription does not need a system ffmpeg.
 
 ## Use
 

@@ -175,8 +175,10 @@ the work.
   carries the rap-quality references, the annotated-example validator, the
   script updates and the matching documentation; no unrelated feature work.
 - [x] Protect the default branch with active ruleset `Protect main`: PR required,
-  deletion and force-push blocked, and the three platform CI checks required.
-  The ruleset targets `~DEFAULT_BRANCH`; no approval requirement is imposed.
+  deletion and force-push blocked, and the CI checks required (three platforms
+  at the time of 5.11.9; the matrix is Windows-only since 2026-12-15, and
+  Linux and macOS are unsupported). The ruleset targets `~DEFAULT_BRANCH`; no
+  approval requirement is imposed.
 
 ## Separate follow-up — Suno performance (not part of this pass)
 

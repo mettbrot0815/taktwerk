@@ -14,8 +14,8 @@ python scripts/setup_tools.py --g2p gruut --audio
 python scripts/doctor.py
 ```
 
-Interpreter: `tools/.venv/Scripts/python.exe` on Windows,
-`tools/.venv/bin/python` on macOS/Linux.
+Supported platform: Windows only. Linux and macOS are not supported.
+Interpreter: `tools/.venv/Scripts/python.exe`.
 
 ## What gets installed
 
@@ -37,10 +37,8 @@ Interpreter: `tools/.venv/Scripts/python.exe` on Windows,
 |---|---|
 | Windows | `winget install --id=eSpeak-NG.eSpeak-NG -e` |
 | Windows, no admin | `python scripts/setup_tools.py --g2p phonemizer --espeak-portable` |
-| macOS | `brew install espeak-ng` |
-| Debian/Ubuntu | `sudo apt install espeak-ng` |
-| Fedora | `sudo dnf install espeak-ng` |
-| Arch | `sudo pacman -S espeak-ng` |
+
+Other platforms are not supported.
 
 The wizard prints these commands but does not run them. The Windows MSI needs an
 interactive elevation prompt; a silent install returns exit 1602 when Windows
@@ -56,10 +54,8 @@ FFmpeg through PyAV, so transcription does not need a system ffmpeg.
 | Platform | Command |
 |---|---|
 | Windows | `winget install --id=Gyan.FFmpeg -e` |
-| macOS | `brew install ffmpeg` |
-| Debian/Ubuntu | `sudo apt install ffmpeg` |
-| Fedora | `sudo dnf install ffmpeg` |
-| Arch | `sudo pacman -S ffmpeg` |
+
+Other platforms are not supported.
 
 ## Dependency note
 
