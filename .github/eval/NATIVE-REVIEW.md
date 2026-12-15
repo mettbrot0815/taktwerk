@@ -148,8 +148,12 @@ dimension; add the exact line.
 ## 8. Status
 
 - Packet prepared: 2026-12-11.
-- Reviewers recruited: none.
-- Verdicts recorded: none.
+- Reviewers recruited: 1 of minimum 3 — reviewer 1 (native German speaker;
+  Standarddeutsch, North/Middle German colouring) reviewed all eight items on
+  2026-12-15; independent except `Kaliber` (prior owner page-only edit).
+- Verdicts recorded: reviewer 1 only; findings in `RESULTS.md` under
+  `2026-12-15 - Native German review, reviewer 1 of minimum 3`. Minimum three
+  independent reviewers not reached.
 
 Until section 8 changes, every passage in `.github/eval/fixtures/rap-examples.md`
 and `.github/eval/fixtures/rap-technique-examples.md` stays an **editorial

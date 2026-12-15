@@ -72,6 +72,10 @@ performance checks and repeated evaluation runs.
 - [ ] Native German listener review and read-aloud/rap performance check for
   each candidate passage; revise any line that fails either test. Required before
   any passage is shipped as teaching material again, not before the next release.
+  Progress 2026-12-15: reviewer 1 (native German speaker; independent except
+  Kaliber) completed all eight items; findings in `.github/eval/RESULTS.md`.
+  Minimum three independent reviewers still open (1 of 3); no passage is
+  native-reviewed yet.
 - [x] Page-only native edit of the `Kaliber` verse and hook by the owner,
   2026-12-14. Not independent and not read aloud; the gate above remains open.
 - [x] Mark the four old drafts as provisional diagnostics and withdraw their
