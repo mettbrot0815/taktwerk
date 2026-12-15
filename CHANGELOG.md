@@ -30,6 +30,9 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   (now includes `score_rhyme_tool --self-test`, `make_session_page --self-test`
   and `--check`, and `take_check --self-test-align`), HANDOVER version/tag/
   CI state, BETA/BETA-README checks, and tool READMEs.
+- `take_check.py` report verdict line: text and JSON reports now carry a
+  `verdict` string that points at lines below full word match or states the
+  measurement-only limit (never a pronunciation or take-quality verdict).
 - Eval-tool docs and blind-key placement: `make_blind.py` now writes its key
   outside the packs folder by default (sibling `<out>-key/key.json`, or
   `--key-out`), refuses a key path inside the packs folder, and cleans up an
