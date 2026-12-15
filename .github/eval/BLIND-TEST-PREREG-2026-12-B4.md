@@ -15,6 +15,21 @@ small pre-registered follow-up (6 samples), not a powered benchmark and not a
 re-run of the five-case listener blind test. Its result is a signal for further
 work, not a quality claim about the skill.
 
+### Amendment 1 — 2026-12-15: client timeout (before any usable sample)
+
+Before any usable sample was captured, three W02-A1 attempts timed out
+client-side at 120s and 180s. Auditing the exported OpenCode session chats
+showed the first attempt actually completed after ~715s with a full
+3,112-character answer (~54k reasoning tokens); the two retry sessions had only
+skill/read tool calls when their clients stopped. The timed-out completed
+message is **discarded as a failed attempt and is not used as a sample**.
+
+Because no usable sample exists yet, the harness timeout is raised to **1200s**
+for all six slots. Prompt, model, arms, sample count, scoring definition and
+bands are unchanged. All six slots run fresh from empty temp directories with
+the original runner; failed/timeout attempts stay recorded as failed and are
+never silently replaced.
+
 ## 1. Design
 
 | Item | Value |

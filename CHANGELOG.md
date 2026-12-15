@@ -31,8 +31,10 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   and `--check`, and `take_check --self-test-align`), HANDOVER version/tag/
   CI state, BETA/BETA-README checks, and tool READMEs.
 - B4 rhyme-claim experiment pre-registered for W02 (3 samples per arm,
-  `opencode-go/deepseek-v4.1-flash`, same IPA rhyme-minimum rubric and bands);
-  generation not started.
+  `opencode-go/deepseek-v4.1-flash`, same IPA rhyme-minimum rubric and bands).
+  Amendment 1 before any usable sample: client timeouts were too short (model
+  needed ~12 min reasoning); timed-out completed message discarded, timeout
+  raised to 1200s for a fresh six-slot run.
 - Native review page: `docs/native-review.html` (generated from current
   fixtures by `.github/eval/human/make_native_review.py`, hosted alongside the
   session page) gives reviewers a phone-friendly German form with eight items,
