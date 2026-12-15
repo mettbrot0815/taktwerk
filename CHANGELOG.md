@@ -147,6 +147,15 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
+- Second-reader protocol aligned with the DEEP promise: the reader is the
+  expected second look for DEEP new songs (not only reviews), run with the
+  `subagent-review.md` prompt in full on the checker-clean text — the
+  reference previously called it optional even in DEEP, and its return
+  template had no hook/shape field, so a friend-test DEEP text got a
+  self-narrowed language-and-wit reader on an intermediate draft that
+  could not flag a premise-repeating hook or filler stanzas. The prompt
+  now judges hook-as-claim, per-stanza change and unpaid props explicitly,
+  and post-reader edits require a recheck or disclosure.
 - DEEP evidence gate: a song package must now always state which
   references were read, whether the checker ran (result or skip reason),
   and the second-reader verdict or why none ran — previously both were
