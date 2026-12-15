@@ -27,14 +27,14 @@ STYLE: German vocals, dark 1990s underground Deutschrap at 90 BPM, hard boom-bap
 EXCLUDE: glossy pop, melodic autotune, festival EDM
 
 [Verse 1]
-Du kommst mit deinem Lebenslauf und nennst ihn einen Beleg
+Du kommst mit deinem Lebenslauf, als wär er ein Beleg
 Doch jeder Satz darin ist alt, ich kenn den Wortlaut längst
 Du redest von den alten Siegen, als wär'n sie gestern passiert
 Doch wenn der Beat kurz aussetzt, weißt du nicht, wer du bist
 Du nennst es Haltung, wenn du starrst, bis einer wegsieht
 Ich nenn es Angst, die sich verkleidet und im Türrahmen steht
 Du willst den Platz im Rampenlicht, doch wartest auf mein Stichwort
-Du hast den Auftritt auswendig gelernt — nur nicht, wer du bist
+Du kannst den Auftritt auswendig — nur dich selbst nicht
 
 [End]
 ```
@@ -130,7 +130,7 @@ Der Fahrer bremst so sanft, dass der Junge weiterschläft
 Am Kioskfenster klebt ein Zettel: „Suche Nachmieter, ab sofort“
 Daneben hängt ein Kinderbild, die Sonne viel zu groß
 Der Bus fährt um die Ecke, im Kiosk gehn die Lichter aus
-Die Stadt macht Überstunden, keiner schreibt sie auf
+Über dem Kiosk brennt noch Licht, die Straße bleibt still
 
 [End]
 ```
@@ -141,8 +141,9 @@ sleeping passenger. The camera moves between the kiosk and the bus, then ends
 on the bus leaving and the kiosk closing; that montage needs to feel intentional
 in performance, not like unrelated snapshots. The first six line endings do
 not form a coherent rhyme scheme. „aus / auf“ shares the diphthong /aʊ/ but has different final consonants;
-call it assonance, not an end rhyme. The final couplet risks sounding like a neat slogan, so it
-needs an unprompted listener read.
+call it assonance, not an end rhyme. The final couplet now closes on a
+concrete window image instead of the earlier summary line; it still needs an
+unprompted listener read.
 
 ## Adversarial pair — when the rhyme chooses the sentence
 

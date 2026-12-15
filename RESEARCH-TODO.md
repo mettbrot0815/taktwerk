@@ -501,6 +501,9 @@ what the tool reports, and it says so.
       eine Uhr` and `ich bind nicht mal die Schuh`, `Zeugenzeile` `Ich geh raus
       und dreh mich nicht` (missing `um`), and the `Laufzettel` opening/line-8
       notes; recheck changed lines with the same reviewer(s).
+      Progress 2026-12-15: those flagged lines were revised in the fixtures
+      (`Laufzettel` 1/8, `Spätschicht` 8, `Kaliber` 21/30, `Zeugenzeile` 21)
+      and recorded in `RESULTS.md`; native recheck pending.
 - [ ] **B3 Evaluation ledger.** Twelve of the fourteen registered cases are
       unrun. For each writing case: three generations; for each review case:
       three independent passes. Record model/agent, prompt, output, notes and
