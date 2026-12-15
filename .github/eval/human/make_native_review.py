@@ -131,8 +131,8 @@ def build_items() -> list[dict]:
             "text": tech_12,
             "questions": [
                 "Ist „Spalte / halte“ ein verteidigbarer zweisilbiger Binnenreim auf /altə/?",
-                "Stimmt es, „Offene Posten / doppelte Kosten“ als Parallelismus und nicht "
-                "als Reim zu zählen?",
+                "Sind „Offene Posten / doppelte Kosten“ ein sauberer zweisilbiger "
+                "Binnenreim auf [ɔstn̩] (beide kurzes offenes /ɔ/)?",
                 "Ist „kalkuliert / notiert / halbiert“ eine einsilbige Endreimkette auf "
                 "/iːɐ̯t/ (kein Multi)? Und §2: „kalkuliert / notiert“ einsilbiger Reim, "
                 "kein dreisilbiger Multi?",
