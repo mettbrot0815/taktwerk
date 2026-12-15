@@ -49,7 +49,11 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
   `.github/eval/BLIND-TEST-PREREG-2026-12-R2.md`.
 - **B1 native reviewer** (packet `.github/eval/NATIVE-REVIEW.md`): name one
   native German rapper/listener with date and findings. Gates B2 fixture
-  repairs and every native-evidence claim.
+  repairs and every native-evidence claim. Reviewer 1 (owner, native German
+  speaker) completed all eight items read aloud/rapped on 2026-12-15
+  (`RESULTS.md`); independent except `Kaliber` (prior page-only edit). Minimum
+  three independent reviewers still open (1 of 3); two more native readers
+  needed.
 - **B6 human validation sessions** (kit `.github/eval/human/`): ranking
   (4-6 people), rhyme labels (2 + adjudicator), blind A/B (3). Needs tester
   codes, consent and payment agreed first. The compressed 4-person pool
@@ -294,8 +298,11 @@ The German-rap implementation baseline shipped in 5.11.7; the current
 metadata version is 5.23.2 (last tagged release: `v5.23.2`). What remains open
 is evidence, not an unmerged feature branch:
 
-- **Native review.** No independent native German rapper has yet reviewed the
-  four replacement 8-bar candidates or the technique examples aloud; they are
+- **Native review.** Reviewer 1 (owner, native German speaker, Standarddeutsch)
+  reviewed all eight items aloud/rapped on 2026-12-15; independent except
+  `Kaliber` (prior page-only edit), findings in `.github/eval/RESULTS.md`.
+  Minimum three independent native German reviewers is still open (1 of 3), so
+  the four replacement 8-bar candidates and technique examples remain
   editorial candidates, not gold standards (`QUALITY-TODO.md`, P0, and
   `RESEARCH-TODO.md` B1).
 - **Independent evaluation.** A matched W01/W02 pilot ran on 2026-12-11: two
