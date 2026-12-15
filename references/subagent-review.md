@@ -92,6 +92,10 @@ multis, note which additional stressed sound groups correspond. For flow, check
 phrase boundaries, syntax, breath and the intended pocket, but do not claim to
 hear beat placement or delivery from text alone.
 
+Write the verdict in the language of the lyrics (German text → German
+verdict; the field labels below may stay English). A verdict in another
+language loses the idiom judgement it exists for.
+
 Return exactly:
 
 VERDICT: SHIP / REVISE / REJECT (one line)
