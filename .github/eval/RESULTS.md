@@ -64,7 +64,7 @@ edit makes this row non-independent.
 | Rückgabe | R1 | same | 2026-12-15 | pass (line 7 "hinab" slightly literary, fits tone) | pass (caesuras give natural breaths) | yes (`April/Müll`, `warm/Flur` non-rhyme; `Brief/schrieb` imperfect) | pass | rapped 90 BPM | `Ich trag den Schlüssel in der Faust, das Metall wird warm` | `Der Aufzug fährt nach oben; ich geh die Treppe hinab` (slightly constructed) | Sequence clear without notes; last line carries the decision |
 | Nicht rangehen | R1 | same | 2026-12-15 | pass (line 3 slightly polished word order) | pass (clean `t-r` transitions in hook) | yes (`Display/flau`, `Bank/Rand` non-rhyme) | pass | rapped 140 BPM half-time | `Ich lass es klingeln, bis die Küche wieder still ist` | `Morgen erklär ich dir, warum ich heute nicht rangeh` (over-explains) | Repetition works as mantra, static on page without beat; bank letter is a second pressure point |
 | Spätschicht | R1 | same | 2026-12-15 | pass (line 5 notice style is the note text) | pass (line 4 chain speakable) | yes (`aus/auf` assonance; first six line endings no scheme) | pass | rapped 90 BPM | `Der Fahrer bremst so sanft, dass der Junge weiterschläft` | `Die Stadt macht Überstunden, keiner schreibt sie auf` (slogan risk confirmed) | Kiosk → bus → kiosk reads as one scene, montage quick |
-| Technique §1, §2 | R1 | same | 2026-12-15 | pass (line 1 slight bookkeeping opener) | pass (stress sketches match: SPAL/HAL, kal-ku-LIERT/no-TIERT) | yes (`Spalte/halte` 2-syl internal; `Posten/Kosten` not rhyme; `-liert/-tiert` 1-syl) | pass | rapped 90 BPM / natural speech | `Du tippst alles neu ein und schaust nicht mehr hoch` | `Keine Drohung, kein Theater, nur die Stunden darin` (abstract) | All four annotation claims confirmed; `SAU-ber` light-to-medium stress in flow |
+| Technique §1, §2 | R1 | same | 2026-12-15 | pass (line 1 slight bookkeeping opener) | pass (stress sketches match: SPAL/HAL, kal-ku-LIERT/no-TIERT) | yes (`Spalte/halte` 2-syl internal; `Posten/Kosten` not rhyme — **retracted 2026-12-15, see correction below**; `-liert/-tiert` 1-syl) | pass | rapped 90 BPM / natural speech | `Du tippst alles neu ein und schaust nicht mehr hoch` | `Keine Drohung, kein Theater, nur die Stunden darin` (abstract) | All four annotation claims confirmed; `SAU-ber` light-to-medium stress in flow |
 | Technique §6 | R1 | same | 2026-12-15 | pass (`für mich ist's halber Lohn` plausible, slightly elliptical) | pass (first four bars fit one bar; line 2 needs tight timing) | yes (`Kunden/Stunden` internal; `Bericht/Gesicht` end; `rausgerechnet/angerechnet` not rhyme; `Lohn/falsch` not rhyme) | pass | rapped 90 BPM | `Dann änderst du die Zahl ganz still und sagst: „Der Druck war falsch“` | `Die Zahlen sind nicht kompliziert, nur deine Rechnung ist es` (abstract) | Stress sketch matches; `Der Druck war falsch` slightly smooth but psychologically coherent excuse |
 | Kaliber | R1 | same; **not independent** (prior owner page-only edit) | 2026-12-15 | concern: `Das Revier hat Linoleum, ein Empfang, eine Uhr`; `ich bind nicht mal die Schuh` clipped | pass | n/a | pass | verses rapped 90 BPM, hook spoken | `Ich schreib den Namen meines Vaters, und ich schreib ihn falsch` | `Das Revier hat Linoleum, ein Empfang, eine Uhr` | Ending prepared, not surprise prop; spoken hook lands, changed last line pays off; cut-first: first-bus/heating line, `Sie legt die Waffe in die Kiste` |
 | Zeugenzeile | R1 | same | 2026-12-15 | concern: `Ich geh raus und dreh mich nicht` (missing `um`, rhyme-stunted) | pass (`Sicherungen`/`Zeugenzeile` need clean consonants) | n/a; end-rhyme design mostly unrhymed | pass | rapped 90 BPM | `Ich lass die Weste hängen, sie riecht nach der Schicht` | `Ich geh raus und dreh mich nicht` (rhyme stopgap) | Unrhymed stretch reads documentary; cut-first: shrug/takes pen line, signature detail; only clear end rhyme `nicht`/`nicht` |
@@ -97,6 +97,15 @@ edit makes this row non-independent.
 - **Zeugenzeile:** `Ich geh raus und dreh mich nicht` reads like a rhyme stopgap
   for `nicht`; `um` is missing. Unrhymed stretch otherwise works as documentary
   tone.
+
+### Correction after the B4 fact-check (2026-12-15, retraction)
+
+Standard German (`[ˈpɔstn̩]`, `[ˈkɔstn̩]`; Wiktionary and `rhyme_lab --g2p
+gruut`) has short open `/ɔ/` in both `Posten` and `Kosten`, so they are a clean
+two-syllable internal rhyme on `[ɔstn̩]`. The fixture's earlier note claiming
+`Kosten` had long `/oː/` was wrong. Reviewer 1's confirmation of that false
+non-rhyme claim in the Technique §1/§2 row is retracted pending recheck; the
+fixture, W14 task and reviewer question are corrected in the same commit.
 
 ### Follow-up edits after reviewer 1 (2026-12-15, pending native recheck)
 
