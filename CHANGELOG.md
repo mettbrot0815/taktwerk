@@ -147,6 +147,13 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
+- DEEP evidence gate: a song package must now always state which
+  references were read, whether the checker ran (result or skip reason),
+  and the second-reader verdict or why none ran — previously both were
+  required only "if one was run", so an agent could skip `rap.md`, the
+  checker and the second reader with no trace in the delivery. After a
+  friend-test text came back bad enough to ask whether the host used the
+  skill at all, omission now has to be written down to happen.
 - Python-version precondition made explicit: every core script exits 2
   with a clear "Python 3.12+ required" message on older interpreters
   instead of dying mid-run, `doctor.py` stays the gate (exit 1; postponed

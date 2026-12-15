@@ -220,9 +220,13 @@ For a song being prepared for Suno:
 - Then one line of shape and size, always: `3 verses x 12 + 3 hooks x 4 = 48
   lines, ~2,800 characters` (vocal lines incl. `[End]` × 55, +150 for tags;
   mark as estimate when no checker ran; never invent a count).
-- Validator result if a check was run: errors fixed, and each accepted warning
-  with its reason.
-- Second-reader verdict if one was run, and one line on what you rejected.
+- DEEP evidence — always, one line each; `skipped: <reason>` is an acceptable
+  line, silence is not: references actually read (`rap.md` for rap, or "not
+  readable here"), checker run and result (errors fixed; each accepted
+  warning with its reason) or skipped because …, second-reader verdict and
+  what you rejected or why none ran. A DEEP delivery without these lines is
+  incomplete — finish the steps, or write the skip reasons, before sending.
+  (QUICK deliveries skip this by design: the user chose speed.)
 - `jobs.json` only if someone else renders it.
 
 ### Reviewing someone's text
