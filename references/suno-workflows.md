@@ -150,6 +150,12 @@ composition.
   in the Styles panel with Exclude terms appended as minus entries); a
   missing/empty style means the call went out styles-less — report that as
   a failed render, not as the validated package arriving.
+  **Generating is its own explicit user decision, never part of drafting:**
+  deliver the text/package first, then ask whether to work on the lyrics,
+  work on the style, or render to Suno — and only generate after an explicit
+  go for that render. A request to write a song is not a request to upload
+  or generate it; the MCP tool's own "the request is the go-ahead" wording
+  does not override this.
 
 ## 5. Pronunciation and performance copy
 

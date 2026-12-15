@@ -147,6 +147,10 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
+- Ask before rendering: after delivering a draft or package the agent
+  offers the next step (work on lyrics / work on style / render to Suno)
+  and never generates or uploads unasked — a request to write is not a
+  request to render, whatever the MCP tool's own go-ahead wording says.
 - Suno MCP rendering mapping (`references/suno-workflows.md` §4, SKILL.md
   DEEP): `audio-create` Custom mode field-for-field (lyrics/style/title/
   negative_style/model/controls with the 0–100 → 0–1 slider conversion and
