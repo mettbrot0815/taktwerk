@@ -114,7 +114,9 @@ These are the points the maintainers are least sure about. Answer them directly.
 
 **Technique annotations**
 - Is `Spalte / halte` a defensible two-syllable internal rhyme on `/altə/`?
-- Is the refusal to call `Posten / Kosten` a rhyme correct?
+- Are `Offene Posten / doppelte Kosten` a clean two-syllable internal rhyme on
+  `[ɔstn̩]` (both short open /ɔ/), not a non-rhyme? (Corrected 2026-12-15 from
+  the earlier false non-rhyme claim.)
 - Is `kalkuliert / notiert` correctly called a one-syllable rhyme?
 - Is the refusal to count `rausgerechnet / angerechnet` as a rhyme correct,
   given that the stress falls on different prefixes?
