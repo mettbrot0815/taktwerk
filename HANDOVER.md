@@ -33,8 +33,8 @@ do not own it.
 
 ## Next session — open items
 
-Written 2026-12-15 at `main` after PR #123 (v5.23.2 tagged 2026-12-15;
-`main` has moved past it and is the canonical distribution — see the release
+Written 2026-12-15 at `main` after PR #126 (v5.23.2 tagged 2026-12-15;
+`main` has moved past it and is the canonical distribution - see the release
 item below).
 Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
@@ -52,8 +52,10 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
   repairs and every native-evidence claim. Reviewer 1 (owner, native German
   speaker) completed all eight items read aloud/rapped on 2026-12-15
   (`RESULTS.md`); independent except `Kaliber` (prior page-only edit). Minimum
-  three independent reviewers still open (1 of 3); two more native readers
-  needed.
+  three independent reviewers per item still open: the other seven items need
+  two more, `Kaliber` needs three independent non-owner reviewers. Recruiting
+  three independent native speakers covers all eight. Online handout:
+  `docs/native-review.html` (`https://mettbrot0815.github.io/taktwerk/native-review.html`).
 - **B6 human validation sessions** (kit `.github/eval/human/`): ranking
   (4-6 people), rhyme labels (2 + adjudicator), blind A/B (3). Needs tester
   codes, consent and payment agreed first. The compressed 4-person pool
@@ -78,8 +80,8 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 - **B8 persona headers**: render the same `Zwei Mieter - Noir` lyric with
   plain `[Verse]` headers before writing any guidance (needs a Suno render
   decision; take 2's duet cause is unverified).
-- **Release**: `v5.23.2` was tagged and published 2026-12-14 (option 2,
-  beta label intact). Owner decision 2026-12-15: the zip is deprioritised —
+- **Release**: `v5.23.2` was tagged and published 2026-12-15 (option 2,
+  beta label intact). Owner decision 2026-12-15: the zip is deprioritised -
   updates ship via `main` (`npx skills add` / git clone), which is how the
   friend installs. `SKILL.md` metadata still reads 5.23.2 on `main` despite
   the post-tag commits; bump deliberately at the next tagged release.
@@ -105,7 +107,13 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
   `.github/eval/human/make_session_page.py` (sanitized rhyme pairs + frozen
   ranking pack embedded; strict sessions 1-2 need zero file loads; CI runs
   `--check` + `--self-test`). Round-2 packs stay file-loaded while
-  uncollected — embedding them would leak the relative flips.
+  uncollected - embedding them would leak the relative flips.
+- Native review page: hosted at
+  `https://mettbrot0815.github.io/taktwerk/native-review.html`; generated from
+  the current fixtures by `.github/eval/human/make_native_review.py` with local
+  form, progress saving and JSON/text export (no upload). CI runs `--check` +
+  `--self-test`. Reviewer 1 recorded; three independent native speakers still
+  needed to cover all eight items (Kaliber needs three non-owner reviewers).
 - Audit cycles 2-18 are done (Batches D-U, PRs #70-#91, each merged on green
   CI). Findings shrank to hostile-object edges in
   `.github/eval/human/rhyme-gold/score_rhyme_tool.py` and interpreter-
@@ -301,10 +309,12 @@ is evidence, not an unmerged feature branch:
 - **Native review.** Reviewer 1 (owner, native German speaker, Standarddeutsch)
   reviewed all eight items aloud/rapped on 2026-12-15; independent except
   `Kaliber` (prior page-only edit), findings in `.github/eval/RESULTS.md`.
-  Minimum three independent native German reviewers is still open (1 of 3), so
-  the four replacement 8-bar candidates and technique examples remain
-  editorial candidates, not gold standards (`QUALITY-TODO.md`, P0, and
-  `RESEARCH-TODO.md` B1).
+  Minimum three independent native German reviewers per item is still open
+  (the other seven items need two more; `Kaliber` needs three independent
+  non-owner reviewers), so the four replacement 8-bar candidates and technique
+  examples remain editorial candidates, not gold standards (`QUALITY-TODO.md`,
+  P0, and `RESEARCH-TODO.md` B1). The hosted handout is
+  `docs/native-review.html`.
 - **Independent evaluation.** A matched W01/W02 pilot ran on 2026-12-11: two
   arms (Taktwerk vs a neutral rapper persona), three generations each, one pinned
   model, two blind reads per sample. The samples, prompts, key and both judge

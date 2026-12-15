@@ -76,6 +76,10 @@ jobs:
           python .github/eval/pilot/r2/merge.py --self-test
       - name: Session page copies match
         run: python .github/eval/human/make_session_page.py --check
+      - name: Native review page self-test
+        run: python .github/eval/human/make_native_review.py --self-test
+      - name: Native review page copy matches
+        run: python .github/eval/human/make_native_review.py --check
       - name: Take-check alignment self-test (model-free)
         run: python tools/audio/take_check.py --self-test-align
 
