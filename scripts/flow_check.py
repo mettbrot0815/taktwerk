@@ -169,6 +169,8 @@ def report(
         )
         return 1 if no_lyrics else 0
     if no_lyrics:
+        for warning in warnings:
+            print(f"  warn  {warning}")
         print(f"{label}: ERROR no lyrics (nothing to estimate)", file=sys.stderr)
         return 1
     print(
@@ -271,6 +273,12 @@ def self_test() -> int:
             code = main(["--json", "--bpm", "88", str(empty)])
         assert code == 1
         assert json.loads(out.getvalue())["error"] == "no lyrics"
+        # --bars warnings survive the no-lyrics path in text mode too.
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main(["--bpm", "88", "--bars", "16", str(empty)])
+        assert code == 1
+        assert "no verse section found" in out.getvalue()
     print("self-test ok")
     return 0
 
