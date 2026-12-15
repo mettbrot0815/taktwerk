@@ -59,6 +59,26 @@ def resolve_key_path(out: Path, key_out: Path | None) -> Path:
     return resolved_key
 
 
+def ensure_output_dir(out: Path, explicit: bool) -> None:
+    """Refuse an explicit output folder holding anything but old blind packs."""
+    if not explicit:
+        return
+    if out.exists() and not out.is_dir():
+        raise ValueError(f"output path is not a directory: {out}")
+    if not out.is_dir():
+        return
+    unexpected = sorted(
+        path.name
+        for path in out.iterdir()
+        if not (path.is_file() and (path.name.startswith("blind-") or path.name == "key.json"))
+    )
+    if unexpected:
+        raise ValueError(
+            "output folder is not empty (only previous blind packs are replaced): "
+            + ", ".join(unexpected[:5])
+        )
+
+
 def self_test() -> int:
     text, dropped = strip_narration(
         "I'll load the Taktwerk skill first.\n"
@@ -82,6 +102,19 @@ def self_test() -> int:
             assert "inside" in str(exc)
         else:
             raise AssertionError("key inside the packs folder was accepted")
+        ensure_output_dir(out, explicit=False)
+        out.mkdir()
+        (out / "blind-W01-forward.md").write_text("old pack", encoding="utf-8")
+        (out / "notes.txt").write_text("user file", encoding="utf-8")
+        ensure_output_dir(out, explicit=False)
+        try:
+            ensure_output_dir(out, explicit=True)
+        except ValueError as exc:
+            assert "not empty" in str(exc) and "notes.txt" in str(exc)
+        else:
+            raise AssertionError("explicit non-empty output folder was accepted")
+        (out / "notes.txt").unlink()
+        ensure_output_dir(out, explicit=True)
     print("self-test ok")
     return 0
 
@@ -112,6 +145,7 @@ def main() -> None:
     out = Path(args.out or args.samples)
     try:
         key_path = resolve_key_path(out, args.key_out)
+        ensure_output_dir(out, args.out is not None)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         raise SystemExit(2) from None
