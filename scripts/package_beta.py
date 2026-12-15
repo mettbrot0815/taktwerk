@@ -37,6 +37,7 @@ INSTALL = """TAKTWERK - BETA INSTALL
 5. To update: replace the whole folder with a newer package. Check first with
    python scripts/check_update.py.
 
+Supported platform: Windows only; Linux and macOS are not supported.
 Python 3.12+ is needed for the checkers. The core needs no packages.
 Optional G2P/audio: python scripts/setup_tools.py --all (into tools/.venv).
 Update check (read-only, one GET): python scripts/check_update.py
@@ -153,6 +154,7 @@ def self_test() -> int:
         assert not errors, errors
         install = (package / "INSTALL.txt").read_text(encoding="utf-8")
         assert "Python 3.12" in install
+        assert "Windows only" in install
         assert "ranking" not in install.lower()
         assert (package / "README.md").read_text(encoding="utf-8").startswith("# Taktwerk")
     print("self-test ok")
