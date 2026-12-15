@@ -147,6 +147,13 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
+- Python-version precondition made explicit: every core script exits 2
+  with a clear "Python 3.12+ required" message on older interpreters
+  instead of dying mid-run, `doctor.py` stays the gate (exit 1; postponed
+  annotations let it report cleanly, and its gate is self-tested), and
+  SKILL.md/BETA.md state the check-before-any-script rule including the
+  Windows `py -3.12` path — after a friend's host resolved an older
+  `python` than the 3.13 its tests ran under.
 - First friend-test fixes (private reports mailbox): wizard questions are
   sequential by rule now — the mode line alone in its own message, one
   content question per message, a `craft.md` §1 move proposes material
