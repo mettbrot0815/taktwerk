@@ -38,8 +38,10 @@ downgrade DEEP to QUICK.
 
 ## Before you write
 
-**The 5-question wizard.** Q1 is the mode line. Then at most four content
-questions — only unanswered ones, one line each, default by silence:
+**The 5-question wizard.** Q1 is the mode line — its own message, alone,
+before any content question; bundle nothing with it. Then at most four
+content questions — only unanswered ones, **one per message, waiting for
+each answer**, never Q2–Q5 listed together:
 
 2. **Thema + Wer singt zu wem?** No idea? `craft.md` §1 move.
 3. **Wie hart trifft's? + Subgenre?** Meter 1 leise · 2 ruhig · 3 mittel ·
@@ -51,14 +53,18 @@ questions — only unanswered ones, one line each, default by silence:
 4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?**
 5. **Alles andere (optional)?** Or "egal".
 
-Ask as typed lines, never closed choices without a free-text path. Then
-work autonomously, deliver. Never interrogate.
+Ask as typed lines, never closed choices without a free-text path.
+Silence or "egal" on the mode line means DEEP; on a content question,
+"egal" settles that question with a sensible default (state it once at
+delivery). Then work autonomously, deliver. Never interrogate.
 
 **No material at all?** If the request is "I have no idea" or asks you to invent
 the subject, run one of the three moves in `references/craft.md` §1 first — five
 objects, thirty seconds before, one quoted sentence. Then ask only what is still
-missing. Do not use the moves to avoid the wizard when the user wants to define
-the song.
+missing. A move proposes material; it does not answer the wizard — still ask Q2
+with the move's start as the suggestion inside it. No theme, narrator, genre,
+hook or ad-lib choice is settled silently just because the user had no idea. Do
+not use the moves to avoid the wizard when the user wants to define the song.
 
 **Rap.** A Deutschrap, boom-bap or trap request has one required first step:
 read `references/rap.md` before drafting. It is not optional background. If the
@@ -124,8 +130,10 @@ are craft rules (practice), not measurements.
 
 ### QUICK — on request: one fast draft
 
-1. **Read the brief.** Use details already supplied; ask only if one missing
-   detail would materially change the verse.
+1. **Read the brief.** Use details already supplied. Ask at most one
+   question — and only for the missing subject. Tempo, meter/genre detail,
+   hook form, ad-libs and frame all default silently; never replay the
+   DEEP wizard (Q2–Q5) in QUICK.
 2. **Choose the frame silently.** For a 16er, establish one clear situation,
    speaker and turn. Do not expose planning notes unless asked.
 3. **Draft the complete requested text.** Do not stop at an outline or an
@@ -330,6 +338,7 @@ Python, say validation was skipped - never pretend it ran. Each script's
   has no stress marks) anchors at marked IPA stress. Not a verdict.
 - `scripts/flow_check.py` - syllables/second against a rap-pocket profile or
   `--target-sps`; profiles are editorial starting points, not standards.
+  Exits 1 when the input has no lyric lines.
 - `scripts/pronunciation_sheet.py` - clusters, umlauts, English-looking
   words, abbreviations and numbers a take may blur. Exits 1 on unreadable input.
 - `python scripts/setup_tools.py --all|--g2p <backend>|--audio|--transcribe`

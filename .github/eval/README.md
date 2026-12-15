@@ -18,10 +18,12 @@ catch the expensive failure — a good method that never loads — and the quiet
 
 ## Should load
 
-The mode follows `SKILL.md`: **QUICK** is the default for ordinary writing and
-runs no checker and no second reader; **DEEP** is an explicit review, audit or
-mechanical request. A QUICK case is judged on the text it returns — a validator
-run there is extra, not a pass condition.
+The mode follows `SKILL.md`: **DEEP** is the default for new songs (silence
+means DEEP) and for every review, audit or mechanical request; **QUICK** runs
+only on explicit request and skips the checker and second reader. Rows marked
+QUICK below judge the text shape a QUICK run returns — under the DEEP default
+the agent may ask the mode line and the wizard first; judge the delivered text
+the same way. A validator run in a QUICK case is extra, not a pass condition.
 
 | # | Prompt | Mode | Expected on load |
 |---|---|---|---|
