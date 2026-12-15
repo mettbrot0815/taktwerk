@@ -54,13 +54,17 @@ FROZEN_PACK_ID = "examples-2026-12-13"
 
 def sanitize_pairs_csv(text: str) -> str:
     """Reduce a pairs CSV to the safe columns, preserving order and values."""
-    reader = csv.DictReader(io.StringIO(text))
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
     if reader.fieldnames is None or not set(SAFE_COLUMNS) <= set(reader.fieldnames):
         raise ValueError(f"pairs source needs columns {SAFE_COLUMNS}, got {reader.fieldnames}")
+    if len(reader.fieldnames) != len(set(reader.fieldnames)):
+        raise ValueError(f"pairs source has duplicate columns: {reader.fieldnames}")
     out = io.StringIO(newline="")
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(SAFE_COLUMNS)
     for row in reader:
+        if None in row:
+            raise ValueError(f"pairs row has more fields than the header: {row[None]}")
         writer.writerow([row.get(column) or "" for column in SAFE_COLUMNS])
     return out.getvalue()
 
@@ -71,13 +75,15 @@ def embedded_json(value: object) -> str:
 
 
 def render(template: str, pairs_text: str, pack: dict) -> str:
-    if "__EMBEDDED_" in pairs_text:
-        raise ValueError("pairs text contains the placeholder prefix; refusing to embed")
     result = template
     for placeholder, content in (
         (PAIRS_PLACEHOLDER, embedded_json(pairs_text)),
         (PACK_PLACEHOLDER, embedded_json(pack)),
     ):
+        # embeddedJson() in the page refuses any block containing the
+        # placeholder prefix, so refuse to generate such a page at all.
+        if "__EMBEDDED_" in content:
+            raise ValueError("embedded content contains the placeholder prefix; refusing to embed")
         if result.count(placeholder) != 1:
             raise ValueError(f"template must contain exactly one {placeholder}")
         result = result.replace(placeholder, content)
@@ -98,7 +104,7 @@ def frozen_ranking_pack() -> dict:
 
 def generate() -> str:
     template = TEMPLATE.read_text(encoding="utf-8")
-    pairs_text = sanitize_pairs_csv(PAIRS_SOURCE.read_text(encoding="utf-8"))
+    pairs_text = sanitize_pairs_csv(PAIRS_SOURCE.read_text(encoding="utf-8-sig"))
     return render(template, pairs_text, frozen_ranking_pack())
 
 
@@ -120,6 +126,20 @@ def self_test() -> int:
     assert "SENTINEL_STRATUM" not in sanitized
     assert "SECRET_SOURCE" not in sanitized
     assert '"x, y"' in sanitized
+    # BOM-prefixed sources (Excel on Windows) parse with a clean header.
+    bom = sanitize_pairs_csv("\ufeff" + synthetic)
+    assert bom.splitlines()[0] == "id,pair_a,pair_b,context"
+    # Duplicate columns and ragged-long rows are loud errors, not silent edits.
+    for malformed in (
+        "id,id,pair_a,pair_b,context\np1,p1,a,b,c\n",
+        "id,pair_a,pair_b,context\np1,a,b,c,extra\n",
+    ):
+        try:
+            sanitize_pairs_csv(malformed)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"malformed pairs CSV accepted:\n{malformed}")
 
     # Rendering: placeholders replaced once, script-breaking '<' escaped,
     # and both embedded blocks parse back to the exact inputs.
@@ -135,6 +155,14 @@ def self_test() -> int:
     assert "\\u003c/script>" in rendered
     assert extract_embedded(rendered, "embedded-pairs") == hostile_pairs
     assert extract_embedded(rendered, "embedded-ranking-pack") == pack
+    # A pack carrying the placeholder prefix would silently unseed in the
+    # page; render() must refuse it instead.
+    try:
+        render(template, hostile_pairs, {"note": PAIRS_PLACEHOLDER})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("pack with placeholder prefix was embedded")
 
     # Real data: frozen pack builds and validates; page has no placeholders
     # left and the embedded pairs carry only the safe columns.
@@ -174,7 +202,10 @@ def main(argv: list[str]) -> int:
             )
         )
         print("\n".join(diff[:40]), file=sys.stderr)
-        print("docs/session.html is stale; run scripts/make_session_page.py", file=sys.stderr)
+        print(
+            "docs/session.html is stale; run .github/eval/human/make_session_page.py",
+            file=sys.stderr,
+        )
         return 1
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(generated, encoding="utf-8", newline="\n")

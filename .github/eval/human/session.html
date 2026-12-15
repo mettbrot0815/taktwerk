@@ -433,6 +433,7 @@ function validateTester(code) {
 
 /* ============ Zustand ============ */
 const STORE_KEY = "taktwerk-session-v1";
+const EMBED_KEY = "taktwerk-session-embed-fp-v1";
 let S = {
   setup: { pairsText: "", packText: "" },
   labelsFiles: { A: "", B: "" },
@@ -1831,9 +1832,21 @@ function embeddedJson(id) {
 }
 function seedEmbedded() {
   const pairs = embeddedJson("embedded-pairs");
-  if (!S.setup.pairsText && typeof pairs === "string" && pairs.trim()) S.setup.pairsText = pairs;
   const pack = embeddedJson("embedded-ranking-pack");
-  if (!S.setup.packText && pack && typeof pack === "object") S.setup.packText = JSON.stringify(pack);
+  const hasPairs = typeof pairs === "string" && !!pairs.trim();
+  const hasPack = !!(pack && typeof pack === "object");
+  if (!hasPairs && !hasPack) return;
+  let fp = "";
+  try { fp = fnv1a64((hasPairs ? pairs : "") + "\n---\n" + (hasPack ? JSON.stringify(pack) : "")); } catch (e) { fp = ""; }
+  let storedFp = "";
+  try { storedFp = localStorage.getItem(EMBED_KEY) || ""; } catch (e) { /* ohne Storage nur leere Felder seeden */ }
+  // Regenerated embedded data (new fingerprint) replaces stored datasets so
+  // returning browsers pick up updated pairs/packs; manually loaded
+  // datasets survive while the fingerprint is unchanged.
+  const refreshed = !!fp && storedFp !== fp;
+  if (hasPairs && (!S.setup.pairsText || refreshed)) S.setup.pairsText = pairs;
+  if (hasPack && (!S.setup.packText || refreshed)) S.setup.packText = JSON.stringify(pack);
+  if (refreshed) { try { localStorage.setItem(EMBED_KEY, fp); } catch (e) { /* ignore */ } }
 }
 function init() {
   load();
@@ -1917,10 +1930,15 @@ function init() {
   document.getElementById("reset-all").addEventListener("click", () => {
     if (!confirm("Alle Antworten in diesem Browser löschen? Bereits heruntergeladene Dateien bleiben auf deinem Gerät.")) return;
     localStorage.removeItem(STORE_KEY);
-    S = { setup: { pairsText: "", packText: "" }, labelsFiles: { A: "", B: "" }, person: "P1", persons: {} };
-    for (const p of PERSONS) S.persons[p] = blankPerson();
+    localStorage.removeItem(AB_KEY);
+    localStorage.removeItem(EMBED_KEY);
+    S = defaultState();
+    AB = {
+      tester: "", packText: "", fileName: "", sessionId: "", votes: [], queue: [],
+      round: 1, nextSeq: 1, exportedIds: [], removedVoteIds: [], lastSentKey: "", seenBriefs: [],
+    };
     seedEmbedded();
-    save(); renderAll();
+    save(); saveAb(); renderAll();
     setStatus(document.getElementById("global-status"), "Alles gelöscht. Bitte Vorbereitung und Schritte neu laden.", true);
   });
   try {
