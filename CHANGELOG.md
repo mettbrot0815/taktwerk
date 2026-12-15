@@ -30,6 +30,11 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   (now includes `score_rhyme_tool --self-test`, `make_session_page --self-test`
   and `--check`, and `take_check --self-test-align`), HANDOVER version/tag/
   CI state, BETA/BETA-README checks, and tool READMEs.
+- Reviewer-1 native-read follow-ups: revised flagged fixture lines in
+  `Laufzettel` (1, 8), `Spätschicht` (8), `Kaliber` (21, 30), `Zeugenzeile`
+  (21); synced `jobs-example.json`, `NATIVE-REVIEW.md` questions/status,
+  `RESULTS.md` follow-up record and `RESEARCH-TODO.md` B2. Recheck by native
+  reviewers remains pending.
 - `take_check.py` report verdict line: text and JSON reports now carry a
   `verdict` string that points at lines below full word match or states the
   measurement-only limit (never a pronunciation or take-quality verdict).

@@ -75,7 +75,9 @@ performance checks and repeated evaluation runs.
   Progress 2026-12-15: reviewer 1 (native German speaker; independent except
   Kaliber) completed all eight items; findings in `.github/eval/RESULTS.md`.
   Minimum three independent reviewers still open (1 of 3); no passage is
-  native-reviewed yet.
+  native-reviewed yet. Reviewer-1 flagged lines were revised the same day
+  (`Laufzettel` 1/8, `Spätschicht` 8, `Kaliber` 21/30, `Zeugenzeile` 21) and
+  await native recheck.
 - [x] Page-only native edit of the `Kaliber` verse and hook by the owner,
   2026-12-14. Not independent and not read aloud; the gate above remains open.
 - [x] Mark the four old drafts as provisional diagnostics and withdraw their
