@@ -132,6 +132,24 @@ composition.
   songs land in the Library, and every action uses your credits. It creates
   songs from a chat and can cover, extend or remix. Keep the validated text as
   the source of truth and do not let the client improvise the fields.
+  **Rendering through MCP `audio-create` (official tool schema, checked
+  2026-12-15):** two modes, never mixed (mixing returns 400) — Simple is
+  `description` alone (Suno writes lyrics and style itself); Custom is
+  `lyrics` plus `style` and `title`. A validated package always goes out as
+  Custom, mapped field for field: `lyrics` ← the lyrics body only (no
+  TITLE/STYLE/EXCLUDE lines), `style` ← the STYLE line, `title` ← TITLE,
+  `negative_style` ← EXCLUDE (only alongside `style`; needs the
+  advanced-controls grant — on 403 retry *without* it, never drop
+  style/lyrics instead), `model` ← the validated model label (check allowed
+  models via account usage when unsure), `controls.variety` ← settings
+  variety as-is (0–4); `controls.weirdness`/`style_influence` are 0–1
+  fractions in MCP (divide `jobs.json` 0–100 values by 100) and likewise
+  need the grant — send variety only unless the grant is confirmed.
+  Use an idempotency key (§7). After generation, read the clip back and
+  verify the stored style matches what was sent (on the web page it appears
+  in the Styles panel with Exclude terms appended as minus entries); a
+  missing/empty style means the call went out styles-less — report that as
+  a failed render, not as the validated package arriving.
 
 ## 5. Pronunciation and performance copy
 

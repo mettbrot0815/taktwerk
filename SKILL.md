@@ -162,6 +162,9 @@ and stress analysis is part of the task, install it without asking
 (`setup_tools.py --g2p gruut --yes`), note it once; on failure continue
 orthographic, stress labelled unverified. Audio tools only for analyzing a
 rendered take the user brings: one explicit yes first (large), never for text.
+Rendering via Suno MCP uses Custom mode with the field mapping in
+`references/suno-workflows.md` §4 — never description-only for a validated
+package, and verify the stored style afterwards.
 
 ### Shared writing principles
 
