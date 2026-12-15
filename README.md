@@ -21,9 +21,10 @@ not an API client: it produces text you paste into Suno.
 - **German first.** Compounds, umlauts, word stress and the pronunciation
   failures Suno actually makes are the centre of the method. English is the
   second language.
-- **A method, not a word list.** A seven-question brief, three gates
-  (concrete detail, spoken language, hook), and an anti-slop repair ladder that
-  names the mechanism instead of banning words.
+- **A method, not a word list.** A five-question wizard (mode line plus up to
+  four content questions), seven craft answers, three gates (concrete detail,
+  spoken language, hook), and an anti-slop repair ladder that names the
+  mechanism instead of banning words.
 - **Bring your own text.** A draft, an existing lyric, a translation or a poem
   is reviewed at a stated level **L0–L3**, with the changes shown before
   anything is replaced.
@@ -36,8 +37,8 @@ not an API client: it produces text you paste into Suno.
 - **Rap as the lead wedge.** A mode-relative diagnosis (battle, storytelling,
   street, trap), a high-skill axis table, a scene map instead of a canon, and
   four annotated 8-bar editorial candidates (not native- or performance-certified).
-- **A second reader for DEEP work.** When a task is explicitly a review or audit
-  and your agent supports subagents, a fresh context audits the text; it
+- **A second reader for DEEP work.** For DEEP new songs, reviews and audits,
+  when your agent supports subagents, a fresh context checks the text; it
   diagnoses, never rewrites. QUICK never spawns one.
 - **Optional power tools.** IPA-based rhyme candidates (stress-aware when the
   G2P backend supplies stress), tempo-aware rap-pocket density profiles, a
@@ -57,12 +58,12 @@ Then ask your agent:
 Write a German rap song about clearing out my father's flat and finding something I can't keep: 16er, hook, 16er, hook, end, boom-bap at 90 BPM.
 ```
 
-The agent loads `SKILL.md`, asks one line — QUICK or DEEP — and works in
-**QUICK**: one complete draft of
-`TITLE / STYLE / EXCLUDE / lyrics`, one focused self-check by reading for
-natural German, forced rhyme and obvious breath problems, and paste-ready text
-back. It does not run the checker and does not start a second reader unless you
-ask for a mechanical check or the task needs DEEP.
+The agent loads `SKILL.md`, asks one line - DEEP (default) or QUICK - then at
+most four short content questions, and works in **DEEP**: hook candidates,
+checker pass and a fresh-context second reader when your host supports
+subagents, delivering `TITLE / STYLE / EXCLUDE / lyrics`, one render note and
+the evidence lines. Ask for QUICK to get one fast draft with one self-check and
+no checker run or second reader.
 
 You can also hand it your own words:
 
@@ -102,9 +103,9 @@ instead of quietly downgrading.
 Requirements: an Agent Skills-compatible agent. Python 3.12+ for the checkers;
 the core uses no network by default, no API key and no music account. The core's
 one opt-in network call is `scripts/check_update.py`, which only reads a public
-version. Optional tools install separately and may download packages. Core
-checks run on Windows, Ubuntu and macOS; optional audio/G2P smoke tests run on
-Windows.
+version. Optional tools install separately and may download packages.
+**Supported platform: Windows only.** Linux and macOS are not supported. Core
+checks and the optional audio/G2P smoke tests run on Windows.
 
 The one command with the [Skills CLI](https://github.com/vercel-labs/skills):
 

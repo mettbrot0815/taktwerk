@@ -63,11 +63,15 @@ python scripts/check_song.py examples/example-de.txt examples/example-en.txt exa
 python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
 python scripts/check_jobs.py --strict examples/jobs-example.json
 python tools/audio/take_check.py --self-test   # needs the optional audio tools
+python tools/audio/take_check.py --self-test-align
 python .github/eval/ranking/make_pack.py --self-test
 python .github/eval/ranking/make_pairs_pack.py --self-test
 python .github/eval/ranking/score_rankings.py --self-test
 python .github/eval/human/rhyme-gold/check_rhyme_set.py --self-test
 python .github/eval/human/rhyme-gold/score_rhyme_gold.py --self-test
+python .github/eval/human/rhyme-gold/score_rhyme_tool.py --self-test
+python .github/eval/human/make_session_page.py --self-test
+python .github/eval/human/make_session_page.py --check
 python .github/eval/pilot/make_ab_packs.py --self-test
 python .github/eval/pilot/merge_meta.py --self-test
 python .github/eval/pilot/run_pilot.py --self-test
@@ -100,8 +104,8 @@ allowlisted. CI also runs a dedicated secret-scan job.
 
 ## 5. CI
 
-- [ ] Every job on the release commit finished `success`: the three platform
-      `checks` jobs and `optional-tools`.
+- [ ] Every job on the release commit finished `success`: `checks` (Windows),
+      `optional-tools` (Windows) and `secret-scan`.
 - [ ] Read the failing job, not only the badge. A skipped step is not a pass.
 - [ ] Note the exact commit SHA that was green; later documentation commits do
       not inherit that run.
