@@ -16,11 +16,14 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
 - Audit cycle 20 (whole-tree review after cycle 19): session page simple-mode
   undo no longer pulls a vote from a finished round into the current queue,
   and the finish card names the real save button; delete-all also restores
-  the default simple mode and survives blocked `localStorage`. Platform
-  support is now explicitly Windows-only: Linux and macOS are marked
-  unsupported in `SKILL.md`, README, BETA, tool docs, AGENTS, HANDOVER and
-  the CI matrix (`checks` runs on Windows only; `secret-scan` stays on
-  GitHub's Ubuntu runner). Stale docs aligned with the DEEP-default
+  the default simple mode and survives blocked `localStorage`; refreshed
+  embedded pairs/packs now clear the matching stale strict-session answers
+  when their content actually changed. Platform support is now explicitly
+  Windows-only: Linux and macOS are marked unsupported in `SKILL.md`, README,
+  BETA, tool docs, AGENTS, HANDOVER and the CI matrix (`checks` runs on
+  Windows only; `secret-scan` stays on GitHub's Ubuntu runner; the `Protect
+  main` ruleset now requires only `checks (windows-latest)`). Stale docs
+  aligned with the DEEP-default
   5-question wizard and the v5.23.2 tag: README quick start/second-reader
   wording, `craft.md` no-idea flow, `review.md` second-reader handoff,
   eval README behaviour/quality bar, RELEASE.md's canonical self-test list
