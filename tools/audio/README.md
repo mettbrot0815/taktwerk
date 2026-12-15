@@ -63,6 +63,9 @@ run downloads the model.
   is a heuristic: a low share means "listen at this line", not proof a word
   was not sung. Separation with `--separate` improves the input; it does not
   turn ASR into a pronunciation verdict.
+- `verdict` - one line naming the limit: it points at lines below full word
+  match or says the report is measurement only. It is never a take-quality
+  winner; judge by ear.
 
 ## Dependency note
 
