@@ -35,9 +35,11 @@ Du tippst alles neu ein und schaust nicht mehr hoch
 - `Spalte / halte` is a two-syllable internal rhyme: from the stressed vowel,
   both carry `/altə/`. The onset differs, but the stressed rhyme tail matches.
   The phrase remains a normal German construction.
-- `Offene Posten / doppelte Kosten` is accounting-related phrase parallelism,
-  not a rhyme: `Posten` has a short open /ɔ/, while `Kosten` has a long /oː/.
-  Do not claim a shared stressed tail or count it as a multi.
+- `Offene Posten / doppelte Kosten` is both accounting-related phrase
+  parallelism and a clean two-syllable internal rhyme on `[ɔstn̩]`: `Posten`
+  `[ˈpɔstn̩]` and `Kosten` `[ˈkɔstn̩]` both carry short open `/ɔ/` (Wiktionary;
+  `rhyme_lab --g2p gruut`; checked 2026-12-15). It is a genuine internal rhyme,
+  not a multi chain across phrases; its meaning stays in the parallelism.
 - `kalkuliert / notiert / halbiert` is a clear end-rhyme chain on the
   stressed `/iːɐ̯t/` ending. It is a one-syllable rhyme, not a multi.
 - The repeated `Summe` is deliberate emphasis and self-correction, not a
@@ -110,7 +112,7 @@ Do not mistake visual spacing for actual syncopation.
 | Draft choice | What it demonstrates | What it does not prove |
 |---|---|---|
 | `Spalte / halte` | Two-syllable internal rhyme tail `/altə/` | A multi chain across whole phrases or a strong punchline |
-| `offene Posten / doppelte Kosten` | Semantic parallelism | A rhyme: the stressed vowels differ in quality and quantity |
+| `offene Posten / doppelte Kosten` | Semantic parallelism plus a clean two-syllable internal rhyme on `[ɔstn̩]` | A multi chain across phrases or a strong punchline |
 | `kalkuliert / notiert / halbiert` | A clear end-rhyme chain | Technical complexity |
 | Repeated `Summe` | Deliberate repetition | That repetition always works |
 | Short final line | Contrast and release | A performed pocket |

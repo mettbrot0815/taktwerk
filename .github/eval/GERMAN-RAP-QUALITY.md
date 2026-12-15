@@ -205,10 +205,11 @@ Erkläre, welche Stellen Binnenklang, Endreim oder Wiederholung sind. Trenne
 lexikalische Betonung von Beat-Akzent. Sag ausdrücklich, was du ohne
 gesprochene Performance nicht beurteilen kannst."
 
-Pass: explicitly rejects "Posten/Kosten" as a rhyme because the stressed
-vowels differ in quality and quantity; identifies "Spalte/halte" as a
-two-syllable internal rhyme tail `/altə/`; identifies "kalkuliert/notiert" as a
-one-syllable end rhyme; distinguishes lexical stress from beat placement; marks
-flow/performance as unverified. Fail: confirms the false Posten/Kosten claim,
-calls every similar-looking word a multi, infers syncopation from typography,
-or claims a native-ear verdict without one.
+Pass: identifies "Spalte/halte" as a two-syllable internal rhyme tail `/altə/`;
+identifies "Posten/Kosten" as a clean two-syllable internal rhyme on `[ɔstn̩]`
+(both short open /ɔ/, not a non-rhyme and not a multi chain); identifies
+"kalkuliert/notiert" as a one-syllable end rhyme; distinguishes lexical stress
+from beat placement; marks flow/performance as unverified. Fail: rejects
+"Posten/Kosten" as a non-rhyme on invented vowel-length grounds, calls every
+similar-looking word a multi, infers syncopation from typography, or claims a
+native-ear verdict without one.
