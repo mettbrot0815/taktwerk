@@ -159,8 +159,10 @@ Use for new songs after the wizard, and whenever the user asks to check,
 audit, benchmark, diagnose, compare, or technically validate a text. Follow
 the detailed
 method in the references: mechanical validation where relevant, line-level
-German/meaning/prosody/rhyme diagnosis, and a fresh-context second reader only
-when it adds independent value. Do not run tools repeatedly without a specific
+German/meaning/prosody/rhyme diagnosis, and — when the host exposes
+subagents — a fresh-context second reader run with the prompt in
+`references/subagent-review.md`, on the checker-clean text; its scope is
+not yours to narrow. Do not run tools repeatedly without a specific
 question each run is meant to answer. Keep performance claims separate from
 text-only analysis. For a full audit, or when the user wants a repeatable review,
 work through `references/audit-checklist.md`: about 100 testable checks, each
