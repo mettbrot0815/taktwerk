@@ -290,7 +290,7 @@ one-line offer.
   character and genre carry them; do not replace them with euphemism — ask
   in Q5 whether explicit language is wanted, and in battle or other
   confrontational writing use the exact word the punchline needs (a
-  motherfucker that fits the line stays a motherfucker); clean only when
+  Hurensohn that fits the line stays a Hurensohn); clean only when
   the user said clean. Follow
   applicable safety requirements independently of Suno's moderation.
 
