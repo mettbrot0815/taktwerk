@@ -147,6 +147,12 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
+- Suno MCP rendering mapping (`references/suno-workflows.md` §4, SKILL.md
+  DEEP): `audio-create` Custom mode field-for-field (lyrics/style/title/
+  negative_style/model/controls with the 0–100 → 0–1 slider conversion and
+  grant-aware retries), never description-only for a validated package,
+  with stored-style verification after generation — a friend's test render
+  came back styles-less because the mapping was previously implicit.
 - Token budget retiered in `validate_skill.py`: the Agent Skills ~5,000
   figure is a recommendation, not a cap (checked 2026-12-15 against the
   specification and Anthropic's own ~7,000-token skill bodies), so the
