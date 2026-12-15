@@ -503,7 +503,10 @@ what the tool reports, and it says so.
       findings (2026-12-15) add `Kaliber` `Das Revier hat Linoleum, ein Empfang,
       eine Uhr` and `ich bind nicht mal die Schuh`, `Zeugenzeile` `Ich geh raus
       und dreh mich nicht` (missing `um`), and the `Laufzettel` opening/line-8
-      notes; recheck changed lines with the same reviewer(s).
+      notes; recheck changed lines with the same reviewer(s). Also corrected
+      2026-12-15 after B4 fact-check: `Posten / Kosten` is a valid rhyme on
+      `[ɔstn̩]` (both short open /ɔ/), so the §1 note, table and W14 task were
+      wrong and are fixed; reviewer-1 confirmation retracted pending recheck.
       Progress 2026-12-15: those flagged lines were revised in the fixtures
       (`Laufzettel` 1/8, `Spätschicht` 8, `Kaliber` 21/30, `Zeugenzeile` 21)
       and recorded in `RESULTS.md`; native recheck pending.
