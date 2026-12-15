@@ -150,7 +150,7 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
 - Explicit language is asked, not assumed: wizard Q5 now names
   "explizite Sprache ja/nein", and the brief/battle rules state that
   confrontational writing keeps the exact word its punchline needs
-  (motherfucker included when it fits) instead of euphemised politeness —
+  (Hurensohn included when it fits) instead of euphemised politeness —
   clean only when the user said clean.
 - Intros are not a default section: SKILL.md's shape rule and craft.md's
   rap-shape arithmetic now say an `[Intro]`/`[Outro]` is added only when it
