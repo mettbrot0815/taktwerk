@@ -482,16 +482,25 @@ what the tool reports, and it says so.
 
 ## Track B - Evidence: native review and evaluation
 
-- [ ] **B1 Native reviewer.** Name one native German rapper or listener, with
+- [~] **B1 Native reviewer.** Name one native German rapper or listener, with
       date, and record what they reviewed: which passages, read aloud or rapped,
       findings. Send `.github/eval/NATIVE-REVIEW.md` and agree terms (paid,
       credit, barter) before sending text. Record findings as one person's
       judgement, not as validation of the skill. This closes the gate in
       `QUALITY-TODO.md` and the fixture release condition.
+      Progress 2026-12-15: reviewer 1 (native German speaker, owner;
+      Standarddeutsch, North/Middle German colouring) completed all eight
+      items, read aloud/rapped at stated BPM. Independent except `Kaliber`
+      (prior page-only edit). Findings recorded in `RESULTS.md`; minimum three
+      independent reviewers not reached (1 of 3).
 - [ ] **B2 Fixture repairs after B1.** `.github/eval/fixtures/rap-fixture-audit.md` lists
       `Kaliber`'s `trotzdem` hook, the `kein Wort in seinem Leben` filler, the
       unrhymed sister-call stretch, and `Laufzettel`'s missing end rhyme. Each
-      rewrite waits for a native reader of the changed lines.
+      rewrite waits for a native reader of the changed lines. Reviewer-1
+      findings (2026-12-15) add `Kaliber` `Das Revier hat Linoleum, ein Empfang,
+      eine Uhr` and `ich bind nicht mal die Schuh`, `Zeugenzeile` `Ich geh raus
+      und dreh mich nicht` (missing `um`), and the `Laufzettel` opening/line-8
+      notes; recheck changed lines with the same reviewer(s).
 - [ ] **B3 Evaluation ledger.** Twelve of the fourteen registered cases are
       unrun. For each writing case: three generations; for each review case:
       three independent passes. Record model/agent, prompt, output, notes and
