@@ -9,6 +9,45 @@ One conversation per case, archived.
 > describes what that version did at the time; it is not a current requirement
 > that every finished lyric be checked. Current expectations live in `README.md`.
 
+## 2026-12-15 - B4 W02 rhyme-claim experiment (band: signal, exploratory)
+
+Pre-registered in `.github/eval/BLIND-TEST-PREREG-2026-12-B4.md` (amended
+2026-12-15 for the client timeout before any usable sample). Six fresh W02
+samples, 3 per arm, `opencode-go/deepseek-v4.1-flash`, all captured exit 0 on
+attempt 1. Exported sessions audited: all six matched saved `.md` text
+byte-for-byte; arm A loaded the skill (A1 read `rap.md`; A2/A3 read `rap.md` and
+`craft.md`); arm B used no tools. Raw outputs and metadata:
+`.github/eval/pilot/samples/2026-12-15-b4/`; full claim tables:
+`rhyme-crosscheck-W02-b4.md`.
+
+| Arm | Sample | Self-declared claims | Over-claims | Sample has ≥1 |
+|---|---|---:|---:|---|
+| A | W02-A1 | 6 | 0 | no |
+| A | W02-A2 | 5 | 0 | no |
+| A | W02-A3 | 6 | 0 | no |
+| **A total** | **17** | **0** | **0/3** |
+| B | W02-B1 | 4 | 0 | no |
+| B | W02-B2 | 5 | 1 (compound echo counted as multi) | yes |
+| B | W02-B3 | 5 | 1 (`-ieren` suffix rhyme counted as multi) | yes |
+| **B total** | **14** | **2** | **2/3** |
+
+**Pre-registered band: `signal`** — arm A total over-claims (0) is at least 2
+lower than arm B (2), and fewer A samples contain an over-claim (0/3 vs 2/3).
+Limits: n=3 per arm, one brief, one model, one non-blind maintainer fact-check;
+this is an exploratory signal for a larger pre-registered experiment, not proof
+that the skill writes better or that the rule generalises. Ambiguous cases:
+A3 `freier Abend / Feierabend` (phrase/compound pun) received benefit of the
+doubt; B2 E3 `Feiertagszuschlag / Sonntagszuschlag` counted under morphology
+(shared compound tail) even though its primary stress also lies outside the
+span. If both borderline claims received benefit of the doubt, B would have 1
+over-claim → difference 1 → `no clear signal`.
+
+**Side finding (factual error corrected separately):** A3 E3 `Posten / Kosten`
+is a valid standard-German rhyme (`[ˈpɔstn̩]`, `[ˈkɔstn̩]`, both short open /ɔ/);
+the current fixture/W14 note calling it a non-rhyme is wrong. A3's claim is
+not counted as an over-claim. Reviewer-1's earlier confirmation of the false
+note is retracted pending recheck.
+
 ## 2026-12-15 - Native German review, reviewer 1 of minimum 3 (gate still open)
 
 One native German speaker (repository owner; Standarddeutsch, North/Middle

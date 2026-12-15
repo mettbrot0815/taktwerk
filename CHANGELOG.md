@@ -30,11 +30,16 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   (now includes `score_rhyme_tool --self-test`, `make_session_page --self-test`
   and `--check`, and `take_check --self-test-align`), HANDOVER version/tag/
   CI state, BETA/BETA-README checks, and tool READMEs.
-- B4 rhyme-claim experiment pre-registered for W02 (3 samples per arm,
+- B4 rhyme-claim experiment pre-registered and run for W02 (3 samples per arm,
   `opencode-go/deepseek-v4.1-flash`, same IPA rhyme-minimum rubric and bands).
   Amendment 1 before any usable sample: client timeouts were too short (model
   needed ~12 min reasoning); timed-out completed message discarded, timeout
-  raised to 1200s for a fresh six-slot run.
+  raised to 1200s for a fresh six-slot run. All six captured exit 0 (sessions
+  audited, all matched saved text); arm A 0 over-claims/17 claims vs arm B
+  2/14 (2/3 samples) → pre-registered band `signal` (exploratory n=3, not a
+  quality claim). Side finding: `Posten/Kosten` is a valid rhyme; fixture/W14
+  correction tracked separately. Evidence in
+  `.github/eval/pilot/samples/2026-12-15-b4/`.
 - Native review page: `docs/native-review.html` (generated from current
   fixtures by `.github/eval/human/make_native_review.py`, hosted alongside the
   session page) gives reviewers a phone-friendly German form with eight items,
