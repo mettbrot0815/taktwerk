@@ -73,6 +73,18 @@
   .checkline { display:flex; gap:12px; align-items:flex-start; margin:10px 0; font-size:19px; }
   .checkline input { width:32px; height:32px; margin-top:2px; flex:none; }
   footer { max-width:980px; margin:0 auto 40px; padding:0 16px; color:var(--muted); font-size:16px; }
+  .mode-btn { flex:1; min-height:48px; font-size:17px; padding:8px 14px; }
+  .mode-btn[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .ab-takes { flex-direction:column; }
+  @media (min-width:720px) { .ab-takes { flex-direction:row; } }
+  .ab-bar { position:sticky; bottom:0; z-index:5; background:var(--card);
+            border-top:3px solid var(--line); padding:10px 4px calc(10px + env(safe-area-inset-bottom)); margin-top:12px; }
+  .ab-bar .row { margin:0; }
+  .ab-sentinel { height:2px; }
+  .ab-progress { height:14px; background:#e8e0cf; border-radius:7px; overflow:hidden; margin:6px 0 12px; }
+  .ab-progress > div { height:100%; background:var(--accent2); border-radius:7px; transition:width .25s; }
+  body.mode-simple .strict-only { display:none; }
+  body.mode-strict #simple-mode { display:none; }
 </style>
 </head>
 <body>
@@ -81,7 +93,11 @@
   <p class="muted">Vier Personen, fünf Aufgaben, ein Nachmittag. Alles bleibt
   zuerst in deinem Browser. Am Ende jeder Aufgabe lädst du eine Datei herunter
   und schickst sie an die Sitzungsleitung.</p>
-  <div class="card" id="overview-card">
+  <div class="row" role="group" aria-label="Modus wählen">
+    <button id="mode-simple-btn" class="mode-btn" aria-pressed="true">Einfach: nur Text 1 oder Text 2</button>
+    <button id="mode-strict-btn" class="mode-btn" aria-pressed="false">Ausführliche Session (Sitzungsleitung)</button>
+  </div>
+  <div class="card strict-only" id="overview-card">
     <h2>Wer macht was — Stand</h2>
     <div id="overview"></div>
     <p class="muted">Ein Häkchen heißt: Datei gespeichert. Erst dann wird der
@@ -89,7 +105,38 @@
   </div>
 </header>
 <main>
-  <details class="card" id="setup-card" open>
+  <section class="card" id="simple-mode">
+    <h2>Einfach wählen: Text 1 oder Text 2?</h2>
+    <p>Du siehst immer zwei Texte. Tippe auf den besseren — es geht sofort
+    weiter. Es gibt kein Richtig oder Falsch.</p>
+    <div class="row">
+      <div class="grow">
+        <label for="ab-code">Dein Code (beliebig, zum Beispiel T01)</label>
+        <input type="text" id="ab-code" maxlength="20" placeholder="z. B. T01" autocomplete="off">
+      </div>
+      <div class="grow">
+        <label for="ab-pack">Text-Datei laden (T04.md, T05.md oder T06.md)</label>
+        <input type="file" id="ab-pack" accept=".md,text/markdown">
+        <p id="ab-pack-status" class="muted">Noch keine Datei geladen.</p>
+      </div>
+    </div>
+    <div id="ab-stage"></div>
+    <div class="row">
+      <button id="ab-export" class="primary">Meine Stimmen speichern</button>
+      <button id="ab-copy">JSON kopieren</button>
+      <button id="ab-restart">Von vorne beginnen (neue Reihenfolge)</button>
+    </div>
+    <p class="status" id="ab-status" role="status" aria-live="polite"></p>
+    <p class="muted">Das ist eine einfache Meinungsrunde — sie ersetzt nicht die
+    offizielle Abstimmung in der ausführlichen Session. Deine Stimmen werden
+    erst gespeichert, wenn du oben auf „Meine Stimmen speichern“ tippst (und
+    dann zusätzlich geschickt, falls die Sitzungsleitung ein Sende-Ziel
+    eingerichtet hat.) Bitte übe nicht mit der offiziellen Runde-2-Datei,
+    bevor du dort abgestimmt hast — wiederholtes Sehen beeinflusst die
+    offizielle Abstimmung.</p>
+  </section>
+
+  <details class="card strict-only" id="setup-card" open>
     <summary style="font-size:24px;font-weight:700;cursor:pointer">Vorbereitung (Sitzungsleitung, einmalig)</summary>
     <p>Lade die beiden Datensätze, die alle brauchen. Danach erscheinen die
     Schritte von selbst.</p>
@@ -108,7 +155,7 @@
     </div>
   </details>
 
-  <section class="card">
+  <section class="card strict-only">
     <h2>1 · Wer bist du?</h2>
     <p class="muted">Tippe auf deinen Namen. Du siehst nur deine Schritte, in der
     richtigen Reihenfolge. Bitte nacheinander an diesem Gerät arbeiten — die
@@ -117,9 +164,9 @@
     <div class="row" id="person-row"></div>
   </section>
 
-  <div id="stages"></div>
+  <div id="stages" class="strict-only"></div>
 
-  <section class="card">
+  <section class="card strict-only">
     <h2>Zurücksetzen</h2>
     <p class="muted">Löscht alle Antworten in diesem Browser (nicht die schon
     gespeicherten Dateien). Nur benutzen, wenn wirklich von vorne begonnen
@@ -434,7 +481,413 @@ function coerceTo(template, value) {
 function defaultState() {
   const persons = {};
   for (const p of PERSONS) persons[p] = blankPerson();
-  return { setup: { pairsText: "", packText: "" }, labelsFiles: { A: "", B: "" }, person: "P1", persons };
+  return { setup: { pairsText: "", packText: "" }, labelsFiles: { A: "", B: "" }, person: "P1", mode: "simple", persons };
+}
+
+/* ============ Einfach-Modus: endlos A oder B ============ */
+const AB_KEY = "taktwerk-ab-simple-v1";
+let AB = {
+  tester: "", packText: "", fileName: "", sessionId: "", votes: [], queue: [],
+  round: 1, nextSeq: 1, exportedIds: [], removedVoteIds: [], lastSentKey: "", seenBriefs: [],
+};
+function newAbSessionId() {
+  return "s_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+function saveAb() {
+  try { localStorage.setItem(AB_KEY, JSON.stringify(AB)); } catch (e) { /* Export bleibt möglich */ }
+}
+function loadAb() {
+  try {
+    const raw = localStorage.getItem(AB_KEY);
+    if (!raw) return;
+    const p = JSON.parse(raw);
+    if (p && typeof p === "object") {
+      AB = {
+        tester: typeof p.tester === "string" ? p.tester : "",
+        packText: typeof p.packText === "string" ? p.packText : "",
+        fileName: typeof p.fileName === "string" ? p.fileName : "",
+        sessionId: typeof p.sessionId === "string" && p.sessionId ? p.sessionId : newAbSessionId(),
+        votes: Array.isArray(p.votes) ? p.votes : [],
+        queue: Array.isArray(p.queue) ? p.queue : [],
+        round: Number.isInteger(p.round) && p.round >= 1 ? p.round : 1,
+        nextSeq: Number.isInteger(p.nextSeq) && p.nextSeq >= 1 ? p.nextSeq : 1,
+        exportedIds: Array.isArray(p.exportedIds) ? p.exportedIds : [],
+        removedVoteIds: Array.isArray(p.removedVoteIds) ? p.removedVoteIds : [],
+        lastSentKey: typeof p.lastSentKey === "string" ? p.lastSentKey : "",
+        seenBriefs: Array.isArray(p.seenBriefs) ? p.seenBriefs : [],
+      };
+      // Legacy votes (v1 shape) get stable ids/seq/skipped once, at load.
+      AB.votes.forEach((v, i) => {
+        if (!v.id) v.id = `${AB.sessionId}-${String(i + 1).padStart(4, "0")}`;
+        if (!Number.isInteger(v.seq)) v.seq = i + 1;
+        if (v.choice === "skip") { v.choice = null; v.skipped = true; }
+        if (v.skipped === undefined) v.skipped = false;
+      });
+      if (AB.nextSeq < AB.votes.length + 1) AB.nextSeq = AB.votes.length + 1;
+    }
+    if (!AB.sessionId) AB.sessionId = newAbSessionId();
+  } catch (e) { /* frisch beginnen */ }
+}
+function fnv1a64(text) {
+  const normalized = String(text).trim().replace(/\s+/g, " ");
+  let hash = 0xcbf29ce484222325n;
+  for (const byte of new TextEncoder().encode(normalized)) {
+    hash ^= BigInt(byte);
+    hash = (hash * 0x100000001b3n) & 0xffffffffffffffffn;
+  }
+  return hash.toString(16).padStart(16, "0");
+}
+function takeHash(text) {
+  return "fnv1a64:" + fnv1a64(text);
+}
+function shuffleWith(arr, random) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function buildAbQueue(parsed, rnd) {
+  const random = typeof rnd === "function" ? rnd : Math.random;
+  const tier1 = [], tier2 = [];
+  for (const brief of parsed.briefs) {
+    const aIdx = brief.setA.map((_, i) => i);
+    const bIdx = brief.setB.map((_, i) => i);
+    const total = aIdx.length * bIdx.length;
+    const deck = shuffleWith(
+      Array.from({ length: total }, (_, i) => i < Math.ceil(total / 2)), random);
+    let di = 0;
+    const used = new Set();
+    const shuffledB = shuffleWith(bIdx.slice(), random);
+    const m = Math.min(aIdx.length, shuffledB.length);
+    for (let k = 0; k < m; k++) {
+      const a = aIdx[k], b = shuffledB[k];
+      used.add(a + ":" + b);
+      tier1.push({ brief: brief.id, a, b, flip: deck[di++], tier: 1 });
+    }
+    for (const a of aIdx) {
+      for (const b of bIdx) {
+        if (!used.has(a + ":" + b)) tier2.push({ brief: brief.id, a, b, flip: deck[di++], tier: 2 });
+      }
+    }
+  }
+  const interleave = (items) => {
+    const byBrief = parsed.briefs.map(br => shuffleWith(items.filter(t => t.brief === br.id), random));
+    const out = [];
+    let added = true;
+    while (added) {
+      added = false;
+      for (const list of byBrief) {
+        if (list.length) { out.push(list.shift()); added = true; }
+      }
+    }
+    return out;
+  };
+  return [...interleave(tier1), ...interleave(tier2)];
+}
+function makeAbVote(parsed, item, choiceRaw, meta) {
+  const brief = parsed.briefs.find(b => b.id === item.brief);
+  const leftSet = item.flip ? "B" : "A";
+  const rightSet = item.flip ? "A" : "B";
+  const leftIdx = leftSet === "A" ? item.a : item.b;
+  const rightIdx = rightSet === "A" ? item.a : item.b;
+  const leftText = (leftSet === "A" ? brief.setA[item.a] : brief.setB[item.b]) || "";
+  const rightText = (rightSet === "A" ? brief.setA[item.a] : brief.setB[item.b]) || "";
+  const left = { set: leftSet, takeIndex: leftIdx, takeHash: takeHash(leftText) };
+  const right = { set: rightSet, takeIndex: rightIdx, takeHash: takeHash(rightText) };
+  const skipped = choiceRaw === "skip";
+  const winner = skipped ? null
+    : choiceRaw === "left" ? { side: "left", ...left } : { side: "right", ...right };
+  return {
+    id: `${meta.sessionId}-${String(meta.seq).padStart(4, "0")}`,
+    seq: meta.seq, round: meta.round, posInRound: meta.posInRound, tier: item.tier || 2,
+    ts: meta.ts, brief: item.brief, left, right, winner,
+    choice: skipped ? null : choiceRaw, skipped,
+    a: item.a, b: item.b, flip: item.flip,
+  };
+}
+function abParsed() {
+  if (!AB.packText) return null;
+  const p = parsePack(AB.packText);
+  return p.error ? null : p;
+}
+let abObserver = null;
+function renderSimple() {
+  const holder = document.getElementById("ab-stage");
+  const packStatus = document.getElementById("ab-pack-status");
+  const codeIn = document.getElementById("ab-code");
+  if (!holder) return;
+  if (abObserver) { abObserver.disconnect(); abObserver = null; }
+  if (codeIn) {
+    if (document.activeElement !== codeIn) codeIn.value = AB.tester || "";
+    codeIn.disabled = AB.votes.length > 0;
+  }
+  const parsed = AB.packText ? parsePack(AB.packText) : null;
+  if (packStatus) {
+    if (!AB.packText) packStatus.textContent = "Noch keine Datei geladen.";
+    else if (parsed && parsed.error) packStatus.textContent = "Datei konnte nicht gelesen werden — siehe Hinweis unten.";
+    else if (parsed) packStatus.textContent = `✓ ${parsed.listener} geladen (${parsed.briefs.length} Aufgaben).`;
+  }
+  holder.innerHTML = "";
+  if (parsed && parsed.error) {
+    holder.appendChild(el("div", "errbox", parsed.error));
+    return;
+  }
+  if (!parsed) {
+    holder.appendChild(el("p", "muted", "Lade oben eine Text-Datei (T04.md, T05.md oder T06.md), dann geht es los."));
+    return;
+  }
+  if (!validateTester(AB.tester)) {
+    holder.appendChild(el("p", "muted", "Trag oben deinen Code ein (z. B. T01) — danach kannst du wählen. Jeder kann jeden Code benutzen; er steht nur auf deinen Stimmen."));
+    return;
+  }
+  const roundVotes = AB.votes.filter(v => v.round === AB.round);
+  const answered = roundVotes.filter(v => !v.skipped).length;
+  const skippedCount = roundVotes.filter(v => v.skipped).length;
+  const totalThisRound = AB.queue.length + roundVotes.length;
+  const pct = totalThisRound ? Math.round((AB.queue.length === 0 ? 100 : answered / Math.max(1, totalThisRound) * 100)) : 0;
+  const prog = el("div", "ab-progress");
+  const progFill = el("div"); progFill.style.width = pct + "%";
+  prog.appendChild(progFill);
+  holder.appendChild(el("p", null,
+    `Runde ${AB.round} · ${answered} von ${totalThisRound || AB.queue.length || 45} geschafft` +
+    (skippedCount ? ` · ${skippedCount} übersprungen` : "")));
+  holder.appendChild(prog);
+  if (!AB.queue.length) {
+    // Runde geschafft: kein stilles Neu-Mischen, sondern Abschluss-Karte.
+    const done = el("div", "card");
+    done.appendChild(el("h3", null,
+      AB.round === 1 ? "Runde 1 geschafft — danke!" : "Auch Runde " + AB.round + " geschafft. Das reicht völlig — bitte speichern."));
+    done.appendChild(el("p", null, "Tippe jetzt auf „Speichern & schicken“ (unten). Weitermachen ist freiwillig."));
+    const row = el("div", "row");
+    const again = el("button", null, `Runde ${AB.round + 1}: neu gemischt`);
+    again.addEventListener("click", () => {
+      AB.round += 1;
+      AB.queue = buildAbQueue(parsed, Math.random);
+      saveAb(); renderSimple();
+    });
+    row.appendChild(again);
+    if (AB.votes.length) {
+      const undo = el("button", null, "↶ Letzte Stimme zurück");
+      undo.addEventListener("click", undoLastAbVote);
+      row.appendChild(undo);
+    }
+    done.appendChild(row);
+    holder.appendChild(done);
+    return;
+  }
+  const item = AB.queue[0];
+  const brief = parsed.briefs.find(b => b.id === item.brief);
+  if (!brief) { AB.queue = []; saveAb(); renderSimple(); return; }
+  const leftSet = item.flip ? "B" : "A";
+  const rightSet = item.flip ? "A" : "B";
+  const leftText = (leftSet === "A" ? brief.setA[item.a] : brief.setB[item.b]) || "";
+  const rightText = (rightSet === "A" ? brief.setA[item.a] : brief.setB[item.b]) || "";
+  holder.appendChild(el("h3", null, brief.title));
+  if (brief.brief) {
+    if (AB.seenBriefs.includes(brief.id)) {
+      const det = document.createElement("details");
+      det.appendChild(el("summary", null, "Aufgabe anzeigen"));
+      det.appendChild(el("p", "muted", brief.brief));
+      holder.appendChild(det);
+    } else {
+      holder.appendChild(el("p", "muted", brief.brief));
+      AB.seenBriefs.push(brief.id);
+      saveAb();
+    }
+  }
+  const takesRow = el("div", "row ab-takes");
+  const sentinels = [];
+  for (const [side, text] of [["left", leftText], ["right", rightText]]) {
+    const d = el("div", "take grow");
+    d.appendChild(el("h4", null, side === "left" ? "Text 1" : "Text 2"));
+    d.appendChild(el("pre", null, text));
+    const sentinel = el("div", "ab-sentinel");
+    sentinel.dataset.side = side;
+    d.appendChild(sentinel);
+    sentinels.push(sentinel);
+    takesRow.appendChild(d);
+  }
+  holder.appendChild(takesRow);
+  const hint = el("p", "muted", "Lies beide Texte zu Ende — dann kannst du wählen.");
+  holder.appendChild(hint);
+  const bar = el("div", "ab-bar");
+  const btnRow = el("div", "row");
+  const voteBtns = [];
+  for (const [choice, label] of [["left", "Text 1 ist besser"], ["right", "Text 2 ist besser"]]) {
+    const b = el("button", "big-choice", label);
+    b.disabled = true;
+    b.dataset.abVote = choice;
+    b.addEventListener("click", () => castAbVote(parsed, item, choice));
+    voteBtns.push(b);
+    btnRow.appendChild(b);
+  }
+  bar.appendChild(btnRow);
+  const smallRow = el("div", "row");
+  const skipBtn = el("button", null, "Weiß nicht — weiter");
+  skipBtn.addEventListener("click", () => castAbVote(parsed, item, "skip"));
+  smallRow.appendChild(skipBtn);
+  const undoBtn = el("button", null, "↶ Stimme zurück");
+  undoBtn.disabled = !AB.votes.length;
+  undoBtn.addEventListener("click", undoLastAbVote);
+  smallRow.appendChild(undoBtn);
+  const saveBtn = el("button", null, "Speichern & schicken");
+  saveBtn.addEventListener("click", () => exportAbVotes());
+  smallRow.appendChild(saveBtn);
+  bar.appendChild(smallRow);
+  const barNote = el("p", "muted", "");
+  barNote.id = "ab-bar-note";
+  bar.appendChild(barNote);
+  holder.appendChild(bar);
+  // Lesegate: Wahl erst, wenn beide Text-Enden sichtbar waren.
+  const seenEnds = { left: false, right: false };
+  const enableIfReady = () => {
+    if (seenEnds.left && seenEnds.right) {
+      voteBtns.forEach(b => { b.disabled = false; });
+      hint.style.display = "none";
+      if (abObserver) { abObserver.disconnect(); abObserver = null; }
+    }
+  };
+  requestAnimationFrame(() => {
+    for (const s of sentinels) {
+      const r = s.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) seenEnds[s.dataset.side] = true;
+    }
+    enableIfReady();
+  });
+  if (typeof IntersectionObserver !== "undefined") {
+    abObserver = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (en.isIntersecting) seenEnds[en.target.dataset.side] = true;
+      }
+      enableIfReady();
+    }, { threshold: 0.1 });
+    sentinels.forEach(s => abObserver.observe(s));
+  } else {
+    seenEnds.left = seenEnds.right = true;
+    enableIfReady();
+  }
+  holder.scrollIntoView({ block: "start" });
+}
+function castAbVote(parsed, item, choiceRaw) {
+  const roundVotes = AB.votes.filter(v => v.round === AB.round);
+  const record = makeAbVote(parsed, item, choiceRaw, {
+    sessionId: AB.sessionId || (AB.sessionId = newAbSessionId()),
+    seq: AB.nextSeq, round: AB.round, posInRound: roundVotes.length + 1,
+    ts: new Date().toISOString(),
+  });
+  AB.nextSeq += 1;
+  AB.votes.push(record);
+  AB.queue.shift();
+  saveAb();
+  const answeredNow = AB.votes.filter(v => v.round === AB.round && !v.skipped).length;
+  const note = document.getElementById("ab-bar-note");
+  renderSimple();
+  const noteAfter = document.getElementById("ab-bar-note");
+  const msg = choiceRaw === "skip" ? "Übersprungen. Das nächste Paar wartet."
+    : `Gespeichert: ${choiceRaw === "left" ? "Text 1" : "Text 2"} war besser.`;
+  if (noteAfter) noteAfter.textContent = msg;
+  else if (note) note.textContent = msg;
+  if (answeredNow === 15 || answeredNow === 30) {
+    setStatus(document.getElementById("ab-status"),
+      `${answeredNow} geschafft — bitte nicht vergessen zu speichern. Weiter geht es, wann du willst.`, true);
+  }
+}
+function undoLastAbVote() {
+  const v = AB.votes.pop();
+  if (!v) return;
+  if (AB.exportedIds.includes(v.id)) AB.removedVoteIds.push(v.id);
+  AB.queue.unshift({ brief: v.brief, a: v.a, b: v.b, flip: v.flip, tier: v.tier || 2 });
+  saveAb();
+  renderSimple();
+  const note = document.getElementById("ab-bar-note");
+  if (note) note.textContent = "Stimme zurückgenommen — du kannst neu wählen.";
+}
+async function packHashOf(text) {
+  try {
+    if (typeof crypto !== "undefined" && crypto.subtle && crypto.subtle.digest) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      const hex = [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, "0")).join("");
+      return "sha256:" + hex;
+    }
+  } catch (e) { /* FNV-Fallback unten */ }
+  return "fnv1a64:" + fnv1a64(text);
+}
+async function buildAbExport(parsed) {
+  return {
+    tool: "taktwerk-ab-simple", version: 2, mode: "informal-opinion",
+    exportId: (typeof crypto !== "undefined" && crypto.randomUUID)
+      ? crypto.randomUUID() : ("exp-" + Date.now().toString(36)),
+    exportedAt: new Date().toISOString(),
+    participant: { code: AB.tester.trim(), sessionId: AB.sessionId },
+    pack: {
+      listener: parsed ? parsed.listener : "?",
+      fileName: AB.fileName || "",
+      packHash: await packHashOf(AB.packText),
+    },
+    votes: AB.votes,
+    skipped: AB.votes.filter(v => v.skipped).length,
+    removedVoteIds: AB.removedVoteIds.slice(),
+  };
+}
+function abTimestampName(tester) {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return `ab-${tester}-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.json`;
+}
+async function exportAbVotes() {
+  const status = document.getElementById("ab-status");
+  if (!validateTester(AB.tester)) { setStatus(status, "Bitte zuerst deinen Code eintragen (oben).", false); return; }
+  if (!AB.votes.length) { setStatus(status, "Noch keine Stimmen. Tippe zuerst Text 1 oder Text 2.", false); return; }
+  const payload = await buildAbExport(abParsed());
+  download(abTimestampName(payload.participant.code), JSON.stringify(payload, null, 2), "application/json");
+  AB.exportedIds = [...new Set([...AB.exportedIds, ...AB.votes.map(v => v.id)])];
+  const sentKey = AB.votes.length + "|" + AB.removedVoteIds.length + "|" + (AB.votes[AB.votes.length - 1]?.id || "");
+  saveAb();
+  if (FORM_ENDPOINT && AB.lastSentKey !== sentKey) {
+    const ok = await submitInBackground("ab-simple", { person: payload.participant.code, result: payload });
+    if (ok) {
+      AB.lastSentKey = sentKey;
+      saveAb();
+      setStatus(status, "Gespeichert und an die Sitzungsleitung geschickt. Die heruntergeladene Datei ist deine Kopie.", true);
+    } else {
+      setStatus(status, "Datei heruntergeladen. Das automatische Senden hat nicht geklappt — bitte schicke die Datei selbst an die Sitzungsleitung.", false);
+    }
+  } else if (FORM_ENDPOINT) {
+    setStatus(status, "Schon geschickt — keine neuen Stimmen seit dem letzten Senden. Die Datei ist deine Kopie.", true);
+  } else {
+    setStatus(status, `${AB.votes.length} Stimmen gespeichert. Schicke die Datei an die Sitzungsleitung — oder mach einfach weiter.`, true);
+  }
+}
+async function copyAbJson() {
+  const status = document.getElementById("ab-status");
+  if (!validateTester(AB.tester)) { setStatus(status, "Bitte zuerst deinen Code eintragen (oben).", false); return; }
+  if (!AB.votes.length) { setStatus(status, "Noch keine Stimmen zum Kopieren.", false); return; }
+  const payload = await buildAbExport(abParsed());
+  const text = JSON.stringify(payload);
+  try {
+    await navigator.clipboard.writeText(text);
+    setStatus(status, "JSON kopiert — jetzt in den Chat einfügen.", true);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    ta.remove();
+    setStatus(status, ok ? "JSON kopiert — jetzt in den Chat einfügen."
+      : "Kopieren hat nicht geklappt. Bitte die Datei über „Meine Stimmen speichern“ herunterladen.", ok);
+  }
+}
+function setMode(mode) {
+  S.mode = mode === "strict" ? "strict" : "simple";
+  document.body.className = S.mode === "simple" ? "mode-simple" : "mode-strict";
+  const b1 = document.getElementById("mode-simple-btn");
+  const b2 = document.getElementById("mode-strict-btn");
+  if (b1) b1.setAttribute("aria-pressed", String(S.mode === "simple"));
+  if (b2) b2.setAttribute("aria-pressed", String(S.mode === "strict"));
+  save();
 }
 function load() {
   try {
@@ -499,8 +952,12 @@ function submitInBackground(stage, payload) {
 }
 function reportSubmit(ok, failText) {
   if (!FORM_ENDPOINT) return;
-  if (ok) setGlobalStatus("Zusätzlich an die Sitzungsleitung geschickt. Die heruntergeladene Datei ist deine Kopie.", true);
-  else setGlobalStatus(failText || "Datei heruntergeladen. Das automatische Senden hat nicht geklappt — bitte schicke die Datei selbst an die Sitzungsleitung.", false);
+  const msg = ok
+    ? "Zusätzlich an die Sitzungsleitung geschickt. Die heruntergeladene Datei ist deine Kopie."
+    : (failText || "Datei heruntergeladen. Das automatische Senden hat nicht geklappt — bitte schicke die Datei selbst an die Sitzungsleitung.");
+  setGlobalStatus(msg, ok);
+  const abStatus = document.getElementById("ab-status");
+  if (abStatus) setStatus(abStatus, msg, ok);
 }
 function setGlobalStatus(msg, ok) {
   const node = document.getElementById("global-status");
@@ -1354,6 +1811,7 @@ function renderAll() {
   renderOverview();
   renderSetup();
   renderStages();
+  renderSimple();
 }
 function collapseSetupIfReady() {
   const d = document.getElementById("setup-card");
@@ -1361,6 +1819,42 @@ function collapseSetupIfReady() {
 }
 function init() {
   load();
+  loadAb();
+  if (!AB.tester && typeof location !== "undefined") {
+    const codeParam = new URLSearchParams(location.search).get("code");
+    if (codeParam && validateTester(codeParam)) { AB.tester = codeParam; saveAb(); }
+  }
+  setMode(S.mode || "simple");
+  document.getElementById("mode-simple-btn").addEventListener("click", () => setMode("simple"));
+  document.getElementById("mode-strict-btn").addEventListener("click", () => setMode("strict"));
+  document.getElementById("ab-code").addEventListener("input", (e) => {
+    AB.tester = e.target.value; saveAb(); renderSimple();
+  });
+  document.getElementById("ab-pack").addEventListener("change", (e) => {
+    readFileInto(e.target, (text) => {
+      const status = document.getElementById("ab-status");
+      if (text === null) { setStatus(status, "Die Datei konnte nicht gelesen werden. Bitte erneut versuchen.", false); return; }
+      const parsed = parsePack(text);
+      if (parsed.error) { setStatus(status, parsed.error, false); return; }
+      if (AB.votes.length && !confirm("Neue Datei laden? Deine bisherigen Stimmen im Einfach-Modus werden gelöscht.")) return;
+      AB.packText = text;
+      AB.fileName = (e.target.files[0] || {}).name || "antwort.md";
+      AB.votes = []; AB.queue = []; AB.round = 1;
+      AB.sessionId = newAbSessionId(); AB.nextSeq = 1;
+      AB.exportedIds = []; AB.removedVoteIds = []; AB.lastSentKey = ""; AB.seenBriefs = [];
+      saveAb(); renderSimple();
+      setStatus(status, `✓ ${parsed.listener} geladen. Du kannst sofort loslegen.`, true);
+    });
+  });
+  document.getElementById("ab-export").addEventListener("click", exportAbVotes);
+  document.getElementById("ab-copy").addEventListener("click", () => copyAbJson());
+  document.getElementById("ab-restart").addEventListener("click", () => {
+    if (!confirm("Von vorne beginnen? Deine Stimmen im Einfach-Modus werden gelöscht (bereits gespeicherte Dateien bleiben).")) return;
+    AB.votes = []; AB.queue = []; AB.round = 1;
+    AB.sessionId = newAbSessionId(); AB.nextSeq = 1;
+    AB.exportedIds = []; AB.removedVoteIds = []; AB.lastSentKey = ""; AB.seenBriefs = [];
+    saveAb(); renderSimple();
+  });
   const note = document.getElementById("submit-note");
   if (note) {
     note.textContent = FORM_ENDPOINT
@@ -1430,7 +1924,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     parseCsv, csvEscape, csvHeaderError, sanitizePairsText, parsePack, buildCompletedPack,
     buildLabelsCsv, parseLabelsCsv, parseLabelsCsvFull, splitDisagreements,
-    buildRankingResult, validateTester, LABELS,
+    buildRankingResult, validateTester, buildAbQueue, makeAbVote, fnv1a64, LABELS,
   };
 }
 </script>
