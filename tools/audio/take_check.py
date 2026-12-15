@@ -544,6 +544,25 @@ def transcribe_words(path: Path, model: str, language: str) -> list[dict]:
     ]
 
 
+def verdict_text(alignment: dict | None) -> str:
+    """One line naming the limit; never a take-quality verdict."""
+    if alignment is not None:
+        weak = sum(1 for row in alignment["lines"] if row["share"] < 0.999)
+        if weak:
+            return (
+                f"verdict: listen at {weak} line(s) below full word match; "
+                "ASR alignment is a finding aid, not a pronunciation or take-quality verdict."
+            )
+        return (
+            "verdict: ASR matched every lyric line; that is not a pronunciation "
+            "or take-quality verdict - judge the take by ear."
+        )
+    return (
+        "verdict: measurement only - beat tracking and transcript are estimates, "
+        "not a quality verdict; judge the take by ear."
+    )
+
+
 def report(
     path: Path,
     data: dict,
@@ -551,10 +570,16 @@ def report(
     as_json: bool,
     alignment: dict | None = None,
 ) -> int:
+    verdict = verdict_text(alignment)
     if as_json:
         print(
             json.dumps(
-                {"analysis": data, "transcript": transcript, "alignment": alignment},
+                {
+                    "analysis": data,
+                    "transcript": transcript,
+                    "alignment": alignment,
+                    "verdict": verdict,
+                },
                 ensure_ascii=False,
             )
         )
@@ -601,7 +626,7 @@ def report(
             )
         if len(weak) > 10:
             print(f"    ... and {len(weak) - 10} more lines below full match")
-    print("  measurement only; judge the take by ear.")
+    print(f"  {verdict}")
     return 0
 
 
@@ -636,6 +661,17 @@ def self_test(lite: bool = False) -> int:
     partial = align_lyric(lyric, heard[:-3])
     assert partial["lines"][1]["matched"] == 1, partial
     assert partial["lines"][1]["missing"] == ["gehen", "nach", "haus"], partial
+    # Text and JSON reports both carry the limit-naming verdict line.
+    text_report = io.StringIO()
+    with contextlib.redirect_stdout(text_report):
+        assert report(Path("x.wav"), empty_grid, None, False, partial) == 0
+    assert "verdict: listen at 1 line(s) below full word match" in text_report.getvalue()
+    json_report = io.StringIO()
+    with contextlib.redirect_stdout(json_report):
+        assert report(Path("x.wav"), empty_grid, None, True, perfect) == 0
+    payload = json.loads(json_report.getvalue())
+    assert "matched every lyric line" in payload["verdict"], payload["verdict"]
+    assert "not a pronunciation" in payload["verdict"], payload["verdict"]
     folded = align_lyric(
         "[Verse 1]\nSchön und heiß\n[End]\n",
         [
