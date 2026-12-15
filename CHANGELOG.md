@@ -9,7 +9,7 @@
   this release (stated in the release notes); the packaged-zip
   clean-install test is the installation evidence.
 
-## 5.23.2 - 2026-12-14
+## 5.23.2 - 2026-12-15
 
 Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
 
@@ -30,6 +30,15 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   (now includes `score_rhyme_tool --self-test`, `make_session_page --self-test`
   and `--check`, and `take_check --self-test-align`), HANDOVER version/tag/
   CI state, BETA/BETA-README checks, and tool READMEs.
+- Native review page: `docs/native-review.html` (generated from current
+  fixtures by `.github/eval/human/make_native_review.py`, hosted alongside the
+  session page) gives reviewers a phone-friendly German form with eight items,
+  progress saving, and JSON/text export; CI runs `--self-test` and `--check`.
+  `NATIVE-REVIEW.md` links it and records the three-independent-reviewer
+  requirement (Kaliber needs three non-owner reviewers). Rules audit updated
+  `AGENTS.md`/`RELEASE.md` (validate_skill self-test, CI secret-scan, post-tag
+  version policy, canonical check list) and bumped the package `INSTALL.txt`
+  to state Windows-only support.
 - Reviewer-1 native-read follow-ups: revised flagged fixture lines in
   `Laufzettel` (1, 8), `Spätschicht` (8), `Kaliber` (21, 30), `Zeugenzeile`
   (21); synced `jobs-example.json`, `NATIVE-REVIEW.md` questions/status,
