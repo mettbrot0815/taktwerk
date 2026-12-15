@@ -9,6 +9,56 @@ One conversation per case, archived.
 > describes what that version did at the time; it is not a current requirement
 > that every finished lyric be checked. Current expectations live in `README.md`.
 
+## 2026-12-15 - Native German review, reviewer 1 of minimum 3 (gate still open)
+
+One native German speaker (repository owner; Standarddeutsch, North/Middle
+German colouring) reviewed the eight items in `NATIVE-REVIEW.md` in a chat
+session on 2026-12-15, reading aloud and rapping the boom-bap items at the
+stated tempo. This is **reviewer 1 of the minimum three independent reviewers**
+required by the packet; no passage is native-reviewed yet. The reviewer was
+independent for all items except `Kaliber`, where the earlier owner page-only
+edit makes this row non-independent.
+
+| Item | Reviewer | Role / region | Date | Natural German | Stress / sayability | Rhyme label correct | Meaning follows | Read | Best line | Weakest line | Comment |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Laufzettel | R1 | native German speaker (owner); Standarddeutsch, N/M Germany | 2026-12-15 | concern: line 1 file/proof-heavy wording | concern: line 8 breath at dash, dense ending | yes (no clean rhyme claimed) | pass | rapped 90 BPM | line 4 `Doch wenn der Beat kurz aussetzt, weißt du nicht, wer du bist` | line 1 `Du kommst mit deinem Lebenslauf und nennst ihn einen Beleg`; line 8 slight afterthought | Written-sounding opener; line 4 lands on first hearing; line 6 image works, slightly literary |
+| Rückgabe | R1 | same | 2026-12-15 | pass (line 7 "hinab" slightly literary, fits tone) | pass (caesuras give natural breaths) | yes (`April/Müll`, `warm/Flur` non-rhyme; `Brief/schrieb` imperfect) | pass | rapped 90 BPM | `Ich trag den Schlüssel in der Faust, das Metall wird warm` | `Der Aufzug fährt nach oben; ich geh die Treppe hinab` (slightly constructed) | Sequence clear without notes; last line carries the decision |
+| Nicht rangehen | R1 | same | 2026-12-15 | pass (line 3 slightly polished word order) | pass (clean `t-r` transitions in hook) | yes (`Display/flau`, `Bank/Rand` non-rhyme) | pass | rapped 140 BPM half-time | `Ich lass es klingeln, bis die Küche wieder still ist` | `Morgen erklär ich dir, warum ich heute nicht rangeh` (over-explains) | Repetition works as mantra, static on page without beat; bank letter is a second pressure point |
+| Spätschicht | R1 | same | 2026-12-15 | pass (line 5 notice style is the note text) | pass (line 4 chain speakable) | yes (`aus/auf` assonance; first six line endings no scheme) | pass | rapped 90 BPM | `Der Fahrer bremst so sanft, dass der Junge weiterschläft` | `Die Stadt macht Überstunden, keiner schreibt sie auf` (slogan risk confirmed) | Kiosk → bus → kiosk reads as one scene, montage quick |
+| Technique §1, §2 | R1 | same | 2026-12-15 | pass (line 1 slight bookkeeping opener) | pass (stress sketches match: SPAL/HAL, kal-ku-LIERT/no-TIERT) | yes (`Spalte/halte` 2-syl internal; `Posten/Kosten` not rhyme; `-liert/-tiert` 1-syl) | pass | rapped 90 BPM / natural speech | `Du tippst alles neu ein und schaust nicht mehr hoch` | `Keine Drohung, kein Theater, nur die Stunden darin` (abstract) | All four annotation claims confirmed; `SAU-ber` light-to-medium stress in flow |
+| Technique §6 | R1 | same | 2026-12-15 | pass (`für mich ist's halber Lohn` plausible, slightly elliptical) | pass (first four bars fit one bar; line 2 needs tight timing) | yes (`Kunden/Stunden` internal; `Bericht/Gesicht` end; `rausgerechnet/angerechnet` not rhyme; `Lohn/falsch` not rhyme) | pass | rapped 90 BPM | `Dann änderst du die Zahl ganz still und sagst: „Der Druck war falsch“` | `Die Zahlen sind nicht kompliziert, nur deine Rechnung ist es` (abstract) | Stress sketch matches; `Der Druck war falsch` slightly smooth but psychologically coherent excuse |
+| Kaliber | R1 | same; **not independent** (prior owner page-only edit) | 2026-12-15 | concern: `Das Revier hat Linoleum, ein Empfang, eine Uhr`; `ich bind nicht mal die Schuh` clipped | pass | n/a | pass | verses rapped 90 BPM, hook spoken | `Ich schreib den Namen meines Vaters, und ich schreib ihn falsch` | `Das Revier hat Linoleum, ein Empfang, eine Uhr` | Ending prepared, not surprise prop; spoken hook lands, changed last line pays off; cut-first: first-bus/heating line, `Sie legt die Waffe in die Kiste` |
+| Zeugenzeile | R1 | same | 2026-12-15 | concern: `Ich geh raus und dreh mich nicht` (missing `um`, rhyme-stunted) | pass (`Sicherungen`/`Zeugenzeile` need clean consonants) | n/a; end-rhyme design mostly unrhymed | pass | rapped 90 BPM | `Ich lass die Weste hängen, sie riecht nach der Schicht` | `Ich geh raus und dreh mich nicht` (rhyme stopgap) | Unrhymed stretch reads documentary; cut-first: shrug/takes pen line, signature detail; only clear end rhyme `nicht`/`nicht` |
+
+### Detailed notes
+
+- **Laufzettel:** `Du kommst mit deinem Lebenslauf und nennst ihn einen Beleg`
+  reads like written/argumentative German (plausible as deliberate irony relative
+  to the title, but not natural colloquial speech). `wenn der Beat kurz aussetzt,
+  weißt du nicht, wer du bist` lands immediately; `Angst, die sich verkleidet und
+  im Türrahmen steht` is a familiar personification with a concrete scene
+  location. Reviewer confirms `Beleg / längst` and `passiert / bist` do not rhyme
+  at all and `wegsieht / steht` is at most assonance/impure ending; same for
+  `Stichwort / wer du bist`.
+- **Rückgabe:** physical sequence fully followable; `Sie öffnet erst, als ich
+  die Haustür hinter mir hab` is natural spoken German and carries the decision.
+- **Nicht rangehen:** `Display` (`/aɪ̯/`) vs `flau` (`/aʊ̯/`) are different
+  diphthongs; `Bank / Rand` share only vague vowel similarity, not a rhyme tail.
+- **Spätschicht:** first six endings (`Mal / Dienstkleidung / Kurve /
+  weiterschläft / „ab sofort“ / groß`) form no coherent rhyme scheme.
+- **Technique §1, §2:** `Spalte / halte` = [ˈʃpaltə]/[ˈhaltə]; `Posten` has short
+  open /ɔ/, `Kosten` long closed /oː/; `kalkuliert / notiert / halbiert` rhyme on
+  the stressed final syllable `/iːɐ̯t/`, not as a multi.
+- **Technique §6:** `Kunden / Stunden` stress `/ʊndən/`; `Bericht / Gesicht`
+  rhyme on `-ICHT`; `rausgerechnet / angerechnet` different separable prefixes
+  carry main stress — no rhyme.
+- **Kaliber:** reviewer noted `ein Empfang` is less idiomatic than `Tresen` /
+  `Empfangsbereich`, and `Schuh` as clipped plural; cut-first suggestions are
+  editorial, not fails. The row cannot close the independent-review requirement.
+- **Zeugenzeile:** `Ich geh raus und dreh mich nicht` reads like a rhyme stopgap
+  for `nicht`; `um` is missing. Unrhymed stretch otherwise works as documentary
+  tone.
+
 ## 2026-12-14 - Blind A/B German rap (final: no superiority claim)
 
 A hand-compiled sheet was decoded first and gave **12/15**. It was wrong. An
