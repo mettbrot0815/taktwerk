@@ -36,20 +36,26 @@ twice*; the page enforces stage order per person but cannot enforce days —
 space the sittings when you can, and never discuss round-2 choices before
 all votes are in.
 
-**Hosting it (free, temporary):** a copy lives at `docs/session.html`, served
-by GitHub Pages from `main` at
+**Hosting it (free, temporary):** `docs/session.html` is generated from the
+template `.github/eval/human/session.html` by `make_session_page.py` (same
+folder) and served by GitHub Pages from `main` at
 `https://mettbrot0815.github.io/taktwerk/session.html` (enable once under
 Settings → Pages → Deploy from branch `main` `/docs` if it is not live yet).
-Keep the two copies in sync: edit `.github/eval/human/session.html`, then
-re-copy it to `docs/session.html`. Static hosting collects **no** data by
-itself — participants still download their export files and send them back.
-If you want answers to arrive automatically, create a free form endpoint
-(e.g. Formspree), paste its URL into `FORM_ENDPOINT` at the top of the
-script in both copies, and commit; exports then additionally POST each
-stage's answers there (the download stays as the participant's copy).
-Tell participants before the session which of the two paths is active.
-The page itself contains no blinding key and no texts — round-2 pack files
-still go to each listener person-to-person.
+Edit the template, then run `python .github/eval/human/make_session_page.py`
+and commit both files; CI enforces the generated copy (`--check`) plus the
+generator's `--self-test`. The generated page embeds the sanitized rhyme
+pairs (safe columns only — never the stratum answer key) and the frozen
+example ranking pack, so strict sessions 1–2 need no file loads; loading
+other datasets still works and overrides the embedded ones. Static hosting
+collects **no** data by itself — participants still download their export
+files and send them back. If you want answers to arrive automatically,
+create a free form endpoint (e.g. Formspree), paste its URL into
+`FORM_ENDPOINT` at the top of the template's script, regenerate, and
+commit; exports then additionally POST each stage's answers there (the
+download stays as the participant's copy). Tell participants before the
+session which of the two paths is active. The page itself contains no
+blinding key and no round-2 texts — round-2 pack files still go to each
+listener person-to-person (never embed them while round 2 is uncollected).
 
 ## What this produces
 

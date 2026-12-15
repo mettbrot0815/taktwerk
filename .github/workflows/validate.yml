@@ -65,6 +65,7 @@ jobs:
           python .github/eval/human/rhyme-gold/check_rhyme_set.py --self-test
           python .github/eval/human/rhyme-gold/score_rhyme_gold.py --self-test
           python .github/eval/human/rhyme-gold/score_rhyme_tool.py --self-test
+          python .github/eval/human/make_session_page.py --self-test
           python .github/eval/pilot/make_ab_packs.py --self-test
           python .github/eval/pilot/merge_meta.py --self-test
           python .github/eval/pilot/run_pilot.py --self-test
@@ -74,7 +75,7 @@ jobs:
           python .github/eval/pilot/r2/make_packs.py --self-test
           python .github/eval/pilot/r2/merge.py --self-test
       - name: Session page copies match
-        run: python -c "import pathlib,sys; sys.exit(0 if pathlib.Path('.github/eval/human/session.html').read_bytes()==pathlib.Path('docs/session.html').read_bytes() else 1)"
+        run: python .github/eval/human/make_session_page.py --check
       - name: Take-check alignment self-test (model-free)
         run: python tools/audio/take_check.py --self-test-align
 
