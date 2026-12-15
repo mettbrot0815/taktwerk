@@ -54,6 +54,8 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   (21); synced `jobs-example.json`, `NATIVE-REVIEW.md` questions/status,
   `RESULTS.md` follow-up record and `RESEARCH-TODO.md` B2. Recheck by native
   reviewers remains pending.
+- Handover refresh 2026-12-16: record current `main` `2725af6`, PR #131
+  `Posten/Kosten` correction status and verified run date.
 - Factual correction from the B4 fact-check: `Posten` and `Kosten` both have
   short open /ɔ/ (`[ˈpɔstn̩]`, `[ˈkɔstn̩]`) and are a clean two-syllable
   internal rhyme on `[ɔstn̩]`; corrected `rap-technique-examples.md` §1/table,
