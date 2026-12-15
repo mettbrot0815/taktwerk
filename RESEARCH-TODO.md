@@ -446,10 +446,11 @@ scoring; the tool/report fix itself does not.
       alignment against the lyric → per-line match and missing/extra words.
       Alignment + reporting done; Demucs end-to-end exercised 2026-12-14 on
       both Noir takes at the large model (see the progress note above).
-- [~] Report duration, estimated tempo and beats, vocal-active share, mean
+- [x] Report duration, estimated tempo and beats, vocal-active share, mean
       word match, per-line misses, and a verdict line that names the limit.
-      Done except the verdict wording: report ends with the measurement
-      disclaimer; vocal-active share and per-line misses are in.
+      Done 2026-12-15: text and JSON reports now carry a `verdict` line that
+      points at lines below full match or states the measurement-only limit;
+      vocal-active share and per-line misses are in. Never a quality verdict.
 - [x] Fix the default `--model tiny` (`take_check.py`). `tiny` hallucinated in a
       loop on sung German over a beat; the default is now `base`, transcription
       uses beam 5 plus VAD, and docstring and README say why (2026-12-14).
