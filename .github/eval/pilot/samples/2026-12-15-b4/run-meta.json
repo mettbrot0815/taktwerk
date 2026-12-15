@@ -1,0 +1,117 @@
+[
+ {
+  "tag": "W02-A1",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "case": "W02",
+  "arm": "A",
+  "run": 1,
+  "session": "ses_d84708920ffe9T88EkA4kHY4CV",
+  "exit": 0,
+  "chars": 2326,
+  "tools": [
+   "skill",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "b1e757843879b098aecc71e7458f9aa6017c0f81",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-A2",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "case": "W02",
+  "arm": "A",
+  "run": 2,
+  "session": "ses_d847086deffeY3bCnjcHs1j2ZK",
+  "exit": 0,
+  "chars": 1450,
+  "tools": [
+   "skill",
+   "read",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\craft.md",
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "b1e757843879b098aecc71e7458f9aa6017c0f81",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-A3",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "case": "W02",
+  "arm": "A",
+  "run": 3,
+  "session": "ses_d84708759ffe8owAxbTEHkbCEt",
+  "exit": 0,
+  "chars": 2542,
+  "tools": [
+   "skill",
+   "read",
+   "read"
+  ],
+  "reads": [
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\craft.md",
+   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+  ],
+  "skill_loaded": true,
+  "skill_commit": "b1e757843879b098aecc71e7458f9aa6017c0f81",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-B1",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "case": "W02",
+  "arm": "B",
+  "run": 1,
+  "session": "ses_d8470891effefTh1ak7f7qNPHK",
+  "exit": 0,
+  "chars": 1515,
+  "tools": [],
+  "reads": [],
+  "skill_loaded": false,
+  "skill_commit": "b1e757843879b098aecc71e7458f9aa6017c0f81",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-B2",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "case": "W02",
+  "arm": "B",
+  "run": 2,
+  "session": "ses_d8470891fffe8gCKTHc1Tz4lS6",
+  "exit": 0,
+  "chars": 2653,
+  "tools": [],
+  "reads": [],
+  "skill_loaded": false,
+  "skill_commit": "b1e757843879b098aecc71e7458f9aa6017c0f81",
+  "attempts": 1,
+  "stderr": ""
+ },
+ {
+  "tag": "W02-B3",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "case": "W02",
+  "arm": "B",
+  "run": 3,
+  "session": "ses_d84708921ffe0uBDVYmQJE6oFY",
+  "exit": 0,
+  "chars": 1895,
+  "tools": [],
+  "reads": [],
+  "skill_loaded": false,
+  "skill_commit": "b1e757843879b098aecc71e7458f9aa6017c0f81",
+  "attempts": 1,
+  "stderr": ""
+ }
+]
