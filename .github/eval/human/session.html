@@ -662,7 +662,7 @@ function renderSimple() {
     const done = el("div", "card");
     done.appendChild(el("h3", null,
       AB.round === 1 ? "Runde 1 geschafft — danke!" : "Auch Runde " + AB.round + " geschafft. Das reicht völlig — bitte speichern."));
-    done.appendChild(el("p", null, "Tippe jetzt auf „Speichern & schicken“ (unten). Weitermachen ist freiwillig."));
+    done.appendChild(el("p", null, "Tippe jetzt unten auf „Meine Stimmen speichern“. Weitermachen ist freiwillig."));
     const row = el("div", "row");
     const again = el("button", null, `Runde ${AB.round + 1}: neu gemischt`);
     again.addEventListener("click", () => {
@@ -671,7 +671,7 @@ function renderSimple() {
       saveAb(); renderSimple();
     });
     row.appendChild(again);
-    if (AB.votes.length) {
+    if (roundVotes.length) {
       const undo = el("button", null, "↶ Letzte Stimme zurück");
       undo.addEventListener("click", undoLastAbVote);
       row.appendChild(undo);
@@ -732,7 +732,7 @@ function renderSimple() {
   skipBtn.addEventListener("click", () => castAbVote(parsed, item, "skip"));
   smallRow.appendChild(skipBtn);
   const undoBtn = el("button", null, "↶ Stimme zurück");
-  undoBtn.disabled = !AB.votes.length;
+  undoBtn.disabled = !roundVotes.length;
   undoBtn.addEventListener("click", undoLastAbVote);
   smallRow.appendChild(undoBtn);
   const saveBtn = el("button", null, "Speichern & schicken");
@@ -798,8 +798,12 @@ function castAbVote(parsed, item, choiceRaw) {
   }
 }
 function undoLastAbVote() {
-  const v = AB.votes.pop();
-  if (!v) return;
+  // Undo only inside the current round: after "next round" starts, the last
+  // stored vote belongs to the finished round and must not be pulled into
+  // this round's queue.
+  const v = AB.votes[AB.votes.length - 1];
+  if (!v || v.round !== AB.round) return;
+  AB.votes.pop();
   if (AB.exportedIds.includes(v.id)) AB.removedVoteIds.push(v.id);
   AB.queue.unshift({ brief: v.brief, a: v.a, b: v.b, flip: v.flip, tier: v.tier || 2 });
   saveAb();
@@ -1844,8 +1848,22 @@ function seedEmbedded() {
   // returning browsers pick up updated pairs/packs; manually loaded
   // datasets survive while the fingerprint is unchanged.
   const refreshed = !!fp && storedFp !== fp;
-  if (hasPairs && (!S.setup.pairsText || refreshed)) S.setup.pairsText = pairs;
-  if (hasPack && (!S.setup.packText || refreshed)) S.setup.packText = JSON.stringify(pack);
+  const packJson = hasPack ? JSON.stringify(pack) : "";
+  if (hasPairs && (!S.setup.pairsText || refreshed) && S.setup.pairsText !== pairs) {
+    S.setup.pairsText = pairs;
+    for (const p of PERSONS) {
+      if (S.persons && S.persons[p]) {
+        S.persons[p].rhyme = blankPerson().rhyme;
+        S.persons[p].adjudication = blankPerson().adjudication;
+      }
+    }
+  }
+  if (hasPack && (!S.setup.packText || refreshed) && S.setup.packText !== packJson) {
+    S.setup.packText = packJson;
+    for (const p of PERSONS) {
+      if (S.persons && S.persons[p]) S.persons[p].ranking = blankPerson().ranking;
+    }
+  }
   if (refreshed) { try { localStorage.setItem(EMBED_KEY, fp); } catch (e) { /* ignore */ } }
 }
 function init() {
@@ -1929,17 +1947,21 @@ function init() {
   });
   document.getElementById("reset-all").addEventListener("click", () => {
     if (!confirm("Alle Antworten in diesem Browser löschen? Bereits heruntergeladene Dateien bleiben auf deinem Gerät.")) return;
-    localStorage.removeItem(STORE_KEY);
-    localStorage.removeItem(AB_KEY);
-    localStorage.removeItem(EMBED_KEY);
+    try {
+      localStorage.removeItem(STORE_KEY);
+      localStorage.removeItem(AB_KEY);
+      localStorage.removeItem(EMBED_KEY);
+    } catch (e) { /* storage blocked: the in-memory reset below still applies */ }
     S = defaultState();
     AB = {
       tester: "", packText: "", fileName: "", sessionId: "", votes: [], queue: [],
       round: 1, nextSeq: 1, exportedIds: [], removedVoteIds: [], lastSentKey: "", seenBriefs: [],
     };
     seedEmbedded();
-    save(); saveAb(); renderAll();
+    setMode(S.mode);
+    saveAb(); renderAll();
     setStatus(document.getElementById("global-status"), "Alles gelöscht. Bitte Vorbereitung und Schritte neu laden.", true);
+    setStatus(document.getElementById("ab-status"), "Alles gelöscht. Bitte Text-Datei und Code neu eingeben.", true);
   });
   try {
     renderAll();

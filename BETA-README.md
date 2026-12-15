@@ -28,6 +28,7 @@ Or unzip this package. You get one folder named `taktwerk`.
    If the answer is `none`, the folder is in the wrong place.
 3. Read `BETA.md` for the 15-minute session and the report form.
 
+Windows is the only supported platform; Linux and macOS are not supported.
 Python 3.12+ is needed only for the checker. The core needs no packages.
 Optional G2P and audio tools install into `tools/.venv`:
 
@@ -105,12 +106,14 @@ taktwerk/
 ## Check it
 
 ```sh
+python scripts/doctor.py
 python scripts/validate_skill.py .
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
 python scripts/check_update.py --self-test
 python scripts/rhyme_lab.py --self-test
 python scripts/flow_check.py --self-test
+python scripts/pronunciation_sheet.py --self-test
 python scripts/setup_tools.py --self-test
 python tools/audio/take_check.py --self-test
 ```
