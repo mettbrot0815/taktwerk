@@ -147,6 +147,11 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
+- Intros are not a default section: SKILL.md's shape rule and craft.md's
+  rap-shape arithmetic now say an `[Intro]`/`[Outro]` is added only when it
+  does a job nothing else does (most songs start at Verse 1 or the hook) —
+  after friend-test songs kept opening with formulaic three-line fragment
+  intros copied from the "standard shape" template.
 - Second-reader verdicts are written in the language of the lyrics
   (German text → German verdict): the template previously never said so,
   and a test reader returned an English verdict on a German text, losing
