@@ -1,14 +1,17 @@
 # Second reader
 
-A fresh-context subagent is a **DEEP tool**: the last text check in an explicit
-review, audit or benchmark, not a step in ordinary writing. It is a second pair
-of eyes, not a judge and not a native ear.
+A fresh-context subagent is a **DEEP tool**: the second-look step for a DEEP
+new song, review, audit or benchmark — the last text check before delivery,
+when the host has one. It is a second pair of eyes, not a judge and not a
+native ear.
 
 QUICK runs no subagent. Do not start a reader for a normal verse, 16er, hook or
 straightforward rewrite, and do not turn a QUICK request into a DEEP workflow
-just to obtain one. Run it when the user asks for a review or audit (DEEP), or
-when the user explicitly asks for a second opinion, and when the host has a
-subagent.
+just to obtain one. In DEEP, run it on the checker-clean candidate text before
+delivery (new song, review or audit), or when the user explicitly asks for a
+second opinion. If the host has no subagent, use the Hosts fallback below and
+disclose it in the evidence line — "no reader available" is a stated skip,
+not a silent one.
 
 ## Contents
 
@@ -24,14 +27,19 @@ be wrong. Treat its verdict as a diagnosis, not a score.
 
 ## When to run it
 
+- A DEEP new song (full package), on the checker-clean candidate, before delivery.
 - A DEEP review, audit or benchmark of a finished text, before the user spends
   credits.
 - An explicit second opinion the user asked for.
 - An L2 or L3 rewrite, when the request is already DEEP or the user asked for a
   check before the result is shown.
 - Not for a QUICK draft, a one-line question or a title list. For an eight-bar
-  rap draft, use the five-pass review in `rap.md` §10 first; a reader is optional
-  even in DEEP.
+  rap draft, use the five-pass review in `rap.md` §10 first; the reader attaches
+  to the full DEEP package, not to fragments.
+- Edits after the reader: re-run the checker at minimum, and the reader again
+  if the hook or shape changed — or disclose the post-reader edits in the
+  evidence line. A verdict on an intermediate draft does not cover the
+  delivered text.
 
 ## What to pass
 
@@ -65,7 +73,11 @@ MUST SURVIVE:
 CHECKER OUTPUT:
 ...
 
-Read the text once as a listener, once as an editor. For German rap, inspect
+Read the text once as a listener, once as an editor. Judge the hook: a claim
+or image that survives repetition, or the premise/title restated? For each
+stanza: what changes (want, stakes, knowledge, role)? Flag filler stanzas,
+event lists without escalation, and props or details that are introduced
+and never paid off. For German rap, inspect
 the actual spoken language, not only spelling or grammatical acceptability.
 Check case and verb government, collocations, word order, particles, register,
 regional vocabulary and whether the speaker would plausibly use the phrase.
@@ -87,6 +99,7 @@ HARD ERRORS: only clear factual, grammatical or structural breaks
 GERMAN IDIOM RISKS: line N — phrase; why it may sound unnatural / regional / deliberate / uncertain
 RHYME MAP: line pairs — audible pattern or UNKNOWN; do not certify from spelling
 FLOW / PERFORMANCE RISKS: line N — likely stress, breath, phrase or density issue
+HOOK & SHAPE: hook verdict (claim/image vs premise repetition); per-stanza change; unpaid props/details — or NONE
 FIRST THREE FIXES:
 1. line N — highest-impact repair and reason
 2. line N — next repair and reason
@@ -110,6 +123,11 @@ Do not rewrite a line or give a score. If it is good, say SHIP and stop.
 - If it says SHIP, still finish the DEEP mechanics you started, read the text
   aloud, and still get a native ear for pronunciation.
 - Report the verdict and what you rejected.
+- The scope is not yours to narrow: a reader briefed only on language, wit or
+  grammar, capped ("at most N pairs", "max 3 flat lines"), or run on an
+  intermediate draft you then substantially edit does not count as the DEEP
+  second look. Use the prompt above, in full, on the checker-clean text — or
+  disclose the deviation in the evidence line.
 
 ## Hosts
 
