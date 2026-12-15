@@ -147,6 +147,15 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   lock, noted once in delivery); audio tools (librosa/whisper/demucs)
   stay opt-in for rendered-take analysis only, with one explicit yes
   because of download size. Text work never needs audio installs.
+- First friend-test fixes (private reports mailbox): wizard questions are
+  sequential by rule now — the mode line alone in its own message, one
+  content question per message, a `craft.md` §1 move proposes material
+  without answering the wizard, and QUICK asks at most one question (the
+  missing subject) instead of replaying the DEEP list; `flow_check.py`
+  exits 1 with `ERROR no lyrics` on empty/metadata-only input instead of
+  a vacuous pass; the eval README's stale QUICK-default line aligned to
+  DEEP (`BETA.md` was already correct in the published 5.23.2 zip — the
+  reporter's copy predated the alignment).
 - Ask before rendering: after delivering a draft or package the agent
   offers the next step (work on lyrics / work on style / render to Suno)
   and never generates or uploads unasked — a request to write is not a
