@@ -16,8 +16,10 @@ do not own it.
 - Version: 5.23.2, public beta (metadata version on `main`; `v5.23.2` is the
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
-- Git state: `main` contains `v5.23.2` (pre-release GitHub Release) plus the
-  later audit and tooling PRs. 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
+- Git state: `main` at `2725af6` (2026-12-16) contains `v5.23.2`
+  (pre-release GitHub Release) plus the later audit and tooling PRs through
+  #131 (native-review page, Windows-only support, B4 experiment, review
+  notes/line fixes, `Posten/Kosten` correction). 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
   bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
   2026-12-14), 5.22.5 (PR #38, 2026-12-13, `e82e8a1`) and the render-evidence
@@ -33,9 +35,8 @@ do not own it.
 
 ## Next session — open items
 
-Written 2026-12-15 at `main` after PR #126 (v5.23.2 tagged 2026-12-15;
-`main` has moved past it and is the canonical distribution - see the release
-item below).
+Updated 2026-12-16 at `main` after PR #131 (v5.23.2 tagged 2026-12-15;
+`main` is the canonical distribution - see the release item below).
 Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Blocked on the owner:**
@@ -77,7 +78,9 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
   band **signal** (n=3, one brief/model; not a quality claim). Evidence in
   `.github/eval/pilot/samples/2026-12-15-b4/`; a larger pre-registered
   experiment would be needed before any broader claim. Side finding:
-  `Posten/Kosten` is a valid rhyme — fixture/W14 correction tracked separately.
+  `Posten/Kosten` is a valid rhyme — fixture/W14/reviewer-question correction
+  merged in PR #131; reviewer-1's earlier false confirmation retracted pending
+  recheck.
 - **B3 evaluation ledger**: 12 of 14 registered cases unrun (3 generations
   per writing case, 3 passes per review case, every sample kept).
   `.github/eval/RESULTS.md` holds the rows.
@@ -339,7 +342,7 @@ these.
 ## Verified before handover
 
 Run the canonical list in `RELEASE.md` section 3. Last full run on the
-development host: 2026-12-15, all commands passed (the audio self-test ran
+development host: 2026-12-16, all commands passed (the audio self-test ran
 in `tools/.venv`). CI runs the core and eval self-tests on Windows only
 (Linux and macOS are unsupported); the G2P/audio smoke tests run in
 `optional-tools`; secret scanning runs in pre-commit and in the CI
