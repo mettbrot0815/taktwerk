@@ -111,10 +111,12 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
   (session reset clears simple-mode votes, embed fingerprint reseed,
   generator hardening, flow_check --bars warnings). Cycle 20 (whole-tree
   review, 2026-12-15) fixed simple-mode undo across rounds, reset restoring
-  the default mode and surviving blocked storage, and stale/doc-support
-  drift; Linux and macOS are now marked unsupported and the CI matrix is
-  Windows-only. Residual accepted: version guards unreachable on
-  Python <= 3.9 (loud traceback, doctor.py still gates cleanly).
+  the default mode and surviving blocked storage, stale strict-mode answers
+  after an embedded-data refresh, and doc-support drift; Linux and macOS are
+  now marked unsupported and the CI matrix is Windows-only (the `Protect
+  main` ruleset requires only `checks (windows-latest)`). Residual accepted:
+  version guards unreachable on Python <= 3.9 (loud traceback, doctor.py
+  still gates cleanly).
 - Known accepted residuals: interpreter identity is directional for
   install-root/Scripts-junction layouts (documented in code, pinned by
   self-tests).

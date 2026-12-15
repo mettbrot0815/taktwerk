@@ -1848,8 +1848,22 @@ function seedEmbedded() {
   // returning browsers pick up updated pairs/packs; manually loaded
   // datasets survive while the fingerprint is unchanged.
   const refreshed = !!fp && storedFp !== fp;
-  if (hasPairs && (!S.setup.pairsText || refreshed)) S.setup.pairsText = pairs;
-  if (hasPack && (!S.setup.packText || refreshed)) S.setup.packText = JSON.stringify(pack);
+  const packJson = hasPack ? JSON.stringify(pack) : "";
+  if (hasPairs && (!S.setup.pairsText || refreshed) && S.setup.pairsText !== pairs) {
+    S.setup.pairsText = pairs;
+    for (const p of PERSONS) {
+      if (S.persons && S.persons[p]) {
+        S.persons[p].rhyme = blankPerson().rhyme;
+        S.persons[p].adjudication = blankPerson().adjudication;
+      }
+    }
+  }
+  if (hasPack && (!S.setup.packText || refreshed) && S.setup.packText !== packJson) {
+    S.setup.packText = packJson;
+    for (const p of PERSONS) {
+      if (S.persons && S.persons[p]) S.persons[p].ranking = blankPerson().ranking;
+    }
+  }
   if (refreshed) { try { localStorage.setItem(EMBED_KEY, fp); } catch (e) { /* ignore */ } }
 }
 function init() {
