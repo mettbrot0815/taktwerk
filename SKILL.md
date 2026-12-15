@@ -164,7 +164,10 @@ orthographic, stress labelled unverified. Audio tools only for analyzing a
 rendered take the user brings: one explicit yes first (large), never for text.
 Rendering via Suno MCP uses Custom mode with the field mapping in
 `references/suno-workflows.md` §4 — never description-only for a validated
-package, and verify the stored style afterwards.
+package, and verify the stored style afterwards. **Never generate or upload
+unasked:** after delivering a draft or package, offer the next step
+(work on the lyrics / work on the style / render to Suno) and wait for an
+explicit go for that render; a request to write is not a request to render.
 
 ### Shared writing principles
 
