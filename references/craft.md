@@ -199,8 +199,10 @@ in bars first, then check the character count:
 | Bridge | 4–8 | 11–21 s | ~210–420 |
 | Outro | 4 | 11 s | — |
 
-The standard rap shape — intro, hook, verse, hook, verse, hook, outro — is 64
-bars, about 2:51 at 90 BPM. A sung song with two verses, three choruses and a
+The rap shape with an earned intro — intro, hook, verse, hook, verse, hook,
+outro — is 64 bars, about 2:51 at 90 BPM; without the intro (most songs start
+at the hook or Verse 1) it is 60. An intro that merely restates the premise
+in fragments is dead bars: cut it and let Verse 1 or the hook open. A sung song with two verses, three choruses and a
 bridge is the same length. If the user names a target ("drei Minuten", "radio
 edit"), convert it to bars before writing and count as you go. The
 `1,200–2,500 characters` in `SKILL.md` is that budget seen from the page side,
