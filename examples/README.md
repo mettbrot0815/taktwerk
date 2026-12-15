@@ -10,9 +10,9 @@ German, rhyme quality, rap flow, originality or performance quality.
 
 | File | Purpose | What has been checked | What has not been established |
 |---|---|---|---|
-| `example-de.txt` (`Kaliber`) | Full German narrative-rap package and historical Free-plan render fixture | Package structure, checker mechanics, render-package consistency; the source lyric and `jobs-example.json` are kept in sync | Independent native-rapper review of idiom, rhyme and performance; review whether the final open-drawer image is sufficiently prepared |
-| `example-de-rap-16.txt` (`Zeugenzeile`) | 16-line Free-plan `v6-mini` baseline from 9 Dec 2026; retain for render-adherence regression | 16 written lines and automated lyric checks; two historical takes were recorded in `HANDOVER.md` | It is not a gold-standard lyric. Story logic, phrase naturalness, end-rhyme design and native performance still need a focused rewrite/review |
-| `.github/eval/fixtures/rap-examples.md` | Four original 8-bar teaching drafts: battle, storytelling, trap/melodic and street portrait (repository-only evaluation material) | Each fenced package has one 8-line verse and an `[End]`; annotations describe intended rhyme choices | No independent native German rap panel has certified the wording, sound or pocket |
+| `example-de.txt` (`Kaliber`) | Full German narrative-rap package and historical Free-plan render fixture | Package structure, checker mechanics, render-package consistency; the source lyric and `jobs-example.json` are kept in sync; reviewer-1 native read 2026-12-15 (two flagged lines revised; row not independent) | Independent native-rapper review of idiom, rhyme and performance; recheck of revised lines; review whether the final open-drawer image is sufficiently prepared |
+| `example-de-rap-16.txt` (`Zeugenzeile`) | 16-line Free-plan `v6-mini` baseline from 9 Dec 2026; retain for render-adherence regression | 16 written lines and automated lyric checks; two historical takes were recorded in `HANDOVER.md`; line 21 revised after reviewer-1 native read 2026-12-15 (`um` added) | It is not a gold-standard lyric. Independent native review, recheck of the revised line, and a fresh performance read on the revised text remain open |
+| `.github/eval/fixtures/rap-examples.md` | Four original 8-bar teaching drafts: battle, storytelling, trap/melodic and street portrait (repository-only evaluation material) | Each fenced package has one 8-line verse and an `[End]`; annotations describe intended rhyme choices; reviewer-1 native read 2026-12-15 (Laufzettel and Spätschicht lines revised) | No independent native German rap panel has certified the wording, sound or pocket; revised lines await native recheck |
 | `example-de-pop.txt` | German pop fixture, not a rap benchmark | Package and song-structure checks; standard spelling | Native singer review and rendered melody/pronunciation |
 | `example-en.txt` | English indie-folk fixture | Package and song-structure checks | Independent English-language songwriting review |
 | `jobs-example.json` | Example render package containing `Kaliber` and an English song | Schema, source freshness and lyric/package consistency | Whether the style metadata and actual takes behave as intended on every account tier |
@@ -22,6 +22,13 @@ German, rhyme quality, rap flow, originality or performance quality.
 The STYLE does not name a pocket, so either the style or the lyric should move.
 Until a native read decides, treat the file as a technical-pocket narrative, not
 a relaxed one, and do not read the 25 relaxed warnings as a defect count.
+
+**Revision note (2026-12-15).** `Zeugenzeile` line 21 gained `um` and two
+`Kaliber` lines changed (`Schuhe`, `’nen Tresen`) after reviewer-1 native
+review. The Free-plan take notes in `HANDOVER.md` predate these line edits and
+remain the historical baseline; the old text stays in git history (`f59c182`).
+Record a fresh render check before attaching new performance claims to the
+revised text.
 
 ## Free-plan evidence
 
