@@ -30,6 +30,9 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   (now includes `score_rhyme_tool --self-test`, `make_session_page --self-test`
   and `--check`, and `take_check --self-test-align`), HANDOVER version/tag/
   CI state, BETA/BETA-README checks, and tool READMEs.
+- B4 rhyme-claim experiment pre-registered for W02 (3 samples per arm,
+  `opencode-go/deepseek-v4.1-flash`, same IPA rhyme-minimum rubric and bands);
+  generation not started.
 - Native review page: `docs/native-review.html` (generated from current
   fixtures by `.github/eval/human/make_native_review.py`, hosted alongside the
   session page) gives reviewers a phone-friendly German form with eight items,
