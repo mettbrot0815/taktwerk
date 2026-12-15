@@ -17,7 +17,8 @@ The promise being tested: **German that sounds German.**
   Cursor, GitHub Copilot, Cline, Windsurf or any other client that reads the
   [Agent Skills](https://agentskills.io) format.
 - Python 3.12+ if you want the validator. The core is stdlib only; no packages
-  to install.
+  to install. Run `python scripts/doctor.py` to check first (Windows:
+  `py -3.12 scripts/doctor.py` if plain `python` resolves older).
 - Optional: `python scripts/setup_tools.py --all` creates `tools/.venv` with
   German IPA (`gruut`), audio take analysis (`librosa`) and transcription
   (`faster-whisper`). Skip it and the core still works.
