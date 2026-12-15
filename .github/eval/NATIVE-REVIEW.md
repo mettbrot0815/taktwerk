@@ -77,8 +77,8 @@ and would anchor the answer. Compare afterwards.
 These are the points the maintainers are least sure about. Answer them directly.
 
 **Laufzettel (battle)**
-- Is `Du kommst mit deinem Lebenslauf und nennst ihn einen Beleg` a sentence a
-  rapper would say, or does it read as written German?
+- Is `Du kommst mit deinem Lebenslauf, als wär er ein Beleg` a sentence a
+  rapper would say, or does it still read as written German?
 - Does `wenn der Beat kurz aussetzt, weißt du nicht, wer du bist` land on first
   hearing, or does it need the craft note?
 - Is `Angst, die sich verkleidet und im Türrahmen steht` a live image or a
@@ -100,8 +100,8 @@ These are the points the maintainers are least sure about. Answer them directly.
 
 **Spätschicht (street portrait)**
 - Does the camera movement (kiosk → bus → kiosk) read as one scene?
-- Is `Die Stadt macht Überstunden, keiner schreibt sie auf` a real closing line
-  or a slogan?
+- Is `Über dem Kiosk brennt noch Licht, die Straße bleibt still` a real closing
+  image or too quiet/soft a fade after the concrete observations?
 - Is `aus / auf` correctly labelled assonance rather than end rhyme?
 
 **Technique annotations**
@@ -154,6 +154,10 @@ dimension; add the exact line.
 - Verdicts recorded: reviewer 1 only; findings in `RESULTS.md` under
   `2026-12-15 - Native German review, reviewer 1 of minimum 3`. Minimum three
   independent reviewers not reached.
+- Text revisions after reviewer 1 (2026-12-15): `Laufzettel` lines 1 and 8,
+  `Spätschicht` line 8, `Kaliber` lines 21 and 30, `Zeugenzeile` line 21.
+  The revised lines await native recheck; old text stays in git history
+  (`f59c182`).
 
 Until section 8 changes, every passage in `.github/eval/fixtures/rap-examples.md`
 and `.github/eval/fixtures/rap-technique-examples.md` stays an **editorial
