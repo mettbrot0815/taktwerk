@@ -397,6 +397,13 @@ in `tools/.venv`). CI runs the core and eval self-tests on Windows only
   beat (observed 2026-12-14), and `large-v3-turbo` is the reference when a
   line-level check matters. Beat tracking is an estimate and the transcript is a
   model output; the ear still decides.
+- **SKILL.md token warning accepted deliberately (2026-12-15).** The body is
+  ~5,650 chars/4 est. (396 lines, under the 500-line cap). The ~5,000-token
+  Claude Code compaction cutoff lands at the start of the Scripts section,
+  after the wizard, workflow, handback, bar and edit levels, so every
+  always-needed instruction is re-attached; the rest stays in references or
+  script `--help`. `validate_skill.py` warns past ~5,000 and errors past
+  ~8,000; keep detail in `references/` if this grows.
 - **The second reader is a DEEP tool.** A fresh-context subagent gets the brief,
   the text and the checker output and returns `SHIP / REVISE / REJECT` with line
   numbers. It may not rewrite. QUICK runs none; a normal verse, hook or
