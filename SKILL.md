@@ -2,7 +2,7 @@
 name: taktwerk
 description: Write, critique, rework and validate German and English song lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
 license: CC-BY-4.0 for text, MIT for code
-compatibility: Python 3.12+; core scripts tested on Windows and Linux. Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
+compatibility: Python 3.12+; core scripts supported and tested on Windows only (Linux and macOS are not supported). Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
   version: "5.23.2"
@@ -368,8 +368,8 @@ mid-run. Each script's
   from the hashed lockfiles in `tools/locks/`; confirmation comes before
   downloads (DEEP exception: gruut only, see DEEP), and system binaries are
   never installed silently. Use the venv
-  Python for optional tools (`tools/.venv/Scripts/python.exe` on Windows,
-  `tools/.venv/bin/python` elsewhere); `tools/audio/take_check.py` reads a
+  Python for optional tools (`tools/.venv/Scripts/python.exe` on the supported
+  Windows platform); `tools/audio/take_check.py` reads a
   rendered take against the written grid (`--transcribe` for a transcript).
 - `scripts/check_jobs.py [--strict] jobs.json` - render-package validation
   (shape, keys, models, settings, in-package sources); each lyric is checked

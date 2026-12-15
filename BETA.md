@@ -16,6 +16,7 @@ The promise being tested: **German that sounds German.**
 - An agent that reads Agent Skills: OpenCode, Claude Code, Codex, Gemini CLI,
   Cursor, GitHub Copilot, Cline, Windsurf or any other client that reads the
   [Agent Skills](https://agentskills.io) format.
+- Windows is the only supported platform. Linux and macOS are not supported.
 - Python 3.12+ if you want the validator. The core is stdlib only; no packages
   to install. Run `python scripts/doctor.py` to check first (Windows:
   `py -3.12 scripts/doctor.py` if plain `python` resolves older).
@@ -56,7 +57,7 @@ python scripts/setup_tools.py --all
 That creates `tools/.venv` and installs the optional G2P/audio tools there. It
 never touches your system Python. On Windows use
 `tools/.venv/Scripts/python.exe` for `rhyme_lab.py --g2p gruut` and
-`tools/audio/take_check.py`; on macOS/Linux use `tools/.venv/bin/python`.
+`tools/audio/take_check.py`.
 
 ## Keeping it current
 
