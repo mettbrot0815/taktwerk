@@ -139,7 +139,8 @@
   <details class="card strict-only" id="setup-card" open>
     <summary style="font-size:24px;font-weight:700;cursor:pointer">Vorbereitung (Sitzungsleitung, einmalig)</summary>
     <p>Lade die beiden Datensätze, die alle brauchen. Danach erscheinen die
-    Schritte von selbst.</p>
+    Schritte von selbst. Beide sind bereits in der Seite eingebettet — laden
+    musst du nur, wenn du andere Daten willst.</p>
     <p id="submit-note" class="muted"></p>
     <div class="row">
       <div class="grow">
@@ -182,6 +183,8 @@
   werden.
 </footer>
 
+<script type="application/json" id="embedded-pairs">__EMBEDDED_PAIRS_JSON__</script>
+<script type="application/json" id="embedded-ranking-pack">__EMBEDDED_RANKING_PACK_JSON__</script>
 <script>
 "use strict";
 /* Optional: URL eines Formular-Endpunkts (z. B. Formspree, kostenlos).
@@ -1817,9 +1820,25 @@ function collapseSetupIfReady() {
   const d = document.getElementById("setup-card");
   if (d && S.setup.pairsText && S.setup.packText) d.open = false;
 }
+function embeddedJson(id) {
+  try {
+    const n = document.getElementById(id);
+    if (!n) return null;
+    const t = n.textContent.trim();
+    if (!t || t.includes("__EMBEDDED_")) return null;
+    return JSON.parse(t);
+  } catch (e) { return null; }
+}
+function seedEmbedded() {
+  const pairs = embeddedJson("embedded-pairs");
+  if (!S.setup.pairsText && typeof pairs === "string" && pairs.trim()) S.setup.pairsText = pairs;
+  const pack = embeddedJson("embedded-ranking-pack");
+  if (!S.setup.packText && pack && typeof pack === "object") S.setup.packText = JSON.stringify(pack);
+}
 function init() {
   load();
   loadAb();
+  seedEmbedded();
   if (!AB.tester && typeof location !== "undefined") {
     const codeParam = new URLSearchParams(location.search).get("code");
     if (codeParam && validateTester(codeParam)) { AB.tester = codeParam; saveAb(); }
@@ -1900,6 +1919,7 @@ function init() {
     localStorage.removeItem(STORE_KEY);
     S = { setup: { pairsText: "", packText: "" }, labelsFiles: { A: "", B: "" }, person: "P1", persons: {} };
     for (const p of PERSONS) S.persons[p] = blankPerson();
+    seedEmbedded();
     save(); renderAll();
     setStatus(document.getElementById("global-status"), "Alles gelöscht. Bitte Vorbereitung und Schritte neu laden.", true);
   });
