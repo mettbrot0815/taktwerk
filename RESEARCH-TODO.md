@@ -512,12 +512,16 @@ what the tool reports, and it says so.
       three independent passes. Record model/agent, prompt, output, notes and
       regressions; keep every sample, not the best one. `.github/eval/RESULTS.md`
       holds the blank rows.
-- [ ] **B4 Rhyme-claim experiment.** Rewrite the rule as specified in
+- [~] **B4 Rhyme-claim experiment.** Rewrite the rule as specified in
       `QUALITY-TODO.md` (primary-stress anchor for claimed spans, echo instead
       of multi for stem/suffix-only pairs), add stress level to `rhyme_lab.py`
       output, re-run W02 with the same harness, cross-check **both** arms with
       the same script, compare over-claim rate. Do not claim improvement on this
       sample alone.
+      Progress 2026-12-15: pre-registered in
+      `.github/eval/BLIND-TEST-PREREG-2026-12-B4.md` before generation (W02,
+      3 samples per arm, `opencode-go/deepseek-v4.1-flash`, same rhyme-minimum
+      rubric and bands); run not started.
 - [x] **B5 W02 loading gap.** Ten rap slots across two models, every
       `run-meta.json` lists `references/rap.md` under `reads`. Two of ten probes
       passed on 2026-12-13; that is not the gate.

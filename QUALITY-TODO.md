@@ -266,8 +266,11 @@ Later documentation-only commits do not change this code baseline.
   example and jobs checks), package inspected (41 entries, no caches, venvs
   or repo-only folders), and the clean-install test passed inside the
   extracted zip. This 5.11.9 section is historical.
-- [ ] Rhyme-claim rule experiment: guidance shipped in 5.12.0, effect **not yet
-  measured**. The
+- [~] Rhyme-claim rule experiment: guidance shipped in 5.12.0, effect **not yet
+  measured**; pre-registered 2026-12-15 in
+  `.github/eval/BLIND-TEST-PREREG-2026-12-B4.md` (W02, both arms, 6 samples,
+  pinned `opencode-go/deepseek-v4.1-flash`, same IPA rubric both arms; run not
+  started). The
   2026-12-11 pilot's judges reported that the skill arm over-claimed rhyme spans
   (prefix echo labelled a rhyme, a three-syllable span whose third syllable
   differs, a multi resting on a compound's secondary stress). Only arm A was

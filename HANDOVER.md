@@ -71,9 +71,10 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 **Decisions pending (owner go/no-go):**
 
 - **B4 rhyme-claim experiment**: the rule shipped in 5.12.0; its effect is
-  unmeasured. Re-run W02 with the same harness, cross-check both arms with
-  one script, compare over-claim rates. Pre-register prompts/bands before
-  generating; do not claim improvement on this sample alone.
+  unmeasured. Pre-registered 2026-12-15 in
+  `.github/eval/BLIND-TEST-PREREG-2026-12-B4.md` (W02, 3 per arm,
+  `opencode-go/deepseek-v4.1-flash`, same rubric/bands both arms); generation
+  not started. Do not claim improvement on this sample alone.
 - **B3 evaluation ledger**: 12 of 14 registered cases unrun (3 generations
   per writing case, 3 passes per review case, every sample kept).
   `.github/eval/RESULTS.md` holds the rows.
