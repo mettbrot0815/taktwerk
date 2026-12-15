@@ -37,9 +37,10 @@ python .github/eval/pilot/make_blind.py --samples out/pilot --seed <private>
 commit, exit code, tool list, read paths, session id, attempts). A run is accepted
 at exit 0 with at least `--min-chars` characters (default 40), so a short W04 hook
 is not rejected. `--seed` is required and private. `make_blind.py` writes two
-blind packs per case (forward and reverse order) into the samples folder and the
-key outside it (default sibling `out/pilot-key/key.json`; override with
-`--key-out`).
+blind packs per case (forward and reverse order) into the samples folder (or
+`--out`; an explicit output folder must be empty or hold only earlier blind
+packs) and the key outside it (default sibling `out/pilot-key/key.json`;
+override with `--key-out`).
 
 `--briefs <file.json>` replaces the built-in W01-W05 cases with a JSON object of
 `{"case id": "brief"}`, in iteration order. Round 2 uses this with
