@@ -14,6 +14,8 @@ at all; this script only reports what is present.
 Exit 0 = core ready, 1 = Python too old or core files missing, 2 = bad usage.
 """
 
+from __future__ import annotations
+
 import importlib.util
 import json
 import re
@@ -179,13 +181,17 @@ def venv_probe() -> dict:
     }
 
 
+def python_ok(info: tuple[int, ...] = sys.version_info) -> bool:
+    return info >= (3, 12)
+
+
 def report() -> dict:
     missing = core_missing()
     return {
         "skill": "taktwerk",
         "version": skill_version(),
         "python": sys.version.split()[0],
-        "python_ok": sys.version_info >= (3, 12),
+        "python_ok": python_ok(),
         "core_ok": not missing,
         "core_missing": missing,
         "optional": optional_tools(),
@@ -224,6 +230,9 @@ def self_test() -> int:
     assert data["skill"] == "taktwerk"
     assert isinstance(data["version"], str) and data["version"]
     assert isinstance(data["python_ok"], bool)
+    assert python_ok((3, 11, 9)) is False
+    assert python_ok((3, 12, 0)) is True
+    assert python_ok((3, 13, 1)) is True
     assert isinstance(data["core_missing"], list)
     assert set(data["optional"]) == set(OPTIONAL)
     assert all(isinstance(value, bool) for value in data["system"].values())
