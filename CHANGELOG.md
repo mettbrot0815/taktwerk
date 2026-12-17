@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- v6.1 vocal-stacking guard: `references/suno.md` and `references/genres.md`
+  now treat vocal multiplicity (`doubled`, `double-tracked`, `harmony stack`,
+  `layered harmonies`, `gang vocals`, `choir`, `crowd`) as opt-in and warn
+  against combining it with wide/cathedral/hall reverb on a lead hook;
+  `ad-libs` is removed from Style examples and genre cards (use sparse
+  parentheticals/`[Ad-lib]` or Exclude); Exclude defaults and cue examples
+  were updated. `check_song.py` warns on `ad-libs` in Style, stacked vocal
+  wording plus reverb/width in Style, and stacking words in chorus/hook cues,
+  with regression tests in `check_song.py` and `check_jobs.py` self-tests.
 - `check_jobs.py`: accept the `v6.1` and `v6.1-wild` model labels already
   listed in `references/suno.md` (previously job packages using them were
   rejected with `model 'v6.1' not one of ...`). The self-test now compares
