@@ -6,15 +6,17 @@
   hooks on it (4/10 clean after hardening vs 10/10 clean on v6). `references/suno.md`
   and `docs/v6-1-chorus-stacking.md` now prefer `v6` for a finished dry
   single-lead song, tell you to check the model selector, and explain the v6.1
-  hardening/retry path if v6 is unavailable. `check_jobs.py` warns on jobs using
-  `v6.1`/`v6.1-wild` about the observed stacking regression.
+  hardening/retry path if v6 is unavailable. `check_jobs.py` stays
+  model-neutral: a v6.1 label is not an error or warning, so deliberate stacked
+  v6.1 songs and wild exploration packages still pass `--strict`.
 - v6.1 chorus/hall stacking guard: `check_song.py` now warns (never errors)
   when STYLE carries `ad-libs`, when a stacking term (`doubled`,
   `double-tracked`, `harmony stack`, `layered harmonies`, `backing vocals`,
   `gang vocals`, `gang shouts`, `choir`, `crowd`, `call-and-response`) sits
   with `wide`/`hall`/`cathedral`/`cavernous` reverb, or when a
-  chorus/hook/final-chorus header names a stack or hall reverb; `check_jobs.py`
-  inherits the warnings and both self-tests cover them. `references/suno.md`
+  chorus/hook/final-chorus header names a stack or hall reverb (also in
+  `--lyrics-only` mode, where STYLE may be absent); `check_jobs.py` inherits the
+  warnings and both self-tests cover them. `references/suno.md`
   and `references/genres.md` keep `ad-libs` out of STYLE, make the dry
   single-lead hook the default, list `choir, crowd, gang vocals, stacked
   harmonies, backing vocals` as Exclude defaults, label the deliberate stacks
