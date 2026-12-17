@@ -23,7 +23,7 @@ from pathlib import Path
 
 import check_song
 
-MODELS = {"v6", "v6-wild", "v6-mini"}
+MODELS = {"v6", "v6.1", "v6-wild", "v6.1-wild", "v6-mini"}
 REQUIRED = ("order", "id", "title", "style", "lyrics", "model", "settings")
 OPTIONAL = ("negative_style", "source", "optional")
 SETTINGS_RANGES = {"variety": (0, 4), "weirdness": (0, 100), "style_influence": (0, 100)}
@@ -33,6 +33,23 @@ ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 def normalize(text: str) -> str:
     return " ".join(text.split())
+
+
+def documented_models(path: Path) -> set[str]:
+    """Read model labels from the first column of the Suno model table."""
+    labels: set[str] = set()
+    in_models = False
+    for line in path.read_text("utf-8").splitlines():
+        if line.startswith("## 1. Models and plans"):
+            in_models = True
+            continue
+        if in_models and line.startswith("## "):
+            break
+        if in_models and line.startswith("|"):
+            first = line.strip("|").split("|", 1)[0].strip()
+            if first.startswith("`") and first.endswith("`"):
+                labels.add(first.strip("`"))
+    return labels
 
 
 def no_duplicates(pairs: list[tuple[str, object]]) -> dict:
@@ -435,6 +452,10 @@ def self_test() -> int:
         _, _, reports = validate_jobs([dict(good, model="v5")], root)
         assert any("model" in e for e in reports[0][1]), reports[0][1]
 
+        for model in sorted(MODELS):
+            _, _, reports = validate_jobs([dict(good, model=model)], root)
+            assert not reports[0][1], (model, reports[0][1])
+
         _, _, reports = validate_jobs([dict(good, order=0)], root)
         assert any("order must be an integer >= 1" in e for e in reports[0][1]), reports[0][1]
 
@@ -553,6 +574,13 @@ def self_test() -> int:
         cp_source.write_bytes(source_text.replace("Down to the River", "Öl").encode("cp1252"))
         _, _, reports = validate_jobs([dict(good, source="lyrics/cp1252.txt")], root)
         assert any("Windows-1252" in w for w in reports[0][2]), reports[0][2]
+
+    docs = Path(__file__).resolve().parent.parent / "references" / "suno.md"
+    assert docs.exists(), docs
+    documented = documented_models(docs)
+    assert documented == MODELS, (
+        f"check_jobs.MODELS {sorted(MODELS)} != documented models {sorted(documented)}"
+    )
 
     print("self-test ok")
     return 0

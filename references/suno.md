@@ -144,8 +144,10 @@ the prompt tight (120-300 characters, 6-12 descriptors). Suno-specific rules:
   language explicitly.
 - **BPM is guidance, not a lock.** `168 BPM` is clearer than `fast`, but do not
   expect sample-accurate tempo.
-- **Model adjustments:** v6 takes a detailed prompt; v6-wild works better with a
-  shorter, clearer core; v6-mini needs the simplest version.
+- **Model adjustments:** v6 takes a detailed prompt; v6.1 follows a detailed
+  prompt and part-specific direction or bracket cues better; v6-wild works
+  better with a shorter, clearer core; v6.1-wild is its wider-variety variant;
+  v6-mini needs the simplest version.
 
 ### What v6 renders reliably **(reported)**
 
