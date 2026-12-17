@@ -184,7 +184,18 @@ DIRECTION = re.compile(
     r"x\s?\d+|\d+\s?x)\b",
     re.I,
 )
-NEGATION = re.compile(r"\b(?:no|without|avoid|don['’]?t|not)\s+[\w'’-]+", re.I)
+NEGATION = re.compile(r"\b(?:no|without|avoid|don['']?t|not)\s+[\w''-]+", re.I)
+STACK_VOCAL = re.compile(
+    r"\b(?:doubled?|double[- ]tracked|harmony stacks?|layered harmonies|"
+    r"stacked harmonies|gang vocals?|choir|crowd)\b",
+    re.I,
+)
+WIDE_REVERB = re.compile(
+    r"\b(?:wide (?:dark )?reverb|cathedral reverb|hall reverb|big hall|"
+    r"hall[- ]soaked|wall of reverb|reverb wash)\b",
+    re.I,
+)
+ADLIB_STYLE = re.compile(r"\bad[- ]?libs?\b", re.I)
 SHORTHAND = re.compile(r"\b(?:x\s?\d+|\d+\s?x|twice|repeat)\b", re.I)
 TRANSLIT = (
     "schoen",
@@ -670,6 +681,30 @@ def check(
             warnings.append(f"style {len(style)} chars; over 400 usually dilutes")
     for phrase in sorted({m.group(0).lower() for m in NEGATION.finditer(style)} - {"no wave"}):
         warnings.append(f"negation in STYLE: {phrase!r}; put it in EXCLUDE")
+    if style and ADLIB_STYLE.search(style):
+        warnings.append(
+            "ad-libs in STYLE can trigger stacked backing/choir; use an opt-in "
+            "[Ad-lib]/parentheses only where wanted or put ad-libs in EXCLUDE"
+        )
+    if style:
+        stack = STACK_VOCAL.search(style)
+        if stack and WIDE_REVERB.search(style):
+            warnings.append(
+                f"stacked vocal wording {stack.group(0).lower()!r} with reverb/width in STYLE "
+                "can render as a hall choir; use one dry close lead or put it in EXCLUDE"
+            )
+    for raw_line in lyrics.splitlines():
+        cue = raw_line.strip()
+        if not (cue.startswith("[") and cue.endswith("]")):
+            continue
+        if not cue.lower().startswith(("[chorus", "[hook", "[final chorus")):
+            continue
+        match = STACK_VOCAL.search(cue)
+        if match:
+            warnings.append(
+                f"backing-vocal/stacking word {match.group(0).lower()!r} in section cue "
+                f"{cue[:50]!r}; Suno may render a stacked choir"
+            )
     if len(exclude) > limits["exclude"]:
         errors.append(f"exclude {len(exclude)} chars > {limits['exclude']}")
     elif len(exclude) > 200:
@@ -1123,6 +1158,16 @@ def self_test() -> int:
         assert any(
             "negation in STYLE" in w
             for w in warns_for(good.replace("English vocals,", "no autotune, English vocals,", 1))
+        )
+        assert any(
+            "ad-libs in STYLE" in w
+            for w in warns_for(good.replace("English vocals,", "ad-libs, English vocals,", 1))
+        )
+        assert any(
+            "hall choir" in w
+            for w in warns_for(
+                good.replace("English vocals,", "English vocals, doubled vocal, wide reverb,", 1)
+            )
         )
         assert any(
             "repeat shorthand" in w for w in warns_for(good.replace("[Verse 2]", "[Verse 2 x2]", 1))
