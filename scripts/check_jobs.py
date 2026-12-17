@@ -233,6 +233,12 @@ def validate_job(
             errors.append("model must be a string")
         elif model not in MODELS:
             errors.append(f"model {model!r} not one of {', '.join(sorted(MODELS))}")
+        elif model in {"v6.1", "v6.1-wild"}:
+            warnings.append(
+                f"model {model!r}: own v6.1 runs stacked stadium-choir/hall hooks "
+                "(4/10 clean after hardening vs 10/10 on v6); prefer v6 for a dry "
+                "single lead"
+            )
 
     validate_settings(job, errors, warnings)
 
@@ -455,6 +461,12 @@ def self_test() -> int:
         for model in sorted(MODELS):
             _, _, reports = validate_jobs([dict(good, model=model)], root)
             assert not reports[0][1], (model, reports[0][1])
+
+        for model in ("v6.1", "v6.1-wild"):
+            _, _, reports = validate_jobs([dict(good, model=model)], root)
+            assert any("stadium-choir" in w for w in reports[0][2]), (model, reports[0][2])
+        _, _, reports = validate_jobs([dict(good, model="v6")], root)
+        assert not any("stadium-choir" in w for w in reports[0][2]), reports[0][2]
 
         risky_style = (
             "German vocals, dark trap at 140 BPM, doubled vocal, gang vocals, "

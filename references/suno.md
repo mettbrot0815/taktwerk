@@ -16,8 +16,8 @@ typography · Exclude · Pre-flight checklist
 
 | Model | Who has it | Use |
 |---|---|---|
-| `v6` | Pro and Premier, per the v6 FAQ. Platinum pricing says “best models” but does not name v6 | Default. Follows direction, finished-sounding |
-| `v6.1` | Rolling out to subscribers from 2026-12-14 (official announcement; exact plan gate not named there) | Current flagship generation: cleaner vocals, better bracket-cue adherence, longer prompts followed better **(reported)** |
+| `v6` | Pro and Premier, per the v6 FAQ. Platinum pricing says “best models” but does not name v6 | Default for a clean dry lead vocal. Follows direction, finished-sounding |
+| `v6.1` | Rolling out to subscribers from 2026-12-14 (official announcement; exact plan gate not named there) | Cleaner vocals, better bracket-cue adherence, longer prompts followed better **(reported)**, but own runs show stadium-choir/hall stacking on hooks; prefer v6 for a dry single lead **(reported, see below)** |
 | `v6-wild` | Pro and Premier, per the v6 FAQ. Platinum model access is not named in that FAQ | Exploration, genre switches, texture, less predictable |
 | `v6.1-wild` | Rolling out with v6.1 (official announcement) | v6.1 improvements plus wider melodic variety per take **(reported)** |
 | `v6-mini` | All plans | Fast and free; sketches and lyric tests |
@@ -47,7 +47,10 @@ typography · Exclude · Pre-flight checklist
 
 Pick the model before writing the prompt: v6 rewards precision, v6-wild wants a
 shorter prompt and supplies the surprise, v6-mini is for testing whether a lyric
-sings before spending Pro credits.
+sings before spending Pro credits. For a dry single-lead vocal, prefer **v6**:
+the same hardened packages stayed 10/10 clean on v6 but only 4/10 clean on
+v6.1. Use v6.1 when its cue/pronunciation gains matter and you will audition
+takes, or when a bigger stacked sound is intended.
 
 ### v6.1 notes (reported, checked 2026-12-14)
 
@@ -76,7 +79,11 @@ sings before spending Pro credits.
   "Endlosschleife", all 10 v6.1 takes stacked when the styles or cues carried
   `doubled`, `harmony stack` or wide reverb on a sung hook. Treat vocal
   multiplicity as opt-in and keep a lead-only hook dry and close; run data is
-  in `../docs/v6-1-chorus-stacking.md` (repo-only).
+  in `../docs/v6-1-chorus-stacking.md` (repo-only). Suno has rolled v6.1 out to
+  subscribers, so check the model selector before rendering: switch to v6 if
+  the selector offers it and the hook must stay a single dry lead; if v6.1 is
+  the only option, harden the package as in R2, expect retries, and avoid every
+  trigger word above.
 
 ## 2. Simple mode vs Custom (Advanced) mode
 
@@ -356,8 +363,9 @@ Community-reported behaviour:
 
 ## 9. Pre-flight checklist
 
-- **Model:** v6.1 or v6 for a finished song, v6-wild/v6.1-wild for exploration,
-  v6-mini for tests.
+- **Model:** v6 for a finished dry single-lead song (v6.1 own runs stacked
+  stadium-choir/hall hooks); v6.1 only when its gains matter and you will
+  audition takes; v6-wild/v6.1-wild for exploration; v6-mini for tests.
 - **Mode:** Custom for exact words; Simple only for a vibe or reference.
 - **Style:** one lead genre, tempo, 3–5 instruments, voice, production, mood;
   under 300 characters; names paired with concrete traits, no negations or
