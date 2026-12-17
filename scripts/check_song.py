@@ -184,19 +184,23 @@ DIRECTION = re.compile(
     r"x\s?\d+|\d+\s?x)\b",
     re.I,
 )
-NEGATION = re.compile(r"\b(?:no|without|avoid|don['']?t|not)\s+[\w''-]+", re.I)
-STACK_VOCAL = re.compile(
-    r"\b(?:doubled?|double[- ]tracked|harmony stacks?|layered harmonies|"
-    r"stacked harmonies|gang vocals?|choir|crowd)\b",
-    re.I,
-)
-WIDE_REVERB = re.compile(
-    r"\b(?:wide (?:dark )?reverb|cathedral reverb|hall reverb|big hall|"
-    r"hall[- ]soaked|wall of reverb|reverb wash)\b",
-    re.I,
-)
-ADLIB_STYLE = re.compile(r"\bad[- ]?libs?\b", re.I)
+NEGATION = re.compile(r"\b(?:no|without|avoid|don['’]?t|not)\s+[\w'’-]+", re.I)
 SHORTHAND = re.compile(r"\b(?:x\s?\d+|\d+\s?x|twice|repeat)\b", re.I)
+# v6.1 can turn a stacking word in Style or a hook cue, next to hall or wide
+# reverb, into a choir or crowd stack on the hook. The guard warns; it never
+# blocks, because a deliberate wall of voices is a valid choice.
+STACK_RE = re.compile(
+    r"\b(?:doubled|double[- ]tracked|double[- ]track(?:s|ing)?|"
+    r"(?:harmony|vocal)\s+stacks?|stacked\s+(?:harmonies|harmony|vocals|voices)|"
+    r"layered\s+(?:harmonies|harmony|vocals)|harmony\s+vocals|"
+    r"backing\s+vocals?|gang[- ]vocals?|gang[- ]shouts?|gang[- ]chants?|"
+    r"choirs?|crowds?|call[- ]and[- ]response)\b",
+    re.I,
+)
+HALL_RE = re.compile(r"\b(?:reverb|hall|cathedral|cavernous)\b", re.I)
+AD_LIB_RE = re.compile(r"\b(?:ad[- ]?libs?|adlibs?)\b", re.I)
+HOOK_KINDS = ("chorus", "final chorus", "hook")
+STACK_EXCLUDE_HINT = "choir, crowd, gang vocals, stacked harmonies, backing vocals"
 TRANSLIT = (
     "schoen",
     "koennen",
@@ -639,6 +643,46 @@ def number_tokens_any(text: str) -> set[str]:
     return tokens
 
 
+def stacking_warnings(style: str, secs: list[tuple[str, list[str]]]) -> list[str]:
+    """Warn when Style or a hook header invites a v6.1 choir/hall vocal stack.
+
+    Three patterns, all warnings, never errors:
+    - ad-libs in Style (a global echo trigger; opt in per section instead);
+    - a stacking term in Style together with reverb/hall/cathedral language;
+    - a chorus/hook/final-chorus header that names a stack or hall reverb.
+    A deliberate stacked hook stays possible; the message says so.
+    """
+    warnings: list[str] = []
+    adlibs = sorted({m.group(0).lower() for m in AD_LIB_RE.finditer(style)})
+    if adlibs:
+        warnings.append(
+            f"ad-libs in STYLE ({adlibs[0]!r}); v6.1 can read that as sung echoes. "
+            "Opt in with [Ad-lib] or sparse parentheses, or put "
+            f"{STACK_EXCLUDE_HINT} in EXCLUDE"
+        )
+    stacks = sorted({m.group(0).lower() for m in STACK_RE.finditer(style)})
+    halls = sorted({m.group(0).lower() for m in HALL_RE.finditer(style)})
+    if stacks and halls:
+        warnings.append(
+            f"stacked-vocal cue ({', '.join(stacks)}) with reverb/space "
+            f"({', '.join(halls)}) in STYLE; v6.1 can turn the hook into a "
+            "choir/hall stack. Keep one dry lead, or make the stack deliberate "
+            f"and add {STACK_EXCLUDE_HINT} to EXCLUDE"
+        )
+    for name, _ in secs:
+        if section_kind(name) not in HOOK_KINDS:
+            continue
+        found = sorted({m.group(0).lower() for m in STACK_RE.finditer(name)})
+        found += sorted({m.group(0).lower() for m in HALL_RE.finditer(name)})
+        if found:
+            warnings.append(
+                f"hook cue [{name}] carries {', '.join(found)}; v6.1 may stack the "
+                "hook into a choir/crowd or hall wash. Cue one dry lead unless "
+                "the stack is intended"
+            )
+    return warnings
+
+
 def check(
     path: Path,
     lyrics_only: bool = False,
@@ -681,30 +725,6 @@ def check(
             warnings.append(f"style {len(style)} chars; over 400 usually dilutes")
     for phrase in sorted({m.group(0).lower() for m in NEGATION.finditer(style)} - {"no wave"}):
         warnings.append(f"negation in STYLE: {phrase!r}; put it in EXCLUDE")
-    if style and ADLIB_STYLE.search(style):
-        warnings.append(
-            "ad-libs in STYLE can trigger stacked backing/choir; use an opt-in "
-            "[Ad-lib]/parentheses only where wanted or put ad-libs in EXCLUDE"
-        )
-    if style:
-        stack = STACK_VOCAL.search(style)
-        if stack and WIDE_REVERB.search(style):
-            warnings.append(
-                f"stacked vocal wording {stack.group(0).lower()!r} with reverb/width in STYLE "
-                "can render as a hall choir; use one dry close lead or put it in EXCLUDE"
-            )
-    for raw_line in lyrics.splitlines():
-        cue = raw_line.strip()
-        if not (cue.startswith("[") and cue.endswith("]")):
-            continue
-        if not cue.lower().startswith(("[chorus", "[hook", "[final chorus")):
-            continue
-        match = STACK_VOCAL.search(cue)
-        if match:
-            warnings.append(
-                f"backing-vocal/stacking word {match.group(0).lower()!r} in section cue "
-                f"{cue[:50]!r}; Suno may render a stacked choir"
-            )
     if len(exclude) > limits["exclude"]:
         errors.append(f"exclude {len(exclude)} chars > {limits['exclude']}")
     elif len(exclude) > 200:
@@ -720,6 +740,8 @@ def check(
         warnings.append(f"lyrics only {len(lyrics)} chars; enough for a full song?")
 
     secs = sections(lyrics)
+    if style:
+        warnings.extend(stacking_warnings(style, secs))
     raw_names = [base_section(n) for n, _ in secs]
     names = [en_section(n) for n, _ in secs]
     for name, _ in secs:
@@ -1159,16 +1181,32 @@ def self_test() -> int:
             "negation in STYLE" in w
             for w in warns_for(good.replace("English vocals,", "no autotune, English vocals,", 1))
         )
-        assert any(
-            "ad-libs in STYLE" in w
-            for w in warns_for(good.replace("English vocals,", "ad-libs, English vocals,", 1))
+        stacked = good.replace(
+            "gang vocals, raw live mix",
+            "doubled vocal, gang vocals, cathedral reverb, raw live mix",
+            1,
         )
+        assert any("stacked-vocal cue" in w for w in warns_for(stacked))
         assert any(
-            "hall choir" in w
+            "hook cue" in w
             for w in warns_for(
-                good.replace("English vocals,", "English vocals, doubled vocal, wide reverb,", 1)
+                good.replace(
+                    "[Chorus]\nWe go down",
+                    "[Chorus: gang vocals, big hall reverb]\nWe go down",
+                    1,
+                )
             )
         )
+        assert any(
+            "ad-libs in STYLE" in w
+            for w in warns_for(good.replace("raw live mix", "raw live mix, ad-libs", 1))
+        )
+        clean_hook = good.replace(
+            "gang vocals, raw live mix",
+            "solo dry close-mic rap vocal, raw live mix",
+            1,
+        )
+        assert not any("stacked-vocal cue" in w or "hook cue" in w for w in warns_for(clean_hook))
         assert any(
             "repeat shorthand" in w for w in warns_for(good.replace("[Verse 2]", "[Verse 2 x2]", 1))
         )

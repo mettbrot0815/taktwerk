@@ -2,15 +2,20 @@
 
 ## Unreleased
 
-- v6.1 vocal-stacking guard: `references/suno.md` and `references/genres.md`
-  now treat vocal multiplicity (`doubled`, `double-tracked`, `harmony stack`,
-  `layered harmonies`, `gang vocals`, `choir`, `crowd`) as opt-in and warn
-  against combining it with wide/cathedral/hall reverb on a lead hook;
-  `ad-libs` is removed from Style examples and genre cards (use sparse
-  parentheticals/`[Ad-lib]` or Exclude); Exclude defaults and cue examples
-  were updated. `check_song.py` warns on `ad-libs` in Style, stacked vocal
-  wording plus reverb/width in Style, and stacking words in chorus/hook cues,
-  with regression tests in `check_song.py` and `check_jobs.py` self-tests.
+- v6.1 chorus/hall stacking guard: `check_song.py` now warns (never errors)
+  when STYLE carries `ad-libs`, when a stacking term (`doubled`,
+  `double-tracked`, `harmony stack`, `layered harmonies`, `backing vocals`,
+  `gang vocals`, `gang shouts`, `choir`, `crowd`, `call-and-response`) sits
+  with `wide`/`hall`/`cathedral`/`cavernous` reverb, or when a
+  chorus/hook/final-chorus header names a stack or hall reverb; `check_jobs.py`
+  inherits the warnings and both self-tests cover them. `references/suno.md`
+  and `references/genres.md` keep `ad-libs` out of STYLE, make the dry
+  single-lead hook the default, list `choir, crowd, gang vocals, stacked
+  harmonies, backing vocals` as Exclude defaults, label the deliberate stacks
+  (arena rock, doom, Schlager, Karneval, cinematic, medieval rock), and adjust
+  the Deutschpop, Deutschrock, Trap and Horrorcore cards plus the Deutschpop
+  fixture. Run evidence and the slider gap (R1/R2 not separately logged) are
+  recorded in `docs/v6-1-chorus-stacking.md`.
 - `check_jobs.py`: accept the `v6.1` and `v6.1-wild` model labels already
   listed in `references/suno.md` (previously job packages using them were
   rejected with `model 'v6.1' not one of ...`). The self-test now compares
