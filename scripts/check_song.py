@@ -674,6 +674,7 @@ def stacking_warnings(style: str, secs: list[tuple[str, list[str]]]) -> list[str
             continue
         found = sorted({m.group(0).lower() for m in STACK_RE.finditer(name)})
         found += sorted({m.group(0).lower() for m in HALL_RE.finditer(name)})
+        found += sorted({m.group(0).lower() for m in AD_LIB_RE.finditer(name)})
         if found:
             warnings.append(
                 f"hook cue [{name}] carries {', '.join(found)}; v6.1 may stack the "
@@ -1202,6 +1203,12 @@ def self_test() -> int:
             1,
         )
         assert any("hook cue" in w for w in warns_for(bare_hook, lyrics_only=True))
+        assert any(
+            "hook cue" in w
+            for w in warns_for(
+                good.replace("[Chorus]\nWe go down", "[Chorus: ad-libs]\nWe go down", 1)
+            )
+        )
         assert any(
             "ad-libs in STYLE" in w
             for w in warns_for(good.replace("raw live mix", "raw live mix, ad-libs", 1))

@@ -10,6 +10,11 @@ Labels: **observed** = our own renders plus `audio-listen` and a listening
 pass; **reported** = platform behaviour as listed in `references/sources.md`.
 No Suno renders or credits were spent for this note.
 
+Independent corroboration (reported, 2026-12-16): an external v6.1-vs-v6
+review also saw v6.1 double single-singer lines and add an unprompted crowd
+sound with no crowd in the prompt; Suno's v6.1 FAQ says v6 remains available
+in the model picker (`references/sources.md`).
+
 ## 1. Runs at a glance
 
 | Run | Song | Model | Styles × takes | Clean takes (no choir/crowd/hall stack on the hook) | Main cue pattern |
@@ -124,4 +129,4 @@ on all ten clips.
 Guard behaviour (`scripts/check_song.py`, reused by `scripts/check_jobs.py`):
 warning only, never an error, for `ad-libs` in STYLE, a stack term plus
 reverb/hall language in STYLE, and a chorus/hook/final-chorus header that
-names a stack or hall reverb.
+names a stack, hall reverb or `ad-libs` (also in `--lyrics-only` mode).
