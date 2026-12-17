@@ -51,6 +51,17 @@ Rules that hold in Suno:
   range. Fill to 400 only when each descriptor genuinely constrains something.
 - **Repeat the section cue** you care about most in both the style prompt and the
   section header. Two signals land; one is a suggestion.
+- **One hook voice unless the wall is the point.** The stacking words (`gang
+  vocals`, `choir`, `layered harmonies`, `double-tracked`, `doubled`, `harmony
+  stack`, `call-and-response`) next to `wide`, `hall` or `cathedral` reverb turn
+  a v6.1 hook into a choir or crowd wash. Keep a single dry lead with
+  `dry close-mic` and put `choir, crowd, gang vocals, stacked harmonies,
+  backing vocals` in Exclude; only a card that labels the stack deliberate
+  (arena rock, doom, Schlager, Karneval, cinematic, medieval rock) makes it
+  the point.
+- **Ad-libs belong in a section, not in Style.** Do not write `ad-libs` into
+  the style string: opt in with `[Ad-lib]` or sparse parentheses where an answer
+  belongs, otherwise put the stack words above in Exclude.
 - **Write style vocabulary in English**, even for non-English songs; keep
   language/movement names that only exist in that language (`Oi!`, `Schlager`,
   `Chanson`) and state the language explicitly. The working style vocabulary is
@@ -70,13 +81,9 @@ brackets where it was high.
 **Voice:** male/female lead, baritone, tenor, alto, raspy, breathy, nasal,
 gravelly, boyish, deadpan, shouted, belted, whispered, half-spoken,
 talk-singing, gang vocals, choir, layered harmonies, call-and-response,
-double-tracked.
-
-Vocal-multiplicity descriptors (`gang vocals`, `choir`, `layered harmonies`,
-`double-tracked`) are opt-in: Suno can stack them with reverb or width words
-into a hall choir. Never combine them with `wide/cathedral/hall reverb` on a
-lead-only hook; for one voice use `dry close lead vocal` and put the
-multiplicity words in Exclude.
+double-tracked. The last five are a wall of voices: use one, never with
+`wide`, `hall` or `cathedral` reverb on a hook unless the wall is deliberate.
+A solo lead is `single male rap lead`, `dry close-mic`, `one dry lead`.
 
 **Guitar:** distorted power chords, downtuned riffs, tremolo picking, palm-muted
 chugs, clean arpeggios, jangly chords, twangy lead, slide guitar, feedback,
@@ -123,6 +130,10 @@ A card stays experimental until a render and a native ear confirm it.
 ### Arena rock / stadium anthem
 `stadium rock at 120 BPM, wide distorted guitars, big tom-driven drums, raspy male lead, crowd gang vocals, huge room reverb, triumphant`
 - Chorus must be shoutable; the riff answers the vocal, not the other way round.
+- Deliberate stack: `crowd gang vocals` with `huge room reverb` is the stadium
+  wall this genre wants. For a dry solo hook, replace both with `single raspy
+  male lead, dry close-mic` and exclude `choir, crowd, gang vocals, stacked
+  harmonies, backing vocals`.
 - Exclude: `lo-fi, indie, rap, autotune`
 
 ### Thrash / speed metal
@@ -138,6 +149,9 @@ A card stays experimental until a render and a native ear confirm it.
 ### Doom / funeral doom
 `funeral doom at 52 BPM, down-tuned guitars, church organ, tolling bells, cavernous drums, deep spoken-sung male lead, slow funeral choir, cathedral reverb`
 - Nothing hurries. Lines can be long and bare; silence is an instrument.
+- Deliberate stack: `slow funeral choir` with `cathedral reverb`. For a dry
+  lead, drop the choir and the reverb from the card and exclude `choir, crowd,
+  gang vocals, stacked harmonies, backing vocals`.
 - Exclude: `fast, punk, pop, upbeat`
 
 ### Post-rock
@@ -156,19 +170,27 @@ A card stays experimental until a render and a native ear confirm it.
 - Exclude: `metal, punk, autotune-trap, lo-fi`
 
 ### Deutschpop
-`German vocals, Deutschpop at 112 BPM, clean electric guitars, bright piano, punchy live drums, warm bass, clear male lead, wide gang-vocal chorus, modern radio mix, hopeful`
+`German vocals, Deutschpop at 112 BPM, clean electric guitars, bright piano, punchy live drums, warm bass, clear male lead, modern radio mix, hopeful`
 - The chorus is a crowd line, not a vocal showcase: write it so a stadium can
   answer it, and keep the diction clear. Slurred or dialect-heavy German fights
   this genre; the words have to land on the first listen.
+- The crowd chorus is an opt-in stack: add `[Chorus: gang vocals, full band]`
+  and `wide gang-vocal chorus` only when that wall is wanted; for a solo hook
+  keep one clear lead and exclude `choir, crowd, gang vocals, stacked
+  harmonies, backing vocals`.
 - Exclude: `rap, metal, autotune, lo-fi, english vocals`
 
 ### Deutschrock
-`German vocals, Deutschrock at 148 BPM, distorted power chords, driving rock drums, raspy male lead, terrace-chant chorus, gang vocals, raw but wide mix, defiant`
+`German vocals, Deutschrock at 148 BPM, distorted power chords, driving rock drums, raspy male lead, raw but wide mix, defiant`
 - Earnest, not ironic. The genre dies when the vocal winks; write the conviction
   straight even when it is simple.
 - The riff and the chorus share the same three notes. The song is a slogan with a
   body, so the chorus must survive being shouted by people who have had four
   beers.
+- Deal with the shout along, don't sneak it into the style line: when the crowd
+  is the point write `[Chorus: terrace-chant chorus, gang vocals]`; for a single
+  lead keep `one dry lead` and exclude `choir, crowd, gang vocals, stacked
+  harmonies, backing vocals`.
 - Deutschrock is a broad label, not a test: a German-language rock song is not
   automatically Deutschrock.
 - Exclude: `metalcore, autotune, pop, english vocals, ballad`
@@ -198,6 +220,9 @@ A card stays experimental until a render and a native ear confirm it.
 ### Schlager
 `ironic Schlager at 128 BPM, brass section, cheesy synth strings, four-on-the-floor, cheerful male lead, big backing choir, key change before the last chorus, radio-clean`
 - The joke is playing it straight. Never wink in the arrangement.
+- Deliberate stack: `big backing choir` is the genre's wall of voices. For a
+  solo hook, replace it with `single warm male lead, dry close-mic` and exclude
+  `choir, crowd, gang vocals, stacked harmonies, backing vocals`.
 - One note per syllable, open vowels, simple pure rhymes. A dense rap flow
   fights the genre.
 - Modern Schlager borrows dance-pop, drops and processed vocal fragments; the
@@ -217,6 +242,9 @@ A card stays experimental until a render and a native ear confirm it.
 - Karneval is a context before it is a production: it borrows from Schlager,
   brass-band pop and the local dialect song. The crowd sings the chorus, so one
   line, repeated, beats a clever one.
+- Deliberate stack: `gang vocals` with `live hall mix` is the beer-tent wall.
+  For a dry lead, drop both and exclude `choir, crowd, gang vocals, stacked
+  harmonies, backing vocals`.
 - Name the region in Style (`Kölsch`, `Mainzerisch`) and use its vocabulary, not
   a generic carnival accent spelled into the words.
 - Exclude: `metal, rap, autotune, ballad, english vocals`
@@ -227,9 +255,9 @@ A card stays experimental until a render and a native ear confirm it.
   multisyllabic rhyme, so German compounds are an asset, not a problem.
 - Build multisyllabic and split rhymes, not only line ends: `Straßenbahn` /
   `Straßenrand`, `Hausaufgaben` / `aufgeben`, on the beat.
-- Ad-libs are opt-in and never belong in the Style string: add sparse
-  parentheticals or one `[Ad-lib]` section only when asked; otherwise put
-  `ad-libs, backing vocals, choir, crowd` in Exclude.
+- Ad-libs are opt-in: leave `ad-libs` out of the style line, write `[Ad-lib]`
+  or sparse parentheses where an answer belongs, and keep the hook one dry lead
+  with `choir, crowd, gang vocals, stacked harmonies, backing vocals` in Exclude.
 - Exclude: `english accent, autotune, EDM, pop`
 - **Dark narrative variant:** `German vocals, dark 1990s underground Deutschrap at 90 BPM, hard boom-bap drums, dusty clipped snare, eerie minor-key sampled piano, cold upright bass, sparse arrangement, close dry male rap vocal, spoken hook, claustrophobic mix`
   - Use it when the subject is grim. `warm`, `clear` and `punchy` pull the same
@@ -247,11 +275,12 @@ A card stays experimental until a render and a native ear confirm it.
 - Exclude: `trap, autotune, EDM, clean vocals`
 
 ### Trap
-`trap at 140 BPM half-time, rolling 808 bass, rapid hi-hats, dark synth bells, melodic rapped lead, wide sub-heavy mix`
+`trap at 140 BPM half-time, rolling 808 bass, rapid hi-hats, dark synth bells, melodic rapped lead, sub-heavy mix`
 - Space in the vocal is part of the beat. Leave gaps.
-- Ad-libs are opt-in and never belong in the Style string: add sparse
-  parentheticals or one `[Ad-lib]` section only when asked; otherwise put
-  `ad-libs, backing vocals, choir, crowd` in Exclude.
+- Ad-libs are opt-in: leave `ad-libs` out of the style line and `wide` out of
+  the mix wording; write `[Ad-lib]` or sparse parentheses for an answer, and
+  keep a dry hook with `choir, crowd, gang vocals, stacked harmonies, backing
+  vocals` in Exclude.
 - Exclude: `boom-bap, live drums, rock, ballad`
 
 ### G-funk
@@ -260,8 +289,11 @@ A card stays experimental until a render and a native ear confirm it.
 - Exclude: `trap, drill, autotune, EDM`
 
 ### Horrorcore
-`Memphis horrorcore at 84 BPM, whispered call-and-response hook, nursery-rhyme piano, distorted 808s, church bells, chainsaw bass, tape hiss, horror samples, dark comedy`
+`Memphis horrorcore at 84 BPM, low whispered solo hook, nursery-rhyme piano, distorted 808s, church bells, chainsaw bass, tape hiss, horror samples, dark comedy`
 - Whisper for menace; the hook is a chant, not a melody.
+- Whispered answer lines are opt-in: add sparse parentheses or an `[Ad-lib]`
+  section, never `ad-libs` in Style. For a dry lead keep `choir, crowd, gang
+  vocals, stacked harmonies, backing vocals` in Exclude.
 - Exclude: `trap, autotune, pop, cheerful`
 
 ### Drum'n'bass
@@ -319,6 +351,9 @@ A card stays experimental until a render and a native ear confirm it.
 ### Cinematic / orchestral
 `cinematic orchestral rock at 96 BPM, war drums, low strings, full choir, brass, grim male lead, long build, massive final chorus, wide hall`
 - Energy is architecture: build for 60 seconds before the first full chorus.
+- Deliberate stack: `full choir` with `wide hall` is the cinematic wall. For a
+  dry lead, drop the choir and the hall, use `close-mic male lead, dry mix`, and
+  exclude `choir, crowd, gang vocals, stacked harmonies, backing vocals`.
 - Exclude: `lo-fi, rap, autotune, pop`
 
 ### Mittelalter-Rock
@@ -326,6 +361,9 @@ A card stays experimental until a render and a native ear confirm it.
 - The folk instruments carry the melody and the guitars carry the weight. One
   concrete scene beats a list of archaic nouns; "medieval" is a setting, not a
   vocabulary.
+- Deliberate stack: `gang shouts` with `big hall reverb` is the tavern wall.
+  For a single lead, drop both, use `one dry lead`, and exclude `choir, crowd,
+  gang vocals, stacked harmonies, backing vocals`.
 - Exclude: `pop, rap, autotune, ballad, electronic`
 
 ## 4. Choosing a BPM
