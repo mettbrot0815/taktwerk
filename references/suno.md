@@ -24,6 +24,8 @@ typography · Exclude · Pre-flight checklist
 
 - **v6 replaced every older model for new generations.** Old songs stay
   playable, shareable, remixable and coverable, but new output uses the current v6 family.
+- **v6 is still selectable.** Suno's v6.1 FAQ says v6 models remain in the
+  model picker, so switch to v6 when v6.1's stacking drift gets in the way.
 - **One generation = 2 takes = 10 credits.** v6 costs the same as previous
   models did. Max Mode and many image/video references cost more.
 - **Max Mode** is worth it for songs over two minutes, covers that must stay
@@ -79,9 +81,12 @@ takes, or when a bigger stacked sound is intended.
   "Endlosschleife", all 10 v6.1 takes stacked when the styles or cues carried
   `doubled`, `harmony stack` or wide reverb on a sung hook. Treat vocal
   multiplicity as opt-in and keep a lead-only hook dry and close; run data is
-  in `../docs/v6-1-chorus-stacking.md` (repo-only). Suno has rolled v6.1 out to
-  subscribers, so check the model selector before rendering: switch to v6 if
-  the selector offers it and the hook must stay a single dry lead; if v6.1 is
+  in `../docs/v6-1-chorus-stacking.md` (repo-only). Independent corroboration
+  **(reported, 2026-12-16)**: a v6.1-vs-v6 review found v6.1 still doubled
+  single-singer lines and added an unprompted crowd sound near the end of a
+  duet with no crowd in the prompt. Suno has rolled v6.1 out to subscribers,
+  so check the model selector before rendering: v6 remains in the picker per
+  Suno's FAQ; switch to v6 if the hook must stay a single dry lead. If v6.1 is
   the only option, harden the package as in R2, expect retries, and avoid every
   trigger word above.
 
