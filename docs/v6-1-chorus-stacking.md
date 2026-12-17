@@ -116,6 +116,10 @@ on all ten clips.
 5. Genre cards whose wall is the point (arena rock, doom, Schlager, Karneval,
    cinematic, medieval rock) label the stack as deliberate and show the dry
    alternative.
+6. With v6.1 already rolled out to subscribers, check the selector: if v6 is
+   available and the hook must stay a single dry lead, use v6 (R3 was 10/10
+   clean). On v6.1, stripping every trigger and widening Exclude still left
+   only 4/10 fully clean (R2), so expect retries or a deliberate stack.
 
 Guard behaviour (`scripts/check_song.py`, reused by `scripts/check_jobs.py`):
 warning only, never an error, for `ad-libs` in STYLE, a stack term plus

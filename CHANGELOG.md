@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- v6.1 is now rolling out to subscribers and own runs stacked stadium-choir/hall
+  hooks on it (4/10 clean after hardening vs 10/10 clean on v6). `references/suno.md`
+  and `docs/v6-1-chorus-stacking.md` now prefer `v6` for a finished dry
+  single-lead song, tell you to check the model selector, and explain the v6.1
+  hardening/retry path if v6 is unavailable. `check_jobs.py` warns on jobs using
+  `v6.1`/`v6.1-wild` about the observed stacking regression.
 - v6.1 chorus/hall stacking guard: `check_song.py` now warns (never errors)
   when STYLE carries `ad-libs`, when a stacking term (`doubled`,
   `double-tracked`, `harmony stack`, `layered harmonies`, `backing vocals`,
