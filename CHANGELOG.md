@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `check_jobs.py`: accept the `v6.1` and `v6.1-wild` model labels already
+  listed in `references/suno.md` (previously job packages using them were
+  rejected with `model 'v6.1' not one of ...`). The self-test now compares
+  `check_jobs.MODELS` with the Suno model table in `references/suno.md`, so a
+  documented model cannot be missing from the validator again.
 - Published `v5.23.1`: annotated tag on `b73845d`, pre-release GitHub
   Release, zip asset `taktwerk-beta-5.23.1.zip` (333,090 bytes, SHA-256
   `E761719FFDD5F74D7773F7FBBC0F16D6161A43E8B1370BCE7AF9587F2379063A`).
