@@ -72,6 +72,12 @@ gravelly, boyish, deadpan, shouted, belted, whispered, half-spoken,
 talk-singing, gang vocals, choir, layered harmonies, call-and-response,
 double-tracked.
 
+Vocal-multiplicity descriptors (`gang vocals`, `choir`, `layered harmonies`,
+`double-tracked`) are opt-in: Suno can stack them with reverb or width words
+into a hall choir. Never combine them with `wide/cathedral/hall reverb` on a
+lead-only hook; for one voice use `dry close lead vocal` and put the
+multiplicity words in Exclude.
+
 **Guitar:** distorted power chords, downtuned riffs, tremolo picking, palm-muted
 chugs, clean arpeggios, jangly chords, twangy lead, slide guitar, feedback,
 harmonised twin guitars, fingerpicked nylon.
@@ -216,11 +222,14 @@ A card stays experimental until a render and a native ear confirm it.
 - Exclude: `metal, rap, autotune, ballad, english vocals`
 
 ### Deutschrap
-`German vocals, Deutschrap at 88 BPM, boom-bap drums, deep 808 sub bass, dark sampled piano loop, gritty male rap vocals with clear German diction, ad-libs, dry punchy mix, confident`
+`German vocals, Deutschrap at 88 BPM, boom-bap drums, deep 808 sub bass, dark sampled piano loop, gritty male rap vocals with clear German diction, dry punchy mix, confident`
 - Language and tradition go first: `sung in German, Deutschrap`. Rap lives on
   multisyllabic rhyme, so German compounds are an asset, not a problem.
 - Build multisyllabic and split rhymes, not only line ends: `Straßenbahn` /
   `Straßenrand`, `Hausaufgaben` / `aufgeben`, on the beat.
+- Ad-libs are opt-in and never belong in the Style string: add sparse
+  parentheticals or one `[Ad-lib]` section only when asked; otherwise put
+  `ad-libs, backing vocals, choir, crowd` in Exclude.
 - Exclude: `english accent, autotune, EDM, pop`
 - **Dark narrative variant:** `German vocals, dark 1990s underground Deutschrap at 90 BPM, hard boom-bap drums, dusty clipped snare, eerie minor-key sampled piano, cold upright bass, sparse arrangement, close dry male rap vocal, spoken hook, claustrophobic mix`
   - Use it when the subject is grim. `warm`, `clear` and `punchy` pull the same
@@ -238,8 +247,11 @@ A card stays experimental until a render and a native ear confirm it.
 - Exclude: `trap, autotune, EDM, clean vocals`
 
 ### Trap
-`trap at 140 BPM half-time, rolling 808 bass, rapid hi-hats, dark synth bells, melodic rapped lead, ad-libs, wide sub-heavy mix`
+`trap at 140 BPM half-time, rolling 808 bass, rapid hi-hats, dark synth bells, melodic rapped lead, wide sub-heavy mix`
 - Space in the vocal is part of the beat. Leave gaps.
+- Ad-libs are opt-in and never belong in the Style string: add sparse
+  parentheticals or one `[Ad-lib]` section only when asked; otherwise put
+  `ad-libs, backing vocals, choir, crowd` in Exclude.
 - Exclude: `boom-bap, live drums, rock, ballad`
 
 ### G-funk
