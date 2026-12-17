@@ -66,13 +66,17 @@ sings before spending Pro credits.
   is contested **(reported; sources disagree)**.
 - **v6.1-wild** pushes melodic variety further per take. Reach for it when
   exploration is the point, not for a fixed brief.
-- **Stacked vocal wording lands harder (reported, 2026-12-17).** In a v6.1
-  test with two German rap/ambient songs, `doubled`, `double-tracked`,
-  `harmony stack`, `layered harmonies`, `wide/cathedral/hall reverb` and
-  `ad-libs` in Style or chorus cues produced a stacked, hall-soaked
-  backing/choir. Removing the words helped, but four of ten takes still carried
-  choir/crowd colour. Treat vocal multiplicity as opt-in and keep a lead-only
-  hook dry and close.
+- **Stacked vocal hooks can drift into a choir (reported; own runs,
+  2026-12-17).** In two v6.1 test songs, `doubled`, `double-tracked`,
+  `harmony stack`, `layered harmonies`, `wide`/`cathedral`/`hall reverb` and
+  `ad-libs` in Style or chorus cues produced a stadium-choir/hall stack on the
+  hook. On "Falsch, aber richtig", removing 14 parenthetical ad-libs, `ad-libs`
+  from Style and the headers, and widening Exclude moved v6.1 from 0/10 to 4/10
+  fully clean takes; the same hardened packages on v6 stayed 10/10 clean. On
+  "Endlosschleife", all 10 v6.1 takes stacked when the styles or cues carried
+  `doubled`, `harmony stack` or wide reverb on a sung hook. Treat vocal
+  multiplicity as opt-in and keep a lead-only hook dry and close; run data is
+  in `../docs/v6-1-chorus-stacking.md` (repo-only).
 
 ## 2. Simple mode vs Custom (Advanced) mode
 
@@ -153,12 +157,14 @@ the prompt tight (120-300 characters, 6-12 descriptors). Suno-specific rules:
   expect sample-accurate tempo.
 - **One lead voice unless stacking is intended.** Do not combine multiplicity
   words (`doubled`, `double-tracked`, `harmony stack`, `layered harmonies`,
-  `gang vocals`, `choir`, `crowd`) with width/reverb (`wide reverb`,
-  `cathedral reverb`, `big hall`, `wall of reverb`) on the same hook: Suno
-  renders that as a stacked hall choir, especially on v6.1. For a lead-only
-  hook write `dry close lead vocal` or `single lead vocal` and put `choir,
-  crowd, gang vocals, stacked harmonies, backing vocals` in Exclude. Use a
-  genre card's multiplicity word only when the arrangement wants those voices.
+  `gang vocals`, `gang shouts`, `choir`, `crowd`, `call-and-response`) with
+  reverb or space words (`wide`/`hall`/`cathedral`/`cavernous` reverb,
+  `big hall`, `wall of reverb`) on the same hook: v6.1 renders that as a
+  stacked hall choir. For a lead-only hook write `dry close lead vocal` or
+  `single lead vocal` and put `choir, crowd, gang vocals, stacked harmonies,
+  backing vocals` in Exclude. Never write `ad-libs` in Style: opt in per
+  section (`[Ad-lib]`, sparse parentheses) or exclude the rest. Use a genre
+  card's multiplicity word only when the arrangement wants those voices.
 - **Model adjustments:** v6 takes a detailed prompt; v6.1 follows a detailed
   prompt and part-specific direction or bracket cues better; v6-wild works
   better with a shorter, clearer core; v6.1-wild is its wider-variety variant;
@@ -234,7 +240,7 @@ The main lever in v6: add a short cue after a colon or pipe.
 [Pre-Chorus: kick enters, vocal climbs]
 [Chorus: full band, dry lead vocal, big open drums]
 [Bridge: piano only, half-whispered, slower]
-[Final Chorus: key change up, full band, everything in]
+[Final Chorus: key change up, full band, same solo lead, everything in]
 [End: clean ending]
 ```
 
@@ -242,6 +248,8 @@ Vocal-multiplicity words (`doubled`, `double-tracked`, `harmony stack`,
 `layered harmonies`, `choir`, `gang vocals`, `crowd`) are opt-in: when a cue
 names them, Suno stacks them. Add one only when the arrangement really wants
 multiple voices, and keep it away from `wide`/`cathedral`/`hall` reverb.
+Ad-libs are separate: opt in with sparse parentheses or `[Ad-lib]`, never
+`ad-libs` in Style.
 
 Rules that keep cues working:
 
@@ -253,6 +261,13 @@ Rules that keep cues working:
   chorus. If the hook must stay spoken or rapped, write
   `[Hook: spoken, full beat]` or `[Hook: dry rap vocal]`, and put `sung chorus`
   in Exclude. **(reported)**
+- **Stack the hook on purpose or not at all.** `[Chorus: doubled vocal,
+  gang vocals]` beside hall or wide reverb in Style can turn into a choir or
+  crowd stack on v6.1 (own runs: 6/10 takes still carried choir/crowd traces
+  after ad-libs were removed; see `../docs/v6-1-chorus-stacking.md`). For a
+  dry hook write `[Chorus: one dry lead, close-mic]` or simply `[Chorus]`, and
+  put the stack words in Exclude. A deliberate wall of voices gets one clear
+  cue and stays out of Exclude.
 - **Repeat the cue you care about most** in the style prompt too. Two signals
   land; one is a suggestion. Never repeat a multiplicity/reverb cue unless that
   stacked sound is intended.
@@ -302,17 +317,17 @@ Community-reported behaviour:
 - `(parentheses)` are **sung**: backing vocals, echoes, ad-libs,
   call-and-response. `(softly)` becomes a backing singer singing "softly".
 - **Keep parentheses short:** one to five words. Long sentences get garbled.
-- **Ad-libs are opt-in per track.** Do not write `ad-libs` in Style: that word
-  reads as a request for stacked backing/choir vocals (reported on v6.1). Add a
-  parenthetical ad-lib or one `[Ad-lib]` section only where the arrangement
-  wants call-and-response or backing echoes, and keep it sparse. If the track
-  wants none, write none — and if the model adds them anyway, put `ad-libs,
-  backing vocals, choir, crowd, gang vocals, stacked harmonies` in Exclude
-  rather than negotiating in the lyrics. A parenthetical like `(Nehmen!)` is a
-  sung backing/ad-lib, not a silent direction; remove it when the hook should
-  stay one lead voice. On v6.1+, bracket cues for the moment itself are
-  followed more reliably **(reported)**, but the sung ad-lib words still belong
-  in parentheses, never in brackets.
+- **Ad-libs are opt-in per section, not in Style.** Do not write `ad-libs` in
+  Style: v6.1 can read that as a global direction for sung echoes and build a
+  backing choir on the hook. Add a parenthetical ad-lib or one `[Ad-lib]`
+  section only where the arrangement wants call-and-response or backing
+  echoes, and keep it sparse. If the track wants none, write none — and if the
+  model adds them anyway, put `choir, crowd, gang vocals, stacked harmonies,
+  backing vocals` in Exclude rather than negotiating in the lyrics. A
+  parenthetical like `(Nehmen!)` is a sung backing/ad-lib, not a silent
+  direction; remove it when the hook should stay one lead voice. On v6.1+,
+  bracket cues for the moment itself are followed more reliably **(reported)**,
+  but the sung ad-lib words still belong in parentheses, never in brackets.
 - **Never put stage directions in parentheses.** `(whispered)` is a lyric, not a
   direction. Put it in the section header.
 - **Formatting as delivery:** CAPS reads as louder/more intense (use once or
@@ -328,25 +343,32 @@ Community-reported behaviour:
 - **For a spoken or rapped hook:** `sung chorus` is the first exclusion. If the
   plan rejects Exclude, the header and Style have to carry it, and the render is
   a sketch.
-- **For a single lead hook:** `choir, crowd, gang vocals, stacked harmonies,
-  backing vocals, ad-libs, wide reverb` are the first exclusions when the style
-  and cues must stay dry and one-voice.
+- **For a dry solo hook:** start with `choir, crowd, gang vocals, stacked
+  harmonies, backing vocals` (plus `sung chorus` if the hook is rapped, and
+  `reverb` if the mix keeps drifting wet) and add the genre drifts below. Drop
+  any item that is actually wanted. This is the default when a hook has to stay
+  one voice; narrow it once the drifts are gone.
 - **Do not list everything you dislike.** A short list steers; a long one
-  dilutes.
+  dilutes. The stacked-hook defaults above are the one exception while a hook
+  is still drifting into a choir.
 - Exclude is a steer, not a guarantee. If the same element keeps returning,
   remove what attracts it from Style as well.
 
 ## 9. Pre-flight checklist
 
-- **Model:** v6 for a finished song, v6-wild for exploration, v6-mini for tests.
+- **Model:** v6.1 or v6 for a finished song, v6-wild/v6.1-wild for exploration,
+  v6-mini for tests.
 - **Mode:** Custom for exact words; Simple only for a vibe or reference.
 - **Style:** one lead genre, tempo, 3–5 instruments, voice, production, mood;
   under 300 characters; names paired with concrete traits, no negations or
-  section directions. One lead voice unless stacking is intended; no `ad-libs`
-  in Style and no multiplicity word next to wide/hall reverb.
+  section directions.
+- **Vocal stack:** the hook is one dry lead or a stated choice; no stacking word
+  plus reverb/hall in Style, no `ad-libs` in Style, no stack or reverb cue on a
+  chorus header unless intended.
 - **Lyrics:** hook line identifiable, two concrete details per verse, no stat
   recital, chorus identical on repeat.
 - **Tags:** every section headed, cues direct a change, `[End]` present.
-- **Exclude:** two to four elements, no essays.
+- **Exclude:** two to four elements, no essays; for a dry solo hook include the
+  stacked-vocal defaults from §8.
 - **Length:** 1,200–2,500 characters of lyrics.
 - **Facts:** number claims need a supplied source; one number is a default, not a cap. More are fine when each carries a necessary, sourced detail.
