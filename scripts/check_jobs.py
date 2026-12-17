@@ -456,6 +456,16 @@ def self_test() -> int:
             _, _, reports = validate_jobs([dict(good, model=model)], root)
             assert not reports[0][1], (model, reports[0][1])
 
+        _, _, reports = validate_jobs([dict(good, style=style + ", ad-libs")], root)
+        assert any("ad-libs in STYLE" in w for w in reports[0][2]), reports[0][2]
+        _, _, reports = validate_jobs(
+            [dict(good, style=style + ", doubled vocal, wide reverb")], root
+        )
+        assert any("hall choir" in w for w in reports[0][2]), reports[0][2]
+        cue_risky = lyrics.replace("[Chorus]", "[Chorus: sung, doubled]", 1)
+        _, _, reports = validate_jobs([dict(good, lyrics=cue_risky)], root)
+        assert any("backing-vocal/stacking word" in w for w in reports[0][2]), reports[0][2]
+
         _, _, reports = validate_jobs([dict(good, order=0)], root)
         assert any("order must be an integer >= 1" in e for e in reports[0][1]), reports[0][1]
 
