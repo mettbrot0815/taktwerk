@@ -740,8 +740,7 @@ def check(
         warnings.append(f"lyrics only {len(lyrics)} chars; enough for a full song?")
 
     secs = sections(lyrics)
-    if style:
-        warnings.extend(stacking_warnings(style, secs))
+    warnings.extend(stacking_warnings(style, secs))
     raw_names = [base_section(n) for n, _ in secs]
     names = [en_section(n) for n, _ in secs]
     for name, _ in secs:
@@ -1197,6 +1196,12 @@ def self_test() -> int:
                 )
             )
         )
+        bare_hook = good.split("\n\n", 1)[1].replace(
+            "[Chorus]\nWe go down",
+            "[Chorus: gang vocals, big hall reverb]\nWe go down",
+            1,
+        )
+        assert any("hook cue" in w for w in warns_for(bare_hook, lyrics_only=True))
         assert any(
             "ad-libs in STYLE" in w
             for w in warns_for(good.replace("raw live mix", "raw live mix, ad-libs", 1))
