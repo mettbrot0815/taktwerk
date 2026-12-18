@@ -57,25 +57,28 @@ lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 Read each open issue and its comments, then update the cursor below when it
 changes. The mailbox is the source of truth; Discord is notification only.
 
-**Mailbox cursor (2026-12-18T20:41Z):** issue #10 `[report] v6.1
-clean-lead controlled test` updated with the optional-batches addendum. Full
-60-credit budget used: 6 batches / 12 takes. Overall 0/12 CLEAN — 3 TRACE
-(A1, C1, B-v6-control 1; solo lead but wet hall reverb) and 9 STACKED. Arm D
-(Falsch Boom-Bap clean-lead rewrite, v6.1) 0/2; Arm B v6 control 0/2 (one
-TRACE, one STACKED); Arm B batch 2 on v6.1 0/2. Cap reached, no further
-renders; awaiting owner review. Caveats: all verdicts are Suno
-`audio-listen` only, no human listening pass; private status could not be
-verified via MCP. Open issues are #5, #8, #9, #10. #5 T01 read-only skill
-probe (`agent-task`): `T01 REPORT: ...` line (A/C/D pass) plus three BUG
-comments (provider 429 free-limit interrupted the A-finale; the second-reader
-agent returned no verdict; Test C forced a mode question on a direct
-short-hook request); awaiting owner review/close. #8 controlled v6.1
-clean-lead render test: account read-only check done (v6 still selectable;
-Custom controls listed), all 6 batches reported in #10; awaiting owner
-review/close. #9 tester-agent bridge empty replies on OpenCode 2.6: full bridge
-patch applied on tester-agent, `node --check` passes, restarted, and a
-multi-tool turn returned real text; awaiting owner verification/close.
-#1-#4 are closed and retested PASS (PR #108).
+**Mailbox cursor (2026-12-18T21:33Z):** issue #10 has two addenda.
+Optional-batches addendum: full 60-credit budget used, 6 batches / 12 takes,
+0/12 CLEAN — 3 TRACE (A1, C1, B-v6-control 1) and 9 STACKED; Arm D 0/2,
+Arm B v6 control 0/2, Arm B batch 2 on v6.1 0/2. Diagnostic addendum after a
+human listening pass reported crowd/stadium-like yelling in all 12 takes:
+one stripped v6.1 Arm-D batch approved and run (1 batch / 2 takes / 10
+credits; total 7 batches / 14 takes / 70 credits, cap reached, no further
+renders). Take 1 has hall (and mixed backing flags); Take 2 is the first
+CLEAN take (1/14) — solo dry lead, no backing/crowd/hall in either listen.
+Both clips need the human's ear because audio-listen reports no crowd on
+either, differing from the human report on the first 12. Awaiting human
+listening check. Caveats: all other verdicts are Suno `audio-listen` only;
+private status could not be verified via MCP. Open issues are #5, #8, #9,
+#10. #5 T01 read-only skill probe (`agent-task`): `T01 REPORT: ...` line
+(A/C/D pass) plus three BUG comments (provider 429 free-limit interrupted
+the A-finale; the second-reader agent returned no verdict; Test C forced a
+mode question on a direct short-hook request); awaiting owner review/close.
+#8 controlled v6.1 clean-lead render test: all 7 batches reported in #10;
+awaiting owner review/close. #9 tester-agent bridge empty replies on OpenCode
+2.6: full bridge patch applied on tester-agent, `node --check` passes,
+restarted, and a multi-tool turn returned real text; awaiting owner
+verification/close. #1-#4 are closed and retested PASS (PR #108).
 
 **Blocked on the owner:**
 
@@ -179,8 +182,9 @@ multi-tool turn returned real text; awaiting owner verification/close.
   #112), intros-not-default (#113), explicit-language ask + battle wording
   (#114, #115), and the v6.1 clean-lead protocol / chorus-hall stacking guard
   (#134-#143). Open friend-side items: #5 T01 report posted (owner
-  review/close pending), #8 full v6.1 clean-lead test done (6 batches / 12
-  takes / 60 credits, 0/12 CLEAN, report #10 open, audio-listen only),
+  review/close pending), #8 full v6.1 clean-lead test plus one stripped
+  diagnostic batch done (7 batches / 14 takes / 70 credits, 1/14 CLEAN,
+  report #10 open, awaiting human check of the two diagnostic clips),
   #9 bridge patch applied and verified with a real reply (owner
   verification/close pending). Discord webhook is notification-only and
   silent unless the owner asks for a post.
