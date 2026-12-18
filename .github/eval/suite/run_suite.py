@@ -22,7 +22,9 @@ Usage:
 
 With `--package-zip`, non-skill config files are copied into a fresh config home
 and the skill is installed only from the zip (`taktwerk/` files); every call
-gets that isolated `XDG_CONFIG_HOME`. The raw JSONL event stream stays local.
+gets that isolated `XDG_CONFIG_HOME` and runs `--standalone` (a private server,
+because the background service ignores `XDG_CONFIG_HOME`). The raw JSONL event
+stream stays local.
 """
 
 from __future__ import annotations
@@ -273,6 +275,26 @@ def prepare_isolated_config(package_zip: Path, home: Path, source: Path | None =
     return home
 
 
+def run_command(opts: argparse.Namespace, tag: str, prompt: str, attempt: int) -> list[str]:
+    """Build the OpenCode call; isolated runs use a private server."""
+    command = [opts.opencode]
+    if getattr(opts, "isolated_config_home", None) is not None:
+        command.append("--standalone")
+    command += [
+        "run",
+        "--model",
+        opts.model,
+        "--auto",
+        "--archived",
+        "--format",
+        "json",
+        "--title",
+        f"suite-{tag}-a{attempt}",
+        prompt,
+    ]
+    return command
+
+
 def capture(tag: str, prompt: str, opts: argparse.Namespace) -> dict:
     """Run one slot with retries; write sample files only on success."""
     kind = "writing" if tag.split("-", 1)[0] in WRITING else "review"
@@ -287,19 +309,7 @@ def capture(tag: str, prompt: str, opts: argparse.Namespace) -> dict:
         workdir = Path(tempfile.mkdtemp(prefix=f"taktwerk-suite-{tag}-"))
         try:
             proc = subprocess.run(
-                [
-                    opts.opencode,
-                    "run",
-                    "--model",
-                    opts.model,
-                    "--auto",
-                    "--archived",
-                    "--format",
-                    "json",
-                    "--title",
-                    f"suite-{tag}-a{attempt}",
-                    prompt,
-                ],
+                run_command(opts, tag, prompt, attempt),
                 cwd=workdir,
                 capture_output=True,
                 timeout=opts.timeout,
@@ -381,6 +391,7 @@ def capture(tag: str, prompt: str, opts: argparse.Namespace) -> dict:
         "skill_content_commit": opts.content_commit,
         "install": getattr(opts, "install_mode", "user-config"),
         "package_sha256": getattr(opts, "package_sha256", ""),
+        "standalone": getattr(opts, "standalone_server", False),
     }
 
 
@@ -506,6 +517,12 @@ def self_test() -> int:
             assert "no taktwerk/SKILL.md" in str(exc), exc
         else:
             raise AssertionError("zip without SKILL.md was accepted")
+    plain = argparse.Namespace(opencode="oc", model="p/m", isolated_config_home=None)
+    command = run_command(plain, "W08-1", "prompt", 1)
+    assert command[:2] == ["oc", "run"] and "--standalone" not in command, command
+    isolated = argparse.Namespace(opencode="oc", model="p/m", isolated_config_home=Path("home"))
+    command = run_command(isolated, "W08-1", "prompt", 1)
+    assert command[:3] == ["oc", "--standalone", "run"], command
     print("self-test ok")
     return 0
 
@@ -543,7 +560,10 @@ def main() -> int:
     opts.install_mode = "user-config"
     opts.package_sha256 = ""
     opts.isolated_config_home = None
-    with tempfile.TemporaryDirectory(prefix="taktwerk-suite-config-") as tmp_home:
+    opts.standalone_server = False
+    with tempfile.TemporaryDirectory(
+        prefix="taktwerk-suite-config-", ignore_cleanup_errors=True
+    ) as tmp_home:
         if opts.package_zip:
             package_zip = Path(opts.package_zip)
             try:
@@ -554,6 +574,7 @@ def main() -> int:
                 return 2
             opts.isolated_config_home = Path(tmp_home)
             opts.install_mode = "package-zip"
+            opts.standalone_server = True
         return run_suite(opts, cases)
 
 

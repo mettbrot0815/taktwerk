@@ -16,10 +16,13 @@ scripts never import it.
 - With `--package-zip <zip>`, extracts only the packaged `taktwerk/` tree into a
   fresh config home (copying non-skill config files for provider settings,
   replacing any installed skills) and runs every slot with `XDG_CONFIG_HOME`
-  pointing there. `run-meta.json` records `install: "package-zip"` and the zip
+  pointing there and `--standalone` (a private server). `--standalone` is
+  required: the shared background service ignores `XDG_CONFIG_HOME` and would
+  otherwise load the maintainer's installed skill/junction. `run-meta.json`
+  records `install: "package-zip"`, `standalone: true` and the zip
   `package_sha256`; repo-only eval files cannot be reached through a junction.
   Without the flag the maintainer install is used and `install` stays
-  `user-config`.
+  `user-config` with `standalone: false`.
 - Saves a successful slot as `<tag>.md` and `<tag>.prompt.txt`, and records the
   session ID, tool/read list, attempts, exit status and tested commit in
   `run-meta.json`. Read paths are stored as portable labels
