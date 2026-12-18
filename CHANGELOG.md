@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- v6.1-only reality: own runs stacked stadium-choir/hall hooks on v6.1 (4/10
+- 2026-12-18: v6.1-only reality: own runs stacked stadium-choir/hall hooks on v6.1 (4/10
   clean after hardening vs 10/10 clean on v6); Suno's v6.1 FAQ still says v6
   remains in the model picker, but a live picker on 2026-12-18 showed no v6,
   and an independent 2026-12-16 v6.1-vs-v6 review also saw doubled
