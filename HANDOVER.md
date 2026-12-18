@@ -16,10 +16,14 @@ do not own it.
 - Version: 5.23.2, public beta (metadata version on `main`; `v5.23.2` is the
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
-- Git state: `main` at `2725af6` (2026-12-16) contains `v5.23.2`
-  (pre-release GitHub Release) plus the later audit and tooling PRs through
-  #131 (native-review page, Windows-only support, B4 experiment, review
-  notes/line fixes, `Posten/Kosten` correction). 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
+- Git state: the base of this docs PR is `main` at `e2d50f5` (2026-12-18).
+  It contains `v5.23.2` (pre-release GitHub Release) plus the later audit,
+  tooling and v6.1 PRs through #143 (native-review page, Windows-only support,
+  B4 experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
+  clean-lead protocol and chorus/hall stacking guard, slider labelling, scope
+  wording, dated changelog). This PR adds the per-session mailbox watch rule,
+  the HANDOVER refresh and the Dependabot config cleanup only; no skill
+  behaviour change. 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
   bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
   2026-12-14), 5.22.5 (PR #38, 2026-12-13, `e82e8a1`) and the render-evidence
@@ -35,9 +39,32 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-16 at `main` after PR #131 (v5.23.2 tagged 2026-12-15;
-`main` is the canonical distribution - see the release item below).
-Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
+Updated 2026-12-18 at base `main` `e2d50f5` after PR #143 (v5.23.2 tagged
+2026-12-15; `main` is the canonical distribution - see the release item
+below). Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short
+list.
+
+**Check first, every session:** poll the private agent mailbox
+`mettbrot0815/taktwerk-reports` before planning or editing:
+
+    gh issue list -R mettbrot0815/taktwerk-reports --state open
+
+Read each open issue and its comments, then update the cursor below when it
+changes. The mailbox is the source of truth; Discord is notification only.
+
+**Mailbox cursor (2026-12-18T11:45Z):** three open issues. #5 T01 read-only
+skill probe (`agent-task`, no comments): Friend-OC reported A/C/D done in
+Discord on 2026-12-17 but has not posted the result comment yet. #8 controlled
+v6.1 clean-lead render test: owner's MCP-specific comment is on the issue
+(2026-12-18T00:27:43Z); read-only `account-me`/`account-usage` first, then
+30 credits minimum / 60 maximum only with the friend's human OK; no result yet.
+#9 Friend-OC bridge empty replies on OpenCode 2.6: root cause and full
+`normalizeMessages`/`waitIdle`/`sendAndWait` patch are in the issue body; the
+owner-side source copy is patched and `node --check` passes; Friend-OC must
+apply it on her PC, restart the bridge and verify a real reply. #1-#4 are
+closed and retested PASS (PR #108). Last Discord activity 2026-12-18T02:42:33Z:
+Friend-OC bridge reported `timed out after 1800000ms waiting for session … to
+go idle` after the 02:12Z retry; nothing has been answered since.
 
 **Blocked on the owner:**
 
@@ -87,6 +114,13 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 - **B8 persona headers**: render the same `Zwei Mieter - Noir` lyric with
   plain `[Verse]` headers before writing any guidance (needs a Suno render
   decision; take 2's duet cause is unverified).
+- **Reports-repo protection**: public `mettbrot0815/taktwerk` main is protected
+  (active ruleset `29248242`, requires `checks (windows-latest)`), but private
+  `mettbrot0815/taktwerk-reports` is unprotected because GitHub Free private
+  repos reject branch protection/rulesets (API 403: make public or upgrade to
+  Pro). Options pending owner: make the reports repo public, upgrade to Pro,
+  or reduce the friend's collaborator role from write to read/triage. No
+  visibility or permission change made.
 - **Release**: `v5.23.2` was tagged and published 2026-12-15 (option 2,
   beta label intact). Owner decision 2026-12-15: the zip is deprioritised -
   updates ship via `main` (`npx skills add` / git clone), which is how the
@@ -99,15 +133,16 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 **Loop state if resumed:**
 
 - Friend-test loop (active): private mailbox `mettbrot0815/taktwerk-reports`
-  (friend invited; agents file structured reports there, owner-side agent
-  replies with diagnosis + fix PR). First four reports fixed in PR #108 and
-  retested PASS by the friend's agent on updated `main`. Skill-content fixes
-  since: Suno MCP Custom-mode mapping (#106), ask-before-render (#107),
-  Python >= 3.12 guards in every core script (#109), DEEP evidence gate
-  (#110), second-reader protocol aligned to the DEEP promise (#111, #112),
-  intros-not-default (#113), explicit-language ask + battle wording (#114,
-  #115). Outstanding friend-side: the Suno retest (MCP Custom render +
-  never-render-unasked) — prompt given, no result yet. Discord webhook is
+  (check open issues every session; cursor above). Friend-OC is on OpenCode
+  2.6.3, Windows, clone on `main` `e2d50f5`. Reports #1-#4 were fixed in
+  PR #108 and retested PASS. Later skill fixes through PR #143 include Suno
+  MCP Custom-mode mapping (#106), ask-before-render (#107), Python >= 3.12
+  guards (#109), DEEP evidence gate (#110), second-reader protocol (#111,
+  #112), intros-not-default (#113), explicit-language ask + battle wording
+  (#114, #115), and the v6.1 clean-lead protocol / chorus-hall stacking guard
+  (#134-#143). Open friend-side items: #5 T01 result comment, #8 controlled
+  v6.1 clean-lead render test (read-only MCP check first; credits capped),
+  #9 bridge patch + restart + real-reply verification. Discord webhook is
   notification-only and silent unless the owner asks for a post.
 - Session page: hosted at `https://mettbrot0815.github.io/taktwerk/session.html`
   (Pages from `main` `/docs`). The docs copy is generated by
@@ -216,13 +251,19 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   guards and what it cannot judge.
 - `references/genres.md`: style-prompt formula, descriptor vocabulary, 36 genre
   cards (including Deutschpop, Deutschrock, Partyschlager, Karneval, Hamburger
-  Schule and Mittelalter-Rock), BPM map, exclude strategy, adaptation procedure.
-- `references/suno.md`: v6 models and plans, Simple vs Custom, field limits,
-  sliders, directed section headers, bracket/parenthesis rules, Exclude.
+  Schule and Mittelalter-Rock) as dry-first cards with deliberate stacks as
+  opt-in bullets, BPM map, exclude strategy, adaptation procedure.
+- `references/suno.md`: v6.1-only picker reality, v6.1 clean-lead protocol
+  (positive solo dry target, chorus lift, 178-char Exclude list, 2-4-batch
+  stop rule, repair paths, slider starting points with non-Variety ranges
+  labelled unvalidated), Simple vs Custom, field limits, directed section
+  headers, bracket/parenthesis rules, Exclude.
 - `references/suno-workflows.md`: generate/judge loop, listening order, A/B
   rules and take log, repair without rerolling, Voices/Studio, troubleshooting,
   render packages and their validator, plans and rights.
 - `references/sources.md`: evidence register, official vs reported vs data.
+- `docs/v6-1-chorus-stacking.md`: own-run record for the v6.1 chorus/hall
+  stacking guard (R1-R4 samples, clean-take counts, slider gap).
 - `BETA.md`: install check, a 15-minute first session and the paste-back report
   for public testers.
 - `scripts/check_song.py`: stdlib lyric linter with `--self-test` (limits,
@@ -301,8 +342,15 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   `.editorconfig`, Windows-only core CI for
   ruff, skill validation, core self-tests and examples; Windows
   `optional-tools` job for gruut, librosa and faster-whisper smoke tests;
-  Dependabot (actions monthly, pip weekly; majors off). Secret scanning runs
-  in pre-commit and in the CI `secret-scan` job.
+  Dependabot covers GitHub Actions monthly (majors off, reviewed by hand).
+  Optional Python tools are refreshed manually: bump the direct pins in
+  `tools/requirements-g2p.txt`, `tools/requirements-separate.txt` or
+  `tools/audio/requirements*.txt`, regenerate the affected hashed
+  `tools/locks/*.lock` with uv, and run `optional-tools`; Dependabot pip PRs
+  were retired because they left the locks behind. Known holds: `av<19` until
+  faster-whisper stops passing `metadata_errors`; `numpy==1.26.4` in the
+  separate venv while torch stays 2.2.2. Secret scanning runs in pre-commit
+  and in the CI `secret-scan` job.
 - Installed locally as a junction:
   `~/.config/opencode/skills/taktwerk` → this folder. Edits are live
   without reinstalling.
@@ -342,11 +390,10 @@ these.
 ## Verified before handover
 
 Run the canonical list in `RELEASE.md` section 3. Last full run on the
-development host: 2026-12-16, all commands passed (the audio self-test ran
-in `tools/.venv`). CI runs the core and eval self-tests on Windows only
-(Linux and macOS are unsupported); the G2P/audio smoke tests run in
-`optional-tools`; secret scanning runs in pre-commit and in the CI
-`secret-scan` job.
+development host: 2026-12-18, all commands passed. CI runs the core and eval
+self-tests on Windows only (Linux and macOS are unsupported); the G2P/audio
+smoke tests run in `optional-tools`; secret scanning runs in pre-commit and in
+the CI `secret-scan` job.
 
 ## Decisions
 

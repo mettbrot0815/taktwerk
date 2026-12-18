@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- 2026-12-18: Housekeeping only, no skill behaviour change. Added the
+  per-session agent-mailbox check (`mettbrot0815/taktwerk-reports`) and the
+  `HANDOVER.md` pointer to `AGENTS.md`; refreshed `HANDOVER.md` to `main`
+  `e2d50f5` and the open reports items #5/#8/#9 plus the reports-repo
+  protection limit; removed the pip ecosystems from `.github/dependabot.yml`
+  (GitHub Actions stays monthly, majors off). Optional Python tool pins are
+  exact and install from hash-verified `tools/locks/*.lock`; Dependabot saw
+  only the direct requirements files, so its pip PRs left the lock behind and
+  CI could not test them (PR #51 jsonlines reverted; PR #133 numpy closed
+  because demucs 4.1.0/torch 2.2.2 predate the NumPy 2 C ABI). Refresh them
+  manually by bumping direct pins and regenerating the affected locks.
 - 2026-12-18: v6.1-only reality: own runs stacked stadium-choir/hall hooks on v6.1 (4/10
   clean after hardening vs 10/10 clean on v6); Suno's v6.1 FAQ still says v6
   remains in the model picker, but a live picker on 2026-12-18 showed no v6,
