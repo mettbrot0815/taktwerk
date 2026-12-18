@@ -17,14 +17,16 @@ do not own it.
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
 - Git state: `main` holds `v5.23.2` (pre-release GitHub Release) plus the later
-  audit, tooling and v6.1 PRs through #146 (merge `c58e790`, 2026-12-18; base
+  audit, tooling and v6.1 PRs through #148 (merge `a981d4e`, 2026-12-18; base
   PR #145 `45da28e`): native-review page, Windows-only support, B4 experiment,
   review notes/line fixes, `Posten/Kosten` correction, v6.1 clean-lead protocol
   and chorus/hall stacking guard, slider labelling, scope wording, dated
   changelog, per-session mailbox watch rule, Dependabot pip retirement,
   reports-repo protection decision, local-path cleanup in committed eval
-  metadata and lock comments, the registered craft-suite runner, and the 36 B3
-  samples/ledger in PR #146; no skill content change since `e2d50f5`.
+  metadata and lock comments, the registered craft-suite runner, the 36 B3
+  samples/ledger in PR #146, and the prompt-v2 fixes, packaged-install
+  isolation and 12-slot B3 rerun in PR #148; no skill content change since
+  `e2d50f5`.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
   bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
@@ -41,10 +43,11 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-18 after PR #146 (`c58e790`; v5.23.2 tagged 2026-12-15;
-`main` is the canonical distribution - see the release item below; B3 eval
-merged with limits recorded). Detail lives in `RESEARCH-TODO.md` (Tracks A-D);
-this is the short list.
+Updated 2026-12-18 after PR #148 (`a981d4e`; v5.23.2 tagged 2026-12-15;
+`main` is the canonical distribution - see the release item below; B3 prompt
+fixes and packaged-install rerun merged with limits recorded; Track C
+trademark/domain facts recorded for the owner's decision). Detail lives in
+`RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
 `mettbrot0815/taktwerk-reports` before planning or editing:
@@ -54,7 +57,7 @@ this is the short list.
 Read each open issue and its comments, then update the cursor below when it
 changes. The mailbox is the source of truth; Discord is notification only.
 
-**Mailbox cursor (2026-12-18T12:01Z):** three open issues. #5 T01 read-only
+**Mailbox cursor (2026-12-18T15:50Z):** three open issues. #5 T01 read-only
 skill probe (`agent-task`): Friend-OC reported A/C/D done in Discord on
 2026-12-17; owner comment posted 2026-12-18T11:51Z asking for the short
 `T01 REPORT: ...` result comment. #8 controlled v6.1 clean-lead render test:
@@ -68,7 +71,7 @@ patch, restart bridge, verify a real reply). #1-#4 are closed and retested
 PASS (PR #108). Last Discord activity 2026-12-18T02:42:33Z: Friend-OC bridge
 reported `timed out after 1800000ms waiting for session … to go idle` after
 the 02:12Z retry. Owner status message posted 11:51Z and queued for offline
-delivery; Friend-OC has not replied yet. Rechecked 2026-12-18T13:20Z: no
+delivery; Friend-OC has not replied yet. Rechecked 2026-12-18T15:50Z: no
 change (same three open issues, no new comments).
 
 **Blocked on the owner:**
@@ -96,9 +99,14 @@ change (same three open issues, no new comments).
   can be run through the guided `session.html` interface there (locked
   stage order, exports feed the existing scorers); the separate-days
   preference and the round-2 no-discussion rule still apply.
-- **Track C**: Agensi follow-up (questions sent 2026-12-13, no reply);
-  DPMA/EUIPO trademark search for `taktwerk` (classes 9, 16, 41, 42) plus
-  domain check before any brand spend; Gmail app password for the idle
+- **Track C**: Agensi follow-up (questions sent 2026-12-13, no reply).
+  No-spend trademark/domain research recorded 2026-12-18 in `RESEARCH-TODO.md`:
+  three DPMA filings/marks (`Taktwerk` no. 3020262670970 application received;
+  `Taktwerk` no. 3020252503753 and `TW TAKTWERK` no. 3020252520968
+  registered) plus an expired one, existing businesses using the name/close
+  spellings, and domain status. Source is third-party tmdb.eu plus web/DNS
+  checks; confirm on DPMA/EUIPO directly. No legal conclusion or spend; owner
+  decision on name/domain/brand still open. Gmail app password for the idle
   read-only mailbox tool; KYC/USt-IdNr only when a paid listing is real.
 
 **Decisions pending (owner go/no-go):**
@@ -113,15 +121,23 @@ change (same three open issues, no new comments).
   `Posten/Kosten` is a valid rhyme — fixture/W14/reviewer-question correction
   merged in PR #131; reviewer-1's earlier false confirmation retracted pending
   recheck.
-- **B3 evaluation ledger (merged PR #146, captured 2026-12-18; limits
-  recorded).** All 36 W03–W14 slots are in `.github/eval/suite/samples/2026-12-18/` (21
-  generations, 15 reviews, every sample kept) and the 42-row ledger in
-  `.github/eval/RESULTS.md` is filled. Not clean case evidence: `W06-1`,
-  `W13-1`, `W13-2` and `W14-3` ran unassisted; all three W11 slots are blocked
-  because the registered prompt omits the draft (not edited after the run);
-  `W14-2` read repo-only eval files through the maintainer junction
-  (contaminated). W08/W14 wording defects recorded. No native review or
-  performance test; clean reruns need a packaged install, not the junction.
+- **B3 evaluation ledger (merged PRs #146 and #148, captured 2026-12-18;
+  limits recorded).** All 36 original W03–W14 slots are in
+  `.github/eval/suite/samples/2026-12-18/` and the 42-row ledger in
+  `.github/eval/RESULTS.md` is filled. Original-run limits: `W06-1`, `W13-1`,
+  `W13-2` and `W14-3` ran unassisted; all three W11 slots were fixture-blocked
+  by the missing draft; `W14-2` read repo-only eval files through the
+  maintainer junction (contaminated); W08/W14 had wording defects. Prompt v2
+  (`389a3c1`) fixed W08/W11/W14, the runner gained `--package-zip` isolation
+  and `--standalone` (`65d07d2`, `faae8d9`), and a 12-slot rerun from
+  `taktwerk-beta.zip` is in `.github/eval/suite/samples/2026-12-18-rerun/`
+  (all 12 exit 0 on attempt 1). 8 rerun slots loaded the skill (`W06-1`,
+  `W08-1`, `W08-3`, `W11-1..3`, `W13-1`, `W14-3`); `W08-2`, `W13-2`, `W14-1`
+  and `W14-2` ran unassisted and are preserved as non-method evidence. W11 is
+  now evaluated (3 skill-loaded reviews); W13 and W14 still have only 2 clean
+  skill-loaded samples each across versions, and W14 has only 1 clean v2
+  review. No native German review or performance test; no pass rate or
+  superiority claim.
 - **B8 persona headers**: render the same `Zwei Mieter - Noir` lyric with
   plain `[Verse]` headers before writing any guidance (needs a Suno render
   decision; take 2's duet cause is unverified).
@@ -398,10 +414,14 @@ is evidence, not an unmerged feature branch:
   A was rhyme-crosschecked, so the baseline is unverified rather than clean. On
   2026-12-18 the other twelve cases ran three slots each (36 samples) in
   `.github/eval/suite/samples/2026-12-18/`, so all 42 ledger slots are
-  accounted for. Four slots ran unassisted, W11 is blocked by its prompt's
-  missing draft, and `W14-2` read repo-only eval files through the junction;
-  these are recorded in `RESULTS.md` and are not clean evidence. This is
-  neither native review nor a performance test.
+  accounted for. The original-run limits (four unassisted slots, W11 blocked by
+  its missing draft, `W14-2` contaminated through the junction) are recorded
+  in `RESULTS.md` and are not clean evidence. A same-day 12-slot prompt-v2
+  rerun from a packaged install is in `suite/samples/2026-12-18-rerun/`: 8
+  loaded the skill (W11 now evaluated), 4 ran unassisted (`W08-2`, `W13-2`,
+  `W14-1`, `W14-2`), and no rerun slot read repo-only eval files. W13 and W14
+  still have fewer than three clean skill-loaded samples. This is neither
+  native review nor a performance test.
 - **Performance.** One matched Suno pair has been measured (2026-12-14,
   `Zwei Mieter - Noir` takes 1-2). Full numbers, method, and limits: Suno
   evidence below and `QUALITY-TODO.md`. Pocket and delivery are still
@@ -538,11 +558,13 @@ the CI `secret-scan` job.
    `.github/eval/suite/`. The W01/W02 pilot ran on 2026-12-11 and came back
    even overall; the rhyme comparison is unverified because only arm A was
    crosschecked. The 36 W03–W14 slots were captured on 2026-12-18
-   (`suite/samples/2026-12-18/`), but W11 is blocked by its missing-draft
-   prompt, four slots ran unassisted and `W14-2` is contaminated. Next: fix
-   the W08/W11/W14 fixture wording and rerun affected slots cleanly from a
-   packaged install, then independent native German listeners for the claim
-   itself.
+   (`suite/samples/2026-12-18/`); the original-run limits (W11 missing-draft
+   prompt, four unassisted slots, `W14-2` contaminated) remain recorded. Prompt
+   v2 and a 12-slot rerun from a packaged install are done
+   (`suite/samples/2026-12-18-rerun/`): W11 is evaluated, but W13/W14 still
+   have fewer than three clean skill-loaded samples and four rerun slots ran
+   unassisted. Next: independent native German listeners and any further
+   clean slots needed, not re-running successful unassisted samples.
    No superiority or native-perfect claim is justified before those exist.
 3. **Language expansion.** Spanish, French or Portuguese would widen the market,
    but each needs its own prosody, slop list and pronunciation notes. Only add
