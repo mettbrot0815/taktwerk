@@ -57,7 +57,8 @@ lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 Read each open issue and its comments, then update the cursor below when it
 changes. The mailbox is the source of truth; Discord is notification only.
 
-**Mailbox cursor (2026-12-18T21:33Z):** issue #10 has two addenda.
+**Mailbox cursor (2026-12-18T21:33Z):** Finding from the #10 report/test is
+written up in `docs/v6-1-chorus-stacking.md` §5. Issue #10 has two addenda.
 Optional-batches addendum: full 60-credit budget used, 6 batches / 12 takes,
 0/12 CLEAN — 3 TRACE (A1, C1, B-v6-control 1) and 9 STACKED; Arm D 0/2,
 Arm B v6 control 0/2, Arm B batch 2 on v6.1 0/2. Diagnostic addendum after a
@@ -309,7 +310,9 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   render packages and their validator, plans and rights.
 - `references/sources.md`: evidence register, official vs reported vs data.
 - `docs/v6-1-chorus-stacking.md`: own-run record for the v6.1 chorus/hall
-  stacking guard (R1-R4 samples, clean-take counts, slider gap).
+  stacking guard (R1-R4 samples, clean-take counts, slider gap); §5 adds the
+  2026-12-18 controlled clean-lead test, the stripped diagnostic batch and
+  the human-heard crowd finding (70 credits, 14 takes).
 - `BETA.md`: install check, a 15-minute first session and the paste-back report
   for public testers.
 - `scripts/check_song.py`: stdlib lyric linter with `--self-test` (limits,
