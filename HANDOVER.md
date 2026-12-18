@@ -16,16 +16,16 @@ do not own it.
 - Version: 5.23.2, public beta (metadata version on `main`; `v5.23.2` is the
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
-- Git state: this eval/docs PR is based on `main` `45da28e` (2026-12-18,
-  PR #145). It contains `v5.23.2` (pre-release GitHub Release) plus the later
-  audit, tooling and v6.1 PRs through #145: native-review page, Windows-only
-  support, B4 experiment, review notes/line fixes, `Posten/Kosten` correction,
-  v6.1 clean-lead protocol and chorus/hall stacking guard, slider labelling,
-  scope wording, dated changelog, per-session mailbox watch rule, Dependabot
-  pip retirement and the reports-repo protection decision. This PR replaces
-  local user paths in committed eval metadata and lock comments, adds the
-  registered craft-suite runner, and records the 36 B3 samples/ledger; no skill
-  content change. 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
+- Git state: `main` holds `v5.23.2` (pre-release GitHub Release) plus the later
+  audit, tooling and v6.1 PRs through #146 (merge `c58e790`, 2026-12-18; base
+  PR #145 `45da28e`): native-review page, Windows-only support, B4 experiment,
+  review notes/line fixes, `Posten/Kosten` correction, v6.1 clean-lead protocol
+  and chorus/hall stacking guard, slider labelling, scope wording, dated
+  changelog, per-session mailbox watch rule, Dependabot pip retirement,
+  reports-repo protection decision, local-path cleanup in committed eval
+  metadata and lock comments, the registered craft-suite runner, and the 36 B3
+  samples/ledger in PR #146; no skill content change since `e2d50f5`.
+  5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
   bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
   2026-12-14), 5.22.5 (PR #38, 2026-12-13, `e82e8a1`) and the render-evidence
@@ -41,10 +41,10 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-18 at base `main` `45da28e` after PR #145 (v5.23.2 tagged
-2026-12-15; `main` is the canonical distribution - see the release item
-below; B3 eval PR open against this base). Detail lives in `RESEARCH-TODO.md`
-(Tracks A-D); this is the short list.
+Updated 2026-12-18 after PR #146 (`c58e790`; v5.23.2 tagged 2026-12-15;
+`main` is the canonical distribution - see the release item below; B3 eval
+merged with limits recorded). Detail lives in `RESEARCH-TODO.md` (Tracks A-D);
+this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
 `owner-local-mailbox` before planning or editing:
@@ -68,7 +68,7 @@ patch, restart bridge, verify a real reply). #1-#4 are closed and retested
 PASS (PR #108). Last Discord activity 2026-12-18T02:42:33Z: tester-agent bridge
 reported `timed out after 1800000ms waiting for session … to go idle` after
 the 02:12Z retry. Owner status message posted 11:51Z and queued for offline
-delivery; tester-agent has not replied yet. Rechecked 2026-12-18T13:13Z: no
+delivery; tester-agent has not replied yet. Rechecked 2026-12-18T13:20Z: no
 change (same three open issues, no new comments).
 
 **Blocked on the owner:**
@@ -113,8 +113,8 @@ change (same three open issues, no new comments).
   `Posten/Kosten` is a valid rhyme — fixture/W14/reviewer-question correction
   merged in PR #131; reviewer-1's earlier false confirmation retracted pending
   recheck.
-- **B3 evaluation ledger: captured 2026-12-18; limits recorded.** All 36
-  W03–W14 slots are in `.github/eval/suite/samples/2026-12-18/` (21
+- **B3 evaluation ledger (merged PR #146, captured 2026-12-18; limits
+  recorded).** All 36 W03–W14 slots are in `.github/eval/suite/samples/2026-12-18/` (21
   generations, 15 reviews, every sample kept) and the 42-row ledger in
   `.github/eval/RESULTS.md` is filled. Not clean case evidence: `W06-1`,
   `W13-1`, `W13-2` and `W14-3` ran unassisted; all three W11 slots are blocked
@@ -151,8 +151,8 @@ change (same three open issues, no new comments).
 
 - Friend-test loop (active): private mailbox `owner-local-mailbox`
   (check open issues every session; cursor above). tester-agent is on OpenCode
-  2.6.3, Windows, clone on `main` (refresh before #5/#8/#9; `45da28e` plus
-  the B3 eval PR once merged).
+  2.6.3, Windows, clone on `main` (refresh before #5/#8/#9; through PR #146
+  `c58e790`).
   Reports #1-#4 were fixed in
   PR #108 and retested PASS. Later skill fixes through PR #143 include Suno
   MCP Custom-mode mapping (#106), ask-before-render (#107), Python >= 3.12
