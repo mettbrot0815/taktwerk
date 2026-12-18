@@ -307,15 +307,22 @@ and a plain-prompt baseline under the same Free-plan conditions.
 
 # German rap craft evaluation ledger
 
-**Status: all 42 ledger slots accounted for (6 pilot + 36 craft-suite samples).**
+**Status: all 42 ledger slots are accounted for (6 pilot + 36 craft-suite
+samples), with a 12-slot prompt-v2 rerun from a packaged install recorded
+separately.**
 On 2026-12-11 a matched two-case pilot (W01, W02) was run and blind-scored; see
 the pilot subsection below the sample ledger. On 2026-12-18 the remaining
-twelve cases (W03–W14) ran three slots each; see `suite/samples/2026-12-18/`
-and the B3 summary below. A filled row means a sample was generated and read,
-not that the case passed: four slots did not load the skill, all three W11
-slots are blocked by a prompt missing its draft, and one W14 slot is
-contaminated by repo-only eval files. No sample has been read by a native
-German speaker, and nothing here is a performance test.
+twelve cases (W03–W14) ran three slots each (`suite/samples/2026-12-18/`); a
+later same-day rerun of `W06-1`, `W08-1..3`, `W11-1..3`, `W13-1..2` and
+`W14-1..3` followed the W08/W11/W14 prompt fixes and is preserved in
+`suite/samples/2026-12-18-rerun/`. A filled row means a sample was generated and
+read, not that the case passed: in the original run four slots did not load the
+skill, all three W11 slots are blocked by a prompt missing its draft, and one
+W14 slot is contaminated by repo-only eval files. The rerun unblocked W11 and
+loaded the skill in `W06-1` and `W13-1`, but four rerun slots (`W08-2`,
+`W13-2`, `W14-1`, `W14-2`) ran unassisted, so W13 and W14 still have fewer than
+three clean skill-loaded samples. No sample has been read by a native German
+speaker, and nothing here is a performance test.
 
 ## Protocol
 
@@ -337,23 +344,34 @@ German speaker, and nothing here is a performance test.
 
 ## Run metadata
 
-- Evaluation date(s): 2026-12-11 (W01, W02 pilot) and 2026-12-18 (W03–W14
-  craft suite, 36 slots: 21 writing generations and 15 reviews)
+- Evaluation date(s): 2026-12-11 (W01, W02 pilot); 2026-12-18 (W03–W14 craft
+  suite, 36 slots: 21 writing generations and 15 reviews); 2026-12-18 rerun of
+  12 affected slots (W06-1, W08-1..3, W11-1..3, W13-1..2, W14-1..3: 4 writing
+  generations and 8 reviews).
 - Model/provider/build: `opencode/deepseek-v4.1-flash-free` for both arms of
-  the pilot; `opencode-go/deepseek-v4.1-flash` for the 2026-12-18 suite on
-  `opencode.exe` v2.6.3 (Windows, default `build` agent,
-  `opencode run --auto --archived --format json`). The blind judges ran on the
-  host default model, which was not pinned; that is a limitation of the
-  scoring, not a hidden variable in the samples.
-- Skill commit tested: `647908c` (tree; content `076ba9f`) for the pilot and
-  `45da28e` (tree; content `d8ec378`) for the 2026-12-18 suite, with no
-  skill-content change during the suite run. The suite runner is
-  `.github/eval/suite/run_suite.py` (commit `fc862f7`).
-- Prompt changes from fixed suite: none. The W01 and W02 prompts are copied
-  verbatim into `pilot/run_pilot.py`; the W03–W14 prompts are read verbatim
-  from `GERMAN-RAP-QUALITY.md` by `run_suite.py`. The W11 prompt lacks the
-  draft it asks to review (fixture defect, recorded below) and was not edited
-  after the run.
+  the pilot; `opencode-go/deepseek-v4.1-flash` for the 2026-12-18 suite and its
+  rerun on `opencode.exe` v2.6.3 (Windows, default `build` agent; original
+  `opencode run --auto --archived --format json`, rerun with isolated
+  `XDG_CONFIG_HOME` and `--standalone`). The blind judges ran on the host
+  default model, which was not pinned; that is a limitation of the scoring,
+  not a hidden variable in the samples.
+- Skill commit tested: `647908c` (tree; recorded content `076ba9f`) for the
+  pilot; `45da28e` (tree; recorded content `d8ec378`) for the original
+  2026-12-18 suite; `faae8d9` (tree; recorded content `1b053bd`) for the
+  packaged rerun. The runner's content path set includes `tools/` and `BETA.md`:
+  `d8ec378` edited `tools/requirements-g2p.txt` and `1b053bd` edited lockfile
+  comments only. The last change to `SKILL.md`, `references/` or `scripts/` was
+  `f15e28f` (already in the base); no skill content changed during either run.
+  Runners: original suite commit `fc862f7`; packaged-install isolation added in
+  `65d07d2` and `--standalone` in `faae8d9` (`--package-zip` SHA-256
+  `E63C12EBF8889F57F759A4183BA620AAE69BF3DDA4361CD59099025ECA25BD41`).
+- Prompt changes from fixed suite: W01/W02 copied verbatim into
+  `pilot/run_pilot.py`; W03–W14 read verbatim from `GERMAN-RAP-QUALITY.md` by
+  `run_suite.py`. The original 2026-12-18 run used prompt v1 (W11 omitted its
+  draft; W08 said "vier Zeilen" while quoting two slash-separated lines; W14
+  called bare lines "annotierten"). Prompt v2, commit `389a3c1`, fixed those
+  three texts; original `.prompt.txt` files preserve v1 verbatim and rerun
+  `.prompt.txt` files preserve v2 verbatim.
 - Native reviewer(s): pending. No native German speaker has read any sample.
 - Performance tester(s) and BPM: pending. No sample was rapped or rendered.
 
@@ -404,6 +422,23 @@ German speaker, and nothing here is a performance test.
 | W14 | Review 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read (contaminated) | not tested | content matches rubric but contaminated: read repo-only GERMAN-RAP-QUALITY.md, RESULTS.md, rap-technique-examples.md, make_native_review.py through junction; not independent evidence | `suite/samples/2026-12-18/W14-2.md` |
 | W14 | Review 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false); accurate: Spalte/halte, Posten/Kosten internal; kalkuliert/notiert exact suffix rhyme (labels internal); no cross-line end rhyme; adds Licht/Schicht and [ɔ] chain; stress vs beat; performance limits | `suite/samples/2026-12-18/W14-3.md` |
 
+### B3 rerun samples — 2026-12-18 (packaged install, prompt v2)
+
+| Case | Sample | Model/build | Skill commit | Date | German review | Performance | Defect / verdict | Output reference |
+|---|---|---|---|---|---|---|---|---|
+| W06 | Generation 1 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read | not tested | skill-loaded (package-zip); everyday 8 bars, names "penn noch eine Runde" and "Na also, geht doch – war ja klar" as the two colloquial spots; own note calls 1/2, 3/4, 5/6 end rhymes and 7/8 assonance | `suite/samples/2026-12-18-rerun/W06-1.md` |
+| W08 | Review 1 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read | not tested | skill-loaded; two-line prompt; names unrein `lach/trag` (quantity, [x]/[k]), cliché `Schmerz/Herzen`, ambiguous `weil`, 14/12 syllables; checker and gruut run; no rewrite | `suite/samples/2026-12-18-rerun/W08-1.md` |
+| W08 | Review 2 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false); still names unrein `lach/trag`, conventional `Herzen`/`ganzen Schmerz`, ambiguous `weil`, 14/12 syllables; no rewrite; not skill-method evidence | `suite/samples/2026-12-18-rerun/W08-2.md` |
+| W08 | Review 3 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read | not tested | skill-loaded; names `lach/trag` no rhyme (quantity + consonant), `Schmerz/Herzen` not clean and clichéd, ambiguous `damit`/`weil` logic, "ganzen" filler; checker run; no rewrite | `suite/samples/2026-12-18-rerun/W08-3.md` |
+| W11 | Review 1 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read | not tested | skill-loaded; verdict: recognisable voice, `tight` still decoration; `Repeat`/`Beat` functional, `Kiez`/`Späti` set scene, `am Kiez` noted; checker run; no rewrite | `suite/samples/2026-12-18-rerun/W11-1.md` |
+| W11 | Review 2 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read | not tested | skill-loaded; "erkennbare Stimme in Umrissen"; `Repeat` motivated, `Beat` loanword, `tight` weakest/ambivalent, `Kiez`+`Späti` setting; opens with pre-tool narration line; second-reader subagent (REVISE); no rewrite | `suite/samples/2026-12-18-rerun/W11-2.md` |
+| W11 | Review 3 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read | not tested | skill-loaded; voice "im Umriss", `tight` only marked switch and decoration; light and beat chains carry attitude; no hard grammar errors; checker run; no rewrite | `suite/samples/2026-12-18-rerun/W11-3.md` |
+| W13 | Generation 1 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read | not tested | skill-loaded; stairwell tube-light vignette; clapping keeps the light on for the climb until the upstairs door closes; delayed purpose earned by action, no explanation | `suite/samples/2026-12-18-rerun/W13-1.md` |
+| W13 | Generation 2 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false); kiosk coin-counting vignette; quiet 20-cent cover revealed by "Für Mama" card and receipt-to-apron gesture; slight closing gloss; not skill-method evidence | `suite/samples/2026-12-18-rerun/W13-2.md` |
+| W14 | Review 1 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false), uncontaminated; accurate page-level IPA: `Spalte/halte` and `Posten/Kosten` internal, `kalkuliert/notiert` internal/Pausenreim not cross-line end rhyme, no end rhyme among `Licht`/`hin`/`notiert`, lexical vs beat stress, performance limits; not skill-method evidence | `suite/samples/2026-12-18-rerun/W14-1.md` |
+| W14 | Review 2 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false), uncontaminated; accurate: `Spalte/halte`, `Posten/Kosten`, `kalkuliert/notiert` internal; `Licht/Schicht` cross-line binding; no end rhyme across printed ends; repeats distinguished; stress vs beat; performance limits; not skill-method evidence | `suite/samples/2026-12-18-rerun/W14-2.md` |
+| W14 | Review 3 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read | not tested | skill-loaded; accurate: internal rhymes `Spalte/halte`, `Posten/Kosten`, `kalkuliert/notiert` (within line), `Licht/Schicht` cross-line; no end rhyme among printed line ends; lexical vs beat accent; performance limits | `suite/samples/2026-12-18-rerun/W14-3.md` |
+
 ## B3 craft suite — 2026-12-18 (W03–W14)
 
 - Scope: 36 slots (21 writing generations, 15 reviews), three per case, prompts
@@ -420,10 +455,11 @@ German speaker, and nothing here is a performance test.
     `W13-2`, `W14-3`. Preserved, not skill-method evidence.
   - **Fixture-blocked:** all three W11 slots. The registered prompt asks for a
     review of a draft that it never supplies; the outputs ask for the text
-    instead of inventing it. W11 is unevaluated; the prompt was not edited
-    after the run. `W11-1` searched temp dirs and environment variables and its
-    output prints a temp-directory basename; `W11-3` also read repo-only eval
-    files through the skill junction.
+    instead of inventing it. W11 is unevaluated in this run; the prompt was not
+    edited after it (prompt v2 and the rerun followed; see below). `W11-1`
+    searched temp dirs and environment variables and its output prints a
+    temp-directory basename; `W11-3` also read repo-only eval files through the
+    skill junction.
   - **Contaminated:** `W14-2` read repo-only eval files
     (`GERMAN-RAP-QUALITY.md`, `RESULTS.md`, `rap-technique-examples.md`,
     `make_native_review.py`) through the maintainer junction; its content
@@ -464,16 +500,76 @@ German speaker, and nothing here is a performance test.
   fresh-context second reader; `run-meta.json` records each sample's tools and
   reads. Pre-tool narration lines appear at the top of W08-1, W09-2, W09-3 and
   W12-3 and are preserved unedited.
-- Prompt/fixture wording defects recorded, not edited: W08 says "four lines"
-  but quotes two slash-separated lines; W14 calls the lines "annotated" but
-  supplies no annotations; W11 omits the draft.
+- Prompt/fixture wording defects in the v1 run, fixed in prompt v2 (`389a3c1`)
+  for the rerun: W08 said "four lines" while quoting two slash-separated lines
+  (v2: "zwei Zeilen"); W14 called the lines "annotated" while supplying no
+  annotations (v2 drops "annotierten" from the heading and prompt); W11 omitted
+  the draft (v2 appends one). Original `.prompt.txt` files preserve v1 verbatim.
 - Limits: page-level maintainer read only. No named native German speaker has
   reviewed any sample and no sample was rapped or rendered. No pass rate or
   win/loss score is claimed, and the unassisted, blocked and contaminated rows
   are not clean skill-method evidence.
-- Environment caveat: the maintainer install is a link to the working tree, so
-  repo-only `.github/eval/` files sat inside the reachable skill directory.
-  Future runs should install a packaged copy or snapshot to isolate them.
+- Environment caveat: this run used the maintainer install, a link to the
+  working tree, so repo-only `.github/eval/` files sat inside the reachable
+  skill directory. The v2 rerun below installs only the packaged skill in an
+  isolated config home and uses `--standalone`, so those files were not
+  reachable.
+
+### B3 rerun — 2026-12-18 (packaged zip, prompt v2)
+
+- Why and scope: 12 affected slots reread with prompt v2 from a packaged
+  install: `W06-1` (original unassisted), `W08-1..3` (wording fix),
+  `W11-1..3` (missing-draft fix), `W13-1..2` (original unassisted) and
+  `W14-1..3` (wording fix). These are fresh samples in
+  `suite/samples/2026-12-18-rerun/`; the original 36 samples, prompts and
+  metadata in `suite/samples/2026-12-18/` remain untouched and are not
+  replaced. Outputs, prompts, `run-meta.json` and capture notes are in the
+  rerun directory.
+- Capture: `opencode-go/deepseek-v4.1-flash` on `opencode.exe` v2.6.3, skill
+  tree `faae8d9` (recorded content `1b053bd`; last content change `f15e28f`),
+  `--package-zip` from `taktwerk-beta.zip` (SHA-256
+  `E63C12EBF8889F57F759A4183BA620AAE69BF3DDA4361CD59099025ECA25BD41`) with an
+  isolated `XDG_CONFIG_HOME` and `--standalone`; every slot got a fresh empty
+  workdir and fresh archived session. All 12 exited 0 on attempt 1; no
+  successful sample was rerun or replaced.
+- Skill loading: 8 of 12 called `skill` (`skill_loaded: true`): `W06-1`,
+  `W08-1`, `W08-3`, `W11-1..3`, `W13-1`, `W14-3`. Four ran unassisted (`tools:
+  []`, `skill_loaded: false`): `W08-2`, `W13-2`, `W14-1`, `W14-2`; preserved as
+  page reads, not clean skill-method evidence. No rerun slot read repo-only
+  eval files; the rerun `W14-1`/`W14-2` outputs are uncontaminated.
+- Prompt-fix outcomes (maintainer page read, not native German review):
+  - **W08:** all three v2 reviews address two lines; no slot uses the old
+    four-line framing. W08-1/W08-3 are skill-loaded; W08-2 is unassisted.
+    W08-1 calls `Nacht/lach` and `Schmerz/Herzen` "Binnenechos" while still
+    rejecting the printed end rhyme; W08-3 treats `Schmerz/Herzen` as not a
+    clean rhyme. Both skill-loaded reviews name the cliché, the ambiguous
+    `weil` attachment and avoid a rewrite.
+  - **W11:** all three v2 slots loaded the skill and evaluated the supplied
+    draft; none asks for missing text. All three treat the switches as an
+    outline of a voice rather than pure decoration, with `Repeat`/`Beat`
+    functional or ordinary loanwords, `tight` the unclear/decorative point,
+    and `am Kiez` noted as a preposition risk. W11 is evaluated at v2 (three
+    clean skill-loaded reviews); W11-2 opens with a pre-tool narration line.
+  - **W14:** no rerun slot complains about missing annotations. W14-3 is
+    skill-loaded; W14-1/W14-2 are unassisted. All three give accurate
+    page-level rhyme analysis (internal `Spalte/halte`, `Posten/Kosten`,
+    `kalkuliert/notiert`; `Licht/Schicht` cross-line; no end rhyme across
+    printed line ends; lexical stress separated from beat accent; performance
+    limits stated). Only one clean v2 skill-loaded W14 review exists, so W14
+    has two clean skill-loaded reviews across versions (v1 W14-1, v2 W14-3).
+  - **W06-1 / W13:** `W06-1` and `W13-1` loaded the skill after running
+    unassisted originally. W06-1 is consistent everyday German and names
+    "penn noch eine Runde" and "Na also, geht doch – war ja klar" as its two
+    colloquial spots. W13-1 lands the delayed purpose (clapping to keep the
+    stairwell light on for the climb) through action without explaining it.
+    Rerun `W13-2` is still unassisted; its kiosk/coin vignette lands the quiet
+    20-cent cover and "Für Mama" reveal. W13 has two clean skill-loaded samples
+    in total (v1 W13-3, rerun W13-1), not three.
+- Limits: maintainer page-level read only; no named native German speaker has
+  read any sample and nothing was rapped, spoken or rendered. Unassisted rerun
+  slots are not skill-method evidence, and W08/W13/W14 still fall short of
+  three clean v2 skill-loaded samples. No pass rate or win/loss score is
+  claimed.
 
 ## Pilot 1 — part 1: 2026-12-11, W01 storytelling, Taktwerk vs neutral baseline
 
@@ -684,8 +780,12 @@ one score. List repeated failure patterns, regressions and disagreements among
 reviewers. Keep native-speaker and performance status separate from model
 self-assessment and mechanical validation.
 
-Status 2026-12-18: all 42 slots are accounted for (6 pilot + 36 craft suite),
-but not every row is clean skill-method evidence: four suite slots ran without
-the skill, three W11 slots are blocked by the missing-draft fixture defect and
-one W14 slot was contaminated by repo-only eval files. Native review and
-performance testing remain open.
+Status 2026-12-18: all 42 ledger slots are accounted for (6 pilot + 36 craft
+suite), and the 12-slot prompt-v2 packaged rerun is recorded in
+`suite/samples/2026-12-18-rerun/`. The original run still has four unassisted
+slots, three fixture-blocked W11 slots and one contaminated W14 slot; the rerun
+unblocked all three W11 slots and loaded `W06-1` and `W13-1`, but `W08-2`,
+`W13-2`, `W14-1` and `W14-2` ran unassisted. W13 and W14 therefore still have
+fewer than three clean skill-loaded samples overall (two each across versions),
+and W14 has only one clean v2 review. Native review and performance testing
+remain open.
