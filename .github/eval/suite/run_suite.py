@@ -17,19 +17,31 @@ Usage:
     python .github/eval/suite/run_suite.py --out out/quality-2026-12-18 \\
         --only W03-1,W03-2,W03-3
     python .github/eval/suite/run_suite.py --out <dir> --model provider/model
+    python .github/eval/suite/run_suite.py --package-zip <beta.zip> --out <dir> \\
+        --only W11-1,W11-2,W11-3
+
+With `--package-zip`, non-skill config files are copied into a fresh config home
+and the skill is installed only from the zip (`taktwerk/` files); every call
+gets that isolated `XDG_CONFIG_HOME` and runs `--standalone` (a private server,
+because the background service ignores `XDG_CONFIG_HOME`). The raw JSONL event
+stream stays local.
 """
 
 from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
 import re
+import shutil
+import stat
 import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -198,32 +210,110 @@ def git_value(*args: str) -> str:
     return result.stdout.strip() if result.returncode == 0 else ""
 
 
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def opencode_config_source() -> Path | None:
+    base = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+    source = base / "opencode"
+    return source if source.is_dir() else None
+
+
+def prepare_isolated_config(package_zip: Path, home: Path, source: Path | None = None) -> Path:
+    """Install a packaged skill as the only skill under an isolated config home.
+
+    Non-skill config files from ``source`` are copied so model/provider settings
+    match a normal run; every skill directory comes only from the zip.
+    """
+    if not package_zip.is_file():
+        raise ValueError(f"package zip not found: {package_zip.name}")
+    config_dir = home / "opencode"
+    if source is not None and source.is_dir():
+        config_dir.mkdir(parents=True, exist_ok=True)
+        for entry in sorted(source.iterdir()):
+            if entry.name in {"skills", ".git"}:
+                continue
+            target = config_dir / entry.name
+            if entry.is_dir():
+                shutil.copytree(entry, target)
+            elif entry.is_file():
+                shutil.copy2(entry, target)
+    skill_dir = config_dir / "skills" / "taktwerk"
+    skill_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(package_zip) as archive:
+        names = archive.namelist()
+        if "taktwerk/SKILL.md" not in names:
+            raise ValueError("package zip has no taktwerk/SKILL.md")
+        infos = []
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            name = info.filename
+            parts = PurePosixPath(name).parts
+            if (
+                not name.startswith("taktwerk/")
+                or "\\" in name
+                or any(part in {"", ".", ".."} for part in parts)
+                or parts[0] != "taktwerk"
+            ):
+                raise ValueError(f"package zip has an unsafe path: {name}")
+            if stat.S_ISLNK(info.external_attr >> 16):
+                raise ValueError(f"package zip contains a symlink: {name}")
+            infos.append(info)
+        for info in infos:
+            rel_parts = PurePosixPath(info.filename).parts[1:]
+            target = skill_dir.joinpath(*rel_parts)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(archive.read(info))
+    if not (skill_dir / "SKILL.md").is_file():
+        raise ValueError("package zip did not install taktwerk/SKILL.md")
+    return home
+
+
+def run_command(opts: argparse.Namespace, tag: str, prompt: str, attempt: int) -> list[str]:
+    """Build the OpenCode call; isolated runs use a private server."""
+    command = [opts.opencode]
+    if getattr(opts, "isolated_config_home", None) is not None:
+        command.append("--standalone")
+    command += [
+        "run",
+        "--model",
+        opts.model,
+        "--auto",
+        "--archived",
+        "--format",
+        "json",
+        "--title",
+        f"suite-{tag}-a{attempt}",
+        prompt,
+    ]
+    return command
+
+
 def capture(tag: str, prompt: str, opts: argparse.Namespace) -> dict:
     """Run one slot with retries; write sample files only on success."""
     kind = "writing" if tag.split("-", 1)[0] in WRITING else "review"
     out = opts.out
     run = int(tag.rsplit("-", 1)[1])
+    env = None
+    if getattr(opts, "isolated_config_home", None) is not None:
+        env = os.environ.copy()
+        env["XDG_CONFIG_HOME"] = str(opts.isolated_config_home)
     last = {"exit": None, "chars": 0, "tools": [], "reads": [], "session": "", "stderr": ""}
     for attempt in range(1, opts.attempts + 1):
         workdir = Path(tempfile.mkdtemp(prefix=f"taktwerk-suite-{tag}-"))
         try:
             proc = subprocess.run(
-                [
-                    opts.opencode,
-                    "run",
-                    "--model",
-                    opts.model,
-                    "--auto",
-                    "--archived",
-                    "--format",
-                    "json",
-                    "--title",
-                    f"suite-{tag}-a{attempt}",
-                    prompt,
-                ],
+                run_command(opts, tag, prompt, attempt),
                 cwd=workdir,
                 capture_output=True,
                 timeout=opts.timeout,
+                env=env,
             )
         except subprocess.TimeoutExpired:
             last = {
@@ -299,6 +389,9 @@ def capture(tag: str, prompt: str, opts: argparse.Namespace) -> dict:
         "stderr": last["stderr"],
         "skill_commit": opts.skill_commit,
         "skill_content_commit": opts.content_commit,
+        "install": getattr(opts, "install_mode", "user-config"),
+        "package_sha256": getattr(opts, "package_sha256", ""),
+        "standalone": getattr(opts, "standalone_server", False),
     }
 
 
@@ -385,6 +478,51 @@ def self_test() -> int:
         sample.write_text("text", encoding="utf-8")
         assert resume_action("W03-1", sample, meta) == "skip"
         assert resume_action("W03-2", sample, meta) == "refuse"
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        source = root / "source"
+        (source / "skills" / "taktwerk").mkdir(parents=True)
+        (source / "opencode.json").write_text('{"model": "x"}', encoding="utf-8")
+        (source / "skills" / "taktwerk" / "SKILL.md").write_text("old", encoding="utf-8")
+        (source / "skills" / "other").mkdir()
+        package_zip = root / "taktwerk-beta.zip"
+        with zipfile.ZipFile(package_zip, "w") as archive:
+            archive.writestr("taktwerk/SKILL.md", "new")
+            archive.writestr("taktwerk/references/rap.md", "rap")
+        prepared = prepare_isolated_config(package_zip, root / "home", source)
+        skill = prepared / "opencode" / "skills" / "taktwerk"
+        assert (prepared / "opencode" / "opencode.json").is_file()
+        assert (skill / "SKILL.md").read_text(encoding="utf-8") == "new"
+        assert (skill / "references" / "rap.md").is_file()
+        assert not (prepared / "opencode" / "skills" / "other").exists()
+        assert not (skill / ".github").exists()
+        assert sha256_file(package_zip) == hashlib.sha256(package_zip.read_bytes()).hexdigest()
+        bad = root / "bad.zip"
+        with zipfile.ZipFile(bad, "w") as archive:
+            archive.writestr("taktwerk/SKILL.md", "x")
+            archive.writestr("taktwerk/../escape.md", "x")
+        try:
+            prepare_isolated_config(bad, root / "bad-home", None)
+        except ValueError as exc:
+            assert "unsafe path" in str(exc), exc
+        else:
+            raise AssertionError("zip path traversal was accepted")
+        missing = root / "missing.zip"
+        with zipfile.ZipFile(missing, "w") as archive:
+            archive.writestr("other/SKILL.md", "x")
+        try:
+            prepare_isolated_config(missing, root / "missing-home", None)
+        except ValueError as exc:
+            assert "no taktwerk/SKILL.md" in str(exc), exc
+        else:
+            raise AssertionError("zip without SKILL.md was accepted")
+    plain = argparse.Namespace(opencode="oc", model="p/m", isolated_config_home=None)
+    command = run_command(plain, "W08-1", "prompt", 1)
+    assert command[:2] == ["oc", "run"] and "--standalone" not in command, command
+    isolated = argparse.Namespace(opencode="oc", model="p/m", isolated_config_home=Path("home"))
+    command = run_command(isolated, "W08-1", "prompt", 1)
+    assert command[:3] == ["oc", "--standalone", "run"], command
     print("self-test ok")
     return 0
 
@@ -400,6 +538,11 @@ def main() -> int:
     parser.add_argument("--attempts", type=int, default=4)
     parser.add_argument("--timeout", type=int, default=1200, help="per-call timeout in seconds")
     parser.add_argument("--min-chars", type=int, default=40)
+    parser.add_argument(
+        "--package-zip",
+        default=None,
+        help="extract this beta zip into an isolated config home and use only that skill copy",
+    )
     parser.add_argument("--self-test", action="store_true")
     opts = parser.parse_args()
     if opts.self_test:
@@ -414,6 +557,28 @@ def main() -> int:
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    opts.install_mode = "user-config"
+    opts.package_sha256 = ""
+    opts.isolated_config_home = None
+    opts.standalone_server = False
+    with tempfile.TemporaryDirectory(
+        prefix="taktwerk-suite-config-", ignore_cleanup_errors=True
+    ) as tmp_home:
+        if opts.package_zip:
+            package_zip = Path(opts.package_zip)
+            try:
+                opts.package_sha256 = sha256_file(package_zip)
+                prepare_isolated_config(package_zip, Path(tmp_home), opencode_config_source())
+            except (OSError, ValueError, zipfile.BadZipFile) as exc:
+                print(f"error: {redact_local_paths(str(exc))}", file=sys.stderr)
+                return 2
+            opts.isolated_config_home = Path(tmp_home)
+            opts.install_mode = "package-zip"
+            opts.standalone_server = True
+        return run_suite(opts, cases)
+
+
+def run_suite(opts: argparse.Namespace, cases: dict[str, str]) -> int:
     opts.opencode = find_opencode(opts.opencode)
     opts.out = Path(opts.out)
     opts.out.mkdir(parents=True, exist_ok=True)
