@@ -97,9 +97,12 @@ repair path when only one section drifts.
 ### Clean single-lead protocol when v6 is gone (v6.1, practice)
 
 Use this whenever the picker has no v6 and the song needs one dry lead singer.
-The evidence is R1/R2/R4: removing stack words and widening Exclude moved
-v6.1 from 0/10 to only 4/10 clean, so every step below improves odds; none is a
-lock. Treat it as a workflow, not a spell.
+The evidence is R1/R2/R4: the combined package change (removing ad-libs/stack
+words and widening Exclude) moved v6.1 from 0/10 to only 4/10 clean — a
+combined-package result, not a per-step measurement, and none of it is a lock.
+The remaining steps below are heuristics from community practice, not measured
+stacking results; treat them as starting points and keep what your own takes
+confirm.
 
 1. **Model and sliders:** `v6.1` first, not wild, for a fixed brief; `Max Mode`
    off on a short first test. Set `Variety` 0 (Suno's v6 FAQ names 0 as the
