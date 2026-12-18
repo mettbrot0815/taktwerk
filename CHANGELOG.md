@@ -10,7 +10,8 @@
   longer assumes v6 is selectable; it adds a v6.1 clean-lead protocol (positive
   solo dry target, chorus lift in instruments, risk-word avoidance, solo cue on
   drift sections, 178-char Exclude list, slider starting points, 2-4-batch stop
-  rule, Replace Section/Song Editor repair, Studio Remove Effects note).
+  rule, Replace Section/Song Editor repair, Studio Remove Effects note;
+  non-Variety slider ranges are labelled unvalidated starting points).
   `references/genres.md` cards are dry-first with deliberate stacks as opt-in
   bullets; `examples/example-de-pop.txt`, `examples/example-en.txt` and
   `examples/jobs-example.json` follow, and the example job packages now use

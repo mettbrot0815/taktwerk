@@ -102,11 +102,15 @@ v6.1 from 0/10 to only 4/10 clean, so every step below improves odds; none is a
 lock. Treat it as a workflow, not a spell.
 
 1. **Model and sliders:** `v6.1` first, not wild, for a fixed brief; `Max Mode`
-   off on a short first test. Set `Variety` 0 (keeps Style word for word),
-   `Weirdness` 0–20, `Style Influence` 75–100, `Vocal Gender` to the lead's
-   gender. Change one control at a time. If 2–4 hardened v6.1 batches all stack,
-   `v6.1-wild` with the same package is a variation experiment, not a promise
-   **(judgement; official FAQ: wild trades predictability for range)**.
+   off on a short first test. Set `Variety` 0 (Suno's v6 FAQ names 0 as the
+   exact-style setting; it keeps Style word for word), `Vocal Gender` to the
+   lead's gender, and treat `Weirdness` 0–20 / `Style Influence` 75–100 as
+   **unvalidated starting points** from general faithful-prompt practice, not
+   measured stacking results: R1/R2 changed several prompt pieces at once and
+   their sliders were not logged. Change one control at a time and keep values
+   that reduce stacking on your own takes. If 2–4 hardened v6.1 batches all
+   stack, `v6.1-wild` with the same package is a variation experiment, not a
+   promise **(judgement; official FAQ: wild trades predictability for range)**.
 2. **Style word bank — keep the target positive.** Use `one solo male lead`
    (or `one solo female lead`), `dry close-mic`, `centered`, `upfront in front
    of the band`, and name the instruments that create the chorus lift:
@@ -267,8 +271,9 @@ come from the form and API guides **(reported)**.
 Starting points by intent **(reported practice)**:
 
 - **Faithful, commercial:** low Weirdness, high Style Influence, Variety 0.
-- **Clean solo lead on v6.1:** Variety 0, Weirdness 0–20, Style Influence
-  75–100, Max Mode off on the first short test **(practice; see §4)**.
+- **Clean solo lead on v6.1 (unvalidated starting points):** Variety 0,
+  Weirdness 0–20, Style Influence 75–100, Max Mode off on the first short test
+  **(reported practice; not measured in our stacking runs; see §4)**.
 - **Exploring a blend:** v6.1-wild (or v6-wild if offered), mid-to-high
   Weirdness, mid Style Influence.
 - **Testing a lyric:** v6-mini, low Weirdness, Variety 0.
