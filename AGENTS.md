@@ -35,8 +35,10 @@ diagnosis, fix PR link or close summary. Post only the issue link to Discord,
 never report contents, and never paste tokens, passwords, session cookies or
 private paths. If `gh` is unavailable, say the mailbox was not checked; never
 assume it is empty. Record the open-issue cursor in `HANDOVER.md` whenever it
-changes. `main` is the review/merge boundary and is protected; work through
-branches and PRs, never push directly to it.
+changes. In `taktwerk`, `main` is the review/merge boundary and is protected;
+work through branches and PRs, never push directly to it. The private reports
+repo is issue-only: never push work to its `main` (GitHub Free cannot protect
+private-repo branches; see `HANDOVER.md`).
 
 ## Hard rules
 
