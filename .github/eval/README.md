@@ -146,6 +146,8 @@ performance test.
 ## Registered craft-suite runner
 
 `suite/run_suite.py` runs the fixed W01-W14 prompts in `GERMAN-RAP-QUALITY.md`
-and records fresh isolated generations/reviews. Start with `suite/README.md`.
+and records fresh isolated generations/reviews; `--package-zip` installs only
+the packaged skill copy in an isolated config home so repo-only eval files
+cannot be reached. Start with `suite/README.md`.
 Results belong in `RESULTS.md`; samples are not native review or performance
 evidence.

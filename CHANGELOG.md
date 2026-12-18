@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+- 2026-12-18: Fixed the W08, W11 and W14 prompt wording defects in
+  `.github/eval/GERMAN-RAP-QUALITY.md` (`389a3c1`): W08 asks about the two
+  quoted lines instead of four, W11 now includes the original draft it asks to
+  review, W14 no longer calls bare lines "annotierten". Original sample
+  `.prompt.txt` files keep v1 verbatim.
+- 2026-12-18: Isolated package-zip suite calls also pass `--standalone`
+  (`faae8d9`) because the shared background service ignores `XDG_CONFIG_HOME`
+  and would load the maintainer install. Reran the 12 affected slots
+  (`W06-1`, `W08-1..3`, `W11-1..3`, `W13-1..2`, `W14-1..3`) from
+  `taktwerk-beta.zip` (SHA-256
+  `E63C12EBF8889F57F759A4183BA620AAE69BF3DDA4361CD59099025ECA25BD41`);
+  samples, prompts and metadata are under
+  `.github/eval/suite/samples/2026-12-18-rerun/` with notes in `RESULTS.md`.
+  All 12 exited 0 on attempt 1; 8 loaded the skill (all three W11 slots,
+  `W06-1`, `W08-1`, `W08-3`, `W13-1`, `W14-3`), while `W08-2`, `W13-2`,
+  `W14-1` and `W14-2` ran unassisted and are kept as non-method evidence. W11
+  is now evaluated; W13 and W14 still have only two clean skill-loaded samples
+  each across runs, and there is still no native review or performance test.
+  Docs/eval only; no skill content change.
 - 2026-12-18: Added the registered craft-suite runner
   (`.github/eval/suite/run_suite.py`, `--self-test`, CI step) and recorded all
   36 B3 samples for W03–W14 under `.github/eval/suite/samples/2026-12-18/`
