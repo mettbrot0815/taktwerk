@@ -570,8 +570,37 @@ what the tool reports, and it says so.
 
 - [ ] Agensi: five packaging questions sent 2026-12-13, no reply. Set a
       follow-up date, then decide list / no list.
-- [ ] DPMA and EUIPO search for `taktwerk` in classes 9, 16, 41, 42, plus the
+- [~] DPMA and EUIPO search for `taktwerk` in classes 9, 16, 41, 42, plus the
       matching domain check. Blocks domain and brand spend.
+      Research recorded 2026-12-18, no spend and no legal conclusion. Facts
+      only, from a third-party tmdb.eu full-text search and web/DNS checks
+      (owner/classes are anonymized on tmdb.eu without login; DPMAregister
+      and EUIPO eSearch are JS-only and were not read directly), so confirm
+      on the registers before any decision:
+      - DPMA word mark `Taktwerk` no. 3020262670970, filed 2026-11-24, status
+        "Application received", classes 9 and 42.
+      - DPMA word mark `Taktwerk` no. 3020252503753, filed 2025-10-24,
+        registered 2025-12-04, expires 2035-10-24, classes 16, 35 and 41
+        (goods include print/stationery/teaching materials, business
+        administration and education/entertainment).
+      - DPMA word/figurative mark `TW TAKTWERK` no. 3020252520968, filed
+        2025-11-02, registered 2026-03-31, expires 2035-11-02, classes 25, 35
+        and 41.
+      - Older DPMA word mark no. 3020140162334 (classes 35, 39, 41) expired
+        2024-03-31, status Cancelled.
+      - tmdb.eu returned only these four DPMA hits (no EUIPO, IGE or WIPO
+        hits); full-text mode only, similar/trigram matches not checked.
+      - Existing businesses use the name or close spellings: taktwerk GmbH
+        Basel (`taktwerk.ch`; `taktwerk.com` redirects there), TaktWerk UG
+        (`taktwerk.online`, mobility), Taktwerk Communications, Taktwerk
+        Automation, and `takt-werk.de` (dance studio, Hildesheim).
+      - Domains resolving on 2026-12-18: `taktwerk.de` (Mittwald placeholder),
+        `.com` (redirects to `taktwerk.ch`), `.net` (redirects to an unrelated
+        site), `.org`, `.app`, `.dev`, `.info`, `.shop`; no DNS for `.io`,
+        `.me`, `.eu`, `.studio`. RDAP: `.com` first registered 2012-11-28,
+        `.net` 2026-04-27, `.org` 2026-08-02, `.info` 2026-04-06.
+      Owner decision still open: confirm on DPMA/EUIPO, then choose
+      name/domain/brand direction; no registration or spend made.
 - [ ] KYC and USt-IdNr.: deliberately unsent. Decide only when a paid listing is
       real.
 - [ ] Gmail read-only tool is built and self-tested but idle: needs the app
@@ -621,6 +650,8 @@ what the tool reports, and it says so.
       and blind A/B (3); agree consent/payment before sessions run.
 - [ ] Gmail app password for the read-only tool.
 - [ ] Agensi reply (waiting on them), and the go/no-go on commercial spend.
+- [ ] Confirm the recorded `taktwerk` trademark/domain findings on DPMA/EUIPO
+      and decide name/domain/brand direction before any spend.
 - [ ] Release: `v5.23.2` tagged/published 2026-12-15, but the owner
       deprioritised the zip on 2026-12-15 — updates ship via `main`
       (`npx skills add` / git clone), which is how the friend installs.
