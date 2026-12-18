@@ -142,3 +142,10 @@ maintainer tooling, not part of the skill and not a release gate. Start with
 Two limits are built in and must be repeated wherever a score is quoted: the
 judge is a language model, not a native speaker, and a page read is not a
 performance test.
+
+## Registered craft-suite runner
+
+`suite/run_suite.py` runs the fixed W01-W14 prompts in `GERMAN-RAP-QUALITY.md`
+and records fresh isolated generations/reviews. Start with `suite/README.md`.
+Results belong in `RESULTS.md`; samples are not native review or performance
+evidence.
