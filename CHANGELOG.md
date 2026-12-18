@@ -18,21 +18,14 @@
   v6.1 label is not an error or warning, so deliberate stacked v6.1 songs and
   wild exploration packages still pass `--strict`.
 - v6.1 chorus/hall stacking guard: `check_song.py` now warns (never errors)
-  when STYLE carries `ad-libs`, any stacking term (`doubled`, `double-tracked`,
-  `harmony stack`, `layered harmonies`, `backing vocals`, `gang vocals`,
-  `gang shouts`, `choir`, `crowd`, `call-and-response`), or large-energy/group
-  wording (`anthem`, `anthemic`, `stadium`, `arena`, `festival`, `singalong`,
-  `chant`, `group vocals`, `vocal layers`, `glossy`), or when a
-  chorus/hook/final-chorus header names a stack, hall reverb, big-energy word
-  or `ad-libs` (also in `--lyrics-only` mode, where STYLE may be absent);
-  `check_jobs.py` inherits the warnings and both self-tests cover them.
-  `references/suno.md` and `references/genres.md` keep `ad-libs` out of STYLE,
-  make the dry single-lead hook the default, list the clean-lead Exclude
-  default, and write every genre card dry-first with deliberate stacks
-  (arena rock, doom, Schlager, Karneval, cinematic, medieval rock, gang shouts,
-  backing vocals, double-tracked layers, campfire gang, etc.) as opt-in
-  bullets. Run evidence and the slider gap (R1/R2 not separately logged) are
-  recorded in `docs/v6-1-chorus-stacking.md`.
+  when STYLE carries `ad-libs`, when a stacking term (`doubled`,
+  `double-tracked`, `harmony stack`, `layered harmonies`, `backing vocals`,
+  `gang vocals`, `gang shouts`, `choir`, `crowd`, `call-and-response`) sits
+  with `wide`/`hall`/`cathedral`/`cavernous` reverb, or when a
+  chorus/hook/final-chorus header names a stack, hall reverb or `ad-libs` (also
+  in `--lyrics-only` mode, where STYLE may be absent); `check_jobs.py` inherits
+  the warnings and both self-tests cover them. Run evidence and the slider gap
+  (R1/R2 not separately logged) are recorded in `docs/v6-1-chorus-stacking.md`.
 - `check_jobs.py`: accept the `v6.1` and `v6.1-wild` model labels already
   listed in `references/suno.md` (previously job packages using them were
   rejected with `model 'v6.1' not one of ...`). The self-test now compares
