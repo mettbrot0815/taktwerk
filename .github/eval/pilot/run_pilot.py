@@ -30,15 +30,44 @@ import argparse
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 import time
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 RUNS = (1, 2, 3)
 DEFAULT_MODEL = "opencode/deepseek-v4.1-flash-free"
 ROOT = Path(__file__).resolve().parents[3]
+
+
+_SKILL_PATH = re.compile(r"(?i)(?:^|/)skills/taktwerk/(.+)$")
+
+
+def portable_read_path(raw: str, workdir: Path | None = None) -> str:
+    """Label a read path without recording a local user or temp path."""
+    normalized = raw.replace("\\", "/")
+    match = _SKILL_PATH.search(normalized)
+    if match:
+        return "skills/taktwerk/" + match.group(1).lstrip("/")
+    if workdir is not None:
+        base = str(workdir).replace("\\", "/").rstrip("/")
+        if normalized == base:
+            return "<workdir>"
+        if normalized.startswith(base + "/"):
+            return "<workdir>/" + normalized[len(base) + 1 :]
+    if re.match(r"(?i)^[a-z]:/", normalized) or normalized.startswith("/"):
+        name = PurePosixPath(normalized).name
+        return f"<external>/{name}" if name else "<external>"
+    return normalized
+
+
+def redact_local_paths(text: str) -> str:
+    """Strip absolute local paths from error text before storing it."""
+    text = re.sub(r"(?i)\b[A-Za-z]:[\\/][^\s\"']+", "<path>", text)
+    text = re.sub(r"(?i)(?<![A-Za-z0-9_])/(?:Users|home|tmp|var|private)/[^\s\"']+", "<path>", text)
+    return text
 
 
 def skill_commit() -> str:
@@ -205,7 +234,7 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
                 "tools": [],
                 "reads": [],
                 "session": "",
-                "stderr": str(exc)[-300:],
+                "stderr": redact_local_paths(str(exc))[-300:],
             }
             print(
                 json.dumps({"tag": tag, "attempt": attempt, "event": f"spawn-error: {exc}"}),
@@ -223,9 +252,9 @@ def run_one(case: str, arm: str, n: int, opts: argparse.Namespace) -> dict:
             "exit": proc.returncode,
             "chars": len(answer),
             "tools": tools,
-            "reads": sorted(set(reads)),
+            "reads": sorted({portable_read_path(path, workdir) for path in reads}),
             "session": ",".join(sorted(s for s in sessions if s)),
-            "stderr": proc.stderr.decode("utf-8", errors="replace")[-300:],
+            "stderr": redact_local_paths(proc.stderr.decode("utf-8", errors="replace"))[-300:],
         }
         if proc.returncode == 0 and len(answer) >= opts.min_chars:
             out = Path(opts.out)
@@ -321,6 +350,22 @@ def self_test() -> int:
         assert tools == ["read"], tools
         assert reads == ["x.md"], reads
         assert sessions == {"s1"}, sessions
+    assert (
+        portable_read_path(r"C:\Users\Alice\.config\opencode\skills\taktwerk\references\rap.md")
+        == "skills/taktwerk/references/rap.md"
+    )
+    assert (
+        portable_read_path("/home/alice/.config/opencode/skills/taktwerk/references/craft.md")
+        == "skills/taktwerk/references/craft.md"
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        workdir = Path(tmp)
+        assert portable_read_path(str(workdir / "notes.md"), workdir) == "<workdir>/notes.md"
+        assert portable_read_path(str(workdir), workdir) == "<workdir>"
+    assert portable_read_path(r"C:\Users\Alice\secret.md") == "<external>/secret.md"
+    assert portable_read_path("references/rap.md") == "references/rap.md"
+    assert "<path>" in redact_local_paths(r"failed at C:\Users\Alice\x.txt")
+    assert "<path>" in redact_local_paths("failed at /home/alice/x.txt")
     tags = valid_tags(CASES)
     assert "W01-A1" in tags and "W99-A1" not in tags
     assert len(tags) == 30

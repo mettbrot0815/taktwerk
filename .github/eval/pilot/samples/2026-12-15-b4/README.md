@@ -15,7 +15,8 @@ client timeout before any usable sample).
 - **Session audit:** all six exported OpenCode sessions matched the saved `.md`
   text byte-for-byte; arm A sessions loaded the skill (A1 read `rap.md`; A2/A3
   read `rap.md` and `craft.md`); arm B sessions used no tools. Session IDs are in
-  `run-meta.json`.
+  `run-meta.json`; read paths are stored as portable skill-relative labels
+  (`skills/taktwerk/references/...`), not local user paths.
 
 Every sample is kept; no sample was re-run for being weak. The timed-out
 pre-amendment attempts are failed attempts and stay out of this sample set.
