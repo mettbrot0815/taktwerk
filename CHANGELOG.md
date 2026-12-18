@@ -12,7 +12,11 @@
   only the direct requirements files, so its pip PRs left the lock behind and
   CI could not test them (PR #51 jsonlines reverted; PR #133 numpy closed
   because demucs 4.1.0/torch 2.2.2 predate the NumPy 2 C ABI). Refresh them
-  manually by bumping direct pins and regenerating the affected locks.
+  manually by bumping direct pins and regenerating the affected locks. Decided
+  the private reports mailbox stays private and unprotected on GitHub Free
+  (branch protection 403 and read/triage collaborator roles 422 verified
+  2026-12-18; making it public would expose friend local paths, Pro not
+  purchased); documented in `HANDOVER.md` and the reports README.
 - 2026-12-18: v6.1-only reality: own runs stacked stadium-choir/hall hooks on v6.1 (4/10
   clean after hardening vs 10/10 clean on v6); Suno's v6.1 FAQ still says v6
   remains in the model picker, but a live picker on 2026-12-18 showed no v6,
