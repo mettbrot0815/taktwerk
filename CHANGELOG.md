@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- 2026-12-18: Removed local Windows user/temp paths from committed eval
+  metadata (`loading-gate-2026-12-14/*/run-meta.json`, B4 pilot
+  `run-meta.json`), lockfile header comments in `tools/locks/*.lock`, and
+  updated the loading-gate/pilot docs to match. `run_pilot.py` and the suite
+  runner now store read paths as portable labels (`skills/taktwerk/...`,
+  `<workdir>/...`, `<external>/...`) and redact local paths in recorded error
+  text, so future metadata cannot leak an owner path.
 - 2026-12-18: Housekeeping only, no skill behaviour change. Added the
   per-session agent-mailbox check (`mettbrot0815/taktwerk-reports`) and the
   `HANDOVER.md` pointer to `AGENTS.md`; refreshed `HANDOVER.md` to `main`
