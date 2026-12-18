@@ -510,20 +510,26 @@ what the tool reports, and it says so.
       Progress 2026-12-15: those flagged lines were revised in the fixtures
       (`Laufzettel` 1/8, `Spätschicht` 8, `Kaliber` 21/30, `Zeugenzeile` 21)
       and recorded in `RESULTS.md`; native recheck pending.
-- [~] **B3 Evaluation ledger.** Run 2026-12-18: all 36 slots for W03–W14
+- [~] **B3 Evaluation ledger.** Run 2026-12-18: all 36 slots for W03-W14
       captured (21 generations, 15 reviews) in
       `.github/eval/suite/samples/2026-12-18/` with prompts, metadata and
       outputs; with the 2026-12-11 W01/W02 pilot all 42 ledger slots are
       accounted for and `.github/eval/RESULTS.md` carries per-sample editorial
-      notes. Not clean case evidence: `W06-1`, `W13-1`, `W13-2` and `W14-3` ran
-      unassisted (`skill_loaded: false`); the W11 registered prompt omits its
-      draft so all three W11 slots are blocked (prompt not edited after run);
-      `W14-2` read repo-only eval files through the maintainer junction
-      (contaminated). W08 asks for "four lines" while quoting two
-      slash-separated lines, and W14 calls unannotated lines "annotated".
-      No native German review or performance test; no pass rate claimed. Next:
-      decide and fix the W08/W11/W14 fixture wording, rerun affected slots from
-      a packaged install (no junction), then independent native listeners.
+      notes. Original run limits: `W06-1`, `W13-1`, `W13-2` and `W14-3` ran
+      unassisted (`skill_loaded: false`); the W11 v1 prompt omitted its draft so
+      all three W11 slots are blocked; `W14-2` read repo-only eval files through
+      the maintainer junction (contaminated); W08 said "four lines" while
+      quoting two lines and W14 called bare lines "annotated". Follow-up done
+      2026-12-18: prompt v2 commit `389a3c1` fixed W08/W11/W14; a 12-slot rerun
+      (`W06-1`, `W08-1..3`, `W11-1..3`, `W13-1..2`, `W14-1..3`) from packaged
+      zip `taktwerk-beta.zip` (SHA-256 `E63C12EB...BD41`, isolated config,
+      `--standalone`) is in `.github/eval/suite/samples/2026-12-18-rerun/`; all
+      12 exited 0 on attempt 1, 8 loaded the skill, 4 ran unassisted (`W08-2`,
+      `W13-2`, `W14-1`, `W14-2`). W11 now has three skill-loaded reviews and
+      W06-1/W13-1 loaded; W13 and W14 still have only two clean skill-loaded
+      samples each across versions. No native German review or performance
+      test; no pass rate claimed. Next: independent native listeners; do not
+      rerun successful unassisted slots.
 - [x] **B4 Rhyme-claim experiment.** Rewrite the rule as specified in
       `QUALITY-TODO.md` (primary-stress anchor for claimed spans, echo instead
       of multi for stem/suffix-only pairs), add stress level to `rhyme_lab.py`
