@@ -80,6 +80,7 @@ python .github/eval/human/make_native_review.py --check
 python .github/eval/pilot/make_ab_packs.py --self-test
 python .github/eval/pilot/merge_meta.py --self-test
 python .github/eval/pilot/run_pilot.py --self-test
+python .github/eval/suite/run_suite.py --self-test
 python .github/eval/pilot/make_blind.py --self-test
 python .github/eval/pilot/r2/extract.py --self-test
 python .github/eval/pilot/r2/decode.py --self-test
