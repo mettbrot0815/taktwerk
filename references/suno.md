@@ -26,7 +26,7 @@ typography · Exclude · Pre-flight checklist
   playable, shareable, remixable and coverable, but new output uses the current v6 family.
 - **Check the picker; do not assume v6.** Suno's v6.1 FAQ (checked
   2026-12-18) still says v6 models remain in the model picker, but a live
-  picker on 2026-12-18 showed only v6.1/v6.1-wild (no v6). The picker wins: if
+  picker on 2026-12-18 showed no v6. The picker wins: if
   v6 is there and the hook must stay a dry single lead, use it; if v6 is gone,
   use the v6.1 clean-lead protocol below and expect retries.
 - **One generation = 2 takes = 10 credits.** v6 costs the same as previous
