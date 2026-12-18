@@ -1,5 +1,5 @@
 TITLE: Endlich wieder draußen
-STYLE: German vocals, Deutschpop at 112 BPM, clean electric guitars, bright upright piano, punchy live drums, warm bass, clear male lead, modern radio mix, hopeful
+STYLE: German vocals, Deutschpop at 112 BPM, clean electric guitars, bright upright piano, punchy studio drums, warm bass, clear male lead, modern radio mix, hopeful
 EXCLUDE: rap, metal, autotune, lo-fi, english vocals
 
 [Intro: bright piano, street noise, no drums]

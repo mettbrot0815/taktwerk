@@ -121,10 +121,13 @@ on all ten clips.
 5. Genre cards whose wall is the point (arena rock, doom, Schlager, Karneval,
    cinematic, medieval rock) label the stack as deliberate and show the dry
    alternative.
-6. With v6.1 already rolled out to subscribers, check the selector: if v6 is
-   available and the hook must stay a single dry lead, use v6 (R3 was 10/10
-   clean). On v6.1, stripping every trigger and widening Exclude still left
-   only 4/10 fully clean (R2), so expect retries or a deliberate stack.
+6. Picker reality (2026-12-18): Suno's FAQ says v6 remains in the model
+   picker, but a live picker no longer showed v6. If your picker still has v6
+   and the hook must stay a single dry lead, use v6 (R3 was 10/10 clean). If
+   v6 is gone, use the clean-lead protocol in `references/suno.md` §4: positive
+   solo dry target, chorus lift in instruments, no risk words, solo cues on
+   hook sections, expanded Exclude, and retries/repair. On v6.1, stripping
+   every trigger and widening Exclude still left only 4/10 fully clean (R2).
 
 Guard behaviour (`scripts/check_song.py`, reused by `scripts/check_jobs.py`):
 warning only, never an error, for `ad-libs` in STYLE, a stack term plus

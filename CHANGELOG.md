@@ -2,30 +2,36 @@
 
 ## Unreleased
 
-- v6.1 is now rolling out to subscribers and own runs stacked stadium-choir/hall
-  hooks on it (4/10 clean after hardening vs 10/10 clean on v6). `references/suno.md`
-  and `docs/v6-1-chorus-stacking.md` now prefer `v6` for a finished dry
-  single-lead song, tell you to check the model selector, and explain the v6.1
-  hardening/retry path if v6 is unavailable. Suno's v6.1 FAQ confirms v6
-  remains in the model picker, and an independent 2026-12-16 v6.1-vs-v6 review
-  is recorded in `sources.md` as also seeing doubled single-singer lines and an
-  unprompted crowd sound. `check_jobs.py` stays model-neutral: a v6.1 label is
-  not an error or warning, so deliberate stacked v6.1 songs and wild
-  exploration packages still pass `--strict`.
+- v6.1-only reality: own runs stacked stadium-choir/hall hooks on v6.1 (4/10
+  clean after hardening vs 10/10 clean on v6); Suno's v6.1 FAQ still says v6
+  remains in the model picker, but a live picker on 2026-12-18 showed no v6,
+  and an independent 2026-12-16 v6.1-vs-v6 review also saw doubled
+  single-singer lines and an unprompted crowd sound. `references/suno.md` no
+  longer assumes v6 is selectable; it adds a v6.1 clean-lead protocol (positive
+  solo dry target, chorus lift in instruments, risk-word avoidance, solo cue on
+  drift sections, 178-char Exclude list, slider starting points, 2-4-batch stop
+  rule, Replace Section/Song Editor repair, Studio Remove Effects note).
+  `references/genres.md` cards are dry-first with deliberate stacks as opt-in
+  bullets; `examples/example-de-pop.txt`, `examples/example-en.txt` and
+  `examples/jobs-example.json` follow, and the example job packages now use
+  `model: "v6.1"`. `check_jobs.py` stays model-neutral: a
+  v6.1 label is not an error or warning, so deliberate stacked v6.1 songs and
+  wild exploration packages still pass `--strict`.
 - v6.1 chorus/hall stacking guard: `check_song.py` now warns (never errors)
-  when STYLE carries `ad-libs`, when a stacking term (`doubled`,
-  `double-tracked`, `harmony stack`, `layered harmonies`, `backing vocals`,
-  `gang vocals`, `gang shouts`, `choir`, `crowd`, `call-and-response`) sits
-  with `wide`/`hall`/`cathedral`/`cavernous` reverb, or when a
-  chorus/hook/final-chorus header names a stack, hall reverb or `ad-libs` (also
-  in `--lyrics-only` mode, where STYLE may be absent); `check_jobs.py` inherits
-  the warnings and both self-tests cover them. `references/suno.md`
-  and `references/genres.md` keep `ad-libs` out of STYLE, make the dry
-  single-lead hook the default, list `choir, crowd, gang vocals, stacked
-  harmonies, backing vocals` as Exclude defaults, label the deliberate stacks
-  (arena rock, doom, Schlager, Karneval, cinematic, medieval rock), and adjust
-  the Deutschpop, Deutschrock, Trap and Horrorcore cards plus the Deutschpop
-  fixture. Run evidence and the slider gap (R1/R2 not separately logged) are
+  when STYLE carries `ad-libs`, any stacking term (`doubled`, `double-tracked`,
+  `harmony stack`, `layered harmonies`, `backing vocals`, `gang vocals`,
+  `gang shouts`, `choir`, `crowd`, `call-and-response`), or large-energy/group
+  wording (`anthem`, `anthemic`, `stadium`, `arena`, `festival`, `singalong`,
+  `chant`, `group vocals`, `vocal layers`, `glossy`), or when a
+  chorus/hook/final-chorus header names a stack, hall reverb, big-energy word
+  or `ad-libs` (also in `--lyrics-only` mode, where STYLE may be absent);
+  `check_jobs.py` inherits the warnings and both self-tests cover them.
+  `references/suno.md` and `references/genres.md` keep `ad-libs` out of STYLE,
+  make the dry single-lead hook the default, list the clean-lead Exclude
+  default, and write every genre card dry-first with deliberate stacks
+  (arena rock, doom, Schlager, Karneval, cinematic, medieval rock, gang shouts,
+  backing vocals, double-tracked layers, campfire gang, etc.) as opt-in
+  bullets. Run evidence and the slider gap (R1/R2 not separately logged) are
   recorded in `docs/v6-1-chorus-stacking.md`.
 - `check_jobs.py`: accept the `v6.1` and `v6.1-wild` model labels already
   listed in `references/suno.md` (previously job packages using them were
