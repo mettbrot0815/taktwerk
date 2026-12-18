@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- 2026-12-18: Recorded no-spend Track C trademark/domain research in
+  `RESEARCH-TODO.md` and refreshed `HANDOVER.md` after B3 PR #148: DPMA hits
+  found through third-party tmdb.eu (`Taktwerk` nos. 3020262670970 and
+  3020252503753, `TW TAKTWERK` no. 3020252520968, expired no. 3020140162334),
+  existing businesses using the name/close spellings, and domain/DNS status.
+  Facts for the owner's decision only - no legal conclusion, registration or
+  spend; confirm on DPMA/EUIPO before deciding. Handover also records the
+  packaged rerun outcomes (`W11` evaluated, four rerun slots unassisted, no
+  native review or performance test). Docs only.
 - 2026-12-18: Fixed the W08, W11 and W14 prompt wording defects in
   `.github/eval/GERMAN-RAP-QUALITY.md` (`389a3c1`): W08 asks about the two
   quoted lines instead of four, W11 now includes the original draft it asks to
