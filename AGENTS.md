@@ -16,9 +16,27 @@ project: bands and projects consume it, they do not own it.
 - `QUALITY-TODO.md` — active German rap quality audit; update it as work progresses.
 - `RELEASE.md` — reusable release checklist and evidence classes; the version-
   specific status stays in `QUALITY-TODO.md`.
+- `HANDOVER.md` — current git state, open items and the per-session mailbox
+  cursor.
 - `BETA.md` — tester install, first session and report form.
 - `THIRD-PARTY.md` — quoted works and the quotation policy.
 - `study/` — private, gitignored corpus; never commit it.
+
+## Agent mailbox (check every session)
+
+`owner-local-mailbox` is the private async mailbox between the owner
+agent and tester-agent. At the start of every session, before planning or
+editing, run:
+
+    gh issue list -R owner-local-mailbox --state open
+
+Read each open issue and its comments and labels. Reply on the issue with the
+diagnosis, fix PR link or close summary. Post only the issue link to Discord,
+never report contents, and never paste tokens, passwords, session cookies or
+private paths. If `gh` is unavailable, say the mailbox was not checked; never
+assume it is empty. Record the open-issue cursor in `HANDOVER.md` whenever it
+changes. `main` is the review/merge boundary and is protected; work through
+branches and PRs, never push directly to it.
 
 ## Hard rules
 
