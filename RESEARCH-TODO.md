@@ -510,11 +510,20 @@ what the tool reports, and it says so.
       Progress 2026-12-15: those flagged lines were revised in the fixtures
       (`Laufzettel` 1/8, `Spätschicht` 8, `Kaliber` 21/30, `Zeugenzeile` 21)
       and recorded in `RESULTS.md`; native recheck pending.
-- [ ] **B3 Evaluation ledger.** Twelve of the fourteen registered cases are
-      unrun. For each writing case: three generations; for each review case:
-      three independent passes. Record model/agent, prompt, output, notes and
-      regressions; keep every sample, not the best one. `.github/eval/RESULTS.md`
-      holds the blank rows.
+- [~] **B3 Evaluation ledger.** Run 2026-12-18: all 36 slots for W03–W14
+      captured (21 generations, 15 reviews) in
+      `.github/eval/suite/samples/2026-12-18/` with prompts, metadata and
+      outputs; with the 2026-12-11 W01/W02 pilot all 42 ledger slots are
+      accounted for and `.github/eval/RESULTS.md` carries per-sample editorial
+      notes. Not clean case evidence: `W06-1`, `W13-1`, `W13-2` and `W14-3` ran
+      unassisted (`skill_loaded: false`); the W11 registered prompt omits its
+      draft so all three W11 slots are blocked (prompt not edited after run);
+      `W14-2` read repo-only eval files through the maintainer junction
+      (contaminated). W08 asks for "four lines" while quoting two
+      slash-separated lines, and W14 calls unannotated lines "annotated".
+      No native German review or performance test; no pass rate claimed. Next:
+      decide and fix the W08/W11/W14 fixture wording, rerun affected slots from
+      a packaged install (no junction), then independent native listeners.
 - [x] **B4 Rhyme-claim experiment.** Rewrite the rule as specified in
       `QUALITY-TODO.md` (primary-stress anchor for claimed spans, echo instead
       of multi for stem/suffix-only pairs), add stress level to `rhyme_lab.py`

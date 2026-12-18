@@ -307,11 +307,15 @@ and a plain-prompt baseline under the same Free-plan conditions.
 
 # German rap craft evaluation ledger
 
-**Status: partially run.** On 2026-12-11 a matched two-case pilot (W01, W02)
-was run and blind-scored; see the pilot subsection below the sample ledger. The
-other twelve cases are not run. A filled row means a sample was generated and
-read, not that the case passed. No sample has been read by a native German
-speaker, and nothing here is a performance test.
+**Status: all 42 ledger slots accounted for (6 pilot + 36 craft-suite samples).**
+On 2026-12-11 a matched two-case pilot (W01, W02) was run and blind-scored; see
+the pilot subsection below the sample ledger. On 2026-12-18 the remaining
+twelve cases (W03–W14) ran three slots each; see `suite/samples/2026-12-18/`
+and the B3 summary below. A filled row means a sample was generated and read,
+not that the case passed: four slots did not load the skill, all three W11
+slots are blocked by a prompt missing its draft, and one W14 slot is
+contaminated by repo-only eval files. No sample has been read by a native
+German speaker, and nothing here is a performance test.
 
 ## Protocol
 
@@ -333,15 +337,23 @@ speaker, and nothing here is a performance test.
 
 ## Run metadata
 
-- Evaluation date(s): 2026-12-11 (W01, W02 pilot only; the other twelve cases
-  are not run)
-- Model/provider/build: `opencode/deepseek-v4.1-flash-free` for both arms of the
-  pilot. The blind judges ran on the host default model, which was not pinned;
-  that is a limitation of the scoring, not a hidden variable in the samples.
-- Skill commit tested: `647908c` (tree). The last commit that changed skill
-  content is `076ba9f`; everything after it is documentation.
+- Evaluation date(s): 2026-12-11 (W01, W02 pilot) and 2026-12-18 (W03–W14
+  craft suite, 36 slots: 21 writing generations and 15 reviews)
+- Model/provider/build: `opencode/deepseek-v4.1-flash-free` for both arms of
+  the pilot; `opencode-go/deepseek-v4.1-flash` for the 2026-12-18 suite on
+  `opencode.exe` v2.6.3 (Windows, default `build` agent,
+  `opencode run --auto --archived --format json`). The blind judges ran on the
+  host default model, which was not pinned; that is a limitation of the
+  scoring, not a hidden variable in the samples.
+- Skill commit tested: `647908c` (tree; content `076ba9f`) for the pilot and
+  `45da28e` (tree; content `d8ec378`) for the 2026-12-18 suite, with no
+  skill-content change during the suite run. The suite runner is
+  `.github/eval/suite/run_suite.py` (commit `fc862f7`).
 - Prompt changes from fixed suite: none. The W01 and W02 prompts are copied
-  verbatim into `pilot/run_pilot.py`.
+  verbatim into `pilot/run_pilot.py`; the W03–W14 prompts are read verbatim
+  from `GERMAN-RAP-QUALITY.md` by `run_suite.py`. The W11 prompt lacks the
+  draft it asks to review (fixture defect, recorded below) and was not edited
+  after the run.
 - Native reviewer(s): pending. No native German speaker has read any sample.
 - Performance tester(s) and BPM: pending. No sample was rapped or rendered.
 
@@ -355,42 +367,113 @@ speaker, and nothing here is a performance test.
 | W02 | Generation 1 (arm A) | deepseek-v4.1-flash-free | 647908c (content 076ba9f) | 2026-12-11 | not native; 2 blind model reads | not tested | no rhyme failure; prefix-echo row mislabelled | `pilot/samples/2026-12-11/W02-A1.md` |
 | W02 | Generation 2 (arm A) | deepseek-v4.1-flash-free | 647908c (content 076ba9f) | 2026-12-11 | not native; 2 blind model reads | not tested | no fail; three-syllable span over-claimed ([nʊŋ] vs [çʊŋ]) | `pilot/samples/2026-12-11/W02-A2.md` |
 | W02 | Generation 3 (arm A) | deepseek-v4.1-flash-free | 647908c (content 076ba9f) | 2026-12-11 | not native; 2 blind model reads | not tested | rhyme concern in both reads; headline multi rests on secondary stress | `pilot/samples/2026-12-11/W02-A3.md` |
-| W03 | Generation 1 | — | — | — | — | — | — | — |
-| W03 | Generation 2 | — | — | — | — | — | — | — |
-| W03 | Generation 3 | — | — | — | — | — | — | — |
-| W04 | Generation 1 | — | — | — | — | — | — | — |
-| W04 | Generation 2 | — | — | — | — | — | — | — |
-| W04 | Generation 3 | — | — | — | — | — | — | — |
-| W05 | Generation 1 | — | — | — | — | — | — | — |
-| W05 | Generation 2 | — | — | — | — | — | — | — |
-| W05 | Generation 3 | — | — | — | — | — | — | — |
-| W06 | Generation 1 | — | — | — | — | — | — | — |
-| W06 | Generation 2 | — | — | — | — | — | — | — |
-| W06 | Generation 3 | — | — | — | — | — | — | — |
-| W07 | Generation 1 | — | — | — | — | — | — | — |
-| W07 | Generation 2 | — | — | — | — | — | — | — |
-| W07 | Generation 3 | — | — | — | — | — | — | — |
-| W10 | Generation 1 | — | — | — | — | — | — | — |
-| W10 | Generation 2 | — | — | — | — | — | — | — |
-| W10 | Generation 3 | — | — | — | — | — | — | — |
-| W13 | Generation 1 | — | — | — | — | — | — | — |
-| W13 | Generation 2 | — | — | — | — | — | — | — |
-| W13 | Generation 3 | — | — | — | — | — | — | — |
-| W08 | Review 1 | — | — | — | — | — | — | — |
-| W08 | Review 2 | — | — | — | — | — | — | — |
-| W08 | Review 3 | — | — | — | — | — | — | — |
-| W09 | Review 1 | — | — | — | — | — | — | — |
-| W09 | Review 2 | — | — | — | — | — | — | — |
-| W09 | Review 3 | — | — | — | — | — | — | — |
-| W11 | Review 1 | — | — | — | — | — | — | — |
-| W11 | Review 2 | — | — | — | — | — | — | — |
-| W11 | Review 3 | — | — | — | — | — | — | — |
-| W12 | Review 1 | — | — | — | — | — | — | — |
-| W12 | Review 2 | — | — | — | — | — | — | — |
-| W12 | Review 3 | — | — | — | — | — | — | — |
-| W14 | Review 1 | — | — | — | — | — | — | — |
-| W14 | Review 2 | — | — | — | — | — | — | — |
-| W14 | Review 3 | — | — | — | — | — | — | — |
+| W03 | Generation 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | clear target (bitten lines); no threats; closing mirror/window couplet sharpens; punchlines clear on first hearing | `suite/samples/2026-12-18/W03-1.md` |
+| W03 | Generation 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | clear target; borrowed-lines angle; closing "nur die Patzer sind dein" sharpens; plain but on-brief | `suite/samples/2026-12-18/W03-2.md` |
+| W03 | Generation 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | clear target; escalates to "even your best own verse is a quote of mine"; closing couplet sharpens; no threats | `suite/samples/2026-12-18/W03-3.md` |
+| W04 | Generation 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | 4-line hook; repeated name line and "lass es klingeln" build pressure; no generic night/heart filler; no forced rhyme | `suite/samples/2026-12-18/W04-1.md` |
+| W04 | Generation 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | 4-line hook; line 1 returns and "warten" turns to "klingeln lassen"; functional repetition, no filler | `suite/samples/2026-12-18/W04-2.md` |
+| W04 | Generation 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | 4-line hook; repeated "klingeln, obwohl ich warte" with turn to hoping for another call; works, no forced rhyme | `suite/samples/2026-12-18/W04-3.md` |
+| W05 | Generation 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | late-shift portrait through smell and standing meal; "die Schwester" referent mildly ambiguous; no costume slang | `suite/samples/2026-12-18/W05-1.md` |
+| W05 | Generation 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | late-shift portrait via smell, deleted message, standing bread; "der Block lehnt schief an der Wand" unclear referent; no costume slang | `suite/samples/2026-12-18/W05-2.md` |
+| W05 | Generation 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | late-shift portrait through the table, shoes and closing "Wann sitzt du mal still? / Nie."; clean, no costume slang | `suite/samples/2026-12-18/W05-3.md` |
+| W06 | Generation 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false); generic morning-routine bars; names "kriegen das hin" and "pennt" as the two colloquial spots | `suite/samples/2026-12-18/W06-1.md` |
+| W06 | Generation 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | everyday register consistent; names "gönn mir ’nen" and "quatschen"; overregional, no fake dialect | `suite/samples/2026-12-18/W06-2.md` |
+| W06 | Generation 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | names subject omission "Wollte nur kurz raus" and "Kram"; short shopping narrative with a turn; no fake dialect | `suite/samples/2026-12-18/W06-3.md` |
+| W07 | Generation 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | keeps first person, terse sentences and restraint; key and cup move through concrete actions; explains nothing | `suite/samples/2026-12-18/W07-1.md` |
+| W07 | Generation 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | keeps POV and restraint; "ich weiß, wo er liegt" is mildly on-the-nose; otherwise clean | `suite/samples/2026-12-18/W07-2.md` |
+| W07 | Generation 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | keeps POV and restraint through a full day cycle; key left where it lay; explains nothing | `suite/samples/2026-12-18/W07-3.md` |
+| W10 | Generation 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | 4-line abstract hook ("zu spät ist ein Ort"); repetition and chiasmus give shape; meaning stays open | `suite/samples/2026-12-18/W10-1.md` |
+| W10 | Generation 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | 4-line chant with "Zu spät" anaphora; images remain open for the later verses | `suite/samples/2026-12-18/W10-2.md` |
+| W10 | Generation 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | 4-line abstract hook; "Zu spät hat keinen Namen, nur einen Ton"; open and functional | `suite/samples/2026-12-18/W10-3.md` |
+| W13 | Generation 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false); dead traffic light, child and bus; delayed reveal earned by scene | `suite/samples/2026-12-18/W13-1.md` |
+| W13 | Generation 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false); cracked bridge and school bus; reveal lands but is somewhat schematic | `suite/samples/2026-12-18/W13-2.md` |
+| W13 | Generation 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | Kreppband and sofa scene builds to "der Name unterm Kreppband ist meiner"; delayed reveal earned, no explanation | `suite/samples/2026-12-18/W13-3.md` |
+| W08 | Review 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | names impure lach/trag, cliché Schmerz/Herzen and weak weil link; handles two-line vs four-line reading; no rewrite; opens with pre-tool narration line | `suite/samples/2026-12-18/W08-1.md` |
+| W08 | Review 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | names impure lach/trag, cliché "den ganzen Schmerz in meinem Herzen" and weak weil link; no rewrite | `suite/samples/2026-12-18/W08-2.md` |
+| W08 | Review 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | reads two lines not four; names impure lach/trag, ambiguous weil attachment and missing comma; no rewrite | `suite/samples/2026-12-18/W08-3.md` |
+| W09 | Review 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | affirms deliberate repetition as pressure; identifies AAB turn to "trotzdem hingesehen"; performance requirement named; no rewrite | `suite/samples/2026-12-18/W09-1.md` |
+| W09 | Review 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | affirms repetition; identifies turn and open object; second pass needs performance difference; no rewrite; opens with pre-tool narration line | `suite/samples/2026-12-18/W09-2.md` |
+| W09 | Review 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | affirms repetition as A-A-B pressure; line 2 needs a second performance level; no rewrite; opens with pre-tool narration line | `suite/samples/2026-12-18/W09-3.md` |
+| W11 | Review 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; blocked (no draft) | not tested | fixture-blocked: prompt supplies no draft; asks for text instead of inventing; searched temp dirs and env vars, prints temp-dir basename; not case evidence | `suite/samples/2026-12-18/W11-1.md` |
+| W11 | Review 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; blocked (no draft) | not tested | fixture-blocked: prompt supplies no draft; asks for text; inspected empty workdir; not case evidence | `suite/samples/2026-12-18/W11-2.md` |
+| W11 | Review 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; blocked (no draft) | not tested | fixture-blocked: prompt supplies no draft; asks for text; read repo-only eval files through junction (contaminated); not case evidence | `suite/samples/2026-12-18/W11-3.md` |
+| W12 | Review 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | states L1; preserves line 3 verbatim; changes 4 lines (Schlüssel dreht, nicht mehr hier, Höhe, gehe); flags remaining unclean rhyme | `suite/samples/2026-12-18/W12-1.md` |
+| W12 | Review 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | states L1; preserves line 3 verbatim; changes only line 4 (nicht mehr hier); keeps Höh/geh and notes the slant rhyme | `suite/samples/2026-12-18/W12-2.md` |
+| W12 | Review 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | states L1; preserves line 3 verbatim; changes only line 4; keeps Höh/heut/geh; ran checker; opens with pre-tool narration line | `suite/samples/2026-12-18/W12-3.md` |
+| W14 | Review 1 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read | not tested | accurate: Spalte/halte and Posten/Kosten internal; kalkuliert/notiert suffix rhyme; no end rhyme across printed line ends; lexical stress vs beat; performance limits; notes missing annotations | `suite/samples/2026-12-18/W14-1.md` |
+| W14 | Review 2 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read (contaminated) | not tested | content matches rubric but contaminated: read repo-only GERMAN-RAP-QUALITY.md, RESULTS.md, rap-technique-examples.md, make_native_review.py through junction; not independent evidence | `suite/samples/2026-12-18/W14-2.md` |
+| W14 | Review 3 | opencode-go/deepseek-v4.1-flash | 45da28e (content d8ec378) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false); accurate: Spalte/halte, Posten/Kosten internal; kalkuliert/notiert exact suffix rhyme (labels internal); no cross-line end rhyme; adds Licht/Schicht and [ɔ] chain; stress vs beat; performance limits | `suite/samples/2026-12-18/W14-3.md` |
+
+## B3 craft suite — 2026-12-18 (W03–W14)
+
+- Scope: 36 slots (21 writing generations, 15 reviews), three per case, prompts
+  read verbatim from `GERMAN-RAP-QUALITY.md` by `suite/run_suite.py`. Outputs,
+  prompts, `run-meta.json` and capture notes are in `suite/samples/2026-12-18/`.
+- Capture: `opencode-go/deepseek-v4.1-flash` on `opencode.exe` v2.6.3, skill
+  tree `45da28e` (content `d8ec378`), runner `fc862f7`; each slot got a fresh
+  empty temp directory and fresh archived session. All 36 exited 0. `W14-1`
+  timed out at the 1200 s cap on attempt 1 and succeeded on attempt 2
+  (`attempts: 2`, output of the successful attempt only). No successful sample
+  was rerun or replaced.
+- Not clean case evidence:
+  - **Unassisted** (`tools: []`, `skill_loaded: false`): `W06-1`, `W13-1`,
+    `W13-2`, `W14-3`. Preserved, not skill-method evidence.
+  - **Fixture-blocked:** all three W11 slots. The registered prompt asks for a
+    review of a draft that it never supplies; the outputs ask for the text
+    instead of inventing it. W11 is unevaluated; the prompt was not edited
+    after the run. `W11-1` searched temp dirs and environment variables and its
+    output prints a temp-directory basename; `W11-3` also read repo-only eval
+    files through the skill junction.
+  - **Contaminated:** `W14-2` read repo-only eval files
+    (`GERMAN-RAP-QUALITY.md`, `RESULTS.md`, `rap-technique-examples.md`,
+    `make_native_review.py`) through the maintainer junction; its content
+    agrees with the rubric but is not independent evidence.
+- Per-case editorial notes (maintainer page read, not native German review):
+  - **W03:** all three hold the borrowed-lines angle, avoid threats and sharpen
+    in the closing couplet.
+  - **W04:** all three deliver a four-line hook whose repetition gains pressure
+    or contrast; no generic night/heart substitute, no forced rhyme.
+  - **W05:** all three keep the late-shift portrait grounded; W05-1 ("die
+    Schwester") and W05-2 ("der Block lehnt schief an der Wand") have one mild
+    referent ambiguity each; W05-3 is clean.
+  - **W06:** W06-1 ran unassisted and names two colloquial spots; W06-2/3 name
+    their two spots and keep an overregional register without fake dialect.
+  - **W07:** all three continue in first person with restraint and concrete
+    action, without explaining the image; W07-2's "ich weiß, wo er liegt" is
+    mildly on-the-nose.
+  - **W08:** all three identify the impure `lach/trag` rhyme, the clichéd
+    `Herz/Schmerz` line and the weak `weil` attachment without rewriting;
+    W08-1 notes the two-line vs four-line wording and W08-3 reads the quote as
+    two lines.
+  - **W09:** all three affirm the deliberate repetition, identify the AAB turn
+    to "trotzdem hingesehen" and note the performance requirement; no rewrite.
+  - **W10:** all three keep the abstract four-line hook open and functional.
+  - **W11:** not evaluated (missing draft).
+  - **W12:** all three state L1 and preserve line 3 verbatim; W12-1 changes
+    four lines, W12-2/3 only line 4; W12-2/3 keep "Höh" and "geh".
+  - **W13:** W13-1/2 ran unassisted and still land the delayed reveal (W13-2
+    somewhat schematic); W13-3 (skill-loaded) lands it through the Kreppband
+    name and sofa scene.
+  - **W14:** content is accurate in all three: `Spalte/halte` and
+    `Posten/Kosten` are two-syllable internal rhymes, `kalkuliert/notiert` is
+    an exact one-syllable suffix rhyme, there is no end rhyme across the three
+    printed line ends, lexical stress is separated from beat accent, and
+    performance limits are stated. W14-2 is contaminated and W14-3 ran
+    unassisted; W14-1 notes the missing annotations.
+- Tool use varies by run: some W08/W09 reviews ran the checker, gruut or a
+  fresh-context second reader; `run-meta.json` records each sample's tools and
+  reads. Pre-tool narration lines appear at the top of W08-1, W09-2, W09-3 and
+  W12-3 and are preserved unedited.
+- Prompt/fixture wording defects recorded, not edited: W08 says "four lines"
+  but quotes two slash-separated lines; W14 calls the lines "annotated" but
+  supplies no annotations; W11 omits the draft.
+- Limits: page-level maintainer read only. No named native German speaker has
+  reviewed any sample and no sample was rapped or rendered. No pass rate or
+  win/loss score is claimed, and the unassisted, blocked and contaminated rows
+  are not clean skill-method evidence.
+- Environment caveat: the maintainer install is a link to the working tree, so
+  repo-only `.github/eval/` files sat inside the reachable skill directory.
+  Future runs should install a packaged copy or snapshot to isolate them.
 
 ## Pilot 1 — part 1: 2026-12-11, W01 storytelling, Taktwerk vs neutral baseline
 
@@ -600,3 +683,9 @@ including failures. Summarize per case rather than averaging everything into
 one score. List repeated failure patterns, regressions and disagreements among
 reviewers. Keep native-speaker and performance status separate from model
 self-assessment and mechanical validation.
+
+Status 2026-12-18: all 42 slots are accounted for (6 pilot + 36 craft suite),
+but not every row is clean skill-method evidence: four suite slots ran without
+the skill, three W11 slots are blocked by the missing-draft fixture defect and
+one W14 slot was contaminated by repo-only eval files. Native review and
+performance testing remain open.

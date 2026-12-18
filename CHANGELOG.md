@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- 2026-12-18: Added the registered craft-suite runner
+  (`.github/eval/suite/run_suite.py`, `--self-test`, CI step) and recorded all
+  36 B3 samples for W03–W14 under `.github/eval/suite/samples/2026-12-18/`
+  with the ledger filled in `.github/eval/RESULTS.md`. All 36 exited 0
+  (`W14-1` retried once after a 1200 s timeout). Limits recorded: `W06-1`,
+  `W13-1`, `W13-2` and `W14-3` ran unassisted (`skill_loaded: false`); the W11
+  prompt omits its draft so all three slots are blocked; `W14-2` read
+  repo-only eval files through the maintainer junction and is contaminated;
+  W08/W14 wording defects noted. Docs/eval only; no skill content change.
 - 2026-12-18: Removed local Windows user/temp paths from committed eval
   metadata (`loading-gate-2026-12-14/*/run-meta.json`, B4 pilot
   `run-meta.json`), lockfile header comments in `tools/locks/*.lock`, and
