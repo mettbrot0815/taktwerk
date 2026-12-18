@@ -144,13 +144,19 @@ serves — without pretending a syllable count proves flow.
 - [~] Record model/agent, prompt, output, reviewer notes and regressions. Run
   at least three generations for each writing case and three independent review
   passes for each review case; retain every sample, not only the best.
-  2026-12-18: all 36 W03–W14 slots captured in
+  2026-12-18: all 36 W03-W14 slots captured in
   `.github/eval/suite/samples/2026-12-18/` with prompts, metadata and
   maintainer page-level notes in `RESULTS.md`; all 42 ledger slots accounted
-  for. Not yet complete: `W06-1`, `W13-1`, `W13-2` and `W14-3` ran unassisted,
-  all three W11 slots are blocked by the prompt's missing draft, and `W14-2`
-  read repo-only eval files through the maintainer junction. No native German
-  review or performance test.
+  for. Original run limits remain recorded (four unassisted slots, three W11
+  slots blocked by the missing draft, `W14-2` contaminated through the
+  maintainer junction). A separate 12-slot prompt-v2 rerun (`W06-1`, `W08-1..3`,
+  `W11-1..3`, `W13-1..2`, `W14-1..3`) from a packaged zip with isolated config
+  and `--standalone` is preserved in
+  `.github/eval/suite/samples/2026-12-18-rerun/`: all 12 exited 0 on attempt 1;
+  8 loaded the skill (including all W11 slots plus `W06-1` and `W13-1`), while
+  `W08-2`, `W13-2`, `W14-1` and `W14-2` ran unassisted. W13 and W14 still lack
+  three clean skill-loaded samples; W08 has two clean v2 reviews. No native
+  German review or performance test.
 - [x] Define a human review rubric for native naturalness, meaning, voice,
   prosody, rhyme, flow, structure and originality. Use words and evidence, not
   an unexplained composite score.
