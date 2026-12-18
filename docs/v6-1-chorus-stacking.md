@@ -133,3 +133,39 @@ Guard behaviour (`scripts/check_song.py`, reused by `scripts/check_jobs.py`):
 warning only, never an error, for `ad-libs` in STYLE, a stack term plus
 reverb/hall language in STYLE, and a chorus/hook/final-chorus header that
 names a stack, hall reverb or `ad-libs` (also in `--lyrics-only` mode).
+
+## 5. Follow-up controlled clean-lead test and stripped diagnostic (2026-12-18, observed)
+
+A separate controlled v6.1 test (private mailbox report #10, 70 credits, 14
+takes) checked whether the clean-lead protocol prevents human-heard
+stadium/crowd vocals. Settings: Custom via MCP, model `v6.1`, male, Max Mode
+off, Variety 0, Weirdness 0.2, Style Influence 0.8; judged by two
+`audio-listen` question sets plus one human listening pass.
+
+| Batch set | Package | Takes | Credits | Result |
+|---|---|---:|---:|---|
+| Required Arms A/B/C | A = old R4 baseline (`sung chest-voice chorus doubled`, `doubled` cues); B = clean-lead rewrite (solo lead, 178-char Exclude); C = R2 hardened Falsch Boom-Bap | 6 | 30 | 0/6 CLEAN by `audio-listen` (2 TRACE hall, 4 STACKED) |
+| Optional | D = clean-lead rewrite of Falsch Boom-Bap; B on v6 (control); B batch 2 on v6.1 | 6 | 30 | 0/6 CLEAN; D 0/2, v6 control 0/2, B batch 2 0/2 |
+| Diagnostic | D with `battle rap`, `chorus lift from drums and bass` and `tuned to A=432 Hz concert pitch` removed from STYLE; `full beat` removed from chorus cues; same Exclude and sliders | 2 | 10 | 1/2 CLEAN (`audio-listen`); Take 2 solo dry lead, Take 1 hall/backing |
+
+**Human-heard crowd.** A human listening pass on the first 12 takes reported
+stadium/crowd-like yelling in all 12, while `audio-listen` flagged
+`crowd_or_stadium` false on every one. The human ear is authoritative: the
+model listener missed the crowd in that set. On the two diagnostic takes the
+human check confirmed no stadium/crowd yelling with the stripped STYLE, so
+`audio-listen` and the human agreed there.
+
+**What the diagnostic suggests.** Prompt choices correlate with the
+human-heard crowd on v6.1: the old R4 baseline explicitly asked for doubled
+voices, and the clean-lead Arms B/C/D/Exclude (which contain no crowd words
+and include `crowd vocals`/`stadium` in Exclude) still produced crowd for the
+human ear. Removing `battle rap`, `chorus lift from drums and bass`,
+`concert pitch` and `full beat` coincided with crowd disappearing in the two
+diagnostic clips. This is a signal, not a single-term cause: several prompt
+pieces changed together and only one batch (2 takes) was run. In particular
+432 Hz/concert pitch is a tuning instruction; its removal does not establish
+that it triggered crowd. The earlier 12 takes also showed the old R3 10/10
+clean v6 result did not reproduce on the Arm B package in this run (v6
+control 0/2, one hall TRACE and one backing), though package and slider
+settings differ. No claim beyond this run; keep changes one variable at a
+time and listen with a human ear when crowd matters.
