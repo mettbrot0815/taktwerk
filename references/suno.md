@@ -16,16 +16,19 @@ typography · Exclude · Pre-flight checklist
 
 | Model | Who has it | Use |
 |---|---|---|
-| `v6` | Pro and Premier, per the v6 FAQ. Platinum pricing says “best models” but does not name v6 | Default for a clean dry lead vocal. Follows direction, finished-sounding |
-| `v6.1` | Rolling out to subscribers from 2026-12-14 (official announcement; exact plan gate not named there) | Cleaner vocals, better bracket-cue adherence, longer prompts followed better **(reported)**, but own runs show stadium-choir/hall stacking on hooks; prefer v6 for a dry single lead **(reported, see below)** |
+| `v6` | Pro and Premier, per the v6 FAQ. Platinum pricing says “best models” but does not name v6 | Cleanest control for a dry single lead **if your picker still lists it**; a live picker on 2026-12-18 showed no v6, so never plan around it |
+| `v6.1` | Rolling out to subscribers from 2026-12-14 (official announcement; exact plan gate not named there) | Cleaner vocals, better bracket-cue adherence, longer prompts followed better **(reported)**, but own runs show stadium-choir/hall stacking on hooks; when v6 is absent, use the clean-lead protocol below **(reported)** |
 | `v6-wild` | Pro and Premier, per the v6 FAQ. Platinum model access is not named in that FAQ | Exploration, genre switches, texture, less predictable |
 | `v6.1-wild` | Rolling out with v6.1 (official announcement) | v6.1 improvements plus wider melodic variety per take **(reported)** |
 | `v6-mini` | All plans | Fast and free; sketches and lyric tests |
 
 - **v6 replaced every older model for new generations.** Old songs stay
   playable, shareable, remixable and coverable, but new output uses the current v6 family.
-- **v6 is still selectable.** Suno's v6.1 FAQ says v6 models remain in the
-  model picker, so switch to v6 when v6.1's stacking drift gets in the way.
+- **Check the picker; do not assume v6.** Suno's v6.1 FAQ (checked
+  2026-12-18) still says v6 models remain in the model picker, but a live
+  picker on 2026-12-18 showed only v6.1/v6.1-wild (no v6). The picker wins: if
+  v6 is there and the hook must stay a dry single lead, use it; if v6 is gone,
+  use the v6.1 clean-lead protocol below and expect retries.
 - **One generation = 2 takes = 10 credits.** v6 costs the same as previous
   models did. Max Mode and many image/video references cost more.
 - **Max Mode** is worth it for songs over two minutes, covers that must stay
@@ -49,10 +52,11 @@ typography · Exclude · Pre-flight checklist
 
 Pick the model before writing the prompt: v6 rewards precision, v6-wild wants a
 shorter prompt and supplies the surprise, v6-mini is for testing whether a lyric
-sings before spending Pro credits. For a dry single-lead vocal, prefer **v6**:
-the same hardened packages stayed 10/10 clean on v6 but only 4/10 clean on
-v6.1. Use v6.1 when its cue/pronunciation gains matter and you will audition
-takes, or when a bigger stacked sound is intended.
+sings before spending Pro credits. For a dry single-lead vocal, use **v6 only
+if your picker still offers it**: the same hardened packages stayed 10/10 clean
+on v6 but only 4/10 clean on v6.1. If v6 is gone, run the **v6.1 clean-lead
+protocol** below; do not promise a clean take, budget for 2–4 takes and use the
+repair path when only one section drifts.
 
 ### v6.1 notes (reported, checked 2026-12-14)
 
@@ -85,10 +89,61 @@ takes, or when a bigger stacked sound is intended.
   **(reported, 2026-12-16)**: a v6.1-vs-v6 review found v6.1 still doubled
   single-singer lines and added an unprompted crowd sound near the end of a
   duet with no crowd in the prompt. Suno has rolled v6.1 out to subscribers,
-  so check the model selector before rendering: v6 remains in the picker per
-  Suno's FAQ; switch to v6 if the hook must stay a single dry lead. If v6.1 is
-  the only option, harden the package as in R2, expect retries, and avoid every
-  trigger word above.
+  so check the model selector before rendering. Suno's FAQ says v6 remains in
+  the picker, but a live picker on 2026-12-18 had no v6; if yours is the same,
+  use the v6.1 clean-lead protocol below and expect retries. There is no prompt
+  trick that guarantees a clean v6.1 take when it adds unprompted voices.
+
+### Clean single-lead protocol when v6 is gone (v6.1, practice)
+
+Use this whenever the picker has no v6 and the song needs one dry lead singer.
+The evidence is R1/R2/R4: removing stack words and widening Exclude moved
+v6.1 from 0/10 to only 4/10 clean, so every step below improves odds; none is a
+lock. Treat it as a workflow, not a spell.
+
+1. **Model and sliders:** `v6.1` first, not wild, for a fixed brief; `Max Mode`
+   off on a short first test. Set `Variety` 0 (keeps Style word for word),
+   `Weirdness` 0–20, `Style Influence` 75–100, `Vocal Gender` to the lead's
+   gender. Change one control at a time. If 2–4 hardened v6.1 batches all stack,
+   `v6.1-wild` with the same package is a variation experiment, not a promise
+   **(judgement; official FAQ: wild trades predictability for range)**.
+2. **Style word bank — keep the target positive.** Use `one solo male lead`
+   (or `one solo female lead`), `dry close-mic`, `centered`, `upfront in front
+   of the band`, and name the instruments that create the chorus lift:
+   `chorus lift from drums, bass and guitars`, `string swell`, `distorted
+   guitars`. Do **not** use large-energy words (`anthem`, `anthemic`, `stadium`,
+   `arena`, `festival`, `huge`, `big`, `massive`, `epic`, `wall`, `glossy`),
+   group/response words (`choir`, `crowd`, `gang`, `group vocals`,
+   `call-and-response`, `singalong`, `chant`), vocal-thickness words (`harmony`,
+   `harmonies`, `layered`, `stacked`, `doubled`, `double-tracked`, `backing
+   vocals`) or room words (`live`, `concert`, `room`, `hall`, `reverb`, `echo`,
+   `wide`, `cathedral`, `cavernous`) in the style prompt. Keep it tight: one
+   genre, one vocal target, 3–5 instruments **(practice; risk vocabulary from
+   the community clean-vocal guide in `sources.md`)**.
+3. **Cues:** normal `[Verse 1]`, `[Chorus]`, `[Bridge]`, `[Final Chorus]` are
+   safe. On the sections that usually drift, add solo-vocal behavior:
+   `[Chorus: solo male lead, dry close-mic, full band]`,
+   `[Bridge: solo male lead, dry close-mic]`,
+   `[Final Chorus: solo male lead, dry close-mic, key change]`. No parentheses
+   in the lyric, no `[Ad-lib]`, and never `[Choir]`, `[Backing Vocals]`,
+   `[Harmony]`, `[Call and Response]` unless the wall is intended.
+4. **Exclude (length 178):** start with `choir, crowd vocals, backing vocals,
+   group vocals, gang vocals, call-and-response, stacked vocals, vocal
+   harmonies, doubled vocals, reverb, echo, stadium, live audience, applause`
+   plus `sung chorus` if the hook is rapped. Drop anything actually wanted; trim
+   after a clean take. Exclude is a steer, not a guarantee.
+5. **Audition and stop rule:** generate 2–4 takes; judge only whether the lead
+   is alone and dry. If one take is clean, keep it. If the whole song keeps
+   stacking after 2–4 batches, stop rerolling: simplify Style further, remove
+   any remaining risk word, lower Weirdness, and change one thing.
+6. **Repair path:** if the song is good and only one chorus/bridge/final chorus
+   stacks, use `Replace Section` or `Song Editor` on that section with the solo
+   cue above instead of regenerating the whole song **(practice; Pro+
+   features)**. If the whole vocal is a blended group/wet texture, stems may
+   not isolate it cleanly; regenerate from the hardened Creation setup. If the
+   mix is wet but the voice is solo, Suno Studio's **Remove Effects** can return
+   dry lanes (reported practice; it strips reverb/FX, not extra blended
+   voices).
 
 ## 2. Simple mode vs Custom (Advanced) mode
 
@@ -167,16 +222,17 @@ the prompt tight (120-300 characters, 6-12 descriptors). Suno-specific rules:
   language explicitly.
 - **BPM is guidance, not a lock.** `168 BPM` is clearer than `fast`, but do not
   expect sample-accurate tempo.
-- **One lead voice unless stacking is intended.** Do not combine multiplicity
+- **One lead voice unless stacking is intended.** Do not use multiplicity
   words (`doubled`, `double-tracked`, `harmony stack`, `layered harmonies`,
-  `gang vocals`, `gang shouts`, `choir`, `crowd`, `call-and-response`) with
-  reverb or space words (`wide`/`hall`/`cathedral`/`cavernous` reverb,
-  `big hall`, `wall of reverb`) on the same hook: v6.1 renders that as a
-  stacked hall choir. For a lead-only hook write `dry close lead vocal` or
-  `single lead vocal` and put `choir, crowd, gang vocals, stacked harmonies,
-  backing vocals` in Exclude. Never write `ad-libs` in Style: opt in per
-  section (`[Ad-lib]`, sparse parentheses) or exclude the rest. Use a genre
-  card's multiplicity word only when the arrangement wants those voices.
+  `gang vocals`, `gang shouts`, `choir`, `crowd`, `call-and-response`) or
+  big-room words (`wide`/`hall`/`cathedral`/`cavernous` reverb, `big hall`,
+  `wall of reverb`, `live`, `concert`) in Style on a lead-only hook: v6.1
+  renders that as a stacked hall choir. For a lead-only hook write `dry close
+  lead vocal` or `single lead vocal`, keep the lift in instruments, and put the
+  clean-lead Exclude list from §4/§8 in place. Never write `ad-libs` in Style:
+  opt in per section (`[Ad-lib]`, sparse parentheses) or exclude the rest. Use
+  a genre card's multiplicity word only when the arrangement wants those
+  voices. On v6.1 when v6 is gone, run the clean-lead protocol above.
 - **Model adjustments:** v6 takes a detailed prompt; v6.1 follows a detailed
   prompt and part-specific direction or bracket cues better; v6-wild works
   better with a shorter, clearer core; v6.1-wild is its wider-variety variant;
@@ -211,7 +267,10 @@ come from the form and API guides **(reported)**.
 Starting points by intent **(reported practice)**:
 
 - **Faithful, commercial:** low Weirdness, high Style Influence, Variety 0.
-- **Exploring a blend:** v6-wild, mid-to-high Weirdness, mid Style Influence.
+- **Clean solo lead on v6.1:** Variety 0, Weirdness 0–20, Style Influence
+  75–100, Max Mode off on the first short test **(practice; see §4)**.
+- **Exploring a blend:** v6.1-wild (or v6-wild if offered), mid-to-high
+  Weirdness, mid Style Influence.
 - **Testing a lyric:** v6-mini, low Weirdness, Variety 0.
 
 Change **one control at a time**. Two changes at once and the take tells you
@@ -241,7 +300,9 @@ Suno does not publish a tag grammar; the behaviour below is community-reported.
 These are community-observed, not an official list. Unknown or overlong tags
 are ignored or sung, which is worse than leaving them out. **Keep tags in
 English:** translated tags (`[Strophe]`, `[Refrain]`) are reported to be sung as
-words, and English tags also help hold a German accent.
+words, and English tags also help hold a German accent. The vocal tags
+`[Harmony]`, `[Backing Vocals]`, `[Choir]` and `[Ad-lib]` are opt-in: a dry
+solo hook uses none of them.
 
 ### Directed headers
 
@@ -250,7 +311,7 @@ The main lever in v6: add a short cue after a colon or pipe.
 ```
 [Verse 1: dry close-mic vocal, muted guitar, no drums]
 [Pre-Chorus: kick enters, vocal climbs]
-[Chorus: full band, dry lead vocal, big open drums]
+[Chorus: full band, dry lead vocal, punchy open drums]
 [Bridge: piano only, half-whispered, slower]
 [Final Chorus: key change up, full band, same solo lead, everything in]
 [End: clean ending]
@@ -312,7 +373,7 @@ or syllable density (density + shouting garbles German diction). Feeling
 word mapping: `düster` → dark, minor-key, Exclude `cheerful, pop`;
 `traurig` → melancholic, sparse, held notes; `wütend` → aggressive,
 snarling delivery; `entspannt` → laid-back, warm; `euphorisch` → bright,
-wide chorus. Silence at Q3 means meter 3 plus a feeling word derived from
+powerful instrumental chorus. Silence at Q3 means meter 3 plus a feeling word derived from
 theme/subgenre — never default to "neutral" **(practice)**.
 
 ### Repeat shorthand does not work
@@ -355,11 +416,14 @@ Community-reported behaviour:
 - **For a spoken or rapped hook:** `sung chorus` is the first exclusion. If the
   plan rejects Exclude, the header and Style have to carry it, and the render is
   a sketch.
-- **For a dry solo hook:** start with `choir, crowd, gang vocals, stacked
-  harmonies, backing vocals` (plus `sung chorus` if the hook is rapped, and
-  `reverb` if the mix keeps drifting wet) and add the genre drifts below. Drop
-  any item that is actually wanted. This is the default when a hook has to stay
-  one voice; narrow it once the drifts are gone.
+- **For a dry solo hook:** on v6.1 start with the fuller clean-lead Exclude
+  list in §4 (178 chars: `choir, crowd vocals, backing vocals, group vocals,
+  gang vocals, call-and-response, stacked vocals, vocal harmonies, doubled
+  vocals, reverb, echo, stadium, live audience, applause`), plus `sung chorus`
+  if the hook is rapped. If that is unavailable or the plan rejects it, the
+  shorter core is `choir, crowd, gang vocals, stacked harmonies, backing
+  vocals, reverb`. Drop any item that is actually wanted; narrow once the
+  drifts are gone.
 - **Do not list everything you dislike.** A short list steers; a long one
   dilutes. The stacked-hook defaults above are the one exception while a hook
   is still drifting into a choir.
@@ -368,16 +432,18 @@ Community-reported behaviour:
 
 ## 9. Pre-flight checklist
 
-- **Model:** v6 for a finished dry single-lead song (v6.1 own runs stacked
-  stadium-choir/hall hooks); v6.1 only when its gains matter and you will
-  audition takes; v6-wild/v6.1-wild for exploration; v6-mini for tests.
+- **Model:** v6 only if your picker still lists it and the hook must stay a dry
+  single lead; otherwise v6.1 with the clean-lead protocol in §4 and retries
+  budgeted; v6.1-wild/v6-wild for exploration; v6-mini for tests.
 - **Mode:** Custom for exact words; Simple only for a vibe or reference.
 - **Style:** one lead genre, tempo, 3–5 instruments, voice, production, mood;
   under 300 characters; names paired with concrete traits, no negations or
-  section directions.
-- **Vocal stack:** the hook is one dry lead or a stated choice; no stacking word
-  plus reverb/hall in Style, no `ad-libs` in Style, no stack or reverb cue on a
-  chorus header unless intended.
+  section directions. One positive solo vocal target, lift in instruments, no
+  big-energy/group/room risk words from §4.
+- **Vocal stack:** the hook is one dry lead or a stated choice; no stacking,
+  big-energy or room words in Style unless intended; no `ad-libs` in Style; no
+  stack/hall/`ad-libs` cue on a chorus header unless intended; no parentheses
+  in the lyric.
 - **Lyrics:** hook line identifiable, two concrete details per verse, no stat
   recital, chorus identical on repeat.
 - **Tags:** every section headed, cues direct a change, `[End]` present.

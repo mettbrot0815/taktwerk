@@ -71,7 +71,7 @@ Keep it next to the lyric: one row per take, five words per reason.
 |---|---|---|---|---|---|---|---|
 | A1 | v6, Custom | first pass | sticks | close, German holds | clean | chorus lifts | yes |
 | A2 | v6, Custom | same prompt | weak | thin | clean | chorus flat | no |
-| B1 | v6, Custom | gang vocals in chorus | sticks harder | strong | clean | chorus lifts | yes |
+| B1 | v6.1, Custom | dry close-mic lead in chorus | sticks harder | strong | clean | chorus lifts | yes |
 
 Words, not scores: a word survives the next session, a number invites a
 comparison that was never measured. The column that matters is "one change" —
@@ -220,7 +220,7 @@ have two pronunciations. If the wrong one is sung, respell that word only:
 | Lines rushed or cut | Cut lyrics toward 1,500 characters; over 3,000 gets rushed |
 | Song fades or adds a chorus | Add `[End]`; extend with a clean new ending |
 | Vocal too clean or sterile | Add performance detail and room noise, try Max Mode |
-| Takes too similar | Raise Weirdness or Variety one step, or switch to v6-wild |
+| Takes too similar | Raise Weirdness or Variety one step, or switch to v6.1-wild (v6-wild if offered) |
 | Takes too chaotic | Lower Weirdness, raise Style Influence, return to v6 |
 | Mix muddy | Remove instruments, drop "wall of sound", simplify the low end |
 | Weak hook | Rewrite the chorus; no slider fixes a weak line |
