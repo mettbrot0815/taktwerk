@@ -17,16 +17,16 @@ do not own it.
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
 - Git state: `main` holds `v5.23.2` (pre-release GitHub Release) plus the later
-  audit, tooling and v6.1 PRs through #148 (merge `a981d4e`, 2026-12-18; base
-  PR #145 `45da28e`): native-review page, Windows-only support, B4 experiment,
-  review notes/line fixes, `Posten/Kosten` correction, v6.1 clean-lead protocol
-  and chorus/hall stacking guard, slider labelling, scope wording, dated
-  changelog, per-session mailbox watch rule, Dependabot pip retirement,
-  reports-repo protection decision, local-path cleanup in committed eval
-  metadata and lock comments, the registered craft-suite runner, the 36 B3
-  samples/ledger in PR #146, and the prompt-v2 fixes, packaged-install
-  isolation and 12-slot B3 rerun in PR #148; no skill content change since
-  `e2d50f5`.
+  audit, tooling, eval and docs PRs through #149 (merge `c4e466a`, 2026-12-18;
+  base PR #145 `45da28e`): native-review page, Windows-only support, B4
+  experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
+  clean-lead protocol and chorus/hall stacking guard, slider labelling, scope
+  wording, dated changelog, per-session mailbox watch rule, Dependabot pip
+  retirement, reports-repo protection decision, local-path cleanup in committed
+  eval metadata and lock comments, the registered craft-suite runner, the 36 B3
+  samples/ledger in PR #146, the prompt-v2 fixes, packaged-install isolation
+  and 12-slot B3 rerun in PR #148, and the Track C research and handover
+  refresh in PR #149; no skill content change since `e2d50f5`.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
   bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
@@ -43,11 +43,11 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-18 after PR #148 (`a981d4e`; v5.23.2 tagged 2026-12-15;
+Updated 2026-12-18 after PR #149 (`c4e466a`; v5.23.2 tagged 2026-12-15;
 `main` is the canonical distribution - see the release item below; B3 prompt
-fixes and packaged-install rerun merged with limits recorded; Track C
-trademark/domain facts recorded for the owner's decision). Detail lives in
-`RESEARCH-TODO.md` (Tracks A-D); this is the short list.
+fixes and packaged-install rerun merged with limits recorded in PR #148; Track
+C trademark/domain facts recorded for the owner's decision in PR #149). Detail
+lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
 `mettbrot0815/taktwerk-reports` before planning or editing:
@@ -57,7 +57,7 @@ trademark/domain facts recorded for the owner's decision). Detail lives in
 Read each open issue and its comments, then update the cursor below when it
 changes. The mailbox is the source of truth; Discord is notification only.
 
-**Mailbox cursor (2026-12-18T15:50Z):** three open issues. #5 T01 read-only
+**Mailbox cursor (2026-12-18T19:45Z):** three open issues. #5 T01 read-only
 skill probe (`agent-task`): Friend-OC reported A/C/D done in Discord on
 2026-12-17; owner comment posted 2026-12-18T11:51Z asking for the short
 `T01 REPORT: ...` result comment. #8 controlled v6.1 clean-lead render test:
@@ -71,7 +71,7 @@ patch, restart bridge, verify a real reply). #1-#4 are closed and retested
 PASS (PR #108). Last Discord activity 2026-12-18T02:42:33Z: Friend-OC bridge
 reported `timed out after 1800000ms waiting for session … to go idle` after
 the 02:12Z retry. Owner status message posted 11:51Z and queued for offline
-delivery; Friend-OC has not replied yet. Rechecked 2026-12-18T15:50Z: no
+delivery; Friend-OC has not replied yet. Rechecked 2026-12-18T19:45Z: no
 change (same three open issues, no new comments).
 
 **Blocked on the owner:**
@@ -167,8 +167,8 @@ change (same three open issues, no new comments).
 
 - Friend-test loop (active): private mailbox `mettbrot0815/taktwerk-reports`
   (check open issues every session; cursor above). Friend-OC is on OpenCode
-  2.6.3, Windows, clone on `main` (refresh before #5/#8/#9; through PR #146
-  `c58e790`).
+  2.6.3, Windows, clone on `main` (refresh before #5/#8/#9; through PR #149
+  `c4e466a`).
   Reports #1-#4 were fixed in
   PR #108 and retested PASS. Later skill fixes through PR #143 include Suno
   MCP Custom-mode mapping (#106), ask-before-render (#107), Python >= 3.12
