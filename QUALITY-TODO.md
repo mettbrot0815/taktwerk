@@ -12,16 +12,19 @@ are actually recorded — not that the whole quality problem is solved.
 Milestone status: the German-rap implementation baseline was merged in PR #6
 (version 5.11.7); version 5.12.0 closes the Phase 0 findings of the 2026-12-13
 audit (the checker sees text after `[End]`, `SKILL.md` carries a rap minimum,
-and the pilot harness records which files a run reads). The implementation and
-cross-platform CI are shipped. Versions 5.13–5.17 added the opt-in update check,
-the one-time ranking form and the rating battery; none of them changes the
-quality evidence. Quality evidence remains open: native German
-listener review, a completed evaluation suite and rendered-performance checks.
-The first matched pilot (W01/W02) ran on 2026-12-11 and did **not** show a
-quality advantage over a neutral baseline; its judges reported a skill-arm
-tendency to over-claim rhyme spans. Only arm A was rhyme-crosschecked, so that
-comparison is unverified in both directions. The new rhyme rules ship as craft
-guidance; their effect is the next experiment, not a measured result.
+and the pilot harness records which files a run reads). The implementation is
+shipped; CI is Windows-only (Linux and macOS are unsupported since 2026-12-15).
+Versions 5.13–5.17 added the opt-in update check, the one-time ranking form and
+the rating battery; none of them changes the quality evidence. Quality evidence
+remains open: native German listener review, clean skill-loaded evaluation
+samples (the 42 ledger slots are captured; see B3 limits) and
+rendered-performance checks. The first matched pilot (W01/W02) ran on
+2026-12-11 and did **not** show a quality advantage over a neutral baseline;
+its judges reported a skill-arm tendency to over-claim rhyme spans. Only arm A
+was rhyme-crosschecked, so that comparison is unverified in both directions.
+The rhyme rule ships as craft guidance; the 2026-12-15 six-sample W02
+experiment gave a pre-registered signal, not a measured quality result (see P2
+below).
 
 ## Baseline
 
@@ -152,11 +155,11 @@ serves — without pretending a syllable count proves flow.
   maintainer junction). A separate 12-slot prompt-v2 rerun (`W06-1`, `W08-1..3`,
   `W11-1..3`, `W13-1..2`, `W14-1..3`) from a packaged zip with isolated config
   and `--standalone` is preserved in
-  `.github/eval/suite/samples/2026-12-18-rerun/`: all 12 exited 0 on attempt 1;
-  8 loaded the skill (including all W11 slots plus `W06-1` and `W13-1`), while
-  `W08-2`, `W13-2`, `W14-1` and `W14-2` ran unassisted. W13 and W14 still lack
-  three clean skill-loaded samples; W08 has two clean v2 reviews. No native
-  German review or performance test.
+  `.github/eval/suite/samples/2026-12-18-rerun/` (merged PR #148): all 12
+  exited 0 on attempt 1; 8 loaded the skill (including all W11 slots plus
+  `W06-1` and `W13-1`), while `W08-2`, `W13-2`, `W14-1` and `W14-2` ran
+  unassisted. W13 and W14 still lack three clean skill-loaded samples; W08 has
+  two clean v2 reviews. No native German review or performance test.
 - [x] Define a human review rubric for native naturalness, meaning, voice,
   prosody, rhyme, flow, structure and originality. Use words and evidence, not
   an unexplained composite score.
@@ -255,8 +258,10 @@ Later documentation-only commits do not change this code baseline.
   `opencode-go/muse-ember-1.1-free` (5 round-2 briefs × 2 takes each, all first
   attempts). See `.github/eval/LOADING-GATE-2026-12-14.md`.
 - [ ] Obtain independent native German review before any example passage is
-  shipped again. `.github/eval/NATIVE-REVIEW.md` is the prepared packet; no
-  reviewer recruited, and the skill ships no example until one is.
+  shipped again. `.github/eval/NATIVE-REVIEW.md` is the prepared packet and
+  P0 above holds the current progress: reviewer 1 (owner) completed all eight
+  items; minimum three independent reviewers per item is still open, and the
+  skill ships no example until certification.
 - [x] Test at least one matched Suno render pair. Done 2026-12-14 on `Zwei
   Mieter — Noir` take 1 and take 2 (v6, 86 BPM, premium account, owner-supplied
   files). Method: Demucs `htdemucs` vocal separation, then Whisper
