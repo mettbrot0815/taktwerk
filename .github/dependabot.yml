@@ -8,26 +8,10 @@ updates:
       # Majors change action inputs; review those by hand, not on a timer.
       - dependency-name: "*"
         update-types: [version-update:semver-major]
-  # Direct pins are the single source; after a bump, regenerate the hashed
-  # locks in tools/locks/ (command in scripts/setup_tools.py header) and
-  # re-run the optional-tools CI job before merging.
-  - package-ecosystem: pip
-    directory: /tools
-    schedule:
-      interval: weekly
-    ignore:
-      # av is pinned <19 on purpose: faster-whisper 1.2.1 passes the removed
-      # PyAV 19 metadata_errors kwarg. Bump av only with faster-whisper.
-      - dependency-name: "av"
-        update-types: ["version-update:semver-major"]
-      # gruut 2.4.0 depends on jsonlines~=1.2.0; 4.x cannot resolve (CI-verified
-      # 2026-12-14, PR #51 reverted). Bump only with a gruut release allowing it.
-      - dependency-name: "jsonlines"
-        update-types: ["version-update:semver-major"]
-  - package-ecosystem: pip
-    directory: /tools/audio
-    schedule:
-      interval: weekly
-    ignore:
-      - dependency-name: "av"
-        update-types: ["version-update:semver-major"]
+  # Optional Python tools are deliberately not updated by Dependabot. Their
+  # exact pins live in tools/requirements-*.txt and tools/audio/requirements*.txt
+  # and install from hash-verified tools/locks/*.lock. Dependabot only sees the
+  # direct pins, so its pip PRs leave the locks behind and CI cannot test the
+  # bump (PR #51 jsonlines was reverted; PR #133 numpy was closed because
+  # demucs/torch need NumPy 1.x). Refresh tools deliberately: bump direct pins,
+  # regenerate the affected lock(s) with uv, then run optional-tools CI.
