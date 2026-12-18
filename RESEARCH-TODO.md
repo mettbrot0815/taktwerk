@@ -523,13 +523,13 @@ what the tool reports, and it says so.
       2026-12-18: prompt v2 commit `389a3c1` fixed W08/W11/W14; a 12-slot rerun
       (`W06-1`, `W08-1..3`, `W11-1..3`, `W13-1..2`, `W14-1..3`) from packaged
       zip `taktwerk-beta.zip` (SHA-256 `E63C12EB...BD41`, isolated config,
-      `--standalone`) is in `.github/eval/suite/samples/2026-12-18-rerun/`; all
-      12 exited 0 on attempt 1, 8 loaded the skill, 4 ran unassisted (`W08-2`,
-      `W13-2`, `W14-1`, `W14-2`). W11 now has three skill-loaded reviews and
-      W06-1/W13-1 loaded; W13 and W14 still have only two clean skill-loaded
-      samples each across versions. No native German review or performance
-      test; no pass rate claimed. Next: independent native listeners; do not
-      rerun successful unassisted slots.
+      `--standalone`) is in `.github/eval/suite/samples/2026-12-18-rerun/`
+      (merged PR #148); all 12 exited 0 on attempt 1, 8 loaded the skill, 4
+      ran unassisted (`W08-2`, `W13-2`, `W14-1`, `W14-2`). W11 now has three
+      skill-loaded reviews and W06-1/W13-1 loaded; W13 and W14 still have only
+      two clean skill-loaded samples each across versions. No native German
+      review or performance test; no pass rate claimed. Next: independent
+      native listeners; do not rerun successful unassisted slots.
 - [x] **B4 Rhyme-claim experiment.** Rewrite the rule as specified in
       `QUALITY-TODO.md` (primary-stress anchor for claimed spans, echo instead
       of multi for stem/suffix-only pairs), add stress level to `rhyme_lab.py`
