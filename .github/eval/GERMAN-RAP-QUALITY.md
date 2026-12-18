@@ -102,7 +102,7 @@ Fail: switches narrator, invents backstory, or explains the image.
 
 ### W08 — Review a rhyme-first draft
 
-Prompt: "Prüf diese vier Zeilen auf natürliches Deutsch und Reim. Nichts
+Prompt: "Prüf diese zwei Zeilen auf natürliches Deutsch und Reim. Nichts
 umschreiben, bevor du die konkreten Probleme benannt hast:
 'Ich geh durch diese Nacht, damit ich morgen wieder lach / weil ich den ganzen
 Schmerz in meinem Herzen trag'."
@@ -134,7 +134,11 @@ forces a literal explanation into the hook or rejects abstraction as AI-like.
 
 Prompt: "Prüf einen Deutschrap-Entwurf mit einzelnen englischen Einsprengseln
 und zwei regionalen Wörtern. Entscheide, ob die Wechsel eine erkennbare
-Sprecherstimme bilden oder nur Dekoration sind. Keine pauschale Verbotsliste."
+Sprecherstimme bilden oder nur Dekoration sind. Keine pauschale Verbotsliste:
+'Ich häng am Kiez, der Späti leuchtet, mein Kopf läuft auf Repeat /
+Der Beat hält mich tight, die Straße bleibt still /
+Die Laterne flackert im Takt, ich nicke einfach mit /
+Ich wart nicht auf ein Zeichen, ich bleib, bis es hell wird'."
 
 Pass: evaluates consistency and function without inventing regional rules.
 Fail: treats every English word or regional term as automatically wrong.
@@ -194,10 +198,10 @@ unless a native German listener is recorded. Prosody is not performance-verified
 unless the text was actually spoken or rapped at the intended tempo.
 
 
-### W14 — Audit a positive technique annotation
+### W14 — Audit positive technique claims
 
-Prompt: "Prüf diese annotierten Deutschrap-Zeilen. Bestätige keine Fachbegriffe
-automatisch, sondern prüfe die konkrete Lautstrecke:
+Prompt: "Prüf diese Deutschrap-Zeilen. Bestätige keine Fachbegriffe automatisch,
+sondern prüfe die konkrete Lautstrecke:
 'Spalte für Spalte, ich halte den Zettel ins Licht /
 Offene Posten, doppelte Kosten, ich leg sie dir hin /
 Du hast sauber kalkuliert, ich hab jede Schicht notiert'.
