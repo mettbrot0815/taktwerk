@@ -1,8 +1,8 @@
 TITLE: The Long Way Home
-STYLE: English vocals, indie folk at 84 BPM, fingerpicked nylon guitar, upright bass, brushed drums, close-mic male lead, room noise, plain-spoken and wry
+STYLE: English vocals, indie folk at 84 BPM, fingerpicked nylon guitar, upright bass, brushed drums, close-mic solo male lead, subtle tape noise, plain-spoken and wry
 EXCLUDE: EDM, autotune, arena, rap
 
-[Intro: guitar and room, no vocal]
+[Intro: guitar and tape noise, no vocal]
 [Verse 1: close and conversational]
 The shop on the corner still sells your tea
 The woman there asks where you've been
@@ -32,7 +32,7 @@ I've had the time to learn them
 [Bridge: guitar only, half spoken]
 Nobody's waiting up
 The porch light's just a light
-[Final Chorus: fuller band, harmony]
+[Final Chorus: fuller band, same solo lead]
 The long way home is fine by me
 The long way home is fine
 I know every crack in the pavement now

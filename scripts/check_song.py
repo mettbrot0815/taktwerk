@@ -186,15 +186,20 @@ DIRECTION = re.compile(
 )
 NEGATION = re.compile(r"\b(?:no|without|avoid|don['’]?t|not)\s+[\w'’-]+", re.I)
 SHORTHAND = re.compile(r"\b(?:x\s?\d+|\d+\s?x|twice|repeat)\b", re.I)
-# v6.1 can turn a stacking word in Style or a hook cue, next to hall or wide
-# reverb, into a choir or crowd stack on the hook. The guard warns; it never
-# blocks, because a deliberate wall of voices is a valid choice.
+# v6.1 can turn a stacking word or large-energy wording in Style or a hook cue
+# into a choir/crowd/hall stack. The guard warns; it never blocks, because a
+# deliberate wall of voices is a valid choice.
 STACK_RE = re.compile(
     r"\b(?:doubled|double[- ]tracked|double[- ]track(?:s|ing)?|"
     r"(?:harmony|vocal)\s+stacks?|stacked\s+(?:harmonies|harmony|vocals|voices)|"
     r"layered\s+(?:harmonies|harmony|vocals)|harmony\s+vocals|"
     r"backing\s+vocals?|gang[- ]vocals?|gang[- ]shouts?|gang[- ]chants?|"
     r"choirs?|crowds?|call[- ]and[- ]response)\b",
+    re.I,
+)
+BIG_RE = re.compile(
+    r"\b(?:anthem(?:ic)?|stadium|arena|festival|sing[- ]?along|chant(?:ing)?|"
+    r"crowd\s+energy|group\s+vocals?|vocal\s+layers?|glossy)\b",
     re.I,
 )
 HALL_RE = re.compile(r"\b(?:reverb|hall|cathedral|cavernous)\b", re.I)
@@ -646,10 +651,12 @@ def number_tokens_any(text: str) -> set[str]:
 def stacking_warnings(style: str, secs: list[tuple[str, list[str]]]) -> list[str]:
     """Warn when Style or a hook header invites a v6.1 choir/hall vocal stack.
 
-    Three patterns, all warnings, never errors:
+    Four patterns, all warnings, never errors:
     - ad-libs in Style (a global echo trigger; opt in per section instead);
-    - a stacking term in Style together with reverb/hall/cathedral language;
-    - a chorus/hook/final-chorus header that names a stack or hall reverb.
+    - any stacking term in Style (with or without reverb/hall language);
+    - large-energy/group wording in Style that invites crowd/choir lift;
+    - a chorus/hook/final-chorus header that names a stack, hall reverb,
+      large-energy word or ad-libs.
     A deliberate stacked hook stays possible; the message says so.
     """
     warnings: list[str] = []
@@ -662,18 +669,27 @@ def stacking_warnings(style: str, secs: list[tuple[str, list[str]]]) -> list[str
         )
     stacks = sorted({m.group(0).lower() for m in STACK_RE.finditer(style)})
     halls = sorted({m.group(0).lower() for m in HALL_RE.finditer(style)})
-    if stacks and halls:
+    if stacks:
+        where = f" with reverb/space ({', '.join(halls)})" if halls else ""
         warnings.append(
-            f"stacked-vocal cue ({', '.join(stacks)}) with reverb/space "
-            f"({', '.join(halls)}) in STYLE; v6.1 can turn the hook into a "
-            "choir/hall stack. Keep one dry lead, or make the stack deliberate "
-            f"and add {STACK_EXCLUDE_HINT} to EXCLUDE"
+            f"stacked-vocal cue ({', '.join(stacks)}){where} in STYLE; v6.1 can "
+            "turn the hook into a choir/crowd or hall stack. Keep one dry lead, "
+            "or make the stack deliberate and add "
+            f"{STACK_EXCLUDE_HINT} to EXCLUDE"
+        )
+    bigs = sorted({m.group(0).lower() for m in BIG_RE.finditer(style)})
+    if bigs:
+        warnings.append(
+            f"large-energy/group wording ({', '.join(bigs)}) in STYLE; v6.1 can "
+            "invite crowd/choir lift. Put the chorus lift in instruments and "
+            "keep one dry solo lead"
         )
     for name, _ in secs:
         if section_kind(name) not in HOOK_KINDS:
             continue
         found = sorted({m.group(0).lower() for m in STACK_RE.finditer(name)})
         found += sorted({m.group(0).lower() for m in HALL_RE.finditer(name)})
+        found += sorted({m.group(0).lower() for m in BIG_RE.finditer(name)})
         found += sorted({m.group(0).lower() for m in AD_LIB_RE.finditer(name)})
         if found:
             warnings.append(
@@ -1154,7 +1170,7 @@ def self_test() -> int:
         p.write_text(good, encoding="utf-8")
         errors, warnings = check(p)
         assert not errors, errors
-        assert len(warnings) <= 2, warnings
+        assert len(warnings) <= 3, warnings
 
         def warns_for(text: str, **kwargs) -> list[str]:
             p.write_text(text, encoding="utf-8")
@@ -1181,12 +1197,19 @@ def self_test() -> int:
             "negation in STYLE" in w
             for w in warns_for(good.replace("English vocals,", "no autotune, English vocals,", 1))
         )
+        assert any("stacked-vocal cue" in w for w in warns_for(good))
         stacked = good.replace(
             "gang vocals, raw live mix",
             "doubled vocal, gang vocals, cathedral reverb, raw live mix",
             1,
         )
         assert any("stacked-vocal cue" in w for w in warns_for(stacked))
+        assert any(
+            "large-energy/group wording" in w
+            for w in warns_for(
+                good.replace("English vocals,", "English vocals, anthemic stadium chorus,", 1)
+            )
+        )
         assert any(
             "hook cue" in w
             for w in warns_for(
