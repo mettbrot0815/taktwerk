@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-18: Refreshed the live docs after PR #149 (`c4e466a`): `HANDOVER.md`
+  git state and friend-loop refresh basis, mailbox recheck cursor at 19:45Z
+  (no change), `QUALITY-TODO.md` evaluation status, B4 wording, Windows-only CI
+  and B3 PR #148 references, and the `RESEARCH-TODO.md` B3 merge note. Docs
+  only; no skill content change.
 - 2026-12-18: Recorded no-spend Track C trademark/domain research in
   `RESEARCH-TODO.md` and refreshed `HANDOVER.md` after B3 PR #148: DPMA hits
   found through third-party tmdb.eu (`Taktwerk` nos. 3020262670970 and
