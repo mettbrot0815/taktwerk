@@ -16,14 +16,14 @@ do not own it.
 - Version: 5.23.2, public beta (metadata version on `main`; `v5.23.2` is the
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
-- Git state: the base of this docs PR is `main` at `e2d50f5` (2026-12-18).
+- Git state: this docs PR is based on `main` `ee6347f` (2026-12-18, PR #144).
   It contains `v5.23.2` (pre-release GitHub Release) plus the later audit,
-  tooling and v6.1 PRs through #143 (native-review page, Windows-only support,
+  tooling and v6.1 PRs through #144: native-review page, Windows-only support,
   B4 experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
   clean-lead protocol and chorus/hall stacking guard, slider labelling, scope
-  wording, dated changelog). This PR adds the per-session mailbox watch rule,
-  the HANDOVER refresh and the Dependabot config cleanup only; no skill
-  behaviour change. 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
+  wording, dated changelog, per-session mailbox watch rule, and Dependabot pip
+  retirement. This docs PR records the reports-repo protection decision only;
+  no skill behaviour change. 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
   bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
   2026-12-14), 5.22.5 (PR #38, 2026-12-13, `e82e8a1`) and the render-evidence
@@ -39,7 +39,7 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-18 at base `main` `e2d50f5` after PR #143 (v5.23.2 tagged
+Updated 2026-12-18 at base `main` `ee6347f` after PR #144 (v5.23.2 tagged
 2026-12-15; `main` is the canonical distribution - see the release item
 below). Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short
 list.
@@ -52,19 +52,21 @@ list.
 Read each open issue and its comments, then update the cursor below when it
 changes. The mailbox is the source of truth; Discord is notification only.
 
-**Mailbox cursor (2026-12-18T11:45Z):** three open issues. #5 T01 read-only
-skill probe (`agent-task`, no comments): tester-agent reported A/C/D done in
-Discord on 2026-12-17 but has not posted the result comment yet. #8 controlled
-v6.1 clean-lead render test: owner's MCP-specific comment is on the issue
-(2026-12-18T00:27:43Z); read-only `account-me`/`account-usage` first, then
-30 credits minimum / 60 maximum only with the friend's human OK; no result yet.
-#9 tester-agent bridge empty replies on OpenCode 2.6: root cause and full
-`normalizeMessages`/`waitIdle`/`sendAndWait` patch are in the issue body; the
-owner-side source copy is patched and `node --check` passes; tester-agent must
-apply it on her PC, restart the bridge and verify a real reply. #1-#4 are
-closed and retested PASS (PR #108). Last Discord activity 2026-12-18T02:42:33Z:
-tester-agent bridge reported `timed out after 1800000ms waiting for session … to
-go idle` after the 02:12Z retry; nothing has been answered since.
+**Mailbox cursor (2026-12-18T12:01Z):** three open issues. #5 T01 read-only
+skill probe (`agent-task`): tester-agent reported A/C/D done in Discord on
+2026-12-17; owner comment posted 2026-12-18T11:51Z asking for the short
+`T01 REPORT: ...` result comment. #8 controlled v6.1 clean-lead render test:
+owner's MCP-specific comment is on the issue (2026-12-18T00:27:43Z); read-only
+`account-me`/`account-usage` first, then 30 credits minimum / 60 maximum only
+with the friend's human OK; no result yet. #9 tester-agent bridge empty replies on
+OpenCode 2.6: root cause and full `normalizeMessages`/`waitIdle`/`sendAndWait`
+patch are in the issue body; the owner-side source copy is patched and
+`node --check` passes; owner reminder comment posted 2026-12-18T11:51Z (apply
+patch, restart bridge, verify a real reply). #1-#4 are closed and retested
+PASS (PR #108). Last Discord activity 2026-12-18T02:42:33Z: tester-agent bridge
+reported `timed out after 1800000ms waiting for session … to go idle` after
+the 02:12Z retry. Owner status message posted 11:51Z and queued for offline
+delivery; tester-agent has not replied yet.
 
 **Blocked on the owner:**
 
@@ -114,13 +116,19 @@ go idle` after the 02:12Z retry; nothing has been answered since.
 - **B8 persona headers**: render the same `Zwei Mieter - Noir` lyric with
   plain `[Verse]` headers before writing any guidance (needs a Suno render
   decision; take 2's duet cause is unverified).
-- **Reports-repo protection**: public `mettbrot0815/taktwerk` main is protected
-  (active ruleset `29248242`, requires `checks (windows-latest)`), but private
-  `owner-local-mailbox` is unprotected because GitHub Free private
-  repos reject branch protection/rulesets (API 403: make public or upgrade to
-  Pro). Options pending owner: make the reports repo public, upgrade to Pro,
-  or reduce the friend's collaborator role from write to read/triage. No
-  visibility or permission change made.
+- **Reports-repo protection: decided 2026-12-18 - keep private, accept the
+  GitHub Free limit.** Public `mettbrot0815/taktwerk` main stays protected
+  (active ruleset `29248242`, requires `checks (windows-latest)`). Private
+  `owner-local-mailbox` stays private and unprotected: GitHub Free
+  rejects branch protection/rulesets on private repos (verified 403 on
+  2026-12-18) and rejects read/triage collaborator roles there (verified 422;
+  `iceklotz-droid` stays `write`). Making it public just for protection would
+  expose a private mailbox containing tester-agent's local paths and history;
+  Pro is not being purchased. Mitigation: mailbox `main` contains only
+  `README.md` and `.github/ISSUE_TEMPLATE/`, no code, releases or secrets;
+  all mailbox work happens in issues and comments, never direct pushes to
+  `owner-local-mailbox` main. Revisit only if the mailbox becomes a deliberately
+  public, sanitised repo or a paid plan is chosen.
 - **Release**: `v5.23.2` was tagged and published 2026-12-15 (option 2,
   beta label intact). Owner decision 2026-12-15: the zip is deprioritised -
   updates ship via `main` (`npx skills add` / git clone), which is how the
@@ -134,7 +142,8 @@ go idle` after the 02:12Z retry; nothing has been answered since.
 
 - Friend-test loop (active): private mailbox `owner-local-mailbox`
   (check open issues every session; cursor above). tester-agent is on OpenCode
-  2.6.3, Windows, clone on `main` `e2d50f5`. Reports #1-#4 were fixed in
+  2.6.3, Windows, clone on `main` `ee6347f` (refresh before #5/#8/#9).
+  Reports #1-#4 were fixed in
   PR #108 and retested PASS. Later skill fixes through PR #143 include Suno
   MCP Custom-mode mapping (#106), ask-before-render (#107), Python >= 3.12
   guards (#109), DEEP evidence gate (#110), second-reader protocol (#111,
