@@ -48,9 +48,10 @@ quota failure, not counted in the gate. Muse Ember slots are unchanged.
 | `opencode-go/deepseek-v4.1-flash` | 10 | 10 | 10 | 10 | all 1 |
 | `opencode-go/muse-ember-1.1-free` | 10 | 10 | 10 | 10 | all 1 |
 
-Every slot read exactly `references/rap.md` (the junction path in metadata
-resolves to this repo) and nothing else beyond the forced skill load. Full
-metadata: `loading-gate-2026-12-14/deepseek/run-meta.json` and
+Every slot read exactly `skills/taktwerk/references/rap.md` (a portable
+skill-relative label; no local user path is recorded) and nothing else beyond
+the forced skill load. Full metadata:
+`loading-gate-2026-12-14/deepseek/run-meta.json` and
 `loading-gate-2026-12-14/muse/run-meta.json` in this directory. Generated
 answers stay local under `out/loading-gate/`; the metadata is the evidence
 for a loading claim.

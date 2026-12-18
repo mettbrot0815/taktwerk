@@ -16,14 +16,16 @@ do not own it.
 - Version: 5.23.2, public beta (metadata version on `main`; `v5.23.2` is the
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
-- Git state: this docs PR is based on `main` `ee6347f` (2026-12-18, PR #144).
-  It contains `v5.23.2` (pre-release GitHub Release) plus the later audit,
-  tooling and v6.1 PRs through #144: native-review page, Windows-only support,
-  B4 experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
-  clean-lead protocol and chorus/hall stacking guard, slider labelling, scope
-  wording, dated changelog, per-session mailbox watch rule, and Dependabot pip
-  retirement. This docs PR records the reports-repo protection decision only;
-  no skill behaviour change. 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
+- Git state: this eval/docs PR is based on `main` `45da28e` (2026-12-18,
+  PR #145). It contains `v5.23.2` (pre-release GitHub Release) plus the later
+  audit, tooling and v6.1 PRs through #145: native-review page, Windows-only
+  support, B4 experiment, review notes/line fixes, `Posten/Kosten` correction,
+  v6.1 clean-lead protocol and chorus/hall stacking guard, slider labelling,
+  scope wording, dated changelog, per-session mailbox watch rule, Dependabot
+  pip retirement and the reports-repo protection decision. This PR replaces
+  local user paths in committed eval metadata and lock comments, adds the
+  registered craft-suite runner, and records the 36 B3 samples/ledger; no skill
+  content change. 5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
   bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
   2026-12-14), 5.22.5 (PR #38, 2026-12-13, `e82e8a1`) and the render-evidence
@@ -39,10 +41,10 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-18 at base `main` `ee6347f` after PR #144 (v5.23.2 tagged
+Updated 2026-12-18 at base `main` `45da28e` after PR #145 (v5.23.2 tagged
 2026-12-15; `main` is the canonical distribution - see the release item
-below). Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short
-list.
+below; B3 eval PR open against this base). Detail lives in `RESEARCH-TODO.md`
+(Tracks A-D); this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
 `mettbrot0815/taktwerk-reports` before planning or editing:
@@ -66,7 +68,8 @@ patch, restart bridge, verify a real reply). #1-#4 are closed and retested
 PASS (PR #108). Last Discord activity 2026-12-18T02:42:33Z: Friend-OC bridge
 reported `timed out after 1800000ms waiting for session … to go idle` after
 the 02:12Z retry. Owner status message posted 11:51Z and queued for offline
-delivery; Friend-OC has not replied yet.
+delivery; Friend-OC has not replied yet. Rechecked 2026-12-18T13:13Z: no
+change (same three open issues, no new comments).
 
 **Blocked on the owner:**
 
@@ -110,9 +113,15 @@ delivery; Friend-OC has not replied yet.
   `Posten/Kosten` is a valid rhyme — fixture/W14/reviewer-question correction
   merged in PR #131; reviewer-1's earlier false confirmation retracted pending
   recheck.
-- **B3 evaluation ledger**: 12 of 14 registered cases unrun (3 generations
-  per writing case, 3 passes per review case, every sample kept).
-  `.github/eval/RESULTS.md` holds the rows.
+- **B3 evaluation ledger: captured 2026-12-18; limits recorded.** All 36
+  W03–W14 slots are in `.github/eval/suite/samples/2026-12-18/` (21
+  generations, 15 reviews, every sample kept) and the 42-row ledger in
+  `.github/eval/RESULTS.md` is filled. Not clean case evidence: `W06-1`,
+  `W13-1`, `W13-2` and `W14-3` ran unassisted; all three W11 slots are blocked
+  because the registered prompt omits the draft (not edited after the run);
+  `W14-2` read repo-only eval files through the maintainer junction
+  (contaminated). W08/W14 wording defects recorded. No native review or
+  performance test; clean reruns need a packaged install, not the junction.
 - **B8 persona headers**: render the same `Zwei Mieter - Noir` lyric with
   plain `[Verse]` headers before writing any guidance (needs a Suno render
   decision; take 2's duet cause is unverified).
@@ -142,7 +151,8 @@ delivery; Friend-OC has not replied yet.
 
 - Friend-test loop (active): private mailbox `mettbrot0815/taktwerk-reports`
   (check open issues every session; cursor above). Friend-OC is on OpenCode
-  2.6.3, Windows, clone on `main` `ee6347f` (refresh before #5/#8/#9).
+  2.6.3, Windows, clone on `main` (refresh before #5/#8/#9; `45da28e` plus
+  the B3 eval PR once merged).
   Reports #1-#4 were fixed in
   PR #108 and retested PASS. Later skill fixes through PR #143 include Suno
   MCP Custom-mode mapping (#106), ask-before-render (#107), Python >= 3.12
@@ -385,9 +395,13 @@ is evidence, not an unmerged feature branch:
   sheets are committed under `.github/eval/pilot/samples/2026-12-11/`; the
   per-dimension counts and the limits of the instrument are in `RESULTS.md`. The
   W02 rap runs read no reference file, so that case measured `SKILL.md`; only arm
-  A was rhyme-crosschecked, so the baseline is unverified rather than clean. The
-  other twelve cases are unrun, and this is neither native review nor a
-  performance test.
+  A was rhyme-crosschecked, so the baseline is unverified rather than clean. On
+  2026-12-18 the other twelve cases ran three slots each (36 samples) in
+  `.github/eval/suite/samples/2026-12-18/`, so all 42 ledger slots are
+  accounted for. Four slots ran unassisted, W11 is blocked by its prompt's
+  missing draft, and `W14-2` read repo-only eval files through the junction;
+  these are recorded in `RESULTS.md` and are not clean evidence. This is
+  neither native review nor a performance test.
 - **Performance.** One matched Suno pair has been measured (2026-12-14,
   `Zwei Mieter - Noir` takes 1-2). Full numbers, method, and limits: Suno
   evidence below and `QUALITY-TODO.md`. Pocket and delivery are still
@@ -519,12 +533,16 @@ the CI `secret-scan` job.
 1. **Depth vs maintenance.** More genre cards help writers; each card is also a
    maintenance and accuracy liability. Add only genres that can be described in
    six concrete production terms.
-2. **Evaluation.** The blind protocol lives in `.github/eval/BLIND-TEST.md` and
-   the runner in `.github/eval/pilot/`. The W01/W02 pilot ran on 2026-12-11 and
-   came back even overall; the rhyme comparison is unverified because only arm A
-   was crosschecked. Next: measure the shipped rhyme rule in `QUALITY-TODO.md`,
-   then the remaining twelve cases, and independent native German listeners for
-   the claim itself.
+2. **Evaluation.** The blind protocol lives in `.github/eval/BLIND-TEST.md`, the
+   pilot runner in `.github/eval/pilot/` and the craft-suite runner in
+   `.github/eval/suite/`. The W01/W02 pilot ran on 2026-12-11 and came back
+   even overall; the rhyme comparison is unverified because only arm A was
+   crosschecked. The 36 W03–W14 slots were captured on 2026-12-18
+   (`suite/samples/2026-12-18/`), but W11 is blocked by its missing-draft
+   prompt, four slots ran unassisted and `W14-2` is contaminated. Next: fix
+   the W08/W11/W14 fixture wording and rerun affected slots cleanly from a
+   packaged install, then independent native German listeners for the claim
+   itself.
    No superiority or native-perfect claim is justified before those exist.
 3. **Language expansion.** Spanish, French or Portuguese would widen the market,
    but each needs its own prosody, slop list and pronunciation notes. Only add

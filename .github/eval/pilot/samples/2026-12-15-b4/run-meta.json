@@ -13,7 +13,7 @@
    "read"
   ],
   "reads": [
-   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+   "skills/taktwerk/references/rap.md"
   ],
   "skill_loaded": true,
   "skill_commit": "b1e757843879b098aecc71e7458f9aa6017c0f81",
@@ -35,8 +35,8 @@
    "read"
   ],
   "reads": [
-   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\craft.md",
-   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+   "skills/taktwerk/references/craft.md",
+   "skills/taktwerk/references/rap.md"
   ],
   "skill_loaded": true,
   "skill_commit": "b1e757843879b098aecc71e7458f9aa6017c0f81",
@@ -58,8 +58,8 @@
    "read"
   ],
   "reads": [
-   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\craft.md",
-   "C:\\Users\\Philipp\\.config\\opencode\\skills\\taktwerk\\references\\rap.md"
+   "skills/taktwerk/references/craft.md",
+   "skills/taktwerk/references/rap.md"
   ],
   "skill_loaded": true,
   "skill_commit": "b1e757843879b098aecc71e7458f9aa6017c0f81",
