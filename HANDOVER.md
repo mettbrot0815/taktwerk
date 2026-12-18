@@ -66,10 +66,11 @@ one stripped v6.1 Arm-D batch approved and run (1 batch / 2 takes / 10
 credits; total 7 batches / 14 takes / 70 credits, cap reached, no further
 renders). Take 1 has hall (and mixed backing flags); Take 2 is the first
 CLEAN take (1/14) — solo dry lead, no backing/crowd/hall in either listen.
-Both clips need the human's ear because audio-listen reports no crowd on
-either, differing from the human report on the first 12. Awaiting human
-listening check. Caveats: all other verdicts are Suno `audio-listen` only;
-private status could not be verified via MCP. Open issues are #5, #8, #9,
+Both clips' human listening check is done: the owner confirms no
+stadium/crowd yelling with the stripped prompt, matching audio-listen on
+this batch (Take 1 still not clean on hall/backing; Take 2 CLEAN).
+Caveats: all other verdicts are Suno `audio-listen` only; private status
+could not be verified via MCP. Open issues are #5, #8, #9,
 #10. #5 T01 read-only skill probe (`agent-task`): `T01 REPORT: ...` line
 (A/C/D pass) plus three BUG comments (provider 429 free-limit interrupted
 the A-finale; the second-reader agent returned no verdict; Test C forced a
@@ -184,7 +185,8 @@ verification/close. #1-#4 are closed and retested PASS (PR #108).
   (#134-#143). Open friend-side items: #5 T01 report posted (owner
   review/close pending), #8 full v6.1 clean-lead test plus one stripped
   diagnostic batch done (7 batches / 14 takes / 70 credits, 1/14 CLEAN,
-  report #10 open, awaiting human check of the two diagnostic clips),
+  report #10 open, human check confirmed no crowd/stadium on the stripped
+  diagnostic clips),
   #9 bridge patch applied and verified with a real reply (owner
   verification/close pending). Discord webhook is notification-only and
   silent unless the owner asks for a post.
