@@ -17,7 +17,7 @@ do not own it.
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
 - Git state: `main` holds `v5.23.2` (pre-release GitHub Release) plus the later
-  audit, tooling, eval and docs PRs through #149 (merge `c4e466a`, 2026-12-18;
+  audit, tooling, eval and docs PRs through #151 (merge `090c728`, 2026-12-19;
   base PR #145 `45da28e`): native-review page, Windows-only support, B4
   experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
   clean-lead protocol and chorus/hall stacking guard, slider labelling, scope
@@ -25,8 +25,11 @@ do not own it.
   retirement, reports-repo protection decision, local-path cleanup in committed
   eval metadata and lock comments, the registered craft-suite runner, the 36 B3
   samples/ledger in PR #146, the prompt-v2 fixes, packaged-install isolation
-  and 12-slot B3 rerun in PR #148, and the Track C research and handover
-  refresh in PR #149; no skill content change since `e2d50f5`.
+  and 12-slot B3 rerun in PR #148, the Track C research and handover refresh
+  in PR #149, the live docs sync in PR #150 (`74ab862`), and the stripped v6.1
+  clean-lead test finding + mailbox cursor in PR #151 (`090c728`); skill
+  behaviour unchanged since `e2d50f5` apart from the reference-index pointer
+  to the v6.1 clean-lead/stadium-choir/hall guard.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
   bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
@@ -43,11 +46,13 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-18 after PR #149 (`c4e466a`; v5.23.2 tagged 2026-12-15;
+Updated 2026-12-19 after PR #151 (`090c728`; v5.23.2 tagged 2026-12-15;
 `main` is the canonical distribution - see the release item below; B3 prompt
 fixes and packaged-install rerun merged with limits recorded in PR #148; Track
-C trademark/domain facts recorded for the owner's decision in PR #149). Detail
-lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
+C trademark/domain facts recorded for the owner's decision in PR #149; PR #150
+live docs sync and PR #151 finding/cursor; both OpenCode agents synced on
+`090c728` 2026-12-19T00:48Z). Detail lives in `RESEARCH-TODO.md` (Tracks A-D);
+this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
 `owner-local-mailbox` before planning or editing:
@@ -57,7 +62,7 @@ lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 Read each open issue and its comments, then update the cursor below when it
 changes. The mailbox is the source of truth; Discord is notification only.
 
-**Mailbox cursor (2026-12-18T21:33Z):** Finding from the #10 report/test is
+**Mailbox cursor (2026-12-19T00:48Z):** Finding from the #10 report/test is
 written up in `docs/v6-1-chorus-stacking.md` §5. Issue #10 has two addenda.
 Optional-batches addendum: full 60-credit budget used, 6 batches / 12 takes,
 0/12 CLEAN — 3 TRACE (A1, C1, B-v6-control 1) and 9 STACKED; Arm D 0/2,
@@ -79,7 +84,11 @@ mode question on a direct short-hook request); awaiting owner review/close.
 #8 controlled v6.1 clean-lead render test: all 7 batches reported in #10;
 awaiting owner review/close. #9 tester-agent bridge empty replies on OpenCode
 2.6: full bridge patch applied on tester-agent, `node --check` passes,
-restarted, and a multi-tool turn returned real text; awaiting owner
+restarted, and a multi-tool turn returned real text; clone refreshed from
+`74ab862` to `090c728` (clean `main`), skill reloaded, and tester-agent verified
+the stadium/hall references in `docs/v6-1-chorus-stacking.md` §5,
+`references/suno.md`, `references/genres.md` and `scripts/check_song.py`
+(`--self-test` passes) in issue comment 2026-12-19T00:48:24Z; awaiting owner
 verification/close. #1-#4 are closed and retested PASS (PR #108).
 
 **Blocked on the owner:**
@@ -175,8 +184,10 @@ verification/close. #1-#4 are closed and retested PASS (PR #108).
 
 - Friend-test loop (active): private mailbox `owner-local-mailbox`
   (check open issues every session; cursor above). tester-agent is on OpenCode
-  2.6.3, Windows, clone on `main` (refresh before #5/#8/#9; through PR #149
-  `c4e466a`).
+  2.6.3, Windows, clone on `main` `090c728`; both agents synced 2026-12-19
+  at 00:48Z and the stadium/hall fix is referenced in `SKILL.md`,
+  `references/suno.md`, `references/genres.md` and
+  `docs/v6-1-chorus-stacking.md` §5.
   Reports #1-#4 were fixed in
   PR #108 and retested PASS. Later skill fixes through PR #143 include Suno
   MCP Custom-mode mapping (#106), ask-before-render (#107), Python >= 3.12
@@ -188,8 +199,9 @@ verification/close. #1-#4 are closed and retested PASS (PR #108).
   diagnostic batch done (7 batches / 14 takes / 70 credits, 1/14 CLEAN,
   report #10 open, human check confirmed no crowd/stadium on the stripped
   diagnostic clips),
-  #9 bridge patch applied and verified with a real reply (owner
-  verification/close pending). Discord webhook is notification-only and
+  #9 bridge patch applied and verified with a real reply; clone refreshed to
+  `090c728`, skill reloaded, #9 comment posted (owner verification/close
+  pending). Discord webhook is notification-only and
   silent unless the owner asks for a post.
 - Session page: hosted at `https://mettbrot0815.github.io/taktwerk/session.html`
   (Pages from `main` `/docs`). The docs copy is generated by
