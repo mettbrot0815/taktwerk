@@ -322,8 +322,11 @@ it natively at L1/L2 — do not translate it again.
 - `references/audit-checklist.md` — ~100 DEEP-audit checks; findings, no score.
 - `references/review.md` — diagnosis order, L0–L3 examples, diff format.
 - `references/subagent-review.md` — fresh-context second reader protocol.
-- `references/genres.md` — style formula, vocabulary, 36 genre cards.
-- `references/suno.md` — v6 models/plans, modes, limits, sliders, tags, Exclude.
+- `references/genres.md` — style formula, vocabulary, 36 genre cards;
+  v6.1 dry-first stacking guidance.
+- `references/suno.md` — v6 models/plans, modes, limits, sliders, tags, Exclude;
+  v6.1 clean-lead protocol and stadium-choir/hall stacking guard
+  (`docs/v6-1-chorus-stacking.md` §5, repo-only).
 - `references/suno-workflows.md` — generate/judge, take logs, repair, rights.
 - `references/sources.md` — every number, its source and confidence.
 
