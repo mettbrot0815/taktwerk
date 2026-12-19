@@ -32,9 +32,9 @@ do not own it.
   guard in PR #152 (`1da14e6`, merge `3e90f65`), the two read-only probe
   workflow fixes (quick-fragment routing, second-reader completion) in PR #153
   (merge `961d0d3`), the docs-only PR #154 (`2275ac1`) recording the PR #153
-  merge and Friend-OC sync, and the startup-warning register on branch
-  `docs/startup-warning-2026-12-19` (PR pending): `SKILL.md` top warning
-  block, `references/known-issues.md`, `doctor.py` known-issues preflight.
+  merge and Friend-OC sync, and the startup-warning register in PR #156 (merge
+  `ef3ca64`, 2026-12-19): `SKILL.md` top warning block,
+  `references/known-issues.md`, `doctor.py` known-issues preflight.
   Stale public branches and non-main branches in the
   private reports repo were removed on 2026-12-19; only `main` remains.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
@@ -60,11 +60,10 @@ packaged-install rerun merged with limits recorded in PR #148; Track C
 trademark/domain facts recorded for the owner's decision in PR #149; PR #150
 live docs sync, PR #151 finding/cursor, PR #152 `SKILL.md` reference-index
 pointer, PR #153 quick-fragment/second-reader workflow fixes, PR #154 docs-only
-sync record, and the startup-warning register on branch
-`docs/startup-warning-2026-12-19` (PR pending; adds `references/known-issues.md`,
-a top `SKILL.md` warning block and a `doctor.py` preflight line); both OpenCode
-agents synced on the PR #153 skill content `961d0d3` 2026-12-19T01:02Z). Detail
-lives in `RESEARCH-TODO.md` (Tracks A-D);
+sync record, and the startup-warning register merged in PR #156 (`ef3ca64`,
+2026-12-19; `references/known-issues.md`, a top `SKILL.md` warning block and a
+`doctor.py` preflight line); both OpenCode agents synced on `ef3ca64`
+2026-12-19T01:41Z). Detail lives in `RESEARCH-TODO.md` (Tracks A-D);
 this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
@@ -200,12 +199,13 @@ PASS (PR #108).
 - Friend-test loop (active): private mailbox `mettbrot0815/taktwerk-reports`
   (check open issues every session; cursor above; currently 0 open issues and
   0 open PRs after the 2026-12-19 owner-directed cleanup). Friend-OC is on
-  OpenCode 2.6.3, Windows, clone at skill content `961d0d3` (later main
-  `2275ac1` is docs-only); both agents synced 2026-12-19 at 01:02Z and the
-  stadium/hall fix is referenced in `SKILL.md`, `references/suno.md`,
+  OpenCode 2.6.3, Windows, clone at skill content `ef3ca64` (startup-warning
+  register, content commit `ca8104f`); both agents synced 2026-12-19 at 01:41Z
+  and the stadium/hall fix is referenced in `SKILL.md`, `references/suno.md`,
   `references/genres.md` and `docs/v6-1-chorus-stacking.md` §5. PR #153 merged
   the quick-fragment and second-reader workflow fixes and both agents verified
-  them. Reports #1-#4 were fixed in
+  them; PR #156 added `references/known-issues.md`, the top `SKILL.md` warning
+  block and the `doctor.py` checked-date line, verified by Friend-OC. Reports #1-#4 were fixed in
   PR #108 and retested PASS. Later skill fixes through PR #143 include Suno
   MCP Custom-mode mapping (#106), ask-before-render (#107), Python >= 3.12
   guards (#109), DEEP evidence gate (#110), second-reader protocol (#111,
@@ -215,7 +215,8 @@ PASS (PR #108).
   verified), #8/#10 (controlled clean-lead render test: 7 batches / 14 takes /
   70 credits, 1/14 CLEAN, stripped diagnostic human check confirmed no
   crowd/stadium yelling) and #9 (bridge patch applied and verified with real
-  multi-tool replies; clone refreshed to `961d0d3`, skill reloaded) are all
+  multi-tool replies; clone refreshed to `ef3ca64`, skill reloaded, startup
+  warning register checked) are all
   closed as completed. Discord webhook is notification-only and
   silent unless the owner asks for a post.
 - Session page: hosted at `https://mettbrot0815.github.io/taktwerk/session.html`
