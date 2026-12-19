@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- 2026-12-19: Synced both OpenCode agents on `main` `090c728`: tester-agent
+  refreshed `74ab862` -> `090c728`, reloaded the skill and confirmed
+  `docs/v6-1-chorus-stacking.md` §5, `references/suno.md` clean-lead protocol
+  and link, `references/genres.md` risk words and `check_song.py --self-test`
+  (mailbox #9 comment 00:48Z). Added an explicit v6.1 clean-lead /
+  stadium-choir/hall guard pointer to the `SKILL.md` reference index and
+  recorded the sync/cursor in `HANDOVER.md`. No behaviour change.
 - 2026-12-18: Refreshed the live docs after PR #149 (`c4e466a`): `HANDOVER.md`
   git state and friend-loop refresh basis, mailbox recheck cursor at 19:45Z
   (no change), `QUALITY-TODO.md` evaluation status, B4 wording, Windows-only CI
