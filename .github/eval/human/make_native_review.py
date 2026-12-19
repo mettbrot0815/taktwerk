@@ -267,6 +267,11 @@ def self_test() -> int:
     assert "\\u003c/script>" in rendered
     assert extract_items(rendered) == hostile
 
+    template_text = TEMPLATE.read_text(encoding="utf-8")
+    assert template_text.count(ITEMS_PLACEHOLDER) == 1
+    for marker in ('id="export-json"', "taktwerk-native-review-v2", "version: 2"):
+        assert marker in template_text, marker
+
     page = generate()
     assert ITEMS_PLACEHOLDER not in page
     embedded = extract_items(page)
