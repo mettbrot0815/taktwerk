@@ -31,8 +31,11 @@ do not own it.
   `SKILL.md` reference-index pointer to the v6.1 clean-lead/stadium-choir/hall
   guard in PR #152 (`1da14e6`, merge `3e90f65`), the two read-only probe
   workflow fixes (quick-fragment routing, second-reader completion) in PR #153
-  (merge `961d0d3`), and the docs-only PR #154 (`2275ac1`) recording the PR #153
-  merge and Friend-OC sync. Stale public branches and non-main branches in the
+  (merge `961d0d3`), the docs-only PR #154 (`2275ac1`) recording the PR #153
+  merge and Friend-OC sync, and the startup-warning register on branch
+  `docs/startup-warning-2026-12-19` (PR pending): `SKILL.md` top warning
+  block, `references/known-issues.md`, `doctor.py` known-issues preflight.
+  Stale public branches and non-main branches in the
   private reports repo were removed on 2026-12-19; only `main` remains.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
@@ -57,8 +60,11 @@ packaged-install rerun merged with limits recorded in PR #148; Track C
 trademark/domain facts recorded for the owner's decision in PR #149; PR #150
 live docs sync, PR #151 finding/cursor, PR #152 `SKILL.md` reference-index
 pointer, PR #153 quick-fragment/second-reader workflow fixes, PR #154 docs-only
-sync record; both OpenCode agents synced on the PR #153 skill content
-`961d0d3` 2026-12-19T01:02Z). Detail lives in `RESEARCH-TODO.md` (Tracks A-D);
+sync record, and the startup-warning register on branch
+`docs/startup-warning-2026-12-19` (PR pending; adds `references/known-issues.md`,
+a top `SKILL.md` warning block and a `doctor.py` preflight line); both OpenCode
+agents synced on the PR #153 skill content `961d0d3` 2026-12-19T01:02Z). Detail
+lives in `RESEARCH-TODO.md` (Tracks A-D);
 this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
@@ -329,6 +335,9 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 - `references/suno-workflows.md`: generate/judge loop, listening order, A/B
   rules and take log, repair without rerolling, Voices/Studio, troubleshooting,
   render packages and their validator, plans and rights.
+- `references/known-issues.md`: dated register of known issues and evidence
+  limits (picker uncertainty, v6.1 stacking, native/eval gaps, checker limits,
+  spend, platform, `SKILL.md` size warning, maintainer mailbox limit).
 - `references/sources.md`: evidence register, official vs reported vs data.
 - `docs/v6-1-chorus-stacking.md`: own-run record for the v6.1 chorus/hall
   stacking guard (R1-R4 samples, clean-take counts, slider gap); §5 adds the
@@ -380,7 +389,8 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   eSpeak NG, prints the platform command, and can extract a portable eSpeak into
   `tools/espeak/` with `--espeak-portable` (hash-verified, no admin). Never
   touches the host Python.
-- `scripts/doctor.py`: reports Python version, core files, optional packages in
+- `scripts/doctor.py`: reports Python version, core files (including
+  `references/known-issues.md` and its checked date), optional packages in
   the host and in `tools/.venv`, and ffmpeg, eSpeak NG and portable eSpeak;
   `--json` for agents.
 - `scripts/check_update.py`: opt-in, read-only version check against `main`
@@ -737,6 +747,10 @@ conditions produce an anecdote, not a result.
   and model with every result. A naked `format only` on a six-line draft is
   skipped as a micro-task; the phrase `format this lyric for Suno` loads
   reliably.
+- The dated user-facing register of known issues and evidence limits is
+  `references/known-issues.md`, mirrored in the `SKILL.md` top warning block;
+  `scripts/doctor.py` prints its checked date. Keep it updated when a model,
+  picker, limit or evidence status changes.
 
 ## Working commands
 

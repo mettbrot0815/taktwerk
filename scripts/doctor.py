@@ -6,10 +6,11 @@ Usage:
   python doctor.py --json
   python doctor.py --self-test
 
-Checks Python 3.12+, the core files, optional packages in the host and in
-tools/.venv, and the system binaries ffmpeg and eSpeak NG. It installs nothing
-and uses no network. The host decides whether the agent may run shell commands
-at all; this script only reports what is present.
+Checks Python 3.12+, the core files, the shipped known-issues register,
+optional packages in the host and in tools/.venv, and the system binaries
+ffmpeg and eSpeak NG. It installs nothing and uses no network. The host decides
+whether the agent may run shell commands at all; this script only reports what
+is present.
 
 Exit 0 = core ready, 1 = Python too old or core files missing, 2 = bad usage.
 """
@@ -25,6 +26,7 @@ from pathlib import Path
 
 CORE = (
     "SKILL.md",
+    "references/known-issues.md",
     "scripts/check_song.py",
     "scripts/check_jobs.py",
     "scripts/check_update.py",
@@ -40,6 +42,8 @@ OPTIONAL = {
 }
 SYSTEM = ("ffmpeg", "espeak-ng", "espeak-portable")
 OPTIONAL_NAMES = tuple(name for group in OPTIONAL.values() for name in group)
+KNOWN_ISSUES = "references/known-issues.md"
+CHECKED_RE = re.compile(r"Last checked:\s*(\d{4}-\d{2}-\d{2})")
 
 
 def root() -> Path:
@@ -103,6 +107,18 @@ def skill_version() -> str:
 
 def core_missing() -> list[str]:
     return [name for name in CORE if not (root() / name).is_file()]
+
+
+def known_issues() -> dict:
+    path = root() / KNOWN_ISSUES
+    if not path.is_file():
+        return {"path": KNOWN_ISSUES, "present": False, "checked": ""}
+    match = CHECKED_RE.search(path.read_text(encoding="utf-8", errors="replace"))
+    return {
+        "path": KNOWN_ISSUES,
+        "present": True,
+        "checked": match.group(1) if match else "",
+    }
 
 
 def has_module(name: str) -> bool:
@@ -194,6 +210,7 @@ def report() -> dict:
         "python_ok": python_ok(),
         "core_ok": not missing,
         "core_missing": missing,
+        "known_issues": known_issues(),
         "optional": optional_tools(),
         "system": system_tools(),
         "venv": venv_probe(),
@@ -234,6 +251,10 @@ def self_test() -> int:
     assert python_ok((3, 12, 0)) is True
     assert python_ok((3, 13, 1)) is True
     assert isinstance(data["core_missing"], list)
+    assert set(data["known_issues"]) == {"path", "present", "checked"}
+    assert data["known_issues"]["path"] == "references/known-issues.md"
+    assert data["known_issues"]["present"] is True
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", data["known_issues"]["checked"]), data
     assert set(data["optional"]) == set(OPTIONAL)
     assert all(isinstance(value, bool) for value in data["system"].values())
     assert set(data["venv"]) >= {"path", "exists", "packages"}
@@ -248,6 +269,14 @@ def print_human(data: dict) -> None:
     print(
         f"  core files: {'OK' if data['core_ok'] else 'missing ' + ', '.join(data['core_missing'])}"
     )
+    known = data["known_issues"]
+    if known["present"]:
+        stamp = f" (checked {known['checked']})" if known["checked"] else ""
+        print(
+            f"  known issues{stamp}: {known['path']} - read before a paid render or quality claim"
+        )
+    else:
+        print(f"  known issues: missing {known['path']}")
     for group, tools in data["optional"].items():
         rendered = ", ".join(
             f"{name} {'yes' if present else 'no'}" for name, present in tools.items()
