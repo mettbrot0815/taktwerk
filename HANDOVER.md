@@ -17,7 +17,7 @@ do not own it.
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
 - Git state: `main` holds `v5.23.2` (pre-release GitHub Release) plus the later
-  audit, tooling, eval and docs PRs through #154 (merge `2275ac1`, 2026-12-19;
+  audit, tooling, eval and docs PRs through #157 (merge `adb3020`, 2026-12-19;
   base PR #145 `45da28e`): native-review page, Windows-only support, B4
   experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
   clean-lead protocol and chorus/hall stacking guard, slider labelling, scope
@@ -32,9 +32,11 @@ do not own it.
   guard in PR #152 (`1da14e6`, merge `3e90f65`), the two read-only probe
   workflow fixes (quick-fragment routing, second-reader completion) in PR #153
   (merge `961d0d3`), the docs-only PR #154 (`2275ac1`) recording the PR #153
-  merge and Friend-OC sync, and the startup-warning register in PR #156 (merge
+  merge and Friend-OC sync, the startup-warning register in PR #156 (merge
   `ef3ca64`, 2026-12-19): `SKILL.md` top warning block,
-  `references/known-issues.md`, `doctor.py` known-issues preflight.
+  `references/known-issues.md`, `doctor.py` known-issues preflight, and the
+  2026-12-19 eval follow-up in PR #157 (merge `adb3020`): `W13-2`/`W14-2`,
+  B14/DEEP manual checks and RESULTS/HANDOVER/QUALITY/RESEARCH records.
   Stale public branches and non-main branches in the
   private reports repo were removed on 2026-12-19; only `main` remains.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
@@ -53,16 +55,16 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-19 after PR #156 (`ef3ca64`, startup-warning register merged;
+Updated 2026-12-19 after PR #157 (`adb3020`, post-merge W13-2/W14-2/B14/DEEP
+eval follow-up; PR #156 `ef3ca64` startup-warning register merged;
 v5.23.2 tagged 2026-12-15; `main` is the canonical distribution - see the
 release item below; B3 prompt fixes and packaged-install rerun merged with
 limits recorded in PR #148; Track C trademark/domain facts recorded for the
 owner's decision in PR #149; PR #150 live docs sync, PR #151 finding/cursor,
 PR #152 `SKILL.md` reference-index pointer, PR #153 quick-fragment/second-reader
-workflow fixes, PR #154 docs-only sync record, PR #156 `references/known-issues.md`
-+ top `SKILL.md` warning block + `doctor.py` preflight; both OpenCode agents
-synced on `ef3ca64` 2026-12-19T01:41Z; post-merge W13-2/W14-2/B14/DEEP
-follow-up recorded on branch `docs/eval-results-2026-12-19`, PR #157).
+workflow fixes, PR #154 docs-only sync record, PR #156
+`references/known-issues.md` + top `SKILL.md` warning block + `doctor.py`
+preflight; both OpenCode agents synced on `ef3ca64` 2026-12-19T01:41Z).
 Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
