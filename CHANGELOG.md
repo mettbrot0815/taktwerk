@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- 2026-12-20: Simplified the hosted native-review page
+  (`docs/native-review.html`, template `.github/eval/human/native-review.html`):
+  per text one read-mode row, four quick verdicts (natural German, stress/flow,
+  rhyme/annotations, sense), optional strongest/weakest line and one note; the
+  detailed questions and annotation checks now sit in a collapsed help block.
+  Shortened header/setup copy; export schema `version: 2` (`rhyme` + `note`
+  replace the per-question fields). No fixture, protocol, verdict or skill
+  content change; no renders or credits.
 - 2026-12-19: Added the German translation
   `docs/genre-expansion-research-de.md` (including the questions for [reviewer] in
   section 9) alongside the English research note. Docs only; no skill content
