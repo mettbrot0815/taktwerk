@@ -357,6 +357,12 @@ it as proof.
   https://tagesschau.de/wissen/forschung/sprache-jugendwort-veraenderungen-100.html .
   Reported; not a survey of all speakers.
 
+## Research — creativity evaluation
+
+| Claim | Source | Confidence |
+|---|---|---|
+| Human creativity ratings of human- and AI-written short stories misalign substantially with LLM-as-a-judge and automatic metrics: LLM judges systematically preferred AI-generated stories, and common automatic metrics had near-zero alignment with human ratings across 11 creativity dimensions | Tutone, Franceschelli & Musolesi, *The Limits of Automatic Evaluation of Creativity in Large Language Models*, arXiv:2608.23705 (v2, 27 Aug 2026), https://arxiv.org/abs/2608.23705 | arXiv preprint, checked 2026-12-19; short stories, not lyrics (transfer is judgement) |
+
 ## Format — Agent Skills
 
 - Directory layout, frontmatter constraints, progressive disclosure —

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- 2026-12-19: Added the dated startup-warning register: a compact
+  critical-warning block near the top of `SKILL.md`, the shipped
+  `references/known-issues.md` (model picker and v6.1 stacking, evidence gaps,
+  checker limits, credit spend, platform, `SKILL.md` size warning and the
+  maintainer mailbox limit), and a `doctor.py` preflight line that reports the
+  register date. Added README/BETA-README pointers and the LLM-judge
+  misalignment source row in `references/sources.md`. Workflow guidance only;
+  no renderer change, no renders or credits.
 - 2026-12-19: Closed the private mailbox items (#5, #8, #9, #10 and unmerged
   proposals PR #6/#7) and removed stale branches from both repos (only `main`
   remains in each); refreshed the HANDOVER cursor to 0 open issues/PRs. No
