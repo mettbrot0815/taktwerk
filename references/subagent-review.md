@@ -8,10 +8,11 @@ native ear.
 QUICK runs no subagent. Do not start a reader for a normal verse, 16er, hook or
 straightforward rewrite, and do not turn a QUICK request into a DEEP workflow
 just to obtain one. In DEEP, run it on the checker-clean candidate text before
-delivery (new song, review or audit), or when the user explicitly asks for a
-second opinion. If the host has no subagent, use the Hosts fallback below and
-disclose it in the evidence line — "no reader available" is a stated skip,
-not a silent one.
+delivery (new full song, review or audit), or when the user explicitly asks for
+a second opinion. If the host has no subagent or it returns no verdict, use the
+Hosts fallback below and disclose it in the evidence line — "no reader
+available" or "second reader skipped: <reason>" is a stated skip, not a
+silent one.
 
 ## Contents
 
@@ -33,9 +34,11 @@ be wrong. Treat its verdict as a diagnosis, not a score.
 - An explicit second opinion the user asked for.
 - An L2 or L3 rewrite, when the request is already DEEP or the user asked for a
   check before the result is shown.
-- Not for a QUICK draft, a one-line question or a title list. For an eight-bar
-  rap draft, use the five-pass review in `rap.md` §10 first; the reader attaches
-  to the full DEEP package, not to fragments.
+- Not for a QUICK draft (including a direct fragment request — hook, verse,
+  16er, chorus — which goes QUICK without the mode line or wizard), a one-line
+  question or a title list. For an eight-bar rap draft, use the five-pass
+  review in `rap.md` §10 first; the reader attaches to the full DEEP package,
+  not to fragments.
 - Edits after the reader: re-run the checker at minimum, and the reader again
   if the hook or shape changed — or disclose the post-reader edits in the
   evidence line. A verdict on an intermediate draft does not cover the
@@ -132,6 +135,13 @@ Do not rewrite a line or give a score. If it is good, say SHIP and stop.
   intermediate draft you then substantially edit does not count as the DEEP
   second look. Use the prompt above, in full, on the checker-clean text — or
   disclose the deviation in the evidence line.
+- **No pending delivery.** Do not present a DEEP package as finished while the
+  reader is still running, and do not end the turn with "läuft noch"/"still
+  running" or promise a verdict later. Wait for the reader's result in the
+  task; if no `VERDICT` arrives or the host cannot wait, treat the second look
+  as skipped, use the Hosts fallback below where it fits, and write
+  `second reader skipped: <reason>` in the evidence line. A late verdict after
+  delivery is a follow-up, not the pre-delivery read.
 
 ## Hosts
 
@@ -139,9 +149,9 @@ Do not rewrite a line or give a score. If it is good, say SHIP and stop.
 - Claude Code: the Task tool.
 - Codex, Cursor, Gemini CLI and others: use a fresh-context reviewer if the host
   has one.
-- No subagent: run the same prompt in a separate conversation, or use the
-  diagnosis order in `review.md` §2 and the keep-list in §5, and say which one
-  you did.
+- No subagent or no verdict: run the same prompt in a separate conversation, or
+  use the diagnosis order in `review.md` §2 and the keep-list in §5, and say
+  which one you did.
 
 ## Limits
 
