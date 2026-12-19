@@ -19,29 +19,32 @@ checker when you want a mechanical pass.
 ## Two ways in
 
 1. **New song** — the 5-question wizard below (mode first), then autonomous
-   writing. Questions the brief already answers are skipped.
+   writing. Questions the brief already answers are skipped. A request for
+   just a hook, verse, 16er or chorus is a fragment, not a new full song: take
+   the QUICK path below without the mode line or wizard.
 2. **Your own text** — a draft, existing lyrics, a translation, a poem. Read it
    first, name one thing that works, choose an edit level (L0–L3), and show the
    diff before replacing anything.
 
-**Ask for the mode first — every new song.** One line, DEEP named as the
+**Ask for the mode first — every new full song.** One line, DEEP named as the
 default: `DEEP (full package) or QUICK (one fast draft)?` Silence or "egal"
 means DEEP. `prüf`/`check`/`review`/`audit` is DEEP without
-asking; `QUICK`/"kurz" switches. Mode counts as Q1 of 5. Never silently
-downgrade DEEP to QUICK.
+asking; `QUICK`/"kurz" switches. A direct hook, verse, 16er or chorus request
+is QUICK without asking. For a full song, mode counts as Q1 of 5. Never
+silently downgrade DEEP to QUICK.
 
 - **DEEP (default)** — max. four more questions, then autonomous:
   draft, hook candidates, rhyme/checker pass, second look, deliver
   title/style/exclude/lyrics + one render note.
-- **QUICK** — only on request: one draft, one self-check, deliver. No
-  subagents or repeated checker runs unless asked.
+- **QUICK** — on request or a direct fragment: one draft, one self-check,
+  deliver. No subagents or repeated checker runs unless asked.
 
 ## Before you write
 
-**The 5-question wizard.** Q1 is the mode line — its own message, alone,
-before any content question; bundle nothing with it. Then at most four
-content questions — only unanswered ones, **one per message, waiting for
-each answer**, never Q2–Q5 listed together:
+**The 5-question wizard (new full songs).** Q1 is the mode line — its own
+message, alone, before any content question; bundle nothing with it. Then at
+most four content questions — only unanswered ones, **one per message, waiting
+for each answer**, never Q2–Q5 listed together:
 
 2. **Thema + Wer singt zu wem?** No idea? `craft.md` §1 move.
 3. **Wie hart trifft's? + Subgenre?** Meter 1 leise · 2 ruhig · 3 mittel ·
@@ -129,12 +132,14 @@ are craft rules (practice), not measurements.
 
 ## Workflow
 
-### QUICK — on request: one fast draft
+### QUICK — on request or direct fragment: one fast draft
 
-1. **Read the brief.** Use details already supplied. Ask at most one
-   question — and only for the missing subject. Tempo, meter/genre detail,
-   hook form, ad-libs and frame all default silently; never replay the
-   DEEP wizard (Q2–Q5) in QUICK.
+1. **Read the brief.** Use details already supplied. A direct request for
+   just a hook, verse, 16er or chorus takes this path without the mode line
+   or wizard; deliver only the requested text, not a full-song package. Ask
+   at most one question — and only for the missing subject. Tempo,
+   meter/genre detail, hook form, ad-libs and frame all default silently;
+   never replay the DEEP wizard (Q2–Q5) in QUICK.
 2. **Choose the frame silently.** For a 16er, establish one clear situation,
    speaker and turn. Do not expose planning notes unless asked.
 3. **Draft the complete requested text.** Do not stop at an outline or an
@@ -154,16 +159,21 @@ user explicitly asks for a mechanical check, run the relevant checker once and
 report only actionable findings. Never claim that QUICK has verified beat fit or
 native-speaker naturalness.
 
-### DEEP — default for new songs; also review and evaluation
+### DEEP — default for new full songs; also review and evaluation
 
-Use for new songs after the wizard, and whenever the user asks to check,
+Use for new full songs after the wizard, and whenever the user asks to check,
 audit, benchmark, diagnose, compare, or technically validate a text. Follow
 the detailed
 method in the references: mechanical validation where relevant, line-level
 German/meaning/prosody/rhyme diagnosis, and — when the host exposes
 subagents — a fresh-context second reader run with the prompt in
 `references/subagent-review.md`, on the checker-clean text; its scope is
-not yours to narrow. Do not run tools repeatedly without a specific
+not yours to narrow. **Finish the reader before delivery:** do not deliver a
+DEEP package or end the turn with "still running"/"läuft noch". Collect its
+verdict, or if it fails, returns no `VERDICT` or the host cannot wait, use the
+`references/subagent-review.md` fallback and write
+`second reader skipped: <reason>` in the evidence line. Do not run tools
+repeatedly without a specific
 question each run is meant to answer. Keep performance claims separate from
 text-only analysis. For a full audit, or when the user wants a repeatable review,
 work through `references/audit-checklist.md`: about 100 testable checks, each
@@ -231,8 +241,9 @@ For a song being prepared for Suno:
   line, silence is not: references actually read (`rap.md` for rap, or "not
   readable here"), checker run and result (errors fixed; each accepted
   warning with its reason) or skipped because …, second-reader verdict and
-  what you rejected or why none ran. A DEEP delivery without these lines is
-  incomplete — finish the steps, or write the skip reasons, before sending.
+  what you rejected or `second reader skipped: <reason>`; a pending reader is
+  not a delivery. A DEEP delivery without these lines is incomplete — finish
+  the steps, or write the skip reasons, before sending.
   (QUICK deliveries skip this by design: the user chose speed.)
 - `jobs.json` only if someone else renders it.
 
