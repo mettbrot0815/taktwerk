@@ -229,10 +229,13 @@ PASS (PR #108).
   uncollected - embedding them would leak the relative flips.
 - Native review page: hosted at
   `https://mettbrot0815.github.io/taktwerk/native-review.html`; generated from
-  the current fixtures by `.github/eval/human/make_native_review.py` with local
-  form, progress saving and JSON/text export (no upload). CI runs `--check` +
-  `--self-test`. Reviewer 1 recorded; three independent native speakers still
-  needed to cover all eight items (Kaliber needs three non-owner reviewers).
+  the current fixtures by `.github/eval/human/make_native_review.py` with a
+  short local form (read mode, four quick verdicts, optional strongest/weakest
+  line and one note per text; detailed questions and annotation checks
+  collapsed), progress saving and JSON/text export (no upload). CI runs
+  `--check` + `--self-test`. Reviewer 1 recorded; three independent native
+  speakers still needed to cover all eight items (Kaliber needs three non-owner
+  reviewers).
 - Audit cycles 2-18 are done (Batches D-U, PRs #70-#91, each merged on green
   CI). Findings shrank to hostile-object edges in
   `.github/eval/human/rhyme-gold/score_rhyme_tool.py` and interpreter-
