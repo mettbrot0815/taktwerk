@@ -10,6 +10,11 @@
   register date. Added README/BETA-README pointers and the LLM-judge
   misalignment source row in `references/sources.md`. Workflow guidance only;
   no renderer change, no renders or credits.
+- 2026-12-19: Merged the startup-warning register as PR #156 (`ef3ca64`, CI
+  green) and synced both OpenCode agents: tester-agent pulled `961d0d3` ->
+  `ef3ca64`, reloaded the skill and confirmed `references/known-issues.md`, the
+  `SKILL.md` top warning block and the `doctor.py` checked-date line.
+  No renders or credits.
 - 2026-12-19: Closed the private mailbox items (#5, #8, #9, #10 and unmerged
   proposals PR #6/#7) and removed stale branches from both repos (only `main`
   remains in each); refreshed the HANDOVER cursor to 0 open issues/PRs. No
