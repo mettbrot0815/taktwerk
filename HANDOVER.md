@@ -610,7 +610,10 @@ the CI `secret-scan` job.
 
 1. **Depth vs maintenance.** More genre cards help writers; each card is also a
    maintenance and accuracy liability. Add only genres that can be described in
-   six concrete production terms.
+   six concrete production terms. Research note 2026-12-19:
+   `docs/genre-expansion-research.md` (recommends keeping genres inside Taktwerk
+   as curated family references, not a separate skill project; owner decision
+   pending).
 2. **Evaluation.** The blind protocol lives in `.github/eval/BLIND-TEST.md`, the
    pilot runner in `.github/eval/pilot/` and the craft-suite runner in
    `.github/eval/suite/`. The W01/W02 pilot ran on 2026-12-11 and came back
