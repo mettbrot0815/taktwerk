@@ -7,8 +7,8 @@
   path without asking the mode line or running the wizard; DEEP must collect
   the second reader's verdict before delivery and otherwise discloses
   `second reader skipped: <reason>` in the evidence line instead of ending on
-  a pending reader. Updated README, the review/craft references and eval
-  behavior case B14; no render or credits.
+  a pending reader. Updated README, the review/craft references, eval behavior
+  case B14 and HANDOVER triage/cursor; no render or credits.
 - 2026-12-19: Synced both OpenCode agents on `main` `090c728`: Friend-OC
   refreshed `74ab862` -> `090c728`, reloaded the skill and confirmed
   `docs/v6-1-chorus-stacking.md` §5, `references/suno.md` clean-lead protocol
