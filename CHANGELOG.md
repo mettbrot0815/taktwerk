@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- 2026-12-19: Added `docs/genre-expansion-research.md`, a research note on
+  expanding the genre library: current 36-card audit, repo history/process
+  checks, catalog and market evidence, one-skill vs split-references vs
+  separate-project options, and a proposed family split/evidence-label
+  checklist. Linked from `RESEARCH-TODO.md` (parked item) and `HANDOVER.md`
+  (open question 1). Research only; no skill content change, renders or
+  credits.
 - 2026-12-19: Recorded the post-merge eval follow-up on `ef3ca64`: packaged
   `W13-2` loaded the skill (W13 now three clean skill-loaded samples across
   versions) while `W14-2` ran unassisted again and is preserved as non-method

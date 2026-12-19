@@ -675,7 +675,9 @@ what the tool reports, and it says so.
 - Language expansion (Spanish, French, Portuguese): each needs a native tester,
   prosody notes and its own slop list. No start before one exists.
 - New genre cards: only if describable in six concrete production terms; each
-  card is a maintenance liability.
+  card is a maintenance liability. Research note 2026-12-19:
+  `docs/genre-expansion-research.md` (options, evidence and recommendation;
+  owner decision pending).
 
 ## Decision log
 
