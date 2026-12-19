@@ -527,7 +527,18 @@ what the tool reports, and it says so.
       (merged PR #148); all 12 exited 0 on attempt 1, 8 loaded the skill, 4
       ran unassisted (`W08-2`, `W13-2`, `W14-1`, `W14-2`). W11 now has three
       skill-loaded reviews and W06-1/W13-1 loaded; W13 and W14 still have only
-      two clean skill-loaded samples each across versions. No native German
+      two clean skill-loaded samples each across versions. Follow-up 2026-12-19
+      on merged startup-warning content `ef3ca64` (content `ca8104f`, packaged
+      zip SHA-256 `6DCED82A...96A63`): `W13-2` loaded the skill and read
+      `rap.md` (`.github/eval/suite/samples/2026-12-19/`), giving W13 three
+      clean skill-loaded samples across versions; `W14-2` ran unassisted again
+      and is preserved as non-method evidence (W14 remains at two clean
+      skill-loaded samples). Manual B14 and DEEP second-reader checks are
+      recorded in `.github/eval/behaviour-2026-12-19/`. B14 passed routing/no
+      mode line/no package (added a four-bar heading and unrequested repeat
+      note; noted excess) and the DEEP second-reader check passed (full
+      `subagent` call, answer reported `REVISE`/`HARD ERRORS: NONE`, no pending
+      reader). No native German
       review or performance test; no pass rate claimed. Next: independent
       native listeners; do not rerun successful unassisted slots.
 - [x] **B4 Rhyme-claim experiment.** Rewrite the rule as specified in

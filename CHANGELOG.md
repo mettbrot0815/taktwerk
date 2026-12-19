@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- 2026-12-19: Recorded the post-merge eval follow-up on `ef3ca64`: packaged
+  `W13-2` loaded the skill (W13 now three clean skill-loaded samples across
+  versions) while `W14-2` ran unassisted again and is preserved as non-method
+  evidence (W14 stays at two clean samples); manual B14 passed routing/no mode
+  line/no package but added a heading and an unrequested repeat note (noted
+  excess); the DEEP second-reader check passed with a full `subagent` call
+  whose `REVISE`/`HARD ERRORS: NONE` verdict was reported before delivery and
+  no pending reader. Added `suite/samples/2026-12-19/`,
+  `behaviour-2026-12-19/` and updated RESULTS/HANDOVER/QUALITY/RESEARCH docs.
+  No skill content change, renders or credits.
 - 2026-12-19: Added the dated startup-warning register: a compact
   critical-warning block near the top of `SKILL.md`, the shipped
   `references/known-issues.md` (model picker and v6.1 stacking, evidence gaps,
