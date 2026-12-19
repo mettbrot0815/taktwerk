@@ -16,6 +16,24 @@ fails. English second. The target is the Suno v6 family, not a portability layer
 Text first: `TITLE / STYLE / EXCLUDE / lyrics`, formatted for Suno. Run the
 checker when you want a mechanical pass.
 
+> **Known issues — checked 2026-12-19.** Read `references/known-issues.md`
+> before a paid render or any quality claim.
+>
+> - **Model picker:** Suno's v6.1 FAQ says v6 stays in the picker, but a live
+>   picker on 2026-12-18 showed no v6. Check your own selector. v6.1 can stack
+>   a dry sung hook into a stadium choir or hall; the clean-lead protocol in
+>   `references/suno.md` is reported practice, not a guarantee.
+> - **Evidence:** no lyric or example is native-certified (the minimum of
+>   three independent native reviewers is not met), the one blind A/B
+>   finished 7/15 (no superiority claim), and no performance verdict exists.
+>   LLM judges and automatic metrics are not native or human creative
+>   judgement.
+> - **Checker:** a linter, not a judge — no rhyme analysis, heuristic syllable
+>   counts, `--facts` checks token presence only, warnings are judgement calls.
+>   A clean run certifies neither naturalness nor flow.
+> - **Spend and platform:** one generation = 2 takes = 10 credits — ask before
+>   rendering; Windows only, Python 3.12+.
+
 ## Two ways in
 
 1. **New song** — the 5-question wizard below (mode first), then autonomous
@@ -325,6 +343,8 @@ it natively at L1/L2 — do not translate it again.
 
 ## References
 
+- `references/known-issues.md` — dated register: picker, stacking, evidence
+  gaps, checker and spend limits.
 - `references/craft.md` — voice, gates, structure, rhyme, prosody, German stress.
 - `references/anti-slop.md` — six tests, AI-sounding German mechanisms, repairs.
 - `references/rap.md` — bar, rhyme ladder, phonetics, flow, verse QA, modes.
