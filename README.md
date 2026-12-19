@@ -14,6 +14,10 @@ It writes and reviews German-first lyrics, builds Suno v6 style prompts, and can
 validate the text before you spend credits. It is not a prompt pack, and it is
 not an API client: it produces text you paste into Suno.
 
+Read `references/known-issues.md` before a paid render or any quality claim:
+model-picker changes, v6.1 vocal stacking, open evidence gaps, checker limits
+and credit costs, dated and labelled by confidence.
+
 > Unofficial. Not affiliated with Suno.
 
 ## Why Taktwerk
@@ -240,7 +244,7 @@ See `tools/README.md`, `tools/g2p/README.md` and `tools/audio/README.md`.
 ```text
 taktwerk/
 ├── SKILL.md                 # the method, loaded on use
-├── references/              # craft, anti-slop, rap, review, second reader, genres, Suno, sources
+├── references/              # craft, anti-slop, rap, review, second reader, genres, Suno, sources, known issues
 ├── scripts/                 # checkers, rhyme_lab, flow_check,
 │                            # check_rap_examples, pronunciation_sheet,
 │                            # setup_tools, doctor, check_update, ranking_form,
