@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-19: Added the German translation
+  `docs/genre-expansion-research-de.md` (including the questions for Vacci in
+  section 9) alongside the English research note. Docs only; no skill content
+  change, renders or credits.
 - 2026-12-19: Added `docs/genre-expansion-research.md`, a research note on
   expanding the genre library: current 36-card audit, repo history/process
   checks, catalog and market evidence, one-skill vs split-references vs
