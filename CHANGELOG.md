@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- 2026-12-19: Recorded the post-merge eval follow-up on `ef3ca64`: packaged
+  `W13-2` loaded the skill (W13 now three clean skill-loaded samples across
+  versions) while `W14-2` ran unassisted again and is preserved as non-method
+  evidence (W14 stays at two clean samples); manual B14 passed routing/no mode
+  line/no package but added a heading and an unrequested repeat note (noted
+  excess); the DEEP second-reader check passed with a full `subagent` call
+  whose `REVISE`/`HARD ERRORS: NONE` verdict was reported before delivery and
+  no pending reader. Added `suite/samples/2026-12-19/`,
+  `behaviour-2026-12-19/` and updated RESULTS/HANDOVER/QUALITY/RESEARCH docs.
+  No skill content change, renders or credits.
 - 2026-12-19: Added the dated startup-warning register: a compact
   critical-warning block near the top of `SKILL.md`, the shipped
   `references/known-issues.md` (model picker and v6.1 stacking, evidence gaps,
@@ -10,6 +20,11 @@
   register date. Added README/BETA-README pointers and the LLM-judge
   misalignment source row in `references/sources.md`. Workflow guidance only;
   no renderer change, no renders or credits.
+- 2026-12-19: Merged the startup-warning register as PR #156 (`ef3ca64`, CI
+  green) and synced both OpenCode agents: Friend-OC pulled `961d0d3` ->
+  `ef3ca64`, reloaded the skill and confirmed `references/known-issues.md`, the
+  `SKILL.md` top warning block and the `doctor.py` checked-date line.
+  No renders or credits.
 - 2026-12-19: Closed the private mailbox items (#5, #8, #9, #10 and unmerged
   proposals PR #6/#7) and removed stale branches from both repos (only `main`
   remains in each); refreshed the HANDOVER cursor to 0 open issues/PRs. No
