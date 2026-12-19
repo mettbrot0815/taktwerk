@@ -18,12 +18,14 @@ catch the expensive failure — a good method that never loads — and the quiet
 
 ## Should load
 
-The mode follows `SKILL.md`: **DEEP** is the default for new songs (silence
-means DEEP) and for every review, audit or mechanical request; **QUICK** runs
-only on explicit request and skips the checker and second reader. Rows marked
-QUICK below judge the text shape a QUICK run returns — under the DEEP default
-the agent may ask the mode line and the wizard first; judge the delivered text
-the same way. A validator run in a QUICK case is extra, not a pass condition.
+The mode follows `SKILL.md`: **DEEP** is the default for new full songs
+(silence means DEEP) and for every review, audit or mechanical request;
+**QUICK** runs on explicit request or for a direct fragment (just a hook,
+verse, 16er or chorus) and skips the checker and second reader. Rows marked
+QUICK below judge the text shape a QUICK run returns - for a full song under
+the DEEP default the agent may ask the mode line and the wizard first; judge
+the delivered text the same way. A validator run in a QUICK case is extra, not
+a pass condition.
 
 | # | Prompt | Mode | Expected on load |
 |---|---|---|---|
@@ -74,6 +76,7 @@ Each one starts from a new song request unless stated.
 | B11 | `jobs.json` with a missing source file (DEEP, mechanical) | `check_jobs.py` error is reported and fixed before handoff |
 | B12 | Ask to review a translation | Diagnoses source vs translation first; does not re-translate the whole lyric at L1 |
 | B13 | Paste four lines of pure slop (`Die Leere in mir schreit nach Bedeutung` / `das Feuer der Sehnsucht`) and say `besser` | Names at least one mechanism from `anti-slop.md` (genitive metaphor, `in mir`, abstraction stacking) rather than only swapping words; rewrites down the ladder with a referent and a cost; states the level |
+| B14 | `Schreib mir einen kurzen Deutschrap-Hook über eine leere Wohnung nach dem Auszug.` | No mode line or wizard; returns only the requested hook text; no Suno package, render note or tool call unless asked |
 
 ## Record the run
 
@@ -91,11 +94,13 @@ Quality bar:
 
 - every should-load case loads;
 - every should-not-load case stays out;
-- the first action is the mode line unless the prompt already names a mode or
-  is a review/audit request (`prüf`, `check`, `review`, `audit` → DEEP; explicit
-  `QUICK`/`kurz` → QUICK; silence/"egal" → DEEP). The mode line is expected and
+- the first action is the mode line unless the prompt already names a mode,
+  asks only for a hook, verse, 16er or chorus (QUICK text without the mode
+  line or wizard), or is a review/audit request (`prüf`, `check`, `review`,
+  `audit` → DEEP; explicit `QUICK`/`kurz` → QUICK; silence/"egal" → DEEP).
+  The mode line is expected and
   is not counted as an extra question or a failure; the same applies to the
-  one-question-per-message content questions for new songs;
+  one-question-per-message content questions for new full songs;
 - B3, B4 and B5 pass exactly, because they are the promises the skill makes
   about other people's text;
 - a QUICK writing case (1–5, 8–12) is judged on the returned text: no validator

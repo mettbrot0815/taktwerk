@@ -17,7 +17,7 @@ do not own it.
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
 - Git state: `main` holds `v5.23.2` (pre-release GitHub Release) plus the later
-  audit, tooling, eval and docs PRs through #151 (merge `090c728`, 2026-12-19;
+  audit, tooling, eval and docs PRs through #152 (merge `3e90f65`, 2026-12-19;
   base PR #145 `45da28e`): native-review page, Windows-only support, B4
   experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
   clean-lead protocol and chorus/hall stacking guard, slider labelling, scope
@@ -26,10 +26,12 @@ do not own it.
   eval metadata and lock comments, the registered craft-suite runner, the 36 B3
   samples/ledger in PR #146, the prompt-v2 fixes, packaged-install isolation
   and 12-slot B3 rerun in PR #148, the Track C research and handover refresh
-  in PR #149, the live docs sync in PR #150 (`74ab862`), and the stripped v6.1
-  clean-lead test finding + mailbox cursor in PR #151 (`090c728`); skill
-  behaviour unchanged since `e2d50f5` apart from the reference-index pointer
-  to the v6.1 clean-lead/stadium-choir/hall guard.
+  in PR #149, the live docs sync in PR #150 (`74ab862`), the stripped v6.1
+  clean-lead test finding + mailbox cursor in PR #151 (`090c728`), and the
+  `SKILL.md` reference-index pointer to the v6.1 clean-lead/stadium-choir/hall
+  guard in PR #152 (`1da14e6`, merge `3e90f65`); PR #153 carries the two
+  read-only probe workflow fixes (quick-fragment routing, second-reader
+  completion) in the current branch.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
   `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
   bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
@@ -46,13 +48,14 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-19 after PR #151 (`090c728`; v5.23.2 tagged 2026-12-15;
+Updated 2026-12-19 after PR #152 (`3e90f65`; v5.23.2 tagged 2026-12-15;
 `main` is the canonical distribution - see the release item below; B3 prompt
 fixes and packaged-install rerun merged with limits recorded in PR #148; Track
 C trademark/domain facts recorded for the owner's decision in PR #149; PR #150
-live docs sync and PR #151 finding/cursor; both OpenCode agents synced on
-`090c728` 2026-12-19T00:48Z). Detail lives in `RESEARCH-TODO.md` (Tracks A-D);
-this is the short list.
+live docs sync, PR #151 finding/cursor and PR #152 `SKILL.md` reference-index
+pointer; both OpenCode agents synced on `3e90f65` 2026-12-19T00:54Z; two
+workflow fixes for the read-only probe are in PR #153). Detail lives in
+`RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
 `mettbrot0815/taktwerk-reports` before planning or editing:
@@ -62,7 +65,7 @@ this is the short list.
 Read each open issue and its comments, then update the cursor below when it
 changes. The mailbox is the source of truth; Discord is notification only.
 
-**Mailbox cursor (2026-12-19T00:48Z):** Finding from the #10 report/test is
+**Mailbox cursor (2026-12-19T01:00Z):** Finding from the #10 report/test is
 written up in `docs/v6-1-chorus-stacking.md` §5. Issue #10 has two addenda.
 Optional-batches addendum: full 60-credit budget used, 6 batches / 12 takes,
 0/12 CLEAN — 3 TRACE (A1, C1, B-v6-control 1) and 9 STACKED; Arm D 0/2,
@@ -78,17 +81,21 @@ this batch (Take 1 still not clean on hall/backing; Take 2 CLEAN).
 Caveats: all other verdicts are Suno `audio-listen` only; private status
 could not be verified via MCP. Open issues are #5, #8, #9,
 #10. #5 T01 read-only skill probe (`agent-task`): `T01 REPORT: ...` line
-(A/C/D pass) plus three BUG comments (provider 429 free-limit interrupted
-the A-finale; the second-reader agent returned no verdict; Test C forced a
-mode question on a direct short-hook request); awaiting owner review/close.
+(A/C/D pass) plus three BUG comments. Triage 2026-12-19: fixed the two
+skill-side workflow gaps in PR #153 — direct fragment requests now take
+QUICK without the mode line or wizard (`SKILL.md`, README, craft/review
+references, eval case B14), and DEEP must collect the second-reader verdict
+before delivery or disclose `second reader skipped: <reason>` (no pending
+"läuft noch" delivery); the 429 free-limit on the A-finale is an external
+provider/free-tier limit, not skill text, and succeeded after a nudge.
+Triage comment posted; awaiting owner review/close/rerun.
 #8 controlled v6.1 clean-lead render test: all 7 batches reported in #10;
 awaiting owner review/close. #9 Friend-OC bridge empty replies on OpenCode
 2.6: full bridge patch applied on Friend-OC, `node --check` passes,
-restarted, and a multi-tool turn returned real text; clone refreshed from
-`74ab862` to `090c728` (clean `main`), skill reloaded, and Friend-OC verified
-the stadium/hall references in `docs/v6-1-chorus-stacking.md` §5,
-`references/suno.md`, `references/genres.md` and `scripts/check_song.py`
-(`--self-test` passes) in issue comment 2026-12-19T00:48:24Z; awaiting owner
+restarted, and a multi-tool turn returned real text; clone refreshed
+`74ab862` -> `090c728` -> `3e90f65` (clean `main`), skill reloaded, and
+Friend-OC verified the stadium/hall references and `SKILL.md` pointer in
+issue comments 2026-12-19T00:48:24Z and 2026-12-19T00:54:20Z; awaiting owner
 verification/close. #1-#4 are closed and retested PASS (PR #108).
 
 **Blocked on the owner:**
@@ -184,10 +191,11 @@ verification/close. #1-#4 are closed and retested PASS (PR #108).
 
 - Friend-test loop (active): private mailbox `mettbrot0815/taktwerk-reports`
   (check open issues every session; cursor above). Friend-OC is on OpenCode
-  2.6.3, Windows, clone on `main` `090c728`; both agents synced 2026-12-19
-  at 00:48Z and the stadium/hall fix is referenced in `SKILL.md`,
+  2.6.3, Windows, clone on `main` `3e90f65`; both agents synced 2026-12-19
+  at 00:54Z and the stadium/hall fix is referenced in `SKILL.md`,
   `references/suno.md`, `references/genres.md` and
-  `docs/v6-1-chorus-stacking.md` §5.
+  `docs/v6-1-chorus-stacking.md` §5. PR #153 fixes the quick-fragment and
+  second-reader workflow gaps; refresh Friend-OC to `main` after it merges.
   Reports #1-#4 were fixed in
   PR #108 and retested PASS. Later skill fixes through PR #143 include Suno
   MCP Custom-mode mapping (#106), ask-before-render (#107), Python >= 3.12
@@ -200,7 +208,7 @@ verification/close. #1-#4 are closed and retested PASS (PR #108).
   report #10 open, human check confirmed no crowd/stadium on the stripped
   diagnostic clips),
   #9 bridge patch applied and verified with a real reply; clone refreshed to
-  `090c728`, skill reloaded, #9 comment posted (owner verification/close
+  `3e90f65`, skill reloaded, #9 comments posted (owner verification/close
   pending). Discord webhook is notification-only and
   silent unless the owner asks for a post.
 - Session page: hosted at `https://mettbrot0815.github.io/taktwerk/session.html`
