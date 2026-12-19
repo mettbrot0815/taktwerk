@@ -62,7 +62,7 @@ PR #152 `SKILL.md` reference-index pointer, PR #153 quick-fragment/second-reader
 workflow fixes, PR #154 docs-only sync record, PR #156 `references/known-issues.md`
 + top `SKILL.md` warning block + `doctor.py` preflight; both OpenCode agents
 synced on `ef3ca64` 2026-12-19T01:41Z; post-merge W13-2/W14-2/B14/DEEP
-follow-up recorded on branch `docs/eval-results-2026-12-19`, PR pending).
+follow-up recorded on branch `docs/eval-results-2026-12-19`, PR #157).
 Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
