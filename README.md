@@ -77,22 +77,26 @@ The agent states the edit level before changing a line.
 
 ## QUICK and DEEP
 
-**The agent asks for the mode first, every new song** — unless your request
-already settles it. `prüf`, `check`, `review` or `audit` is DEEP; explicit
-`QUICK` or "kurz" switches. Otherwise you get one line: DEEP or QUICK, with
-DEEP named as the default — silence, "egal" or just answering the content
-questions means DEEP. Then at most four short questions (theme + who sings
-to whom, mood/genre/tempo, hook sung or rapped plus ad-libs yes/few/no,
-anything else optional), and the agent writes autonomously.
+**The agent asks for the mode first, every new full song** — unless your
+request already settles it. `prüf`, `check`, `review` or `audit` is DEEP;
+explicit `QUICK` or "kurz" switches. A direct request for just a hook, verse,
+16er or chorus skips the mode line and wizard and returns that text as QUICK.
+Otherwise you get one line: DEEP or QUICK, with DEEP named as the default —
+silence, "egal" or just answering the content questions means DEEP. Then at
+most four short questions (theme + who sings to whom, mood/genre/tempo, hook
+sung or rapped plus ad-libs yes/few/no, anything else optional), and the agent
+writes autonomously.
 
-**DEEP is the default for new songs**: draft, internal hook candidates,
+**DEEP is the default for new full songs**: draft, internal hook candidates,
 rhyme and checker pass (`check_song.py`, `rhyme_lab.py`, `flow_check.py`),
 line-level diagnosis and — if your agent supports subagents — a
-fresh-context second reader, delivered as one finished package.
+fresh-context second reader, delivered as one finished package. A DEEP
+delivery reports the reader's verdict and what was rejected, or states why no
+reader ran; a pending reader is not a finished second look.
 
-**QUICK runs only when you ask for it**: one draft, one focused self-check,
-deliver. If one QUICK pass cannot fix a material problem cleanly, it names
-the limit and offers DEEP instead.
+**QUICK runs on request or for a direct fragment**: one draft, one focused
+self-check, deliver. If one QUICK pass cannot fix a material problem cleanly,
+it names the limit and offers DEEP instead.
 
 You can name a mode at any time. The agent does not silently turn a DEEP
 request into a QUICK pass; if a real limitation remains, it says so briefly
