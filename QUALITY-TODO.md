@@ -158,8 +158,17 @@ serves — without pretending a syllable count proves flow.
   `.github/eval/suite/samples/2026-12-18-rerun/` (merged PR #148): all 12
   exited 0 on attempt 1; 8 loaded the skill (including all W11 slots plus
   `W06-1` and `W13-1`), while `W08-2`, `W13-2`, `W14-1` and `W14-2` ran
-  unassisted. W13 and W14 still lack three clean skill-loaded samples; W08 has
-  two clean v2 reviews. No native German review or performance test.
+  unassisted. At the rerun, W13 and W14 still lacked three clean skill-loaded
+  samples and W08 had two clean v2 reviews. Follow-up 2026-12-19 on merged
+  startup-warning content (`ef3ca64`): `W13-2` loaded the skill
+  (`.github/eval/suite/samples/2026-12-19/`), giving W13 three clean
+  skill-loaded samples across versions; `W14-2` ran unassisted again and is
+  preserved as non-method evidence, so W14 still has two clean skill-loaded
+  samples. Manual checks in `.github/eval/behaviour-2026-12-19/`: B14 passed
+  routing/no mode line/no package (added a heading and unrequested repeat note;
+  noted excess); the DEEP second-reader check passed (`subagent` returned
+  `REVISE`/`HARD ERRORS: NONE` before delivery; no pending reader). No native
+  German review or performance test.
 - [x] Define a human review rubric for native naturalness, meaning, voice,
   prosody, rhyme, flow, structure and originality. Use words and evidence, not
   an unexplained composite score.

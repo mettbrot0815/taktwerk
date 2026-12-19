@@ -53,18 +53,17 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-19 after PR #154 (`2275ac1`, docs-only HANDOVER refresh after
-PR #153 `961d0d3`; v5.23.2 tagged 2026-12-15; `main` is the canonical
-distribution - see the release item below; B3 prompt fixes and
-packaged-install rerun merged with limits recorded in PR #148; Track C
-trademark/domain facts recorded for the owner's decision in PR #149; PR #150
-live docs sync, PR #151 finding/cursor, PR #152 `SKILL.md` reference-index
-pointer, PR #153 quick-fragment/second-reader workflow fixes, PR #154 docs-only
-sync record, and the startup-warning register merged in PR #156 (`ef3ca64`,
-2026-12-19; `references/known-issues.md`, a top `SKILL.md` warning block and a
-`doctor.py` preflight line); both OpenCode agents synced on `ef3ca64`
-2026-12-19T01:41Z). Detail lives in `RESEARCH-TODO.md` (Tracks A-D);
-this is the short list.
+Updated 2026-12-19 after PR #156 (`ef3ca64`, startup-warning register merged;
+v5.23.2 tagged 2026-12-15; `main` is the canonical distribution - see the
+release item below; B3 prompt fixes and packaged-install rerun merged with
+limits recorded in PR #148; Track C trademark/domain facts recorded for the
+owner's decision in PR #149; PR #150 live docs sync, PR #151 finding/cursor,
+PR #152 `SKILL.md` reference-index pointer, PR #153 quick-fragment/second-reader
+workflow fixes, PR #154 docs-only sync record, PR #156 `references/known-issues.md`
++ top `SKILL.md` warning block + `doctor.py` preflight; both OpenCode agents
+synced on `ef3ca64` 2026-12-19T01:41Z; post-merge W13-2/W14-2/B14/DEEP
+follow-up recorded on branch `docs/eval-results-2026-12-19`, PR pending).
+Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
 `owner-local-mailbox` before planning or editing:
@@ -97,10 +96,11 @@ Caveats: all other verdicts are Suno `audio-listen` only; private status could
 not be verified via MCP.
 #9 tester-agent bridge empty replies on OpenCode 2.6 — full bridge patch applied
 on tester-agent, `node --check` passes, restarted, multi-tool turn returned real
-text; clone refreshed `74ab862` -> `090c728` -> `3e90f65` -> `961d0d3` (clean
+text; clone refreshed `74ab862` -> `090c728` -> `3e90f65` -> `961d0d3` ->
+`ef3ca64` (clean
 `main`), skill reloaded, and tester-agent verified the stadium/hall references,
-`SKILL.md` pointer and PR #153 workflow rules in comments 2026-12-19T00:48:24Z,
-00:54:20Z and 01:02:41Z. Both sides confirmed bridge behaviour: only the
+`SKILL.md` pointer, PR #153 workflow rules and the PR #156 known-issues
+register in comments 2026-12-19T00:48:24Z, 00:54:20Z, 01:02:41Z and 01:41Z. Both sides confirmed bridge behaviour: only the
 bridge session receives Discord/`@peer` messages; other sessions, git pulls
 and the mailbox are not auto-watched. #1-#4 were closed earlier and retested
 PASS (PR #108).
@@ -465,9 +465,18 @@ is evidence, not an unmerged feature branch:
   in `RESULTS.md` and are not clean evidence. A same-day 12-slot prompt-v2
   rerun from a packaged install is in `suite/samples/2026-12-18-rerun/`: 8
   loaded the skill (W11 now evaluated), 4 ran unassisted (`W08-2`, `W13-2`,
-  `W14-1`, `W14-2`), and no rerun slot read repo-only eval files. W13 and W14
-  still have fewer than three clean skill-loaded samples. This is neither
-  native review nor a performance test.
+  `W14-1`, `W14-2`), and no rerun slot read repo-only eval files. A
+  2026-12-19 follow-up from merged `ef3ca64` (`suite/samples/2026-12-19/`)
+  loaded `W13-2` (W13 now has three clean skill-loaded samples across
+  versions); `W14-2` ran unassisted again and is preserved as non-method
+  evidence (W14 remains at two clean skill-loaded samples, one clean v2
+  review). Manual behaviour checks B14 and the DEEP second-reader completion
+  check are recorded in `RESULTS.md` and `behaviour-2026-12-19/`: B14 passed
+  routing/no mode line/no package (it added a four-bar-hook heading and an
+  unrequested repeat note, noted excess) and the DEEP second-reader check
+  passed (subagent returned `REVISE`/`HARD ERRORS: NONE` before delivery; no
+  pending reader in the answer). This is neither native review nor a
+  performance test.
 - **Performance.** One matched Suno pair has been measured (2026-12-14,
   `Zwei Mieter - Noir` takes 1-2). Full numbers, method, and limits: Suno
   evidence below and `QUALITY-TODO.md`. Pocket and delivery are still
@@ -479,7 +488,7 @@ these.
 ## Verified before handover
 
 Run the canonical list in `RELEASE.md` section 3. Last full run on the
-development host: 2026-12-18, all commands passed. CI runs the core and eval
+development host: 2026-12-19, all commands passed. CI runs the core and eval
 self-tests on Windows only (Linux and macOS are unsupported); the G2P/audio
 smoke tests run in `optional-tools`; secret scanning runs in pre-commit and in
 the CI `secret-scan` job.
@@ -561,13 +570,14 @@ the CI `secret-scan` job.
   beat (observed 2026-12-14), and `large-v3-turbo` is the reference when a
   line-level check matters. Beat tracking is an estimate and the transcript is a
   model output; the ear still decides.
-- **SKILL.md token warning accepted deliberately (2026-12-15).** The body is
-  ~5,650 chars/4 est. (396 lines, under the 500-line cap). The ~5,000-token
-  Claude Code compaction cutoff lands at the start of the Scripts section,
-  after the wizard, workflow, handback, bar and edit levels, so every
-  always-needed instruction is re-attached; the rest stays in references or
-  script `--help`. `validate_skill.py` warns past ~5,000 and errors past
-  ~8,000; keep detail in `references/` if this grows.
+- **SKILL.md token warning accepted deliberately (2026-12-15; refreshed
+  2026-12-19).** The body is ~6,193 chars/4 est. (430 lines, under the
+  500-line cap) after the top known-issues block was added. The ~5,000-token
+  Claude Code compaction cutoff lands in the References section, after the
+  wizard, workflow, handback, bar and edit levels, so every always-needed
+  instruction is re-attached; the rest stays in references or script `--help`.
+  `validate_skill.py` warns past ~5,000 and errors past ~8,000; keep detail in
+  `references/known-issues.md` and the other references.
 - **The second reader is a DEEP tool.** A fresh-context subagent gets the brief,
   the text and the checker output and returns `SHIP / REVISE / REJECT` with line
   numbers. It may not rewrite. QUICK runs none; a normal verse, hook or
@@ -607,10 +617,13 @@ the CI `secret-scan` job.
    (`suite/samples/2026-12-18/`); the original-run limits (W11 missing-draft
    prompt, four unassisted slots, `W14-2` contaminated) remain recorded. Prompt
    v2 and a 12-slot rerun from a packaged install are done
-   (`suite/samples/2026-12-18-rerun/`): W11 is evaluated, but W13/W14 still
-   have fewer than three clean skill-loaded samples and four rerun slots ran
-   unassisted. Next: independent native German listeners and any further
-   clean slots needed, not re-running successful unassisted samples.
+   (`suite/samples/2026-12-18-rerun/`): W11 is evaluated, but W13/W14 had
+   two clean samples each and four rerun slots ran unassisted. A 2026-12-19
+   follow-up (`suite/samples/2026-12-19/`) loaded `W13-2` (W13 now three clean
+   skill-loaded samples across versions) while `W14-2` ran unassisted again
+   (W14 remains at two clean, one clean v2). Next: independent native German
+   listeners and any further clean slots needed, not re-running successful
+   unassisted samples.
    No superiority or native-perfect claim is justified before those exist.
 3. **Language expansion.** Spanish, French or Portuguese would widen the market,
    but each needs its own prosody, slop list and pronunciation notes. Only add
