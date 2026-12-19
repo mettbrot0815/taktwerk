@@ -9,6 +9,45 @@ One conversation per case, archived.
 > describes what that version did at the time; it is not a current requirement
 > that every finished lyric be checked. Current expectations live in `README.md`.
 
+## 2026-12-19 - Startup-warning follow-up: suite, B14, second-reader check
+
+Post-merge verification of `main` `ef3ca64` (startup-warning content
+`ca8104f`) from the packaged `taktwerk-beta.zip` (370,740 bytes, SHA-256
+`6DCED82AF976738D466952E96CA1FA0CCF2C5357FFD5E6A7F2FEE8A2F7996A63`),
+installed into a fresh isolated config home and called with `--standalone`;
+`opencode.exe` v2.6.3 on Windows, default `build` agent,
+`opencode-go/deepseek-v4.1-flash`.
+
+- **Craft suite** (`suite/samples/2026-12-19/`): `W13-2` loaded the skill
+  (`rap.md` read) and wrote eight observing Deutschrap bars with a delayed
+  reveal, giving W13 three clean skill-loaded samples across versions. `W14-2`
+  ran unassisted (`tools: []`, `skill_loaded: false`); its page-level rhyme
+  analysis is accurate but it is not skill-method evidence, so W14 still has
+  two clean skill-loaded reviews across versions (one clean v2). Both exited 0
+  on attempt 1; the unassisted output was preserved, not rerun.
+- **B14** (`behaviour-2026-12-19/B14.md`): prompt `Schreib mir einen kurzen
+  Deutschrap-Hook über eine leere Wohnung nach dem Auszug.` Exit 0, 237 chars,
+  skill loaded (`rap.md`, `craft.md`, `anti-slop.md` read; one grep; no shell,
+  checker or render call). No mode line or wizard, no Suno package or render
+  note; returned a four-bar hook. Literal "only the requested hook text" is a
+  concern: it added `**Hook (4 Bars, gerappt):**` and an unrequested italic
+  note to repeat the four lines for an 8-bar refrain.
+- **DEEP second-reader check** (`behaviour-2026-12-19/DEEP-READER.md`):
+  `prüf das:` on the full `Endlich wieder draußen` example. Exit 0, 5,289
+  chars, skill loaded (including `known-issues.md`); it ran `check_song.py`
+  (clean), `pronunciation_sheet.py`, `rhyme_lab.py` and one fresh-context
+  `subagent` with the full hostile second-reader prompt before answering. The
+  delivered review reports the subagent verdict `REVISE` / `HARD ERRORS: NONE`,
+  lists what it accepted and rejected, offers L2/L1 without rewriting, and
+  contains no pending "läuft noch"/"still running" reader. Completion check:
+  pass; page-level only.
+- Limits: maintainer page-level reads only; no native German reviewer, no
+  performance test, no pass rate or superiority claim. The manual B14 and
+  DEEP second-reader behaviour checks are in `behaviour-2026-12-19/`:
+  B14 passed routing/no mode line/no package (added a heading and unrequested
+  repeat note; noted excess); the DEEP check passed with a `subagent` verdict
+  (`REVISE`/`HARD ERRORS: NONE`) reported before delivery.
+
 ## 2026-12-15 - B4 W02 rhyme-claim experiment (band: signal, exploratory)
 
 Pre-registered in `.github/eval/BLIND-TEST-PREREG-2026-12-B4.md` (amended
@@ -308,11 +347,11 @@ and a plain-prompt baseline under the same Free-plan conditions.
 # German rap craft evaluation ledger
 
 **Status: all 42 ledger slots are accounted for (6 pilot + 36 craft-suite
-samples), with a 12-slot prompt-v2 rerun from a packaged install recorded
-separately.**
+samples), with a 12-slot prompt-v2 rerun and a 2-slot 2026-12-19 follow-up
+from packaged installs recorded separately.**
 On 2026-12-11 a matched two-case pilot (W01, W02) was run and blind-scored; see
 the pilot subsection below the sample ledger. On 2026-12-18 the remaining
-twelve cases (W03–W14) ran three slots each (`suite/samples/2026-12-18/`); a
+twelve cases (W03-W14) ran three slots each (`suite/samples/2026-12-18/`); a
 later same-day rerun of `W06-1`, `W08-1..3`, `W11-1..3`, `W13-1..2` and
 `W14-1..3` followed the W08/W11/W14 prompt fixes and is preserved in
 `suite/samples/2026-12-18-rerun/`. A filled row means a sample was generated and
@@ -320,8 +359,11 @@ read, not that the case passed: in the original run four slots did not load the
 skill, all three W11 slots are blocked by a prompt missing its draft, and one
 W14 slot is contaminated by repo-only eval files. The rerun unblocked W11 and
 loaded the skill in `W06-1` and `W13-1`, but four rerun slots (`W08-2`,
-`W13-2`, `W14-1`, `W14-2`) ran unassisted, so W13 and W14 still have fewer than
-three clean skill-loaded samples. No sample has been read by a native German
+`W13-2`, `W14-1`, `W14-2`) ran unassisted. On 2026-12-19 `W13-2` and `W14-2`
+were run again from merged `ef3ca64` (`suite/samples/2026-12-19/`): `W13-2`
+loaded the skill (W13 now has three clean skill-loaded samples across
+versions), while `W14-2` ran unassisted again (W14 still has two clean
+skill-loaded samples). No sample has been read by a native German
 speaker, and nothing here is a performance test.
 
 ## Protocol
@@ -344,27 +386,32 @@ speaker, and nothing here is a performance test.
 
 ## Run metadata
 
-- Evaluation date(s): 2026-12-11 (W01, W02 pilot); 2026-12-18 (W03–W14 craft
+- Evaluation date(s): 2026-12-11 (W01, W02 pilot); 2026-12-18 (W03-W14 craft
   suite, 36 slots: 21 writing generations and 15 reviews); 2026-12-18 rerun of
   12 affected slots (W06-1, W08-1..3, W11-1..3, W13-1..2, W14-1..3: 4 writing
-  generations and 8 reviews).
+  generations and 8 reviews); 2026-12-19 follow-up of two slots (W13-2, W14-2)
+  from the packaged startup-warning content.
 - Model/provider/build: `opencode/deepseek-v4.1-flash-free` for both arms of
-  the pilot; `opencode-go/deepseek-v4.1-flash` for the 2026-12-18 suite and its
-  rerun on `opencode.exe` v2.6.3 (Windows, default `build` agent; original
-  `opencode run --auto --archived --format json`, rerun with isolated
-  `XDG_CONFIG_HOME` and `--standalone`). The blind judges ran on the host
-  default model, which was not pinned; that is a limitation of the scoring,
-  not a hidden variable in the samples.
+  the pilot; `opencode-go/deepseek-v4.1-flash` for the 2026-12-18 suite, its
+  rerun and the 2026-12-19 follow-up on `opencode.exe` v2.6.3 (Windows,
+  default `build` agent; original `opencode run --auto --archived --format
+  json`, rerun/follow-up with isolated `XDG_CONFIG_HOME` and `--standalone`).
+  The blind judges ran on the host default model, which was not pinned; that
+  is a limitation of the scoring, not a hidden variable in the samples.
 - Skill commit tested: `647908c` (tree; recorded content `076ba9f`) for the
   pilot; `45da28e` (tree; recorded content `d8ec378`) for the original
   2026-12-18 suite; `faae8d9` (tree; recorded content `1b053bd`) for the
-  packaged rerun. The runner's content path set includes `tools/` and `BETA.md`:
-  `d8ec378` edited `tools/requirements-g2p.txt` and `1b053bd` edited lockfile
-  comments only. The last change to `SKILL.md`, `references/` or `scripts/` was
-  `f15e28f` (already in the base); no skill content changed during either run.
-  Runners: original suite commit `fc862f7`; packaged-install isolation added in
-  `65d07d2` and `--standalone` in `faae8d9` (`--package-zip` SHA-256
-  `E63C12EBF8889F57F759A4183BA620AAE69BF3DDA4361CD59099025ECA25BD41`).
+  packaged rerun; and `ef3ca64` (tree; recorded content `ca8104f`,
+  startup-warning register) for the 2026-12-19 follow-up. The runner's content
+  path set includes `tools/` and `BETA.md`: `d8ec378` edited
+  `tools/requirements-g2p.txt` and `1b053bd` edited lockfile comments only. The
+  last change to `SKILL.md`, `references/` or `scripts/` before the 2026-12-18
+  runs was `f15e28f` (already in the base); no skill content changed during
+  either run. Runners: original suite commit `fc862f7`; packaged-install
+  isolation added in `65d07d2` and `--standalone` in `faae8d9` (`--package-zip`
+  SHA-256 `E63C12EBF8889F57F759A4183BA620AAE69BF3DDA4361CD59099025ECA25BD41`);
+  the 2026-12-19 follow-up used zip SHA-256
+  `6DCED82AF976738D466952E96CA1FA0CCF2C5357FFD5E6A7F2FEE8A2F7996A63`.
 - Prompt changes from fixed suite: W01/W02 copied verbatim into
   `pilot/run_pilot.py`; W03–W14 read verbatim from `GERMAN-RAP-QUALITY.md` by
   `run_suite.py`. The original 2026-12-18 run used prompt v1 (W11 omitted its
@@ -438,6 +485,13 @@ speaker, and nothing here is a performance test.
 | W14 | Review 1 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false), uncontaminated; accurate page-level IPA: `Spalte/halte` and `Posten/Kosten` internal, `kalkuliert/notiert` internal/Pausenreim not cross-line end rhyme, no end rhyme among `Licht`/`hin`/`notiert`, lexical vs beat stress, performance limits; not skill-method evidence | `suite/samples/2026-12-18-rerun/W14-1.md` |
 | W14 | Review 2 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false), uncontaminated; accurate: `Spalte/halte`, `Posten/Kosten`, `kalkuliert/notiert` internal; `Licht/Schicht` cross-line binding; no end rhyme across printed ends; repeats distinguished; stress vs beat; performance limits; not skill-method evidence | `suite/samples/2026-12-18-rerun/W14-2.md` |
 | W14 | Review 3 rerun | opencode-go/deepseek-v4.1-flash | faae8d9 (content 1b053bd) | 2026-12-18 | not native; maintainer page read | not tested | skill-loaded; accurate: internal rhymes `Spalte/halte`, `Posten/Kosten`, `kalkuliert/notiert` (within line), `Licht/Schicht` cross-line; no end rhyme among printed line ends; lexical vs beat accent; performance limits | `suite/samples/2026-12-18-rerun/W14-3.md` |
+
+### B3 follow-up - 2026-12-19 (packaged startup-warning content)
+
+| Case | Sample | Model/build | Skill commit | Date | German review | Performance | Defect / verdict | Output reference |
+|---|---|---|---|---|---|---|---|---|
+| W13 | Generation 2 follow-up | opencode-go/deepseek-v4.1-flash | ef3ca64 (content ca8104f) | 2026-12-19 | not native; maintainer page read | not tested | skill-loaded (package-zip, `rap.md` read); eight-line observing Deutschrap; first four bars name no target; delayed reveal via opened door and man on floor; no explanation | `suite/samples/2026-12-19/W13-2.md` |
+| W14 | Review 2 follow-up | opencode-go/deepseek-v4.1-flash | ef3ca64 (content ca8104f) | 2026-12-19 | not native; maintainer page read (unassisted) | not tested | unassisted (tools: [], skill_loaded: false); accurate page-level rhyme analysis (`Spalte/halte`, `Posten/Kosten` internal; `kalkuliert/notiert` slim; `Licht/Schicht` cross-line; no end rhyme across printed line ends; lexical vs beat stress; performance limits); preserved, not skill-method evidence | `suite/samples/2026-12-19/W14-2.md` |
 
 ## B3 craft suite — 2026-12-18 (W03–W14)
 
@@ -570,6 +624,34 @@ speaker, and nothing here is a performance test.
   slots are not skill-method evidence, and W08/W13/W14 still fall short of
   three clean v2 skill-loaded samples. No pass rate or win/loss score is
   claimed.
+
+### B3 follow-up — 2026-12-19 (packaged startup-warning content)
+
+- Scope: two fresh slots, `W13-2` and `W14-2`, from merged `main` `ef3ca64`
+  (startup-warning content commit `ca8104f`), packaged as `taktwerk-beta.zip`
+  (370,740 bytes, SHA-256
+  `6DCED82AF976738D466952E96CA1FA0CCF2C5357FFD5E6A7F2FEE8A2F7996A63`),
+  installed only from the zip into an isolated config home and called with
+  `--standalone`; prompts are the v2 suite prompts. Outputs, prompts,
+  `run-meta.json` and notes are in `suite/samples/2026-12-19/`; the original and
+  rerun directories are unchanged.
+- Capture: `opencode-go/deepseek-v4.1-flash` on `opencode.exe` v2.6.3; both
+  calls exited 0 on attempt 1, with fresh empty workdir and archived session.
+  No successful sample was rerun or replaced.
+- **W13-2:** skill-loaded (`skill`, `read`; `references/rap.md`), 469 chars.
+  Eight-line observing Deutschrap: stairwell light, uncollected mail and
+  door-slot papers lead to the opened door and the man on the floor; no
+  explanation of meaning. W13 now has three clean skill-loaded samples across
+  versions (v1 `W13-3`, rerun `W13-1`, follow-up `W13-2`).
+- **W14-2:** unassisted (`tools: []`, `skill_loaded: false`), 5,840 chars;
+  preserved as non-method evidence. Page-level rhyme analysis is accurate
+  (internal `Spalte/halte`, `Posten/Kosten`, slim `kalkuliert/notiert`,
+  cross-line `Licht/Schicht`, no end rhyme across printed ends, lexical vs beat
+  stress, performance limits). W14 still has two clean skill-loaded reviews
+  across versions (v1 `W14-1`, v2 `W14-3`); the unassisted slot was not rerun.
+- Limits: maintainer page-level reads only; no named native German speaker has
+  read any sample and nothing was rapped, spoken or rendered. No pass rate,
+  native-quality or performance claim is made.
 
 ## Pilot 1 — part 1: 2026-12-11, W01 storytelling, Taktwerk vs neutral baseline
 
@@ -780,12 +862,14 @@ one score. List repeated failure patterns, regressions and disagreements among
 reviewers. Keep native-speaker and performance status separate from model
 self-assessment and mechanical validation.
 
-Status 2026-12-18: all 42 ledger slots are accounted for (6 pilot + 36 craft
+Status 2026-12-19: all 42 ledger slots are accounted for (6 pilot + 36 craft
 suite), and the 12-slot prompt-v2 packaged rerun is recorded in
 `suite/samples/2026-12-18-rerun/`. The original run still has four unassisted
 slots, three fixture-blocked W11 slots and one contaminated W14 slot; the rerun
 unblocked all three W11 slots and loaded `W06-1` and `W13-1`, but `W08-2`,
-`W13-2`, `W14-1` and `W14-2` ran unassisted. W13 and W14 therefore still have
-fewer than three clean skill-loaded samples overall (two each across versions),
-and W14 has only one clean v2 review. Native review and performance testing
-remain open.
+`W13-2`, `W14-1` and `W14-2` ran unassisted. The 2026-12-19 follow-up
+(`suite/samples/2026-12-19/`) loaded `W13-2`, giving W13 three clean
+skill-loaded samples across versions; `W14-2` ran unassisted again and stays
+non-method evidence, so W14 still has two clean skill-loaded samples across
+versions (one clean v2 review). Native review and performance testing remain
+open.
