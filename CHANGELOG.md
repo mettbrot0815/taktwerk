@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-19: Closed the private mailbox items (#5, #8, #9, #10 and unmerged
+  proposals PR #6/#7) and removed stale branches from both repos (only `main`
+  remains in each); refreshed the HANDOVER cursor to 0 open issues/PRs. No
+  skill behaviour change, renders or credits.
 - 2026-12-19: Fixed two workflow gaps found in a read-only skill probe:
   a direct request for just a hook, verse, 16er or chorus now takes the QUICK
   path without asking the mode line or running the wizard; DEEP must collect
