@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-21: Refreshed `HANDOVER.md` through PR #167: merged PR list, checker
+  description for suspected style-tag/risk-word warnings, and the 2026-12-21
+  verification plus temp package clean-install check. Docs-only; no renders or
+  credits.
 - 2026-12-21: Added suspected-tag and risk-word warnings to `check_song.py`:
   bracket style directions in lyrics (`[Style: ...]`, `[120 BPM]`, style word
   clusters) or inline in a lyric line, brackets in the STYLE field, unknown
