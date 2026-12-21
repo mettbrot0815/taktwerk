@@ -17,7 +17,7 @@ do not own it.
   latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
   bump deliberately at the next tagged release.
 - Git state: `main` holds `v5.23.2` (pre-release GitHub Release) plus the later
-  audit, tooling, eval and docs PRs through #157 (merge `adb3020`, 2026-12-19;
+  audit, tooling, eval and docs PRs through #167 (merge `f62528c`, 2026-12-21;
   base PR #145 `45da28e`): native-review page, Windows-only support, B4
   experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
   clean-lead protocol and chorus/hall stacking guard, slider labelling, scope
@@ -36,7 +36,13 @@ do not own it.
   `ef3ca64`, 2026-12-19): `SKILL.md` top warning block,
   `references/known-issues.md`, `doctor.py` known-issues preflight, and the
   2026-12-19 eval follow-up in PR #157 (merge `adb3020`): `W13-2`/`W14-2`,
-  B14/DEEP manual checks and RESULTS/HANDOVER/QUALITY/RESEARCH records.
+  B14/DEEP manual checks and RESULTS/HANDOVER/QUALITY/RESEARCH records;
+  since #157: PR #158 eval follow-up, PR #159/#160 genre-expansion research
+  note (English + German), PR #162 native-review page simplification, PR #163
+  Agensi mail task dropped, PR #164 Track C deferred, PR #165 test-only hard
+  Exclude lists removed, PR #166 R2 native-review ask + local Gmail mail-check
+  cleanup, and PR #167 suspected style-tag / v6.1 risk-word checker warnings
+  (`6d98c77`).
   Stale public branches and non-main branches in the
   private reports repo were removed on 2026-12-19; only `main` remains.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
@@ -55,16 +61,17 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-19 after PR #157 (`adb3020`, post-merge W13-2/W14-2/B14/DEEP
-eval follow-up; PR #156 `ef3ca64` startup-warning register merged;
-v5.23.2 tagged 2026-12-15; `main` is the canonical distribution - see the
-release item below; B3 prompt fixes and packaged-install rerun merged with
-limits recorded in PR #148; Track C trademark/domain facts recorded for the
-owner's decision in PR #149; PR #150 live docs sync, PR #151 finding/cursor,
-PR #152 `SKILL.md` reference-index pointer, PR #153 quick-fragment/second-reader
-workflow fixes, PR #154 docs-only sync record, PR #156
-`references/known-issues.md` + top `SKILL.md` warning block + `doctor.py`
-preflight; both OpenCode agents synced on `ef3ca64` 2026-12-19T01:41Z).
+Updated 2026-12-21 after PR #167 (`f62528c`, suspected style-tag/risk-word
+checker warnings; post-#157 merges #158-#166, see Git state above; PR #156 `ef3ca64`
+startup-warning register merged; v5.23.2 tagged 2026-12-15; `main` is the
+canonical distribution - see the release item below; B3 prompt fixes and
+packaged-install rerun merged with limits recorded in PR #148; Track C
+trademark/domain facts recorded for the owner's decision in PR #149; PR #150
+live docs sync, PR #151 finding/cursor, PR #152 `SKILL.md` reference-index
+pointer, PR #153 quick-fragment/second-reader workflow fixes, PR #154
+docs-only sync record, PR #156 `references/known-issues.md` + top `SKILL.md`
+warning block + `doctor.py` preflight; both OpenCode agents last synced on
+`ef3ca64` 2026-12-19T01:41Z).
 Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Check first, every session:** poll the private agent mailbox
@@ -359,7 +366,10 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   their meaning or truth; `--json` prints one object per file;
   `--lyrics-only` and `--verse-only` relax the structural requirements. Tags from the Suno
   vocabulary (`[Male Vocal]`, `[Whisper]`, `[Ad-lib]`, `[Piano Solo]`, ...) are
-  accepted; UTF-8 falls back to Windows-1252 with a warning and UTF-16 is
+  accepted; suspected style tags (unknown style-like headers, inline bracket
+  directions in lyric lines, brackets in STYLE) and suspected v6.1 clean-lead
+  risk words in STYLE produce warnings, never errors; UTF-8 falls back to
+  Windows-1252 with a warning and UTF-16 is
   rejected; title matching is word-boundary aware; a final chorus is only
   compared with an earlier chorus. It does not analyse rhyme. German
   `[Strophe]`/`[Refrain]`/`[Brücke]` count as verse/chorus/bridge structure and
@@ -492,7 +502,10 @@ these.
 ## Verified before handover
 
 Run the canonical list in `RELEASE.md` section 3. Last full run on the
-development host: 2026-12-19, all commands passed. CI runs the core and eval
+development host: 2026-12-21, all commands passed; the beta package was also
+rebuilt to a temp path, inspected (no forbidden entries) and its extracted copy
+passed `validate_skill.py` plus the shipped core self-tests. CI runs the core
+and eval
 self-tests on Windows only (Linux and macOS are unsupported); the G2P/audio
 smoke tests run in `optional-tools`; secret scanning runs in pre-commit and in
 the CI `secret-scan` job.
