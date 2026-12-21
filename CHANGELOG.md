@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- 2026-12-21: Added suspected-tag and risk-word warnings to `check_song.py`:
+  bracket style directions in lyrics (`[Style: ...]`, `[120 BPM]`, style word
+  clusters) or inline in a lyric line, brackets in the STYLE field, unknown
+  style-like section headers, and suspected v6.1 clean-lead risk words in STYLE
+  (practice-based string heuristics, warnings only, never errors; the existing
+  stacked-vocal cue warning takes precedence when it covers the same words).
+  `references/suno.md` §4/§6, `references/known-issues.md` §3 and `SKILL.md`
+  tell the agent to surface these warnings to the user; `check_jobs.py` and
+  self-tests cover the new paths. `metadata.version` stays `5.23.2` (post-tag
+  rule). No renders or credits.
 - 2026-12-21: Removed the local Gmail mail-check tooling and its stored
   encrypted app-password file from `taktwerk-business/` (`gmail_auth.py`,
   `gmail_check.py`, `gmail.config.json`, `mail/`,

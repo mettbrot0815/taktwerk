@@ -80,7 +80,9 @@ spending, recheck it on your own account.
   checks limits, structure, chorus consistency and text heuristics; it does
   not analyse rhyme. Syllable counts are spelling heuristics. Warnings are
   judgement calls, not rules; only hard limits and missing required sections
-  are errors. A clean run certifies neither naturalness nor flow.
+  are errors. Suspected-style-tag and risk-word warnings are string
+  heuristics, not a model test. A clean run certifies neither naturalness nor
+  flow.
 - **`--facts` is token presence only (fact).** It checks whether detected
   number tokens occur in a supplied source file; it does not link a token to
   a claim, verify the source or check truth.
