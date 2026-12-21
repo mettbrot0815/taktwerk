@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- 2026-12-21: Removed the local Gmail mail-check tooling and its stored
+  encrypted app-password file from `taktwerk-business/` (`gmail_auth.py`,
+  `gmail_check.py`, `gmail.config.json`, `mail/`,
+  `%LOCALAPPDATA%\Taktwerk\gmail.dat`) after the Agensi task was dropped; no
+  local mailbox polling remains. The Google app password still has to be
+  revoked by the owner. Docs-only note; no skill content change, no renders
+  or credits.
 - 2026-12-21: Added the B1 native-review ask to the Friend-OC / Vacci handoff
   (issue #161, Schritt 2b): Vacci (native German speaker) was asked to review
   the eight German rap texts as independent reviewer R2 (0/8 returned).
