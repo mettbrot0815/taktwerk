@@ -200,6 +200,60 @@ STACK_RE = re.compile(
 HALL_RE = re.compile(r"\b(?:reverb|hall|cathedral|cavernous)\b", re.I)
 AD_LIB_RE = re.compile(r"\b(?:ad[- ]?libs?|adlibs?)\b", re.I)
 HOOK_KINDS = ("chorus", "final chorus", "hook")
+# v6.1 clean-lead risk vocabulary from references/suno.md §4 and genres.md §1
+# (practice, not a guarantee; a deliberate wall or wet room stays possible).
+STYLE_RISK_RE = re.compile(
+    r"\b(?:anthem|anthemic|stadium|arena|festival|huge|big|massive|epic|wall|"
+    r"glossy|choirs?|crowds?|gang\s+vocals?|group\s+vocals?|gang|"
+    r"call[- ]and[- ]response|singalong|chant|harmon(?:y|ies)|layered|stacked|"
+    r"doubled|double[- ]track(?:ed|ing)?|backing\s+vocals?|live|concert|room|"
+    r"hall|reverb|echo|wide|cathedral|cavernous)\b",
+    re.I,
+)
+# A bracket tag that looks like a pasted style prompt or field label can be
+# sung or ignored in the lyrics and clash with STYLE. Heuristics, warnings only.
+STYLE_TAG_LABELS = frozenset(
+    {
+        "style",
+        "genre",
+        "subgenre",
+        "bpm",
+        "tempo",
+        "mood",
+        "vibe",
+        "instrument",
+        "instruments",
+        "vocal",
+        "vocals",
+        "voice",
+        "voices",
+        "language",
+        "exclude",
+        "negative",
+        "production",
+        "mix",
+        "era",
+        "decade",
+        "topic",
+        "theme",
+        "key",
+        "sound",
+        "arrangement",
+        "structure",
+    }
+)
+STYLE_TAG_WORD_RE = re.compile(
+    r"\b(?:acoustic|ambient|anthem|anthemic|arena|autotune|bass|big|blues|"
+    r"boom[- ]?bap|catchy|choir|clean|concert|country|dance|dark|deutsch|drill|"
+    r"drums?|dry|echo|edm?|electronic|english|epic|era|female|festival|folk|"
+    r"german|glossy|guitar|hall|heavy|hip[- ]?hop|house|huge|indie|jazz|layered|"
+    r"live|lo[- ]?fi|male|massive|metal|mix|piano|pop|production|punk|rap|raw|"
+    r"reverb|rock|room|smooth|soft|stadium|stacked|synth|techno|trap|upbeat|"
+    r"vocals?|wall|warm|wide)\b",
+    re.I,
+)
+BPM_TAG_RE = re.compile(r"\b\d{2,3}\s*bpm\b", re.I)
+BRACKET_RE = re.compile(r"\[([^\[\]]+)\]")
 TRANSLIT = (
     "schoen",
     "koennen",
@@ -645,10 +699,12 @@ def number_tokens_any(text: str) -> set[str]:
 def stacking_warnings(style: str, secs: list[tuple[str, list[str]]]) -> list[str]:
     """Warn when Style or a hook header invites a v6.1 choir/hall vocal stack.
 
-    Three patterns, all warnings, never errors:
+    Four patterns, all warnings, never errors:
     - ad-libs in Style (a global echo trigger; opt in per section instead);
     - a stacking term in Style together with reverb/hall/cathedral language;
-    - a chorus/hook/final-chorus header that names a stack or hall reverb.
+    - a chorus/hook/final-chorus header that names a stack or hall reverb;
+    - v6.1 clean-lead risk words in Style (large-energy, group/response,
+      vocal-thickness and room words; practice, not a guarantee).
     A deliberate stacked hook stays possible; the message says so.
     """
     warnings: list[str] = []
@@ -666,6 +722,20 @@ def stacking_warnings(style: str, secs: list[tuple[str, list[str]]]) -> list[str
             f"({', '.join(halls)}) in STYLE; v6.1 can turn the hook into a "
             "choir/hall stack. Keep one dry lead, or make the stack deliberate"
         )
+    risk = sorted({m.group(0).lower() for m in STYLE_RISK_RE.finditer(style)})
+    covered: set[str] = set()
+    if stacks and halls:
+        for phrase in stacks + halls:
+            covered.add(phrase)
+            covered.update(phrase.split())
+    remaining = [w for w in risk if w not in covered]
+    if remaining:
+        warnings.append(
+            f"suspected v6.1 risk word(s) in STYLE: {', '.join(remaining)}; on a "
+            "picker without v6 these can steer a dry lead toward a choir/crowd or "
+            "a wet room (practice, not a guarantee). Keep them only when the "
+            "effect is intended"
+        )
     for name, _ in secs:
         if section_kind(name) not in HOOK_KINDS:
             continue
@@ -678,6 +748,77 @@ def stacking_warnings(style: str, secs: list[tuple[str, list[str]]]) -> list[str
                 "hook into a choir/crowd or hall wash. Cue one dry lead unless "
                 "the stack is intended"
             )
+    return warnings
+
+
+def _short_tag(text: str, limit: int = 60) -> str:
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[: limit - 3].rstrip() + "..."
+
+
+def suspected_style_tag(name: str) -> bool:
+    """True when a bracket tag looks like a pasted style prompt or field label."""
+    text = name.strip()
+    if not text:
+        return False
+    low = base_section(text)
+    if (
+        low in SECTIONS
+        or low.split(" ", 1)[0] in SECTIONS
+        or any(low.startswith(s + " ") for s in SECTIONS)
+    ):
+        return False
+    head = re.split(r"[:=|]", text, maxsplit=1)[0].strip().lower()
+    if head in STYLE_TAG_LABELS or head.split(" ", 1)[0] in STYLE_TAG_LABELS:
+        return True
+    if BPM_TAG_RE.search(text):
+        return True
+    words = STYLE_TAG_WORD_RE.findall(text)
+    strong = {"choir", "crowd", "autotune", "reverb", "echo"}
+    return len(words) >= 2 or any(w.lower() in strong for w in words)
+
+
+def style_tag_warnings(style: str, lyrics: str) -> list[str]:
+    """Warn about suspected style tags in the STYLE field and inline in lyrics.
+
+    Full-line lyric headers are handled in check(): known section tags pass,
+    unknown ones become a suspected-style-tag or unknown-section warning.
+    """
+    warnings: list[str] = []
+    seen_style: set[str] = set()
+    for m in BRACKET_RE.finditer(style):
+        tag = m.group(1).strip()
+        if not tag or tag.lower() in seen_style:
+            continue
+        seen_style.add(tag.lower())
+        warnings.append(
+            f"bracket tag [{_short_tag(tag)}] in STYLE; the style prompt is plain "
+            "text, not lyric syntax - remove the brackets or move the tag to a "
+            "lyric header"
+        )
+    seen_inline: set[str] = set()
+    for raw in lyrics.splitlines():
+        line = raw.strip()
+        if not line or SECTION_RE.match(line):
+            continue
+        for m in BRACKET_RE.finditer(line):
+            tag = m.group(1).strip()
+            if not tag or tag.lower() in seen_inline:
+                continue
+            seen_inline.add(tag.lower())
+            if suspected_style_tag(tag):
+                warnings.append(
+                    f"suspected style tag [{_short_tag(tag)}] inside a lyric line; "
+                    "style directions belong in STYLE, not in the lyric - Suno may "
+                    "sing or ignore it"
+                )
+            else:
+                warnings.append(
+                    f"bracket tag [{_short_tag(tag)}] inside a lyric line; Suno may "
+                    "sing or ignore it - put tags on their own line or remove it"
+                )
     return warnings
 
 
@@ -739,8 +880,12 @@ def check(
 
     secs = sections(lyrics)
     warnings.extend(stacking_warnings(style, secs))
+    warnings.extend(style_tag_warnings(style, lyrics))
     raw_names = [base_section(n) for n, _ in secs]
     names = [en_section(n) for n, _ in secs]
+    header_text: dict[str, str] = {}
+    for original, _ in secs:
+        header_text.setdefault(base_section(original), original)
     for name, _ in secs:
         parts = re.split(r"[:|]", name, maxsplit=1)
         if SHORTHAND.search(parts[0]):
@@ -760,12 +905,22 @@ def check(
             and not SHORTHAND.search(n)
         }
     )
+    other_unknown: list[str] = []
     for name in sorted(unknown):
         if name.split(" ")[0] in DE_TAGS:
             warnings.append(f"German section tag [{name}] is often sung; use the English tag")
-    unknown = [name for name in unknown if name.split(" ")[0] not in DE_TAGS]
-    if unknown:
-        warnings.append("unknown section tags: " + ", ".join(f"[{u}]" for u in unknown))
+        elif suspected_style_tag(name):
+            display = _short_tag(header_text.get(name, name))
+            warnings.append(
+                f"suspected style tag [{display}] used as a section header; it looks "
+                "like a style direction, not a known section tag - Suno may sing or "
+                "ignore it. Put style directions in STYLE and use a known tag like "
+                "[Verse] or [Chorus]"
+            )
+        else:
+            other_unknown.append(name)
+    if other_unknown:
+        warnings.append("unknown section tags: " + ", ".join(f"[{u}]" for u in other_unknown))
     missing = errors if not (lyrics_only or verse_only) else warnings
     if not any(n.startswith("verse") for n in names):
         missing.append("no [Verse] section")
@@ -1151,7 +1306,8 @@ def self_test() -> int:
         p.write_text(good, encoding="utf-8")
         errors, warnings = check(p)
         assert not errors, errors
-        assert len(warnings) <= 2, warnings
+        assert len(warnings) <= 3, warnings
+        assert any("suspected v6.1 risk word" in w for w in warnings), warnings
 
         def warns_for(text: str, **kwargs) -> list[str]:
             p.write_text(text, encoding="utf-8")
@@ -1210,6 +1366,58 @@ def self_test() -> int:
             "ad-libs in STYLE" in w
             for w in warns_for(good.replace("raw live mix", "raw live mix, ad-libs", 1))
         )
+        clean_style = good.replace(
+            "English vocals, indie rock at 120 BPM, clean guitars, live drums, "
+            "shouted male lead, gang vocals, raw live mix, bright room, 1990s",
+            "English vocals, indie rock at 120 BPM, clean guitars, tight drums, "
+            "shouted male lead, solo dry close-mic vocal, punchy analog mix, 1990s",
+        )
+        clean_style_warns = warns_for(clean_style)
+        assert not any("suspected v6.1 risk word" in w for w in clean_style_warns), (
+            clean_style_warns
+        )
+        cued_style = good.replace(
+            "English vocals, indie rock at 120 BPM, clean guitars, live drums, "
+            "shouted male lead, gang vocals, raw live mix, bright room, 1990s",
+            "English vocals, indie rock at 120 BPM, clean guitars, tight drums, "
+            "shouted male lead, doubled vocal, gang vocals, cathedral reverb, 1990s",
+        )
+        cued_warns = warns_for(cued_style)
+        assert any("stacked-vocal cue" in w for w in cued_warns), cued_warns
+        assert not any("suspected v6.1 risk word" in w for w in cued_warns), cued_warns
+        assert any(
+            "bracket tag [Piano] in STYLE" in w
+            for w in warns_for(good.replace("raw live mix", "raw live mix [Piano]", 1))
+        )
+        style_tag = good.replace("[End]", "[Style: dark pop, 120 BPM]\n\n[End]")
+        style_tag_warns = warns_for(style_tag)
+        assert any(
+            "suspected style tag [Style: dark pop, 120 BPM] used as a section header" in w
+            for w in style_tag_warns
+        ), style_tag_warns
+        assert not any("unknown section tags" in w for w in style_tag_warns), style_tag_warns
+        unknown_header_warns = warns_for(good.replace("[End]", "[Random Tag]\n\n[End]"))
+        assert any("unknown section tags: [random tag]" in w for w in unknown_header_warns), (
+            unknown_header_warns
+        )
+        assert not any("suspected style tag" in w for w in unknown_header_warns), (
+            unknown_header_warns
+        )
+        inline_style = good.replace(
+            "We go down to the river", "We go [dark pop 120 BPM] down to the river", 1
+        )
+        assert any(
+            "suspected style tag [dark pop 120 BPM] inside a lyric line" in w
+            for w in warns_for(inline_style)
+        )
+        inline_chosen = good.replace(
+            "We go down to the river", "We go down [Choir] to the river", 1
+        )
+        inline_warns = warns_for(inline_chosen)
+        assert any("bracket tag [Choir] inside a lyric line" in w for w in inline_warns), (
+            inline_warns
+        )
+        assert not any("suspected style tag" in w for w in inline_warns), inline_warns
         clean_hook = good.replace(
             "gang vocals, raw live mix",
             "solo dry close-mic rap vocal, raw live mix",
@@ -1446,6 +1654,7 @@ def self_test() -> int:
         )
         tag_warns = warns_for(tagged)
         assert not any("unknown section tags" in w for w in tag_warns), tag_warns
+        assert not any("suspected style tag" in w for w in tag_warns), tag_warns
 
         final_only = (
             "TITLE: Final Only\n"
@@ -1604,6 +1813,12 @@ def self_test() -> int:
         assert any("title 81 chars" in e for e in errors_for(long_title))
         long_lyrics = good.replace("[End]", "x" * 5001 + "\n[End]")
         assert any("lyrics 5" in e for e in errors_for(long_lyrics))
+    assert suspected_style_tag("Style: dark pop")
+    assert suspected_style_tag("120 BPM dark pop")
+    assert suspected_style_tag("dark pop")
+    assert not suspected_style_tag("Verse 1")
+    assert not suspected_style_tag("Male Vocal 2")
+    assert not suspected_style_tag("Random Tag")
     assert syllables("We go down to the river") == 7
     for word, count in {
         "Feuer": 2,

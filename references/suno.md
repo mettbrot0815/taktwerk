@@ -126,7 +126,9 @@ confirm.
    vocals`) or room words (`live`, `concert`, `room`, `hall`, `reverb`, `echo`,
    `wide`, `cathedral`, `cavernous`) in the style prompt. Keep it tight: one
    genre, one vocal target, 3–5 instruments **(practice; risk vocabulary from
-   the community clean-vocal guide in `sources.md`)**.
+   the community clean-vocal guide in `sources.md`)**. `check_song.py` warns
+   when it finds suspected v6.1 risk words in STYLE; the warning asks you to
+   check the picker and the intended effect, it never blocks.
 3. **Cues:** normal `[Verse 1]`, `[Chorus]`, `[Bridge]`, `[Final Chorus]` are
    safe. On the sections that usually drift, add solo-vocal behavior:
    `[Chorus: solo male lead, dry close-mic, full band]`,
@@ -311,6 +313,15 @@ English:** translated tags (`[Strophe]`, `[Refrain]`) are reported to be sung as
 words, and English tags also help hold a German accent. The vocal tags
 `[Harmony]`, `[Backing Vocals]`, `[Choir]` and `[Ad-lib]` are opt-in: a dry
 solo hook uses none of them.
+
+A bracketed tag is a section header only when it sits alone on its line. A
+field label or pasted style direction such as `[Style: ...]`, `[Genre: ...]`
+or `[120 BPM]` — or any `[tag]` inside a lyric line — is not a section header:
+Suno may sing it or ignore it, and it can clash with STYLE. `check_song.py`
+warns about these as suspected style tags, and about brackets in the STYLE
+field (the style prompt is plain text). Move the direction into STYLE and keep
+only known tags on their own lines; tell the user about any such warning
+before rendering.
 
 ### Directed headers
 
