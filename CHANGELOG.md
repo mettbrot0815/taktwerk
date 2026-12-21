@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-21: Dropped the Agensi mail-check and reply follow-up from the open
+  tasks in `HANDOVER.md` and `RESEARCH-TODO.md` (owner decision 2026-12-21).
+  Docs-only; no skill content change, no renders or credits.
 - 2026-12-20: Simplified the hosted native-review page
   (`docs/native-review.html`, template `.github/eval/human/native-review.html`):
   per text one read-mode row, four quick verdicts (natural German, stress/flow,
