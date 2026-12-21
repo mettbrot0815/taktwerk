@@ -407,7 +407,8 @@ it only when the user wants a crowd hook, otherwise keep the shouted/barked lead
 alone. Hardness comes from drum/bass character and delivery, not from raising
 BPM or syllable density (density + shouting garbles German diction). On a
 non-trap genre card, read `hard/clipped snare` and `distorted 808` as that
-card's own drums and bass pushed harder, not as a genre swap.
+card's own drums and bass pushed harder, not as a genre swap. *(Practice/
+judgement; the hardness anchors are editorial, not measured.)*
 
 **Feeling word** (mood colour, separate from hardness): `düster` → dark,
 minor-key, Exclude `cheerful, pop`; `traurig` → melancholic, sparse, held
