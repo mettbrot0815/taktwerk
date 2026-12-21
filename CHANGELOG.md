@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-21: Deferred the commercial track (Track C) until the owner brings
+  the business topic up again: `RESEARCH-TODO.md` marks Track C deferred and
+  moves the commercial items to "Parked, not queued", and `HANDOVER.md` records
+  the deferral. Docs-only; no skill content change, no renders or credits.
 - 2026-12-21: Dropped the Agensi mail-check and reply follow-up from the open
   tasks in `HANDOVER.md` and `RESEARCH-TODO.md` (owner decision 2026-12-21).
   Docs-only; no skill content change, no renders or credits.
