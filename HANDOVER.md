@@ -132,15 +132,12 @@ PASS (PR #108).
   can be run through the guided `session.html` interface there (locked
   stage order, exports feed the existing scorers); the separate-days
   preference and the round-2 no-discussion rule still apply.
-- **Track C**: No-spend trademark/domain research recorded 2026-12-18 in
-  `RESEARCH-TODO.md`:
-  three DPMA filings/marks (`Taktwerk` no. 3020262670970 application received;
-  `Taktwerk` no. 3020252503753 and `TW TAKTWERK` no. 3020252520968
-  registered) plus an expired one, existing businesses using the name/close
-  spellings, and domain status. Source is third-party tmdb.eu plus web/DNS
-  checks; confirm on DPMA/EUIPO directly. No legal conclusion or spend; owner
-  decision on name/domain/brand still open. KYC/USt-IdNr only when a paid
-  listing is real.
+- **Track C (deferred 2026-12-21):** the owner deferred the commercial track
+  until they bring the business topic up again — no commercial next steps, no
+  name/domain/brand spend decisions, no KYC/USt-IdNr. Background facts
+  (no-spend trademark/domain research from 2026-12-18; source is third-party
+  tmdb.eu plus web/DNS checks, no legal conclusion or spend) stay recorded in
+  `RESEARCH-TODO.md` Track C.
 
 **Decisions pending (owner go/no-go):**
 
