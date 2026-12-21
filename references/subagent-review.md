@@ -49,7 +49,8 @@ be wrong. Treat its verdict as a diagnosis, not a score.
 Pass only:
 
 1. The brief: who sings, to whom, frame, genre and tempo, language, length, the
-   one number, the real detail.
+   one number, the real detail, and the writer's intended delivery map
+   (section pockets/energy/emotion and contractions) if one exists.
 2. The exact text: `TITLE / STYLE / EXCLUDE / lyrics`.
 3. The checker output, not your summary of it.
 4. The mode for rap: battle, storytelling, street, trap.
@@ -92,8 +93,18 @@ through the coda. Mark the intended relationship as exact, near, assonance,
 homophone/wordplay or unknown. Do not infer a rhyme from spelling. If you have
 not heard the intended accent or used a pronunciation source, say so. For
 multis, note which additional stressed sound groups correspond. For flow, check
-phrase boundaries, syntax, breath and the intended pocket, but do not claim to
-hear beat placement or delivery from text alone.
+phrase boundaries, syntax, breath, natural speech contractions (`geh'n`,
+`hab'`, `auf'm` — plausible for this speaker and consistent, or forced /
+missing / dialect costume) and the intended pocket, but do not claim to hear
+beat placement or delivery from text alone.
+
+Also run the delivery pass from `delivery.md` on paper: does the song/section
+have a pocket and energy, at least one deliberate contrast or development, a
+clear emphasis in each bar, a concrete emotional direction rather than a mood
+label, a place to breathe, and section cues that agree with STYLE? Flag a
+single flat flow, an all-CAPS wall, contradictory cues, missing breath room,
+or an emotional colour that never changes. Judge the written plan only; you
+cannot hear whether the voice lands it.
 
 Write the verdict in the language of the lyrics (German text → German
 verdict; the field labels below may stay English). A verdict in another
@@ -105,7 +116,7 @@ VERDICT: SHIP / REVISE / REJECT (one line)
 HARD ERRORS: only clear factual, grammatical or structural breaks
 GERMAN IDIOM RISKS: line N — phrase; why it may sound unnatural / regional / deliberate / uncertain
 RHYME MAP: line pairs — audible pattern or UNKNOWN; do not certify from spelling
-FLOW / PERFORMANCE RISKS: line N — likely stress, breath, phrase or density issue
+FLOW / PERFORMANCE RISKS: line N — likely stress, breath, phrase or density issue; whole-section — monotone pocket, flat energy/emotion, absent or overdone contractions, contradictory cues if present
 HOOK & SHAPE: hook verdict (claim/image vs premise repetition); per-stanza change; unpaid props/details — or NONE
 FIRST THREE FIXES:
 1. line N — highest-impact repair and reason

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- 2026-12-21: Added the binding delivery/flow pass: new
+  `references/delivery.md` (per-section pocket/energy/emotion map, pocket
+  vocabulary, emphasis, breath, natural German speech contractions, Suno
+  cue/formatting rules and limits), required in `SKILL.md` QUICK self-check,
+  DEEP evidence, rap minimum and render packages; cross-linked in `rap.md`,
+  `german-rap-quality.md`, `review.md`, `suno.md`, `suno-workflows.md`,
+  `subagent-review.md`, `audit-checklist.md` (C21, D17–D20) and
+  `known-issues.md`. `check_song.py` now warns on full songs whose section
+  headers carry no delivery/arrangement cue and on breath-like unknown tags
+  (`[breath]`, `[Pause]`) in headers or lyric lines, with self-tests.
+  `metadata.version` stays `5.23.2` (post-tag rule). No renders or credits.
 - 2026-12-21: Refreshed `HANDOVER.md` through PR #167: merged PR list, checker
   description for suspected style-tag/risk-word warnings, and the 2026-12-21
   verification plus temp package clean-install check. Docs-only; no renders or

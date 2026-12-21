@@ -19,7 +19,9 @@ Read the whole text before touching a line. Note:
 - **The best line:** the one that already sounds true. It anchors the rewrite.
 - **The first break:** frame, structure, hook, idiomatic language, meaning,
   rhyme, prosody/performance, then mechanics. In German rap, an elegant rhyme
-  does not compensate for a phrase no speaker would use.
+  does not compensate for a phrase no speaker would use. Check the delivery
+  pass too: flat pocket/energy, no breath, emotion only as a label, or absent
+  natural contractions in a casual voice (`delivery.md`).
 
 Ask at most three questions, and only when the answer changes the edit:
 
@@ -51,8 +53,10 @@ passes.
 5. **Rhyme and meaning.** Check the sound from the last stressed nucleus, then
    ask whether the line still says what the speaker means. Do not trade idiom
    for a perfect rhyme.
-6. **Prosody and performance.** Lexical stress, phrase focus, subdivision,
-   breath, consonant clusters and the actual beat; a text-only check is provisional.
+6. **Prosody, delivery and performance.** Lexical stress, phrase focus,
+   subdivision, pocket variation, emphasis, breath, natural contractions,
+   consonant clusters and the actual beat; a text-only check is provisional
+   (`delivery.md`).
 7. **Suno mechanics.** Tags, cues, parentheses, limits, `[End]`.
 
 `craft.md` §9–10 has the revision protocol and the symptom table. This file is
