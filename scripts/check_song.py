@@ -16,8 +16,10 @@ rap profile for a bare draft; --facts checks whether each detected number token
 appears in a provided source file. It is a token cross-check, not semantic or
 factual verification: it cannot check what the number refers to or whether the
 claim is true. --json prints one object per file. Missing sections become warnings in
-both relaxed modes. Files are read as UTF-8, then Windows-1252 with a warning;
-UTF-16 is rejected.
+both relaxed modes. Warnings also flag suspected style tags, risk words, full
+songs with no delivery/arrangement cue in any section header, and breath-like
+unknown tags such as [breath]. Files are read as UTF-8, then Windows-1252 with
+a warning; UTF-16 is rejected.
 
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = bad usage.
 Stdlib only; Python 3.12+.
@@ -93,6 +95,7 @@ DE_FILLER = ("irgendwie", "eigentlich", "vielleicht", "wirklich", "ganz")
 EN_FILLER = ("really", "somehow", "very", "truly")
 DE_TAGS = {"strophe", "refrain", "brücke", "bruecke"}
 DE_TAG_MAP = {"strophe": "verse", "refrain": "chorus", "brücke": "bridge", "bruecke": "bridge"}
+BREATH_TAGS = frozenset({"breath", "breathe", "inhale", "exhale", "pause", "pauses"})
 SLOP = (
     "in der heutigen",
     "es ist wichtig zu beachten",
@@ -808,7 +811,13 @@ def style_tag_warnings(style: str, lyrics: str) -> list[str]:
             if not tag or tag.lower() in seen_inline:
                 continue
             seen_inline.add(tag.lower())
-            if suspected_style_tag(tag):
+            if tag.lower() in BREATH_TAGS:
+                warnings.append(
+                    f"breath-like tag [{_short_tag(tag)}] inside a lyric line; "
+                    "not a known Suno direction - write the breath as a line break, "
+                    "... or a syntactic rest (Suno may sing or ignore the tag)"
+                )
+            elif suspected_style_tag(tag):
                 warnings.append(
                     f"suspected style tag [{_short_tag(tag)}] inside a lyric line; "
                     "style directions belong in STYLE, not in the lyric - Suno may "
@@ -907,7 +916,13 @@ def check(
     )
     other_unknown: list[str] = []
     for name in sorted(unknown):
-        if name.split(" ")[0] in DE_TAGS:
+        if name in BREATH_TAGS:
+            warnings.append(
+                f"unknown section tag [{header_text.get(name, name)}]; breath/pause "
+                "tags are not known Suno cues - write the breath as a line break, "
+                "... or a syntactic rest (Suno may sing or ignore the tag)"
+            )
+        elif name.split(" ")[0] in DE_TAGS:
             warnings.append(f"German section tag [{name}] is often sung; use the English tag")
         elif suspected_style_tag(name):
             display = _short_tag(header_text.get(name, name))
@@ -934,6 +949,17 @@ def check(
         missing.append("no [Chorus] section")
     elif len(chorus_sections) < 2 and not verse_only:
         warnings.append("only one [Chorus]; a song usually needs a repeat")
+    if (
+        not verse_only
+        and any(n.startswith("verse") for n in names)
+        and chorus_sections
+        and not any((":" in original or "|" in original) for original, _ in secs)
+    ):
+        warnings.append(
+            "no delivery/arrangement cues in any section header; every section uses "
+            "a bare tag - add short cues where pocket, energy or arrangement changes "
+            "(e.g. [Verse 1: laid-back, sparse drums], [Hook: spoken, full beat])"
+        )
     if not any(n == "end" for n in names):
         warnings.append("no [End]; the model may add a fade or a bonus chorus")
     after_end = [
@@ -1306,8 +1332,9 @@ def self_test() -> int:
         p.write_text(good, encoding="utf-8")
         errors, warnings = check(p)
         assert not errors, errors
-        assert len(warnings) <= 3, warnings
+        assert len(warnings) <= 4, warnings
         assert any("suspected v6.1 risk word" in w for w in warnings), warnings
+        assert any("no delivery/arrangement cues" in w for w in warnings), warnings
 
         def warns_for(text: str, **kwargs) -> list[str]:
             p.write_text(text, encoding="utf-8")
@@ -1452,6 +1479,17 @@ def self_test() -> int:
             "German section tag" in w
             for w in warns_for(good.replace("[End]", "[Strophe]\nEin letztes Wort\n\n[End]"))
         )
+        assert any("no delivery/arrangement cues" in w for w in warns_for(good))
+        assert not any(
+            "no delivery/arrangement cues" in w
+            for w in warns_for(good.replace("[Verse 1]", "[Verse 1: laid-back, sparse drums]", 1))
+        )
+        breath_warns = warns_for(good.replace("[End]", "[breath]\n\n[End]"))
+        assert any("breath/pause tags" in w for w in breath_warns), breath_warns
+        inline_breath = warns_for(
+            good.replace("We go down to the river", "We go down [breath] to the river", 1)
+        )
+        assert any("breath-like tag [breath]" in w for w in inline_breath), inline_breath
         german = (
             good.replace("[Verse 1]", "[Strophe 1]")
             .replace("[Verse 2]", "[Strophe 2]")
