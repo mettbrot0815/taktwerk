@@ -53,7 +53,7 @@ changes. `high` is not volume alone and not simply faster; `low` still has to
 carry consonants. *(Practice/judgement; the energy anchors are our synthesis,
 not a measured scale.)*
 
-Rules:
+Rules *(thresholds are editorial starting points, not measured minima)*:
 
 - **One dominant pocket per section, one contrast at minimum.** Acceptable
   contrasts: a lift into the hook, a drop to half-spoken bridge, a short
@@ -274,12 +274,18 @@ Turn the delivery map into a small number of concrete signs:
   Style, or drop it.
 - **Do not over-tag.** A song with no moment direction needs no cues at all; a
   full song with changing pocket/energy benefits from a few. More tags are not
-  more control.
+  more control. `check_song.py` cannot hear direction: it warns on any full song
+  whose section headers carry no cue, so a deliberately uniform song states that
+  one-line reason in the handoff (D17) — never add a tag just to silence the
+  warning.
 
 ## 7. Checklist and anti-patterns
 
 Run this in QUICK self-check, in DEEP before the second reader and in every
-render package. It is a craft pass, not an automatic quality score.
+render package. It is a craft pass, not an automatic quality score. Thresholds
+here (one contrast, a breath every 2–4 bars, one or two contractions per line)
+are editorial starting points, not measured minima; state the reason when the
+brief asks for something else.
 
 - [ ] **Map:** every section has pocket/vocal mode, energy (low / medium /
       high), emotion/focus, space and contraction level; at least one deliberate
