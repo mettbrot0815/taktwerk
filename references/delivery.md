@@ -20,12 +20,12 @@ contractions · Suno cues and formatting · Checklist and anti-patterns · Limit
 
 Before the first line and again before delivery, decide for **each section**:
 
-| Section | Pocket / vocal mode | Energy (1–5) | Emotion / focus | Space and emphasis | Contractions |
+| Section | Pocket / vocal mode | Energy | Emotion / focus | Space and emphasis | Contractions |
 |---|---|---|---|---|---|
-| Verse 1 | e.g. laid-back behind the beat | 2 | guarded, dry; land the object | breath after bar 4; one rest before the turn | light (`hab'`, `geh'n`) |
-| Pre-Chorus | tighter, pushes forward | 3 | pressure rises | shorter lines, no rest | as verse |
-| Hook | on-beat, forward, dry solo | 4 | clear claim; one peak | open vowels on held words; two breaths | none or one |
-| Bridge | half-spoken, half-time feel | 1–2 | afterthought or confession | long pause before the last line | one |
+| Verse 1 | e.g. laid-back behind the beat | medium | guarded, dry; land the object | breath after bar 4; one rest before the turn | light (`hab'`, `geh'n`) |
+| Pre-Chorus | tighter, pushes forward | high | pressure rises | shorter lines, no rest | as verse |
+| Hook | on-beat, forward, dry solo | high | clear claim; one peak | open vowels on held words; two breaths | none or one |
+| Bridge | half-spoken, half-time feel | low | afterthought or confession | long pause before the last line | one |
 
 That is a **delivery map**. It is working material: keep it in the handoff or
 the DEEP evidence line as one compact line, never inside the lyric or as
@@ -34,6 +34,24 @@ the pocket and energy **change on purpose**. A whole song on one on-beat flow
 at one volume is the default failure, even when every rhyme and stress is
 correct. *(Practice/judgement; flow as varied alignment and non-alignment is
 supported by the flow research in `sources.md`.)*
+
+**Energy is three words — low, medium, high — not a number.** It says how hard
+the voice pushes in a section, relative to the song. It is not the wizard's
+1–5 hardness meter (`suno.md` §6), which sets the track's sound weight and
+Style once; the map places sections around that baseline, so a quiet ballad and
+a hard trap track both get a curve.
+
+| Energy | What the voice does | Typical sections |
+|---|---|---|
+| **low** | restrained and close: half-spoken or soft, narrow pitch range, little projection, more air; consonants still carry | bridge, intro, confessional aside, exhausted afterthought |
+| **medium** (default) | clear, conversational-to-on-beat, carries the line without pushing | regular verse, storytelling, standard hook |
+| **high** | pushed: projected, harder attack, clipped consonants, wider dynamic range; the song's peak | hook, pre-chorus lift, battle punchline, final chorus |
+
+Write the level through the text first — line length, stress, rests, word order,
+emphasis — and add one concrete header cue only where the sound or voice really
+changes. `high` is not volume alone and not simply faster; `low` still has to
+carry consonants. *(Practice/judgement; the energy anchors are our synthesis,
+not a measured scale.)*
 
 Rules:
 
@@ -97,15 +115,15 @@ based on the delivery-verb and mood rows in `sources.md`.)*
 
 | Feeling | What the voice does | What the writing gives it | Avoid |
 |---|---|---|---|
-| Wut / anger | forward, clipped consonants, hard stops, 4/5 | short declaratives, one target, punch on the rhyme | merely faster or all CAPS; dense text shouted garbles |
-| Kälte / menace | quiet, low, laid-back, dry, 2–3/5 | plain statement, understatement, one cold image | fake menace by volume; whisper without consonants |
-| Trauer / grief | behind or on the beat, lower, slower, 1–2/5 | broken phrases, a pause before the plain line, one concrete object | a pile of abstract nouns; over-sung vowels that lose the words |
-| Verachtung / contempt | half-spoken, dry, offhand | short dismissal after a longer thought; pause before the last word | explaining the insult |
-| Angst / panic | tighter subdivision, faster burst, shorter breath | clipped lines, then one sudden plain sentence | constant panic with no contrast; the ear stops hearing it |
-| Euphorie / joy | forward, open vowels, lift in the hook, 4/5 | repeated chantable phrase, bright release | louder as the only idea of joy; no change in the final hook |
-| Müdigkeit / exhaustion | half-spoken, trailing `...`, uneven but controlled | flat sentence after a long one; stop before finishing the thought | random errors in syntax meant to look tired |
-| Zärtlichkeit / intimacy | close, soft, on or behind beat, 1–2/5 | specific detail, low volume, short breath | a whispered cliché; no clear consonant |
-| Entschlossenheit / resolve | steady on-beat, mid-low, forward | short final line, changed final-chorus line | a moral or a summary; the changed line is the turn |
+| Wut / anger | forward, clipped consonants, hard stops (high) | short declaratives, one target, punch on the rhyme | merely faster or all CAPS; dense text shouted garbles |
+| Kälte / menace | quiet, low-pitched, laid-back, dry (low–medium) | plain statement, understatement, one cold image | fake menace by volume; whisper without consonants |
+| Trauer / grief | behind or on the beat, lower, slower (low) | broken phrases, a pause before the plain line, one concrete object | a pile of abstract nouns; over-sung vowels that lose the words |
+| Verachtung / contempt | half-spoken, dry, offhand (low–medium) | short dismissal after a longer thought; pause before the last word | explaining the insult |
+| Angst / panic | tighter subdivision, faster burst, shorter breath (medium–high) | clipped lines, then one sudden plain sentence | constant panic with no contrast; the ear stops hearing it |
+| Euphorie / joy | forward, open vowels, lift in the hook (high) | repeated chantable phrase, bright release | louder as the only idea of joy; no change in the final hook |
+| Müdigkeit / exhaustion | half-spoken, trailing `...`, uneven but controlled (low) | flat sentence after a long one; stop before finishing the thought | random errors in syntax meant to look tired |
+| Zärtlichkeit / intimacy | close, soft, on or behind beat (low) | specific detail, low volume, short breath | a whispered cliché; no clear consonant |
+| Entschlossenheit / resolve | steady on-beat, low register, forward (medium) | short final line, changed final-chorus line | a moral or a summary; the changed line is the turn |
 
 ### Emphasis on the page
 
@@ -263,9 +281,9 @@ Turn the delivery map into a small number of concrete signs:
 Run this in QUICK self-check, in DEEP before the second reader and in every
 render package. It is a craft pass, not an automatic quality score.
 
-- [ ] **Map:** every section has pocket/vocal mode, energy 1–5, emotion/focus,
-      space and contraction level; at least one deliberate contrast or earned
-      development, or a stated reason for staying uniform.
+- [ ] **Map:** every section has pocket/vocal mode, energy (low / medium /
+      high), emotion/focus, space and contraction level; at least one deliberate
+      contrast or earned development, or a stated reason for staying uniform.
 - [ ] **Pocket is written, not only labelled:** line length, stress, rests,
       punctuation or word order carry the chosen pocket; no label contradicts
       STYLE or the map.

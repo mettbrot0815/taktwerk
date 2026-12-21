@@ -376,35 +376,45 @@ Rules that keep cues working:
   directions. A whole song on one cue and one pocket risks a uniform render
   even when each line scans.
 
-### Mood meter (wizard Q3): translating the number
+### Hardness meter (wizard Q3): translating the number
 
-The wizard collects a 1–5 intensity number plus an optional feeling word.
-**The number never enters the Style prompt** — models respond to concrete
-production directions, not scale numbers **(practice)**. Translate it with
-this table instead. The meter swaps only the Vocal/Drums/Bass intensity
-adjectives of the chosen genre card (`genres.md` §1); the card's instruments
-and BPM stay. A user-named BPM or tempo word overrides the translation, and
-the hook's sung-vs-rapped choice overrides the Vocal row for the hook only.
-Cue count stays 2–4 (§6 above); ad-libs follow the track's own ad-lib choice,
-never the meter alone.
+Wizard Q3 has two separate inputs: a 1–5 **hardness** number ("Wie hart
+trifft's?") and an optional **feeling word**. Hardness is the track's sound
+weight — vocal character and drum/bass weight; the feeling word is its mood
+colour. Neither the number nor the German feeling word enters the Style prompt:
+models respond to concrete production directions, not scale numbers
+**(practice)**. Translate both with the tables below.
 
-| Meter | Vocal (Style) | Drums / Bass (Style) | Bracket cues |
-|---|---|---|---|
-| 1 leise | intimate close-mic, half-spoken, restrained, dry | sparse drums, soft kick, muted bass, lots of space | 1–2 contrast cues: `[Verse: close-mic, sparse, no drums]` |
-| 2 ruhig | relaxed conversational rap, behind the beat | laid-back groove, soft hats, round bass | 2: `[Verse: laid-back, sparse hats]` `[Hook: direct, forward]` |
-| 3 mittel (default) | confident clear rap vocal, forward in mix | genre card as written | 2–3 section-change cues |
-| 4 hart | harder-edged, clipped consonants, projected hook | hard/clipped snare, saturated 808, driving bass | 3–4 hard cues, key cue repeated in Style: `[Hook: drums in, distorted 808, shouted rap hook]` |
-| 5 volle Härte | shouted/barked lead, gang shouts on hook | relentless distorted 808s, dense hats, hard compressed kick/snare | 3–4 cues naming the swap: `[Hook: full drums, distorted 808, gang shouts]` |
+Hardness swaps only the Vocal/Drums/Bass intensity adjectives of the chosen
+genre card (`genres.md` §1); the card's instruments and BPM stay. A user-named
+BPM or tempo word overrides the translation, and the hook's sung-vs-rapped
+choice overrides the Vocal row for the hook only. Cue count stays 2–4 (§6
+above); ad-libs follow the track's own ad-lib choice, never the hardness alone.
+The per-section energy curve in `delivery.md` §1 is a separate low/medium/high
+layer that moves sections around this track baseline — it is not a second
+hardness number.
 
-`gang shouts` in meter 5 asks for stacked group backing: use it only when the
-user wants a crowd hook, otherwise keep the shouted/barked lead alone.
-Hardness comes from drum/bass character and delivery, not from raising BPM
-or syllable density (density + shouting garbles German diction). Feeling
-word mapping: `düster` → dark, minor-key, Exclude `cheerful, pop`;
-`traurig` → melancholic, sparse, held notes; `wütend` → aggressive,
-snarling delivery; `entspannt` → laid-back, warm; `euphorisch` → bright,
-powerful instrumental chorus. Silence at Q3 means meter 3 plus a feeling word derived from
-theme/subgenre — never default to "neutral" **(practice)**.
+| Hardness | Plain anchor | Vocal (Style) | Drums / Bass (Style) | Bracket cues |
+|---|---|---|---|---|
+| 1 leise | quiet, close, almost spoken; few instruments | intimate close-mic, half-spoken, restrained, dry | sparse drums, soft kick, muted bass, lots of space | 1–2 contrast cues: `[Verse: close-mic, sparse, no drums]` |
+| 2 ruhig | relaxed, behind the beat, groove first | relaxed conversational rap, behind the beat | laid-back groove, soft hats, round bass | 2: `[Verse: laid-back, sparse hats]` `[Hook: direct, forward]` |
+| 3 mittel (default) | clear genre-standard rap | confident clear rap vocal, forward in mix | genre card as written | 2–3 section-change cues |
+| 4 hart | hard, clipped, driving; the hook projects | harder-edged, clipped consonants, projected hook | hard/clipped snare, saturated 808, driving bass | 3–4 hard cues, key cue repeated in Style: `[Hook: drums in, distorted 808, shouted rap hook]` |
+| 5 volle Härte | maximum weight; shouted lead, heavy drums | shouted/barked lead | relentless distorted 808s, dense hats, hard compressed kick/snare | 3–4 cues naming the swap: `[Hook: full drums, distorted 808, gang shouts]` |
+
+`gang shouts` in the hardness 5 cue example asks for stacked group backing: use
+it only when the user wants a crowd hook, otherwise keep the shouted/barked lead
+alone. Hardness comes from drum/bass character and delivery, not from raising
+BPM or syllable density (density + shouting garbles German diction). On a
+non-trap genre card, read `hard/clipped snare` and `distorted 808` as that
+card's own drums and bass pushed harder, not as a genre swap.
+
+**Feeling word** (mood colour, separate from hardness): `düster` → dark,
+minor-key, Exclude `cheerful, pop`; `traurig` → melancholic, sparse, held
+notes; `wütend` → aggressive, snarling delivery; `entspannt` → laid-back, warm;
+`euphorisch` → bright, powerful instrumental chorus. Silence at Q3 means
+hardness 3 plus a feeling word derived from theme/subgenre — never default to
+"neutral" **(practice)**.
 
 ### Repeat shorthand does not work
 

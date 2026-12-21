@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- 2026-12-22: Reworked the two colliding 1–5 scales. Wizard Q3's "Mood
+  meter" in `references/suno.md` is now the **hardness meter** (track sound
+  weight, 1 leise to 5 volle Härte, with a plain-language anchor per level; the
+  feeling word stays the separate mood axis). The per-section delivery map in
+  `references/delivery.md` replaces the undefined 1–5 energy numbers with
+  anchored `low` / `medium` / `high` levels, relative to the track's hardness;
+  `SKILL.md` (Q3, rap minimum), `references/audit-checklist.md` D17 and
+  `references/sources.md` aligned. `metadata.version` stays `5.23.2` (post-tag
+  rule). No renders or credits.
 - 2026-12-21: Added the binding delivery/flow pass: new
   `references/delivery.md` (per-section pocket/energy/emotion map, pocket
   vocabulary, emphasis, breath, natural German speech contractions, Suno
