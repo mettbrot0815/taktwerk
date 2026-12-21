@@ -123,7 +123,9 @@ PASS (PR #108).
   (`RESULTS.md`); independent except `Kaliber` (prior page-only edit). Minimum
   three independent reviewers per item still open: the other seven items need
   two more, `Kaliber` needs three independent non-owner reviewers. Recruiting
-  three independent native speakers covers all eight. Online handout:
+  three independent native speakers covers all eight. 2026-12-21: tester-agent /
+  [reviewer] (native German speaker) was asked via issue #161 (Schritt 2b) to
+  review as independent R2; 0/8 returned. Online handout:
   `docs/native-review.html` (`https://mettbrot0815.github.io/taktwerk/native-review.html`).
 - **B6 human validation sessions** (kit `.github/eval/human/`): ranking
   (4-6 people), rhyme labels (2 + adjudicator), blind A/B (3). Needs tester
