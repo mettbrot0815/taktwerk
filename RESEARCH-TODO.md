@@ -577,7 +577,12 @@ what the tool reports, and it says so.
       for it. Test the same lyric with plain `[Verse]` headers before writing any
       guidance about persona names assigning voices.
 
-## Track C - Commercial
+## Track C - Commercial (deferred 2026-12-21)
+
+> **Deferred by owner decision 2026-12-21:** do not work on or track the
+> commercial steps below until the owner brings the business topic up again.
+> Nothing here is an active task or a next step; items stay as background
+> record only.
 
 - [~] DPMA and EUIPO search for `taktwerk` in classes 9, 16, 41, 42, plus the
       matching domain check. Blocks domain and brand spend.
@@ -655,9 +660,6 @@ what the tool reports, and it says so.
       findings. Without them B1 stays open.
 - [ ] B6 testers: recruit ranking (4-6), rhyme labellers (2 + adjudicator)
       and blind A/B (3); agree consent/payment before sessions run.
-- [ ] Go/no-go on commercial spend.
-- [ ] Confirm the recorded `taktwerk` trademark/domain findings on DPMA/EUIPO
-      and decide name/domain/brand direction before any spend.
 - [ ] Release: `v5.23.2` tagged/published 2026-12-15, but the owner
       deprioritised the zip on 2026-12-15 — updates ship via `main`
       (`npx skills add` / git clone), which is how the friend installs.
@@ -667,6 +669,10 @@ what the tool reports, and it says so.
 
 ## Parked, not queued
 
+- Commercial track (Track C): deferred by the owner 2026-12-21 until the owner
+  brings the business topic up again — name/domain/trademark confirmation,
+  commercial-spend go/no-go, KYC/USt-IdNr and paid-listing work. Do not propose
+  as a next step.
 - Language expansion (Spanish, French, Portuguese): each needs a native tester,
   prosody notes and its own slop list. No start before one exists.
 - New genre cards: only if describable in six concrete production terms; each
