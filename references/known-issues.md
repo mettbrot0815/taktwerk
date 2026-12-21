@@ -24,10 +24,12 @@ spending, recheck it on your own account.
   an unprompted crowd sound. No prompt trick guarantees a clean v6.1 take when
   the model adds unprompted voices.
 - **The clean-lead protocol is a starting point, not a lock (practice).**
-  Positive solo target, dry lead cues, an expanded Exclude list, stop after
-  2-4 failed batches, and repair one drifting section instead of rerolling the
-  song where the plan allows. Several steps are community practice, not
-  measured results; keep what your own takes confirm. See `suno.md` and
+  Positive solo target, dry lead cues, stop after 2-4 failed batches, and
+  repair one drifting section instead of rerolling the song where the plan
+  allows. Several steps are community practice, not measured results; keep
+  what your own takes confirm. A long stacked-vocal Exclude list was a test
+  setting, not a rule: the 2026-12-18 controlled run still gave 0/6 clean with
+  it and human-heard crowd in the first 12 takes. See `suno.md` and
   `suno-workflows.md`.
 
 ## 2. What the evidence does not show

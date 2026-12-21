@@ -134,11 +134,11 @@ confirm.
    `[Final Chorus: solo male lead, dry close-mic, key change]`. No parentheses
    in the lyric, no `[Ad-lib]`, and never `[Choir]`, `[Backing Vocals]`,
    `[Harmony]`, `[Call and Response]` unless the wall is intended.
-4. **Exclude (length 178):** start with `choir, crowd vocals, backing vocals,
-   group vocals, gang vocals, call-and-response, stacked vocals, vocal
-   harmonies, doubled vocals, reverb, echo, stadium, live audience, applause`
-   plus `sung chorus` if the hook is rapped. Drop anything actually wanted; trim
-   after a clean take. Exclude is a steer, not a guarantee.
+4. **Exclude:** exclude only the drifts the take actually shows (§8), plus
+   `sung chorus` if the hook is rapped. A long stacked-vocal exclusion list was
+   a test setting in the 2026-12-18 controlled run, not a default: it did not
+   prevent human-heard crowd voices (0/6 clean). Exclude is a steer, not a
+   guarantee.
 5. **Audition and stop rule:** generate 2–4 takes; judge only whether the lead
    is alone and dry. If one take is clean, keep it. If the whole song keeps
    stacking after 2–4 batches, stop rerolling: simplify Style further, remove
@@ -235,11 +235,11 @@ the prompt tight (120-300 characters, 6-12 descriptors). Suno-specific rules:
   big-room words (`wide`/`hall`/`cathedral`/`cavernous` reverb, `big hall`,
   `wall of reverb`, `live`, `concert`) in Style on a lead-only hook: v6.1
   renders that as a stacked hall choir. For a lead-only hook write `dry close
-  lead vocal` or `single lead vocal`, keep the lift in instruments, and put the
-  clean-lead Exclude list from §4/§8 in place. Never write `ad-libs` in Style:
-  opt in per section (`[Ad-lib]`, sparse parentheses) or exclude the rest. Use
-  a genre card's multiplicity word only when the arrangement wants those
-  voices. On v6.1 when v6 is gone, run the clean-lead protocol above.
+  lead vocal` or `single lead vocal` and keep the lift in instruments. Never
+  write `ad-libs` in Style: opt in per section (`[Ad-lib]`, sparse parentheses)
+  or leave the track dry. Use a genre card's multiplicity word only when the
+  arrangement wants those voices. On v6.1 when v6 is gone, run the clean-lead
+  protocol above.
 - **Model adjustments:** v6 takes a detailed prompt; v6.1 follows a detailed
   prompt and part-specific direction or bracket cues better; v6-wild works
   better with a shorter, clearer core; v6.1-wild is its wider-variety variant;
@@ -403,8 +403,8 @@ Community-reported behaviour:
   backing choir on the hook. Add a parenthetical ad-lib or one `[Ad-lib]`
   section only where the arrangement wants call-and-response or backing
   echoes, and keep it sparse. If the track wants none, write none — and if the
-  model adds them anyway, put `choir, crowd, gang vocals, stacked harmonies,
-  backing vocals` in Exclude rather than negotiating in the lyrics. A
+  model adds them anyway, exclude the drift you actually hear rather than
+  negotiating in the lyrics. A
   parenthetical like `(Nehmen!)` is a sung backing/ad-lib, not a silent
   direction; remove it when the hook should stay one lead voice. On v6.1+,
   bracket cues for the moment itself are followed more reliably **(reported)**,
@@ -424,17 +424,12 @@ Community-reported behaviour:
 - **For a spoken or rapped hook:** `sung chorus` is the first exclusion. If the
   plan rejects Exclude, the header and Style have to carry it, and the render is
   a sketch.
-- **For a dry solo hook:** on v6.1 start with the fuller clean-lead Exclude
-  list in §4 (178 chars: `choir, crowd vocals, backing vocals, group vocals,
-  gang vocals, call-and-response, stacked vocals, vocal harmonies, doubled
-  vocals, reverb, echo, stadium, live audience, applause`), plus `sung chorus`
-  if the hook is rapped. If that is unavailable or the plan rejects it, the
-  shorter core is `choir, crowd, gang vocals, stacked harmonies, backing
-  vocals, reverb`. Drop any item that is actually wanted; narrow once the
-  drifts are gone.
+- **For a dry solo hook:** add `sung chorus` if the hook is rapped, and exclude
+  only the drifts the take actually shows. A long stacked-vocal exclusion list
+  did not prevent human-heard crowd voices in the controlled v6.1 run
+  (`docs/v6-1-chorus-stacking.md` §5) and is not a default.
 - **Do not list everything you dislike.** A short list steers; a long one
-  dilutes. The stacked-hook defaults above are the one exception while a hook
-  is still drifting into a choir.
+  dilutes.
 - Exclude is a steer, not a guarantee. If the same element keeps returning,
   remove what attracts it from Style as well.
 
@@ -455,7 +450,7 @@ Community-reported behaviour:
 - **Lyrics:** hook line identifiable, two concrete details per verse, no stat
   recital, chorus identical on repeat.
 - **Tags:** every section headed, cues direct a change, `[End]` present.
-- **Exclude:** two to four elements, no essays; for a dry solo hook include the
-  stacked-vocal defaults from §8.
+- **Exclude:** two to four elements, no essays; exclude only the drifts the
+  song actually shows (§8).
 - **Length:** 1,200–2,500 characters of lyrics.
 - **Facts:** number claims need a supplied source; one number is a default, not a cap. More are fine when each carries a necessary, sourced detail.
