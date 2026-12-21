@@ -116,8 +116,11 @@ on all ten clips.
 3. Keep the hook one dry close-mic lead (`one dry lead`, `solo rap vocal`,
    `dry close-mic`); a deliberate stack gets one clear cue and stays out of
    Exclude.
-4. Exclude defaults for a dry solo hook: `choir, crowd, gang vocals, stacked
-   harmonies, backing vocals`, plus `sung chorus` when the hook is rapped.
+4. No default Exclude list for a dry solo hook. The stacked-vocal Exclude list
+   used in R2 and the 178-char clean-lead list used in §5 were test settings;
+   the controlled test still gave 0/6 clean by `audio-listen` and human-heard
+   crowd in the first 12 takes, so a long exclude list is not a skill default
+   (removed 2026-12-21). Keep `sung chorus` in Exclude when the hook is rapped.
 5. Genre cards whose wall is the point (arena rock, doom, Schlager, Karneval,
    cinematic, medieval rock) label the stack as deliberate and show the dry
    alternative.
@@ -126,7 +129,7 @@ on all ten clips.
    and the hook must stay a single dry lead, use v6 (R3 was 10/10 clean). If
    v6 is gone, use the clean-lead protocol in `references/suno.md` §4: positive
    solo dry target, chorus lift in instruments, no risk words, solo cues on
-   hook sections, expanded Exclude, and retries/repair. On v6.1, stripping
+   hook sections, and retries/repair. On v6.1, stripping
    every trigger and widening Exclude still left only 4/10 fully clean (R2).
 
 Guard behaviour (`scripts/check_song.py`, reused by `scripts/check_jobs.py`):
@@ -154,6 +157,11 @@ stadium/crowd-like yelling in all 12, while `audio-listen` flagged
 model listener missed the crowd in that set. On the two diagnostic takes the
 human check confirmed no stadium/crowd yelling with the stripped STYLE, so
 `audio-listen` and the human agreed there.
+
+**Test setting, not a default.** The expanded 178-char clean-lead Exclude list
+used in Arm B was part of the test setup. It did not stop the crowd (0/6 clean;
+human-heard crowd in the first 12 takes), so it was removed from the skill's
+default guidance on 2026-12-21.
 
 **What the diagnostic suggests.** Prompt choices correlate with the
 human-heard crowd on v6.1: the old R4 baseline explicitly asked for doubled
