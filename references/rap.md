@@ -307,6 +307,15 @@ internal rhyme, and a melodic pocket may value space more than density.
   performer can inhale without breaking syntax, emphasis or the musical phrase.
   The available space depends on tempo, subdivision, delivery and performer.
   *(Judgement)*
+- **Flow is a sequence of pockets, not one pocket.** An on-beat verse, a
+  laid-back phrase behind the beat, a pushing pre-chorus, a syncopated or
+  triplet burst, a short doubletime run, a half-time bar and a spoken turn are
+  different jobs. Give every section a pocket and energy, vary at least one of
+  pocket, density, emphasis or space across the song, and keep the contrast
+  audible in the text. The pocket vocabulary, the section map and the emotion /
+  emphasis pass are in `delivery.md`; a whole song at one energy is a monotony
+  risk, not a neutral default. *(Practice/judgement, grounded in the flow
+  research in `sources.md`)*
 - **Rap it, do not scan it.** If you have to rush a word, first test a different
   subdivision or pickup; if the line still will not sit, cut or rewrite it.
 
@@ -379,6 +388,9 @@ For each line, run five passes:
 2. **German:** read it as ordinary speech in the chosen region and register.
    Check case, verb government, collocation, word order and whether the speaker
    would use that phrase. Ellipsis is allowed; accidental learner syntax is not.
+   Use natural speech contractions (`geh'n`, `hab'`, `auf'm`) where this
+   speaker and register would; do not force written full forms into a casual
+   voice, and do not spell a dialect costume. Keep one spelling throughout.
 3. **Sound:** mark the rightmost stressed vowel and the sounds after it. For a
    multi, mark the additional matching stress groups. Label perfect rhyme,
    near rhyme, assonance or wordplay accurately; never infer the label from
@@ -389,6 +401,12 @@ For each line, run five passes:
 5. **Performance:** say or rap the verse at the intended tempo twice, then once
    with a different emphasis. Any word that needs an accidental stress shift,
    swallowed ending or unnatural vowel is a rewrite candidate.
+
+Then run the **delivery pass** in `delivery.md` across the verse or song: one
+pocket and energy level per section, at least one deliberate contrast or
+development, one clear emphasis per line or bar, concrete emotion directions
+rather than abstract adjectives, a place to breathe, and natural speech
+contractions. Mark the map in the handoff, not inside the lyric.
 
 A rhyme is not a win if it makes the German worse. A dense scheme is not a win if
 the speaker disappears. A clean syllable count is not proof of flow. The final
@@ -554,7 +572,10 @@ the word group means anything in context.
 profiles are editorial starting points, not scene standards. The legacy
 `--syllables-per-bar` option remains available. It still cannot hear stress,
 syncopation, breath or delivery. `pronunciation_sheet.py` is a checklist of hard
-words, not a prediction.
+words, not a prediction. `check_song.py` also warns when a full song has only
+bare section headers with no delivery/arrangement cue and when a breath-like
+tag such as `[breath]` is used as a header; those are mechanical hints, not a
+performance verdict, and the delivery pass in `delivery.md` is an ear method.
 
 Syllable counts are approximate. The checker understands diphthongs (`ei`, `au`,
 `eu`, `ie`), doubled long vowels (`See`, `Boot`) and hiatus (`Feuer`, `Familie`,

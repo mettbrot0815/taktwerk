@@ -27,14 +27,18 @@ whether the sentence deserves to exist.
 3. **Meaning.** Can the listener follow the literal action and the implication?
    Ambiguity may be deliberate; accidental confusion is not depth.
 4. **Prosody.** Can the words be spoken at the intended pace with the intended
-   stresses? Does the bar leave room to breathe?
-5. **Rhyme and sound.** Do the sounds match in actual pronunciation, on
+   stresses? Does the bar leave room to breathe? Do natural speech
+   contractions fit the speaker and register?
+5. **Delivery and emotion.** Does the pocket, energy, emphasis and emotional
+   colour vary with the section's job, or is it one flat flow for the whole
+   song? Is there a breath and a concrete feeling change? (`delivery.md`)
+6. **Rhyme and sound.** Do the sounds match in actual pronunciation, on
    meaningful stressed syllables? Does the rhyme add something?
-6. **Technique.** Do multis, internal rhymes, alliteration, wordplay or
+7. **Technique.** Do multis, internal rhymes, alliteration, wordplay or
    rhythmic changes sharpen the thought rather than advertise themselves?
-7. **Development.** Does the verse turn, escalate, reveal, answer or deliberately
+8. **Development.** Does the verse turn, escalate, reveal, answer or deliberately
    hold one idea? Does each section earn its place?
-8. **Memorability.** Is there a line, sound, image, claim or rhythmic gesture
+9. **Memorability.** Is there a line, sound, image, claim or rhythmic gesture
    that remains after the verse ends?
 
 This order is a review priority, not a hierarchy of artistic worth. A technical
@@ -151,8 +155,18 @@ questions and report what was actually tested.
 - Does the cadence change when the thought changes?
 - Can the dense passage be spoken cleanly without swallowing consonants or
   flattening compound stress?
+- Is there a delivery map: a pocket and energy level per section, with at least
+  one deliberate contrast or earned development? A whole song at one energy or
+  one on-beat pocket is a monotony risk even when each line scans.
+- Where is the emphasis in each bar, and does the emotion have a concrete
+  direction (clipped and forward for anger, dry and behind the beat for menace,
+  sparse and lower for grief) rather than a mood adjective?
+- Are natural speech contractions (`geh'n`, `hab'`, `auf'm`) plausible for this
+  speaker and consistent, or does written-full German stiffen a casual voice —
+  or do stacked apostrophes turn it into dialect costume?
 
-Do not equate syllable count with flow. Two lines with the same count can have
+The delivery map, pocket vocabulary, emotion-to-direction table and contraction
+rules are in `delivery.md`. Do not equate syllable count with flow. Two lines with the same count can have
 very different stress patterns and difficulty. Mark a line as **not performance
 verified** until it has been spoken or rapped by a person at the intended tempo.
 A render is evidence of that take, not proof that every take will behave the
@@ -215,10 +229,13 @@ For a rap review, report:
 
 1. **Mode and intended effect.**
 2. **What already works** — quote the strongest line or sound.
-3. **Up to three priority issues** — classify each as language, meaning, prosody,
-   rhyme, technique or structure; point to exact lines.
+3. **Up to three priority issues** — classify each as language, meaning,
+   prosody, delivery/contrast, rhyme, technique or structure; point to exact
+   lines.
 4. **Performance status** — not tested, spoken aloud, rapped to a beat, or
-   rendered. Never imply a test that did not happen.
+   rendered. Say what the paper delivery pass found (pockets, contrast,
+   emphasis, breath, contractions) without implying a heard groove or emotion.
+   Never imply a test that did not happen.
 5. **Edit level** — use the existing L0–L3 contract. A diagnosis is not
    permission to rewrite.
 

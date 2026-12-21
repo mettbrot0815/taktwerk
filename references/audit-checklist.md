@@ -41,7 +41,8 @@ mark the item N/A - never guess:
 - **Package:** title (A6), style (A7, A9, B7-B9), exclude (A8).
 - **Brief:** requested range (A2), section order and line count (A11, A12), hook
   repeats and structure (B1-B6), hook/title match and final turn (G5-G7).
-- **Music:** tempo and genre (D9, D10, E15), intended rhyme scheme (E8).
+- **Music:** tempo and genre (D9, D10, E15), intended rhyme scheme (E8), and
+  the writer's intended delivery map where one exists (D17–D20).
 
 **The brief overrides a craft default.** If it explicitly asks for something this
 list would otherwise flag - a verbatim final chorus, an unrhymed pre-chorus, a
@@ -113,6 +114,7 @@ defaults; the brief is the spec.
 | C18 | M | No abstraction pile-up | Count abstract nouns per line. More than one without a referent is a FAIL. |
 | C19 | M | No genitive metaphor chain | Look for `der X des Y` used as an image without a scene. |
 | C20 | M | Sentence length varies | Mark lines over 15 words. Three in a row is a FAIL. |
+| C21 | M | Spoken contractions are natural and consistent | List every elided form (`geh'n`, `hab'`, `auf'm`, `'nen`); it must fit the speaker and register, be spelled one way in every repeat, and not be stacked as dialect costume or used only to save a syllable. Written-full forms in a casual voice are a rewrite candidate. |
 
 ## D. Prosody, stress and flow
 
@@ -134,6 +136,10 @@ defaults; the brief is the spec.
 | D14 | M | Line ends land on the beat | Mark the final stress; it should sit on or near the beat. |
 | D15 | M | Enjambment does not break meaning | Read across the line break; if the sense stalls, FAIL. |
 | D16 | E | Does it sit on the beat? | Ask; only a recorded take answers. |
+| D17 | M | Delivery varies with the section's job | Mark pocket and energy (1–5) per section. Whole song at one pocket/energy with no deliberate contrast or development is a FAIL unless the brief asks for it. |
+| D18 | M | The delivery map is realized, not just labelled | Compare each section's pocket/energy with its header cue, STYLE and written rhythm (line length, rests, stress). Contradictory cues, bare headers across a changing song, or a label with no textual support is a FAIL. |
+| D19 | M | Emphasis marks the meaning, not a wall | Find the main stressed word per line/bar. CAPS is used at a peak (once or twice), not throughout; a rest, short line or changed final line does the emphasis where CAPS would be shouting. Confused focus or constant shouting is a FAIL. |
+| D20 | E | Does emotion arrive in the voice? | Ask; only a listener can say whether the intended feeling reached a take. |
 
 ## E. Rhyme
 
@@ -226,6 +232,10 @@ unless asked. One defect gets one ID: report it under the most specific item, an
 do not stretch a category to fit.
 
 ## Calibration — 2026-12-13
+
+The delivery-pass checks C21 and D17–D20 were added 2026-12-21 from the
+`delivery.md` pass and have not yet been calibrated against a listener panel;
+treat them as practice questions, not measured thresholds.
 
 Three texts, one model per run, all 109 items applied:
 

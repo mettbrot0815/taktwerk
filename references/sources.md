@@ -316,6 +316,17 @@ it as proof.
   practice, not a measured quality gain. It catches anchoring, over-explanation
   and stock detail better than stress or pronunciation; two model passes can
   share blind spots. No controlled study.
+- The delivery/flow pass in `references/delivery.md` (per-section pocket and
+  energy map, a deliberate contrast, emotion-to-direction rows, emphasis,
+  breath and natural speech contractions) is our synthesis of practice and
+  judgement. It is grounded in the flow research above (Gruber 2016;
+  Kautny/Pfleiderer via Rhythmicalizer; Dürr 2026; Duinker 2021), the
+  German `-en` reduction and word-stress sources, and the reported Suno
+  cue/formatting rows; `check_song.py` bare-header and breath-tag warnings are
+  string heuristics. No controlled test shows that a particular cue, pocket map
+  or contraction reliably changes a take; only a listener can judge delivery.
+  The emotion-to-direction rows are editorial starting points, not measured
+  effects. Checked 2026-12-21.
 
 
 ## Research — German word stress and rap flow
