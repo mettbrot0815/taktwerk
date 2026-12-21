@@ -41,8 +41,12 @@ do not own it.
   note (English + German), PR #162 native-review page simplification, PR #163
   Agensi mail task dropped, PR #164 Track C deferred, PR #165 test-only hard
   Exclude lists removed, PR #166 R2 native-review ask + local Gmail mail-check
-  cleanup, and PR #167 suspected style-tag / v6.1 risk-word checker warnings
-  (`6d98c77`).
+  cleanup, PR #167 suspected style-tag / v6.1 risk-word checker warnings
+  (`6d98c77`), and PR #169 (merge `886a22d`, 2026-12-22): binding
+  delivery/flow pass (`references/delivery.md`, cross-links, `check_song.py`
+  bare-header and breath-tag warnings, commit `7578e74`) plus the scale rework
+  (`77b75ce`): wizard Q3's number is the hardness meter and the per-section
+  delivery map uses named low/medium/high energy relative to the track.
   Stale public branches and non-main branches in the
   private reports repo were removed on 2026-12-19; only `main` remains.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
@@ -61,8 +65,9 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-21 after PR #167 (`f62528c`, suspected style-tag/risk-word
-checker warnings; post-#157 merges #158-#166, see Git state above; PR #156 `ef3ca64`
+Updated 2026-12-22 after PR #169 (`886a22d`, binding delivery/flow pass and
+hardness-meter/energy-scale rework; post-#157 merges #158-#169, see Git state
+above; PR #156 `ef3ca64`
 startup-warning register merged; v5.23.2 tagged 2026-12-15; `main` is the
 canonical distribution - see the release item below; B3 prompt fixes and
 packaged-install rerun merged with limits recorded in PR #148; Track C
@@ -82,7 +87,8 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 Read each open issue and its comments, then update the cursor below when it
 changes. The mailbox is the source of truth; Discord is notification only.
 
-**Mailbox cursor (2026-12-19T01:10Z):** Owner-directed cleanup completed.
+**Mailbox cursor (2026-12-22):** rechecked during PR #169 and still **0 open
+issues / 0 open PRs** in `mettbrot0815/taktwerk-reports`. Earlier owner-directed cleanup (2026-12-19T01:10Z):
 The private mailbox `mettbrot0815/taktwerk-reports` has **0 open issues and 0
 open PRs**; issues #5, #8, #9 and #10 are closed as completed with closing
 comments, and proposals PR #6 and #7 are closed unmerged (the reports repo is
@@ -343,14 +349,23 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   (positive solo dry target, chorus lift, 2-4-batch stop rule, repair paths;
   no default Exclude list, slider starting points with non-Variety ranges
   labelled unvalidated), Simple vs Custom, field limits, directed section
-  headers, bracket/parenthesis rules, Exclude.
+  headers, wizard Q3 hardness meter (1-5 anchors, separate feeling word),
+  bracket/parenthesis rules, Exclude.
+- `references/delivery.md`: binding delivery/flow pass: per-section delivery
+  map (pocket, low/medium/high energy relative to the track's hardness meter,
+  emotion/focus, space/emphasis, contractions), pocket vocabulary, feeling to
+  concrete direction, emphasis, breath, natural German speech contractions,
+  Suno cue rules, checklist, limits; labelled practice/judgement, anchors
+  editorial and not measured.
 - `references/suno-workflows.md`: generate/judge loop, listening order, A/B
   rules and take log, repair without rerolling, Voices/Studio, troubleshooting,
   render packages and their validator, plans and rights.
 - `references/known-issues.md`: dated register of known issues and evidence
   limits (picker uncertainty, v6.1 stacking, native/eval gaps, checker limits,
   spend, platform, `SKILL.md` size warning, maintainer mailbox limit).
-- `references/sources.md`: evidence register, official vs reported vs data.
+- `references/sources.md`: evidence register, official vs reported vs data;
+  includes the delivery/flow synthesis row (practice/judgement, editorial
+  anchors and limits, checked 2026-12-22).
 - `docs/v6-1-chorus-stacking.md`: own-run record for the v6.1 chorus/hall
   stacking guard (R1-R4 samples, clean-take counts, slider gap); §5 adds the
   2026-12-18 controlled clean-lead test, the stripped diagnostic batch and
@@ -368,7 +383,10 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   vocabulary (`[Male Vocal]`, `[Whisper]`, `[Ad-lib]`, `[Piano Solo]`, ...) are
   accepted; suspected style tags (unknown style-like headers, inline bracket
   directions in lyric lines, brackets in STYLE) and suspected v6.1 clean-lead
-  risk words in STYLE produce warnings, never errors; UTF-8 falls back to
+  risk words in STYLE produce warnings, never errors; a full song whose
+  headers carry no delivery/arrangement cue warns (fix or state the uniform
+  choice) and breath-like unknown tags (`[breath]`, `[Pause]`, ...) warn in
+  headers or lyric lines; UTF-8 falls back to
   Windows-1252 with a warning and UTF-16 is
   rejected; title matching is word-boundary aware; a final chorus is only
   compared with an earlier chorus. It does not analyse rhyme. German
@@ -502,9 +520,13 @@ these.
 ## Verified before handover
 
 Run the canonical list in `RELEASE.md` section 3. Last full run on the
-development host: 2026-12-21, all commands passed; the beta package was also
-rebuilt to a temp path, inspected (no forbidden entries) and its extracted copy
-passed `validate_skill.py` plus the shipped core self-tests. CI runs the core
+development host: 2026-12-22 before the PR #169 merge (branch head `77b75ce`),
+all commands passed including `pre-commit run --all-files`;
+`validate_skill.py . --project` valid (454 lines, ~6,598 tokens est. - the
+expected >5,000 warning is documented in `references/known-issues.md`). The
+2026-12-21 beta package was also rebuilt to a temp path, inspected (no
+forbidden entries) and its extracted copy passed `validate_skill.py` plus the
+shipped core self-tests. CI runs the core
 and eval
 self-tests on Windows only (Linux and macOS are unsupported); the G2P/audio
 smoke tests run in `optional-tools`; secret scanning runs in pre-commit and in
@@ -648,6 +670,12 @@ the CI `secret-scan` job.
 3. **Language expansion.** Spanish, French or Portuguese would widen the market,
    but each needs its own prosody, slop list and pronunciation notes. Only add
    one after a native speaker tests it.
+4. **Delivery/energy anchors are editorial.** The hard/soft words of the
+   low/medium/high energy table in `delivery.md` and the 1-5 hardness anchors
+   in `suno.md` are labelled practice/judgement; no controlled render test
+   shows that a cue, pocket map or contraction changes a take. Judge them on
+   listener evidence, not on the checker (which cannot hear pocket, breath or
+   emotion).
 
 ## Next moves
 

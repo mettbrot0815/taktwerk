@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-22: Refreshed `HANDOVER.md` through PR #169 (Git state, mailbox
+  recheck, delivery reference and checker warnings, 2026-12-22 verification
+  run, editorial-anchor open question). Docs-only; no skill content change, no
+  renders or credits.
 - 2026-12-22: Reworked the two colliding 1–5 scales. Wizard Q3's "Mood
   meter" in `references/suno.md` is now the **hardness meter** (track sound
   weight, 1 leise to 5 volle Härte, with a plain-language anchor per level; the
