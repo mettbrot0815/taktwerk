@@ -383,10 +383,13 @@ mid-run. Each script's
   ahead, 1 update available, 2 could not check.
 - `scripts/check_song.py song.txt` (also `--lyrics-only`, `--verse-only`,
   `--rap`, `--facts source.txt song.txt`, `--json`, `--self-test`) - limits,
-  structure, chorus consistency, filler/slop, text after `[End]`, German
-  heuristics (transliterated umlauts, English-leaning lines, missing
-  `German vocals`, `du`/`Sie` mixing, calques, digit years). Duplicate or
-  misplaced TITLE/STYLE/EXCLUDE lines are errors. It does not analyse rhyme.
+  structure, chorus consistency, filler/slop, text after `[End]`, suspected
+  style tags (bracket directions in lyrics or STYLE, unknown tags), v6.1
+  clean-lead risk words in STYLE, German heuristics (transliterated umlauts,
+  English-leaning lines, missing `German vocals`, `du`/`Sie` mixing, calques,
+  digit years). Surface suspected-tag and risk-word warnings to the user.
+  Duplicate or misplaced TITLE/STYLE/EXCLUDE lines are errors. It does not
+  analyse rhyme.
   Files are UTF-8 (Windows-1252 fallback with a warning; UTF-16 rejected;
   over 5 MiB rejected). Exit 1 = error; warnings are judgement calls.
 - `scripts/rhyme_lab.py` - candidate rhyme groups by vowel, quantity and
