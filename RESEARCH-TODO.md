@@ -496,6 +496,8 @@ what the tool reports, and it says so.
       three independent reviewers per item not reached: the other seven items
       need two more, `Kaliber` needs three independent non-owner reviewers;
       recruiting three independent native speakers covers all eight.
+      Progress 2026-12-21: Friend-OC/Vacci (native German speaker) was asked
+      as independent reviewer R2 in issue #161 (Schritt 2b); 0/8 returned.
 - [ ] **B2 Fixture repairs after B1.** `.github/eval/fixtures/rap-fixture-audit.md` lists
       `Kaliber`'s `trotzdem` hook, the `kein Wort in seinem Leben` filler, the
       unrhymed sister-call stretch, and `Laufzettel`'s missing end rhyme. Each
