@@ -80,8 +80,9 @@ spending, recheck it on your own account.
   checks limits, structure, chorus consistency and text heuristics; it does
   not analyse rhyme. Syllable counts are spelling heuristics. Warnings are
   judgement calls, not rules; only hard limits and missing required sections
-  are errors. Suspected-style-tag and risk-word warnings are string
-  heuristics, not a model test. A clean run certifies neither naturalness nor
+  are errors. Suspected-style-tag, risk-word, bare-header and breath-tag
+  warnings are string heuristics, not a model test; they do not hear pocket,
+  emotion or delivery. A clean run certifies neither naturalness nor
   flow.
 - **`--facts` is token presence only (fact).** It checks whether detected
   number tokens occur in a supplied source file; it does not link a token to
@@ -116,9 +117,9 @@ spending, recheck it on your own account.
   stdlib-only and tested on Windows; Linux and macOS are unsupported. Optional
   G2P and audio tools install into `tools/.venv` and may download packages or
   models; the core's only network call is the opt-in read-only update check.
-- **`SKILL.md` size warning (fact about this repo, 2026-12-19).** The body is
-  ~6,200 tokens estimated (chars/4), under the project cap (~8,000 est.) and
-  500 lines; the Agent Skills recommendation is under ~5,000, so
+- **`SKILL.md` size warning (fact about this repo, 2026-12-21).** The body is
+  ~6,600 tokens estimated (chars/4), 454 lines, under the project cap (~8,000
+  est.) and 500 lines; the Agent Skills recommendation is under ~5,000, so
   `validate_skill.py` warns by design. Hosts that truncate or re-attach only
   the first 5,000 tokens may drop later sections; always-needed rules stay
   early and detail lives in `references/`.

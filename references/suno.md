@@ -135,7 +135,10 @@ confirm.
    `[Bridge: solo male lead, dry close-mic]`,
    `[Final Chorus: solo male lead, dry close-mic, key change]`. No parentheses
    in the lyric, no `[Ad-lib]`, and never `[Choir]`, `[Backing Vocals]`,
-   `[Harmony]`, `[Call and Response]` unless the wall is intended.
+   `[Harmony]`, `[Call and Response]` unless the wall is intended. Delivery
+   contrast still applies here (`delivery.md`): make the pocket/energy change
+   with concrete arrangement words (`sparse`, `drums drop out`, `full band`,
+   `half spoken`, `vocal pushes forward`), not with room/stack risk words.
 4. **Exclude:** exclude only the drifts the take actually shows (§8), plus
    `sung chorus` if the hook is rapped. A long stacked-vocal exclusion list was
    a test setting in the 2026-12-18 controlled run, not a default: it did not
@@ -364,6 +367,14 @@ Rules that keep cues working:
   land; one is a suggestion. Never repeat a multiplicity/reverb cue unless that
   stacked sound is intended.
 - **Plan the arc before the headers**, so the quietest and loudest sections exist.
+- **Let delivery change on purpose.** Give each section its pocket/energy in
+  the delivery map (`delivery.md`), cue only the sections where the sound or
+  voice actually changes (verse/hook contrast, pushed pre-chorus, half-spoken
+  bridge, forward final hook), keep repeated sections on the same cue, and
+  never put two contradictory directions in one header. Style carries the
+  overall vocal character (`laid-back verses, spoken hook`), not per-section
+  directions. A whole song on one cue and one pocket risks a uniform render
+  even when each line scans.
 
 ### Mood meter (wizard Q3): translating the number
 
@@ -424,7 +435,15 @@ Community-reported behaviour:
   direction. Put it in the section header.
 - **Formatting as delivery:** CAPS reads as louder/more intense (use once or
   twice); `...` reads as a pause or a trailing note; `—` as a break; line breaks
-  as breath points; stretched vowels nudge a held note (`looove`).
+  as breath points; stretched vowels nudge a held note (`looove`). Use CAPS
+  for the peak (one or two moments), not as a wall.
+- **Natural speech spelling:** standard spelling first; write the spoken
+  contraction the voice actually uses (`geh'n`, `hab'`, `auf'm`) consistently
+  across repeats, and keep a clean reader copy. Elision is a performance
+  choice and a request, not a guaranteed pronunciation switch (`delivery.md` §5).
+- **No breath tags:** `[breath]`, `[Pause]`, `[Inhale]` are not established Suno
+  tags; as lone headers they are unknown tags and inline they may be sung or
+  ignored. Write the breath as a line break, `...` or a syntactic rest instead.
 
 ## 8. Exclude
 
@@ -461,6 +480,9 @@ Community-reported behaviour:
 - **Lyrics:** hook line identifiable, two concrete details per verse, no stat
   recital, chorus identical on repeat.
 - **Tags:** every section headed, cues direct a change, `[End]` present.
+  Each section carries the delivery/arrangement change from `delivery.md`; a
+  full song with only bare headers gets a checker warning (fix it or state the
+  deliberate uniform choice).
 - **Exclude:** two to four elements, no essays; exclude only the drifts the
   song actually shows (§8).
 - **Length:** 1,200–2,500 characters of lyrics.

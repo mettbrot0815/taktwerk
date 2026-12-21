@@ -89,10 +89,11 @@ hook or ad-lib choice is settled silently just because the user had no idea. Do
 not use the moves to avoid the wizard when the user wants to define the song.
 
 **Rap.** A Deutschrap, boom-bap or trap request has one required first step:
-read `references/rap.md` before drafting. It is not optional background. If the
-host cannot read files, say so and follow the rap minimum below — do not imply
-the reference was consulted. One bar often maps to one written line, but
-pickups, enjambment, subdivisions and multi-bar phrases are normal. Build the
+read `references/rap.md` and `references/delivery.md` before drafting. They are
+not optional background. If the host cannot read files, say so and follow the
+rap minimum below — do not imply the references were consulted. One bar often
+maps to one written line, but pickups, enjambment, subdivisions and multi-bar
+phrases are normal. Build the
 rhyme from sound, not spelling. Draft eight bars first when the user has not
 specified a length. In battle mode, payoffs often land at block endings;
 storytelling may delay them. Establish the speaker's objective and scene
@@ -139,6 +140,11 @@ are craft rules (practice), not measurements.
   (`argumentieren / dokumentieren`) sounds like a rhyme, but the morphology is
   doing the work, not the line. Label it a stem echo or a `Suffixreim`, and do
   not count it as the required multi.
+- **Delivery is part of the verse.** Give each section a pocket and energy,
+  vary at least one of pocket, density, emphasis or space across the verse or
+  song, mark where the voice breathes, and use natural speech contractions
+  (`geh'n`, `hab'`, `auf'm`) where the character would. Detail:
+  `references/delivery.md`.
 - **Label the type or drop the claim.** `Endreim`, `Binnenreim`, `Assonanz`,
   `Suffixreim`, `kein Reim`, or say "stem echo" in plain words. An unlabelled
   "rhyme" is a promise the line may not keep.
@@ -163,7 +169,10 @@ are craft rules (practice), not measurements.
 3. **Draft the complete requested text.** Do not stop at an outline or an
    eight-bar sample when the user asked for sixteen.
 4. **One focused self-check.** Read once for natural German, clear meaning,
-   forced rhyme/filler and obvious breath or syntax problems. Fix only material
+   forced rhyme/filler, obvious breath or syntax problems, and the delivery
+   pass (`references/delivery.md`): varied pocket/energy or one planned
+   contrast, clear emphasis/emotion, a breath point, natural contractions
+   (`geh'n`, `hab'`, `auf'm`) where the voice takes them. Fix only material
    defects in this pass; preserve strong lines.
 5. **Deliver.** Give the lyric directly. Add at most a brief note if an
    assumption or unresolved limitation matters.
@@ -235,8 +244,14 @@ explicit go for that render; a request to write is not a request to render.
   final chorus pays. Delete lines that explain, repeat the hook or exist only
   for a rhyme; do not cut deliberate repetition just because it repeats.
 - **Edit levels** — decide L0–L3 before changing someone's existing text.
+- **Delivery pass** — every song, verse and render package gets the pass in
+  `references/delivery.md`: per-section pocket, energy, emotion/focus, breath
+  and contractions, with at least one deliberate contrast, reflected in the
+  section headers/formatting and STYLE. Never hand over a package or render
+  without it; a deliberate uniform delivery is stated as such.
 - **Package** — only prepare `jobs.json` and a runbook when someone else
-  renders the song; validate that package once with
+  renders the song; apply the delivery pass first (headers carry the section
+  cues, STYLE names the vocal delivery) and validate that package once with
   `python scripts/check_jobs.py --strict jobs.json`.
 
 ## What you hand back
@@ -256,12 +271,14 @@ For a song being prepared for Suno:
   lines, ~2,800 characters` (vocal lines incl. `[End]` × 55, +150 for tags;
   mark as estimate when no checker ran; never invent a count).
 - DEEP evidence — always, one line each; `skipped: <reason>` is an acceptable
-  line, silence is not: references actually read (`rap.md` for rap, or "not
-  readable here"), checker run and result (errors fixed; each accepted
-  warning with its reason) or skipped because …, second-reader verdict and
-  what you rejected or `second reader skipped: <reason>`; a pending reader is
-  not a delivery. A DEEP delivery without these lines is incomplete — finish
-  the steps, or write the skip reasons, before sending.
+  line, silence is not: references actually read (`rap.md` for rap,
+  `delivery.md`, or "not readable here"), delivery map (section pocket/energy/
+  emotion and contractions, or the deliberate uniform choice), checker run and
+  result (errors fixed; each accepted warning with its reason) or skipped
+  because …, second-reader verdict and what you rejected or `second reader
+  skipped: <reason>`; a pending reader is not a delivery. A DEEP delivery
+  without these lines is incomplete — finish the steps, or write the skip
+  reasons, before sending.
   (QUICK deliveries skip this by design: the user chose speed.)
 - `jobs.json` only if someone else renders it.
 
@@ -348,6 +365,8 @@ it natively at L1/L2 — do not translate it again.
 - `references/craft.md` — voice, gates, structure, rhyme, prosody, German stress.
 - `references/anti-slop.md` — six tests, AI-sounding German mechanisms, repairs.
 - `references/rap.md` — bar, rhyme ladder, phonetics, flow, verse QA, modes.
+- `references/delivery.md` — delivery pass: section pocket/energy map, emotion
+  and emphasis, breath, natural speech contractions, Suno cues and limits.
 - `references/german-rap-quality.md` — mouth test, review order, rhyme/flow diagnostics.
 - Historical audits and positive passages: `.github/eval/fixtures/` (not shipped, not teaching models).
 - `references/audit-checklist.md` — ~100 DEEP-audit checks; findings, no score.
@@ -384,10 +403,12 @@ mid-run. Each script's
 - `scripts/check_song.py song.txt` (also `--lyrics-only`, `--verse-only`,
   `--rap`, `--facts source.txt song.txt`, `--json`, `--self-test`) - limits,
   structure, chorus consistency, filler/slop, text after `[End]`, suspected
-  style tags (bracket directions in lyrics or STYLE, unknown tags), v6.1
-  clean-lead risk words in STYLE, German heuristics (transliterated umlauts,
+  style tags (bracket directions in lyrics or STYLE, unknown tags), missing
+  delivery cues in a full song, breath-like unknown tags, v6.1 clean-lead
+  risk words in STYLE, German heuristics (transliterated umlauts,
   English-leaning lines, missing `German vocals`, `du`/`Sie` mixing, calques,
-  digit years). Surface suspected-tag and risk-word warnings to the user.
+  digit years). Surface suspected-tag, risk-word, bare-header and breath-tag
+  warnings to the user.
   Duplicate or misplaced TITLE/STYLE/EXCLUDE lines are errors. It does not
   analyse rhyme.
   Files are UTF-8 (Windows-1252 fallback with a warning; UTF-16 rejected;
