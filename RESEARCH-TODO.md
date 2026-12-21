@@ -579,8 +579,6 @@ what the tool reports, and it says so.
 
 ## Track C - Commercial
 
-- [ ] Agensi: five packaging questions sent 2026-12-13, no reply. Set a
-      follow-up date, then decide list / no list.
 - [~] DPMA and EUIPO search for `taktwerk` in classes 9, 16, 41, 42, plus the
       matching domain check. Blocks domain and brand spend.
       Research recorded 2026-12-18, no spend and no legal conclusion. Facts
@@ -614,8 +612,6 @@ what the tool reports, and it says so.
       name/domain/brand direction; no registration or spend made.
 - [ ] KYC and USt-IdNr.: deliberately unsent. Decide only when a paid listing is
       real.
-- [ ] Gmail read-only tool is built and self-tested but idle: needs the app
-      password to read the Agensi thread without copy-paste.
 
 ## Track D - Release and docs debt
 
@@ -659,8 +655,7 @@ what the tool reports, and it says so.
       findings. Without them B1 stays open.
 - [ ] B6 testers: recruit ranking (4-6), rhyme labellers (2 + adjudicator)
       and blind A/B (3); agree consent/payment before sessions run.
-- [ ] Gmail app password for the read-only tool.
-- [ ] Agensi reply (waiting on them), and the go/no-go on commercial spend.
+- [ ] Go/no-go on commercial spend.
 - [ ] Confirm the recorded `taktwerk` trademark/domain findings on DPMA/EUIPO
       and decide name/domain/brand direction before any spend.
 - [ ] Release: `v5.23.2` tagged/published 2026-12-15, but the owner
