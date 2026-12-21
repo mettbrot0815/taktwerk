@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- 2026-12-21: Removed the test-only hard Exclude lists (owner decision
+  2026-12-21). `references/suno.md` no longer prescribes a 178-char or core
+  stacked-vocal Exclude list in the clean-lead protocol, §4, §7–§9; the genre
+  cards drop their fixed `choir, crowd, …` Exclude defaults (opt-in stack
+  notes stay); `check_song.py` stacking warnings no longer tell users to add
+  that list. The 2026-12-18 controlled test still gave 0/6 clean with the
+  expanded list, so it is recorded as a test setting, not a default;
+  `references/known-issues.md`, `docs/v6-1-chorus-stacking.md`, `sources.md`
+  and `HANDOVER.md` are updated to match. No renders or credits.
 - 2026-12-21: Deferred the commercial track (Track C) until the owner brings
   the business topic up again: `RESEARCH-TODO.md` marks Track C deferred and
   moves the commercial items to "Parked, not queued", and `HANDOVER.md` records

@@ -200,7 +200,6 @@ STACK_RE = re.compile(
 HALL_RE = re.compile(r"\b(?:reverb|hall|cathedral|cavernous)\b", re.I)
 AD_LIB_RE = re.compile(r"\b(?:ad[- ]?libs?|adlibs?)\b", re.I)
 HOOK_KINDS = ("chorus", "final chorus", "hook")
-STACK_EXCLUDE_HINT = "choir, crowd, gang vocals, stacked harmonies, backing vocals"
 TRANSLIT = (
     "schoen",
     "koennen",
@@ -657,8 +656,7 @@ def stacking_warnings(style: str, secs: list[tuple[str, list[str]]]) -> list[str
     if adlibs:
         warnings.append(
             f"ad-libs in STYLE ({adlibs[0]!r}); v6.1 can read that as sung echoes. "
-            "Opt in with [Ad-lib] or sparse parentheses, or put "
-            f"{STACK_EXCLUDE_HINT} in EXCLUDE"
+            "Opt in with [Ad-lib] or sparse parentheses, or leave the track dry"
         )
     stacks = sorted({m.group(0).lower() for m in STACK_RE.finditer(style)})
     halls = sorted({m.group(0).lower() for m in HALL_RE.finditer(style)})
@@ -666,8 +664,7 @@ def stacking_warnings(style: str, secs: list[tuple[str, list[str]]]) -> list[str
         warnings.append(
             f"stacked-vocal cue ({', '.join(stacks)}) with reverb/space "
             f"({', '.join(halls)}) in STYLE; v6.1 can turn the hook into a "
-            "choir/hall stack. Keep one dry lead, or make the stack deliberate "
-            f"and add {STACK_EXCLUDE_HINT} to EXCLUDE"
+            "choir/hall stack. Keep one dry lead, or make the stack deliberate"
         )
     for name, _ in secs:
         if section_kind(name) not in HOOK_KINDS:
