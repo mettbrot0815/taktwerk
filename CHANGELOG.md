@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-21: Added the B1 native-review ask to the Friend-OC / Vacci handoff
+  (issue #161, Schritt 2b): Vacci (native German speaker) was asked to review
+  the eight German rap texts as independent reviewer R2 (0/8 returned).
+  `HANDOVER.md` and `RESEARCH-TODO.md` record the ask. Docs-only; no skill
+  content change, no renders or credits.
 - 2026-12-21: Removed the test-only hard Exclude lists (owner decision
   2026-12-21). `references/suno.md` no longer prescribes a 178-char or core
   stacked-vocal Exclude list in the clean-lead protocol, §4, §7–§9; the genre
