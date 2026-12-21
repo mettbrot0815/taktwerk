@@ -331,8 +331,8 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   Schule and Mittelalter-Rock) as dry-first cards with deliberate stacks as
   opt-in bullets, BPM map, exclude strategy, adaptation procedure.
 - `references/suno.md`: v6.1-only picker reality, v6.1 clean-lead protocol
-  (positive solo dry target, chorus lift, 178-char Exclude list, 2-4-batch
-  stop rule, repair paths, slider starting points with non-Variety ranges
+  (positive solo dry target, chorus lift, 2-4-batch stop rule, repair paths;
+  no default Exclude list, slider starting points with non-Variety ranges
   labelled unvalidated), Simple vs Custom, field limits, directed section
   headers, bracket/parenthesis rules, Exclude.
 - `references/suno-workflows.md`: generate/judge loop, listening order, A/B
