@@ -370,7 +370,7 @@ def report_file(path: Path) -> tuple[int, int]:
 def self_test() -> int:
     style = (
         "English vocals, indie folk at 96 BPM, acoustic guitar, upright bass, "
-        "brushed drums, close male vocal, warm room, live band, intimate mix, "
+        "brushed drums, close male vocal, dry close-mic, warm bass, intimate mix, "
         "1970s folk rock"
     )
     lyrics = (
@@ -466,6 +466,10 @@ def self_test() -> int:
         )
         _, _, reports = validate_jobs([dict(good, style=risky_style)], root)
         assert any("stacked-vocal cue" in w for w in reports[0][2]), reports[0][2]
+
+        tagged_lyrics = lyrics.replace("[End]", "[Style: dark pop, 120 BPM]\n\n[End]")
+        _, _, reports = validate_jobs([dict(good, lyrics=tagged_lyrics)], root)
+        assert any("suspected style tag" in w for w in reports[0][2]), reports[0][2]
 
         _, _, reports = validate_jobs([dict(good, style=style + ", ad-libs")], root)
         assert any("ad-libs in STYLE" in w for w in reports[0][2]), reports[0][2]
