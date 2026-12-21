@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- 2026-12-22: Labeled the delivery-pass thresholds and hardness-meter anchors
+  as editorial starting points, and reconciled the cue-free case with the
+  checker: `delivery.md` §6/§7 now say explicitly that `check_song.py` warns on
+  any full song with bare headers and that a deliberately uniform song states
+  its one-line reason (D17) instead of adding a tag to silence the warning.
+  `suno.md` hardness anchors labelled practice/judgement. `metadata.version`
+  stays `5.23.2` (post-tag rule). No renders or credits.
 - 2026-12-22: Refreshed `HANDOVER.md` through PR #169 (Git state, mailbox
   recheck, delivery reference and checker warnings, 2026-12-22 verification
   run, editorial-anchor open question). Docs-only; no skill content change, no
