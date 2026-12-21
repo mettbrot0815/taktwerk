@@ -65,7 +65,7 @@ most four content questions — only unanswered ones, **one per message, waiting
 for each answer**, never Q2–Q5 listed together:
 
 2. **Thema + Wer singt zu wem?** No idea? `craft.md` §1 move.
-3. **Wie hart trifft's? + Subgenre?** Meter 1 leise · 2 ruhig · 3 mittel ·
+3. **Wie hart trifft's? + Subgenre?** Härte 1 leise · 2 ruhig · 3 mittel ·
    4 hart · 5 volle Härte, plus ein Gefühlswort (düster/traurig/wütend/
    entspannt/euphorisch/egal) und Subgenre (Boom-Bap, Trap, Storytelling,
    Battle, G-Funk, Horrorcore, Melodic Rap) — nie Pop, außer der User will
@@ -140,11 +140,11 @@ are craft rules (practice), not measurements.
   (`argumentieren / dokumentieren`) sounds like a rhyme, but the morphology is
   doing the work, not the line. Label it a stem echo or a `Suffixreim`, and do
   not count it as the required multi.
-- **Delivery is part of the verse.** Give each section a pocket and energy,
-  vary at least one of pocket, density, emphasis or space across the verse or
-  song, mark where the voice breathes, and use natural speech contractions
-  (`geh'n`, `hab'`, `auf'm`) where the character would. Detail:
-  `references/delivery.md`.
+- **Delivery is part of the verse.** Give each section a pocket and an energy
+  level (`low` / `medium` / `high`), vary at least one of pocket, density,
+  emphasis or space across the verse or song, mark where the voice breathes,
+  and use natural speech contractions (`geh'n`, `hab'`, `auf'm`) where the
+  character would. Detail: `references/delivery.md`.
 - **Label the type or drop the claim.** `Endreim`, `Binnenreim`, `Assonanz`,
   `Suffixreim`, `kein Reim`, or say "stem echo" in plain words. An unlabelled
   "rhyme" is a promise the line may not keep.

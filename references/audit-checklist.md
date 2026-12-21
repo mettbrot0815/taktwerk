@@ -136,7 +136,7 @@ defaults; the brief is the spec.
 | D14 | M | Line ends land on the beat | Mark the final stress; it should sit on or near the beat. |
 | D15 | M | Enjambment does not break meaning | Read across the line break; if the sense stalls, FAIL. |
 | D16 | E | Does it sit on the beat? | Ask; only a recorded take answers. |
-| D17 | M | Delivery varies with the section's job | Mark pocket and energy (1–5) per section. Whole song at one pocket/energy with no deliberate contrast or development is a FAIL unless the brief asks for it. |
+| D17 | M | Delivery varies with the section's job | Mark pocket and energy (low / medium / high) per section. Whole song at one pocket/energy with no deliberate contrast or development is a FAIL unless the brief asks for it. |
 | D18 | M | The delivery map is realized, not just labelled | Compare each section's pocket/energy with its header cue, STYLE and written rhythm (line length, rests, stress). Contradictory cues, bare headers across a changing song, or a label with no textual support is a FAIL. |
 | D19 | M | Emphasis marks the meaning, not a wall | Find the main stressed word per line/bar. CAPS is used at a peak (once or twice), not throughout; a rest, short line or changed final line does the emphasis where CAPS would be shouting. Confused focus or constant shouting is a FAIL. |
 | D20 | E | Does emotion arrive in the voice? | Ask; only a listener can say whether the intended feeling reached a take. |
