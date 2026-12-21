@@ -374,7 +374,7 @@ def self_test() -> int:
         "1970s folk rock"
     )
     lyrics = (
-        "[Verse 1]\n"
+        "[Verse 1: close male vocal, sparse guitar]\n"
         "The door is open and the room is cold\n"
         "A chair still holds your coat\n"
         "The kettle ticks and the window shakes\n"

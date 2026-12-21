@@ -135,7 +135,10 @@ confirm.
    `[Bridge: solo male lead, dry close-mic]`,
    `[Final Chorus: solo male lead, dry close-mic, key change]`. No parentheses
    in the lyric, no `[Ad-lib]`, and never `[Choir]`, `[Backing Vocals]`,
-   `[Harmony]`, `[Call and Response]` unless the wall is intended.
+   `[Harmony]`, `[Call and Response]` unless the wall is intended. Delivery
+   contrast still applies here (`delivery.md`): make the pocket/energy change
+   with concrete arrangement words (`sparse`, `drums drop out`, `full band`,
+   `half spoken`, `vocal pushes forward`), not with room/stack risk words.
 4. **Exclude:** exclude only the drifts the take actually shows (§8), plus
    `sung chorus` if the hook is rapped. A long stacked-vocal exclusion list was
    a test setting in the 2026-12-18 controlled run, not a default: it did not
@@ -364,36 +367,54 @@ Rules that keep cues working:
   land; one is a suggestion. Never repeat a multiplicity/reverb cue unless that
   stacked sound is intended.
 - **Plan the arc before the headers**, so the quietest and loudest sections exist.
+- **Let delivery change on purpose.** Give each section its pocket/energy in
+  the delivery map (`delivery.md`), cue only the sections where the sound or
+  voice actually changes (verse/hook contrast, pushed pre-chorus, half-spoken
+  bridge, forward final hook), keep repeated sections on the same cue, and
+  never put two contradictory directions in one header. Style carries the
+  overall vocal character (`laid-back verses, spoken hook`), not per-section
+  directions. A whole song on one cue and one pocket risks a uniform render
+  even when each line scans.
 
-### Mood meter (wizard Q3): translating the number
+### Hardness meter (wizard Q3): translating the number
 
-The wizard collects a 1–5 intensity number plus an optional feeling word.
-**The number never enters the Style prompt** — models respond to concrete
-production directions, not scale numbers **(practice)**. Translate it with
-this table instead. The meter swaps only the Vocal/Drums/Bass intensity
-adjectives of the chosen genre card (`genres.md` §1); the card's instruments
-and BPM stay. A user-named BPM or tempo word overrides the translation, and
-the hook's sung-vs-rapped choice overrides the Vocal row for the hook only.
-Cue count stays 2–4 (§6 above); ad-libs follow the track's own ad-lib choice,
-never the meter alone.
+Wizard Q3 has two separate inputs: a 1–5 **hardness** number ("Wie hart
+trifft's?") and an optional **feeling word**. Hardness is the track's sound
+weight — vocal character and drum/bass weight; the feeling word is its mood
+colour. Neither the number nor the German feeling word enters the Style prompt:
+models respond to concrete production directions, not scale numbers
+**(practice)**. Translate both with the tables below.
 
-| Meter | Vocal (Style) | Drums / Bass (Style) | Bracket cues |
-|---|---|---|---|
-| 1 leise | intimate close-mic, half-spoken, restrained, dry | sparse drums, soft kick, muted bass, lots of space | 1–2 contrast cues: `[Verse: close-mic, sparse, no drums]` |
-| 2 ruhig | relaxed conversational rap, behind the beat | laid-back groove, soft hats, round bass | 2: `[Verse: laid-back, sparse hats]` `[Hook: direct, forward]` |
-| 3 mittel (default) | confident clear rap vocal, forward in mix | genre card as written | 2–3 section-change cues |
-| 4 hart | harder-edged, clipped consonants, projected hook | hard/clipped snare, saturated 808, driving bass | 3–4 hard cues, key cue repeated in Style: `[Hook: drums in, distorted 808, shouted rap hook]` |
-| 5 volle Härte | shouted/barked lead, gang shouts on hook | relentless distorted 808s, dense hats, hard compressed kick/snare | 3–4 cues naming the swap: `[Hook: full drums, distorted 808, gang shouts]` |
+Hardness swaps only the Vocal/Drums/Bass intensity adjectives of the chosen
+genre card (`genres.md` §1); the card's instruments and BPM stay. A user-named
+BPM or tempo word overrides the translation, and the hook's sung-vs-rapped
+choice overrides the Vocal row for the hook only. Cue count stays 2–4 (§6
+above); ad-libs follow the track's own ad-lib choice, never the hardness alone.
+The per-section energy curve in `delivery.md` §1 is a separate low/medium/high
+layer that moves sections around this track baseline — it is not a second
+hardness number.
 
-`gang shouts` in meter 5 asks for stacked group backing: use it only when the
-user wants a crowd hook, otherwise keep the shouted/barked lead alone.
-Hardness comes from drum/bass character and delivery, not from raising BPM
-or syllable density (density + shouting garbles German diction). Feeling
-word mapping: `düster` → dark, minor-key, Exclude `cheerful, pop`;
-`traurig` → melancholic, sparse, held notes; `wütend` → aggressive,
-snarling delivery; `entspannt` → laid-back, warm; `euphorisch` → bright,
-powerful instrumental chorus. Silence at Q3 means meter 3 plus a feeling word derived from
-theme/subgenre — never default to "neutral" **(practice)**.
+| Hardness | Plain anchor | Vocal (Style) | Drums / Bass (Style) | Bracket cues |
+|---|---|---|---|---|
+| 1 leise | quiet, close, almost spoken; few instruments | intimate close-mic, half-spoken, restrained, dry | sparse drums, soft kick, muted bass, lots of space | 1–2 contrast cues: `[Verse: close-mic, sparse, no drums]` |
+| 2 ruhig | relaxed, behind the beat, groove first | relaxed conversational rap, behind the beat | laid-back groove, soft hats, round bass | 2: `[Verse: laid-back, sparse hats]` `[Hook: direct, forward]` |
+| 3 mittel (default) | clear genre-standard rap | confident clear rap vocal, forward in mix | genre card as written | 2–3 section-change cues |
+| 4 hart | hard, clipped, driving; the hook projects | harder-edged, clipped consonants, projected hook | hard/clipped snare, saturated 808, driving bass | 3–4 hard cues, key cue repeated in Style: `[Hook: drums in, distorted 808, shouted rap hook]` |
+| 5 volle Härte | maximum weight; shouted lead, heavy drums | shouted/barked lead | relentless distorted 808s, dense hats, hard compressed kick/snare | 3–4 cues naming the swap: `[Hook: full drums, distorted 808, gang shouts]` |
+
+`gang shouts` in the hardness 5 cue example asks for stacked group backing: use
+it only when the user wants a crowd hook, otherwise keep the shouted/barked lead
+alone. Hardness comes from drum/bass character and delivery, not from raising
+BPM or syllable density (density + shouting garbles German diction). On a
+non-trap genre card, read `hard/clipped snare` and `distorted 808` as that
+card's own drums and bass pushed harder, not as a genre swap.
+
+**Feeling word** (mood colour, separate from hardness): `düster` → dark,
+minor-key, Exclude `cheerful, pop`; `traurig` → melancholic, sparse, held
+notes; `wütend` → aggressive, snarling delivery; `entspannt` → laid-back, warm;
+`euphorisch` → bright, powerful instrumental chorus. Silence at Q3 means
+hardness 3 plus a feeling word derived from theme/subgenre — never default to
+"neutral" **(practice)**.
 
 ### Repeat shorthand does not work
 
@@ -424,7 +445,15 @@ Community-reported behaviour:
   direction. Put it in the section header.
 - **Formatting as delivery:** CAPS reads as louder/more intense (use once or
   twice); `...` reads as a pause or a trailing note; `—` as a break; line breaks
-  as breath points; stretched vowels nudge a held note (`looove`).
+  as breath points; stretched vowels nudge a held note (`looove`). Use CAPS
+  for the peak (one or two moments), not as a wall.
+- **Natural speech spelling:** standard spelling first; write the spoken
+  contraction the voice actually uses (`geh'n`, `hab'`, `auf'm`) consistently
+  across repeats, and keep a clean reader copy. Elision is a performance
+  choice and a request, not a guaranteed pronunciation switch (`delivery.md` §5).
+- **No breath tags:** `[breath]`, `[Pause]`, `[Inhale]` are not established Suno
+  tags; as lone headers they are unknown tags and inline they may be sung or
+  ignored. Write the breath as a line break, `...` or a syntactic rest instead.
 
 ## 8. Exclude
 
@@ -461,6 +490,9 @@ Community-reported behaviour:
 - **Lyrics:** hook line identifiable, two concrete details per verse, no stat
   recital, chorus identical on repeat.
 - **Tags:** every section headed, cues direct a change, `[End]` present.
+  Each section carries the delivery/arrangement change from `delivery.md`; a
+  full song with only bare headers gets a checker warning (fix it or state the
+  deliberate uniform choice).
 - **Exclude:** two to four elements, no essays; exclude only the drifts the
   song actually shows (§8).
 - **Length:** 1,200–2,500 characters of lyrics.

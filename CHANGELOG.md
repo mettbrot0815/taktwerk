@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+- 2026-12-22: Reworked the two colliding 1–5 scales. Wizard Q3's "Mood
+  meter" in `references/suno.md` is now the **hardness meter** (track sound
+  weight, 1 leise to 5 volle Härte, with a plain-language anchor per level; the
+  feeling word stays the separate mood axis). The per-section delivery map in
+  `references/delivery.md` replaces the undefined 1–5 energy numbers with
+  anchored `low` / `medium` / `high` levels, relative to the track's hardness;
+  `SKILL.md` (Q3, rap minimum), `references/audit-checklist.md` D17 and
+  `references/sources.md` aligned. `metadata.version` stays `5.23.2` (post-tag
+  rule). No renders or credits.
+- 2026-12-21: Added the binding delivery/flow pass: new
+  `references/delivery.md` (per-section pocket/energy/emotion map, pocket
+  vocabulary, emphasis, breath, natural German speech contractions, Suno
+  cue/formatting rules and limits), required in `SKILL.md` QUICK self-check,
+  DEEP evidence, rap minimum and render packages; cross-linked in `rap.md`,
+  `german-rap-quality.md`, `review.md`, `suno.md`, `suno-workflows.md`,
+  `subagent-review.md`, `audit-checklist.md` (C21, D17–D20) and
+  `known-issues.md`. `check_song.py` now warns on full songs whose section
+  headers carry no delivery/arrangement cue and on breath-like unknown tags
+  (`[breath]`, `[Pause]`) in headers or lyric lines, with self-tests.
+  `metadata.version` stays `5.23.2` (post-tag rule). No renders or credits.
 - 2026-12-21: Refreshed `HANDOVER.md` through PR #167: merged PR list, checker
   description for suspected style-tag/risk-word warnings, and the 2026-12-21
   verification plus temp package clean-install check. Docs-only; no renders or

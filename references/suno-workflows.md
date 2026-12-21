@@ -26,7 +26,10 @@ packages for someone else's account · Plans, downloads, rights · Free-plan rea
 ## 2. Generate and judge
 
 1. **Write both fields, validate the lyric, then generate.** Do not use
-   generations to discover what a checklist can catch.
+   generations to discover what a checklist can catch. Finish the delivery
+   pass first (`delivery.md`): the section map, cues and STYLE should already
+   carry the pocket, energy and emotional changes, or the take risks sounding
+   uniform.
 2. **Judge across at least two generations (four takes).** Two takes from one
    generation can differ more than a deliberate prompt change does; one lucky
    take proves nothing.
@@ -44,7 +47,9 @@ One pass per take, same order every time:
    mix will not save it.
 2. **Vocal.** Does the lead sound like a person, and is the accent right?
 3. **Pronunciation.** Names, numbers, umlauts, English words inside German.
-4. **Arrangement.** Does the section arc match the headers you wrote?
+4. **Arrangement and delivery.** Does the section arc, energy and vocal
+   delivery match the headers and the delivery map — varied pocket, a breath,
+   a change where it was planned?
 5. **Emotional effect.** Does it land without reading the lyric?
 
 First listen at low volume for the hook; second on headphones for pronunciation
@@ -67,11 +72,11 @@ and mix. That is the order ears actually work in.
 
 Keep it next to the lyric: one row per take, five words per reason.
 
-| Take | Model / mode | One change | Hook | Vocal / accent | Pronunciation | Arrangement | Keep |
+| Take | Model / mode | One change | Hook | Vocal / accent | Pronunciation | Arrangement / delivery | Keep |
 |---|---|---|---|---|---|---|---|
 | A1 | v6, Custom | first pass | sticks | close, German holds | clean | chorus lifts | yes |
 | A2 | v6, Custom | same prompt | weak | thin | clean | chorus flat | no |
-| B1 | v6.1, Custom | dry close-mic lead in chorus | sticks harder | strong | clean | chorus lifts | yes |
+| B1 | v6.1, Custom | dry close-mic lead in chorus | sticks harder | strong | clean | chorus lifts, bridge drops to spoken | yes |
 
 Words, not scores: a word survives the next session, a number invites a
 comparison that was never measured. The column that matters is "one change" —
@@ -170,6 +175,13 @@ text. Write standard spelling first; when a word is consistently wrong:
 
 Numbers sung as words (`twenty-five`, not `25`), spaced acronyms (`F B I`), and
 one-word fixes are covered in `craft.md` §8.
+
+**Natural speech contractions are performance spelling too.** Standard form
+first; if the voice would say `geh'n`, `hab'`, `auf'm`, `'nen`, write it the
+same way in every repeat and keep the clean reader copy beside it. Do not
+spell dialect costume or contract a word just to hit a count. One or two per
+line is usually enough; dense doubletime lines lose consonants first. Rules
+and register notes are in `delivery.md` §5.
 
 **German under Suno** — reported practice, not guarantees:
 
@@ -272,7 +284,13 @@ Validate the package before handing it over:
 python scripts/check_jobs.py jobs.json
 ```
 
-`--strict` makes warnings fail; use it when accepting a handoff. The repository
+`--strict` makes warnings fail; use it when accepting a handoff. Before you
+call the package ready, apply the delivery pass in `delivery.md`: the lyric's
+section headers carry the pocket/energy changes, STYLE names the vocal
+delivery positively, repeated sections keep the same cue, and no stacking or
+room risk words contradict a clean solo lead. A package with only bare headers
+gets a checker warning in a full song; fix it or state why the delivery is
+deliberately uniform. The repository
 carries one worked package at `examples/jobs-example.json`; it is evaluation
 material and not part of the shipped skill.
 
