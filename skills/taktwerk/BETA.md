@@ -217,10 +217,10 @@ are usually better.
 
 The core makes one optional network call: `python scripts/check_update.py`
 performs a single read-only GET to `raw.githubusercontent.com` to compare the
-version and skill text. It sends no local data beyond the request, installs
-nothing and has no telemetry. Every other core script runs offline. The
-optional installer `setup_tools.py` downloads packages only after your
-explicit yes.
+version, skill text and shipped-files manifest. It sends no local data beyond
+the request, installs nothing and has no telemetry. Every other core script
+runs offline. The optional installer `setup_tools.py` downloads packages only
+after your explicit yes.
 
 ## Share
 

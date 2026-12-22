@@ -147,27 +147,32 @@ is issue-only: never push work to its `main`.
    changelog-only edit does not need a release; if it matters later, add a line
    under `Unreleased` at the top of `CHANGELOG.md`.
    Do not hold an old `metadata.version` over a skill-content change on `main`:
-   `check_update.py` compares versions (and SKILL.md content at equal
-   versions), so a stale version would hide fixes from installed copies.
+   `check_update.py` compares versions (and SKILL.md content and
+   `metadata.manifest_sha256` at equal versions), so a stale version would hide
+   fixes from installed copies.
    Doc-only commits after a tag may keep the released version because the
    skill pack is unchanged; the next skill-content change bumps it.
-3. Add a line to `CHANGELOG.md` under the new/current version entry with today's
+3. Refresh `metadata.manifest_sha256` in `SKILL.md` whenever any other shipped
+   file under `skills/taktwerk/` changes: run
+   `python skills/taktwerk/scripts/check_update.py --manifest` and paste the
+   hash; `check_update.py --self-test` fails if it is stale.
+4. Add a line to `CHANGELOG.md` under the new/current version entry with today's
    date.
-4. If a claim changed, update `references/sources.md`.
-5. If the `description` in `SKILL.md` changed, run the trigger cases in
+5. If a claim changed, update `references/sources.md`.
+6. If the `description` in `SKILL.md` changed, run the trigger cases in
    `.github/eval/` before pushing.
-6. Verify with the canonical list in `RELEASE.md` section 3 (Required
+7. Verify with the canonical list in `RELEASE.md` section 3 (Required
    automated checks), starting with `pre-commit run --all-files`. That list
    is the single source; do not copy it into other documents.
 
-7. Stage by path and commit in imperative mood, one concern per commit, e.g.
+8. Stage by path and commit in imperative mood, one concern per commit, e.g.
    `Add ska-punk card and tighten the prosody rules`. Never `git add -A` while
    the tree holds unrelated work.
-8. Push the feature branch and open a pull request. Merge only after CI and
+9. Push the feature branch and open a pull request. Merge only after CI and
    review pass; keep `main` as the tested release line. The repo is public;
    testers install from the link after merge.
-9. If the skill is installed elsewhere as a **copy** (not a junction), refresh
-   that copy. A junction/symlink needs nothing.
+10. If the skill is installed elsewhere as a **copy** (not a junction), refresh
+    that copy. A junction/symlink needs nothing.
 
 ## When adding a genre
 
