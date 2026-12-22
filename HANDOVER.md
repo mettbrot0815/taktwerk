@@ -15,10 +15,13 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.4, on `main` (tag/release pending); update-check manifest hash
-  added in 5.25.3, title-warning wording fix in 5.25.4. Last published tag is
-  `v5.25.2` (`0ad89fe`, pre-release GitHub Release with beta zip 358,739 bytes,
-  SHA-256 `e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`).
+- Version: 5.25.4, released on `main` `1b1ab69` (annotated tag `v5.25.4`,
+  pre-release GitHub Release `Taktwerk 5.25.4 (beta)` with asset
+  `taktwerk-beta-5.25.4.zip`, 361,328 bytes, SHA-256
+  `b33dca434ead0f2a3826c10c3d4f727606668f57c392704d83d5968ab7f9f625`);
+  update-check manifest hash added in 5.25.3, title-warning wording fix in
+  5.25.4. Prior release `v5.25.2` (`0ad89fe`, beta zip 358,739 bytes, SHA-256
+  `e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`).
 - License: text CC BY 4.0, code MIT.
 
 ## Current state (2026-12-22)
@@ -70,9 +73,10 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Open work and owner actions
 
-1. **Release 5.25.4** (owner-approved): after docs/eval housekeeping merges,
-   tag the verified `main` commit, publish pre-release GitHub Release with the
-   beta zip, run the post-publish `npx skills add` check.
+1. **Release 5.25.4 done (2026-12-22):** tag `v5.25.4` on `1b1ab69`,
+   pre-release GitHub Release with beta zip (asset SHA-256 matches), and
+   post-publish `npx skills add` check (1 skill, 42 files, version 5.25.4). The
+   next skill-content change bumps to 5.25.5.
 2. **GitHub Support purge:** owner checks the support portal/email, records
    the ticket number locally (never in this repo), and updates the request
    with the new first-changed commit and PR refs from the second rewrite. The
