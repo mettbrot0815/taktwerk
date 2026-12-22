@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- 2026-12-22: Recorded the 5.24.0 release (PR #176, tag `v5.24.0`, asset
+  SHA-256) in `HANDOVER.md`. Docs-only; no skill content change, no renders or
+  credits.
+
 ## 5.24.0 - 2026-12-22
 
 Verified beta maintenance release over `v5.23.2`, beta label intact. Since
