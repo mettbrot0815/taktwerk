@@ -7,7 +7,7 @@ successful sample was re-run or overwritten.
 
 ## Capture
 
-- Skill: `main` at `ef3ca64` (PR #156 merged), content commit `ca8104f`
+- Skill: `main` at `00bf6e9` (PR #156 merged), content commit `4ff3011`
   (startup-warning register, `doctor.py` line, README/BETA-README notes).
 - Package: `taktwerk-beta.zip`, 370,740 bytes, SHA-256
   `6DCED82AF976738D466952E96CA1FA0CCF2C5357FFD5E6A7F2FEE8A2F7996A63`,

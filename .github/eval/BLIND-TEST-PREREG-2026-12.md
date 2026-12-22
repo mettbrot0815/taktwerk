@@ -224,7 +224,7 @@ extraction ledger and the line-count check are prerequisites for building packs.
 ### 2026-12-14 — W01 reruns
 
 `W01-A1`, `W01-B1`, `W01-B2` and `W01-B3` were re-run after the harness commits so
-all 30 metadata rows carry one skill commit, `e56aee2`. The W01 samples were
+all 30 metadata rows carry one skill commit, `199a3d0`. The W01 samples were
 replaced before any listener saw a pack. No other sample changed.
 
 ### 2026-12-14 — three skill-arm runs without `rap.md`

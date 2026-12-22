@@ -16,7 +16,7 @@ prompts, outputs and metadata are committed here.
 
 ## Capture
 
-- Skill: `main` `ef3ca64` (startup-warning register, content commit `ca8104f`).
+- Skill: `main` `00bf6e9` (startup-warning register, content commit `4ff3011`).
 - Package: `taktwerk-beta.zip`, 370,740 bytes, SHA-256
   `6DCED82AF976738D466952E96CA1FA0CCF2C5357FFD5E6A7F2FEE8A2F7996A63`.
 - Host/model: Windows, `opencode.exe` v2.6.3, default `build` agent,

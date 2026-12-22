@@ -9,7 +9,7 @@ client timeout before any usable sample).
   `W02-B1..B3`), fresh empty temp directory and archived OpenCode session per
   sample.
 - **Model:** `opencode-go/deepseek-v4.1-flash` for both arms.
-- **Skill commit recorded by the runner:** `b1e757843879b098aecc71e7458f9aa6017c0f81`.
+- **Skill commit recorded by the runner:** `826874b8d8a5285af12dbfc75f21c0c3f63508c0`.
 - **Prompt wrappers:** arm A loads `taktwerk` and follows its QUICK route; arm B
   is the neutral rapper baseline. Exact prompts are in `*.prompt.txt`.
 - **Session audit:** all six exported OpenCode sessions matched the saved `.md`

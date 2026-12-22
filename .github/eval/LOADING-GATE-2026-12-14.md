@@ -14,7 +14,7 @@ check at the current `main` on two models. It closes the open item in
 
 | Item | Value |
 |---|---|
-| Skill commit | `2fd5b73f4f12fbb728c30cffa6ff788c67a4e36f` (main after PR #47, skill 5.23.1) |
+| Skill commit | `be6c7d56949de08c12481de087efae6a536ea136` (main after PR #47, skill 5.23.1) |
 | Briefs | the five round-2 briefs B01-B05 in `.github/eval/pilot/r2/briefs.json` (storytelling, technical boom-bap, battle, trap hook, portrait) |
 | Arm | A only (forced skill load + QUICK route, exactly as `run_pilot.py` builds it) |
 | Slots per model | 5 briefs x 2 takes = 10 |
@@ -58,8 +58,8 @@ for a loading claim.
 
 Notes:
 
-- Runs executed at skill commit `63c3ce6` (this branch, on top of main
-  `2fd5b73`). The rap-required wording in `SKILL.md` is unchanged at the
+- Runs executed at skill commit `39a9afb` (this branch, on top of main
+  `be6c7d5`). The rap-required wording in `SKILL.md` is unchanged at the
   current main; later merges changed examples, hooks guidance, and tools,
   not the loading instruction under test.
 - The first DeepSeek batch on the free endpoint produced 1 success before
