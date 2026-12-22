@@ -80,7 +80,7 @@ taktwerk/
 ├── INSTALL.txt
 ├── SKILL.md              # the method, loaded on use
 ├── BETA.md               # first session and report form
-├── references/           # craft, rap, anti-slop, review, second reader, genres, Suno, sources, known issues
+├── references/           # craft, delivery, rap, anti-slop, review, second reader, genres, Suno, sources, known issues
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
 │                         # setup_tools, doctor, check_update, validate_skill
 ├── tools/                # optional G2P and audio; install into tools/.venv
@@ -94,6 +94,9 @@ taktwerk/
 - No Suno API calls. It writes text; you paste it into Suno. The core's one
   opt-in network call is `python scripts/check_update.py`, a read-only version
   check.
+- No hidden renders or charges. Every generation needs a fresh explicit go
+  after the agent names the cost and count; the reply reports credits
+  before → after and stops to ask when the drop is larger than expected.
 - It does not promise that a tag will be obeyed.
 - Syllable counts are approximate. `check_song.py` does not analyse rhyme;
   `rhyme_lab.py` finds spelling- or IPA-based candidates but cannot judge a
