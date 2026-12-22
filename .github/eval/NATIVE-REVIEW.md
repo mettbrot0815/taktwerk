@@ -167,9 +167,10 @@ dimension; add the exact line.
   Reviewer code T66 (Hörer; Standarddeutsch) returned all eight items on
   2026-12-22 (review dated 2026-12-20), self-declared independent
   (`Unabhängig: ja`; note verbatim `NEIN NIE!`), **silent page read only**
-  (`still gelesen`, no read-aloud or rap). In `Kaliber` and `Zeugenzeile` the
-  quoted lines match the pre-revision text, so those two rows do not verify
-  the revised lines.
+  (`still gelesen`, no read-aloud or rap). T66 confirmed on 2026-12-22 that
+  `Kaliber` and `Zeugenzeile` were reviewed on the pre-revision text; those two
+  rows do not verify the revised lines, and a re-review on the current page is
+  requested.
 - Verdicts recorded: reviewer 1 and T66; findings in `RESULTS.md` under
   `2026-12-15 - Native German review, reviewer 1 of minimum 3` and
   `2026-12-22 - Native German review, reviewer 2 (T66; silent page-only, gate
