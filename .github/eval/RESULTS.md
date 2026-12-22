@@ -9,6 +9,57 @@ One conversation per case, archived.
 > describes what that version did at the time; it is not a current requirement
 > that every finished lyric be checked. Current expectations live in `README.md`.
 
+## 2026-12-22 - Native German review, reviewer 2 (T66; silent page-only, gate still open)
+
+Reviewer code T66 (role: Hörer; region/variety: Standarddeutsch; review dated
+2026-12-20; text export returned 2026-12-22; raw return kept privately, not
+committed) completed all eight items in `NATIVE-REVIEW.md` through the hosted
+page, marking each `Fertig angesehen: ja`. Every item was `Gelesen: still
+gelesen` - a silent page read, not a read-aloud or rapped pass, so this adds
+no performance evidence. The reviewer self-declared independent (`Unabhängig:
+ja`); the independence note is kept verbatim as `NEIN NIE!` (the page's
+optional note prompt gives "Kaliber früher gesehen?" as an example). Verdicts
+are recorded verbatim: `passt` = pass, `hakt` = concern; no `falsch` was used.
+
+This is the **second reviewer on six items** (Laufzettel, Rückgabe, Nicht
+rangehen, Spätschicht, Technique §1/§2, Technique §6) and the first page-only
+look at Kaliber and Zeugenzeile from someone other than the owner. **Caveat:**
+in Kaliber and Zeugenzeile the quoted weakest lines and the natural-German /
+end-rhyme notes match the pre-2026-12-15 text (`ein Empfang`, `Schuh`,
+`dreh mich nicht` without `um`), while the hosted page shows the revised lines
+(`'nen Tresen`, `Schuhe`, `dreh mich nicht um`). Those two rows therefore do
+not verify the revised lines; confirm with T66 which page version was open or
+re-review on the current page. No item has three independent reviewers yet
+and no passage is native-reviewed.
+
+| Item | Reviewer | Role / region | Date | Natural German | Stress / sayability | Rhyme label correct | Meaning follows | Read | Best line | Weakest line | Comment |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Laufzettel | T66 | Hörer; Standarddeutsch | 2026-12-20 | passt | hakt | hakt | hakt | silent read (`still gelesen`) | - | `Ich nenn es Angst, die sich verkleidet und im Türrahmen steht` | `Lebenslauf / Beleg` still reads more written than spoken; workable in battle only with a very dry delivery; `Beat-Aussetzer` lands at once; `Angst im Türrahmen` is a familiar personification, grounded slightly by the doorway |
+| Rückgabe | T66 | same | 2026-12-20 | passt | hakt | hakt | hakt | silent read | - | - | physical chain followable if room geography stays clear; `… als ich die Haustür hinter mir hab` marked as condensed present tense (`… hatte` / `… nachdem ich raus war` more common), carries the decision only in context |
+| Nicht rangehen | T66 | same | 2026-12-20 | passt | hakt | passt | passt | silent read | - | - | `mir wird davon flau` not dated but tamer/more literary than 2026 trap diction; the unopened bank letter risks being an unconnected prop unless tied to why the speaker does not answer |
+| Spätschicht | T66 | same | 2026-12-20 | passt | hakt | passt | passt | silent read | - | - | kiosk → bus → kiosk needs an anchor (time, tiredness, shift of perspective) to avoid a jump-cut; the revised closing line is quiet/soft - fits as an ending, weak as a punch ending; `aus / auf` confirmed as assonance, not end rhyme |
+| Technique §1, §2 | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | - | - | `Spalte / halte` defensible internal rhyme on `/altə/` with clean articulation; `Offene Posten / doppelte Kosten` phonetically close, "knapp sauber als lehrbuchperfekt"; `kalkuliert / notiert / halbiert` a participial `-iert` chain, not a multi; stress sketches (SPAL-te, HAL-te, SAU-ber, kal-ku-LIERT, no-TIERT) match Standard German |
+| Technique §6 | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | - | - | `für mich ist's halber Lohn` credible compression; `Kunden / Stunden` plausible; `Bericht / Gesicht` end rhyme; `rausgerechnet / angerechnet` parallelism/morphology, not rhyme; `Lohn / falsch` no rhyme; stress marks fit; `Der Druck war falsch` is a convenient resolution that works only as a character trait |
+| Kaliber | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | `Ich schreib den Namen meines Vaters, und ich schreib ihn falsch` | `Das Revier hat Linoleum, ein Empfang, eine Uhr` (pre-revision text) | **quotes pre-2026-12-15 lines** (`ein Empfang`, `Schuh`): weakest line, natural-German note and cuts refer to old text. Stress pass; meaning pass (clear arc, ending prepared, not a cheap twist); spoken hook lands, changed last line pays off; first written-sounding: V1 L4 `… nie von diesem Leben`; cut-first also `Draußen fährt der erste Bus, die Heizung tickt im Flur` and `Sie legt die Waffe in die Kiste` |
+| Zeugenzeile | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | `Ich lass die Weste hängen, sie riecht nach der Schicht` | `Ich geh raus und dreh mich nicht` (pre-revision text) | **quotes pre-2026-12-15 line 21 without `um`**; natural-German and end-rhyme notes refer to the old text. Stress pass; meaning pass; first written-sounding: line 3 (`als Prüfer`, `Zeugenzeile`); cut-first: `Er zuckt mit den Schultern und nimmt den Stift`, `Seine Unterschrift darunter, klein und sauber`; unrhymed stretch reads documentary |
+
+### Coverage after T66
+
+- **Six items (Laufzettel, Rückgabe, Nicht rangehen, Spätschicht, Technique
+  §1/§2, Technique §6):** R1 + T66 = 2 reviewers; **one more independent
+  reviewer each** to reach three. T66's `hakt` verdicts are concerns to
+  surface, not fails; no `falsch` was given.
+- **`Zeugenzeile`:** R1 counts (with the line-21 concern that was revised);
+  T66's notes are on the old text. The revised line 21 still needs a native
+  recheck, and the item needs one more independent reviewer plus a current-text
+  reviewer to reach three.
+- **`Kaliber`:** R1 is not independent; T66 reviewed the old text. **0 of 3
+  non-owner independent reviewers** on the current text.
+- **Recheck of revised lines:** `Laufzettel` L1 still reads written to T66
+  (R1's concern survives the revision), L8 was not commented; `Spätschicht` L8
+  was read (quiet/soft, acceptable ending) - no defect; `Kaliber` L21/L30 and
+  `Zeugenzeile` L21 were not seen in revised form.
+
 ## 2026-12-19 - Startup-warning follow-up: suite, B14, second-reader check
 
 Post-merge verification of `main` `ef3ca64` (startup-warning content
