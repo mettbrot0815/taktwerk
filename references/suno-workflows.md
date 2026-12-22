@@ -119,6 +119,41 @@ instrumentation. **Inspo/Inspire:** point at a playlist of your own songs (3–5
 works best) and let Suno extract mood, tempo and instrumentation for an original
 composition.
 
+### Feedback after a render: version 2
+
+When the user has heard takes and gives feedback, do not regenerate first.
+A new version of the same text is a **complete new package**, never just a
+swapped STYLE line.
+
+1. **Name what the feedback targets** — text, style, or both — in one line.
+   "Too little horror" is ambiguous between lyric and sound: ask one short
+   question or propose the split. Say the edit level for text (L0–L3); a
+   style-only change is `L0, text unchanged`.
+2. **Fill every box again.** Carry each field over or change it on purpose,
+   and mark the unchanged ones `unchanged` — do not leave a box empty:
+   - **Brief:** who sings to whom, hardness 1–5 + feeling word + subgenre,
+     hook sung or rapped, ad-libs, length, duet, must-in detail, explicit
+     language. Where v1 said "egal" or the agent decided, state the value now
+     instead of leaving it implicit.
+   - **Package:** TITLE, STYLE, EXCLUDE, full lyric with section headers and
+     delivery cues, the per-section delivery map (pocket, energy, emotion,
+     space, contractions) and the assumptions line.
+   - **Generation:** model, Custom mode, variety, weirdness, style influence,
+     vocal gender, Max Mode — plus the user's pasted style prompt treated as
+     input and checked.
+   - **Evidence:** references read, checker run and result, second-reader
+     verdict, every warning one per line with reason or fix.
+3. **Show the change and re-check** — old → new style, or the diff lines for
+   text — and re-run `check_song.py` on the full new package (TITLE/STYLE/
+   EXCLUDE and lyrics). A pasted style prompt is input, not a validated STYLE
+   field: check it for stacking, reverb/room and risk words like any other.
+   Report every warning.
+4. **Deliver v2 as a full package:** `changed from v1: …`, TITLE/STYLE/EXCLUDE/
+   lyrics, the DEEP evidence block and the warnings. Repeat the block even if
+   only STYLE changed (`second reader: not re-run (text unchanged)`).
+5. **v2 is a new render.** It goes through the render gate (§4): no generation
+   until the user has seen v2 and given a fresh go.
+
 ## 4. Voices, Personas, Studio, MCP
 
 - **Persona → Voices.** In the Create menu the **Voices** button has replaced
@@ -161,6 +196,29 @@ composition.
   go for that render. A request to write a song is not a request to upload
   or generate it; the MCP tool's own "the request is the go-ahead" wording
   does not override this.
+
+### The render gate (every generation)
+
+Drafting, feedback and style ideas are free; a generation is not. Before
+**every** paid call — first render, version 2, another style, a fix batch,
+Edit Lyrics or Replace Section:
+
+1. **Quote the go.** The user's explicit yes must already exist and be about
+   this render. Feedback on a finished song, a new style prompt or silence is
+   direction, not a go. The render tool's own "the request is the go-ahead"
+   wording never counts.
+2. **State the price before the call:** one generation = 2 takes = 10 credits
+   (Max Mode and some references cost more). Say how many generations you will
+   run and the expected total; default is one.
+3. **One go covers only the count you named.** A further generation — same
+   prompt or not — needs a fresh go; deliver the takes first.
+4. **Record the balance:** `credits <before> → <after> (expected −<10 ×
+   generations>)`. Count only takes your own calls returned. If the drop is
+   larger than expected, or foreign songs appear in the Library (another
+   device, a parallel session), stop and report the mismatch before spending
+   again.
+5. **Report in the reply:** takes received, the credit line, and any failed
+   call that may still have charged.
 
 ## 5. Pronunciation and performance copy
 
@@ -309,7 +367,9 @@ material and not part of the shipped skill.
 
 ### Runbook rules
 
-1. Check the credit balance first; one job = 2 takes = 10 credits.
+1. Check the credit balance first; one job = 2 takes = 10 credits. The render
+   gate (§4) applies to every job: explicit go, one go = one job, report the
+   credit delta.
 2. `idempotency_key: "<project>-<id>-v1"`. Reuse it on timeout; a new key means a
    real new attempt.
 3. Create → wait for all clip ids → judge → download only the chosen take.
