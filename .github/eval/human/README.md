@@ -12,23 +12,34 @@ skill. All forms are local and export files the participant sends back;
 nothing is uploaded unless the facilitator configured the session page's
 optional form endpoint (see the hosting note below session.html).
 
-For an informal round with no assigned roles, the page opens in **simple
-mode**: enter any code (e.g. T01), load one round-2 pack (T04/T05/T06), and
-vote Text 1/Text 2 on take pairs — tiered (first 15 pairs use every take
-exactly once, then the remaining 30), briefs interleaved, orientation
-randomized, sticky vote bar with undo, finish screen at 45 instead of
-silent reshuffling; votes download as one JSON (`ab-<code>-<timestamp>.json`,
-explicit take identities) whenever the participant taps “Meine Stimmen
-speichern”. That mode is *not* the pre-registered round-2 protocol — the
-per-set vote there stays the official one. The full utility is one tap away
-(small toggle at the top).
+**`session.html` is facilitator-first**: it opens in the guided
+**Sitzungsleitung** view (P1–P4, embedded ranking pack and rhyme pairs,
+collapsed setup). Participants do not need that page. For round 2 each
+listener gets a personal self-contained page — `T04.html`, `T05.html` or
+`T06.html` — built locally from their own pack with
+`python .github/eval/pilot/r2/make_listener_page.py --send-dir out/blind-test-r2/send`
+and sent privately like the pack: confirm the eligibility line, tap A or B
+for the five tasks, save `T04.md`, send it back. The page fills only the
+answer block of that same pack (stimuli unchanged), so `decode.py` is
+unchanged.
+
+A quick opinion round without assigned roles is still available behind the
+toggle at the top: enter any code (e.g. T01), load one round-2 pack
+(T04.md/T05.md/T06.md from the facilitator), and vote Text 1/Text 2 on take
+pairs — tiered (first 15 pairs use every take exactly once, then the
+remaining 30), briefs interleaved, orientation randomized, sticky vote bar
+with undo, finish screen at 45 instead of silent reshuffling; votes download
+as one JSON (`ab-<code>-<timestamp>.json`, explicit take identities) whenever
+the participant taps “Meine Stimmen speichern”. That mode is *not* the
+pre-registered round-2 protocol — the per-set vote there stays the official
+one.
 
 For running all three sessions with one small pool (4 people: P1/P2 label
 rhymes, P3 adjudicates, P4 reviews; everyone ranks, P1–P3 vote blind first),
-use the **ausführliche Session** in **`session.html`** in this folder: one
-self-contained page (open it in any browser, no server) with guided,
-locked-order stages, big controls, completeness checks before every export,
-and progress saved in the browser.
+use **`session.html`** in this folder (the default **Komplette Session**
+view): one self-contained page (open it in any browser, no server) with
+guided, locked-order stages, big controls, completeness checks before every
+export, and progress saved in the browser.
 Exports match the existing pipelines exactly (completed round-2 pack file,
 `labels-P*.csv`, `adjudikation.csv`, `taktwerk-rank-*.json`, B1 markdown).
 The separate-days preference above still applies to *reading the same texts
@@ -56,6 +67,9 @@ download stays as the participant's copy). Tell participants before the
 session which of the two paths is active. The page itself contains no
 blinding key and no round-2 texts — round-2 pack files still go to each
 listener person-to-person (never embed them while round 2 is uncollected).
+The per-listener `T04.html`–`T06.html` pages are generated locally in
+`out/blind-test-r2/send/` and are not committed either; they contain that
+one listener's texts, so send each only to its listener.
 
 ## What this produces
 

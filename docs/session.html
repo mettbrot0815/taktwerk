@@ -89,13 +89,17 @@
 </head>
 <body>
 <header>
-  <h1>Session: alle Schritte an einem Tisch</h1>
-  <p class="muted">Vier Personen, fünf Aufgaben, ein Nachmittag. Alles bleibt
-  zuerst in deinem Browser. Am Ende jeder Aufgabe lädst du eine Datei herunter
-  und schickst sie an die Sitzungsleitung.</p>
+  <h1>Taktwerk Session – Sitzungsleitung</h1>
+  <p class="muted">Für die Sitzungsleitung: P1–P4 arbeiten nacheinander an
+  diesem Gerät. Jede Person sieht nur ihre eigenen Schritte und lädt am Ende
+  ihre Datei herunter. Alles bleibt zuerst in deinem Browser.</p>
+  <p class="muted"><strong>Teilnehmer:in?</strong> Diese Seite brauchst du
+  nicht. Blinder A/B-Test: Öffne deine persönliche Datei <strong>T04.html</strong>,
+  <strong>T05.html</strong> oder <strong>T06.html</strong> (hast du geschickt
+  bekommen). Native Review: <a href="native-review.html">native-review.html</a>.</p>
   <div class="row" role="group" aria-label="Modus wählen">
-    <button id="mode-simple-btn" class="mode-btn" aria-pressed="true">Einfach: nur Text 1 oder Text 2</button>
-    <button id="mode-strict-btn" class="mode-btn" aria-pressed="false">Ausführliche Session (Sitzungsleitung)</button>
+    <button id="mode-strict-btn" class="mode-btn" aria-pressed="true">Komplette Session (Sitzungsleitung)</button>
+    <button id="mode-simple-btn" class="mode-btn" aria-pressed="false">Schnelle Meinungsrunde (nicht offiziell)</button>
   </div>
   <div class="card strict-only" id="overview-card">
     <h2>Wer macht was — Stand</h2>
@@ -106,7 +110,13 @@
 </header>
 <main>
   <section class="card" id="simple-mode">
-    <h2>Einfach wählen: Text 1 oder Text 2?</h2>
+    <h2>Schnelle Meinungsrunde: Text 1 oder Text 2?</h2>
+    <p class="muted"><strong>Nicht der offizielle Runde-2-Test.</strong> Den
+    offiziellen Test machst du mit deiner persönlichen Datei <strong>T04.html</strong>,
+    <strong>T05.html</strong> oder <strong>T06.html</strong> – dort ist alles
+    eingebaut. Diese Runde hier ist nur für eine lockere Meinung zu Textpaaren.
+    Dafür brauchst du eine Datei <strong>T04.md</strong>, <strong>T05.md</strong>
+    oder <strong>T06.md</strong> von der Sitzungsleitung.</p>
     <p>Du siehst immer zwei Texte. Tippe auf den besseren — es geht sofort
     weiter. Es gibt kein Richtig oder Falsch.</p>
     <div class="row">
@@ -115,7 +125,7 @@
         <input type="text" id="ab-code" maxlength="20" placeholder="z. B. T01" autocomplete="off">
       </div>
       <div class="grow">
-        <label for="ab-pack">Text-Datei laden (T04.md, T05.md oder T06.md)</label>
+        <label for="ab-pack">Datei der Sitzungsleitung laden (T04.md, T05.md oder T06.md)</label>
         <input type="file" id="ab-pack" accept=".md,text/markdown">
         <p id="ab-pack-status" class="muted">Noch keine Datei geladen.</p>
       </div>
@@ -127,20 +137,17 @@
       <button id="ab-restart">Von vorne beginnen (neue Reihenfolge)</button>
     </div>
     <p class="status" id="ab-status" role="status" aria-live="polite"></p>
-    <p class="muted">Das ist eine einfache Meinungsrunde — sie ersetzt nicht die
-    offizielle Abstimmung in der ausführlichen Session. Deine Stimmen werden
-    erst gespeichert, wenn du oben auf „Meine Stimmen speichern“ tippst (und
-    dann zusätzlich geschickt, falls die Sitzungsleitung ein Sende-Ziel
-    eingerichtet hat.) Bitte übe nicht mit der offiziellen Runde-2-Datei,
-    bevor du dort abgestimmt hast — wiederholtes Sehen beeinflusst die
-    offizielle Abstimmung.</p>
+    <p class="muted">Deine Stimmen werden erst gespeichert, wenn du oben auf
+    „Meine Stimmen speichern“ tippst (und dann zusätzlich geschickt, falls die
+    Sitzungsleitung ein Sende-Ziel eingerichtet hat). Bitte übe nicht mit der
+    offiziellen Runde-2-Datei, bevor du dort abgestimmt hast — wiederholtes
+    Sehen beeinflusst die offizielle Abstimmung.</p>
   </section>
 
-  <details class="card strict-only" id="setup-card" open>
-    <summary style="font-size:24px;font-weight:700;cursor:pointer">Vorbereitung (Sitzungsleitung, einmalig)</summary>
-    <p>Lade die beiden Datensätze, die alle brauchen. Danach erscheinen die
-    Schritte von selbst. Beide sind bereits in der Seite eingebettet — laden
-    musst du nur, wenn du andere Daten willst.</p>
+  <details class="card strict-only" id="setup-card">
+    <summary style="font-size:24px;font-weight:700;cursor:pointer">Vorbereitung: eigene Daten laden (nur wenn nötig)</summary>
+    <p>Die Reim-Paare und die Rangliste sind schon eingebaut – du musst hier
+    nichts laden. Nur wenn du andere Dateien nutzen willst:</p>
     <p id="submit-note" class="muted"></p>
     <div class="row">
       <div class="grow">
@@ -157,11 +164,11 @@
   </details>
 
   <section class="card strict-only">
-    <h2>1 · Wer bist du?</h2>
-    <p class="muted">Tippe auf deinen Namen. Du siehst nur deine Schritte, in der
-    richtigen Reihenfolge. Bitte nacheinander an diesem Gerät arbeiten — die
-    Sitzungsleitung löscht die Antworten zwischen den Personen (Knopf ganz
-    unten) oder ihr nutzt getrennte Browser.</p>
+    <h2>1 · Wer arbeitet jetzt? (P1–P4)</h2>
+    <p class="muted">Tippe auf die Person, die gerade am Gerät sitzt. Jede
+    Person sieht nur ihre eigenen Schritte, in der richtigen Reihenfolge. Bitte
+    nacheinander arbeiten — zwischen den Personen „Alle Antworten löschen“
+    (ganz unten) drücken oder getrennte Browser nutzen.</p>
     <div class="row" id="person-row"></div>
   </section>
 
@@ -485,7 +492,7 @@ function coerceTo(template, value) {
 function defaultState() {
   const persons = {};
   for (const p of PERSONS) persons[p] = blankPerson();
-  return { setup: { pairsText: "", packText: "" }, labelsFiles: { A: "", B: "" }, person: "P1", mode: "simple", persons };
+  return { setup: { pairsText: "", packText: "" }, labelsFiles: { A: "", B: "" }, person: "P1", mode: "strict", persons };
 }
 
 /* ============ Einfach-Modus: endlos A oder B ============ */
@@ -1874,7 +1881,7 @@ function init() {
     const codeParam = new URLSearchParams(location.search).get("code");
     if (codeParam && validateTester(codeParam)) { AB.tester = codeParam; saveAb(); }
   }
-  setMode(S.mode || "simple");
+  setMode(S.mode || "strict");
   document.getElementById("mode-simple-btn").addEventListener("click", () => setMode("simple"));
   document.getElementById("mode-strict-btn").addEventListener("click", () => setMode("strict"));
   document.getElementById("ab-code").addEventListener("input", (e) => {

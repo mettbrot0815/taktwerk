@@ -270,5 +270,22 @@ The example in section 5 used round-1 codes (`W01`...`W05`) that the round-2
 parser rejects. Corrected to `B01`...`B05`. Documentation correction only; the
 packs already contained the correct codes.
 
+### 2026-12-22 - optional listener input page, before distribution
+
+No listener has received a pack yet (HANDOVER, 2026-12-22). To remove manual
+markdown editing, each listener pack may be accompanied by a self-contained
+HTML page (`T04.html`-`T06.html`, generated locally from that listener's own
+pack by `.github/eval/pilot/r2/make_listener_page.py`). The page shows the same
+instructions, eligibility confirmation, briefs, sets and takes, collects the
+same five A/B choices and the same optional `conf` (1-3) and one-line `reason`
+fields, and produces that listener's `T04.md` with only the answer block
+filled (or only the answer block for the existing answer-only fallback). The
+stimuli section stays byte-identical; the returned file is decoded by the
+unchanged `decode.py` against the same key and hashes. The HTML embeds that
+one listener's stimuli and is sent privately to that listener only; it is
+never published or committed while round 2 is uncollected. No brief, arm,
+judgment count, band, key or analysis changed; the markdown pack remains the
+fallback and may be sent instead.
+
 Record any further change here with date and reason. A change to the briefs or the
 bands restarts the affected part.
