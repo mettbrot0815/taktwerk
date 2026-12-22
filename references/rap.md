@@ -563,23 +563,30 @@ written vowel and quantity; lexical stress is unknown in that mode. With
 `--g2p gruut`, `--g2p phonemizer`, or `--g2p epitran` (no stress marks), it
 anchors the candidate at the last
 stress-marked IPA vowel when the backend supplies stress. If stress is absent,
-it falls back to the last vowel and labels the result unknown. It still cannot
-hear final devoicing, a performer's vowel collapse, accent, cadence or whether
-the word group means anything in context.
+it falls back to the last vowel and labels the result unknown. Shared stems,
+productive suffixes and compound elements are labelled as echo hints (`stem`,
+`suffix`, `element`), not `exact` rhymes. It still cannot hear final
+devoicing, a performer's vowel collapse, accent, cadence or whether the word
+group means anything in context.
 `flow_check.py` estimates syllables/second against an explicit pocket profile
 (`boom-bap-relaxed`, `boom-bap-technical`, `boom-bap-dense`,
-`trap-half-time`, `trap-conversational`, `trap-fast`) or a custom rate. Its
+`trap-half-time`, `trap-conversational`, `trap-fast`) or a custom rate, and
+warns when a line falls above or below that target. Its
 profiles are editorial starting points, not scene standards. The legacy
 `--syllables-per-bar` option remains available. It still cannot hear stress,
-syncopation, breath or delivery. `pronunciation_sheet.py` is a checklist of hard
-words, not a prediction. `check_song.py` also warns when a full song has only
-bare section headers with no delivery/arrangement cue and when a breath-like
-tag such as `[breath]` is used as a header; those are mechanical hints, not a
-performance verdict, and the delivery pass in `delivery.md` is an ear method.
+syncopation, breath or delivery. `--rap` belongs to `check_song.py`;
+`flow_check.py` and `rhyme_lab.py` reject unknown options with exit 2.
+`pronunciation_sheet.py` is a checklist of hard words, not a prediction.
+`check_song.py` also warns when a full song has only bare section headers with
+no delivery/arrangement cue and when a breath-like tag such as `[breath]` is
+used as a header; those are mechanical hints, not a performance verdict, and
+the delivery pass in `delivery.md` is an ear method.
 
-Syllable counts are approximate. The checker understands diphthongs (`ei`, `au`,
-`eu`, `ie`), doubled long vowels (`See`, `Boot`) and hiatus (`Feuer`, `Familie`,
-`Chaos`), but it cannot know every pronunciation. Treat `approx.` as a warning
+Syllable counts are approximate. The checker treats written vowel pairs (`ei`,
+`ai`, `au`, `äu`, `eu`, `ie`, `ey`, `ou`, `oi`) and doubled long vowels (`aa`,
+`ee`, `oo`, `uu`) as one nucleus, and has a short spelling list for hiatus and
+loanwords (`Feuer`, `Familie`, `Chaos`, `Ruine`, `Museum`, `beenden`, `Money`,
+`Ocean`), but it cannot know every pronunciation. Treat `approx.` as a warning
 about the warning. It also does not hear stress, split rhymes or a vowel length
 the performer collapses.
 

@@ -17,10 +17,15 @@ the single source - do not copy it here, where it would drift.
 
 - No lyrics from existing songs. Short quotations follow `AGENTS.md` and
   `THIRD-PARTY.md`.
-- No private paths, tester data or scraped artist catalogues.
+- No private paths, tester data, scraped artist catalogues, third-party names,
+  handles, email addresses or private repository names without recorded consent.
 - A factual claim needs a row in `references/sources.md` with a confidence label
   and the date checked.
-- Keep `SKILL.md` under 500 lines; detail goes into `references/`.
+- Keep `SKILL.md` under 500 lines and under 5,000 cl100k_base body tokens
+  (CI runs `validate_skill.py . --project --tokens`); detail goes into
+  `references/`.
+- Core scripts are stdlib-only and run on Windows (official) and Linux/macOS
+  (best effort). Optional tool installs require explicit user consent.
 - CI verifies example structure, not native German or artistic quality. See
   `examples/README.md`; do not call a lyric a gold standard without independent
   native rap review.

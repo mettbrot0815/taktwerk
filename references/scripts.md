@@ -1,0 +1,120 @@
+# Script contracts
+
+Core scripts are stdlib-only, Python 3.12+. They live in `scripts/` and are
+tools the host agent may run; the skill cannot grant itself shell access. If
+the host blocks Python, validation is skipped and must be reported as skipped,
+never faked. `doctor.py` reports the Python version, OS support tier and
+optional packages; run it before relying on a script. Each script's `--help` is
+its full reference.
+
+## check_song.py
+
+```sh
+python scripts/check_song.py song.txt [more.txt ...]
+python scripts/check_song.py --lyrics-only draft.txt
+python scripts/check_song.py --verse-only verse.txt
+python scripts/check_song.py --rap verse.txt
+python scripts/check_song.py --facts source.txt song.txt
+python scripts/check_song.py --json song.txt
+python scripts/check_song.py --self-test
+```
+
+- `--lyrics-only` reviews a pasted lyric without requiring TITLE, STYLE or
+  EXCLUDE; `--verse-only` accepts a bare verse without a chorus or package.
+  Missing sections are warnings in both relaxed modes, not errors.
+- `--rap` forces the rap profile for a bare draft. It belongs only to this
+  script; `rhyme_lab.py` and `flow_check.py` reject it as an unknown option.
+- `--facts source.txt` checks whether detected number tokens occur in the
+  source text. It is token presence only: digits, years, and common cardinal
+  words and German compounds (`dreihundertfünfzig`, `zweitausend`,
+  `zwölfhundert`), not every spelling, fraction, ordinal or inflected form. It
+  does not link a token to a claim, verify the source or check truth.
+- `--json` prints one object per file.
+
+It checks limits, structure, chorus consistency, line length, syllable and
+number density, filler/slop, Style negations, repeat shorthand, overlong cues,
+sung parentheses and text after `[End]`. It also warns on suspected style tags
+(bracket directions in lyrics or STYLE, unknown style-like headers), v6.1
+clean-lead risk words (explicit terms plus contextual production phrases such
+as `big room` or `wide chorus`; bare `big`/`room` in ordinary prose is not
+flagged), full songs whose headers carry no delivery/arrangement cue,
+breath-like unknown tags, transliterated umlauts at common stems, English-
+leaning lines, a Style that never says `German vocals`, German section tags,
+`du`/`Sie` mixing, selected word-order calques, and years/digits/number words.
+
+Syllable counts are approximate: a short list of written vowel pairs, doubled
+long vowels and a brief list for hiatus/loanwords (`Feuer`, `Familie`, `Ruine`,
+`Museum`, `beenden`, `Money`, `Ocean`), not every pronunciation. The language
+checks are spot checks over short lists, never complete detection. Only hard
+limits and missing required sections are errors; warnings are judgement calls.
+The script does not analyse rhyme.
+
+Files are read as UTF-8, then Windows-1252 with a warning; UTF-16 is rejected.
+Input over 5 MiB is rejected. Exit 0 = no errors (warnings allowed), 1 = errors,
+2 = bad usage.
+
+## rhyme_lab.py
+
+```sh
+python scripts/rhyme_lab.py song.txt
+python scripts/rhyme_lab.py --internal song.txt
+python scripts/rhyme_lab.py --index study/
+python scripts/rhyme_lab.py --g2p gruut song.txt
+python scripts/rhyme_lab.py --json song.txt
+python scripts/rhyme_lab.py --self-test
+```
+
+Candidate finder, never a verdict. The default is orthographic: groups by
+written vowel, quantity and unknown stress. Optional G2P backends
+(`--g2p gruut|phonemizer|epitran`) use IPA and anchor at the last marked stress
+when the backend supplies it; epitran has no stress marks, so stress is reported
+unknown. Shared prefixes/stems, productive suffixes and compound elements are
+reported as echo hints (`stem`, `suffix`, `element`) instead of `exact`; the
+ear decides whether a rhyme works in performance. `--rap` is not accepted.
+
+## flow_check.py
+
+```sh
+python scripts/flow_check.py --bpm 90 --profile boom-bap-relaxed verse.txt
+python scripts/flow_check.py --bpm 90 --profile boom-bap-technical --bars 16 verse.txt
+python scripts/flow_check.py --bpm 140 --profile trap-conversational song.txt
+python scripts/flow_check.py --bpm 90 --target-sps 6.2 --bars-per-line 0.5 verse.txt
+python scripts/flow_check.py --bpm 90 --syllables-per-bar 16 verse.txt
+python scripts/flow_check.py --json --bpm 90 verse.txt
+python scripts/flow_check.py --self-test
+```
+
+Estimates syllables per second from an approximate syllable count and the
+seconds available in each line's bar allocation against an explicit pocket
+profile (`boom-bap-relaxed`, `boom-bap-technical`, `boom-bap-dense`,
+`trap-half-time`, `trap-conversational`, `trap-fast`) or a custom
+`--target-sps`. Profiles are editorial starting points, not genre standards. It
+warns when a line falls above or below the selected target. It cannot hear
+stress placement, subdivision, syncopation, breath or whether the performer
+sits ahead of or behind the beat. The legacy `--syllables-per-bar` option is an
+explicit fixed-capacity override. Exits 1 when the input has no lyric lines.
+`--rap` is not accepted.
+
+## Other scripts
+
+- `pronunciation_sheet.py` — clusters, umlauts, English-looking words,
+  abbreviations and numbers a take may blur. A checklist, not a prediction;
+  exits 1 on unreadable input.
+- `check_jobs.py [--strict] jobs.json` — validates a render package (shape,
+  keys, models, settings, in-package sources); each lyric is checked with
+  `check_song.py`. `--strict` makes warnings fail, for accepting a handoff.
+- `check_update.py` — the core's one opt-in network call: a single read-only
+  GET comparing local `metadata.version` and `SKILL.md` with `main`. Exit 0 =
+  current (or ahead), 1 = update (including equal versions with different
+  skill text), 2 = could not check. Run only when the user asks whether the
+  skill is current.
+- `setup_tools.py --all|--g2p <backend>|--audio|--transcribe` — installs
+  optional tools (`gruut`, `librosa` + `soundfile`, `faster-whisper`) into
+  `tools/.venv` from the hashed lockfiles in `tools/locks/`. Every optional
+  install — including gruut in DEEP — needs an explicit yes after naming the
+  tool, its pinned lockfile, the target venv and the network/download it
+  needs. Preview with `--dry-run`; system binaries are never installed
+  silently. Optional tools are supported on Windows only; on Windows use
+  `tools/.venv/Scripts/python.exe` for them. `tools/audio/take_check.py`
+  reads a rendered take against the written grid (`--transcribe` for a
+  transcript) and is an estimate, not a native ear.

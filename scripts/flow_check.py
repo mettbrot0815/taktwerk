@@ -12,9 +12,10 @@ Usage:
 
 The checker estimates syllables per second from an approximate syllable count
 and the seconds available in each line's bar allocation. Profiles are editorial
-starting points, not genre standards. It cannot hear stress placement,
-subdivision, syncopation, breath, or whether the performer sits ahead of or
-behind the beat. A warning means "perform this line", not "rewrite it".
+starting points, not genre standards. It warns when a line falls above or below
+the selected target. It cannot hear stress placement, subdivision,
+syncopation, breath, or whether the performer sits ahead of or behind the beat.
+A warning means "perform this line", not "rewrite it".
 
 The legacy --syllables-per-bar option is an explicit fixed-capacity override.
 Stdlib only; Python 3.12+.
@@ -130,11 +131,13 @@ def report(
     warnings = []
     for section in sections:
         for item in section["lines"]:
-            if item["syllables_per_second"] > target_sps + 0.0001:
+            rate = item["syllables_per_second"]
+            direction = _density_direction(rate, target_sps)
+            if direction:
                 warnings.append(
                     f"[{section['name']}] line {item['line']!r} estimates "
-                    f"{item['syllables_per_second']:.2f} syllables/s; "
-                    f"profile {profile!r} allows {target_sps:.2f}"
+                    f"{rate:.2f} syllables/s ({direction} the {target_sps:.2f} target); "
+                    f"profile {profile!r} is an editorial pocket, not a rule"
                 )
     if bars is not None:
         warnings.extend(target_warnings(sections, bars, bars_per_line))
@@ -279,16 +282,50 @@ def self_test() -> int:
             code = main(["--bpm", "88", "--bars", "16", str(empty)])
         assert code == 1
         assert "no verse section found" in out.getvalue()
-        # --rap is check_song.py's flag; tolerated here so a copied command runs.
+        # Both sides of the target warn: a short line is under-density too.
+        short_line = "Ich zähle bis zum Morgen"
+        short_text = text.replace("Ich zähl die Stunden bis der Morgen kommt", short_line, 1)
+        short_sections, _ = estimate(short_text, 90, (4, 4), relaxed_sps, 1.0)
+        short_rate = short_sections[0]["lines"][0]["syllables_per_second"]
+        assert 2.6 <= short_rate <= 3.0, short_rate
+        short_file = Path(td) / "short.txt"
+        short_file.write_text(short_text, encoding="utf-8")
+        base_line = "Ich zähl die Stunden bis der Morgen kommt"
+        # The 10-syllable baseline is also slightly under 4.50 at 90 BPM; check
+        # the short line is picked out alongside them rather than suppressing it.
+        assert _density_warnings(short_sections, relaxed_sps) == [
+            short_line,
+            base_line,
+            base_line,
+            base_line,
+        ]
+        clean_text = text.replace(base_line, base_line + " und geh")
+        clean_sections, _ = estimate(clean_text, 90, (4, 4), relaxed_sps, 1.0)
+        assert clean_sections[0]["lines"][0]["syllables"] == 12
+        assert _density_warnings(clean_sections, relaxed_sps) == []
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main(["--bpm", "90", "--profile", "boom-bap-relaxed", str(short_file)])
+        assert code == 0, err.getvalue()
+        assert "under the 4.50 target" in out.getvalue(), out.getvalue()
+        # --rap belongs to check_song.py; an unknown option is rejected, not a no-op.
         ok = Path(td) / "ok.txt"
         ok.write_text(text, encoding="utf-8")
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = main(["--rap", "--bpm", "90", str(ok)])
-        assert code == 0, err.getvalue()
-        assert out.getvalue()
+        assert code == 2, err.getvalue()
+        assert "unknown option '--rap'" in err.getvalue(), err.getvalue()
     print("self-test ok")
     return 0
+
+
+def _density_direction(rate: float, target_sps: float) -> str | None:
+    if rate > target_sps + 0.0001:
+        return "over"
+    if rate < target_sps - 0.0001:
+        return "under"
+    return None
 
 
 def _density_warnings(sections: list[dict], target_sps: float) -> list[str]:
@@ -296,7 +333,7 @@ def _density_warnings(sections: list[dict], target_sps: float) -> list[str]:
         item["line"]
         for section in sections
         for item in section["lines"]
-        if item["syllables_per_second"] > target_sps + 0.0001
+        if _density_direction(item["syllables_per_second"], target_sps)
     ]
 
 
@@ -333,10 +370,6 @@ def main(argv: list[str]) -> int:
         arg = argv[i]
         if arg == "--json":
             as_json = True
-            i += 1
-            continue
-        if arg in ("--rap", "-r"):
-            # check_song.py's flag; accepted here so a copied command does not abort
             i += 1
             continue
         if arg in (

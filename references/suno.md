@@ -127,8 +127,11 @@ confirm.
    `wide`, `cathedral`, `cavernous`) in the style prompt. Keep it tight: one
    genre, one vocal target, 3–5 instruments **(practice; risk vocabulary from
    the community clean-vocal guide in `sources.md`)**. `check_song.py` warns
-   when it finds suspected v6.1 risk words in STYLE; the warning asks you to
-   check the picker and the intended effect, it never blocks.
+   when it finds explicit v6.1 risk words or contextual phrases such as
+   `big room` or `wide chorus` in STYLE; it is a short-list spot check, not
+   language understanding (bare `big heart` or `living room` does not trigger
+   it). The warning asks you to check the picker and the intended effect; it
+   never blocks.
 3. **Cues:** normal `[Verse 1]`, `[Chorus]`, `[Bridge]`, `[Final Chorus]` are
    safe. On the sections that usually drift, add solo-vocal behavior:
    `[Chorus: solo male lead, dry close-mic, full band]`,

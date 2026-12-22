@@ -47,14 +47,17 @@ and credit costs, dated and labelled by confidence.
   Ordinary writing does not run it by default; an explicit check request or a
   DEEP task does.
 - **Rap as the lead wedge.** A mode-relative diagnosis (battle, storytelling,
-  street, trap), a high-skill axis table, a scene map instead of a canon, and
-  four annotated 8-bar editorial candidates (not native- or performance-certified).
+  street, trap), a high-skill axis table and a scene map instead of a canon.
+  Repository evaluation material also holds four annotated 8-bar rap drafts:
+  editorial candidates, not shipped in the beta zip, not native- or
+  performance-certified.
 - **A second reader for DEEP work.** For DEEP new songs, reviews and audits,
   when your agent supports subagents, a fresh context checks the text; it
   diagnoses, never rewrites. QUICK never spawns one.
 - **Optional power tools.** IPA-based rhyme candidates (stress-aware when the
-  G2P backend supplies stress), tempo-aware rap-pocket density profiles, a
-  pronunciation sheet, and a take check with an optional Whisper transcript.
+  G2P backend supplies stress), tempo-aware rap-pocket density profiles that
+  flag lines above or below the chosen target, a pronunciation sheet, and a
+  take check with an optional Whisper transcript.
 
 ## Quick start
 
@@ -129,10 +132,12 @@ instead of quietly downgrading.
 
 Requirements: an Agent Skills-compatible agent. Python 3.12+ for the checkers;
 the core uses no network by default, no API key and no music account. The core's
-one opt-in network call is `scripts/check_update.py`, which only reads a public
-version. Optional tools install separately and may download packages.
-**Supported platform: Windows only.** Linux and macOS are not supported. Core
-checks and the optional audio/G2P smoke tests run on Windows.
+one opt-in network call is `scripts/check_update.py`, which only reads public
+skill text. Optional tools are a separate install: they use the network, download
+packages (and some models), and run only after an explicit yes.
+**Platform support: Windows is official. Linux and macOS are best effort
+(experimental).** Core stdlib checks run on all three in CI; optional G2P/audio
+tools are supported on Windows only.
 
 The one command with the [Skills CLI](https://github.com/vercel-labs/skills):
 
@@ -193,10 +198,13 @@ python scripts/check_update.py
 python scripts/check_update.py --json
 ```
 
-It compares the local `metadata.version` with `SKILL.md` on `main` and never
-downloads or installs anything. Exit 0 = current (or this copy is ahead), 1 =
-update available, 2 = could not check (offline, timeout, unreadable response).
-It sends one GET to raw.githubusercontent.com; the rest of the core stays
+It compares the local `metadata.version` and `SKILL.md` with `main` and never
+downloads or installs anything. A higher upstream version is an update; at an
+equal version, differing upstream skill text is also reported as an update, so
+doc-only or post-tag commits cannot hide fixes. Exit 0 = current (or this copy
+is ahead), 1 = update available, 2 = could not check (offline, timeout,
+unreadable response). It sends one GET to raw.githubusercontent.com; `--url`
+is an explicit override for another HTTPS mirror. The rest of the core stays
 offline.
 
 ## The checker
@@ -221,18 +229,27 @@ the rap profile for a bare draft; `--facts` checks whether detected number token
 appear in a source file (it does not verify meaning or truth); `--json` is for
 agents.
 
-Syllable counts are approximate. The checker does not analyse rhyme; use
-`rhyme_lab.py` for candidates and the ear for the verdict. Besides structure
-and limits, it warns on suspected style tags (bracket directions inside lyrics
-or STYLE, unknown style-like headers), suspected v6.1 clean-lead risk words
-(including reverb/room words) in STYLE, full songs whose section headers carry
-no delivery cue, breath-like unknown tags such as `[breath]`, transliterated
-umlauts, lines leaning English by a small stop-word heuristic, a Style that
-never says `German vocals`, German section tags, `du`/`Sie` mixing, selected
-calques and years as digits. Warnings are judgement calls to surface and
-accept with a reason, never rules. It cannot reliably detect word-level
-code-switching. `rhyme_lab.py` and `flow_check.py` accept `--rap` as a no-op
-so a copied `check_song.py` command runs.
+Syllable counts are approximate: the checker handles listed vowel pairs,
+doubled long vowels and a short spelling list for hiatus and loanwords (`Feuer`,
+`Familie`, `Ruine`, `Museum`, `beenden`, `Money`, `Ocean`), not every
+pronunciation. The checker does not analyse rhyme; use `rhyme_lab.py` for
+candidate groups and echo hints (shared stems, suffixes and compounds are
+labelled `stem`, `suffix` or `element`, not called exact), and the ear for the
+verdict. Besides structure and limits, it warns on suspected style tags
+(bracket directions inside lyrics or STYLE, unknown style-like headers),
+suspected v6.1 clean-lead risk words (explicit terms plus contextual phrases
+such as `big room` or `wide chorus`; bare `big`/`room` in ordinary prose is not
+flagged), full songs whose section headers carry no delivery cue, breath-like
+unknown tags such as `[breath]`, transliterated umlauts at common German stems,
+lines leaning English by a small stop-word heuristic, a Style that never says
+`German vocals`, German section tags, `du`/`Sie` mixing, selected word-order
+calques, and years, digits and common German cardinal number compounds. Warnings
+are judgement calls to surface and accept with a reason, never rules; the
+language checks are spot checks over short lists, not complete detection. It
+cannot reliably detect word-level code-switching. `flow_check.py` warns on both
+over-density and under-density against the selected target. `rhyme_lab.py` and
+`flow_check.py` reject unknown options such as `--rap` with exit 2; pass `--rap`
+only to `check_song.py`.
 
 Validate a render package with:
 
@@ -243,9 +260,11 @@ python scripts/check_jobs.py --strict jobs.json
 ## Optional power tools
 
 The core is stdlib-only. The optional tools install into `tools/.venv`; the
-host Python stays clean:
+host Python stays clean. They are supported on Windows only. Every install
+needs your explicit yes (and uses the network); preview with `--dry-run`:
 
 ```sh
+python scripts/setup_tools.py --all --dry-run
 python scripts/setup_tools.py --all
 python scripts/doctor.py
 ```
@@ -269,7 +288,7 @@ See `tools/README.md`, `tools/g2p/README.md` and `tools/audio/README.md`.
 ```text
 taktwerk/
 ├── SKILL.md                 # the method, loaded on use
-├── references/              # craft, delivery, anti-slop, rap, review, second reader, genres, Suno, sources, known issues
+├── references/              # craft, delivery, anti-slop, rap, review, second reader, genres, Suno, workflows, scripts, sources, known issues
 ├── scripts/                 # checkers, rhyme_lab, flow_check,
 │                            # check_rap_examples, pronunciation_sheet,
 │                            # setup_tools, doctor, check_update, ranking_form,
@@ -291,6 +310,11 @@ taktwerk/
 Taktwerk is in beta. The repository is public; there is no separate beta build
 or launch date. Interfaces and checks may change.
 
+- **A careful, opinionated workflow.** Taktwerk is a method and spot-check
+  checker, not a proven way to make better songs. The one blind listener A/B
+  finished 7/15, inside its pre-registered stop-claim band; no performance
+  verdict exists. Superiority wording waits on a positive pre-registered
+  listener result. See `references/known-issues.md`.
 - **The checker reports mechanics, not quality.** Warnings are judgement calls.
   It cannot hear stress, rhyme or whether a line sounds native. The German rap
   examples are editorial candidates until native-speaker and performance checks
@@ -320,9 +344,11 @@ Open an issue: <https://github.com/mettbrot0815/taktwerk/issues>.
 
 Useful reports say which agent and model loaded the skill, the prompt, the
 output, which rule failed (hook, concreteness, prosody, tags, style prompt), and
-what the take actually did. Issues are public: do not paste a whole lyric,
-anyone else's lyrics, your Suno login or API keys. `BETA.md` has a 15-minute
-first session.
+what the take actually did. Issues are public: share at most one line of your
+own lyric and a few style keywords, never a whole lyric, anyone else's lyrics,
+your Suno login or API keys. If the full example is private, say so without
+pasting it and ask for a private channel. `BETA.md` has a 15-minute first
+session.
 
 ## Contributing
 
