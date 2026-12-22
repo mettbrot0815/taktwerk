@@ -29,6 +29,12 @@ and credit costs, dated and labelled by confidence.
   four content questions), seven craft answers, three gates (concrete detail,
   spoken language, hook), and an anti-slop repair ladder that names the
   mechanism instead of banning words.
+- **A delivery pass, not just a lyric.** Every song gets a per-section map of
+  pocket, energy, emotion, space and contractions (`references/delivery.md`),
+  so the vocal changes on purpose instead of reading flat.
+- **Spend guardrails.** The agent asks before every generation, states what it
+  costs (one generation = 2 takes = 10 credits) and reports credits
+  before → after; feedback on a take never counts as a render go.
 - **Bring your own text.** A draft, an existing lyric, a translation or a poem
   is reviewed at a stated level **L0–L3**, with the changes shown before
   anything is replaced.
@@ -65,9 +71,10 @@ Write a German rap song about clearing out my father's flat and finding somethin
 The agent loads `SKILL.md`, asks one line - DEEP (default) or QUICK - then at
 most four short content questions, and works in **DEEP**: hook candidates,
 checker pass and a fresh-context second reader when your host supports
-subagents, delivering `TITLE / STYLE / EXCLUDE / lyrics`, one render note and
-the evidence lines. Ask for QUICK to get one fast draft with one self-check and
-no checker run or second reader.
+subagents, delivering `TITLE / STYLE / EXCLUDE / lyrics`, the per-section
+delivery map, one render note and the evidence lines - then asks before
+rendering. Ask for QUICK to get one fast draft with one self-check and no
+checker run or second reader.
 
 You can also hand it your own words:
 
@@ -87,16 +94,26 @@ explicit `QUICK` or "kurz" switches. A direct request for just a hook, verse,
 16er or chorus skips the mode line and wizard and returns that text as QUICK.
 Otherwise you get one line: DEEP or QUICK, with DEEP named as the default —
 silence, "egal" or just answering the content questions means DEEP. Then at
-most four short questions (theme + who sings to whom, mood/genre/tempo, hook
-sung or rapped plus ad-libs yes/few/no, anything else optional), and the agent
-writes autonomously.
+most four short questions (theme + who sings to whom; hardness 1–5 + feeling
+word + subgenre; hook sung or rapped plus ad-libs yes/few/no; anything else
+optional), and the agent writes autonomously.
 
 **DEEP is the default for new full songs**: draft, internal hook candidates,
 rhyme and checker pass (`check_song.py`, `rhyme_lab.py`, `flow_check.py`),
 line-level diagnosis and — if your agent supports subagents — a
 fresh-context second reader, delivered as one finished package. A DEEP
 delivery reports the reader's verdict and what was rejected, or states why no
-reader ran; a pending reader is not a finished second look.
+reader ran; a pending reader is not a finished second look. It lists every
+checker warning one per line with its reason or fix and repeats the evidence
+block on every version.
+
+**A new version of the same text is a full delivery again.** It re-fills every
+brief, package and generation box - carrying unchanged values over and marking
+them `unchanged` - instead of swapping only the STYLE line, and states what
+changed from v1. **Rendering is always a separate, explicit step:** the agent
+names the price and generation count, quotes your fresh go, runs only the
+generations you agreed to, and reports credits before → after. Feedback or a
+new style idea is direction, not a render go.
 
 **QUICK runs on request or for a direct fragment**: one draft, one focused
 self-check, deliver. If one QUICK pass cannot fix a material problem cleanly,
@@ -203,11 +220,17 @@ appear in a source file (it does not verify meaning or truth); `--json` is for
 agents.
 
 Syllable counts are approximate. The checker does not analyse rhyme; use
-`rhyme_lab.py` for candidates and the ear for the verdict. For German it warns
-on transliterated umlauts, lines leaning English by a small stop-word heuristic,
-a Style that never says `German vocals`, German section tags, `du`/`Sie`
-mixing, selected calques and years as digits. It cannot reliably detect
-word-level code-switching.
+`rhyme_lab.py` for candidates and the ear for the verdict. Besides structure
+and limits, it warns on suspected style tags (bracket directions inside lyrics
+or STYLE, unknown style-like headers), suspected v6.1 clean-lead risk words
+(including reverb/room words) in STYLE, full songs whose section headers carry
+no delivery cue, breath-like unknown tags such as `[breath]`, transliterated
+umlauts, lines leaning English by a small stop-word heuristic, a Style that
+never says `German vocals`, German section tags, `du`/`Sie` mixing, selected
+calques and years as digits. Warnings are judgement calls to surface and
+accept with a reason, never rules. It cannot reliably detect word-level
+code-switching. `rhyme_lab.py` and `flow_check.py` accept `--rap` as a no-op
+so a copied `check_song.py` command runs.
 
 Validate a render package with:
 
@@ -244,7 +267,7 @@ See `tools/README.md`, `tools/g2p/README.md` and `tools/audio/README.md`.
 ```text
 taktwerk/
 ├── SKILL.md                 # the method, loaded on use
-├── references/              # craft, anti-slop, rap, review, second reader, genres, Suno, sources, known issues
+├── references/              # craft, delivery, anti-slop, rap, review, second reader, genres, Suno, sources, known issues
 ├── scripts/                 # checkers, rhyme_lab, flow_check,
 │                            # check_rap_examples, pronunciation_sheet,
 │                            # setup_tools, doctor, check_update, ranking_form,
@@ -280,6 +303,10 @@ or launch date. Interfaces and checks may change.
   quotations are marked in `THIRD-PARTY.md` and excluded from the CC BY grant.
 - **No Suno API client.** It writes text; you paste, your agent sends, or Suno
   MCP (beta) creates from the same fields.
+- **No silent spending.** One generation costs 10 credits (2 takes); Max Mode
+  and some references cost more. Every generation needs a fresh explicit go
+  after the agent names the cost and count; the reply reports credits
+  before → after and stops to ask when the drop is larger than expected.
 - **No moralising.** Hard language and profanity stay when the character and
   genre carry them; the skill does not sand them off or add them as decoration.
 - **A second reader is advisory and DEEP-only.** Two models agreeing is not a
