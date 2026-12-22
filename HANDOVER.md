@@ -84,8 +84,10 @@ design. It is not a feature of any band, album, game or agency project.
    asked for no-credit Suno UI checks and an optional human-listened v6 vs
    v6.1 test; no reply as of 2026-12-22.
 4. **Audit-09 P2 leftovers:** status-doc collapse done (this page); manifest
-   hash done (5.25.3); Linux required check done; eval-records archive in
-   progress; macOS required and dropping "experimental" wait for stable
+   hash done (5.25.3); Linux required check done; eval-records archive done
+   (frozen run samples and blind-test/behaviour/loading-gate outputs moved to
+   `mettbrot0815/taktwerk-eval-records`; harness, fixtures and `RESULTS.md`
+   stay here); macOS required and dropping "experimental" wait for stable
    runners and evidence.
 5. **Local audits/records:** audit files, probes and trackers stay outside git
    under `taktwerk-business/reviews/skill-audits/`; `study/` stays gitignored.
