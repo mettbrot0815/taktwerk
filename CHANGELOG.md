@@ -32,6 +32,12 @@
   items were reviewed on the pre-revision text; re-review on the current page
   requested (the other six rows stand). Docs/eval record only; no skill
   content change, no renders or credits.
+- 2026-12-22: Recorded T66's current-text supplements for `Kaliber` and
+  `Zeugenzeile` (three detailed questions each, silent partial re-review) in
+  `RESULTS.md` and updated B1 status in `NATIVE-REVIEW.md`, `QUALITY-TODO.md`,
+  `RESEARCH-TODO.md` and `HANDOVER.md`: `Kaliber` 1/3 non-owner current-text
+  reviewers, `Zeugenzeile` 2/3 independent. Docs/eval record only; no skill
+  content change, no renders or credits.
 
 ## 5.24.0 - 2026-12-22
 

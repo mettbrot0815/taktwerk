@@ -168,18 +168,20 @@ dimension; add the exact line.
   2026-12-22 (review dated 2026-12-20), self-declared independent
   (`Unabhängig: ja`; note verbatim `NEIN NIE!`), **silent page read only**
   (`still gelesen`, no read-aloud or rap). T66 confirmed on 2026-12-22 that
-  `Kaliber` and `Zeugenzeile` were reviewed on the pre-revision text; those two
-  rows do not verify the revised lines, and a re-review on the current page is
-  requested.
+  `Kaliber` and `Zeugenzeile` were first reviewed on the pre-revision text and
+  then returned current-text answers to the three detailed questions for both
+  items (supplements in `RESULTS.md`; partial - quick verdicts not re-entered).
 - Verdicts recorded: reviewer 1 and T66; findings in `RESULTS.md` under
   `2026-12-15 - Native German review, reviewer 1 of minimum 3` and
   `2026-12-22 - Native German review, reviewer 2 (T66; silent page-only, gate
-  still open)`. Minimum three independent reviewers per item not reached:
-  six items have 2 reviewers (R1 + T66) and need one more independent
-  reviewer each; `Zeugenzeile` still needs the revised line-21 recheck plus
-  one more independent reviewer and a current-text reviewer; `Kaliber` needs
-  three independent non-owner reviewers on the current text. Recruiting three
-  independent native speakers on the current page covers all eight items.
+  still open)`, with T66 supplements for Kaliber and Zeugenzeile. Minimum
+  three independent reviewers per item not reached: the six items with R1 +
+  T66 need one more independent reviewer each; `Zeugenzeile` has R1 + T66
+  current-text = 2 of 3 and needs one more independent reviewer (R1's recheck
+  of revised L21 is not recorded); `Kaliber` has one current-text non-owner
+  reviewer (T66 supplement, 1 of 3, partial) and needs two more non-owner
+  independent reviewers. Recruiting three independent native speakers on the
+  current page covers all eight items.
 - Text revisions after reviewer 1 (2026-12-15): `Laufzettel` lines 1 and 8,
   `Spätschicht` line 8, `Kaliber` lines 21 and 30, `Zeugenzeile` line 21.
   The revised lines await native recheck; `Laufzettel` line 1 still reads
