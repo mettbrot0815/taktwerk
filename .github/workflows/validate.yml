@@ -156,7 +156,7 @@ jobs:
             skills/taktwerk/tools/locks/transcribe.lock
       - name: Install optional tools
         run: >-
-          pip install --disable-pip-version-check --require-hashes
+          pip install --no-compile --disable-pip-version-check --require-hashes
           -r skills/taktwerk/tools/locks/gruut.lock -r skills/taktwerk/tools/locks/audio.lock
           -r skills/taktwerk/tools/locks/transcribe.lock
       - name: Setup wizard self-test

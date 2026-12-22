@@ -3,9 +3,10 @@
 ## Unreleased
 
 - 2026-12-22: CI speed: pip wheel caches keyed on the optional-tool lock files
-  and `.github/ci-requirements.txt`, and macOS portability on main
-  pushes/manual runs (Ubuntu on PRs). Workflow/docs only; no skill-content
-  change.
+  and `.github/ci-requirements.txt`, `--no-compile` for the optional-tool
+  install (measured faster than compiling ~90 packages and importing only a
+  few), and macOS portability on main pushes/manual runs (Ubuntu on PRs).
+  Workflow/docs only; no skill-content change.
 - 2026-12-22: Updated the GitHub repository description and README, pyproject
   and handover wording from "Suno v6" to the Suno v6 family (v6.1). Docs-only;
   no skill-content change.
