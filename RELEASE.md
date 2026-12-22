@@ -9,10 +9,12 @@ Version policy, in one line: a bump in `metadata.version` and `pyproject.toml` i
 required when `SKILL.md`, `references/`, `scripts/`, `examples/` or the skill
 description change. Documentation outside the skill (`README.md`, `HANDOVER.md`,
 `QUALITY-TODO.md`, `.github/`) needs a line under `## Unreleased` in
-`CHANGELOG.md`, not a version bump. **Post-tag exception (owner decision
-2026-12-15):** `main` keeps the current `5.23.2` metadata over post-tag commits
-until the next tagged release; record changes in the current candidate or
-`Unreleased` entry and bump deliberately at the next tag.
+`CHANGELOG.md`, not a version bump. **Do not hold an old version on `main` over
+skill-content changes:** `check_update.py` compares versions (and SKILL.md
+content at equal versions), so a stale version would tell a copy without the
+fixes that it is current. Doc-only commits may sit after a tag under the same
+version because the skill pack is unchanged; the next skill-content change
+bumps the version and ships in the next tag.
 
 ## 1. Evidence classes
 
@@ -48,7 +50,10 @@ Run all of them; a partial run is reported as partial.
 
 ```sh
 pre-commit run --all-files
+python scripts/doctor.py --self-test
 python scripts/doctor.py
+python scripts/validate_skill.py . --project --tokens
+python scripts/validate_skill.py --self-test
 python scripts/check_song.py --self-test
 python scripts/check_jobs.py --self-test
 python scripts/check_update.py --self-test
@@ -60,13 +65,9 @@ python scripts/check_rap_examples.py
 python scripts/pronunciation_sheet.py --self-test
 python scripts/setup_tools.py --self-test
 python scripts/package_beta.py --self-test
-python scripts/validate_skill.py . --project
-python scripts/validate_skill.py --self-test
 python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
 python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
 python scripts/check_jobs.py --strict examples/jobs-example.json
-python tools/audio/take_check.py --self-test   # needs the optional audio tools
-python tools/audio/take_check.py --self-test-align
 python .github/eval/ranking/make_pack.py --self-test
 python .github/eval/ranking/make_pairs_pack.py --self-test
 python .github/eval/ranking/score_rankings.py --self-test
@@ -87,10 +88,18 @@ python .github/eval/pilot/r2/decode.py --self-test
 python .github/eval/pilot/r2/make_packs.py --self-test
 python .github/eval/pilot/r2/make_listener_page.py --self-test
 python .github/eval/pilot/r2/merge.py --self-test
+# Optional tools job (Windows; needs pip install from tools/locks/*.lock):
+python scripts/rhyme_lab.py --g2p gruut examples/example-de.txt
+python -c "import av, faster_whisper; print(av.__version__, faster_whisper.__version__)"
+python tools/audio/take_check.py --self-test
+python tools/audio/take_check.py --self-test-align
 ```
 
 This is the canonical list. `AGENTS.md`, `CONTRIBUTING.md`, and `HANDOVER.md`
-link here instead of repeating it.
+link here instead of repeating it. `validate_skill.py --tokens` is the only line
+that needs `tiktoken`; CI installs `tiktoken==0.12.0` (and `ruff==0.15.20`) in
+the Windows `checks` job. A bare machine without it reports the format check
+passed and token check unavailable (exit 2), never a pass.
 
 `pre-commit` runs `gitleaks`; a secret finding is removed and rotated, never
 allowlisted. CI also runs a dedicated secret-scan job.
@@ -107,12 +116,20 @@ allowlisted. CI also runs a dedicated secret-scan job.
       are not in the zip (since 5.23.0) - run those from the repo checkout
       using section 3.
 - [ ] Confirm `INSTALL.txt` and the packaged `README.md` name the supported
-      agents, the Python requirement and the supported platform (Windows only).
+      agents, the Python requirement and the support tier (Windows official;
+      Linux and macOS best effort / experimental).
+- [ ] Package contents match the manifest test (`package_beta.py --self-test`):
+      skill core, references, scripts, tools and docs needed by the skill only;
+      no `examples/`, `.github/`, `CHANGELOG.md`, `HANDOVER.md` or caches.
 
 ## 5. CI
 
-- [ ] Every job on the release commit finished `success`: `checks` (Windows),
-      `optional-tools` (Windows) and `secret-scan`.
+- [ ] Every job on the release commit finished `success`: `checks` (Windows
+      core, official), `portability` (Linux/macOS core, best effort /
+      experimental), `optional-tools` (Windows) and `secret-scan`. The ruleset
+      `Protect main` should require `checks (windows-latest)`,
+      `optional-tools` and `secret-scan`; changing the ruleset is an owner
+      action outside this repository.
 - [ ] Read the failing job, not only the badge. A skipped step is not a pass.
 - [ ] Note the exact commit SHA that was green; later documentation commits do
       not inherit that run.

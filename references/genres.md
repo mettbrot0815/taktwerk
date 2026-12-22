@@ -67,8 +67,10 @@ Rules that hold in Suno:
   `hall`, `reverb`, `echo`, `wide`, `cathedral`, `cavernous`) out of the style
   prompt. Replace them with a positive solo target (`one solo male lead, dry
   close-mic, centered, upfront`) and put the chorus lift in instruments
-  (`chorus lift from drums, bass and guitars`). Full workflow and Exclude list:
-  `suno.md` §4 clean-lead protocol.
+  (`chorus lift from drums, bass and guitars`). `check_song.py` is a spot check
+  for explicit terms and contextual phrases such as `big room` or `wide
+  chorus`; it does not flag bare `big heart` or `living room` and never blocks.
+  Full workflow and Exclude list: `suno.md` §4 clean-lead protocol.
 - **Ad-libs belong in a section, not in Style.** Do not write `ad-libs` into
   the style string: opt in with `[Ad-lib]` or sparse parentheses where an answer
   belongs, otherwise leave the track dry.

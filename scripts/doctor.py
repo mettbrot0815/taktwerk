@@ -6,13 +6,18 @@ Usage:
   python doctor.py --json
   python doctor.py --self-test
 
-Checks Python 3.12+, the core files, the shipped known-issues register,
-optional packages in the host and in tools/.venv, and the system binaries
-ffmpeg and eSpeak NG. It installs nothing and uses no network. The host decides
-whether the agent may run shell commands at all; this script only reports what
-is present.
+Checks Python 3.12+, the OS support tier, the core files, the shipped
+known-issues register, optional packages in the host and in tools/.venv, and
+the system binaries ffmpeg and eSpeak NG. It installs nothing and uses no
+network. The host decides whether the agent may run shell commands at all;
+this script only reports what is present.
 
-Exit 0 = core ready, 1 = Python too old or core files missing, 2 = bad usage.
+Support tier: Windows is official. Linux and macOS are best effort
+(experimental): core CI runs there; optional tool installation is supported on
+Windows only. Other platforms are unsupported.
+
+Exit 0 = core ready for this platform (best effort outside Windows), 1 = Python
+too old or core files missing, 2 = bad usage.
 """
 
 from __future__ import annotations
@@ -201,13 +206,43 @@ def python_ok(info: tuple[int, ...] = sys.version_info) -> bool:
     return info >= (3, 12)
 
 
+def support_tier(platform_name: str = sys.platform) -> tuple[str, str]:
+    """Return (tier, note) for a sys.platform value.
+
+    Windows is the official tested platform. Linux and macOS run the stdlib
+    core in CI as best effort/experimental and are labelled as such; optional
+    tool installation is only supported on Windows. Anything else is untested.
+    """
+    name = platform_name.lower()
+    if name.startswith("win"):
+        return "official", "Windows is the official tested platform."
+    if name == "linux":
+        return (
+            "best effort (experimental)",
+            "Linux runs the stdlib core in CI as best effort; optional tools "
+            "are supported on Windows only.",
+        )
+    if name == "darwin":
+        return (
+            "best effort (experimental)",
+            "macOS runs the stdlib core in CI as best effort; optional tools "
+            "are supported on Windows only.",
+        )
+    return ("unsupported", f"{platform_name} is not tested; treat results as unsupported.")
+
+
 def report() -> dict:
     missing = core_missing()
+    tier, note = support_tier()
     return {
         "skill": "taktwerk",
         "version": skill_version(),
         "python": sys.version.split()[0],
         "python_ok": python_ok(),
+        "platform": sys.platform,
+        "support_tier": tier,
+        "support_note": note,
+        "optional_tools_supported": sys.platform == "win32",
         "core_ok": not missing,
         "core_missing": missing,
         "known_issues": known_issues(),
@@ -250,7 +285,15 @@ def self_test() -> int:
     assert python_ok((3, 11, 9)) is False
     assert python_ok((3, 12, 0)) is True
     assert python_ok((3, 13, 1)) is True
+    assert support_tier("win32")[0] == "official"
+    assert support_tier("linux")[0] == "best effort (experimental)"
+    assert support_tier("darwin")[0] == "best effort (experimental)"
+    assert support_tier("plan9")[0] == "unsupported"
     assert isinstance(data["core_missing"], list)
+    assert data["platform"] == sys.platform
+    assert data["support_tier"] == support_tier()[0]
+    assert data["support_note"] == support_tier()[1]
+    assert data["optional_tools_supported"] is (sys.platform == "win32")
     assert set(data["known_issues"]) == {"path", "present", "checked"}
     assert data["known_issues"]["path"] == "references/known-issues.md"
     assert data["known_issues"]["present"] is True
@@ -266,6 +309,8 @@ def self_test() -> int:
 def print_human(data: dict) -> None:
     print(f"{data['skill']} {data['version']}")
     print(f"  python {data['python']}  {'OK' if data['python_ok'] else 'needs 3.12+'}")
+    print(f"  platform {data['platform']}  support: {data['support_tier']}")
+    print(f"  {data['support_note']}")
     print(
         f"  core files: {'OK' if data['core_ok'] else 'missing ' + ', '.join(data['core_missing'])}"
     )
@@ -286,6 +331,8 @@ def print_human(data: dict) -> None:
         f"{name} {'yes' if present else 'no'}" for name, present in data["system"].items()
     )
     print(f"  system: {system}")
+    if not data["optional_tools_supported"]:
+        print("  optional tools: supported on Windows only; treat experimental here")
     venv = data["venv"]
     if not venv["exists"]:
         print(f"  venv: {venv['path']}  none (run python scripts/setup_tools.py --all)")
