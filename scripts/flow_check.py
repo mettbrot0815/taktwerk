@@ -279,6 +279,14 @@ def self_test() -> int:
             code = main(["--bpm", "88", "--bars", "16", str(empty)])
         assert code == 1
         assert "no verse section found" in out.getvalue()
+        # --rap is check_song.py's flag; tolerated here so a copied command runs.
+        ok = Path(td) / "ok.txt"
+        ok.write_text(text, encoding="utf-8")
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main(["--rap", "--bpm", "90", str(ok)])
+        assert code == 0, err.getvalue()
+        assert out.getvalue()
     print("self-test ok")
     return 0
 
@@ -325,6 +333,10 @@ def main(argv: list[str]) -> int:
         arg = argv[i]
         if arg == "--json":
             as_json = True
+            i += 1
+            continue
+        if arg in ("--rap", "-r"):
+            # check_song.py's flag; accepted here so a copied command does not abort
             i += 1
             continue
         if arg in (
