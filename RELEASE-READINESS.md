@@ -2,7 +2,7 @@
 
 > **Historical - superseded.** This report covers the 5.11.9 candidate only.
 > It is not a current readiness claim and not a release gate. The tagged
-> release line is 5.23.2 (see `CHANGELOG.md`); later candidates are tracked
+> release line is 5.24.0 (see `CHANGELOG.md`); later candidates are tracked
 > in `RELEASE.md` (checklist) and `QUALITY-TODO.md` (evidence), not here.
 > Kept for the 5.11.9 record; do not act on its conclusions.
 

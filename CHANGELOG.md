@@ -1,7 +1,20 @@
 # Changelog
 
-## Unreleased
+## 5.24.0 - 2026-12-22
 
+Verified beta maintenance release over `v5.23.2`, beta label intact. Since
+`v5.23.2`: binding delivery/flow pass (`references/delivery.md`), the
+hardness-meter and low/medium/high energy rework, checker warnings for
+suspected style tags, v6.1 risk words, bare headers and breath-like tags, the
+render gate for every generation, the version-2 full-package flow, repeated
+DEEP evidence with every checker warning listed, `--rap` tolerated by
+`flow_check.py` and `rhyme_lab.py`, and README/BETA-README updates. No
+native-speaker certification, no measured superiority claim and no performance
+verdict is claimed; see `references/known-issues.md`.
+
+- 2026-12-22: Released 5.24.0: `metadata.version` and `pyproject.toml` bumped
+  from the post-tag hold at 5.23.2; beta zip with clean-install test; tag and
+  pre-release GitHub Release. No renders or credits.
 - 2026-12-22: Recorded PR #173 and #174 in `HANDOVER.md` (Git state and next
   session header). Docs-only; no skill content change, no renders or credits.
 - 2026-12-22: Updated `README.md` and `BETA-README.md` for the delivery pass,
