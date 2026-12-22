@@ -98,8 +98,9 @@ spending, recheck it on your own account.
   style cues only. Exact A=432 Hz needs post-processing: pitch-shift the
   render by about **-31.8 cents** (`1200*log2(432/440) = -31.77`; ratio
   `432/440 = 0.981818`). Studio Clip Settings -> Pitch uses `semitones.cents`
-  (Premier/Platinum; the help page's negative-value example is still a
-  placeholder - verify the sign in the app); otherwise use a DAW. Resampling
+  (Premier/Platinum; UI check 2026-12-22: enter `-0.32` in the Semitones field
+  — it shows `-32` cents; entering `-32` in the Cents field flips to `+0.32`,
+  so use Semitones and verify the sign); otherwise use a DAW. Resampling
   to 98.18% speed lowers pitch too but lengthens about 1.85% unless
   time-stretched. `check_song.py` warns on tuning claims in STYLE; warnings are
   judgement calls, not verdicts.
@@ -147,12 +148,14 @@ spending, recheck it on your own account.
 
 ## 4. Spending and platform
 
-- **Every generation costs credits (fact, official; Max Mode reported).** One
-  generation gives two takes and costs 10 credits; Max Mode costs 20 credits
-  per generation (reported: 2×; check the app's charge), and many image or
-  video references cost more. Edit Lyrics also generates two new songs, so it
-  costs a generation (10 credits; 20 with Max Mode). Check the balance and get
-  an explicit user go before rendering; never render to test a lyric unasked.
+- **Every generation costs credits (fact, official; Max Mode info label
+  observed).** One generation gives two takes and costs 10 credits; Max Mode
+  doubles the cost per generation (app info label "Costs 2x credits per song",
+  Premier UI check 2026-12-22; Create button shows no price before submit —
+  check the app's charge), and many image or video references cost more. Edit
+  Lyrics also generates two new songs, so it costs a generation (10 credits; 20
+  with Max Mode). Check the balance and get an explicit user go before
+  rendering; never render to test a lyric unasked.
 - **Retries are the normal case on v6.1 (practice; own run record).** A
   controlled v6.1 clean-lead test (2026-12-18) spent 70 credits on 14 takes
   for 1/14 fully clean by Suno's `audio-listen`; a human listening pass heard

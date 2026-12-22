@@ -18,7 +18,7 @@ typography · Exclude · Pre-flight checklist
 
 | Model | Who has it | Use |
 |---|---|---|
-| `v6` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); the v6.1 FAQ still says v6 remains in the picker (checked 2026-12-22). One live picker on 2026-12-18 showed no v6, account tier unrecorded | Cleanest control for a dry single lead **if your picker lists it**; check your own picker before planning |
+| `v6` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); the v6.1 FAQ still says v6 remains in the picker (checked 2026-12-22). One live picker on 2026-12-18 showed no v6 (tier unrecorded); a Premier picker on 2026-12-22 included it | Cleanest control for a dry single lead **if your picker lists it**; check your own picker before planning |
 | `v6.1` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced rolling out to subscribers from 2026-12-14 | Cleaner vocals, better bracket-cue adherence, longer prompts followed better **(reported)**, but own runs show stadium-choir/hall stacking on hooks; when v6 is absent, use the clean-lead protocol below **(reported)** |
 | `v6-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22) | Exploration, genre switches, texture, less predictable |
 | `v6.1-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced with v6.1 | v6.1 improvements plus wider melodic variety per take **(reported)** |
@@ -29,13 +29,16 @@ typography · Exclude · Pre-flight checklist
 - **Check the picker; do not assume either way.** Suno's v6.1 FAQ (checked
   2026-12-22) says v6 models remain in the model picker, and the pricing page
   (checked 2026-12-22) lists v6, v6.1, v6-wild and v6.1-wild for Pro, Premier
-  and Platinum. One live picker on 2026-12-18 showed no v6, but its account tier
-  was not recorded. The picker you see wins: if v6 is there and the hook must
-  stay a dry single lead, use it; if not, use the v6.1 clean-lead protocol below
-  and expect retries.
+  and Platinum. One live picker on 2026-12-18 showed no v6 (tier unrecorded),
+  but a Premier account's picker and `allowed_models` on 2026-12-22 included
+  v6, v6-mini, v6-wild, v6.1 and v6.1-wild. The picker you see wins: if v6 is
+  there and the hook must stay a dry single lead, use it; if not, use the v6.1
+  clean-lead protocol below and expect retries.
 - **One generation = 2 takes = 10 credits.** v6 costs the same as previous
-  models did. Max Mode costs double, 20 credits per generation (reported; check
-  the app's charge), and many image/video references cost more.
+  models did. Max Mode's info label says "Costs 2x credits per song" (Premier
+  UI check 2026-12-22; the Create button showed no price before submit), so 20
+  credits per generation; check the charge the app shows. Many image/video
+  references cost more.
 - **Max Mode** is worth it for songs over two minutes, covers that must stay
   close to the source, style transfer, and keeping a voice consistent across a
   track. For short sketches, standard mode is enough.
@@ -211,8 +214,11 @@ I pasted.
 
 ## 3. Fields and limits
 
-Working limits, read off the live form and third-party guides — Suno does not
-publish them as a table, so the UI wins **(reported)**:
+Working limits, read off live forms and third-party guides — Suno does not
+publish them as a table, so the UI wins. A Premier UI check on 2026-12-22
+(Custom now labeled Advanced) showed Lyrics 0/5000, Styles 0/1000 and Exclude
+maxlength 1000 (no visible counter), matching the table **(reported; observed
+2026-12-22)**:
 
 | Field | Working limit | What belongs there |
 |---|---|---|
@@ -254,11 +260,12 @@ the prompt tight (120-300 characters, 6-12 descriptors). Suno-specific rules:
   `440 Hz` or `concert pitch` as style flavor, never a guarantee. For true
   A=432 Hz, pitch-shift the rendered audio by about -31.8 cents in post
   (`1200*log2(432/440) = -31.77`; ratio `432/440 = 0.981818`): Studio Clip
-  Settings -> Pitch uses `semitones.cents` (Premier/Platinum; the help page's
-  negative-value example is still a placeholder, verify the sign in the app),
-  or use a DAW. Resampling to 98.18% speed also lowers pitch but lengthens
-  about 1.85%; time-stretch back if tempo must stay. Verify with a tuner.
-  **(reported + practice)**
+  Settings -> Pitch uses `semitones.cents` (Premier/Platinum; UI check
+  2026-12-22: entering `-0.32` in the Semitones field displays `-0.32`
+  / -32 cents; entering `-32` in the Cents field is shown as `+0.32` — use the
+  Semitones field and verify the sign), or use a DAW. Resampling to 98.18%
+  speed also lowers pitch but lengthens about 1.85%; time-stretch back if tempo
+  must stay. Verify with a tuner. **(reported + practice)**
 - **One lead voice unless stacking is intended.** Do not use multiplicity
   words (`doubled`, `double-tracked`, `harmony stack`, `layered harmonies`,
   `gang vocals`, `gang shouts`, `choir`, `crowd`, `call-and-response`) or
@@ -293,7 +300,7 @@ the prompt tight (120-300 characters, 6-12 descriptors). Suno-specific rules:
 | Style Influence | Loose ↔ Strong | Raise it when the prompt is precise; leave it mid to let Suno interpret |
 | Audio Influence | Appears with an audio upload; higher stays closer to it | Covering a demo while keeping its feel |
 | Audio Strength | Add Vocals; how close the result stays to the uploaded instrumental | Adding vocals without losing the backing |
-| Max Mode | Spends more credits on one generation (reported: 2×, 20 credits for 2 takes; check the app's charge) | Songs over two minutes, close covers, style transfer, voice consistency |
+| Max Mode | Spends more credits on one generation (app info label: "Costs 2x credits per song"; Create button showed no price before submit — Premier UI check 2026-12-22; check the app's charge) | Songs over two minutes, close covers, style transfer, voice consistency |
 | Vocal Gender | Off / Male / Female | A nudge, not a guarantee; reinforce in Style |
 
 Variety is a five-stop control, not a percentage: 0 Off, 1 Normal, 2 High,

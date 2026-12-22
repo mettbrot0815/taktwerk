@@ -15,17 +15,21 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.7, released on `main` (annotated tag `v5.25.7`, GitHub
-  Release `Taktwerk 5.25.7` with asset `taktwerk-5.25.7.zip`, 363,696 bytes,
+- Version: 5.25.8, released on `main` (annotated tag `v5.25.8`, GitHub
+  Release `Taktwerk 5.25.8` with asset `taktwerk-5.25.8.zip`, 364,490 bytes,
   SHA-256
+  `7b239199018a09113289cbe97153924ee601574b3a25f3acc366e290352749d2`);
+  Suno Premier read-only UI/MCP check: v6 still in picker and `allowed_models`,
+  Max Mode info label "Costs 2x credits per song" (no price on Create button),
+  field limits confirmed, Studio Semitones field accepts `-0.32` while Cents
+  field flips `-32` to `+0.32`. Previous 5.25.7 released (`v5.25.7`, asset
+  `taktwerk-5.25.7.zip`, 363,696 bytes, SHA-256
   `7168477f9923378fac8e28818fec69bbd7b084d667767803bd7bfb137497039a`);
-  beta-label removal: active docs/scripts now say unfinished project, no
-  "beta" product label or prerelease framing. Previous 5.25.6 released
-  (`v5.25.6`, asset `taktwerk-5.25.6.zip`, 363,667 bytes, SHA-256
-  `95a909c99aece263e8040afdaf28793f7931333d4ebbd8a5d6a63f5d0514d3e8`);
-  STYLE tuning-claim warning and A=432 Hz post-shift guidance. Prior releases:
-  5.25.5 (`v5.25.5`, 361,764 bytes), 5.25.4 (`v5.25.4`, 361,328 bytes),
-  5.25.3 (manifest hash), 5.25.2 (`0ad89fe`, 358,739 bytes).
+  beta-label removal from active docs/scripts and release metadata. Prior
+  releases: 5.25.6 (`v5.25.6`, 363,667 bytes, STYLE tuning-claim warning and
+  A=432 Hz post-shift guidance), 5.25.5 (`v5.25.5`, 361,764 bytes), 5.25.4
+  (`v5.25.4`, 361,328 bytes), 5.25.3 (manifest hash), 5.25.2 (`0ad89fe`,
+  358,739 bytes).
 - License: text CC BY 4.0, code MIT.
 
 ## Current state (2026-12-22)
@@ -75,15 +79,15 @@ design. It is not a feature of any band, album, game or agency project.
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
 | Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (42 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
-| Release package | 5.25.7 released (`v5.25.7`, package zip 363,696 bytes, SHA-256 `7168477f9923378fac8e28818fec69bbd7b084d667767803bd7bfb137497039a`); prior `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
+| Release package | 5.25.8 released (`v5.25.8`, package zip 364,490 bytes, SHA-256 `7b239199018a09113289cbe97153924ee601574b3a25f3acc366e290352749d2`); prior `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
 | Public-release readiness | Not ready; the project is unfinished | All audit P0 items, measured load rate and completed blind round first |
 
 ## Open work and owner actions
 
-1. **Releases 5.25.4 through 5.25.7 done (2026-12-22):** annotated tags and
+1. **Releases 5.25.4 through 5.25.8 done (2026-12-22):** annotated tags and
    GitHub Releases with package zips (asset SHA-256 matches); post-publish
-   `npx skills add` check passed (1 skill, 42 files, version 5.25.7). The next
-   skill-content change bumps to 5.25.8. GitHub web/API merge commits are
+   `npx skills add` check passed (1 skill, 42 files, version 5.25.8). The next
+   skill-content change bumps to 5.25.9. GitHub web/API merge commits are
    authored with the account's primary email unless "Keep my email addresses
    private" is enabled in GitHub settings; enable that or merge locally before
    using web merges again.
@@ -95,9 +99,10 @@ design. It is not a feature of any band, album, game or agency project.
 3. **Evidence gates:** blind round 2, native review (Kaliber needs 2 more
    non-owner reviewers; Zeugenzeile 1 more; T66's current-text supplements are
    partial), human-listened render study, native-labelled checker study and a
-   second-host load measurement. Vacci (owner's friend, Suno Pro user) was
-   asked for no-credit Suno UI checks and an optional human-listened v6 vs
-   v6.1 test; no reply as of 2026-12-22.
+   second-host load measurement. Vacci (owner's friend, Suno Pro/Premier user)
+   completed the no-credit read-only Suno UI/MCP check on 2026-12-22; the
+   optional human-listened v6 vs v6.1 test was not run (needs explicit credit
+   approval).
 4. **Audit-09 P2 leftovers:** status-doc collapse done (this page); manifest
    hash done (5.25.3); Linux required check done; eval-records archive done
    (frozen run samples and blind-test/behaviour/loading-gate outputs moved to
@@ -121,7 +126,16 @@ design. It is not a feature of any band, album, game or agency project.
    `TESTING.md`, `PACKAGE-README.md`, `scripts/package.py` and
    `dist/taktwerk-<version>.zip` replace the old beta names; historical
    archive/changelog and factual Suno MCP (beta) references keep their wording.
-   Next version: 5.25.8.
+9. **5.25.8 released (Vacci's Premier Suno UI/MCP check, 2026-12-22):**
+   `allowed_models`/picker still included `v6`, `v6-mini`, `v6-wild`, `v6.1`,
+   `v6.1-wild`; Max Mode info label "Costs 2x credits per song" (Create button
+   shows no price); Custom labeled Advanced, Lyrics 0/5000, Styles 0/1000,
+   Exclude maxlength 1000 (no counter); Edit Lyrics button shows no version/
+   credit text; Replace Section shows selected 30 s range without "10–30 s"
+   label; Studio Pitch accepts `-0.32` in Semitones field (shows -32 cents),
+   Cents field turns `-32` into `+0.32`. `suno.md`, `known-issues.md`,
+   `suno-workflows.md`, `sources.md`, README updated; manifest refreshed; no
+   credits spent or renders made. Next version: 5.25.9.
 
 ## Working commands
 

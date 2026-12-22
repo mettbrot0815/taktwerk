@@ -55,6 +55,22 @@
   Takedown details stay in owner-local records. No skill-content or
   package-asset change.
 
+## 5.25.8 - 2026-12-22
+
+Suno Premier read-only UI/MCP check over 5.25.6/5.25.7 (no renders, no credits
+spent by us): confirmed the Premier picker and `allowed_models` included `v6`,
+`v6-mini`, `v6-wild`, `v6.1` and `v6.1-wild` (one 2026-12-18 picker showed no
+v6, tier unrecorded; verify your own picker). Max Mode's info label reads
+"Costs 2x credits per song"; the Create button shows no per-submit price before
+sending. Custom is labeled Advanced; fields showed Lyrics 0/5000, Styles
+0/1000, Exclude maxlength 1000 (no counter); Edit Lyrics button showed only
+"Edit lyrics"; Replace Section showed the selected 30 s range
+(`01:22.5–01:52.5`) without a "10–30 s" label. Studio Clip Settings -> Pitch
+accepts `-0.32` in the Semitones field (shows -32 cents); entering `-32` in the
+Cents field flips to `+0.32` — use the Semitones field. Updated `suno.md`,
+`known-issues.md`, `suno-workflows.md`, `sources.md`, README; manifest
+refreshed; version 5.25.8. No code or checker behaviour changed.
+
 ## 5.25.7 - 2026-12-22
 
 Beta-label removal over 5.25.6: Taktwerk is one unfinished project, not a beta

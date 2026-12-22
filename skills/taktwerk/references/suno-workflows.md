@@ -88,7 +88,8 @@ if it is empty, the generation taught you nothing.
 reopens Create in Advanced with the original settings and lyrics, and is
 designed to keep melody, vocals and arrangement — other parts may still sound a
 little different. It generates two new songs, so it costs a generation (10
-credits).
+credits). A 2026-12-22 UI check showed only the button label "Edit lyrics" (no
+"2 new versions / 10 credits" text visible).
 
 **In-place edits** (v6, plain language): change one section or one lyric line
 without rebuilding the song. Say what to keep, not only what to change.
@@ -107,7 +108,9 @@ for a missing section or a new ending.
 
 **Replace Section** (Pro and up): highlight a region of **10–30 seconds** —
 not a single word — write the new lyrics or a prompt, audition two versions,
-confirm. The new whole song is tagged separately, so nothing is lost.
+confirm. The new whole song is tagged separately, so nothing is lost. A
+2026-12-22 UI check showed the selected range (e.g. `01:22.5–01:52.5`, 30 s)
+without a visible "10–30 s" label.
 
 **Remaster** (Create menu): subtle variations. Variation strength **Subtle**
 cleans the mix or pronunciation; **Normal** keeps duration and style; **High**

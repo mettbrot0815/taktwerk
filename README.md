@@ -34,7 +34,8 @@ and credit costs, dated and labelled by confidence.
   pocket, energy, emotion, space and contractions (`references/delivery.md`),
   so the vocal changes on purpose instead of reading flat.
 - **Spend guardrails.** The agent asks before every generation, states what it
-  costs (one generation = 2 takes = 10 credits; Max Mode 20, reported) and
+  costs (one generation = 2 takes = 10 credits; Max Mode 20, app label
+  "Costs 2x credits per song", observed 2026-12-22) and
   reports credits before → after; feedback on a take never counts as a render go.
 - **Bring your own text.** A draft, an existing lyric, a translation or a poem
   is reviewed at a stated level **L0–L3**, with the changes shown before
@@ -350,7 +351,8 @@ separate release build or launch date. Interfaces and checks may change.
 - **No Suno API client.** It writes text; you paste, your agent sends, or Suno
   MCP (beta) creates from the same fields.
 - **No silent spending.** One generation costs 10 credits (2 takes); Max Mode
-  costs 20 (reported; check the app's charge), and some references cost more.
+  costs 20 (app label "Costs 2x credits per song", observed 2026-12-22; the
+  Create button shows no price, so check the app's charge), and some references cost more.
   Every generation needs a fresh explicit go after the agent names the cost and
   count; the reply reports credits
   before → after and stops to ask when the drop is larger than expected.
