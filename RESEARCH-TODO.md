@@ -505,10 +505,16 @@ what the tool reports, and it says so.
       R1 + T66 (one more independent reviewer each); T66 confirmed (2026-12-22)
       that `Zeugenzeile` and `Kaliber` were reviewed on the pre-2026-12-15
       text, so the revised lines are not rechecked (re-review on the current
-      page requested): `Zeugenzeile` L21 recheck + one more independent +
-      current-text reviewer still open; `Kaliber` 0/3 non-owner independent on
-      current text. `Laufzettel` L1 still reads written to T66. No passage
-      native-reviewed yet.
+      page requested). Later 2026-12-22: T66 returned current-text
+      supplements for both items (three detailed questions each, no re-entered
+      quick verdicts). `Kaliber`: ending is a prepared image, not a surprise
+      prop; spoken hook lands and the changed last line pays in; current-text
+      reviewer 1/3 non-owner (partial), two more non-owner reviewers needed;
+      the old `ein Empfang`/`Schuh` concern is no longer raised. `Zeugenzeile`:
+      2/3 independent on current text (R1 + T66), one more independent needed;
+      revised final line (`... um`) listed as `stumm / um` echo with no
+      concern; unrhymed middle loses 90-BPM drive. `Laufzettel` L1 still reads
+      written to T66. No passage native-reviewed yet.
 - [ ] **B2 Fixture repairs after B1.** `.github/eval/fixtures/rap-fixture-audit.md` lists
       `Kaliber`'s `trotzdem` hook, the `kein Wort in seinem Leben` filler, the
       unrhymed sister-call stretch, and `Laufzettel`'s missing end rhyme. Each
