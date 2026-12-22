@@ -1,5 +1,19 @@
 # Changelog
 
+## 5.25.1 - 2026-12-22
+
+Installability fix over `v5.25.0`, beta label intact. The 5.25.0 rewrite of the
+`SKILL.md` frontmatter left the `compatibility` value unquoted with `Core
+scripts: ...` inside it. A plain YAML scalar cannot contain `: `, so strict
+parsers reject the whole file: `npx skills add mettbrot0815/taktwerk --agent
+opencode --global` failed with `YAML parse error` (Skills CLI 1.12.1), while
+`v5.24.0` installed cleanly in the same isolated check. Quote the value, teach
+`validate_skill.py` to reject unquoted `: ` in top-level frontmatter plain
+scalars with a self-test, bump `metadata.version` and `pyproject.toml` to
+5.25.1, and rebuild the beta package. No body text, reference, checker or
+optional-tool behaviour changed; body token counts stay 4,908 `cl100k_base` /
+4,848 `o200k_base`. No native, performance or superiority claim.
+
 ## 5.25.0 - 2026-12-22
 
 Trust and hardening beta patch over `v5.24.0`, beta label intact. Since
