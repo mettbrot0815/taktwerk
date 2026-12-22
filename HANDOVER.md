@@ -68,7 +68,7 @@ design. It is not a feature of any band, album, game or agency project.
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
 | Privacy and consent | Current tracked files genericized; second history rewrite 2026-12-22 removed personal author/committer emails on all refs; public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (42 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
-| Release package | Last release `v5.25.2` (`0ad89fe`): asset 358,739 bytes, SHA-256 `e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`; 5.25.3/5.25.4 pending tag/release | Build 5.25.4 zip, verify clean extract and publish beta release; record SHA-256 |
+| Release package | 5.25.4 released (`v5.25.4`, beta zip 361,328 bytes, SHA-256 `b33dca434ead0f2a3826c10c3d4f727606668f57c392704d83d5968ab7f9f625`); prior `v5.25.2` (`0ad89fe`, 358,739 bytes, SHA-256 `e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`) | Signed tags only when a key exists; record each asset's SHA-256 |
 | Non-beta promotion / beta label | Not ready; beta label intact | All audit P0 items, measured load rate and completed blind round first |
 
 ## Open work and owner actions
