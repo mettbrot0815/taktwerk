@@ -42,7 +42,9 @@ breath-like unknown tags, transliterated umlauts at common stems, dropped
 umlauts on a short common-word list, English-leaning lines, a Style that never
 says `German vocals`, German section tags, `du`/`Sie` mixing, a few word-order
 calques, `weil` verb order, clichés and stock phrases at word boundaries, and
-years/digits/number words.
+years/digits/number words. Title occurrences are reported as a `title mentions`
+statistic, not a warning: repeating or placing the title is craft guidance
+(`craft.md`, `rap.md`), not a checker rule.
 
 Syllable counts are approximate: a short list of written vowel pairs, doubled
 long vowels and a brief list for hiatus/loanwords (`Feuer`, `Familie`, `Ruine`,
