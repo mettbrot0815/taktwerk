@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blinder A/B-Test – Runde 2</title>
+<style>
+  :root {
+    --bg:#f6f1e7; --card:#fffdf8; --ink:#1d1b16; --muted:#6b6357; --line:#d8cfbe;
+    --soft:#f1ead9; --accent:#c2410c; --accent-soft:#fdeed9; --accent2:#2f6b4f;
+    --accent2-soft:#dcefe0; --warn:#b45309; --err:#b91c1c;
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:18px; line-height:1.5; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 16px; }
+  header.top { padding:22px 0 10px; }
+  .kicker { margin:0 0 4px; color:var(--accent); font-weight:800; letter-spacing:.02em;
+    font-size:15px; text-transform:uppercase; }
+  h1 { margin:0 0 6px; font-size:clamp(26px,5vw,40px); line-height:1.15; }
+  h2 { margin:0 0 10px; font-size:clamp(22px,3.4vw,30px); line-height:1.2; }
+  h3 { margin:0 0 8px; font-size:21px; }
+  .lede { margin:0 0 12px; color:var(--muted); }
+  .muted { color:var(--muted); }
+  .small { font-size:15px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:18px;
+    padding:18px 18px 20px; margin:14px 0; box-shadow:0 1px 0 rgba(0,0,0,.03); }
+  .progress-wrap { margin:8px 0 4px; }
+  .dots { display:flex; gap:8px; margin:6px 0 8px; }
+  .dot { flex:1; height:12px; border-radius:999px; background:#e5dccb; border:1px solid var(--line); }
+  .dot.current { background:var(--accent); border-color:var(--accent); }
+  .dot.done { background:var(--accent2); border-color:var(--accent2); }
+  .steps { margin:6px 0 12px; padding-left:24px; }
+  .steps li { margin:8px 0; }
+  .confirm { background:var(--soft); border:2px solid var(--line); border-radius:14px;
+    padding:12px 14px; margin:14px 0; }
+  .checkline { display:flex; gap:12px; align-items:flex-start; cursor:pointer; font-weight:600; }
+  .checkline input { width:28px; height:28px; flex:none; margin-top:2px; accent-color:var(--accent2); }
+  button { font:inherit; color:var(--ink); background:#fff; border:2px solid var(--line);
+    border-radius:14px; padding:12px 16px; cursor:pointer; min-height:48px; }
+  button:hover:not(:disabled) { border-color:#b7ab95; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid #1d6fd8; outline-offset:2px; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:800; }
+  button.primary:hover:not(:disabled) { filter:brightness(1.06); }
+  button.big { width:100%; min-height:60px; font-size:20px; margin-top:6px; }
+  .task-top { display:flex; flex-direction:column; gap:4px; margin:4px 0 12px; }
+  .pill { display:inline-block; align-self:flex-start; margin:0; padding:4px 12px;
+    border-radius:999px; background:var(--accent-soft); border:2px solid var(--accent);
+    color:#7c2d12; font-weight:800; font-size:15px; }
+  .brief { background:var(--soft); border:2px solid var(--line); border-radius:14px;
+    padding:12px 14px; margin:0 0 12px; }
+  .label { display:block; font-weight:800; font-size:14px; text-transform:uppercase;
+    letter-spacing:.03em; color:var(--muted); margin-bottom:4px; }
+  .brief p { margin:0; }
+  .sets { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+  .set { background:var(--card); border:2px solid var(--line); border-radius:18px; padding:14px; }
+  .set.choosing { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .take { background:#fff; border:2px solid var(--line); border-radius:14px; padding:12px 14px; margin:10px 0; }
+  .take-tag { font-weight:800; font-size:14px; text-transform:uppercase; letter-spacing:.03em;
+    color:var(--muted); margin-bottom:4px; }
+  pre.lyric { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; line-height:1.55; }
+  .choice-card { border-color:var(--accent); }
+  .choice-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0 8px; }
+  .choice-btn { min-height:64px; font-size:20px; font-weight:800; }
+  .choice-btn[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .field { margin:12px 0 4px; }
+  .conf-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .conf-btn { font-weight:700; min-height:52px; }
+  .conf-btn[aria-pressed="true"] { background:var(--accent2); border-color:var(--accent2); color:#fff; }
+  textarea { width:100%; font:inherit; padding:10px 12px; border:2px solid var(--line);
+    border-radius:12px; resize:vertical; background:#fff; color:var(--ink); }
+  .nav-row { display:flex; gap:10px; justify-content:space-between; margin-top:14px; }
+  .nav-row #next-btn { flex:1; max-width:420px; }
+  .status { min-height:26px; font-weight:700; margin-top:10px; }
+  .status.ok { color:var(--accent2); }
+  .status.err { color:var(--err); }
+  .summary { margin:12px 0; }
+  .summary-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    background:var(--soft); border:2px solid var(--line); border-radius:14px;
+    padding:10px 12px; margin:8px 0; }
+  .summary-row .s-task { font-weight:700; flex:1 1 220px; }
+  .summary-row .s-choice { font-weight:800; font-size:20px; }
+  .summary-row .s-extra { color:var(--muted); font-size:15px; flex:1 1 100%; }
+  .summary-row .change-btn { padding:8px 12px; min-height:44px; }
+  #copy-btn { display:block; width:100%; margin-top:10px; }
+  details.fallback { margin:12px 0; background:var(--soft); border:2px solid var(--line);
+    border-radius:14px; padding:10px 14px; }
+  details.fallback summary { cursor:pointer; font-weight:700; }
+  details.fallback textarea { margin-top:8px; font-size:13px; font-family:ui-monospace,Consolas,monospace; }
+  button.linklike { border:none; background:none; padding:8px 0; margin-top:6px; color:var(--muted);
+    text-decoration:underline; min-height:40px; }
+  footer.foot { padding-top:6px; padding-bottom:40px; margin-top:10px; color:var(--muted); font-size:15px; }
+  @media (max-width:860px) { .sets { grid-template-columns:1fr; } }
+  @media (min-width:861px) { .sets { display:grid; } }
+  @media (max-width:480px) {
+    .card { padding:14px; border-radius:16px; }
+    .choice-row { gap:8px; }
+    .choice-btn { font-size:18px; padding:10px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Taktwerk · Blinder A/B-Test</p>
+    <h1 id="page-title">Blind A/B, Runde 2</h1>
+    <p class="lede" id="page-lede">5 Aufgaben · ca. 20–25 Minuten · nur Text, kein Beat</p>
+    <div id="progress-wrap" class="progress-wrap" hidden>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="muted small" id="progress-text" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="screen-intro" class="card">
+    <h2>So funktioniert's</h2>
+    <ol class="steps">
+      <li><strong>Lesen:</strong> Jede Aufgabe zeigt einen Auftrag und zwei Sets (A und B). Jedes Set hat drei Versionen.</li>
+      <li><strong>Wählen:</strong> Tippe auf das Set, das du lieber selbst geschrieben hättest. Nicht die beste einzelne Version, sondern das ganze Set. Ein Unentschieden gibt es nicht.</li>
+      <li><strong>Zurückschicken:</strong> Am Ende speicherst du eine Datei und schickst sie der Person, die dir diese Seite gegeben hat.</li>
+    </ol>
+    <p class="muted small">Du liest nur Text: kein Beat, keine Aufnahme. Bewerte, was auf der Seite steht. Deine Wahl kannst du ändern, solange du nicht fertig bist. Alles bleibt auf deinem Gerät – nichts wird hochgeladen.</p>
+    <div class="confirm">
+      <label class="checkline" for="confirm-check">
+        <input type="checkbox" id="confirm-check">
+        <span>Ich bestätige: Deutsch ist meine Mutter- oder nahezu Muttersprache. Ich kenne die Texte nicht. Ich arbeite allein, frage keine KI und spreche mit niemandem über meine Auswahl, bis alle drei zurück sind.</span>
+      </label>
+    </div>
+    <button id="start-btn" class="primary big" disabled>Los geht's</button>
+    <p class="muted small" id="resume-note" hidden></p>
+  </section>
+
+  <section id="screen-task" hidden>
+    <div class="task-top">
+      <p class="pill" id="task-counter">Aufgabe 1 von 5</p>
+      <h2 id="task-title"></h2>
+    </div>
+    <div class="brief"><span class="label">Auftrag</span><p id="task-brief"></p></div>
+    <div class="sets">
+      <section class="set" id="set-A"><h3>Set A</h3><div id="takes-A"></div></section>
+      <section class="set" id="set-B"><h3>Set B</h3><div id="takes-B"></div></section>
+    </div>
+    <div class="card choice-card" id="choice-card">
+      <h3>Welches Set ist besser?</h3>
+      <p class="muted small">Das Set, das du lieber selbst geschrieben hättest.</p>
+      <div class="choice-row" role="group" aria-label="Wahl">
+        <button id="choose-A" class="choice-btn" aria-pressed="false">Set A ist besser</button>
+        <button id="choose-B" class="choice-btn" aria-pressed="false">Set B ist besser</button>
+      </div>
+      <div id="optional" hidden>
+        <div class="field">
+          <span class="label">Wie sicher bist du? (optional)</span>
+          <div class="conf-row" id="conf-row" role="group" aria-label="Sicherheit">
+            <button class="conf-btn" data-conf="1" aria-pressed="false">1 · geraten</button>
+            <button class="conf-btn" data-conf="2" aria-pressed="false">2 · mittel</button>
+            <button class="conf-btn" data-conf="3" aria-pressed="false">3 · klar</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="reason-input">Schwächste Zeile oder Grund (optional)</label>
+          <textarea id="reason-input" rows="2" maxlength="300" placeholder="Ein Satz reicht. Die Wahl zählt."></textarea>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button id="back-btn">← Zurück</button>
+        <button id="next-btn" class="primary" disabled>Weiter →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-done" hidden>
+    <div class="card">
+      <h2>Fertig – deine Antworten</h2>
+      <p class="muted">Prüfe kurz deine fünf Wahlen. Du kannst jede noch ändern.</p>
+      <div id="summary" class="summary"></div>
+      <button id="download-btn" class="primary big">Antwortdatei speichern</button>
+      <p id="download-status" class="status" role="status" aria-live="polite"></p>
+      <button id="copy-btn">Antwortblock kopieren (falls du keine Datei schicken kannst)</button>
+      <p class="muted small">Schick die gespeicherte Datei <strong id="file-name-note">T04.md</strong> an die Person, die dir diese Seite geschickt hat – genau diese eine Datei, du musst nichts weiter ändern. Sie enthält nur deine fünf Wahlen und optional deine Notizen; die Texte oben bleiben unverändert.</p>
+      <details class="fallback">
+        <summary>Download klappt nicht? Gesamten Datei-Text anzeigen</summary>
+        <p class="muted small">Alles markieren, kopieren, in eine Datei <strong id="file-name-note-2">T04.md</strong> einfügen und schicken.</p>
+        <textarea id="full-text" rows="8" readonly></textarea>
+      </details>
+      <button id="reset-btn" class="linklike">Alles zurücksetzen</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  Taktwerk · Dieser Test läuft komplett in deinem Browser. Nichts wird gesendet oder gespeichert, außer auf deinem Gerät.
+</footer>
+
+<script type="application/json" id="page-data">__LISTENER_PAGE_DATA__</script>
+<script>
+"use strict";
+/* ===== pure core functions (no DOM; node-testable) ===== */
+const ANSWER_HEADER = "## Deine Antwort";
+
+function cleanReason(value) {
+  return String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, 300);
+}
+
+function splitAtAnswerHeader(raw) {
+  const first = raw.indexOf(ANSWER_HEADER);
+  if (first < 0 || raw.indexOf(ANSWER_HEADER, first + 1) !== -1) {
+    throw new Error("Die Vorlage hat keinen eindeutigen Antwort-Abschnitt.");
+  }
+  return [raw.slice(0, first), raw.slice(first)];
+}
+
+function allAnswered(tasks, answers) {
+  return tasks.every((t) => {
+    const a = answers && answers[t.id];
+    return !!a && (a.choice === "A" || a.choice === "B");
+  });
+}
+
+function buildCompletedText(raw, tasks, answers) {
+  const [head, tail0] = splitAtAnswerHeader(raw);
+  let tail = tail0;
+  for (const task of tasks) {
+    const id = task.id;
+    const a = answers && answers[id];
+    if (!a || (a.choice !== "A" && a.choice !== "B")) {
+      throw new Error("Keine Wahl für " + id + ".");
+    }
+    const choiceRe = new RegExp("^" + id + ": _[ \\t]*$", "m");
+    if (!choiceRe.test(tail)) throw new Error("Platzhalter fehlt: " + id);
+    tail = tail.replace(choiceRe, id + ": " + a.choice);
+    if (a.conf === 1 || a.conf === 2 || a.conf === 3) {
+      const confRe = new RegExp("^" + id + " conf: _[ \\t]*$", "m");
+      if (!confRe.test(tail)) throw new Error("Sicherheits-Platzhalter fehlt: " + id);
+      tail = tail.replace(confRe, id + " conf: " + a.conf);
+    }
+    const reason = cleanReason(a.reason);
+    if (reason) {
+      const reasonRe = new RegExp("^" + id + " reason:[ \\t]*$", "m");
+      if (!reasonRe.test(tail)) throw new Error("Grund-Platzhalter fehlt: " + id);
+      tail = tail.replace(reasonRe, () => id + " reason: " + reason);
+    }
+  }
+  return head + tail;
+}
+
+function buildAnswerBlock(raw, tasks, answers) {
+  const completed = buildCompletedText(raw, tasks, answers);
+  return splitAtAnswerHeader(completed)[1];
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { ANSWER_HEADER, cleanReason, allAnswered, buildCompletedText, buildAnswerBlock };
+}
+
+/* ===== page ===== */
+if (typeof document !== "undefined") {
+  const DATA = JSON.parse(document.getElementById("page-data").textContent);
+  const TASKS = DATA.tasks;
+  const LISTENER = DATA.listener;
+  const RAW = DATA.raw;
+  const FILE_NAME = LISTENER + ".md";
+  const STATE_KEY = "taktwerk-blind-" + LISTENER + "-v1";
+
+  function freshState() {
+    return { v: 1, confirmed: false, screen: "intro", index: 0, answers: {} };
+  }
+  let state = freshState();
+  let resumeFound = false;
+
+  function saveState() {
+    try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) { /* in-memory only */ }
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STATE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return;
+      const next = freshState();
+      next.confirmed = parsed.confirmed === true;
+      next.screen = ["intro", "task", "done"].includes(parsed.screen) ? parsed.screen : "intro";
+      next.index = Number.isInteger(parsed.index) ? Math.max(0, Math.min(TASKS.length - 1, parsed.index)) : 0;
+      if (parsed.answers && typeof parsed.answers === "object") {
+        for (const task of TASKS) {
+          const a = parsed.answers[task.id];
+          if (!a || typeof a !== "object") continue;
+          next.answers[task.id] = {
+            choice: a.choice === "A" || a.choice === "B" ? a.choice : "",
+            conf: a.conf === 1 || a.conf === 2 || a.conf === 3 ? a.conf : null,
+            reason: typeof a.reason === "string" ? a.reason.slice(0, 300) : "",
+          };
+        }
+      }
+      state = next;
+      resumeFound = Object.keys(state.answers).length > 0 || state.screen !== "intro" || state.confirmed;
+    } catch (e) { state = freshState(); }
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  function answerFor(id) {
+    if (!state.answers[id]) state.answers[id] = { choice: "", conf: null, reason: "" };
+    return state.answers[id];
+  }
+
+  function renderProgress() {
+    const wrap = $("progress-wrap");
+    const show = state.screen !== "intro";
+    wrap.hidden = !show;
+    if (!show) return;
+    const dots = $("dots");
+    clear(dots);
+    TASKS.forEach((t, i) => {
+      const a = state.answers[t.id];
+      const d = el("span", "dot");
+      if (a && (a.choice === "A" || a.choice === "B")) d.classList.add("done");
+      if (state.screen === "task" && i === state.index) d.classList.add("current");
+      dots.appendChild(d);
+    });
+    if (state.screen === "done") {
+      $("progress-text").textContent = "Alle 5 Aufgaben gewählt.";
+    } else {
+      const answered = TASKS.filter((t) => {
+        const a = state.answers[t.id];
+        return a && (a.choice === "A" || a.choice === "B");
+      }).length;
+      $("progress-text").textContent = "Aufgabe " + (state.index + 1) + " von " + TASKS.length + " · " + answered + " gewählt";
+    }
+  }
+
+  function renderIntro() {
+    $("confirm-check").checked = state.confirmed;
+    $("start-btn").disabled = !state.confirmed;
+    const note = $("resume-note");
+    if (resumeFound) {
+      note.hidden = false;
+      note.textContent = "Deine bisherigen Eingaben wurden auf diesem Gerät gefunden. Du machst dort weiter, wo du aufgehört hast.";
+    } else {
+      note.hidden = true;
+    }
+    $("start-btn").textContent = resumeFound && state.screen !== "intro" ? "Weiter" : "Los geht's";
+  }
+
+  function renderTakes(side, takes) {
+    const box = $("takes-" + side);
+    clear(box);
+    takes.forEach((text, i) => {
+      const card = el("div", "take");
+      card.appendChild(el("div", "take-tag", "Version " + (i + 1)));
+      const pre = el("pre", "lyric", text.trim());
+      card.appendChild(pre);
+      box.appendChild(card);
+    });
+  }
+
+  function renderTask() {
+    const task = TASKS[state.index];
+    const ans = answerFor(task.id);
+    $("task-counter").textContent = "Aufgabe " + (state.index + 1) + " von " + TASKS.length;
+    $("task-title").textContent = task.title;
+    $("task-brief").textContent = task.brief;
+    renderTakes("A", task.sets.A);
+    renderTakes("B", task.sets.B);
+    const chosen = ans.choice === "A" || ans.choice === "B";
+    for (const side of ["A", "B"]) {
+      $("choose-" + side).setAttribute("aria-pressed", String(ans.choice === side));
+      $("set-" + side).classList.toggle("choosing", ans.choice === side);
+    }
+    $("optional").hidden = !chosen;
+    $("reason-input").value = ans.reason;
+    document.querySelectorAll(".conf-btn").forEach((btn) => {
+      const v = Number(btn.dataset.conf);
+      btn.setAttribute("aria-pressed", String(ans.conf === v));
+    });
+    $("next-btn").disabled = !chosen;
+    $("next-btn").textContent = state.index === TASKS.length - 1 ? "Fertig – Antwortdatei" : "Weiter →";
+    $("back-btn").textContent = state.index === 0 ? "← Zum Start" : "← Zurück";
+    renderProgress();
+  }
+
+  function renderSummary() {
+    const box = $("summary");
+    clear(box);
+    TASKS.forEach((task, i) => {
+      const a = state.answers[task.id] || { choice: "", conf: null, reason: "" };
+      const row = el("div", "summary-row");
+      row.appendChild(el("span", "s-task", "Aufgabe " + (i + 1) + " · " + task.title));
+      row.appendChild(el("strong", "s-choice", "Set " + (a.choice || "–")));
+      const extra = [];
+      if (a.conf) extra.push("Sicherheit " + a.conf + " von 3");
+      const reason = cleanReason(a.reason);
+      if (reason) extra.push("Notiz: „" + reason + "“");
+      if (extra.length) row.appendChild(el("span", "s-extra", extra.join(" · ")));
+      const btn = el("button", "change-btn", "ändern");
+      btn.type = "button";
+      btn.addEventListener("click", () => {
+        state.screen = "task";
+        state.index = i;
+        saveState();
+        render();
+      });
+      row.appendChild(btn);
+      box.appendChild(row);
+    });
+  }
+
+  function renderDone() {
+    renderSummary();
+    $("download-btn").textContent = "Antwortdatei speichern (" + FILE_NAME + ")";
+    $("file-name-note").textContent = FILE_NAME;
+    $("file-name-note-2").textContent = FILE_NAME;
+    $("download-status").textContent = "";
+    $("download-status").className = "status";
+    try {
+      $("full-text").value = buildCompletedText(RAW, TASKS, state.answers);
+    } catch (e) {
+      $("full-text").value = "";
+    }
+  }
+
+  function render() {
+    $("screen-intro").hidden = state.screen !== "intro";
+    $("screen-task").hidden = state.screen !== "task";
+    $("screen-done").hidden = state.screen !== "done";
+    renderProgress();
+    if (state.screen === "intro") renderIntro();
+    else if (state.screen === "task") renderTask();
+    else renderDone();
+    window.scrollTo(0, 0);
+  }
+
+  function downloadText(name, text) {
+    const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }
+
+  function copyText(text, statusNode, okMessage) {
+    const done = (ok) => {
+      statusNode.textContent = ok
+        ? okMessage
+        : "Kopieren hat nicht geklappt. Öffne unten „Gesamten Datei-Text anzeigen“ und kopiere den Text von Hand.";
+      statusNode.className = "status " + (ok ? "ok" : "err");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => done(true), () => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      done(ok);
+    } catch (e) { done(false); }
+  }
+
+  function initPage() {
+    $("page-title").textContent = LISTENER + " – Blind A/B, Runde 2";
+    $("confirm-check").addEventListener("change", (e) => {
+      state.confirmed = e.target.checked;
+      $("start-btn").disabled = !state.confirmed;
+      saveState();
+    });
+    $("start-btn").addEventListener("click", () => {
+      if (!state.confirmed) return;
+      state.screen = "task";
+      saveState();
+      render();
+    });
+    for (const side of ["A", "B"]) {
+      $("choose-" + side).addEventListener("click", () => {
+        const task = TASKS[state.index];
+        const ans = answerFor(task.id);
+        ans.choice = side;
+        saveState();
+        renderTask();
+      });
+    }
+    document.querySelectorAll(".conf-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const task = TASKS[state.index];
+        const ans = answerFor(task.id);
+        const v = Number(btn.dataset.conf);
+        ans.conf = ans.conf === v ? null : v;
+        saveState();
+        renderTask();
+      });
+    });
+    $("reason-input").addEventListener("input", (e) => {
+      const task = TASKS[state.index];
+      const ans = answerFor(task.id);
+      ans.reason = e.target.value.slice(0, 300);
+      saveState();
+    });
+    $("back-btn").addEventListener("click", () => {
+      if (state.index === 0) state.screen = "intro";
+      else state.index -= 1;
+      saveState();
+      render();
+    });
+    $("next-btn").addEventListener("click", () => {
+      const task = TASKS[state.index];
+      const a = state.answers[task.id];
+      if (!a || (a.choice !== "A" && a.choice !== "B")) return;
+      if (state.index === TASKS.length - 1) state.screen = "done";
+      else state.index += 1;
+      saveState();
+      render();
+    });
+    $("download-btn").addEventListener("click", () => {
+      const status = $("download-status");
+      try {
+        if (!allAnswered(TASKS, state.answers)) throw new Error("Bitte erst alle 5 Aufgaben wählen.");
+        const text = buildCompletedText(RAW, TASKS, state.answers);
+        $("full-text").value = text;
+        downloadText(FILE_NAME, text);
+        status.textContent = "✓ " + FILE_NAME + " gespeichert. Jetzt zurückschicken.";
+        status.className = "status ok";
+      } catch (e) {
+        status.textContent = "Das hat nicht geklappt: " + e.message;
+        status.className = "status err";
+      }
+    });
+    $("copy-btn").addEventListener("click", () => {
+      const status = $("download-status");
+      try {
+        if (!allAnswered(TASKS, state.answers)) throw new Error("Bitte erst alle 5 Aufgaben wählen.");
+        const block = buildAnswerBlock(RAW, TASKS, state.answers);
+        copyText(block, status, "✓ Antwortblock kopiert. Jetzt in den Chat einfügen.");
+      } catch (e) {
+        status.textContent = "Das hat nicht geklappt: " + e.message;
+        status.className = "status err";
+      }
+    });
+    $("reset-btn").addEventListener("click", () => {
+      if (!confirm("Wirklich alles zurücksetzen? Deine Antworten auf diesem Gerät werden gelöscht.")) return;
+      try { localStorage.removeItem(STATE_KEY); } catch (e) { /* ignore */ }
+      state = freshState();
+      resumeFound = false;
+      render();
+    });
+    loadState();
+    render();
+    window.addEventListener("beforeunload", saveState);
+  }
+
+  initPage();
+}
+</script>
+</body>
+</html>

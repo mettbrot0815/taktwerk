@@ -85,6 +85,7 @@ python .github/eval/pilot/make_blind.py --self-test
 python .github/eval/pilot/r2/extract.py --self-test
 python .github/eval/pilot/r2/decode.py --self-test
 python .github/eval/pilot/r2/make_packs.py --self-test
+python .github/eval/pilot/r2/make_listener_page.py --self-test
 python .github/eval/pilot/r2/merge.py --self-test
 ```
 
