@@ -19,6 +19,18 @@
   Takedown details stay in owner-local records. No skill-content or
   package-asset change.
 
+## 5.25.4 - 2026-12-22
+
+Checker wording fix over 5.25.3, beta label intact. `check_song.py` no longer
+warns when the `TITLE` does not appear in the lyric or in the chorus: title
+placements are craft guidance (`references/craft.md`, `references/rap.md`), not
+a rule, and title occurrences remain reported as the `title mentions`
+statistic. `craft.md` now says conditional placement (if the hook uses the
+title), `references/scripts.md` documents the stat, and
+`scripts/check_rap_examples.py` drops its old title-warning exemption.
+Manifest (`metadata.manifest_sha256`) refreshed for 5.25.4; no other checker
+rules changed.
+
 ## 5.25.3 - 2026-12-22
 
 Update-check hardening patch over `v5.25.2`, beta label intact. `SKILL.md`

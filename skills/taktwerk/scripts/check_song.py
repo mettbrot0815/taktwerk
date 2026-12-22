@@ -1233,13 +1233,6 @@ def check(
         # chorus-majority hooks stay silent.
         if outside > inside and hook_count > best_other_global:
             warnings.append(f"most repeated line sits outside the chorus: {hook!r}")
-    if title and title_hits(title, secs) == 0:
-        warnings.append("title never appears in the lyric; fine if deliberate")
-    elif title and chorus_sections and title_hits(title, chorus_sections) == 0:
-        warnings.append(
-            "title never appears in the chorus; a title phrase at the hook's "
-            "first or last line is easier to remember (fine if deliberate)"
-        )
 
     def _syllables(lines: list[str]) -> list[int]:
         return [
@@ -1766,7 +1759,9 @@ def self_test() -> int:
             "We go down to the river\nWe go down to the river",
         )
         assert any("final chorus differs" in w for w in warns_for(two_off))
-        assert any("title never appears" in w for w in warns_for(good))
+        # Title appearance is reported in the stats, never warned: repeating
+        # or placing the title is craft guidance, not a checker rule.
+        assert not any("title" in w for w in warns_for(good))
         dense_chorus = (
             "TITLE: River Song\n"
             "STYLE: English vocals, pop at 112 BPM, bright piano, warm bass, live drums, "
@@ -1782,7 +1777,7 @@ def self_test() -> int:
         )
         dense_warns = warns_for(dense_chorus)
         assert any("chorus averages" in w for w in dense_warns), dense_warns
-        assert any("title never appears in the chorus" in w for w in dense_warns), dense_warns
+        assert not any("title" in w for w in dense_warns), dense_warns
         rap_dense = dense_chorus.replace("pop at 112 BPM", "Deutschrap at 90 BPM, boom-bap drums")
         assert not any("chorus averages" in w for w in warns_for(rap_dense))
         verse_repeat = good.replace(
@@ -2075,7 +2070,9 @@ def self_test() -> int:
             "[End]\n"
         )
         substring_warns = warns_for(substring)
-        assert any("title never appears" in w for w in substring_warns), substring_warns
+        assert not any("title never appears" in w for w in substring_warns), substring_warns
+        substring_data, _, _ = analyze(p)
+        assert substring_data["title_mentions"] == 0, substring_data
 
         untagged = Path(tmp) / "untagged.txt"
         untagged.write_text(
