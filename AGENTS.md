@@ -128,9 +128,11 @@ is issue-only: never push work to its `main`.
 - CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, all core
   self-tests (including `doctor.py --self-test`), the beta-package self-test,
   annotated rap-example validation and every example file on Windows
-  (official); a separate Linux/macOS core job runs the same stdlib core checks
-  as best effort (experimental). A second Windows `optional-tools` job installs
-  gruut/librosa/faster-whisper and runs the G2P and audio smoke tests. Secret
+  (official); a separate `portability` job runs the same stdlib core checks on
+  Ubuntu on every PR and on macOS on `main` pushes/manual runs, as best effort
+  (experimental). A second Windows `optional-tools` job installs
+  gruut/librosa/faster-whisper (pip wheels cached by lock hash) and runs the G2P
+  and audio smoke tests. Secret
   scanning runs in pre-commit and in the dedicated CI `secret-scan` job. No
   skipped steps. `optional-tools` and `secret-scan` are required checks
   alongside the Windows core job; changing branch protection is an owner

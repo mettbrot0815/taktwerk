@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,8 +24,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/ci-requirements.txt
       - name: Install linters and tokenizer
-        run: pip install ruff==0.15.20 tiktoken==0.12.0
+        run: >-
+          pip install --no-compile --disable-pip-version-check
+          -r .github/ci-requirements.txt
       - name: Ruff lint
         run: ruff check .
       - name: Ruff format
@@ -97,7 +102,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # macOS hosted runners often queue; keep macOS on main pushes and manual
+        # runs, Ubuntu on every PR. macOS core stays best effort / experimental.
+        os: >-
+          ${{ fromJSON(github.event_name == 'pull_request' &&
+          '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -140,9 +149,14 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            skills/taktwerk/tools/locks/gruut.lock
+            skills/taktwerk/tools/locks/audio.lock
+            skills/taktwerk/tools/locks/transcribe.lock
       - name: Install optional tools
         run: >-
-          pip install --require-hashes
+          pip install --no-compile --disable-pip-version-check --require-hashes
           -r skills/taktwerk/tools/locks/gruut.lock -r skills/taktwerk/tools/locks/audio.lock
           -r skills/taktwerk/tools/locks/transcribe.lock
       - name: Setup wizard self-test
