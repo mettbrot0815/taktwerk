@@ -8,7 +8,7 @@ Usage:
     python make_packs.py --samples out/blind-test-r2/clean \
         --briefs briefs.json --out out/blind-test-r2/packs \
         --key out/blind-test-r2/key.json --model opencode/deepseek-v4.1-flash-free \
-        --skill-commit 7d1a02d
+        --skill-commit 8b36c87
 """
 
 from __future__ import annotations

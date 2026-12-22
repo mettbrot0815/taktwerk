@@ -1,7 +1,7 @@
 # Genre expansion in Taktwerk: research note
 
 **Status:** research note on branch `research/genre-expansion-2026-12-19`, written
-2026-12-19 against `main` `1c7fd83` (after PR #158). Decision pending. Docs-only:
+2026-12-19 against `main` `ecfe999` (after PR #158). Decision pending. Docs-only:
 no skill content, references, scripts, renders, credits or version bump.
 
 Labels follow `AGENTS.md`:
@@ -162,7 +162,7 @@ From `git log --follow -- references/genres.md` and the file at each commit:
 | 12-09 | `3fde5fb` | +Hamburger Schule, +Karneval / Kölsche Musik, +Mittelalter-Rock → 36 cards; counts updated in `SKILL.md` and `HANDOVER.md`. |
 | 12-10 | `43e7e14` | 5.9.0; among many changes, `validate_skill.py` gained the `COUNT_RE` check comparing README/SKILL/HANDOVER genre counts with `###` headings in `genres.md`. |
 | 12-10 | `55d27cc` | Dark Deutschrap variant added inside the existing Deutschrap card (no new heading). |
-| 12-17/18 | `959ab8e`, `d5ce3e9`, `f0b1e78` | v6.1 stacking guard and clean-lead rewrite: all cards made dry-first, opt-in stacks; `genres.md` changed 149 lines in `f0b1e78`. |
+| 12-17/18 | `8478acb`, `462da1e`, `115d060` | v6.1 stacking guard and clean-lead rewrite: all cards made dry-first, opt-in stacks; `genres.md` changed 149 lines in `115d060`. |
 
 Facts:
 
@@ -851,7 +851,7 @@ taktwerk's beta package must still work standalone.
 
 ## 6. How Taktwerk was checked for this note
 
-Checked on 2026-12-19 on `main` `1c7fd83` before creating the research branch:
+Checked on 2026-12-19 on `main` `ecfe999` before creating the research branch:
 
 - **Mailbox:** owner-local private mailbox checked (not documented in this
   public repo) → 0 open issues; no mailbox work this session.
@@ -926,7 +926,7 @@ Checked on 2026-12-19 on `main` `1c7fd83` before creating the research branch:
 
 ## 8. Sources and evidence
 
-Internal (all repo-relative; checked 2026-12-19 at `1c7fd83`):
+Internal (all repo-relative; checked 2026-12-19 at `ecfe999`):
 
 - `AGENTS.md` — hard rules, claim labels, "When adding a genre", update
   protocol, layout rules.
@@ -947,7 +947,7 @@ Internal (all repo-relative; checked 2026-12-19 at `1c7fd83`):
 - `HANDOVER.md`, `RESEARCH-TODO.md`, `QUALITY-TODO.md`, `CHANGELOG.md` — state,
   open evidence, parked items, Track C brand facts, decisions.
 - Git history of `references/genres.md` (`fff63b6`, `5161644`, `6359b5d`,
-  `3fde5fb`, `43e7e14`, `55d27cc`, `959ab8e`, `d5ce3e9`, `f0b1e78`) and
+  `3fde5fb`, `43e7e14`, `55d27cc`, `8478acb`, `462da1e`, `115d060`) and
   `git show fff63b6:references/genres.md` vs its `CHANGELOG.md`.
 - `examples/` and `examples/README.md` — fixture roles and limits.
 

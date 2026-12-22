@@ -13,12 +13,12 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.25.1, released on `main` `2072869` (PR #184 merge, 2026-12-22).
-  Latest published tag is `v5.25.1` on `2072869`; the previous tag `v5.25.0`
-  on `6732902` stays as published (its GitHub Release annotated superseded);
-  prior release `v5.24.0` on `51c8eb9`.
+- Version: 5.25.1, released on `main` `d9c9332` (PR #184 merge, 2026-12-22).
+  Latest published tag is `v5.25.1` on `d9c9332`; the previous tag `v5.25.0`
+  on `1549daf` stays as published (its GitHub Release annotated superseded);
+  prior release `v5.24.0` on `3a05339`.
 - 5.25.1 installability fix (2026-12-22): branch `release/5.25.1-install-fix`
-  off `6732902`, commit `06fd1f2`, merged in PR #184 (`2072869`); annotated tag
+  off `1549daf`, commit `7cafeee`, merged in PR #184 (`d9c9332`); annotated tag
   `v5.25.1`, pre-release GitHub Release with asset `taktwerk-beta-5.25.1.zip`
   (355,601 bytes, SHA-256
   `08406a251d32a9b17f5c4bf79316f4e61f09bcfdcc526df38543883511614ac5`). It quotes
@@ -34,11 +34,17 @@ do not own it.
   had `checks (windows-latest)`, `portability (ubuntu-latest)`,
   `optional-tools` and `secret-scan` green while `portability (macos-latest)`
   waited 15 minutes without a runner and was cancelled by GitHub (twice); the
-  post-merge run 50981677000 on `2072869` then succeeded on all five jobs,
+  post-merge run 50981677000 on `d9c9332` then succeeded on all five jobs,
   including `portability (macos-latest)`.
-- 5.25.0 release (2026-12-22): branch `release/5.25.0-hardening` off `1f7d6e6`
+- History scrub (2026-12-22): all commits re-created without the third-party
+  name/handle and private-mailbox path (trees and commit messages); all
+  branches and tags force-updated with the ruleset temporarily disabled and
+  restored active; stale commit references in current docs/eval records
+  remapped. GitHub PR refs and cached views may still serve old objects until
+  GitHub purges them.
+- 5.25.0 release (2026-12-22): branch `release/5.25.0-hardening` off `9269175`
   (PR #182 merge), 33 tracked files plus new `references/scripts.md`, merged in
-  PR #183 (`15522b6`, merge `6732902`); annotated tag `v5.25.0`;
+  PR #183 (`a550333`, merge `1549daf`); annotated tag `v5.25.0`;
   pre-release GitHub Release `Taktwerk 5.25.0 (beta)` with asset
   `taktwerk-beta-5.25.0.zip` (355,125 bytes, SHA-256
   `584dcab530791447648443f5601fc2389849ab4d5b4a25d9bcc43bf394bfeb2a`); PR CI
@@ -46,12 +52,12 @@ do not own it.
   Audit/recommendation files and probes stay outside git under
   `taktwerk-business/reviews/skill-audits/`. `Protect main` (ruleset 29248242)
   now requires `checks (windows-latest)`, `optional-tools` and `secret-scan`,
-  with no bypass actors; no history rewrite and no credits spent.
+  with no bypass actors; no credits spent.
 - Git state: `main` holds the `v5.25.1` beta release (pre-release GitHub
   Release, 2026-12-22; install fixed) over the `v5.25.0` release and the earlier
   post-`v5.23.2` work:
-  audit, tooling, eval and docs PRs through #167 (merge `f62528c`, 2026-12-21;
-  base PR #145 `45da28e`): native-review page, Windows-only support, B4
+  audit, tooling, eval and docs PRs through #167 (merge `d7ea77a`, 2026-12-21;
+  base PR #145 `d9ccd04`): native-review page, Windows-only support, B4
   experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
   clean-lead protocol and chorus/hall stacking guard, slider labelling, scope
   wording, dated changelog, per-session mailbox watch rule, Dependabot pip
@@ -59,48 +65,48 @@ do not own it.
   eval metadata and lock comments, the registered craft-suite runner, the 36 B3
   samples/ledger in PR #146, the prompt-v2 fixes, packaged-install isolation
   and 12-slot B3 rerun in PR #148, the Track C research and handover refresh
-  in PR #149, the live docs sync in PR #150 (`74ab862`), the stripped v6.1
-  clean-lead test finding + mailbox cursor in PR #151 (`090c728`), and the
+  in PR #149, the live docs sync in PR #150 (`e02a0e5`), the stripped v6.1
+  clean-lead test finding + mailbox cursor in PR #151 (`a142f94`), and the
   `SKILL.md` reference-index pointer to the v6.1 clean-lead/stadium-choir/hall
-  guard in PR #152 (`1da14e6`, merge `3e90f65`), the two read-only probe
+  guard in PR #152 (`ebc0386`, merge `e71008f`), the two read-only probe
   workflow fixes (quick-fragment routing, second-reader completion) in PR #153
-  (merge `961d0d3`), the docs-only PR #154 (`2275ac1`) recording the PR #153
+  (merge `23d59bd`), the docs-only PR #154 (`119b832`) recording the PR #153
   merge and tester-agent sync, the startup-warning register in PR #156 (merge
-  `ef3ca64`, 2026-12-19): `SKILL.md` top warning block,
+  `00bf6e9`, 2026-12-19): `SKILL.md` top warning block,
   `references/known-issues.md`, `doctor.py` known-issues preflight, and the
-  2026-12-19 eval follow-up in PR #157 (merge `adb3020`): `W13-2`/`W14-2`,
+  2026-12-19 eval follow-up in PR #157 (merge `f0fa8a8`): `W13-2`/`W14-2`,
   B14/DEEP manual checks and RESULTS/HANDOVER/QUALITY/RESEARCH records;
   since #157: PR #158 eval follow-up, PR #159/#160 genre-expansion research
   note (English + German), PR #162 native-review page simplification, PR #163
   Agensi mail task dropped, PR #164 Track C deferred, PR #165 test-only hard
   Exclude lists removed, PR #166 R2 native-review ask + local Gmail mail-check
   cleanup, PR #167 suspected style-tag / v6.1 risk-word checker warnings
-  (`6d98c77`), and PR #169 (merge `886a22d`, 2026-12-22): binding
+  (`0f88375`), and PR #169 (merge `1fa1b89`, 2026-12-22): binding
   delivery/flow pass (`references/delivery.md`, cross-links, `check_song.py`
-  bare-header and breath-tag warnings, commit `7578e74`) plus the scale rework
-  (`77b75ce`): wizard Q3's number is the hardness meter and the per-section
+  bare-header and breath-tag warnings, commit `9cafe8b`) plus the scale rework
+  (`76de308`): wizard Q3's number is the hardness meter and the per-section
   delivery map uses named low/medium/high energy relative to the track; PR
-  #170 (merge `9ec9f55`) refreshed this handover through #169; PR #171 (merge
-  `79bf4e8`) labelled the delivery thresholds as editorial and reconciled the
-  cue-free checker warning; PR #172 (merge `f5f3b8e`): render gate for every
+  #170 (merge `9adba7b`) refreshed this handover through #169; PR #171 (merge
+  `299b284`) labelled the delivery thresholds as editorial and reconciled the
+  cue-free checker warning; PR #172 (merge `ee40efa`): render gate for every
   generation, version-2 feedback flow that re-fills every brief/package/
   generation box, DEEP evidence and every warning repeated on every version
-  (`1fb0b3e`, `005932a`), and `flow_check.py`/`rhyme_lab.py` accept `--rap` as
-  a no-op; PR #173 (merge `6df2725`) refreshed this handover through #172;
-  PR #174 (merge `0f93fec`) updated `README.md` and `BETA-README.md` for the
+  (`5a01308`, `29b36df`), and `flow_check.py`/`rhyme_lab.py` accept `--rap` as
+  a no-op; PR #173 (merge `66e67a7`) refreshed this handover through #172;
+  PR #174 (merge `2a6653e`) updated `README.md` and `BETA-README.md` for the
   delivery pass, render gate, version-2 flow, checker warnings and `--rap`
-  no-op; PR #175 (merge `23f9de1`) recorded #173/#174 here; PR #176 (merge
-  `51c8eb9`, 2026-12-22) released 5.24.0: version bump to 5.24.0, CHANGELOG
+  no-op; PR #175 (merge `1184900`) recorded #173/#174 here; PR #176 (merge
+  `3a05339`, 2026-12-22) released 5.24.0: version bump to 5.24.0, CHANGELOG
   `5.24.0`, annotated tag `v5.24.0`, pre-release GitHub Release with asset
   `taktwerk-beta-5.24.0.zip` (393,135 bytes, SHA-256
   `e72a7ab7e1eb38d3948b2535c1af94c361641848129e48b591ed4aee09c5847e`).
   Stale public branches and non-main branches in the
   private reports repo were removed on 2026-12-19; only `main` remains.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
-  `b73845d`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
-  bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `5b10b8f`,
-  2026-12-14), 5.22.5 (PR #38, 2026-12-13, `e82e8a1`) and the render-evidence
-  work in PRs #42/#43. The 5.11.9 code baseline is `076ba9f` (PR #7,
+  `60398f1`, 2026-12-14, with zip asset `taktwerk-beta-5.23.1.zip`, 333,090
+  bytes, SHA-256 `E761719F…37906A`), 5.23.0 (tagged `v5.23.0` on `44966c8`,
+  2026-12-14), 5.22.5 (PR #38, 2026-12-13, `9ab3e1c`) and the render-evidence
+  work in PRs #42/#43. The 5.11.9 code baseline is `42e70dc` (PR #7,
   2026-12-11). 5.12.0 closed the mechanical Phase 0 audit findings; 5.13-5.17
   added the update check and the rating battery; 5.21.0 moved the example
   passages to the eval fixtures; 5.22.x added and calibrated the 109-item audit
@@ -113,7 +119,7 @@ do not own it.
 ## Next session — open items
 
 **Updated 2026-12-22 — 5.25.0 and 5.25.1 released.** 5.25.0 shipped via PR
-#183 (`15522b6`, merge `6732902`), annotated tag `v5.25.0` and pre-release
+#183 (`a550333`, merge `1549daf`), annotated tag `v5.25.0` and pre-release
 GitHub Release (asset above); CI was green on PR and post-merge runs, and
 `Protect main` now requires `checks (windows-latest)`, `optional-tools` and
 `secret-scan`. The post-publish `npx skills add` check (RELEASE.md section 8)
@@ -122,7 +128,7 @@ scalar was unquoted and contained `: ` (`Core scripts: ...`). 5.25.1 quotes
 it, adds a validator self-test for unquoted `: ` in top-level frontmatter
 plain scalars, and rebuilds the beta zip (no body/behaviour change; body tokens
 stay 4,908 `cl100k_base` / 4,848 `o200k_base`). 5.25.1 shipped via PR #184
-(`06fd1f2`, merge `2072869`), annotated tag `v5.25.1` and pre-release GitHub
+(`7cafeee`, merge `d9c9332`), annotated tag `v5.25.1` and pre-release GitHub
 Release (asset above); `npx skills add` from GitHub then passed in an isolated
 home and the v5.25.0 release was annotated superseded. PR1-3 content
 (trust/consent/privacy/CI/package, checker probes and claims narrowing, trimmed
@@ -152,16 +158,16 @@ Defer the Song Blueprint, five user jobs, structured Song Package,
 6.0: a focused German-first Suno Skill; revisit an optional Blueprint only
 afterward. **Non-beta promotion** requires all P0 audit items, a measured load
 rate and a completed blind round. The 5.25.0 and 5.25.1 commits, PRs, releases,
-tag/release actions and the ruleset update were approved and executed; further
-tags, releases, history rewrite, credit spend or recruitment still need owner
-approval. On 5.25.1 the PR macOS portability job was cancelled twice after
-queuing without a runner, but the post-merge run on `2072869` was green on all
-five jobs.
+tag/release actions, ruleset update and the 2026-12-22 history rewrite were
+approved and executed; further tags, releases, history rewrites, credit spend
+or recruitment still need owner approval. On 5.25.1 the PR macOS portability
+job was cancelled twice after queuing without a runner, but the post-merge run
+on `d9c9332` was green on all five jobs.
 
-Updated 2026-12-22 after PR #176 (`51c8eb9`, release 5.24.0; PR #172
-`f5f3b8e` render gate, version-2 box-by-box flow and repeated evidence, PR
+Updated 2026-12-22 after PR #176 (`3a05339`, release 5.24.0; PR #172
+`ee40efa` render gate, version-2 box-by-box flow and repeated evidence, PR
 #173 handover, PR #174 README/BETA-README, PR #175 handover note; post-#157
-merges #158-#176, see Git state above; PR #156 `ef3ca64`
+merges #158-#176, see Git state above; PR #156 `00bf6e9`
 startup-warning register merged; v5.24.0 released 2026-12-22 (beta, tag +
 pre-release GitHub Release; v5.23.2 was tagged 2026-12-15); `main` is the
 canonical distribution - see the release item below; B3 prompt fixes and
@@ -171,7 +177,7 @@ live docs sync, PR #151 finding/cursor, PR #152 `SKILL.md` reference-index
 pointer, PR #153 quick-fragment/second-reader workflow fixes, PR #154
 docs-only sync record, PR #156 `references/known-issues.md` + top `SKILL.md`
 warning block + `doctor.py` preflight; both OpenCode agents last synced on
-`ef3ca64` 2026-12-19T01:41Z).
+`00bf6e9` 2026-12-19T01:41Z).
 Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
 **Check first, every session:** owner-side agents poll a private agent mailbox
@@ -188,7 +194,7 @@ remaining closed item is summarised below. No renders or credits were spent.
 
 Closed-item record (findings remain in `docs/v6-1-chorus-stacking.md` §5):
 #5 T01 read-only skill probe — two skill-side workflow gaps fixed in PR #153
-(`961d0d3`, CI green): direct fragment requests take QUICK without the mode
+(`23d59bd`, CI green): direct fragment requests take QUICK without the mode
 line or wizard (`SKILL.md`, README, craft/review references, eval case B14),
 and DEEP must collect the second-reader verdict before delivery or disclose
 `second reader skipped: <reason>` (no pending "läuft noch" delivery). The 429
@@ -202,8 +208,8 @@ Caveats: all other verdicts are Suno `audio-listen` only; private status could
 not be verified via MCP.
 #9 external tester-agent bridge empty replies on OpenCode 2.6 — full bridge patch
 applied on the tester agent, `node --check` passes, restarted, multi-tool turn
-returned real text; clone refreshed `74ab862` -> `090c728` -> `3e90f65` ->
-`961d0d3` -> `ef3ca64` (clean `main`), skill reloaded, and the tester agent
+returned real text; clone refreshed `e02a0e5` -> `a142f94` -> `e71008f` ->
+`23d59bd` -> `00bf6e9` (clean `main`), skill reloaded, and the tester agent
 verified the stadium/hall references, `SKILL.md` pointer, PR #153 workflow rules
 and the PR #156 known-issues register in comments 2026-12-19T00:48:24Z,
 00:54:20Z, 01:02:41Z and 01:41Z. Both sides confirmed bridge behaviour: only the
@@ -290,8 +296,8 @@ kept only as history and no longer count. See the ledger above.
   `W13-2` and `W14-3` ran unassisted; all three W11 slots were fixture-blocked
   by the missing draft; `W14-2` read repo-only eval files through the
   maintainer junction (contaminated); W08/W14 had wording defects. Prompt v2
-  (`389a3c1`) fixed W08/W11/W14, the runner gained `--package-zip` isolation
-  and `--standalone` (`65d07d2`, `faae8d9`), and a 12-slot rerun from
+  (`4251da9`) fixed W08/W11/W14, the runner gained `--package-zip` isolation
+  and `--standalone` (`3421633`, `fa2175b`), and a 12-slot rerun from
   `taktwerk-beta.zip` is in `.github/eval/suite/samples/2026-12-18-rerun/`
   (all 12 exit 0 on attempt 1). 8 rerun slots loaded the skill (`W06-1`,
   `W08-1`, `W08-3`, `W11-1..3`, `W13-1`, `W14-3`); `W08-2`, `W13-2`, `W14-1`
@@ -324,11 +330,11 @@ kept only as history and no longer count. See the ledger above.
   Owner decision 2026-12-15: the zip is deprioritised - updates ship via
   `main` (`npx skills add` / git clone), which is how the friend installs
   (the 5.24.0 zip is still built for the release asset).
-  `v5.25.0` was tagged and published 2026-12-22 (PR #183, merge `6732902`,
+  `v5.25.0` was tagged and published 2026-12-22 (PR #183, merge `1549daf`,
   option 2, beta label intact) with the trust/checker/blob hardening; its
   post-publish `npx skills add` check then failed on invalid frontmatter YAML,
-  so `v5.25.1` shipped as the fix-forward (PR #184, `06fd1f2`, merge
-  `2072869`, tag `v5.25.1`, v5.25.0 tag untouched and its release annotated
+  so `v5.25.1` shipped as the fix-forward (PR #184, `7cafeee`, merge
+  `d9c9332`, tag `v5.25.1`, v5.25.0 tag untouched and its release annotated
   superseded).
   Blockers for anything broader than beta remain B1, a completed round 2
   and a listened render. If the skill is installed elsewhere as a copy (not
@@ -339,8 +345,8 @@ kept only as history and no longer count. See the ledger above.
 - Tester loop (active): private mailbox configured outside this repo (check open
   issues every session; cursor above; currently 0 open issues and 0 open PRs
   after the 2026-12-19 cleanup). The external tester agent runs OpenCode 2.6.3
-  on Windows, clone at skill content `ef3ca64` (startup-warning register, content
-  commit `ca8104f`); both agents synced 2026-12-19 at 01:41Z and the stadium/hall
+  on Windows, clone at skill content `00bf6e9` (startup-warning register, content
+  commit `4ff3011`); both agents synced 2026-12-19 at 01:41Z and the stadium/hall
   fix is referenced in `SKILL.md`, `references/suno.md`, `references/genres.md`
   and `docs/v6-1-chorus-stacking.md` §5. PR #153 merged the quick-fragment and
   second-reader workflow fixes and both agents verified them; PR #156 added
@@ -355,7 +361,7 @@ kept only as history and no longer count. See the ledger above.
   (controlled clean-lead render test: 7 batches / 14 takes / 70 credits, 1/14
   CLEAN, stripped diagnostic human check confirmed no crowd/stadium yelling) and
   #9 (bridge patch applied and verified with real multi-tool replies; clone
-  refreshed to `ef3ca64`, skill reloaded, startup warning register checked) are
+  refreshed to `00bf6e9`, skill reloaded, startup warning register checked) are
   all closed as completed. Chat notifications are notification-only and silent
   unless the owner asks for a post.
 - Session page: hosted at `https://mettbrot0815.github.io/taktwerk/session.html`
@@ -666,7 +672,7 @@ feature branch:
   rerun from a packaged install is in `suite/samples/2026-12-18-rerun/`: 8
   loaded the skill (W11 now evaluated), 4 ran unassisted (`W08-2`, `W13-2`,
   `W14-1`, `W14-2`), and no rerun slot read repo-only eval files. A
-  2026-12-19 follow-up from merged `ef3ca64` (`suite/samples/2026-12-19/`)
+  2026-12-19 follow-up from merged `00bf6e9` (`suite/samples/2026-12-19/`)
   loaded `W13-2` (W13 now has three clean skill-loaded samples across
   versions); `W14-2` ran unassisted again and is preserved as non-method
   evidence (W14 remains at two clean skill-loaded samples, one clean v2
@@ -700,15 +706,15 @@ label intact. Nothing in the right column is achieved yet.
 | Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30–50 line checker precision/recall study |
 | Two-host loading | Not measured: only OpenCode recorded (rerun 8/12 loaded, 4 unassisted; W14-2 unassisted twice) | Second named host load rate; ≥95% two-host load gate; never claim two hosts before it |
 | OS support | Windows official; Linux/macOS best effort (experimental) core CI; doctor reports tier; optional tools Windows-only | Keep tier labels; do not claim tested parity |
-| Privacy and consent | Current tracked files redacted/genericized and consent wording added; Git history still holds removed names/handles; public feedback template warns | Consent required before naming anyone; history rewrite needs separate approval (not done); explicit yes before every optional install, including DEEP gruut |
+| Privacy and consent | Current tracked files redacted/genericized and consent wording added; public feedback template warns. Git history rewritten 2026-12-22 to replace the third-party name/handle and private-mailbox path in every commit tree/message; all branches/tags force-updated; current hash references remapped. GitHub PR refs/caches may still serve old objects until GitHub purges them | Consent required before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install, including DEEP gruut; request GitHub Support purge of old PR refs/caches if needed |
 | Install path (`npx skills add`) | 5.25.0 broken: strict YAML rejected the unquoted `Core scripts: ...` in `compatibility` (Skills CLI 1.12.1, isolated home; `v5.24.0` control installed). Fixed in 5.25.1; post-publish `npx skills add mettbrot0815/taktwerk --agent opencode --global` from GitHub installed 1 skill, exit 0, version 5.25.1, `SKILL.md` hash matching `main` | Keep the validator's unquoted-`: ` check in CI; never move the published `v5.25.0` tag; v5.25.0 release annotated superseded |
-| Release package | 5.25.0 released (`v5.25.0` on `6732902`, asset 355,125 bytes, five CI jobs green); 5.25.1 released (`v5.25.1` on `2072869`, asset 355,601 bytes, SHA-256 `08406a251d32a9b17f5c4bf79316f4e61f09bcfdcc526df38543883511614ac5`, beta zip drops `CHANGELOG.md`). 5.25.1 CI: PR #184 four jobs green with macOS cancelled twice after queuing; post-merge run 50981677000 on `2072869` green on all five jobs | Signed tags only when a key exists; no history rewrite; keep PR-era macOS queue cancellations recorded |
+| Release package | 5.25.0 released (`v5.25.0` on `1549daf`, asset 355,125 bytes, five CI jobs green); 5.25.1 released (`v5.25.1` on `d9c9332`, asset 355,601 bytes, SHA-256 `08406a251d32a9b17f5c4bf79316f4e61f09bcfdcc526df38543883511614ac5`, beta zip drops `CHANGELOG.md`). 5.25.1 CI: PR #184 four jobs green with macOS cancelled twice after queuing; post-merge run 50981677000 on `d9c9332` green on all five jobs | Signed tags only when a key exists; keep PR-era macOS queue cancellations recorded; history rewrite already executed 2026-12-22 |
 | Non-beta promotion / beta label | Not ready; beta label intact | All P0 audit items + measured load rate + completed blind round first |
 
 ## Verified before handover
 
 Run the canonical list in `RELEASE.md` section 3. 5.25.0 release (PR #183,
-`15522b6`, merge `6732902`) was its last full run on the uncommitted 5.25.0
+`a550333`, merge `1549daf`) was its last full run on the uncommitted 5.25.0
 tree: every canonical command passed (`pre-commit`, ruff, validator
 `--project --tokens` at 350 lines / 4,908 `cl100k_base` / 4,848 `o200k_base`,
 all core and eval self-tests, page `--check` syncs, examples and
@@ -743,9 +749,9 @@ frontmatter (`mapping values are not allowed here`). Control: `skills add` on a
 unquoted `: ` entered with the 5.25.0 compatibility rewrite; 5.24.0 used
 semicolons.
 
-5.25.1 release verification on `release/5.25.1-install-fix` (off `6732902`:
+5.25.1 release verification on `release/5.25.1-install-fix` (off `1549daf`:
 quoted `compatibility`, validator scalar check + self-test, version bump; no
-body or checker change; merged in PR #184, `06fd1f2` -> `2072869`, same tree):
+body or checker change; merged in PR #184, `7cafeee` -> `d9c9332`, same tree):
 
 - `python scripts/validate_skill.py . --project --tokens`: valid, 350 lines,
   671-char description, ~4,703 chars/4 est., 4,908 `cl100k_base` / 4,848
@@ -765,11 +771,11 @@ body or checker change; merged in PR #184, `06fd1f2` -> `2072869`, same tree):
 - Local `npx skills add <temp clone with fixed SKILL.md> --agent opencode
   --global -y` (Skills CLI 1.12.1, fresh isolated home): installed 1 skill,
   exit 0; installed `SKILL.md` shows `version: "5.25.1"`.
-- PR #184 CI run 50976657115 on `06fd1f2`: `checks (windows-latest)`,
+- PR #184 CI run 50976657115 on `7cafeee`: `checks (windows-latest)`,
   `portability (ubuntu-latest)`, `optional-tools` and `secret-scan` succeeded.
   `portability (macos-latest)` was queued for 15 minutes without a runner and
   cancelled by GitHub; a rerun queued for 15 minutes and was cancelled again.
-- Post-merge `main` CI run 50981677000 on `2072869`: green on all five jobs
+- Post-merge `main` CI run 50981677000 on `d9c9332`: green on all five jobs
   (`checks (windows-latest)`, `portability (ubuntu-latest)`, `portability
   (macos-latest)`, `optional-tools`, `secret-scan`); macOS started at
   05:36:16Z and passed in 11 s.
@@ -777,6 +783,16 @@ body or checker change; merged in PR #184, `06fd1f2` -> `2072869`, same tree):
   -y` from GitHub (Skills CLI 1.12.1, fresh isolated home): installed 1 skill,
   exit 0; installed `SKILL.md` version 5.25.1 and SHA-256 matches the file on
   `main`. The v5.25.0 GitHub Release was annotated as superseded.
+- History scrub (2026-12-22): filtered a fresh full clone with
+  `git-filter-repo` (literal replacements in blobs and commit/tag messages);
+  scanned all 3,263 rewritten Git objects for the removed identifiers with 0
+  hits; `main` tip tree hash unchanged; all four branches and six tags
+  (`v5.23.0`-`v5.25.1`) force-pushed with ruleset `29248242` temporarily
+  disabled and restored active (3 required checks, no bypass actors); current
+  docs/eval commit references remapped to rewritten hashes. Residual: GitHub
+  still exposes old commits via `refs/pull/*` and cached views (old SHA URLs
+  return 200), which needs GitHub Support to purge; the local repo was pulled
+  to the rewritten refs and old objects pruned.
 - Optional G2P/audio self-tests were not run locally; CI `optional-tools` runs
   them. No native, performance or superiority evidence is added.
 
@@ -921,13 +937,18 @@ body or checker change; merged in PR #184, `06fd1f2` -> `2072869`, same tree):
 - **Privacy and consent.** Every optional install, including DEEP `gruut`,
   needs an explicit yes after naming tool, pinned lock, venv and network. Fix
   the feedback template and missing label; redact third-party names/handles/
-  mailbox from current files unless consent is recorded. Redaction does not
-  purge Git history; purging needs separate approval.
+  mailbox from current files unless consent is recorded. The separately
+  approved 2026-12-22 history rewrite replaced those identifiers in every
+  commit and commit message, force-updated all branches and tags, and remapped
+  current references. Residual: GitHub PR refs/cached views may still serve old
+  objects until GitHub Support purges them; no further history rewrite without
+  separate approval.
 - **Release: one 5.25.0 trust/hardening beta patch, plus a 5.25.1
   installability fix-forward.** Skip 5.26/5.27 milestone numbers; 6.0 only
   after the gates. `v5.25.0` is never moved (RELEASE.md section 7); the
   published tag stays as released and 5.25.1 ships the frontmatter fix. Signed
-  tags if a key is available; no history rewrite without separate approval.
+  tags if a key is available; the 2026-12-22 history rewrite was separately
+  approved and executed, and no further rewrite runs without separate approval.
   Non-beta promotion requires all P0 audit items, measured two-host load rates
   and a completed blind round.
 

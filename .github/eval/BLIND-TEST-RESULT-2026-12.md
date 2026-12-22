@@ -57,7 +57,7 @@ to document the error; it is not evidence.
 - 15 judgments are crossed, not independent observations;
 - three skill-arm runs did not read `references/rap.md`
   (`W02-A2`, `W02-A3`, `W05-A2`);
-- W01 was re-run at `e56aee2`; the four replaced samples are saved under
+- W01 was re-run at `199a3d0`; the four replaced samples are saved under
   `out/blind-test/replaced-w01/`.
 
 ## Artifacts
