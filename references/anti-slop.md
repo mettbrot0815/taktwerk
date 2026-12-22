@@ -348,8 +348,10 @@ The model sings what it is given, and it smooths everything:
   last two words.
 - **Filler syllables** (`oh-oh`, `na na`) where a line should be → write the line.
 - **Over-regular syllable counts** → see machine symmetry.
-- **Perfect diction in a genre that needs dirt** → ask for it in Style (`raw`,
-  `live`, `off-mic`), not by misspelling words.
+- **Perfect diction in a genre that needs dirt** → ask for a dry, close, raw lead
+  in Style (`raw close-mic vocal`, `gritty dry lead`), not by misspelling words.
+  Keep `live`, `off-mic` and room/reverb words out when you want a clean solo
+  lead; on v6.1 they can invite hall or choir stacks (`suno.md`).
 - **Every pronoun present, nothing named** → the universal address again.
 
 ## 7. The check before handoff

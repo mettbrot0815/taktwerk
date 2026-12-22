@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check whether this copy of Taktwerk matches the upstream version.
+"""Check whether this copy of Taktwerk matches the upstream skill on main.
 
 Usage:
   python check_update.py
@@ -8,9 +8,13 @@ Usage:
   python check_update.py --url https://.../SKILL.md
   python check_update.py --self-test
 
-Reads metadata.version from this skill's SKILL.md, then from the same field in
-the public SKILL.md on main. One read-only GET; it never downloads, installs or
-writes anything, and it sends no local data beyond the request itself.
+Reads metadata.version and the text of this skill's SKILL.md, then the same
+file from the public main branch. A higher upstream version is an update; at
+an equal version, differing SKILL.md text is also reported as an update so
+post-tag or main-only edits are not hidden by a held version number. One
+read-only GET; it never downloads, installs or writes anything, and it sends
+no local data beyond the request itself. `--url` is an explicit user-supplied
+HTTPS override for mirrors or testing; the default is the official upstream.
 
 Exit 0 = current (or this copy is ahead of upstream), 1 = update available,
 2 = could not check (offline, timeout, bad response, unreadable version).
@@ -99,12 +103,23 @@ def format_version(version: tuple[int, int, int] | None) -> str:
     return ".".join(str(part) for part in version) if version else "?"
 
 
-def local_version() -> tuple[int, int, int] | None:
+def local_text() -> str | None:
     try:
-        text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        return (ROOT / "SKILL.md").read_text(encoding="utf-8")
     except OSError:
         return None
-    return parse_version(text)
+
+
+def local_version() -> tuple[int, int, int] | None:
+    text = local_text()
+    return parse_version(text) if text is not None else None
+
+
+def same_text(left: str, right: str) -> bool:
+    """Compare skill text with line endings normalised."""
+    return left.replace("\r\n", "\n").replace("\r", "\n") == right.replace("\r\n", "\n").replace(
+        "\r", "\n"
+    )
 
 
 def valid_url(url: str) -> bool:
@@ -136,29 +151,41 @@ def fetch(url: str, timeout: float) -> str:
     return raw.decode("utf-8")
 
 
-def check(local: tuple[int, int, int], fetcher) -> dict:
-    """Compare the local version with the text returned by fetcher()."""
+def check(local: str, fetcher) -> dict:
+    """Compare this SKILL.md text with the text returned by fetcher()."""
     result = {
-        "local": format_version(local),
+        "local": None,
         "remote": None,
         "status": "error",
         "message": "",
     }
+    local_version = parse_version(local)
+    if local_version is None:
+        result["message"] = "local SKILL.md has no readable metadata.version"
+        return result
+    result["local"] = format_version(local_version)
     try:
-        remote = parse_version(fetcher())
+        remote_text = fetcher()
     except FETCH_ERRORS as exc:
         result["message"] = f"{type(exc).__name__}: {exc}"
         return result
+    remote = parse_version(remote_text)
     if remote is None:
         result["message"] = "upstream has no readable metadata.version"
         return result
     result["remote"] = format_version(remote)
-    if remote > local:
+    if remote > local_version:
         result["status"] = "update"
         result["message"] = "update available"
-    elif remote < local:
+    elif remote < local_version:
         result["status"] = "ahead"
         result["message"] = "local copy is ahead of upstream"
+    elif not same_text(local, remote_text):
+        # The release policy bumps metadata.version for every skill-content
+        # change. If upstream still differs at the same version, main has
+        # post-tag or unpushed-version edits: say update, never current.
+        result["status"] = "update"
+        result["message"] = "update available (same version; upstream SKILL.md differs)"
     else:
         result["status"] = "current"
         result["message"] = "up to date"
@@ -204,22 +231,30 @@ def self_test() -> int:
     assert parse_version('---\nmetadata:\n    # comment\n  version: "1.2.3"\n---\n') == (1, 2, 3)
     assert parse_version("---\nmetadata:\n  version: # pinned\n---\n") is None
     assert parse_version("---\nmetadata:\n  version: 1.2.3#x\n---\n") is None
-    assert check((5, 12, 0), lambda: '---\nmetadata:\n  version: "5.12.0"\n---\n')["status"] == (
-        "current"
-    )
-    assert check((5, 12, 0), lambda: '---\nmetadata:\n  version: "5.13.0"\n---\n')["status"] == (
-        "update"
-    )
-    assert check((5, 13, 0), lambda: '---\nmetadata:\n  version: "5.12.0"\n---\n')["status"] == (
-        "ahead"
-    )
-    bad = check((5, 12, 0), lambda: "---\nname: x\n---\n")
+    v12 = '---\nmetadata:\n  version: "5.12.0"\n---\nbody\n'
+    v13 = '---\nmetadata:\n  version: "5.13.0"\n---\nbody\n'
+    v12_edited = '---\nmetadata:\n  version: "5.12.0"\n---\nbody changed\n'
+    assert check(v12, lambda: v12)["status"] == "current"
+    assert check(v12.replace("\n", "\r\n"), lambda: v12)["status"] == "current"
+    same_version_update = check(v12, lambda: v12_edited)
+    assert same_version_update["status"] == "update"
+    assert "same version" in same_version_update["message"]
+    assert same_version_update["local"] == same_version_update["remote"] == "5.12.0"
+    # Version is read from the local text, not only from the remote fetch.
+    assert check(v12, lambda: v13)["status"] == "update"
+    assert check(v13, lambda: v12)["status"] == "ahead"
+    # A higher upstream version stays an update even if the text is identical.
+    v14 = '---\nmetadata:\n  version: "5.14.0"\n---\nbody\n'
+    assert check(v12, lambda: v14)["status"] == "update"
+    bad = check("---\nname: x\n---\n", lambda: v12)
     assert bad["status"] == "error" and "metadata.version" in bad["message"]
+    bad_remote = check(v12, lambda: "---\nname: x\n---\n")
+    assert bad_remote["status"] == "error" and "metadata.version" in bad_remote["message"]
 
     def offline():
         raise OSError("network down")
 
-    down = check((5, 12, 0), offline)
+    down = check(v12, offline)
     assert down["status"] == "error" and "network down" in down["message"]
     assert local_version() is not None
     assert valid_url(UPSTREAM)
@@ -291,8 +326,8 @@ def main(argv: list[str]) -> int:
 
     if not valid_url(url):
         return usage("--url must be an https URL")
-    local = local_version()
-    if local is None:
+    local = local_text()
+    if local is None or parse_version(local) is None:
         print("could not read metadata.version from SKILL.md", file=sys.stderr)
         return 2
     result = check(local, lambda: fetch(url, timeout))

@@ -2,14 +2,17 @@
 """Check a skill folder against the Agent Skills specification.
 
 Usage:
-  python validate_skill.py [skill_dir] [--project]
+  python validate_skill.py [skill_dir] [--project] [--tokens]
 
 Without --project, only the format is checked: SKILL.md, frontmatter, name and
 folder agreement, description, referenced files and the line limit. With
 --project, Taktwerk's own release hygiene is checked too: README, LICENSE,
 CHANGELOG, AGENTS, HANDOVER, pyproject, version consistency and the genre count.
+--tokens additionally counts the real body tokens with tiktoken (cl100k_base
+and o200k_base, CI installs it) and fails above 5,000 cl100k_base tokens.
 
-Stdlib only; Python 3.12+. Exit 0 = valid, 1 = problem, 2 = nothing to validate.
+Stdlib only except the optional --tokens flag; Python 3.12+.
+Exit 0 = valid, 1 = problem, 2 = nothing to validate or missing tiktoken.
 """
 
 import re
@@ -22,6 +25,16 @@ REF_RE = re.compile(
     r"(?:references|scripts|examples|tools)/[A-Za-z0-9._/-]+\.(?:md|py|txt|json|toml|ya?ml)"
 )
 COUNT_RE = re.compile(r"\b(\d+)\s+(?:genre\s+cards|experimental\s+recipes|recipes)\b")
+TOKEN_LIMIT = 5000
+
+
+def token_counts(body: str, encoder_factory=None) -> dict[str, int]:
+    """Real BPE token counts for a text, using tiktoken when not injected."""
+    if encoder_factory is None:
+        import tiktoken  # optional, installed in CI only
+
+        encoder_factory = tiktoken.get_encoding
+    return {name: len(encoder_factory(name).encode(body)) for name in ("cl100k_base", "o200k_base")}
 
 
 def metadata_version(text: str) -> str | None:
@@ -134,11 +147,13 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     if lines > 500:
         errors.append(f"SKILL.md is {lines} lines; keep it under 500")
     # Rough token estimate (~4 chars/token). The Agent Skills specification
-    # recommends <500 lines and <~5,000 instruction tokens, but that is a
-    # recommendation, not a host cap (agentskills.io/specification, checked
-    # 2026-12-15; Anthropic's largest official skill bodies measure ~7,000
-    # cl100k tokens). Warn past the recommendation; error only past the
-    # project cap so the line limit stays the binding guardrail.
+    # recommends <500 lines and <~5,000 instruction tokens. This chars/4
+    # estimate is only a rough local hint and undercounts German compounds
+    # (measured 2026-12-22: 27,374 chars -> 6,844 est. vs 7,008 cl100k_base
+    # and 6,940 o200k_base). CI runs `--tokens` with tiktoken to measure real
+    # BPE tokens and fails above 5,000 cl100k_base. Warn past the
+    # recommendation here; error only past the 8,000 project cap so the line
+    # limit stays the binding stdlib guardrail.
     token_estimate = len(body) // 4
     warnings: list[str] = []
     if token_estimate > 8000:
@@ -316,6 +331,16 @@ def self_test() -> int:
         assert not warn_errors, warn_errors
         assert warn_stats["tokens_est"] > 5000, warn_stats
         assert any("5,000" in w for w in warn_stats.get("warnings", [])), warn_stats
+
+        class _FakeEncoder:
+            def encode(self, text: str) -> list[str]:
+                return list(text)
+
+        counts = token_counts("abcd", lambda name: _FakeEncoder())
+        assert counts == {"cl100k_base": 4, "o200k_base": 4}, counts
+        assert TOKEN_LIMIT == 5000
+        # Rough estimate differs from a real BPE count; --tokens reports both.
+        assert callable(token_counts)
         big_skill = make("bigskill", _skill_text(name="bigskill", extra="word " * 8000))
         big_errors, big_stats = check_skill(big_skill)
         assert big_stats["tokens_est"] > 8000, big_stats
@@ -370,9 +395,10 @@ def main(argv: list[str]) -> int:
     if "--self-test" in argv:
         return self_test()
     project = "--project" in argv
-    args = [arg for arg in argv if arg not in ("--project",)]
+    check_tokens = "--tokens" in argv
+    args = [arg for arg in argv if arg not in ("--project", "--tokens")]
     if len(args) > 1:
-        print("usage: validate_skill.py [skill_dir] [--project]", file=sys.stderr)
+        print("usage: validate_skill.py [skill_dir] [--project] [--tokens]", file=sys.stderr)
         return 2
     root = Path(args[0] if args else ".").resolve()
     skill = root if root.name != "SKILL.md" else root.parent
@@ -390,6 +416,26 @@ def main(argv: list[str]) -> int:
         f"{skill.name}: valid ({stats['lines']} lines, {stats['description']} char description, "
         f"~{stats.get('tokens_est', 0)} tokens est)"
     )
+    if check_tokens:
+        _, body = frontmatter((skill / "SKILL.md").read_text(encoding="utf-8"))
+        try:
+            counts = token_counts(body)
+        except ImportError:
+            print(
+                "ERROR --tokens needs tiktoken (pip install tiktoken); core format check passed",
+                file=sys.stderr,
+            )
+            return 2
+        print(
+            f"tokens: cl100k_base {counts['cl100k_base']} / o200k_base {counts['o200k_base']} "
+            f"(limit {TOKEN_LIMIT} cl100k_base)"
+        )
+        if counts["cl100k_base"] > TOKEN_LIMIT:
+            print(
+                f"ERROR SKILL.md body is {counts['cl100k_base']} cl100k_base tokens; "
+                f"limit is {TOKEN_LIMIT}"
+            )
+            return 1
     return 0
 
 

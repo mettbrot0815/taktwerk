@@ -1,7 +1,62 @@
 # Changelog
 
-## Unreleased
+## 5.25.0 - 2026-12-22
 
+Trust and hardening beta patch over `v5.24.0`, beta label intact. Since
+`v5.24.0`: feedback report form fixed (public-sharing warning, short excerpt,
+consent, nonexistent label removed); every optional install, including DEEP
+`gruut`, requires an explicit yes; third-party names/handles/mailbox redacted
+from current public files (Git history not purged); clean-lead contradictions
+and drift corrected; checker probes fixed and regression-tested (umlaut stems,
+calques, word-boundary stock phrases, German compound number tokens, contextual
+risk words, syllable fixes, stem/suffix echo labels, two-sided flow density,
+`--rap` rejected by `rhyme_lab`/`flow_check`); README/SKILL claims narrowed to
+short-list spot checks; `SKILL.md` trimmed to 350 lines / 4,908 `cl100k_base`
+tokens with `validate_skill.py --tokens` in CI; `doctor.py` OS tiers and a
+Linux/macOS portability CI job; beta package drops `CHANGELOG.md`;
+`check_update.py` compares SKILL text at equal versions. No native-speaker
+certification, no measured superiority claim and no performance verdict is
+claimed; see `references/known-issues.md`.
+
+- 2026-12-22: Hardening PR1: `.github/ISSUE_TEMPLATE/beta-feedback.yml` warns
+  that issues are public, asks for one short redacted excerpt instead of a full
+  lyric/package, records consent and drops the nonexistent `beta-feedback`
+  label. `SKILL.md` and `setup_tools.py` require an explicit yes naming tool,
+  pinned lock, target venv and network before any optional install (including
+  DEEP `gruut`). Redacted third-party names/handles/mailbox from current public
+  files and `.gitleaks.toml`; fixed clean-lead contradictions in
+  `anti-slop.md`/`suno-workflows.md` and version/OS/offline drift in README,
+  `BETA.md`, `BETA-README.md`, `RELEASE.md`, `references/known-issues.md`;
+  `doctor.py` reports the support tier; CI adds an Ubuntu/macOS `portability`
+  core job and wires doctor/pronunciation/setup self-tests; `package_beta.py`
+  drops `CHANGELOG.md`; `check_update.py` treats differing upstream SKILL text
+  at equal versions as an update; `validate_skill.py --tokens` checks 5,000
+  `cl100k_base` tokens with `tiktoken==0.12.0` in CI. No renders or credits.
+- 2026-12-22: Hardening PR2: `check_song.py` now catches common transliterated
+  umlaut stems/prefixes (`zurueck`, `Bruecke`, `laeuft`, `haelt`, `Tuer`,
+  `Uebung`, `Ausuebung`) without flagging `Quebec`/`blueberry`/`Dreieck`;
+  expanded calques; word-boundary stock phrases (`Mein Mirko` no longer matches
+  `in mir`); German compound number tokens (`dreihundertfünfzig`,
+  `zweitausend`, `zwölfhundert`) for `--facts`; contextual risk phrases
+  (`big room`, `wide chorus`) without flagging `big heart`/`living room`;
+  syllable fixes (`Ruine`, `Museum`, `beenden`, `Familie`, `Money`, `Ocean`).
+  `rhyme_lab.py` labels shared stems/suffixes/compound elements `stem`/`suffix`/
+  `element` instead of `exact`; `flow_check.py` warns on under-density as well
+  as over-density; both reject unknown `--rap` with exit 2. Added
+  `references/scripts.md` and narrowed checker claims across README, BETA,
+  references; self-tests cover the probes. No renders or credits.
+- 2026-12-22: Hardening PR3: trimmed `SKILL.md` body to 18,815 chars / 350
+  lines, 4,908 `cl100k_base` and 4,848 `o200k_base` tokens (chars/4 estimate
+  4,703), keeping edit levels, rap minimum and script notes before the
+  5,000-token mark; updated `references/known-issues.md` size bullet. Added the
+  5.25.0 claims/evidence ledger, host tiers, positioning ("a careful,
+  opinionated workflow"), freeze and promotion gates to `HANDOVER.md` and
+  README. No renders or credits.
+- 2026-12-22: Bumped `metadata.version` in `SKILL.md` and `pyproject.toml` to
+  5.25.0, rebuilt the beta package without `CHANGELOG.md`, and ran the
+  canonical checks plus a clean OpenCode install/load smoke check (see
+  `HANDOVER.md` and `RELEASE.md`). No push, tag, release or ruleset change yet.
+  No renders or credits.
 - 2026-12-22: Easier human feedback. New
   `.github/eval/pilot/r2/make_listener_page.py` builds one self-contained
   listener page per round-2 pack (`T04.html`-`T06.html`, generated locally in
@@ -126,11 +181,11 @@ verdict is claimed; see `references/known-issues.md`.
   local mailbox polling remains. The Google app password still has to be
   revoked by the owner. Docs-only note; no skill content change, no renders
   or credits.
-- 2026-12-21: Added the B1 native-review ask to the Friend-OC / Vacci handoff
-  (issue #161, Schritt 2b): Vacci (native German speaker) was asked to review
+- 2026-12-21: Added the B1 native-review ask to the tester handoff (private
+  channel, issue #161, step 2b): a native German contact was asked to review
   the eight German rap texts as independent reviewer R2 (0/8 returned).
-  `HANDOVER.md` and `RESEARCH-TODO.md` record the ask. Docs-only; no skill
-  content change, no renders or credits.
+  `HANDOVER.md` and `RESEARCH-TODO.md` record the ask without naming the
+  person. Docs-only; no skill content change, no renders or credits.
 - 2026-12-21: Removed the test-only hard Exclude lists (owner decision
   2026-12-21). `references/suno.md` no longer prescribes a 178-char or core
   stacked-vocal Exclude list in the clean-lead protocol, §4, §7–§9; the genre
@@ -156,8 +211,8 @@ verdict is claimed; see `references/known-issues.md`.
   replace the per-question fields). No fixture, protocol, verdict or skill
   content change; no renders or credits.
 - 2026-12-19: Added the German translation
-  `docs/genre-expansion-research-de.md` (including the questions for Vacci in
-  section 9) alongside the English research note. Docs only; no skill content
+  `docs/genre-expansion-research-de.md` (including the questions for
+  independent native readers in section 9) alongside the English research note. Docs only; no skill content
   change, renders or credits.
 - 2026-12-19: Added `docs/genre-expansion-research.md`, a research note on
   expanding the genre library: current 36-card audit, repo history/process
@@ -185,10 +240,10 @@ verdict is claimed; see `references/known-issues.md`.
   misalignment source row in `references/sources.md`. Workflow guidance only;
   no renderer change, no renders or credits.
 - 2026-12-19: Merged the startup-warning register as PR #156 (`ef3ca64`, CI
-  green) and synced both OpenCode agents: Friend-OC pulled `961d0d3` ->
-  `ef3ca64`, reloaded the skill and confirmed `references/known-issues.md`, the
-  `SKILL.md` top warning block and the `doctor.py` checked-date line.
-  No renders or credits.
+  green) and synced both OpenCode agents: the external tester agent pulled
+  `961d0d3` -> `ef3ca64`, reloaded the skill and confirmed
+  `references/known-issues.md`, the `SKILL.md` top warning block and the
+  `doctor.py` checked-date line. No renders or credits.
 - 2026-12-19: Closed the private mailbox items (#5, #8, #9, #10 and unmerged
   proposals PR #6/#7) and removed stale branches from both repos (only `main`
   remains in each); refreshed the HANDOVER cursor to 0 open issues/PRs. No
@@ -200,8 +255,8 @@ verdict is claimed; see `references/known-issues.md`.
   `second reader skipped: <reason>` in the evidence line instead of ending on
   a pending reader. Updated README, the review/craft references, eval behavior
   case B14 and HANDOVER triage/cursor; no render or credits.
-- 2026-12-19: Synced both OpenCode agents on `main` `090c728`: Friend-OC
-  refreshed `74ab862` -> `090c728`, reloaded the skill and confirmed
+- 2026-12-19: Synced both OpenCode agents on `main` `090c728`: the external
+  tester agent refreshed `74ab862` -> `090c728`, reloaded the skill and confirmed
   `docs/v6-1-chorus-stacking.md` §5, `references/suno.md` clean-lead protocol
   and link, `references/genres.md` risk words and `check_song.py --self-test`
   (mailbox #9 comment 00:48Z). Added an explicit v6.1 clean-lead /
@@ -257,7 +312,8 @@ verdict is claimed; see `references/known-issues.md`.
   `<workdir>/...`, `<external>/...`) and redact local paths in recorded error
   text, so future metadata cannot leak an owner path.
 - 2026-12-18: Housekeeping only, no skill behaviour change. Added the
-  per-session agent-mailbox check (`mettbrot0815/taktwerk-reports`) and the
+  per-session agent-mailbox check (owner-local; name not recorded in this public
+  repo) and the
   `HANDOVER.md` pointer to `AGENTS.md`; refreshed `HANDOVER.md` to `main`
   `e2d50f5` and the open reports items #5/#8/#9 plus the reports-repo
   protection limit; removed the pip ecosystems from `.github/dependabot.yml`

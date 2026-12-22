@@ -204,6 +204,11 @@ def compare(a: dict, b: dict) -> str | None:
             return "uncertain"
         return "quantity"
     if a["coda"] == b["coda"]:
+        # Same spelling tail can be word-building, not rhyme. Keep the echo
+        # label instead of promoting a shared stem or suffix to "exact".
+        kind = echo(a["word"], b["word"])
+        if kind:
+            return kind
         return "exact"
     return "near"
 
@@ -510,6 +515,9 @@ def self_test() -> int:
 
     check_pair("Haus", "Maus", "exact")
     check_pair("Herz", "Schmerz", "exact")
+    check_pair("Berechnung", "Verrechnung", "stem")
+    check_pair("argumentieren", "dokumentieren", "suffix")
+    check_pair("Minusstunden", "Überstunden", "element")
     check_pair("Tag", "Schlag", "uncertain")
     check_pair("Stadt", "Staat", "quantity")
     check_pair("Hase", "Hasse", "quantity")
@@ -596,15 +604,15 @@ def self_test() -> int:
         assert "limit" in str(exc), exc
     else:
         raise AssertionError("string echo limit was accepted")
-    # --rap is check_song.py's flag; tolerated here so a copied command runs.
+    # Unknown options are rejected instead of silently accepted as no-ops.
     with tempfile.TemporaryDirectory() as td:
         path = Path(td) / "song.txt"
         path.write_text("Ich zähl die Stunden bis der Morgen kommt\n", encoding="utf-8")
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = main(["--rap", str(path)])
-        assert code == 0, err.getvalue()
-        assert out.getvalue()
+        assert code == 2, err.getvalue()
+        assert "unknown option '--rap'" in err.getvalue(), err.getvalue()
     print("self-test ok")
     return 0
 
@@ -632,10 +640,6 @@ def main(argv: list[str]) -> int:
     while i < len(argv):
         arg = argv[i]
         if arg in ("--internal", "--json"):
-            i += 1
-            continue
-        if arg in ("--rap", "-r"):
-            # check_song.py's flag; accepted here so a copied command does not abort
             i += 1
             continue
         if arg == "--g2p":

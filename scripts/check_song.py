@@ -15,11 +15,13 @@ Usage:
 rap profile for a bare draft; --facts checks whether each detected number token
 appears in a provided source file. It is a token cross-check, not semantic or
 factual verification: it cannot check what the number refers to or whether the
-claim is true. --json prints one object per file. Missing sections become warnings in
-both relaxed modes. Warnings also flag suspected style tags, risk words, full
-songs with no delivery/arrangement cue in any section header, and breath-like
-unknown tags such as [breath]. Files are read as UTF-8, then Windows-1252 with
-a warning; UTF-16 is rejected.
+claim is true. --json prints one object per file. Missing sections become warnings
+in both relaxed modes. Warnings also flag suspected style tags, v6.1 clean-lead
+risk words (explicit terms plus contextual phrases), full songs with no
+delivery/arrangement cue in any section header, and breath-like unknown tags such
+as [breath]. Language checks are spot checks over short lists, not complete
+detection. Files are read as UTF-8, then Windows-1252 with a warning; UTF-16 is
+rejected.
 
 Exit code 0 = no errors (warnings allowed), 1 = errors, 2 = bad usage.
 Stdlib only; Python 3.12+.
@@ -153,25 +155,41 @@ ABSTRACT = {
 }
 
 # A practical detector, not a complete number parser for German compounds.
-# It covers common cardinals and common tens+units (einundzwanzig, etc.).
+# It covers common cardinals and compounds such as dreihundertfünfzig,
+# zweitausend and zwölfhundert, but not fractions, ordinals or every loan.
+_NUM_ONE_TO_NINE = r"(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)"
+_NUM_ONE_TO_NINE_BARE = r"(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun)"
+_NUM_TEENS = (
+    r"(?:zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|"
+    r"achtzehn|neunzehn)"
+)
+_NUM_TENS = r"(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)"
+_NUM_UNDER_100 = (
+    rf"(?:{_NUM_ONE_TO_NINE}|{_NUM_TEENS}|{_NUM_TENS}|"
+    rf"{_NUM_ONE_TO_NINE}und{_NUM_TENS})"
+)
+# Bare "ein" is an article, not a cardinal ("eins" is the number); it only
+# counts inside compounds such as einundzwanzig, einhundert and eintausend.
+_NUM_BARE_UNDER_100 = (
+    rf"(?:eins|{_NUM_ONE_TO_NINE_BARE}|{_NUM_TEENS}|{_NUM_TENS}|"
+    rf"{_NUM_ONE_TO_NINE}und{_NUM_TENS})"
+)
+_NUM_SMALL = rf"(?:null|{_NUM_BARE_UNDER_100})"
+_NUM_HUNDREDS = rf"(?:{_NUM_UNDER_100})?hundert"
+_NUM_THOUSANDS = rf"(?:(?:(?:{_NUM_UNDER_100})?hundert|{_NUM_UNDER_100})?tausend)"
+_NUM_UNDER_MILLION = (
+    rf"(?:{_NUM_THOUSANDS}(?:{_NUM_HUNDREDS})?(?:{_NUM_SMALL})?|"
+    rf"{_NUM_HUNDREDS}(?:{_NUM_SMALL})?|{_NUM_SMALL})"
+)
 NUM_WORDS = re.compile(
-    r"\b(?:null|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|"
-    r"zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|"
-    r"achtzehn|neunzehn|zwanzig|dreißig|vierzig|fünfzig|sechzig|"
-    r"siebzig|achtzig|neunzig|"
-    r"(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)hundert|"
-    r"hundert|tausend|million(?:en)?|"
-    r"(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)und"
-    r"(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)|"
-    r"one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
-    r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|"
-    r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
-    r"hundred|thousand|million(?:s)?)\b",
+    rf"\b(?:{_NUM_UNDER_MILLION}|"
+    rf"(?:eine|{_NUM_UNDER_100})?million(?:en)?|"
+    rf"(?:eine|{_NUM_UNDER_100})?milliard(?:e|en))\b",
     re.I,
 )
 SECTION_RE = re.compile(r"^\[([^\]]+)\]\s*$")
 VOWELS = re.compile(r"[aeiouyäöü]+")
-DIPHTHONGS = {"ei", "ai", "au", "äu", "eu", "ie", "ou", "oi", "ui"}
+DIPHTHONGS = {"ei", "ai", "au", "äu", "eu", "ie", "ey", "ou", "oi"}
 LONG_VOWELS = {"aa", "ee", "oo", "uu"}
 RAP_STYLE = re.compile(
     r"\b(?:rap|deutschrap|hip[- ]?hop|trap|drill|boom[- ]?bap|grime|phonk|"
@@ -205,12 +223,24 @@ AD_LIB_RE = re.compile(r"\b(?:ad[- ]?libs?|adlibs?)\b", re.I)
 HOOK_KINDS = ("chorus", "final chorus", "hook")
 # v6.1 clean-lead risk vocabulary from references/suno.md §4 and genres.md §1
 # (practice, not a guarantee; a deliberate wall or wet room stays possible).
+# Generic words that are common in ordinary style prose ("big heart",
+# "living room recording") are matched only with a production noun. This is a
+# spot check for explicit cues, not language understanding.
 STYLE_RISK_RE = re.compile(
-    r"\b(?:anthem|anthemic|stadium|arena|festival|huge|big|massive|epic|wall|"
-    r"glossy|choirs?|crowds?|gang\s+vocals?|group\s+vocals?|gang|"
-    r"call[- ]and[- ]response|singalong|chant|harmon(?:y|ies)|layered|stacked|"
-    r"doubled|double[- ]track(?:ed|ing)?|backing\s+vocals?|live|concert|room|"
-    r"hall|reverb|echo|wide|cathedral|cavernous)\b",
+    r"\b(?:anthem|anthemic|stadium|arena|festival|live|concert|hall|reverb|"
+    r"echo|cathedral|cavernous|choirs?|crowds?|gang\s+vocals?|group\s+vocals?|"
+    r"gang\s+(?:shouts?|chants?)|call[- ]and[- ]response|singalong|chant|"
+    r"harmon(?:y|ies)|layered|stacked|doubled|double[- ]track(?:ed|ing)?|"
+    r"backing\s+vocals?|"
+    r"(?:big|huge|massive|epic)\s+(?:anthem|chorus|choir|choirs|crowd|crowds|"
+    r"drums?|bass|guitars?|sound|production|mix|hook|vocals?|voices?|wall|"
+    r"reverb|hall|room)|"
+    r"wall\s+of\s+(?:sound|vocals?|voices?|choir|harmon(?:y|ies)|guitars?|"
+    r"reverb)|"
+    r"wide\s+(?:reverb|hall|stereo|chorus|vocals?|voice|mix|sound|stage|room)|"
+    r"room\s+(?:mics?|microphones?|sound|tone|ambien[cs]e|reverb|noise)|"
+    r"(?:big|huge|large|wide|empty|wet|live|echoing|cavernous)\s+room|"
+    r"glossy\s+(?:production|mix|pop|polish|synth|sound|chorus|vocals?))\b",
     re.I,
 )
 # A bracket tag that looks like a pasted style prompt or field label can be
@@ -257,19 +287,152 @@ STYLE_TAG_WORD_RE = re.compile(
 )
 BPM_TAG_RE = re.compile(r"\b\d{2,3}\s*bpm\b", re.I)
 BRACKET_RE = re.compile(r"\[([^\[\]]+)\]")
-TRANSLIT = (
+# German umlaut transliteration stems (ae/oe/ue written for ä/ö/ü). These are
+# spelling spot checks over common stems, not complete language detection.
+TRANSLIT_STEMS = (
     "schoen",
-    "koennen",
-    "moechte",
-    "fuer",
-    "ueber",
+    "koenn",
+    "moecht",
+    "moeg",
     "gruen",
-    "waehrend",
-    "moeglich",
+    "fuer",
+    "fuehr",
+    "waeh",
+    "rueck",
+    "laeuf",
+    "haelt",
+    "tuer",
+    "hoer",
+    "stoer",
+    "fuehl",
+    "kuehl",
+    "mued",
+    "mueh",
+    "muess",
+    "kuend",
+    "kuenst",
+    "fuenf",
+    "duenn",
+    "suess",
+    "gruess",
+    "schluess",
+    "faeh",
+    "spaet",
+    "zaehl",
+    "schaetz",
+    "schaed",
+    "schlaeg",
+    "traeg",
+    "staerk",
+    "staedt",
+    "plaetz",
+    "aender",
+    "faeng",
+    "haeng",
+    "laess",
+    "maedchen",
+    "maerchen",
+    "maerz",
+    "naech",
+    "naeher",
+    "naem",
+    "aehn",
+    "aeuss",
+    "haeus",
+    "nueg",
+    "gemues",
+    "kuess",
+    "fuess",
+    "hoell",
+    "hoeh",
+    "hoech",
+    "woert",
+    "koerper",
+    "koepf",
+    "koeln",
+    "oeffn",
+    "oeffent",
+    "toet",
+    "noetig",
+    "goett",
+    "fluester",
+    "fluecht",
+    "fluegel",
+    "kueche",
+    "mueck",
+    "muenz",
+    "muend",
+    "gemuet",
+    "wuet",
+    "traeum",
+    "baeum",
+    "raeum",
+    "waerm",
+    "laerm",
+    "maecht",
+    "maess",
+    "kraeft",
+    "klaer",
+    "raeder",
+    "vaeter",
+    "muetter",
+    "jaeger",
+    "stueck",
+    "glueck",
+    "drueck",
+    "lueck",
+    "zueck",
+    "tueck",
+    "pflueck",
+    "schmueck",
+    "huegel",
+    "voegel",
+    "erloes",
+    "loesung",
 )
+# "ueb" and "lueg" are matched at word start or after a German prefix only, so
+# "Uebung"/"Luege" and "Ausuebung" are caught without flagging Quebec,
+# blueberry or bluegrass.
+TRANSLIT_PREFIXES = (
+    "aus",
+    "ein",
+    "an",
+    "auf",
+    "ab",
+    "be",
+    "ver",
+    "er",
+    "ge",
+    "ent",
+    "zer",
+    "vor",
+    "zu",
+    "zur",
+    "nach",
+    "mit",
+    "um",
+    "durch",
+    "wieder",
+    "ueber",
+    "her",
+    "hin",
+    "dar",
+    "los",
+)
+TRANSLIT_WORD_RE = re.compile(r"[A-Za-zÄÖÜäöüß]+")
+TRANSLIT_STEM_RE = re.compile(r"(?:" + "|".join(TRANSLIT_STEMS) + r")", re.I)
+TRANSLIT_PREFIX_RE = re.compile(r"^(?:" + "|".join(TRANSLIT_PREFIXES) + r")?(?:ueb|lueg)", re.I)
 # Correct in Swiss German; only warn when the style does not name the variety.
 TRANSLIT_SS = ("strasse", "grosse", "heisst")
-CALQUES = ("bekomme müde", "das ist warum", "das ist, warum")
+# Word-order calques from English; warning phrases, not a grammar checker.
+CALQUES = (
+    re.compile(
+        r"\bbekomm(?:e|st|t|en)?\s+(?:(?:so|ganz|sehr|total|echt)\s+)?müde\b",
+        re.I,
+    ),
+    re.compile(r"\bdas ist,?\s+(?:wo|warum|wieso|weshalb)\b", re.I),
+    re.compile(r"\bich habe\s+(?:kalt|warm|heiß)\b", re.I),
+)
 EN_STOP = {
     "the",
     "you",
@@ -614,8 +777,8 @@ def language_mix(secs: list[tuple[str, list[str]]]) -> tuple[int, int]:
 def syllable_nuclei(run: str) -> int:
     """Approximate the nuclei in a written vowel run.
 
-    A diphthong or a doubled long vowel counts once; a hiatus counts each vowel.
-    This is a spelling heuristic, not a pronunciation dictionary.
+    A listed vowel pair or a doubled long vowel counts once; a hiatus counts each
+    vowel. This is a spelling heuristic, not a pronunciation dictionary.
     """
     if run in LONG_VOWELS:
         return 1
@@ -631,12 +794,26 @@ def syllable_nuclei(run: str) -> int:
     return count
 
 
-def syllables(line: str) -> int:
-    total = 0
-    for word in re.findall(r"[A-Za-zÄÖÜäöüß]+", line):
-        cleaned = word.lower().replace("qu", "q")
-        total += sum(syllable_nuclei(run) for run in VOWELS.findall(cleaned))
+def _word_syllables(word: str) -> int:
+    cleaned = word.lower().replace("qu", "q")
+    total = sum(syllable_nuclei(run) for run in VOWELS.findall(cleaned))
+    # Spelling cannot hear every hiatus. These common seams/loans are split
+    # where a written vowel pair or long-vowel spelling is pronounced apart.
+    if cleaned.startswith(
+        ("beend", "beerb", "beerd", "beehr", "geeh", "geerb", "geerd", "geeb", "ideen")
+    ):
+        total += 1
+    if "familie" in cleaned:
+        total += 1
+    if "museum" in cleaned or cleaned.endswith(("eum", "eums")):
+        total += 1
+    if cleaned.startswith("ocean"):
+        total -= 1
     return total
+
+
+def syllables(line: str) -> int:
+    return sum(_word_syllables(word) for word in re.findall(r"[A-Za-zÄÖÜäöüß]+", line))
 
 
 def number_lines(lines: list[str]) -> list[str]:
@@ -706,8 +883,9 @@ def stacking_warnings(style: str, secs: list[tuple[str, list[str]]]) -> list[str
     - ad-libs in Style (a global echo trigger; opt in per section instead);
     - a stacking term in Style together with reverb/hall/cathedral language;
     - a chorus/hook/final-chorus header that names a stack or hall reverb;
-    - v6.1 clean-lead risk words in Style (large-energy, group/response,
-      vocal-thickness and room words; practice, not a guarantee).
+    - v6.1 clean-lead risk words in Style (explicit terms plus contextual
+      production phrases; large-energy, group/response, vocal-thickness and
+      room words; practice, not a guarantee).
     A deliberate stacked hook stays possible; the message says so.
     """
     warnings: list[str] = []
@@ -1122,7 +1300,7 @@ def check(
 
     low = lyrics.lower()
     for phrase in SLOP:
-        if phrase in low:
+        if re.search(rf"\b{re.escape(phrase)}\b", low):
             warnings.append(
                 f"possible stock phrase: {phrase!r}; check whether it has a function here"
             )
@@ -1150,18 +1328,26 @@ def check(
         swiss = bool(
             style and re.search(r"\b(?:swiss|schweiz|schwyz|schweizerdeutsch)\b", style, re.I)
         )
-        for word in TRANSLIT:
-            if re.search(rf"\b{word}\b", text, re.I):
-                warnings.append(f"transliterated umlaut: {word!r}; keep the standard spelling")
+        translit_hits = sorted(
+            {
+                word.lower()
+                for word in TRANSLIT_WORD_RE.findall(text)
+                if TRANSLIT_STEM_RE.search(word) or TRANSLIT_PREFIX_RE.match(word)
+            }
+        )
+        for word in translit_hits:
+            warnings.append(f"transliterated umlaut: {word!r}; keep the standard spelling")
         for word in TRANSLIT_SS:
             if not swiss and re.search(rf"\b{word}\b", text, re.I):
                 warnings.append(
                     f"transliterated umlaut: {word!r}; keep the standard spelling "
                     "(ss is correct in Swiss German)"
                 )
-        for phrase in CALQUES:
-            if phrase in text.lower():
-                warnings.append(f"calque: {phrase!r}; write the German phrase")
+        calques = sorted(
+            {match.group(0).lower() for pattern in CALQUES for match in pattern.finditer(text)}
+        )
+        for phrase in calques:
+            warnings.append(f"calque: {phrase!r}; write the German phrase")
         if re.search(r"\b(?:du|dich|dir|dein\w*)\b", text, re.I) and re.search(r"\bIhnen\b", text):
             warnings.append("mixes du and Sie (`Ihnen`); pick one register")
         for m in re.finditer(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", text):
@@ -1669,6 +1855,55 @@ def self_test() -> int:
             assert any(expected in w for w in german_warnings), (expected, german_warnings)
         calque = german.replace("Ich bekomme müde", "Das ist, warum ich hier bin")
         assert any("calque" in warning for warning in warns_for(calque))
+        # Regression probes from the 2026-12-22 audit: transliterated umlauts,
+        # calques, stock-phrase boundaries and narrowed risk-word cues.
+        for probe in (
+            "zurueck",
+            "Bruecke",
+            "laeuft",
+            "haelt",
+            "Tuer",
+            "Uebung",
+            "Ausuebung",
+        ):
+            probe_text = german.replace(
+                "Ich hab dich gesehen, du warst so schoen",
+                f"Ich komme {probe} und du bleibst hier",
+            )
+            probe_warns = warns_for(probe_text)
+            assert any("transliterated umlaut" in w and probe.lower() in w for w in probe_warns), (
+                probe,
+                probe_warns,
+            )
+        benign_text = german.replace(
+            "Ich hab dich gesehen, du warst so schoen",
+            "Ich mag Quebec, blueberry und bluegrass",
+        )
+        assert not any("transliterated umlaut" in w for w in warns_for(benign_text)), warns_for(
+            benign_text
+        )
+        for phrase, line in (
+            (
+                "bekomme so müde",
+                "Ich bekomme so müde und du merkst es nicht",
+            ),
+            (
+                "das ist wo",
+                "Ich sag das ist wo ich wohn und du bleibst hier",
+            ),
+        ):
+            calque_probe = german.replace(
+                "Ich bekomme müde, ich ruf dich an",
+                line,
+            ).replace(
+                "Ich hab dich gesehen, du warst so schoen",
+                "Wir warten hier bis morgen früh",
+            )
+            calque_warns = warns_for(calque_probe)
+            assert any("calque" in w and phrase in w for w in calque_warns), (
+                phrase,
+                calque_warns,
+            )
         missing_lang = german.replace("STYLE: German vocals,", "STYLE: ", 1)
         assert any("never names the language" in w for w in warns_for(missing_lang))
         wrong_lang = german.replace("German vocals,", "English vocals,", 1)
@@ -1823,6 +2058,26 @@ def self_test() -> int:
             )
         )
         assert any("'in mir'" in w for w in in_mir), in_mir
+        mein_mirko = warns_for(
+            good.replace(
+                "The door is open and the room is cold",
+                "Mein Mirko steht am Fenster und schaut hinaus",
+            )
+        )
+        assert not any("'in mir'" in w for w in mein_mirko), mein_mirko
+        benign_risk = warns_for(
+            good.replace(
+                "English vocals, indie rock at 120 BPM, clean guitars, live drums, "
+                "shouted male lead, gang vocals, raw live mix, bright room, 1990s",
+                "English vocals, indie rock at 120 BPM, clean guitars, tight drums, "
+                "shouted male lead, living room recording, big heart, 1990s",
+            )
+        )
+        assert not any("suspected v6.1 risk word" in w for w in benign_risk), benign_risk
+        explicit_risk = warns_for(good.replace("raw live mix", "raw live mix, big room reverb", 1))
+        assert any("suspected v6.1 risk word" in w and "big room" in w for w in explicit_risk), (
+            explicit_risk
+        )
 
         facts_file = Path(tmp) / "facts.txt"
         facts_file.write_text("Coventry won the 1987 FA Cup final 3-2.", encoding="utf-8")
@@ -1838,6 +2093,25 @@ def self_test() -> int:
         assert any(
             "1999" in w and "facts source" in w for w in warns_for(unsourced, facts=(facts_file,))
         )
+        for number in ("dreihundertfünfzig", "zweitausend", "zwölfhundert"):
+            compound = good.replace(
+                "The door is open and the room is cold",
+                f"Wir zählten {number} Jahre und die Tür war offen",
+            )
+            assert any(
+                number in w and "facts source" in w
+                for w in warns_for(compound, facts=(facts_file,))
+            ), (number, warns_for(compound, facts=(facts_file,)))
+        number_source = Path(tmp) / "number-facts.txt"
+        number_source.write_text("dreihundertfünfzig zweitausend zwölfhundert", encoding="utf-8")
+        for number in ("dreihundertfünfzig", "zweitausend", "zwölfhundert"):
+            compound = good.replace(
+                "The door is open and the room is cold",
+                f"Wir zählten {number} Jahre und die Tür war offen",
+            )
+            assert not any(
+                "facts source" in w for w in warns_for(compound, facts=(number_source,))
+            ), (number, warns_for(compound, facts=(number_source,)))
         missing_facts = Path(tmp) / "missing-facts.txt"
         assert any("facts source unreadable" in e for e in errors_for(good, facts=(missing_facts,)))
 
@@ -1863,16 +2137,27 @@ def self_test() -> int:
         "Treue": 2,
         "Bauer": 2,
         "Chaos": 2,
-        "Familie": 3,
+        "Familie": 4,
+        "Ruine": 3,
+        "Museum": 3,
+        "beenden": 3,
+        "Money": 2,
+        "Ocean": 2,
         "Theater": 3,
         "Quelle": 2,
         "Miete": 2,
         "Knie": 1,
         "See": 1,
         "Boot": 1,
+        "Haus": 1,
+        "Maus": 1,
+        "Meyer": 2,
+        "Hockey": 2,
     }.items():
         assert syllables(word) == count, (word, syllables(word))
     assert number_tokens(["Gold liegt auf dem Tisch"]) == set()
+    assert number_tokens(["Ein Lappen, ein Magazin und eine Tür"]) == set()
+    assert number_tokens(["eins, zwei, drei"]) == {"eins", "zwei", "drei"}
     assert number_tokens(["zwei Ideen und drei Fragen"]) == {"zwei", "drei"}
     assert number_tokens(["siebzehn Schritte", "einundzwanzig Tage"]) == {
         "siebzehn",
@@ -1882,6 +2167,11 @@ def self_test() -> int:
         "einhundert",
         "zweihundert",
     }
+    assert number_tokens(["dreihundertfünfzig Euro"]) == {"dreihundertfünfzig"}
+    assert number_tokens(["zweitausend Jahre"]) == {"zweitausend"}
+    assert number_tokens(["zwölfhundert Mal"]) == {"zwölfhundert"}
+    assert number_tokens(["zweitausendfünfhundert"]) == {"zweitausendfünfhundert"}
+    assert number_tokens(["Dreieck und Hundertwasser"]) == set()
     assert number_tokens(["1.000 Jahre", "2,500 Euro"]) == {"1000", "2500"}
     assert number_tokens(["1987 war das"]) == {"1987"}
     # Fraction leading zeros are significant (3,05 != 3,5); trailing are not.

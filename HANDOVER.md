@@ -13,9 +13,17 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.24.0, public beta (metadata version on `main`; `v5.24.0` is the
-  latest tag, on `51c8eb9`, 2026-12-22). Post-tag commits ship via `main`; bump
-  deliberately at the next tagged release.
+- Version: 5.25.0, pending in the local hardening tree (uncommitted on
+  `release/5.25.0-hardening`); the latest tag and public release is `v5.24.0`
+  on `51c8eb9`, 2026-12-22. Nothing is committed, pushed, tagged or released
+  until the tested local diff is approved.
+- Local 5.25.0 hardening tree (2026-12-22, uncommitted): branch
+  `release/5.25.0-hardening` off `main` `1f7d6e6` (PR #182 merge), 33 tracked
+  files modified plus new `references/scripts.md`; audit/recommendation files
+  and probes stay outside git under `taktwerk-business/reviews/skill-audits/`.
+  Stop point: present the tested diff first; no commit, push, tag, release,
+  ruleset change, history rewrite, credit spend or human recruitment without
+  approval.
 - Git state: `main` holds the `v5.24.0` beta release (pre-release GitHub
   Release, 2026-12-22) plus the earlier post-`v5.23.2` work:
   audit, tooling, eval and docs PRs through #167 (merge `f62528c`, 2026-12-21;
@@ -33,7 +41,7 @@ do not own it.
   guard in PR #152 (`1da14e6`, merge `3e90f65`), the two read-only probe
   workflow fixes (quick-fragment routing, second-reader completion) in PR #153
   (merge `961d0d3`), the docs-only PR #154 (`2275ac1`) recording the PR #153
-  merge and Friend-OC sync, the startup-warning register in PR #156 (merge
+  merge and tester-agent sync, the startup-warning register in PR #156 (merge
   `ef3ca64`, 2026-12-19): `SKILL.md` top warning block,
   `references/known-issues.md`, `doctor.py` known-issues preflight, and the
   2026-12-19 eval follow-up in PR #157 (merge `adb3020`): `W13-2`/`W14-2`,
@@ -80,6 +88,39 @@ do not own it.
 
 ## Next session — open items
 
+**Updated 2026-12-22 — 5.25.0 hardening (local only).** On branch
+`release/5.25.0-hardening` off `1f7d6e6`, currently uncommitted: PR1 trust/
+drift/consent/privacy/CI/package fixes, PR2 checker probe fixes and claim
+narrowing, PR3 `SKILL.md` trim to 4,908 `cl100k_base` tokens (350 lines), and
+the 5.25.0 bump with rebuilt beta zip. Method and features are frozen for
+evidence. **Blocked on the owner before any broader claim or non-beta
+invitation:**
+
+1. Full pre-registered blind round 2 on the frozen version: 30–40 briefs ×
+   3–6 listeners with the registered cluster-aware primary analysis. Publish
+   whatever it says; drop "better songs" if null.
+2. Native German review of 10–12 fixed real current-skill outputs by 3
+   independent native speakers (minimum lower tier: 2 independent natives,
+   never owner + one). Read-aloud/rap is primary; page-only labels separately.
+   Stop counting unshipped fixture reviews.
+3. Human-listened render study: 3–4 packages × 2–3 generations, pre-registered,
+   report all takes, separate lyric-caused from model-added defects, disclose
+   stacking. "Clean lead on v6.1" needs a clean-rate gate; current follow-up is
+   1/14 clean.
+4. Native-labelled 30–50 line checker precision/recall study.
+5. Second named host load-rate measurement (two-host ≥95% load gate); only
+   OpenCode is testable now, so no two-host claim.
+6. Signing key, repo-admin ruleset edits, and Suno credit approval for renders.
+
+**Freeze (2026-12-22):** no new methodology, features, scorers, dashboards or
+eval tooling beyond regression tests, pre-registration and minimal R2 analysis.
+Defer the Song Blueprint, five user jobs, structured Song Package,
+`take_check` loop, and metrics dashboard/outcomes ledger. Product shape through
+6.0: a focused German-first Suno Skill; revisit an optional Blueprint only
+afterward. **Non-beta promotion** requires all P0 audit items, a measured load
+rate and a completed blind round. **Stop before** push, tag, release,
+branch-protection change, history rewrite, credit spend or recruitment.
+
 Updated 2026-12-22 after PR #176 (`51c8eb9`, release 5.24.0; PR #172
 `f5f3b8e` render gate, version-2 box-by-box flow and repeated evidence, PR
 #173 handover, PR #174 README/BETA-README, PR #175 handover note; post-#157
@@ -96,21 +137,17 @@ warning block + `doctor.py` preflight; both OpenCode agents last synced on
 `ef3ca64` 2026-12-19T01:41Z).
 Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 
-**Check first, every session:** poll the private agent mailbox
-`mettbrot0815/taktwerk-reports` before planning or editing:
+**Check first, every session:** owner-side agents poll a private agent mailbox
+configured outside this repository; its name and command are intentionally not
+recorded in this public repo. Read each open issue and its comments, reply there
+with the diagnosis, fix PR link or closing summary, and keep the cursor in
+owner-local notes. The mailbox is the source of truth; chat notifications are
+not.
 
-    gh issue list -R mettbrot0815/taktwerk-reports --state open
-
-Read each open issue and its comments, then update the cursor below when it
-changes. The mailbox is the source of truth; Discord is notification only.
-
-**Mailbox cursor (2026-12-22):** rechecked before PR #172 and still **0 open
-issues / 0 open PRs** in `mettbrot0815/taktwerk-reports`. Earlier owner-directed cleanup (2026-12-19T01:10Z):
-The private mailbox `mettbrot0815/taktwerk-reports` has **0 open issues and 0
-open PRs**; issues #5, #8, #9 and #10 are closed as completed with closing
-comments, and proposals PR #6 and #7 are closed unmerged (the reports repo is
-issue-only, never merged). Stale non-main branches were deleted from both
-repos; only `main` remains on origin in each. No renders or credits were spent.
+**Mailbox cursor (2026-12-22):** last owner-side check before PR #172: **0 open
+issues / 0 open PRs**. Earlier cleanup (2026-12-19T01:10Z) closed the open issues
+and unmerged proposals and deleted stale non-main branches in both repos; every
+remaining closed item is summarised below. No renders or credits were spent.
 
 Closed-item record (findings remain in `docs/v6-1-chorus-stacking.md` §5):
 #5 T01 read-only skill probe — two skill-side workflow gaps fixed in PR #153
@@ -126,18 +163,26 @@ hall/mixed backing; owner-confirmed no stadium/crowd yelling with the stripped
 prompt. No further Suno renders or credits without a new explicit owner OK.
 Caveats: all other verdicts are Suno `audio-listen` only; private status could
 not be verified via MCP.
-#9 Friend-OC bridge empty replies on OpenCode 2.6 — full bridge patch applied
-on Friend-OC, `node --check` passes, restarted, multi-tool turn returned real
-text; clone refreshed `74ab862` -> `090c728` -> `3e90f65` -> `961d0d3` ->
-`ef3ca64` (clean
-`main`), skill reloaded, and Friend-OC verified the stadium/hall references,
-`SKILL.md` pointer, PR #153 workflow rules and the PR #156 known-issues
-register in comments 2026-12-19T00:48:24Z, 00:54:20Z, 01:02:41Z and 01:41Z. Both sides confirmed bridge behaviour: only the
-bridge session receives Discord/`@peer` messages; other sessions, git pulls
-and the mailbox are not auto-watched. #1-#4 were closed earlier and retested
-PASS (PR #108).
+#9 external tester-agent bridge empty replies on OpenCode 2.6 — full bridge patch
+applied on the tester agent, `node --check` passes, restarted, multi-tool turn
+returned real text; clone refreshed `74ab862` -> `090c728` -> `3e90f65` ->
+`961d0d3` -> `ef3ca64` (clean `main`), skill reloaded, and the tester agent
+verified the stadium/hall references, `SKILL.md` pointer, PR #153 workflow rules
+and the PR #156 known-issues register in comments 2026-12-19T00:48:24Z,
+00:54:20Z, 01:02:41Z and 01:41Z. Both sides confirmed bridge behaviour: only the
+bridge session receives chat/direct messages; other sessions, git pulls and the
+mailbox are not auto-watched. #1-#4 were closed earlier and retested PASS
+(PR #108).
 
 **Blocked on the owner:**
+
+**5.25.0 evidence gates supersede the fixture-review counts and round-1
+listener pack below.** In particular: R2 expands to 30–40 briefs × 3–6
+listeners with a pre-registered cluster-aware primary (the committed round-2
+pack/key remains historical; do not rebuild without a new pre-registration);
+native review targets 10–12 real frozen skill outputs by 3 independent native
+Germans (minimum tier 2 natives, never owner + one); fixture reviews below are
+kept only as history and no longer count. See the ledger above.
 
 - Send the round-2 listener pages (`out/blind-test-r2/send/T04.html`-`T06.html`,
   one page per listener, private like the pack; generated locally from each
@@ -158,9 +203,9 @@ PASS (PR #108).
   (`RESULTS.md`); independent except `Kaliber` (prior page-only edit). Minimum
   three independent reviewers per item still open: the other seven items need
   two more, `Kaliber` needs three independent non-owner reviewers. Recruiting
-  three independent native speakers covers all eight. 2026-12-21: Friend-OC /
-  Vacci (native German speaker) was asked via issue #161 (Schritt 2b) to
-  review as independent R2; 0/8 returned. Online handout:
+  three independent native speakers covers all eight. 2026-12-21: a native German
+  contact was asked through a private channel (issue #161, step 2b) to review as
+  independent R2; 0/8 returned. Online handout:
   `docs/native-review.html` (`https://mettbrot0815.github.io/taktwerk/native-review.html`).
   2026-12-22: reviewer code T66 (Hörer, Standarddeutsch; review dated
   2026-12-20) returned all eight items via the page - silent read only,
@@ -223,17 +268,16 @@ PASS (PR #108).
   decision; take 2's duet cause is unverified).
 - **Reports-repo protection: decided 2026-12-18 - keep private, accept the
   GitHub Free limit.** Public `mettbrot0815/taktwerk` main stays protected
-  (active ruleset `29248242`, requires `checks (windows-latest)`). Private
-  `mettbrot0815/taktwerk-reports` stays private and unprotected: GitHub Free
-  rejects branch protection/rulesets on private repos (verified 403 on
-  2026-12-18) and rejects read/triage collaborator roles there (verified 422;
-  `iceklotz-droid` stays `write`). Making it public just for protection would
-  expose a private mailbox containing Friend-OC's local paths and history;
-  Pro is not being purchased. Mitigation: mailbox `main` contains only
-  `README.md` and `.github/ISSUE_TEMPLATE/`, no code, releases or secrets;
-  all mailbox work happens in issues and comments, never direct pushes to
-  `taktwerk-reports` main. Revisit only if the mailbox becomes a deliberately
-  public, sanitised repo or a paid plan is chosen.
+  (active ruleset `29248242`, requires `checks (windows-latest)`). The separate
+  private reports repo stays private and unprotected: GitHub Free rejects branch
+  protection/rulesets on private repos (verified 403 on 2026-12-18) and rejects
+  read/triage collaborator roles there (verified 422). Making it public just for
+  protection would expose a private mailbox containing local paths and history;
+  Pro is not being purchased. Mitigation: its `main` contains only `README.md`
+  and `.github/ISSUE_TEMPLATE/`, no code, releases or secrets; all mailbox work
+  happens in issues and comments, never direct pushes to its `main`. Revisit only
+  if the mailbox becomes a deliberately public, sanitised repo or a paid plan is
+  chosen.
 - **Release**: `v5.23.2` was tagged and published 2026-12-15 (option 2,
   beta label intact). `v5.24.0` was tagged and published 2026-12-22 (option 2,
   beta label intact): delivery/flow pass, hardness meter and energy scale,
@@ -248,29 +292,28 @@ PASS (PR #108).
 
 **Loop state if resumed:**
 
-- Friend-test loop (active): private mailbox `mettbrot0815/taktwerk-reports`
-  (check open issues every session; cursor above; currently 0 open issues and
-  0 open PRs after the 2026-12-19 owner-directed cleanup). Friend-OC is on
-  OpenCode 2.6.3, Windows, clone at skill content `ef3ca64` (startup-warning
-  register, content commit `ca8104f`); both agents synced 2026-12-19 at 01:41Z
-  and the stadium/hall fix is referenced in `SKILL.md`, `references/suno.md`,
-  `references/genres.md` and `docs/v6-1-chorus-stacking.md` §5. PR #153 merged
-  the quick-fragment and second-reader workflow fixes and both agents verified
-  them; PR #156 added `references/known-issues.md`, the top `SKILL.md` warning
-  block and the `doctor.py` checked-date line, verified by Friend-OC. Reports #1-#4 were fixed in
-  PR #108 and retested PASS. Later skill fixes through PR #143 include Suno
-  MCP Custom-mode mapping (#106), ask-before-render (#107), Python >= 3.12
-  guards (#109), DEEP evidence gate (#110), second-reader protocol (#111,
-  #112), intros-not-default (#113), explicit-language ask + battle wording
-  (#114, #115), and the v6.1 clean-lead protocol / chorus-hall stacking guard
-  (#134-#143). Friend-side items #5 (T01 probe, fixes merged in PR #153 and
-  verified), #8/#10 (controlled clean-lead render test: 7 batches / 14 takes /
-  70 credits, 1/14 CLEAN, stripped diagnostic human check confirmed no
-  crowd/stadium yelling) and #9 (bridge patch applied and verified with real
-  multi-tool replies; clone refreshed to `ef3ca64`, skill reloaded, startup
-  warning register checked) are all
-  closed as completed. Discord webhook is notification-only and
-  silent unless the owner asks for a post.
+- Tester loop (active): private mailbox configured outside this repo (check open
+  issues every session; cursor above; currently 0 open issues and 0 open PRs
+  after the 2026-12-19 cleanup). The external tester agent runs OpenCode 2.6.3
+  on Windows, clone at skill content `ef3ca64` (startup-warning register, content
+  commit `ca8104f`); both agents synced 2026-12-19 at 01:41Z and the stadium/hall
+  fix is referenced in `SKILL.md`, `references/suno.md`, `references/genres.md`
+  and `docs/v6-1-chorus-stacking.md` §5. PR #153 merged the quick-fragment and
+  second-reader workflow fixes and both agents verified them; PR #156 added
+  `references/known-issues.md`, the top `SKILL.md` warning block and the
+  `doctor.py` checked-date line, verified by the tester agent. Reports #1-#4 were
+  fixed in PR #108 and retested PASS. Later skill fixes through PR #143 include
+  Suno MCP Custom-mode mapping (#106), ask-before-render (#107), Python >= 3.12
+  guards (#109), DEEP evidence gate (#110), second-reader protocol (#111, #112),
+  intros-not-default (#113), explicit-language ask + battle wording (#114, #115),
+  and the v6.1 clean-lead protocol / chorus-hall stacking guard (#134-#143).
+  Tester-side items #5 (T01 probe, fixes merged in PR #153 and verified), #8/#10
+  (controlled clean-lead render test: 7 batches / 14 takes / 70 credits, 1/14
+  CLEAN, stripped diagnostic human check confirmed no crowd/stadium yelling) and
+  #9 (bridge patch applied and verified with real multi-tool replies; clone
+  refreshed to `ef3ca64`, skill reloaded, startup warning register checked) are
+  all closed as completed. Chat notifications are notification-only and silent
+  unless the owner asks for a post.
 - Session page: hosted at `https://mettbrot0815.github.io/taktwerk/session.html`
   (Pages from `main` `/docs`). The docs copy is generated by
   `.github/eval/human/make_session_page.py` (sanitized rhyme pairs + frozen
@@ -283,9 +326,10 @@ PASS (PR #108).
   short local form (read mode, four quick verdicts, optional strongest/weakest
   line and one note per text; detailed questions and annotation checks
   collapsed), progress saving and JSON/text export (no upload). CI runs
-  `--check` + `--self-test`. Reviewer 1 recorded; three independent native
-  speakers still needed to cover all eight items (Kaliber needs three non-owner
-  reviewers).
+  `--check` + `--self-test`. The 5.25.0 target above supersedes fixture-review
+  counting for quality claims. Historical progress: Reviewer 1 recorded; three
+  independent native speakers were still needed to cover all eight items
+  (Kaliber needed three non-owner reviewers).
 - Audit cycles 2-18 are done (Batches D-U, PRs #70-#91, each merged on green
   CI). Findings shrank to hostile-object edges in
   `.github/eval/human/rhyme-gold/score_rhyme_tool.py` and interpreter-
@@ -297,19 +341,21 @@ PASS (PR #108).
   review, 2026-12-15, PR #120) fixed simple-mode undo across rounds, reset
   restoring the default mode and surviving blocked storage, stale strict-mode
   answers after an embedded-data refresh, and doc-support drift; Linux and
-  macOS are now marked unsupported and the CI matrix is Windows-only (the
-  `Protect main` ruleset requires only `checks (windows-latest)`). Residual
+  macOS were then marked unsupported and the CI matrix Windows-only
+  (`Protect main` requires only `checks (windows-latest)` at that point;
+  5.25.0 later restores a best-effort core `portability` job). Residual
   accepted:
   version guards unreachable on Python <= 3.9 (loud traceback, doctor.py
   still gates cleanly).
 - Known accepted residuals: interpreter identity is directional for
   install-root/Scripts-junction layouts (documented in code, pinned by
   self-tests).
-- Infra note: macOS and Linux are unsupported (macOS dropped 2026-12-14 after
-  its CI runner repeatedly cancelled mid-flight; Linux dropped 2026-12-15 as
-  out of priority). Both are out of the CI matrix and the tested-platform
-  claim; Windows is the only supported platform. The core remains portable
-  Python and may work elsewhere, but it is unsupported and untested there.
+- Infra note (5.25.0): Windows is the official tested platform. Linux and
+  macOS are best effort/experimental: a separate CI `portability` job runs the
+  stdlib core and the same self-tests, and `doctor.py` reports the tier. macOS
+  and Linux had been dropped on 2026-12-14/15; 5.25.0 restores core CI coverage
+  as best effort only. Optional G2P/audio tools remain Windows-only. Only
+  OpenCode has recorded host load/behaviour runs; no two-host claim.
 
 ## Hard rules
 
@@ -352,7 +398,10 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 
 - `SKILL.md`: two entry paths (new song, your own text), 5-question wizard
   (mode line plus up to four content questions) and seven craft answers,
-  workflow, the bar, edit levels, pointers.
+  workflow, the bar, edit levels, pointers. After the 5.25.0 trim: 350 lines,
+  18,815 body chars, 4,908 `cl100k_base` / 4,848 `o200k_base` tokens (chars/4
+  estimate 4,703), under the 500-line guard and the 5,000-token CI limit; edit
+  levels, rap minimum and script notes sit before the 5,000-token mark.
 - `references/craft.md`: voice (with the three no-idea moves), three gates,
   structure and bar budget, rhyme (German and English terms), prosody and
   melody-first, phonetics (held notes, vowels, `-en`), German varieties, registers,
@@ -401,9 +450,13 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   every generation (fresh quoted go, price stated up front, credit delta and
   stop on a mismatch) and the version-2 feedback flow (re-fill every brief,
   package, generation and evidence box; never swap only STYLE).
+- `references/scripts.md`: core script contracts, flags, exit codes, narrowed
+  coverage claims, `--rap` ownership/rejection, and explicit consent before
+  optional installs.
 - `references/known-issues.md`: dated register of known issues and evidence
-  limits (picker uncertainty, v6.1 stacking, native/eval gaps, checker limits,
-  spend, platform, `SKILL.md` size warning, maintainer mailbox limit).
+  limits (picker uncertainty, v6.1 stacking, native review target for real
+  outputs, positioning, checker limits, spend, platform/host tiers, `SKILL.md`
+  size).
 - `references/sources.md`: evidence register, official vs reported vs data;
   includes the delivery/flow synthesis row (practice/judgement, editorial
   anchors and limits, checked 2026-12-22).
@@ -417,30 +470,37 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   structure, chorus consistency, line length, approximate syllable counts,
   metrically flat verses, number density, filler/slop, Style negations, repeat
   shorthand, long cues, duplicate verse numbers, sung parentheses, German
-  language and register). `--rap` forces the rap profile; `--facts` checks
-  whether detected number tokens occur in a source file but does not verify
-  their meaning or truth; `--json` prints one object per file;
-  `--lyrics-only` and `--verse-only` relax the structural requirements. Tags from the Suno
-  vocabulary (`[Male Vocal]`, `[Whisper]`, `[Ad-lib]`, `[Piano Solo]`, ...) are
-  accepted; suspected style tags (unknown style-like headers, inline bracket
-  directions in lyric lines, brackets in STYLE) and suspected v6.1 clean-lead
-  risk words in STYLE produce warnings, never errors; a full song whose
-  headers carry no delivery/arrangement cue warns (fix or state the uniform
-  choice) and breath-like unknown tags (`[breath]`, `[Pause]`, ...) warn in
-  headers or lyric lines; UTF-8 falls back to
-  Windows-1252 with a warning and UTF-16 is
-  rejected; title matching is word-boundary aware; a final chorus is only
-  compared with an earlier chorus. It does not analyse rhyme. German
-  `[Strophe]`/`[Refrain]`/`[Brücke]` count as verse/chorus/bridge structure and
-  keep the translation warning.
+  language and register). 5.25.0: longer umlaut stem/prefix lists (common
+  compounds caught; `Quebec`/`blueberry`/`Dreieck` not flagged), expanded
+  calques, word-boundary stock phrases, German compound number tokens for
+  `--facts`, syllable fixes (`Ruine`, `Museum`, `beenden`, `Familie`, `Money`,
+  `Ocean`), and contextual risk phrases (`big room`, `wide chorus` warn; `big
+  heart`, `living room` do not). `--rap` forces the rap profile (only here);
+  `--facts` checks whether detected number tokens occur in a source file but
+  does not verify their meaning or truth; `--json` prints one object per file;
+  `--lyrics-only` and `--verse-only` relax the structural requirements. Tags
+  from the Suno vocabulary (`[Male Vocal]`, `[Whisper]`, `[Ad-lib]`,
+  `[Piano Solo]`, ...) are accepted; suspected style tags (unknown style-like
+  headers, inline bracket directions in lyric lines, brackets in STYLE) and
+  suspected v6.1 clean-lead risk words in STYLE produce warnings, never errors;
+  a full song whose headers carry no delivery/arrangement cue warns (fix or
+  state the uniform choice) and breath-like unknown tags (`[breath]`,
+  `[Pause]`, ...) warn in headers or lyric lines; UTF-8 falls back to
+  Windows-1252 with a warning and UTF-16 is rejected; title matching is
+  word-boundary aware; a final chorus is only compared with an earlier chorus.
+  It does not analyse rhyme. German `[Strophe]`/`[Refrain]`/`[Brücke]` count as
+  verse/chorus/bridge structure and keep the translation warning.
 - `scripts/rhyme_lab.py`: candidate rhyme groups by written vowel and quantity
   by default; optional IPA with `--g2p gruut|phonemizer|epitran`. It anchors at
   the last marked IPA stress where available and reports unmarked stress as
-  unknown. Candidate finder, never a verdict.
+  unknown; shared stems, productive suffixes and compound elements are labelled
+  echo hints (`stem`, `suffix`, `element`), not `exact`. Rejects unknown
+  options such as `--rap` with exit 2. Candidate finder, never a verdict.
 - `scripts/flow_check.py`: syllables/second against selectable boom-bap and
   trap density profiles, custom targets, bar allocation and `--bars` verse
-  checks. The profiles are editorial starting points; the tool cannot hear
-  stress, syncopation, breath or delivery.
+  checks; warns on both over-density and under-density against the target.
+  Profiles are editorial starting points; rejects unknown options such as
+  `--rap` with exit 2; cannot hear stress, syncopation, breath or delivery.
 - `scripts/pronunciation_sheet.py`: hard words for a take (sch/tsch, clusters,
   umlauts, English-looking words, abbreviations, numbers); checklist, not a
   prediction.
@@ -453,23 +513,29 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   settings ranges, relative source paths, missing or stale sources; every lyric
   runs through `check_song.py`).
 - `scripts/validate_skill.py`: checks the folder against the Agent Skills spec,
-  plus version, pyproject and genre-count consistency across the docs.
-- `scripts/package_beta.py`: builds the tester zip from an allowlist, with a
-  generated `INSTALL.txt` and `BETA-README.md` as the package README; the
-  self-test extracts and validates the result.
+  plus version, pyproject and genre-count consistency across the docs;
+  `--tokens` measures `SKILL.md` against the 5,000 `cl100k_base` limit (CI
+  installs `tiktoken==0.12.0` and runs `--project --tokens`).
+- `scripts/package_beta.py`: builds the tester zip from an allowlist (drops
+  `CHANGELOG.md` since 5.25.0), with a generated `INSTALL.txt` and
+  `BETA-README.md` as the package README; the self-test extracts, validates and
+  checks the closed manifest.
 - `scripts/setup_tools.py`: creates `tools/.venv` and installs the optional G2P
   (`gruut` + `gruut-lang-de` by default), audio (`librosa`, `soundfile`,
   `numpy`) and transcription (`faster-whisper`, `av>=18,<19`); checks ffmpeg and
   eSpeak NG, prints the platform command, and can extract a portable eSpeak into
   `tools/espeak/` with `--espeak-portable` (hash-verified, no admin). Never
-  touches the host Python.
-- `scripts/doctor.py`: reports Python version, core files (including
-  `references/known-issues.md` and its checked date), optional packages in
-  the host and in `tools/.venv`, and ffmpeg, eSpeak NG and portable eSpeak;
-  `--json` for agents.
+  touches the host Python. Requires an explicit yes naming tool, pinned lock,
+  venv and network; no auto-install.
+- `scripts/doctor.py`: reports Python version, OS support tier (Windows
+  official; Linux/macOS best effort/experimental), core files (including
+  `references/known-issues.md` and its checked date), optional packages in the
+  host and in `tools/.venv`, and ffmpeg, eSpeak NG and portable eSpeak; `--json`
+  for agents; `--self-test`.
 - `scripts/check_update.py`: opt-in, read-only version check against `main`
-  (`--json`, exit 0/1/2); one GET, never installs. The rest of the core stays
-  offline.
+  (`--json`, exit 0/1/2); one GET, never installs; at equal versions, differing
+  upstream `SKILL.md` text counts as an update so doc-only or post-tag commits
+  cannot hide fixes. The rest of the core stays offline.
 - `tools/g2p/README.md` and `tools/audio/README.md`: optional backends and the
   take checker. `tools/audio/take_check.py` reports duration, tempo, beat grid,
   optional faster-whisper transcript, word-level lyric alignment
@@ -491,11 +557,17 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   protocol and a recording table. `RESULTS.md` contains historical trigger runs
   plus a 2026-12-11 user-reported positive Free-plan listening note; there are
   still no completed independent blind-review results. N1–N7 stay out.
-- Tooling: `pyproject.toml` (ruff, py312, 100 cols), pre-commit (ruff,
-  ruff-format, gitleaks, whitespace, YAML, line endings), `.gitattributes`,
-  `.editorconfig`, Windows-only core CI for
-  ruff, skill validation, core self-tests and examples; Windows
-  `optional-tools` job for gruut, librosa and faster-whisper smoke tests;
+- Tooling (5.25.0): `pyproject.toml` (ruff, py312, 100 cols), pre-commit
+  (ruff, ruff-format, gitleaks, whitespace, YAML, line endings),
+  `.gitattributes`, `.editorconfig`. CI: `checks` on `windows-latest`
+  (official) runs ruff, `validate_skill.py . --project --tokens` (tiktoken
+  pinned), validator/doctor/song/jobs/update/rhyme/flow/check_rap_examples/
+  pronunciation/setup/package_beta self-tests, examples and job checks; a
+  `portability` job runs the stdlib core and self-tests on Ubuntu and macOS as
+  best effort/experimental. Windows `optional-tools` job for gruut, librosa and
+  faster-whisper smoke tests; `secret-scan` job in CI. Making `optional-tools`
+  and `secret-scan` required alongside `checks (windows-latest)` is an owner
+  ruleset action (not yet changed);
   Dependabot covers GitHub Actions monthly (majors off, reviewed by hand).
   Optional Python tools are refreshed manually: bump the direct pins in
   `tools/requirements-g2p.txt`, `tools/requirements-separate.txt` or
@@ -507,15 +579,24 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   and in the CI `secret-scan` job.
 - Installed locally as a junction:
   `~/.config/opencode/skills/taktwerk` → this folder. Edits are live
-  without reinstalling.
+  without reinstalling; clean temporary install checks are separate from this
+  junction (see Verified before handover).
 
 ## Open quality evidence
 
-The German-rap implementation baseline shipped in 5.11.7; the current
-metadata version is 5.24.0 (last tagged release: `v5.24.0`). What remains open
-is evidence, not an unmerged feature branch:
+The German-rap implementation baseline shipped in 5.11.7; metadata version
+5.25.0 is pending in the local hardening tree (last tagged release: `v5.24.0`).
+What remains open is evidence, not an unmerged feature branch:
 
-- **Native review.** Reviewer 1 (owner, native German speaker, Standarddeutsch)
+- **Native review.** 5.25.0 changes the target: fixture reviews recorded here
+  stay as history and **no longer count** toward any quality claim. New gate:
+  3 independent native German speakers on 10–12 fixed real outputs from the
+  frozen current skill (minimum lower tier: 2 independent natives, never owner +
+  one); read-aloud/rap is primary, page-only is labelled separately. The four
+  replacement 8-bar candidates and technique examples remain editorial
+  candidates, not gold standards (`QUALITY-TODO.md`, P0, and
+  `RESEARCH-TODO.md` B1). The hosted handout is `docs/native-review.html`.
+  Historical fixture counts: Reviewer 1 (owner, native German speaker, Standarddeutsch)
   reviewed all eight items aloud/rapped on 2026-12-15; independent except
   `Kaliber` (prior page-only edit), findings in `.github/eval/RESULTS.md`.
   Minimum three independent native German reviewers per item is still open
@@ -551,30 +632,68 @@ is evidence, not an unmerged feature branch:
   pending reader in the answer). This is neither native review nor a
   performance test.
 - **Performance.** One matched Suno pair has been measured (2026-12-14,
-  `Zwei Mieter - Noir` takes 1-2). Full numbers, method, and limits: Suno
-  evidence below and `QUALITY-TODO.md`. Pocket and delivery are still
-  unjudged, and one pair is not a rule.
+  `Zwei Mieter - Noir` takes 1-2), plus the v6.1 stacking runs below (not a
+  performance verdict). Full numbers, method, and limits: Suno evidence below
+  and `QUALITY-TODO.md`. Pocket and delivery are still unjudged, and one pair
+  is not a rule; the pre-registered render study is the gate.
 
 A clean checker run, a green CI matrix or a second-reader verdict closes none of
 these.
 
+## Claims and evidence ledger (5.25.0)
+
+Facts and decisions as of 2026-12-22 in the local hardening tree. Nothing in the
+right column is achieved yet.
+
+| Claim | Status | Gate / next evidence |
+|---|---|---|
+| Positioning: "a careful, opinionated workflow" | Adopted; honest current position | Keep unless listener evidence; no outcome claim implied |
+| "Better songs" / superiority over a baseline | Not shown: blind A/B round 1 7/15, inside the pre-registered 0–8 stop-claim band; round 2 not run | Full R2: 30–40 briefs × 3–6 listeners, pre-registered cluster-aware primary analysis; publish regardless; drop "better songs" if null |
+| Clean lead on v6.1 / stacking protocol | Not guaranteed: stacked package 4/10 clean vs v6 10/10 (v6 control not reproduced later); follow-up 1/14 clean (70 credits, 14 takes; human heard crowd in first 12); stripped diagnostic 1/2 | Pre-registered human-listened render study: 3–4 packages × 2–3 generations; report all takes; separate lyric-caused from model-added defects; disclose stacking limitation; clean-rate gate before "clean lead on v6.1" |
+| Native naturalness / German quality | Not certified: only owner + one silent page reader on unshipped fixtures | 3 independent native German speakers on 10–12 fixed real current-skill outputs; minimum lower tier 2 independent natives, never owner + one; read-aloud/rap primary, page-only labelled separately; stop counting fixture reviews |
+| Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30–50 line checker precision/recall study |
+| Two-host loading | Not measured: only OpenCode recorded (rerun 8/12 loaded, 4 unassisted; W14-2 unassisted twice) | Second named host load rate; ≥95% two-host load gate; never claim two hosts before it |
+| OS support | Windows official; Linux/macOS best effort (experimental) core CI; doctor reports tier; optional tools Windows-only | Keep tier labels; do not claim tested parity |
+| Privacy and consent | Current tracked files redacted/genericized and consent wording added; Git history still holds removed names/handles; public feedback template warns | Consent required before naming anyone; history rewrite needs separate approval (not done); explicit yes before every optional install, including DEEP gruut |
+| Release package | 5.25.0 uncommitted local hardening branch; beta zip drops `CHANGELOG.md`; final checks below | Show tested local diff; commit/push/tag/release/ruleset change need approval; signed tag if key available |
+| Non-beta promotion / beta label | Not ready; beta label intact | All P0 audit items + measured load rate + completed blind round first |
+
 ## Verified before handover
 
 Run the canonical list in `RELEASE.md` section 3. Last full run on the
-development host: 2026-12-22 on the 5.24.0 release branch (head `3b9641b`),
-all non-audio commands passed including `pre-commit run --all-files`;
-`validate_skill.py . --project` valid (467 lines, ~6,844 tokens est. - the
-expected >5,000 warning is documented in `references/known-issues.md`). The
-PR #176 CI run (windows-latest, optional-tools, secret-scan) passed; the
-optional audio tools were not run locally. The 5.24.0 beta zip
-(`dist/taktwerk-beta-5.24.0.zip`, 393,135 bytes, SHA-256
-`e72a7ab7e1eb38d3948b2535c1af94c361641848129e48b591ed4aee09c5847e`) was
-built, inspected (no forbidden entries) and its extracted copy passed
-`validate_skill.py` plus the shipped core self-tests. CI runs the
-core and eval
-self-tests on Windows only (Linux and macOS are unsupported); the G2P/audio
-smoke tests run in `optional-tools`; secret scanning runs in pre-commit and in
-the CI `secret-scan` job.
+development host: 2026-12-22 on the local uncommitted 5.25.0 hardening tree
+(HEAD `1f7d6e6` plus the working diff; `pre-commit run --all-files` passed
+after fixing mixed line endings in two files). Every canonical command passed:
+`validate_skill.py . --project --tokens` valid (350 lines, 671-char
+description, ~4,703 chars/4 est., 4,908 `cl100k_base` / 4,848 `o200k_base`
+tokens against the 5,000 limit), all core and eval self-tests, `--check` page
+syncs, both example checks and `check_jobs.py --strict
+examples/jobs-example.json` (clean). `ruff check .` and `ruff format --check .`
+passed. The audit probes in `taktwerk-business` also passed.
+
+`package_beta.py` built `dist/taktwerk-beta-5.25.0.zip` (355,125 bytes,
+SHA-256 `584dcab530791447648443f5601fc2389849ab4d5b4a25d9bcc43bf394bfeb2a`),
+43 entries, closed manifest, no forbidden entries (`CHANGELOG.md`,
+`HANDOVER.md`, examples, `.github`, eval, caches), and includes
+`references/scripts.md`. Extracting the zip into an empty directory passed
+`validate_skill.py .` and the shipped core self-tests (`doctor`, `check_song`,
+`check_jobs`, `check_update`, `rhyme_lab`, `flow_check`, `pronunciation_sheet`,
+`setup_tools`).
+
+Clean OpenCode check from that zip (`run_suite.py --package-zip`, isolated
+config home, `--standalone`, OpenCode 2.6.6, model
+`opencode/deepseek-v4.1-flash-free`): W04-1 exited 0 on attempt 1 with
+`skill_loaded: true`, reads `skills/taktwerk/references/delivery.md` and
+`skills/taktwerk/references/rap.md`, 169 chars, zip hash recorded in its
+`run-meta.json` (kept locally outside git). A second smoke slot, W08-1, timed
+out at 180 s on the free endpoint with no events; it is recorded as a local
+timeout, not a sample or a package failure. This is one installed load proof,
+not a load-rate measurement or quality evidence.
+
+CI has not run on this uncommitted tree; the last green CI run was for the
+5.24.0 release merge (PR #176). Optional audio tools were not run locally; the
+G2P/audio smoke tests run in CI `optional-tools`; secret scanning runs in
+pre-commit and the CI `secret-scan` job.
 
 ## Decisions
 
@@ -653,14 +772,15 @@ the CI `secret-scan` job.
   beat (observed 2026-12-14), and `large-v3-turbo` is the reference when a
   line-level check matters. Beat tracking is an estimate and the transcript is a
   model output; the ear still decides.
-- **SKILL.md token warning accepted deliberately (2026-12-15; refreshed
-  2026-12-19).** The body is ~6,193 chars/4 est. (430 lines, under the
-  500-line cap) after the top known-issues block was added. The ~5,000-token
-  Claude Code compaction cutoff lands in the References section, after the
-  wizard, workflow, handback, bar and edit levels, so every always-needed
-  instruction is re-attached; the rest stays in references or script `--help`.
-  `validate_skill.py` warns past ~5,000 and errors past ~8,000; keep detail in
-  `references/known-issues.md` and the other references.
+- **SKILL.md token budget (2026-12-22; supersedes the accepted >5,000
+  warning).** The body is 18,815 chars / 350 lines, measured at 4,908
+  `cl100k_base` and 4,848 `o200k_base` tokens (chars/4 estimate 4,703), under
+  the 500-line guard and the 5,000-token limit enforced by
+  `validate_skill.py --tokens` in CI (`tiktoken==0.12.0`). Edit levels, the rap
+  minimum and script notes sit before the 5,000-token mark; detail stays in
+  `references/`. The validator still prints the chars/4 estimate for bare
+  machines without `tiktoken` and reports the token check unavailable, never a
+  pass.
 - **The second reader is a DEEP tool.** A fresh-context subagent gets the brief,
   the text and the checker output and returns `SHIP / REVISE / REJECT` with line
   numbers. It may not rewrite. QUICK runs none; a normal verse, hook or
@@ -686,6 +806,42 @@ the CI `secret-scan` job.
   guidance. The pilot does not show that the rule improves output; one case, one
   model and two non-native judges are enough to name a defect, not enough to claim
   a fix.
+
+**5.25.0 hardening decisions (2026-12-22):**
+
+- **Positioning: "a careful, opinionated workflow" (judgement).** Reliability
+  and workflow honesty are the stable claims, not listener benefit. Outcome
+  wording is gated on a positive pre-registered listener result; the full R2
+  runs and is published whatever it says, and "better songs" is dropped if null.
+- **Native review targets real frozen outputs.** 10–12 fixed current-skill
+  outputs, 3 independent native German speakers for higher-tier claims, minimum
+  lower tier 2 independent natives, never owner + one. Read-aloud/rap is
+  primary; page-only is labelled separately. Fixture reviews stop counting.
+- **Render clean-rate gate.** Pre-registered human-listened study: 3–4 packages
+  × 2–3 generations; report all takes; separate lyric-caused from model-added
+  defects; disclose the stacking limitation. "Clean lead on v6.1" requires a
+  clean-rate gate (current follow-up 1/14 clean fails).
+- **Checker precision/recall study.** Native-labelled 30–50 line study before
+  any accuracy claim; public phrasing stays "short-list spot checks".
+- **Hard freeze.** No new methodology, features, scorers, dashboards or eval
+  tooling while evidence is collected, beyond regression tests,
+  pre-registration and minimal R2 analysis. Defer the Song Blueprint, five user
+  jobs, structured Song Package, `take_check` loop, and metrics dashboard/
+  outcomes ledger. Product shape through 6.0: focused German-first Suno Skill;
+  revisit optional Blueprint only afterward.
+- **OS and host tiers.** Windows official; Linux/macOS core best effort
+  (experimental) once green, labelled by `doctor.py`; optional tools
+  Windows-only. Two-host ≥95% load gate stays open without a second named host;
+  never claim two hosts verified.
+- **Privacy and consent.** Every optional install, including DEEP `gruut`,
+  needs an explicit yes after naming tool, pinned lock, venv and network. Fix
+  the feedback template and missing label; redact third-party names/handles/
+  mailbox from current files unless consent is recorded. Redaction does not
+  purge Git history; purging needs separate approval.
+- **Release: one 5.25.0 trust/hardening beta patch.** Skip 5.26/5.27 milestone
+  numbers; 6.0 only after the gates. Signed tags if a key is available; no
+  history rewrite without separate approval. Non-beta promotion requires all
+  P0 audit items, measured two-host load rates and a completed blind round.
 
 ## Open questions
 
@@ -723,26 +879,40 @@ the CI `secret-scan` job.
 
 ## Next moves
 
-The release-readiness sequence is maintained in `QUALITY-TODO.md`, the reusable
-step-by-step gate in `RELEASE.md`, and the matched comparison protocol in
-`.github/eval/BLIND-TEST.md`. Priority order:
+Gates, freeze and stop point are in "Next session — open items", the claims
+ledger above and Decisions. Priority order on the local 5.25.0 tree:
 
-1. Keep the QUICK writing path lean; do not add evaluation overhead to ordinary
-   writing.
-2. The W01/W02 pilot is done; do not repeat it unchanged. Measure the shipped
-   rhyme rule first (`QUALITY-TODO.md`), then extend to the remaining registered
-   cases. Keep every sample and blind the readers.
-3. Obtain independent native German review of the four teaching examples and
-   the technical annotations. Until then they remain editorial candidates.
-4. Run matched Suno performance checks only when credits/access permit; record
-   text quality and render quality separately. The first pair is measured
-   (2026-12-14); the reusable render-check tool is queued in `RESEARCH-TODO.md`,
-   and pocket and delivery still need an ear.
-5. Re-run the complete release checks, inspect the beta package and verify
-   installation instructions before changing the public release status.
-6. Make release claims only at the level supported by recorded evidence.
+1. Present the tested local 5.25.0 diff; on approval decide commit/push/tag/
+   release and ruleset changes. No remote action before that.
+2. Freeze 10–12 real outputs from the tagged 5.25.0 skill, then recruit 3
+   independent native German speakers (minimum tier 2, never owner + one;
+   read-aloud/rap primary, page-only labelled separately).
+3. Run full R2 (30–40 briefs × 3–6 listeners, cluster-aware primary); publish
+   whatever it says; drop "better songs" if null.
+4. Run the pre-registered human-listened render study (3–4 packages × 2–3
+   generations); report all takes and separate lyric-caused from model-added
+   defects.
+5. Run the native-labelled 30–50 line checker precision/recall study.
+6. Measure load rate on a second named host (two-host ≥95% gate); only
+   OpenCode is testable now.
+7. Only after those gates: decide promotion/beta label, optional Song
+   Blueprint and the 6.0 product shape. Keep the QUICK path lean and add no
+   features or eval tooling beyond the freeze.
+
+Historical sequence and protocols live in `QUALITY-TODO.md`, `RELEASE.md` and
+`.github/eval/BLIND-TEST.md`.
 
 ## Suno evidence
+
+**v6.1 stacking runs (reported; details in `docs/v6-1-chorus-stacking.md`).**
+On 2026-12-17/18 own tests, stripped/hardened packages moved a v6.1 batch from
+0/10 to 4/10 fully clean, while the same packages on v6 were 10/10 clean
+(combined-package result, not a per-word law; the v6 control was not reproduced
+later). A controlled 2026-12-18 follow-up spent 70 credits on 14 takes and gave
+1/14 clean by Suno `audio-listen`; a human listening pass heard stadium/crowd
+yelling in the first 12 takes; a stripped diagnostic batch gave 1/2 clean by
+`audio-listen`. No prompt trick guarantees a clean v6.1 lead. None of these is
+an independent ear-checked performance verdict.
 
 First baseline, 2026-12-09, Free plan, `v6-mini`, 90 BPM, the 16-line German rap
 verse in `examples/example-de-rap-16.txt`, two takes from one generation
@@ -818,13 +988,20 @@ conditions produce an anecdote, not a result.
 - The `jobs.json` validator checks package consistency and lyric mechanics. It
   cannot verify that a source file's claims are true or that a style prompt will
   render as written.
-- The checker's syllable count is heuristic (German compounds, English
-  contractions). Treat outliers as prompts to read the line aloud.
+- The checker's syllable count is a spelling heuristic (listed vowel pairs,
+  doubled long vowels, a short hiatus/loanword list; `Ruine`, `Museum`,
+  `beenden`, `Familie`, `Money`, `Ocean` fixed in 5.25.0), and its umlaut,
+  calque, stock-phrase, contextual risk-word and number checks are short-list
+  spot checks that still miss variants and can flag innocent lines. Treat
+  outliers as prompts to read the line aloud. `--rap` belongs only to
+  `check_song.py`; `rhyme_lab.py` and `flow_check.py` reject unknown options
+  with exit 2.
 - `rhyme_lab.py` is orthographic by default and cannot know lexical stress.
   IPA mode anchors at a marked stress when a backend supplies it; unmarked stress
-  is reported as unknown. Neither mode hears a performance, final devoicing,
-  accent variation or the rapper's chosen emphasis. It is a candidate finder,
-  never a verdict.
+  is reported as unknown. Shared stems, productive suffixes and compound
+  elements are labelled echo hints (`stem`, `suffix`, `element`), not `exact`.
+  Neither mode hears a performance, final devoicing, accent variation or the
+  rapper's chosen emphasis. It is a candidate finder, never a verdict.
 - The checker reads UTF-8 and falls back to Windows-1252 with a warning; UTF-16
   is rejected. Older Notepad files work, UTF-16 exports do not.
 - `doctor.py` reports what the host has, not what the host allows. The agent's
@@ -845,14 +1022,16 @@ conditions produce an anecdote, not a result.
 - `check_song.py --facts` checks number-token presence in supplied source text;
   it does not associate a token with a claim or verify the source itself.
 - Flow profiles are editorial density starting points, not established
-  genre-wide syllable rates. A line above a target may be delivered cleanly with
-  subdivisions, syncopation or a longer allocation; a line below it may still
-  be hard to perform if its stresses and consonants fight the beat.
-- Trigger evals are manual and model-dependent. We verify on the host installed
-  here; other clients are testers' reports, not a quality gate. Record the agent
-  and model with every result. A naked `format only` on a six-line draft is
-  skipped as a micro-task; the phrase `format this lyric for Suno` loads
-  reliably.
+  genre-wide syllable rates. `flow_check.py` warns above and below the chosen
+  target; a line above a target may be delivered cleanly with subdivisions,
+  syncopation or a longer allocation, and a line below it may still be hard to
+  perform if its stresses and consonants fight the beat.
+- Trigger evals are manual and model-dependent. Only OpenCode has recorded
+  load/behaviour runs (rerun: 8/12 loaded, 4 unassisted); any other client is a
+  tester report, not a quality gate, and the two-host ≥95% load gate remains
+  open. Record the agent and model with every result. A naked `format only` on
+  a six-line draft is skipped as a micro-task; the phrase `format this lyric
+  for Suno` loads reliably.
 - The dated user-facing register of known issues and evidence limits is
   `references/known-issues.md`, mirrored in the `SKILL.md` top warning block;
   `scripts/doctor.py` prints its checked date. Keep it updated when a model,

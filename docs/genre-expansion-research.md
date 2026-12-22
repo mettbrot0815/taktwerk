@@ -808,8 +808,9 @@ Minimum for Option B (fact/mechanical; check with tests):
 For a real genre-card PR today (facts from AGENTS/RELEASE plus proposed gates):
 
 1. Open/find the issue or tester report; state the goal and cap (how many cards,
-   which families, evidence level expected). Confirm no open mailbox issues need
-   handling (`gh issue list -R mettbrot0815/taktwerk-reports --state open`).
+   which families, evidence level expected). Confirm no open owner-local
+   mailbox issues need handling (the mailbox is configured outside this public
+   repo and its name is not recorded here).
 2. Branch off `main` (`research/...`, `feat/...` or `docs/...`); keep one concern
    per commit; stage by path, never `git add -A`.
 3. Decide card status (recipe vs tested) and write the card in the family file
@@ -852,9 +853,8 @@ taktwerk's beta package must still work standalone.
 
 Checked on 2026-12-19 on `main` `1c7fd83` before creating the research branch:
 
-- **Mailbox:** `gh issue list -R mettbrot0815/taktwerk-reports --state open` → 0
-  open issues; no mailbox work this session (cursor in `HANDOVER.md` remains
-  0 open issues/PRs).
+- **Mailbox:** owner-local private mailbox checked (not documented in this
+  public repo) → 0 open issues; no mailbox work this session.
 - **Public repo:** 0 open issues/PRs; latest merged PR #158
   (`docs/handover-eval-followup-2026-12-19`); protected `main` ruleset
   `Protect main` active, requires PR and `checks (windows-latest)`.
