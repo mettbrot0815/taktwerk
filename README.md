@@ -12,9 +12,9 @@ Taktwerk is an **Agent Skill for coding agents**: OpenCode, Claude Code, Codex,
 Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf and any other client that
 reads the open [Agent Skills](https://agentskills.io) format.
 
-It writes and reviews German-first lyrics, builds Suno v6 style prompts, and can
-validate the text before you spend credits. It is not a prompt pack, and it is
-not an API client: it produces text you paste into Suno.
+It writes and reviews German-first lyrics, builds Suno v6-family style prompts,
+and can validate the text before you spend credits. It is not a prompt pack, and
+it is not an API client: it produces text you paste into Suno.
 
 Read `references/known-issues.md` before a paid render or any quality claim:
 model-picker changes, v6.1 vocal stacking, open evidence gaps, checker limits
