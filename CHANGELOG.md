@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-22: Released 5.25.4: tag `v5.25.4` on `1b1ab69`, pre-release GitHub
+  Release with `taktwerk-beta-5.25.4.zip` (361,328 bytes, SHA-256
+  `b33dca434ead0f2a3826c10c3d4f727606668f57c392704d83d5968ab7f9f625`), and
+  post-publish `npx skills add` check (1 skill, 42 files, version 5.25.4).
+  Docs-only entry; no skill-content change.
 - 2026-12-22: Archived 172 frozen eval run records (`suite/samples`,
   `pilot/samples`, blind-test, behaviour and loading-gate outputs) from
   `.github/eval/` to the public `mettbrot0815/taktwerk-eval-records` repo;
