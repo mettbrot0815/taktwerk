@@ -191,6 +191,11 @@ dimension; add the exact line.
   `--self-test`. Simplified 2026-12-20: four quick verdicts, optional
   strongest/weakest line and one note per text; detailed questions and
   annotation checks collapsed as optional help (export schema version 2).
+  Fixed 2026-12-23: the reviewer-facing page is German-only; `Technik §1 + §2`
+  and `Technik §6` show only the German passages (not the raw English fixture
+  notes), with German rhyme claims and stress sketches in the collapsed help
+  block; English Suno metadata lines are omitted and section tags translated.
+  No fixture or lyric change.
 
 Until section 8 changes, every passage in `.github/eval/fixtures/rap-examples.md`
 and `.github/eval/fixtures/rap-technique-examples.md` stays an **editorial

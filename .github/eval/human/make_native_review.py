@@ -32,6 +32,16 @@ KALIBER = ROOT / "examples" / "example-de.txt"
 ZEUGENZEILE = ROOT / "examples" / "example-de-rap-16.txt"
 ITEMS_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_ITEMS__"
 
+TAG_TRANSLATIONS = {
+    "[Verse 1]": "[Strophe 1]",
+    "[Verse 2]": "[Strophe 2]",
+    "[Hook: spoken, full beat]": "[Hook: gesprochen, voller Beat]",
+    "[Hook: spoken, full beat, last line changed]": (
+        "[Hook: gesprochen, voller Beat, letzte Zeile geändert]"
+    ),
+    "[End]": "[Ende]",
+}
+
 
 def rap_block(text: str, number: int) -> str:
     match = re.search(rf"## {number}\..*?```text\n(.*?)\n```", text, re.S)
@@ -40,11 +50,36 @@ def rap_block(text: str, number: int) -> str:
     return match.group(1)
 
 
-def technique_section(text: str, number: int) -> str:
+def review_text(raw: str) -> str:
+    """Return the German review passage: no Suno metadata, German section tags."""
+    lines: list[str] = []
+    for line in raw.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(("TITLE:", "STYLE:", "EXCLUDE:")):
+            continue
+        if not stripped:
+            if lines and lines[-1] != "":
+                lines.append("")
+            continue
+        translated = TAG_TRANSLATIONS.get(stripped)
+        if translated is None and stripped.startswith("[") and stripped.endswith("]"):
+            raise ValueError(f"untranslated section tag in review text: {stripped}")
+        lines.append(translated if translated is not None else line.rstrip())
+    while lines and not lines[0]:
+        lines.pop(0)
+    while lines and not lines[-1]:
+        lines.pop()
+    return "\n".join(lines)
+
+
+def technique_blocks(text: str, number: int) -> list[str]:
     match = re.search(rf"^## {number}\..*?(?=^## \d+\.|\Z)", text, re.S | re.M)
     if not match:
         raise ValueError(f"no technique section {number}")
-    return match.group(0).strip()
+    blocks = re.findall(r"```text\n(.*?)\n```", match.group(0), re.S)
+    if not blocks:
+        raise ValueError(f"no text block in technique section {number}")
+    return [block.strip() for block in blocks]
 
 
 def build_items() -> list[dict]:
@@ -52,14 +87,21 @@ def build_items() -> list[dict]:
     tech = TECHNIQUE.read_text(encoding="utf-8")
     kaliber = KALIBER.read_text(encoding="utf-8").strip()
     zeugenzeile = ZEUGENZEILE.read_text(encoding="utf-8").strip()
-    tech_12 = technique_section(tech, 1) + "\n\n" + technique_section(tech, 2)
-    tech_6 = technique_section(tech, 6)
+    tech_1 = "\n".join(technique_blocks(tech, 1))
+    tech_2 = "\n".join(technique_blocks(tech, 2))
+    tech_12 = (
+        "§1 · Binnenreim ohne reimgetriebene Syntax\n\n"
+        f"{tech_1}\n\n"
+        "§2 · Ein mehrsilbiger Reim, der dem Satz dient\n\n"
+        f"{tech_2}"
+    )
+    tech_6 = "\n".join(technique_blocks(tech, 6))
     return [
         {
             "id": "laufzettel",
             "title": "Laufzettel",
             "subtitle": "Battle / Punchline · 8 Bars · 90 BPM",
-            "text": rap_block(rap, 1),
+            "text": review_text(rap_block(rap, 1)),
             "questions": [
                 "Ist „Du kommst mit deinem Lebenslauf, als wär er ein Beleg“ ein Satz, "
                 "den ein Rapper so sagen würde – oder klingt er geschrieben?",
@@ -78,7 +120,7 @@ def build_items() -> list[dict]:
             "id": "rueckgabe",
             "title": "Rückgabe",
             "subtitle": "Storytelling · 8 Bars · 90 BPM",
-            "text": rap_block(rap, 2),
+            "text": review_text(rap_block(rap, 2)),
             "questions": [
                 "Ist die körperliche Abfolge (Klingelschild, Schlüssel, Schritte oben, "
                 "Brief, Treppe) ohne Erklärung nachvollziehbar?",
@@ -93,8 +135,8 @@ def build_items() -> list[dict]:
         {
             "id": "nicht-rangehen",
             "title": "Nicht rangehen",
-            "subtitle": "Trap / melodisch · 8 Bars · 140 BPM half-time",
-            "text": rap_block(rap, 3),
+            "subtitle": "Trap / melodisch · 8 Bars · 140 BPM (halbes Tempo)",
+            "text": review_text(rap_block(rap, 3)),
             "questions": [
                 "Baut die Wiederholung Druck auf – oder wirkt sie auf der Seite (ohne "
                 "Beat) wie Füllsel?",
@@ -112,7 +154,7 @@ def build_items() -> list[dict]:
             "id": "spaetschicht",
             "title": "Spätschicht",
             "subtitle": "Street / Gesellschaftsporträt · 8 Bars · 90 BPM",
-            "text": rap_block(rap, 4),
+            "text": review_text(rap_block(rap, 4)),
             "questions": [
                 "Liest sich die Kamerafahrt (Kiosk → Bus → Kiosk) als eine Szene?",
                 "Ist „Über dem Kiosk brennt noch Licht, die Straße bleibt still“ ein "
@@ -140,7 +182,23 @@ def build_items() -> list[dict]:
                 "kal-ku-LIERT, no-TIERT) mit deiner natürlichen Betonung?",
             ],
             "annotations": [
-                "Prüfe die vier Aussagen oben direkt am Text und an der Aussprache.",
+                "Spalte / halte: zweisilbiger Binnenreim auf /altə/ – gleicher betonter "
+                "Reimrest, anderer Anlaut.",
+                "Offene Posten / doppelte Kosten: zweisilbiger Binnenreim auf [ɔstn̩] "
+                "(Posten [ˈpɔstn̩], Kosten [ˈkɔstn̩], beide mit kurzem offenem /ɔ/); "
+                "zugleich Wortfeld-Parallelismus, keine Multi-Kette.",
+                "kalkuliert / notiert / halbiert: einsilbige Endreimkette auf /iːɐ̯t/, "
+                "kein Multi. §2: kalkuliert / notiert = einsilbiger Reim auf -liert / "
+                "-tiert, kein dreisilbiger Multi.",
+                "Wiederholtes „Summe“: gewollte Betonung und Selbstkorrektur, keine "
+                "verpasste Variation.",
+                "Die letzten zwei Zeilen führen die Szene weiter, statt den Punkt zu "
+                "erklären; die Handlung bleibt konkret, keine erzwungene Punchline.",
+                "Betonungsskizze (nur Wortbetonung, kein Beat-Raster):",
+                "SPAL-te für SPAL-te, ich HAL-te den ZET-tel ins LICHT",
+                "OF-fe-ne POS-ten, DOP-pel-te KOS-ten, ich LEG sie dir HIN",
+                "Du hast SAU-ber kal-ku-LIERT, ich hab JE-de SCHICHT no-TIERT",
+                "Die Großschreibung zeigt nur die Wortbetonung, nicht wo Kick oder Snare landen.",
             ],
         },
         {
@@ -162,14 +220,30 @@ def build_items() -> list[dict]:
                 "funktionierende Ausrede?",
             ],
             "annotations": [
-                "Prüfe die Rhyme- und Betonungsangaben oben direkt am gehörten Text.",
+                "Kunden / Stunden: zweisilbiger Binnenreim auf /ʊndən/ (KUN-den / "
+                "STUN-den) in Takt 1.",
+                "Bericht / Gesicht: einsilbiger Endreim auf /ɪçt/ über die Takte 3–4.",
+                "rausgerechnet / angerechnet: teilen die unbetonte Folge „-gerechnet“, "
+                "aber die Hauptakzente liegen auf verschiedenen Präfixen (RAUS- / AN-); "
+                "morphologischer Parallelismus, kein Reim und kein Multi.",
+                "Lohn / falsch: kein Reim; zählt nicht, nur weil die Zeilen ein "
+                "semantisches Paar bilden.",
+                "Die letzten zwei Takte führen von der Anklage zu einer sichtbaren "
+                "Korrektur; das leise Eingeständnis ist eine vorbereitete Auflösung, "
+                "keine garantierte Pointe.",
+                "Betonungsskizze (nur Wortbetonung, kein Beat-Raster):",
+                "Du zählst die KUN-den, ich die STUN-den, die du mir nicht zahlst",
+                "Du hast die Pause RAUSgerechnet, ich hab sie ANgerechnet",
+                "Du blätterst durch die Liste, doch die Nachtschicht fehlt im beRICHT",
+                "Ich zeig dir jede Stunde, du siehst mir nicht ins GeSICHT",
+                "Die Großschreibung ist kein Beat-Raster.",
             ],
         },
         {
             "id": "kaliber",
             "title": "Kaliber",
             "subtitle": "Vollständiger Song · 90 BPM · gesprochener Hook",
-            "text": kaliber,
+            "text": review_text(kaliber),
             "note": "Hinweis: Der Eigentümer hat Kaliber früher seitenweise bearbeitet. "
             "Bist du unabhängig davon? Bitte in der Unabhängigkeits-Notiz vermerken.",
             "questions": [
@@ -186,13 +260,13 @@ def build_items() -> list[dict]:
         {
             "id": "zeugenzeile",
             "title": "Zeugenzeile",
-            "subtitle": "16-Bar-Fixture · 90 BPM",
-            "text": zeugenzeile,
+            "subtitle": "16 Bars · 90 BPM",
+            "text": review_text(zeugenzeile),
             "note": "Diese Zeile prüft Sprache und Endreim-Design, nicht das Renderverhalten.",
             "questions": [
                 "Wer spricht, worum geht es, was verändert sich?",
-                "Welche Zeilenenden hörst du als Reim, Near-Rhyme oder keinen Reim? "
-                "Hilft die ungereimte Strecke oder wirkt sie gebrochen?",
+                "Welche Zeilenenden hörst du als Reim, als unreinen Reim oder als "
+                "keinen Reim? Hilft die ungereimte Strecke oder wirkt sie gebrochen?",
                 "Welche Zeilen würdest du zuerst streichen – und warum?",
             ],
             "annotations": [
@@ -244,6 +318,8 @@ def self_test() -> int:
         "zeugenzeile",
     ]
     by_id = {item["id"]: item for item in items}
+    assert "[Strophe 1]" in by_id["laufzettel"]["text"]
+    assert "[Ende]" in by_id["laufzettel"]["text"]
     assert "als wär er ein Beleg" in by_id["laufzettel"]["text"]
     assert "Du kannst den Auftritt auswendig — nur dich selbst nicht" in by_id["laufzettel"]["text"]
     spätschicht_text = by_id["spaetschicht"]["text"]
@@ -251,7 +327,45 @@ def self_test() -> int:
     assert "Die Stadt macht Überstunden" not in by_id["spaetschicht"]["text"]
     assert "’nen Tresen, eine Uhr" in by_id["kaliber"]["text"]
     assert "ich bind nicht mal die Schuhe" in by_id["kaliber"]["text"]
+    assert "[Hook: gesprochen, voller Beat]" in by_id["kaliber"]["text"]
     assert "dreh mich nicht um" in by_id["zeugenzeile"]["text"]
+    tech_12 = by_id["technik-1-2"]
+    tech_6 = by_id["technik-6"]
+    assert tech_12["text"].startswith("§1 · Binnenreim ohne reimgetriebene Syntax")
+    assert "Spalte für Spalte, ich halte den Zettel ins Licht" in tech_12["text"]
+    assert "Du hast sauber kalkuliert\nIch hab jede Schicht notiert" in tech_12["text"]
+    assert tech_6["text"].startswith("Du zählst die Kunden")
+    assert "Dann änderst du die Zahl ganz still" in tech_6["text"]
+    assert "```" not in tech_12["text"] + tech_6["text"]
+    assert any("Betonungsskizze" in a for a in tech_12["annotations"])
+    assert any("Betonungsskizze" in a for a in tech_6["annotations"])
+    forbidden = (
+        "TITLE:",
+        "STYLE:",
+        "EXCLUDE:",
+        "Internal sound",
+        "What the technique",
+        "A multi that",
+        "Bad lesson",
+        "Technical boom-bap",
+        "Sound audit",
+        "Stress sketch",
+        "Content and syntax",
+        "Adversarial contrast",
+        "Near-Rhyme",
+    )
+    for item in items:
+        blob = json.dumps(item, ensure_ascii=False)
+        for bad in forbidden:
+            assert bad not in blob, (item["id"], bad)
+        for english_tag in (
+            "[Verse 1]",
+            "[Verse 2]",
+            "[End]",
+            "[Hook: spoken, full beat]",
+            "[Hook: spoken, full beat, last line changed]",
+        ):
+            assert english_tag not in item["text"], (item["id"], english_tag)
     for item in items:
         assert item["text"].strip(), item["id"]
         assert item["questions"], item["id"]
@@ -269,8 +383,21 @@ def self_test() -> int:
 
     template_text = TEMPLATE.read_text(encoding="utf-8")
     assert template_text.count(ITEMS_PLACEHOLDER) == 1
-    for marker in ('id="export-json"', "taktwerk-native-review-v2", "version: 2"):
+    assert '<html lang="de">' in template_text
+    for marker in (
+        'id="export-json"',
+        "taktwerk-native-review-v2",
+        "version: 2",
+        "Muttersprachliche Textprüfung",
+    ):
         assert marker in template_text, marker
+    for old_english in (
+        "Native German Review",
+        "Taktwerk Native Review",
+        "Taktwerk-Eval-Kits",
+        "Reim-Checks",
+    ):
+        assert old_english not in template_text, old_english
 
     page = generate()
     assert ITEMS_PLACEHOLDER not in page

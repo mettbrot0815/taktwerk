@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- 2026-12-23: Fixed the hosted native-review page
+  (`docs/native-review.html`, generator `.github/eval/human/make_native_review.py`,
+  template `.github/eval/human/native-review.html`): `Technik §1 + §2` and
+  `Technik §6` showed the raw English fixture notes instead of the German
+  passages; they now show only the German rap texts, with the German rhyme
+  claims and stress sketches in the collapsed help block. All eight items drop
+  the English Suno metadata lines (`TITLE`/`STYLE`/`EXCLUDE`) and use German
+  section tags; page title, footer and helper labels are German. No fixture,
+  lyric, protocol or skill-content change.
 - 2026-12-22: Released 5.25.8: annotated tag `v5.25.8`, GitHub Release
   `Taktwerk 5.25.8` with `taktwerk-5.25.8.zip` (364,490 bytes, SHA-256
   `7b239199018a09113289cbe97153924ee601574b3a25f3acc366e290352749d2`), and

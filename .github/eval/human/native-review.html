@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taktwerk Native Review</title>
+<title>Taktwerk · Muttersprachliche Textprüfung</title>
 <style>
   :root { --bg:#f4f1ea; --card:#fffdf8; --ink:#1d1a16; --muted:#6b6459; --line:#ddd3c2;
           --accent:#8a3324; --accent2:#14532d; --warn:#9a6b00; --err:#a1121c; --soft:#f7f0e3; }
@@ -94,12 +94,12 @@
 </head>
 <body>
 <header>
-  <h1>Taktwerk · Native German Review</h1>
+  <h1>Taktwerk · Muttersprachliche Textprüfung</h1>
   <p class="lede">Acht kurze Deutschrap-Texte lesen, kurz einschätzen, fertig.
   Dauert ca. 15 Minuten. Alles bleibt in deinem Browser; am Ende Datei oder
   Text zurückschicken.</p>
   <p class="muted">Bitte allein und ohne KI in eigenen Worten urteilen, nicht mit
-  anderen Reviewer:innen absprechen. Die Reim-Checks erst nach dem Lesen ansehen.</p>
+  anderen Reviewer:innen absprechen. Die Reimprüfungen erst nach dem Lesen ansehen.</p>
   <div class="progress-wrap" aria-live="polite">
     <div class="progress"><div id="progress-fill"></div></div>
     <p class="muted" id="progress-text">0 von 8 Texten fertig</p>
@@ -158,9 +158,9 @@
   </section>
 </main>
 <footer>
-  Diese Seite ist Teil des Taktwerk-Eval-Kits (Maintainer-Tooling, nicht im
-  Skill-Paket). Sie lädt nichts hoch und speichert nur lokal in deinem Browser.
-  Ein Reviewer ist eine Stimme, keine Zertifizierung.
+  Diese Seite gehört zu den Taktwerk-Prüfwerkzeugen (nicht Teil des
+  ausgelieferten Pakets). Sie lädt nichts hoch und speichert nur lokal in
+  deinem Browser. Eine Rückmeldung ist eine Stimme, keine Zertifizierung.
 </footer>
 
 <script type="application/json" id="native-review-data">__EMBEDDED_NATIVE_REVIEW_ITEMS__</script>
@@ -410,7 +410,7 @@ function renderItem() {
   }
 
   const details = el("details", "help");
-  details.appendChild(el("summary", null, "Fragen & Reim-Checks zu diesem Text"));
+  details.appendChild(el("summary", null, "Fragen & Reimprüfungen zu diesem Text"));
   if ((item.questions || []).length) {
     details.appendChild(el("div", "help-title", "Fragen"));
     const ql = el("ul");
@@ -418,7 +418,7 @@ function renderItem() {
     details.appendChild(ql);
   }
   if ((item.annotations || []).length) {
-    details.appendChild(el("div", "help-title", "Reim-/Text-Checks"));
+    details.appendChild(el("div", "help-title", "Reim- und Textprüfungen"));
     const al = el("ul");
     item.annotations.forEach((a) => al.appendChild(el("li", null, a)));
     details.appendChild(al);
@@ -524,7 +524,7 @@ function exportJson() {
 function readableText() {
   const rev = S.reviewer;
   const lines = [
-    "TAKTWERK NATIVE REVIEW",
+    "TAKTWERK · MUTTERSPRACHLICHE TEXTPRÜFUNG",
     `Reviewer-Code: ${(rev.code || "").trim() || "-"}`,
     `Rolle: ${(rev.role || "").trim() || "-"}`,
     `Region/Varietät: ${(rev.region || "").trim() || "-"}`,
