@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-22: Updated the GitHub repository description and README, pyproject
+  and handover wording from "Suno v6" to the Suno v6 family (v6.1). Docs-only;
+  no skill-content change.
 - 2026-12-22: Recorded the 5.25.1 release (PR #184, tag `v5.25.1`, asset
   SHA-256) and post-release `npx skills add` verification in `HANDOVER.md`;
   annotated the v5.25.0 GitHub Release as superseded. Docs-only; no skill
