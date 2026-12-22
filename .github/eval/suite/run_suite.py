@@ -589,11 +589,11 @@ def run_suite(opts: argparse.Namespace, cases: dict[str, str]) -> int:
             "-1",
             "--format=%H",
             "--",
-            "SKILL.md",
-            "references",
-            "scripts",
-            "tools",
-            "BETA.md",
+            "skills/taktwerk/SKILL.md",
+            "skills/taktwerk/references",
+            "skills/taktwerk/scripts",
+            "skills/taktwerk/tools",
+            "skills/taktwerk/BETA.md",
         )
         or "unknown"
     )

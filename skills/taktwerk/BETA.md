@@ -41,11 +41,16 @@ OpenCode, one command:
 npx skills add mettbrot0815/taktwerk --agent opencode --global
 ```
 
-Or clone it into the skills folder:
+Or clone the repository and copy only its `skills/taktwerk/` folder into the
+skills directory:
 
 ```sh
-git clone https://github.com/mettbrot0815/taktwerk.git ~/.config/opencode/skills/taktwerk
+git clone https://github.com/mettbrot0815/taktwerk.git ~/taktwerk
+cp -r ~/taktwerk/skills/taktwerk ~/.config/opencode/skills/taktwerk
 ```
+
+On Windows, copy the folder or create a junction with `mklink /J`. Do not use
+the repository root as the skill folder: it contains maintainer and eval files.
 
 Other hosts: use whatever directory that host scans for skills, and keep the
 folder name. If you already have an older copy, replace it; do not merge. Only
@@ -78,8 +83,9 @@ npx skills update -g --source mettbrot0815/taktwerk
 ```
 
 `check` is read-only and exits 1 when an update exists. If you cloned the repo
-or linked your working copy, update with `git pull` instead; the installer
-tracks a content hash and can report an update for a current dev copy.
+or linked its `skills/taktwerk/` folder, update with `git -C ~/taktwerk pull`
+instead; the installer tracks a content hash and can report an update for a
+current dev copy.
 
 No Node? From inside the skill folder:
 

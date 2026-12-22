@@ -21,7 +21,11 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-import validate_skill
+ROOT = Path(__file__).resolve().parent.parent
+SKILL_DIR = ROOT / "skills" / "taktwerk"
+sys.path.insert(0, str(SKILL_DIR / "scripts"))
+
+import validate_skill  # noqa: E402
 
 ZIP_EPOCH = (2026, 1, 1, 0, 0, 0)
 INSTALL = """TAKTWERK - BETA INSTALL
@@ -81,21 +85,21 @@ SCRIPT_FILES = (
 )
 
 
-def version(root: Path) -> str:
-    text = (root / "SKILL.md").read_text(encoding="utf-8")
+def version(skill: Path) -> str:
+    text = (skill / "SKILL.md").read_text(encoding="utf-8")
     found = validate_skill.metadata_version(text)
     if not found:
         raise SystemExit("no metadata.version in SKILL.md")
     return found
 
 
-def entries(root: Path) -> list[tuple[Path, str]]:
-    files = [(root / src, arc) for src, arc in FILES]
+def entries(skill: Path) -> list[tuple[Path, str]]:
+    files = [(skill / src, arc) for src, arc in FILES]
     files += [
-        (root / "references" / p.name, f"references/{p.name}")
-        for p in sorted((root / "references").glob("*.md"))
+        (skill / "references" / p.name, f"references/{p.name}")
+        for p in sorted((skill / "references").glob("*.md"))
     ]
-    files += [(root / "scripts" / name, f"scripts/{name}") for name in SCRIPT_FILES]
+    files += [(skill / "scripts" / name, f"scripts/{name}") for name in SCRIPT_FILES]
     for src, _ in files:
         if not src.is_file():
             raise SystemExit(f"missing package file: {src}")
@@ -110,9 +114,8 @@ def add_bytes(zf: zipfile.ZipFile, arc: str, data: bytes) -> None:
 
 
 def build(output: Path) -> Path:
-    root = Path(__file__).resolve().parent.parent
     output.parent.mkdir(parents=True, exist_ok=True)
-    items = [(arc, src.read_bytes()) for src, arc in entries(root)]
+    items = [(arc, src.read_bytes()) for src, arc in entries(SKILL_DIR)]
     items.append(("INSTALL.txt", INSTALL.encode("utf-8")))
     items.sort(key=lambda item: item[0])
     with zipfile.ZipFile(output, "w") as zf:
@@ -133,8 +136,7 @@ def self_test() -> int:
         )
         assert version(vroot) == "1.2.3"
         out = build(Path(tmp) / "taktwerk-beta.zip")
-        root = Path(__file__).resolve().parent.parent
-        expected = {f"taktwerk/{arc}" for _, arc in entries(root)}
+        expected = {f"taktwerk/{arc}" for _, arc in entries(SKILL_DIR)}
         expected.add("taktwerk/INSTALL.txt")
         with zipfile.ZipFile(out) as zf:
             names = zf.namelist()
@@ -208,8 +210,7 @@ def main(argv: list[str]) -> int:
     if args:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
         return 2
-    root = Path(__file__).resolve().parent.parent
-    target = output or root / "dist" / f"taktwerk-beta-{version(root)}.zip"
+    target = output or ROOT / "dist" / f"taktwerk-beta-{version(SKILL_DIR)}.zip"
     path = build(target)
     print(f"{path} ({path.stat().st_size} bytes)")
     return 0
