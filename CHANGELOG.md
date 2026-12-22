@@ -9,6 +9,13 @@
 - 2026-12-22: Recorded the 5.24.0 release (PR #176, tag `v5.24.0`, asset
   SHA-256) in `HANDOVER.md`. Docs-only; no skill content change, no renders or
   credits.
+- 2026-12-22: Recorded native-review return T66 (Hörer, Standarddeutsch;
+  review dated 2026-12-20) in `.github/eval/RESULTS.md`: silent page-only read
+  of all eight items; second reviewer on six items, quoted lines in `Kaliber`
+  and `Zeugenzeile` match pre-revision text (recheck still open). Updated
+  `NATIVE-REVIEW.md` status, `QUALITY-TODO.md`, `RESEARCH-TODO.md` and
+  `HANDOVER.md`. Docs/eval record only; no skill content change, no renders or
+  credits.
 
 ## 5.24.0 - 2026-12-22
 

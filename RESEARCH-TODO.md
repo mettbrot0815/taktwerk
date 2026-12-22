@@ -498,6 +498,16 @@ what the tool reports, and it says so.
       recruiting three independent native speakers covers all eight.
       Progress 2026-12-21: Friend-OC/Vacci (native German speaker) was asked
       as independent reviewer R2 in issue #161 (Schritt 2b); 0/8 returned.
+      Progress 2026-12-22: reviewer code T66 (Hörer, Standarddeutsch; review
+      dated 2026-12-20) returned all eight items via the hosted page; silent
+      read only (`still gelesen`), self-declared independent (`Unabhängig: ja`,
+      note verbatim `NEIN NIE!`). Findings in `RESULTS.md`. Six items now have
+      R1 + T66 (one more independent reviewer each); `Zeugenzeile` and
+      `Kaliber` quotes match the pre-2026-12-15 text, so the revised lines are
+      not rechecked: `Zeugenzeile` L21 recheck + one more independent +
+      current-text reviewer still open; `Kaliber` 0/3 non-owner independent on
+      current text. `Laufzettel` L1 still reads written to T66. No passage
+      native-reviewed yet.
 - [ ] **B2 Fixture repairs after B1.** `.github/eval/fixtures/rap-fixture-audit.md` lists
       `Kaliber`'s `trotzdem` hook, the `kein Wort in seinem Leben` filler, the
       unrhymed sister-call stretch, and `Laufzettel`'s missing end rhyme. Each

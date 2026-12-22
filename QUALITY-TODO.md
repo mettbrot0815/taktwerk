@@ -83,6 +83,14 @@ performance checks and repeated evaluation runs.
   is native-reviewed yet. Reviewer-1 flagged lines were revised the same day
   (`Laufzettel` 1/8, `Spätschicht` 8, `Kaliber` 21/30, `Zeugenzeile` 21) and
   await native recheck. Online handout: `docs/native-review.html`.
+  Progress 2026-12-22: T66 (Hörer, Standarddeutsch; review dated 2026-12-20)
+  returned a silent page-only review of all eight items; findings in
+  `.github/eval/RESULTS.md`. Six items now have two reviewers (R1 + T66; one
+  more independent reviewer each); T66's `Kaliber` and `Zeugenzeile` notes
+  quote the pre-2026-12-15 lines, so the revised lines there still need a
+  native recheck (`Kaliber` 0/3 non-owner on current text; `Zeugenzeile` L21
+  recheck open). `Laufzettel` L1 still reads written. No passage is
+  native-reviewed yet.
 - [x] Page-only native edit of the `Kaliber` verse and hook by the owner,
   2026-12-14. Not independent and not read aloud; the gate above remains open.
 - [x] Mark the four old drafts as provisional diagnostics and withdraw their
