@@ -88,9 +88,13 @@ performance checks and repeated evaluation runs.
   `.github/eval/RESULTS.md`. Six items now have two reviewers (R1 + T66; one
   more independent reviewer each); T66 confirmed (2026-12-22) that `Kaliber`
   and `Zeugenzeile` were reviewed on the pre-2026-12-15 lines, so the revised
-  lines there still need a native recheck (`Kaliber` 0/3 non-owner on current
-  text; `Zeugenzeile` L21 recheck open; re-review requested). `Laufzettel` L1
-  still reads written. No passage is native-reviewed yet.
+  lines there still need a native recheck. Later 2026-12-22: T66 returned
+  current-text supplements (three detailed questions each, partial). `Kaliber`
+  now has 1/3 non-owner current-text reviewers (ending prepared, hook and
+  changed last line pay in; needs two more); `Zeugenzeile` has 2/3 independent
+  on current text (revised final line read without concern, R1 L21 recheck
+  unrecorded; needs one more). `Laufzettel` L1 still reads written. No passage
+  is native-reviewed yet.
 - [x] Page-only native edit of the `Kaliber` verse and hook by the owner,
   2026-12-14. Not independent and not read aloud; the gate above remains open.
 - [x] Mark the four old drafts as provisional diagnostics and withdraw their

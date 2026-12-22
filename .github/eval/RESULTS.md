@@ -30,9 +30,9 @@ end-rhyme notes match the pre-2026-12-15 text (`ein Empfang`, `Schuh`,
 (`'nen Tresen`, `Schuhe`, `dreh mich nicht um`). Those two rows therefore do
 not verify the revised lines. T66 confirmed on 2026-12-22 (relayed by the
 owner) that the Kaliber and Zeugenzeile rows were reviewed on the pre-revision
-text; a re-review of those two items on the current page is requested and will
-be recorded as a T66 supplement. No item has three independent reviewers yet
-and no passage is native-reviewed.
+text; T66 then returned current-text answers to the three detailed questions
+for both items (T66 supplements below). No item has three independent
+reviewers yet and no passage is native-reviewed.
 
 | Item | Reviewer | Role / region | Date | Natural German | Stress / sayability | Rhyme label correct | Meaning follows | Read | Best line | Weakest line | Comment |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -42,8 +42,8 @@ and no passage is native-reviewed.
 | Spätschicht | T66 | same | 2026-12-20 | passt | hakt | passt | passt | silent read | - | - | kiosk → bus → kiosk needs an anchor (time, tiredness, shift of perspective) to avoid a jump-cut; the revised closing line is quiet/soft - fits as an ending, weak as a punch ending; `aus / auf` confirmed as assonance, not end rhyme |
 | Technique §1, §2 | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | - | - | `Spalte / halte` defensible internal rhyme on `/altə/` with clean articulation; `Offene Posten / doppelte Kosten` phonetically close, "knapp sauber als lehrbuchperfekt"; `kalkuliert / notiert / halbiert` a participial `-iert` chain, not a multi; stress sketches (SPAL-te, HAL-te, SAU-ber, kal-ku-LIERT, no-TIERT) match Standard German |
 | Technique §6 | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | - | - | `für mich ist's halber Lohn` credible compression; `Kunden / Stunden` plausible; `Bericht / Gesicht` end rhyme; `rausgerechnet / angerechnet` parallelism/morphology, not rhyme; `Lohn / falsch` no rhyme; stress marks fit; `Der Druck war falsch` is a convenient resolution that works only as a character trait |
-| Kaliber | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | `Ich schreib den Namen meines Vaters, und ich schreib ihn falsch` | `Das Revier hat Linoleum, ein Empfang, eine Uhr` (pre-revision text) | **quotes pre-2026-12-15 lines** (`ein Empfang`, `Schuh`): weakest line, natural-German note and cuts refer to old text. Stress pass; meaning pass (clear arc, ending prepared, not a cheap twist); spoken hook lands, changed last line pays off; first written-sounding: V1 L4 `… nie von diesem Leben`; cut-first also `Draußen fährt der erste Bus, die Heizung tickt im Flur` and `Sie legt die Waffe in die Kiste` |
-| Zeugenzeile | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | `Ich lass die Weste hängen, sie riecht nach der Schicht` | `Ich geh raus und dreh mich nicht` (pre-revision text) | **quotes pre-2026-12-15 line 21 without `um`**; natural-German and end-rhyme notes refer to the old text. Stress pass; meaning pass; first written-sounding: line 3 (`als Prüfer`, `Zeugenzeile`); cut-first: `Er zuckt mit den Schultern und nimmt den Stift`, `Seine Unterschrift darunter, klein und sauber`; unrhymed stretch reads documentary |
+| Kaliber | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | `Ich schreib den Namen meines Vaters, und ich schreib ihn falsch` | `Das Revier hat Linoleum, ein Empfang, eine Uhr` (pre-revision text) | **first export quotes pre-2026-12-15 lines** (`ein Empfang`, `Schuh`): weakest line, natural-German note and cuts refer to old text; current-text supplement below. Stress pass; meaning pass (clear arc, ending prepared, not a cheap twist); spoken hook lands, changed last line pays off; first written-sounding: V1 L4 `… nie von diesem Leben`; cut-first also `Draußen fährt der erste Bus, die Heizung tickt im Flur` and `Sie legt die Waffe in die Kiste` |
+| Zeugenzeile | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | `Ich lass die Weste hängen, sie riecht nach der Schicht` | `Ich geh raus und dreh mich nicht` (pre-revision text) | **first export quotes pre-2026-12-15 line 21 without `um`**; natural-German and end-rhyme notes refer to the old text; current-text supplement below. Stress pass; meaning pass; first written-sounding: line 3 (`als Prüfer`, `Zeugenzeile`); cut-first: `Er zuckt mit den Schultern und nimmt den Stift`, `Seine Unterschrift darunter, klein und sauber`; unrhymed stretch reads documentary |
 
 ### Coverage after T66
 
@@ -51,18 +51,94 @@ and no passage is native-reviewed.
   §1/§2, Technique §6):** R1 + T66 = 2 reviewers; **one more independent
   reviewer each** to reach three. T66's `hakt` verdicts are concerns to
   surface, not fails; no `falsch` was given.
-- **`Zeugenzeile`:** R1 counts (with the line-21 concern that was revised);
-  T66's notes are on the old text (confirmed by T66, 2026-12-22). The revised
-  line 21 still needs a native recheck, and the item needs one more independent
-  reviewer plus a current-text reviewer to reach three.
-- **`Kaliber`:** R1 is not independent; T66 reviewed the old text (confirmed
-  by T66, 2026-12-22). **0 of 3 non-owner independent reviewers** on the
-  current text.
+- **`Zeugenzeile`:** R1 counts (with the line-21 concern that was revised) and
+  T66's current-text supplement (three detailed questions) reads the current
+  text: **2 of 3 independent reviewers** on current text; **one more
+  independent reviewer** needed. T66 lists `leer / her` as a clear end rhyme
+  (L3-4), `Zeile / Zeile` as a motif repeat (L7, 13) and `stumm / um` as an
+  assonance/echo frame (L2, 16); the revised final line got no concern. The
+  unrhymed stretch reads as protocol realism but the middle (L5-12) is very
+  prosaic-dialogic and loses the 90-BPM drive. Cut-first: L4, L6, L14. R1's
+  recheck of revised L21 is not recorded.
+- **`Kaliber`:** R1 is not independent; T66's current-text supplement (three
+  detailed questions) is the **first non-owner current-text reviewer = 1 of 3**
+  (partial: no re-entered quick verdicts); **two more non-owner independent
+  reviewers** needed. The supplement calls the ending a prepared image
+  (Schuhkarton/Fotos/Zettel/Schublade, not a surprise prop), reads the change
+  as taking over the father's role/trace (signature, oil, not taking the bus),
+  confirms the spoken hook carries if pauses sit and that the changed last
+  line pays in; cut-first: the two phone-call explanation lines in V1, the
+  form line (`Sie schiebt ein Formular herüber, drei Seiten, eng bedruckt`)
+  and `Sie legt die Waffe in die Kiste`. No old `ein Empfang`/`Schuh` concern
+  appears.
 - **Recheck of revised lines:** `Laufzettel` L1 still reads written to T66
   (R1's concern survives the revision), L8 was not commented; `Spätschicht` L8
   was read (quiet/soft, acceptable ending) - no defect; `Kaliber` L21/L30 and
-  `Zeugenzeile` L21 were reviewed on the pre-revision text (T66 confirmed
-  2026-12-22); re-review on the current page requested.
+  `Zeugenzeile` L21 got current-text supplements from T66 (no concern on the
+  revised forms).
+
+### T66 supplements - Kaliber and Zeugenzeile on the current text (2026-12-22)
+
+After confirming that the two rows above were reviewed on the pre-revision
+text, T66 returned answers to the three detailed questions for each item on
+the current text (chat relay, 2026-12-22; raw supplements kept privately, not
+committed). Still silent/page-level reads; the four quick verdict fields were
+not re-entered, so these are partial supplements and the rows above stay as
+returned.
+
+**Kaliber** (current-text answers refer to `meine Unterschrift sieht aus wie
+seine`, `Bus ... steig nicht ein`, `Sein Zettel bleibt hier`; no `ein
+Empfang`/`Schuh` concern):
+
+- **Speaker / change / ending:** a child of the dead father, in dialogue with
+  the sister and the officer at the desk. The physical find moves from the
+  sports bag to the police box, but the change is less plot than taking over
+  the role/trace (`meine Unterschrift sieht aus wie seine`, oil on the hands,
+  not taking the bus). Ends on a prepared image (shoe box, photos, note,
+  drawer), not a surprise prop; the open drawer is set up because Verse 1 and
+  Verse 2 already work with containers, hiding and leftovers.
+- **Cut-first:** the two explanation lines after the phone call in Verse 1
+  (`Ich sag: „Die war von Papa.“ Sie sagt: „Eben. Bring sie hin.“ / Oder willst
+  du, dass mal einer fragt: Was ist im Karton drin?“`) - the call is strong,
+  the add-on explains the conflict twice; `Sie schiebt ein Formular herüber,
+  drei Seiten, eng bedruckt` - functional for the office vibe but slows before
+  the turn (`Ich schreib den Namen meines Vaters, und ich schreib ihn falsch`);
+  `Sie legt die Waffe in die Kiste` - almost a placeholder after the dialogue
+  because the officer's reaction follows at once.
+- **Spoken hook / changed last line:** the dry, unmusical speech carries the
+  tightness at 90-BPM boom-bap if the pauses sit and the beat does not cut the
+  consonants; on paper line 4 (`Sie liegt noch da`) tilts slightly into a
+  contradiction after Verse 1 because the gun is already in the bag - better
+  read as an echo in the head. The changed last line (`Sein Zettel bleibt
+  hier`) pays in: it shifts focus from the disposed gun to the unresolved
+  legacy and meets the open drawer from Verse 2.
+
+**Zeugenzeile** (current-text answers quote the final line with `um`; no
+old-line concern):
+
+- **Speaker / problem / change:** a checking skilled worker / shift worker in
+  dialogue with the Meister. An open cable, a silent tester and sparks on a
+  running machine are played down in the log - the Meister tries to delegate
+  responsibility through the Zeugenzeile. First the I refuses to sign the form;
+  in the end the Meister writes the I's name into the Zeugenzeile anyway and
+  signs underneath. The consequence is not a loud break but leaving the shift
+  (`Ich lass die Weste hängen … Ich geh raus und dreh mich nicht um`).
+- **Endings:** `leer / her` (L3-4) clear end rhyme; `Zeile / Zeile` (L7, 13)
+  motif anchoring/repetition, not a new rhyme; `stumm / um` (L2, 16) a frame
+  over assonance/ending sound `-ʊm`, a bracket rather than a scheme; `schlug /
+  wiederkam / nichts / sollte / gesagt / nicht / Stift / sauber / Schicht`
+  mostly no rhyme or very loose orphan endings (with short internal
+  counter-moves like `Stunden / Sicherungen` in L1). The unrhymed stretch helps
+  as protocol realism but tips into broken/clumsy at two points because the
+  middle (L5-12) is very prosaic-dialogic and the 90-BPM drive is barely
+  carried by sound edges there.
+- **Cut-first:** L4 (`Scheiß auf die Zeugenzeile, ich geb sie nicht her`) -
+  repeats L3 and pre-empts the later refusal (`ich unterschreib es nicht`); L6
+  (`Sie lief weiter, bis der Meister wiederkam`) - fills the time gap but is
+  dramatically weaker than the contrast of L2 (`Prüfgerät ist stumm`) and L8
+  (`war doch gar nichts`); L14 (`Seine Unterschrift darunter, klein und
+  sauber`) - good contrast detail but sits right before the strong image of
+  the vest, first candidate for compression into the closing lines.
 
 ## 2026-12-19 - Startup-warning follow-up: suite, B14, second-reader check
 
