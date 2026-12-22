@@ -3,7 +3,7 @@
 **Deutsche Übersetzung** der englischen Originalfassung
 [`docs/genre-expansion-research.md`](genre-expansion-research.md), Stand 2026-12-19.
 
-**Status:** Recherche-Notiz auf dem Branch `research/genre-expansion-2026-12-19`, geschrieben am 2026-12-19 gegen `main` `1c7fd83` (nach PR #158). Entscheidung offen. Nur Docs: keine Änderungen an Skill-Inhalt, Referenzen, Skripten, Renders, Credits oder Versionsnummer.
+**Status:** Recherche-Notiz auf dem Branch `research/genre-expansion-2026-12-19`, geschrieben am 2026-12-19 gegen `main` `ecfe999` (nach PR #158). Entscheidung offen. Nur Docs: keine Änderungen an Skill-Inhalt, Referenzen, Skripten, Renders, Credits oder Versionsnummer.
 
 Die Labels folgen `AGENTS.md`:
 
@@ -84,7 +84,7 @@ Aus `git log --follow -- references/genres.md` und der Datei in jedem Commit:
 | 12-09 | `3fde5fb` | +Hamburger Schule, +Karneval / Kölsche Musik, +Mittelalter-Rock → 36 Karten; Counts in `SKILL.md` und `HANDOVER.md` aktualisiert. |
 | 12-10 | `43e7e14` | 5.9.0; neben vielen Änderungen erhielt `validate_skill.py` die `COUNT_RE`-Prüfung, die Genre-Zahlen in README/SKILL/HANDOVER mit `###`-Überschriften in `genres.md` vergleicht. |
 | 12-10 | `55d27cc` | Dark-Deutschrap-Variante innerhalb der bestehenden Deutschrap-Karte ergänzt (keine neue Überschrift). |
-| 12-17/18 | `959ab8e`, `d5ce3e9`, `f0b1e78` | v6.1-Stacking-Guard und Clean-Lead-Rewrite: alle Karten dry-first, Opt-in-Stacks; `genres.md` in `f0b1e78` 149 Zeilen geändert. |
+| 12-17/18 | `8478acb`, `462da1e`, `115d060` | v6.1-Stacking-Guard und Clean-Lead-Rewrite: alle Karten dry-first, Opt-in-Stacks; `genres.md` in `115d060` 149 Zeilen geändert. |
 
 Fakten:
 
@@ -349,7 +349,7 @@ Ein Minimaldesign, wenn die Produktentscheidung „ja, separat“ lautet: eigene
 
 ## 6. Wie Taktwerk für diese Notiz geprüft wurde
 
-Geprüft am 2026-12-19 auf `main` `1c7fd83` vor dem Anlegen des Research-Branches:
+Geprüft am 2026-12-19 auf `main` `ecfe999` vor dem Anlegen des Research-Branches:
 
 - **Mailbox:** Owner-lokale private Mailbox geprüft (nicht in diesem öffentlichen Repo dokumentiert) → 0 offene Issues; keine Mailbox-Arbeit in dieser Session.
 - **Öffentliches Repo:** 0 offene Issues/PRs; letzter gemergter PR #158 (`docs/handover-eval-followup-2026-12-19`); geschütztes `main`-Ruleset `Protect main` aktiv, erfordert PR und `checks (windows-latest)`.
@@ -375,7 +375,7 @@ Geprüft am 2026-12-19 auf `main` `1c7fd83` vor dem Anlegen des Research-Branche
 
 ## 8. Quellen und Evidenz
 
-Intern (alle repo-relativ; geprüft am 2026-12-19 auf `1c7fd83`):
+Intern (alle repo-relativ; geprüft am 2026-12-19 auf `ecfe999`):
 
 - `AGENTS.md` — harte Regeln, Claim-Labels, „When adding a genre“, Update-Protokoll, Layout-Regeln.
 - `SKILL.md` — Description, Wizard Q3, Referenzindex, Known-Issues-Block.
@@ -385,7 +385,7 @@ Intern (alle repo-relativ; geprüft am 2026-12-19 auf `1c7fd83`):
 - `scripts/validate_skill.py`, `scripts/package_beta.py`, `scripts/check_song.py`, `.github/workflows/validate.yml` — Checks und Schwachstellen.
 - `.github/eval/README.md`, `.github/eval/RESULTS.md`, `.github/eval/suite/` — Trigger-/Verhaltensfälle W01–W14, T1–T11, B1–B14, gelabelte Grenzen.
 - `HANDOVER.md`, `RESEARCH-TODO.md`, `QUALITY-TODO.md`, `CHANGELOG.md` — Stand, offene Evidenz, geparkte Punkte, Track-C-Markenfakten, Entscheidungen.
-- Git-Historie von `references/genres.md` (`fff63b6`, `5161644`, `6359b5d`, `3fde5fb`, `43e7e14`, `55d27cc`, `959ab8e`, `d5ce3e9`, `f0b1e78`) und `git show fff63b6:references/genres.md` vs. dessen `CHANGELOG.md`.
+- Git-Historie von `references/genres.md` (`fff63b6`, `5161644`, `6359b5d`, `3fde5fb`, `43e7e14`, `55d27cc`, `8478acb`, `462da1e`, `115d060`) und `git show fff63b6:references/genres.md` vs. dessen `CHANGELOG.md`.
 - `examples/` und `examples/README.md` — Fixture-Rollen und Grenzen.
 
 Extern (URLs am 2026-12-19 geprüft, sofern nicht anders vermerkt; Labels wie im Text):

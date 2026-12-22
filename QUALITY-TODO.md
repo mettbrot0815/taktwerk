@@ -63,7 +63,7 @@ runs remain open. Since 5.21.0 the candidates are evaluation fixtures in
 shipping an example, not the release.
 
 Implementation is consolidated on `main`. PR [#6](https://github.com/mettbrot0815/taktwerk/pull/6)
-merged on 2026-12-11 as `9fbf0f8` (`Taktwerk 5.11.7: unified German rap quality
+merged on 2026-12-11 as `b60d695` (`Taktwerk 5.11.7: unified German rap quality
 and tooling`); the former parallel PRs #4 and #5 are closed and the draft-PR
 phase is over. The shipped state is the release line, not a preview branch. Four
 full-block replacement candidates are written but not certified; their
@@ -182,7 +182,7 @@ serves — without pretending a syllable count proves flow.
   `W06-1` and `W13-1`), while `W08-2`, `W13-2`, `W14-1` and `W14-2` ran
   unassisted. At the rerun, W13 and W14 still lacked three clean skill-loaded
   samples and W08 had two clean v2 reviews. Follow-up 2026-12-19 on merged
-  startup-warning content (`ef3ca64`): `W13-2` loaded the skill
+  startup-warning content (`00bf6e9`): `W13-2` loaded the skill
   (`.github/eval/suite/samples/2026-12-19/`), giving W13 three clean
   skill-loaded samples across versions; `W14-2` ran unassisted again and is
   preserved as non-method evidence, so W14 still has two clean skill-loaded
@@ -220,7 +220,7 @@ the work.
   actually shipped.
 - [x] Update version metadata to 5.11.7 after correcting the technical boom-bap stress/rhyme analysis and aligning W02.
 - [x] CI on the merged `main` commit
-  `9fbf0f82b26a88a80fe1a40886ff288bd95e9075`: `checks (windows-latest)`,
+  `b60d69513bf5b86c0a9b0ec42bcdaa40834d90da`: `checks (windows-latest)`,
   `checks (ubuntu-latest)`, `checks (macos-latest)` and `optional-tools` all
   completed successfully on 2026-12-11. The Ubuntu log confirms all four
   annotated 8-bar examples pass with zero warnings and the validator self-test
@@ -264,7 +264,7 @@ commercial follow-ups are queued in `RESEARCH-TODO.md`, not here.
 
 ## Release readiness — 5.11.9
 
-The 5.11.9 code baseline is `076ba9fb3456251b93070b979b1a3252903dce39`
+The 5.11.9 code baseline is `42e70dc614ecb1514205740f120a7cb02691bd7a`
 (PR #7). The GitHub Actions validation run for this exact commit completed
 successfully on 2026-12-11. This confirms the configured automated validation
 jobs only; it does not fill the human-evaluation or performance evidence gaps.
