@@ -5,7 +5,7 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: Python 3.12+; core scripts supported and tested on Windows only (Linux and macOS are not supported). Optional G2P and audio tools install with pip and may download models; the core works offline by default. The core's only network call is the opt-in update check.
 metadata:
   author: mettbrot0815
-  version: "5.23.2"
+  version: "5.24.0"
 ---
 
 # Taktwerk
