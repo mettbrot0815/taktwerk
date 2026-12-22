@@ -6,6 +6,16 @@ script in this repo. Run these cases before a change to the `description` in
 catch the expensive failure — a good method that never loads — and the quiet one
 — a review that rewrites the whole lyric and calls it a polish.
 
+## Archived run records (2026-12-22)
+
+Bulk frozen run outputs moved to
+[mettbrot0815/taktwerk-eval-records](https://github.com/mettbrot0815/taktwerk-eval-records):
+`suite/samples/`, `pilot/samples/`, `blind-test-2026-12/`,
+`blind-test-2026-12-r2/`, `behaviour-2026-12-19/` and
+`loading-gate-2026-12-14/` (formerly under `.github/eval/`; paths mirror that
+folder and `SHA256SUMS.txt` lists every file). Harness scripts, fixtures,
+templates, the pre-registrations and `RESULTS.md` stay here.
+
 ## Setup
 
 1. Install this folder where the agent discovers skills.
