@@ -50,24 +50,24 @@ Run all of them; a partial run is reported as partial.
 
 ```sh
 pre-commit run --all-files
-python scripts/doctor.py --self-test
-python scripts/doctor.py
-python scripts/validate_skill.py . --project --tokens
-python scripts/validate_skill.py --self-test
-python scripts/check_song.py --self-test
-python scripts/check_jobs.py --self-test
-python scripts/check_update.py --self-test
+python skills/taktwerk/scripts/doctor.py --self-test
+python skills/taktwerk/scripts/doctor.py
+python skills/taktwerk/scripts/validate_skill.py skills/taktwerk --project --tokens
+python skills/taktwerk/scripts/validate_skill.py --self-test
+python skills/taktwerk/scripts/check_song.py --self-test
+python skills/taktwerk/scripts/check_jobs.py --self-test
+python skills/taktwerk/scripts/check_update.py --self-test
 python scripts/ranking_form.py --self-test
-python scripts/rhyme_lab.py --self-test
-python scripts/flow_check.py --self-test
+python skills/taktwerk/scripts/rhyme_lab.py --self-test
+python skills/taktwerk/scripts/flow_check.py --self-test
 python scripts/check_rap_examples.py --self-test
 python scripts/check_rap_examples.py
-python scripts/pronunciation_sheet.py --self-test
-python scripts/setup_tools.py --self-test
+python skills/taktwerk/scripts/pronunciation_sheet.py --self-test
+python skills/taktwerk/scripts/setup_tools.py --self-test
 python scripts/package_beta.py --self-test
-python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
-python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
-python scripts/check_jobs.py --strict examples/jobs-example.json
+python skills/taktwerk/scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
+python skills/taktwerk/scripts/check_song.py --verse-only examples/example-de-rap-16.txt
+python skills/taktwerk/scripts/check_jobs.py --strict examples/jobs-example.json
 python .github/eval/ranking/make_pack.py --self-test
 python .github/eval/ranking/make_pairs_pack.py --self-test
 python .github/eval/ranking/score_rankings.py --self-test
@@ -88,11 +88,11 @@ python .github/eval/pilot/r2/decode.py --self-test
 python .github/eval/pilot/r2/make_packs.py --self-test
 python .github/eval/pilot/r2/make_listener_page.py --self-test
 python .github/eval/pilot/r2/merge.py --self-test
-# Optional tools job (Windows; needs pip install from tools/locks/*.lock):
-python scripts/rhyme_lab.py --g2p gruut examples/example-de.txt
+# Optional tools job (Windows; install from skills/taktwerk/tools/locks/*.lock):
+python skills/taktwerk/scripts/rhyme_lab.py --g2p gruut examples/example-de.txt
 python -c "import av, faster_whisper; print(av.__version__, faster_whisper.__version__)"
-python tools/audio/take_check.py --self-test
-python tools/audio/take_check.py --self-test-align
+python skills/taktwerk/tools/audio/take_check.py --self-test
+python skills/taktwerk/tools/audio/take_check.py --self-test-align
 ```
 
 This is the canonical list. `AGENTS.md`, `CONTRIBUTING.md`, and `HANDOVER.md`
@@ -106,12 +106,13 @@ allowlisted. CI also runs a dedicated secret-scan job.
 
 ## 4. Package
 
-- [ ] `python scripts/package_beta.py` produces `dist/taktwerk-beta-<version>.zip`.
+- [ ] `python scripts/package_beta.py` produces `dist/taktwerk-beta-<version>.zip` from `skills/taktwerk/`.
 - [ ] Inspect the archive: no `.git`, no `__pycache__`, no `tools/.venv`, no
       `study/`, no `out/`, no `dist/`.
 - [ ] Extract into an empty directory and re-run
-      `python scripts/validate_skill.py .` plus the shipped core self-tests
-      from *inside* the extracted folder. This is the clean-install test; it
+      `python skills/taktwerk/scripts/validate_skill.py skills/taktwerk --project`
+      from the checkout plus the shipped core self-tests from *inside* the
+      extracted folder. This is the clean-install test; it
       catches a file that is imported but not packaged. The example lyrics
       are not in the zip (since 5.23.0) - run those from the repo checkout
       using section 3.
@@ -160,8 +161,9 @@ Blockers for option 3, until explicitly closed:
 ## 8. After publishing
 
 - [ ] Verify `npx skills add mettbrot0815/taktwerk --agent opencode --global`
-      installs the new version from a clean copy, or state that it was not
-      re-verified.
+      installs only `skills/taktwerk/` from a clean copy (no `.github/`,
+      `HANDOVER.md`, `AGENTS.md`, examples or maintainer scripts), or state
+      that it was not re-verified.
 - [ ] Confirm the release notes and `SKILL.md` version agree.
 - [ ] Update `HANDOVER.md` and `QUALITY-TODO.md` with what shipped and what is
       still evidence, not assumption.

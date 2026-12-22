@@ -133,6 +133,13 @@ def frontmatter_scalar_errors(text: str) -> list[str]:
     return errors
 
 
+def project_root(skill: Path) -> Path:
+    """Repository root for --project, or the skill folder itself."""
+    if (skill / "README.md").is_file() or skill.parent.name != "skills":
+        return skill
+    return skill.parent.parent
+
+
 def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     """Return (errors, stats) for one skill folder."""
     path = skill / "SKILL.md"
@@ -204,9 +211,10 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     # check, not a package-format check.
     references_dir = skill / "references"
     if project and references_dir.is_dir():
+        repo = project_root(skill)
         for ref_file in sorted(references_dir.rglob("*.md")):
             for ref in sorted(set(REF_RE.findall(ref_file.read_text(encoding="utf-8")))):
-                if not (skill / ref).exists():
+                if not (skill / ref).exists() and not (repo / ref).exists():
                     errors.append(f"{ref_file.name}: referenced file missing: {ref}")
 
     version = metadata_version(text) or ""
@@ -214,6 +222,9 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
         errors.append("missing metadata.version")
 
     if project:
+        # The shipped skill lives in skills/taktwerk/; its project documents
+        # (README, CHANGELOG, HANDOVER, pyproject) live at the repository root.
+        repo = project_root(skill)
         for required in (
             "README.md",
             "LICENSE",
@@ -222,10 +233,13 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
             "HANDOVER.md",
             "pyproject.toml",
         ):
-            if not (skill / required).exists():
-                errors.append(f"missing {required}")
+            if (repo / required).exists():
+                continue
+            if required == "LICENSE" and (skill / required).exists():
+                continue
+            errors.append(f"missing {required}")
 
-        changelog = skill / "CHANGELOG.md"
+        changelog = repo / "CHANGELOG.md"
         if version and changelog.exists():
             entries = re.findall(r"^## (\S+)", changelog.read_text(encoding="utf-8"), re.M)
             versioned = [entry for entry in entries if entry != "Unreleased"]
@@ -233,13 +247,13 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
             if latest != version:
                 errors.append(f"CHANGELOG latest {latest} != SKILL.md version {version}")
 
-        handover = skill / "HANDOVER.md"
+        handover = repo / "HANDOVER.md"
         if version and handover.exists():
             current = re.search(r"Version:\s*(\S+?),", handover.read_text(encoding="utf-8"))
             if not current or current.group(1) != version:
                 errors.append(f"HANDOVER version != SKILL.md version {version}")
 
-        pyproject = skill / "pyproject.toml"
+        pyproject = repo / "pyproject.toml"
         if pyproject.exists():
             data = pyproject.read_text(encoding="utf-8")
             current = re.search(r'^version\s*=\s*"([^"]+)"', data, re.M)
@@ -252,7 +266,7 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
         if genres.exists():
             cards = len(re.findall(r"^### ", genres.read_text(encoding="utf-8"), re.M))
             for doc in ("README.md", "SKILL.md", "HANDOVER.md"):
-                p = skill / doc
+                p = repo / doc if doc == "README.md" else skill / doc
                 if not p.exists():
                     continue
                 for hit in COUNT_RE.finditer(p.read_text(encoding="utf-8")):

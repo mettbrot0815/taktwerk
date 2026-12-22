@@ -12,6 +12,9 @@ Thumbs.db
 study/
 dist/
 out/
+skills/taktwerk/tools/.venv/
+skills/taktwerk/tools/.venv-separate/
+skills/taktwerk/tools/espeak/
 tools/.venv/
 tools/.venv-separate/
 tools/espeak/

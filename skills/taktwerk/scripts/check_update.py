@@ -32,7 +32,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-UPSTREAM = "https://raw.githubusercontent.com/mettbrot0815/taktwerk/main/SKILL.md"
+UPSTREAM = "https://raw.githubusercontent.com/mettbrot0815/taktwerk/main/skills/taktwerk/SKILL.md"
 MAX_BYTES = 128_000
 DEFAULT_TIMEOUT = 5.0
 EXIT = {"current": 0, "ahead": 0, "update": 1, "error": 2}
@@ -258,6 +258,7 @@ def self_test() -> int:
     assert down["status"] == "error" and "network down" in down["message"]
     assert local_version() is not None
     assert valid_url(UPSTREAM)
+    assert UPSTREAM.endswith("/main/skills/taktwerk/SKILL.md")
     assert not valid_url("file:///C:/Users/x/SKILL.md")
     assert not valid_url("http://127.0.0.1:9/SKILL.md")
     assert not valid_url("https://")

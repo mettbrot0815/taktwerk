@@ -19,7 +19,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-import check_song
+SKILL_SCRIPTS = Path(__file__).resolve().parent.parent / "skills" / "taktwerk" / "scripts"
+if str(SKILL_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SKILL_SCRIPTS))
+
+import check_song  # noqa: E402
 
 EXPECTED_EXAMPLES = 4
 EXPECTED_BARS = 8
