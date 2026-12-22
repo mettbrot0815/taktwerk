@@ -86,11 +86,11 @@ performance checks and repeated evaluation runs.
   Progress 2026-12-22: T66 (Hörer, Standarddeutsch; review dated 2026-12-20)
   returned a silent page-only review of all eight items; findings in
   `.github/eval/RESULTS.md`. Six items now have two reviewers (R1 + T66; one
-  more independent reviewer each); T66's `Kaliber` and `Zeugenzeile` notes
-  quote the pre-2026-12-15 lines, so the revised lines there still need a
-  native recheck (`Kaliber` 0/3 non-owner on current text; `Zeugenzeile` L21
-  recheck open). `Laufzettel` L1 still reads written. No passage is
-  native-reviewed yet.
+  more independent reviewer each); T66 confirmed (2026-12-22) that `Kaliber`
+  and `Zeugenzeile` were reviewed on the pre-2026-12-15 lines, so the revised
+  lines there still need a native recheck (`Kaliber` 0/3 non-owner on current
+  text; `Zeugenzeile` L21 recheck open; re-review requested). `Laufzettel` L1
+  still reads written. No passage is native-reviewed yet.
 - [x] Page-only native edit of the `Kaliber` verse and hook by the owner,
   2026-12-14. Not independent and not read aloud; the gate above remains open.
 - [x] Mark the four old drafts as provisional diagnostics and withdraw their
