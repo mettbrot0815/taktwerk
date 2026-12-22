@@ -124,7 +124,7 @@ private-repo branches; see `HANDOVER.md`).
    changelog-only edit does not need a release; if it matters later, add a line
    under `Unreleased` at the top of `CHANGELOG.md`.
    **Post-tag exception (owner decision 2026-12-15):** `main` keeps the current
-   metadata version (`5.23.2`) over post-tag commits until the next tagged
+   metadata version (`5.24.0`) over post-tag commits until the next tagged
    release; record those changes under the current candidate entry (or
    `Unreleased` if a new candidate section is opened), then bump deliberately
    at the next tag.
