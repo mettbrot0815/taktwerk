@@ -10,7 +10,7 @@ what limits apply.
 
 ## Capture
 
-- Prompts: read from `.github/eval/GERMAN-RAP-QUALITY.md` at commit `4251da9`
+- Prompts: read from `.github/eval/GERMAN-RAP-QUALITY.md` at commit `1a58b6b`
   (prompt v2) by `.github/eval/suite/run_suite.py`; `Wxx-n.prompt.txt` holds the
   exact prompt sent to that slot. The v1 prompt copies remain unchanged in
   `../2026-12-18/`.
@@ -35,11 +35,11 @@ what limits apply.
 - Metadata: `run-meta.json` records model, exit, character count, tool names,
   portable read labels (`skills/taktwerk/...`, `<workdir>`), skill-loaded flag,
   session ID, attempts, redacted stderr, `install: "package-zip"`,
-  `standalone: true`, `package_sha256`, `skill_commit` `fa2175b` (branch HEAD at
-  run start) and `skill_content_commit` `268279d`. The runner's content path set
-  includes `tools/` and `BETA.md`; `268279d` only edited lockfile header
+  `standalone: true`, `package_sha256`, `skill_commit` `1142e2c` (branch HEAD at
+  run start) and `skill_content_commit` `4e12f03`. The runner's content path set
+  includes `tools/` and `BETA.md`; `4e12f03` only edited lockfile header
   comments there. The last change to `SKILL.md`, `references/` or `scripts/`
-  was `dda828d` (already in the base), and no skill content changed during the
+  was `5759f26` (already in the base), and no skill content changed during the
   run.
 
 ## Outcomes and limits

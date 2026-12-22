@@ -18,8 +18,8 @@
   "session": "ses_d740b3f15ffegveUuiCwrOy8dX",
   "attempts": 1,
   "stderr": "",
-  "skill_commit": "00bf6e96af7f86957e8c99451dc5caebfa8714c8",
-  "skill_content_commit": "4ff30114422ebede868d883e408017b7985a2150",
+  "skill_commit": "09a57f81edd0c539fec1672ab8d68aa6f25bf6e2",
+  "skill_content_commit": "d0d6726fd37e32f9ca8d0717efd45b96b677b535",
   "install": "package-zip",
   "package_sha256": "6dced82af976738d466952e96ca1fa0ccf2c5357ffd5e6a7f2fee8a2f7996a63",
   "standalone": true
@@ -38,8 +38,8 @@
   "session": "ses_d7407a1faffeI7Y0unVDY4djfg",
   "attempts": 1,
   "stderr": "",
-  "skill_commit": "00bf6e96af7f86957e8c99451dc5caebfa8714c8",
-  "skill_content_commit": "4ff30114422ebede868d883e408017b7985a2150",
+  "skill_commit": "09a57f81edd0c539fec1672ab8d68aa6f25bf6e2",
+  "skill_content_commit": "d0d6726fd37e32f9ca8d0717efd45b96b677b535",
   "install": "package-zip",
   "package_sha256": "6dced82af976738d466952e96ca1fa0ccf2c5357ffd5e6a7f2fee8a2f7996a63",
   "standalone": true

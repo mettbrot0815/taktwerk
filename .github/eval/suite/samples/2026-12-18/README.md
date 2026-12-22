@@ -25,8 +25,8 @@ W01/W02 pilot, all 42 ledger slots are accounted for. Editorial notes are in
   skill-loaded flag, session ID, attempts, redacted stderr and tested commits.
   Raw `.jsonl` event streams stay local because they contain machine paths and
   are not committed; they were used only to audit tool use.
-- Versions: all slots recorded `skill_commit` `d9ccd04` (the branch base) and
-  `skill_content_commit` `a015716` (last change to `SKILL.md`, `references/` or
+- Versions: all slots recorded `skill_commit` `a8fa5db` (the branch base) and
+  `skill_content_commit` `8c38c18` (last change to `SKILL.md`, `references/` or
   `scripts/`; no skill content changed during the run). The maintainer install
   is a junction to the working tree, so repo-only eval files were reachable to
   tools even though the packaged skill does not ship them. For a clean future

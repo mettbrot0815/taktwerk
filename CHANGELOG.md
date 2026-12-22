@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-22: Rewrote author and committer email metadata across all commits,
+  branches and tags to the GitHub no-reply address (names preserved);
+  remapped stale commit hashes in current docs, eval records and GitHub
+  Releases. No skill-content change; old objects remain cached on GitHub until
+  the owner's Support purge completes.
 - 2026-12-22: CI speed: pip wheel caches keyed on the optional-tool lock files
   and `.github/ci-requirements.txt`, `--no-compile` for the optional-tool
   install (measured faster than compiling ~90 packages and importing only a
@@ -306,7 +311,7 @@ verdict is claimed; see `references/known-issues.md`.
   checklist. Linked from `RESEARCH-TODO.md` (parked item) and `HANDOVER.md`
   (open question 1). Research only; no skill content change, renders or
   credits.
-- 2026-12-19: Recorded the post-merge eval follow-up on `00bf6e9`: packaged
+- 2026-12-19: Recorded the post-merge eval follow-up on `09a57f8`: packaged
   `W13-2` loaded the skill (W13 now three clean skill-loaded samples across
   versions) while `W14-2` ran unassisted again and is preserved as non-method
   evidence (W14 stays at two clean samples); manual B14 passed routing/no mode
@@ -324,9 +329,9 @@ verdict is claimed; see `references/known-issues.md`.
   register date. Added README/BETA-README pointers and the LLM-judge
   misalignment source row in `references/sources.md`. Workflow guidance only;
   no renderer change, no renders or credits.
-- 2026-12-19: Merged the startup-warning register as PR #156 (`00bf6e9`, CI
+- 2026-12-19: Merged the startup-warning register as PR #156 (`09a57f8`, CI
   green) and synced both OpenCode agents: the external tester agent pulled
-  `23d59bd` -> `00bf6e9`, reloaded the skill and confirmed
+  `b7d572e` -> `09a57f8`, reloaded the skill and confirmed
   `references/known-issues.md`, the `SKILL.md` top warning block and the
   `doctor.py` checked-date line. No renders or credits.
 - 2026-12-19: Closed the private mailbox items (#5, #8, #9, #10 and unmerged
@@ -340,14 +345,14 @@ verdict is claimed; see `references/known-issues.md`.
   `second reader skipped: <reason>` in the evidence line instead of ending on
   a pending reader. Updated README, the review/craft references, eval behavior
   case B14 and HANDOVER triage/cursor; no render or credits.
-- 2026-12-19: Synced both OpenCode agents on `main` `a142f94`: the external
-  tester agent refreshed `e02a0e5` -> `a142f94`, reloaded the skill and confirmed
+- 2026-12-19: Synced both OpenCode agents on `main` `2610ead`: the external
+  tester agent refreshed `65e20ca` -> `2610ead`, reloaded the skill and confirmed
   `docs/v6-1-chorus-stacking.md` §5, `references/suno.md` clean-lead protocol
   and link, `references/genres.md` risk words and `check_song.py --self-test`
   (mailbox #9 comment 00:48Z). Added an explicit v6.1 clean-lead /
   stadium-choir/hall guard pointer to the `SKILL.md` reference index and
   recorded the sync/cursor in `HANDOVER.md`. No behaviour change.
-- 2026-12-18: Refreshed the live docs after PR #149 (`9e12262`): `HANDOVER.md`
+- 2026-12-18: Refreshed the live docs after PR #149 (`0acc33c`): `HANDOVER.md`
   git state and friend-loop refresh basis, mailbox recheck cursor at 19:45Z
   (no change), `QUALITY-TODO.md` evaluation status, B4 wording, Windows-only CI
   and B3 PR #148 references, and the `RESEARCH-TODO.md` B3 merge note. Docs
@@ -362,12 +367,12 @@ verdict is claimed; see `references/known-issues.md`.
   packaged rerun outcomes (`W11` evaluated, four rerun slots unassisted, no
   native review or performance test). Docs only.
 - 2026-12-18: Fixed the W08, W11 and W14 prompt wording defects in
-  `.github/eval/GERMAN-RAP-QUALITY.md` (`4251da9`): W08 asks about the two
+  `.github/eval/GERMAN-RAP-QUALITY.md` (`1a58b6b`): W08 asks about the two
   quoted lines instead of four, W11 now includes the original draft it asks to
   review, W14 no longer calls bare lines "annotierten". Original sample
   `.prompt.txt` files keep v1 verbatim.
 - 2026-12-18: Isolated package-zip suite calls also pass `--standalone`
-  (`fa2175b`) because the shared background service ignores `XDG_CONFIG_HOME`
+  (`1142e2c`) because the shared background service ignores `XDG_CONFIG_HOME`
   and would load the maintainer install. Reran the 12 affected slots
   (`W06-1`, `W08-1..3`, `W11-1..3`, `W13-1..2`, `W14-1..3`) from
   `taktwerk-beta.zip` (SHA-256
@@ -400,7 +405,7 @@ verdict is claimed; see `references/known-issues.md`.
   per-session agent-mailbox check (owner-local; name not recorded in this public
   repo) and the
   `HANDOVER.md` pointer to `AGENTS.md`; refreshed `HANDOVER.md` to `main`
-  `02f0c54` and the open reports items #5/#8/#9 plus the reports-repo
+  `f735937` and the open reports items #5/#8/#9 plus the reports-repo
   protection limit; removed the pip ecosystems from `.github/dependabot.yml`
   (GitHub Actions stays monthly, majors off). Optional Python tool pins are
   exact and install from hash-verified `tools/locks/*.lock`; Dependabot saw
@@ -444,7 +449,7 @@ verdict is claimed; see `references/known-issues.md`.
   rejected with `model 'v6.1' not one of ...`). The self-test now compares
   `check_jobs.MODELS` with the Suno model table in `references/suno.md`, so a
   documented model cannot be missing from the validator again.
-- Published `v5.23.1`: annotated tag on `60398f1`, pre-release GitHub
+- Published `v5.23.1`: annotated tag on `9c0c500`, pre-release GitHub
   Release, zip asset `taktwerk-beta-5.23.1.zip` (333,090 bytes, SHA-256
   `E761719FFDD5F74D7773F7FBBC0F16D6161A43E8B1370BCE7AF9587F2379063A`).
   Beta label intact. The `npx skills add` install check was not re-run for
@@ -496,7 +501,7 @@ Unreleased candidate. Third audit sweep over the 5.23.1 hardening:
   (21); synced `jobs-example.json`, `NATIVE-REVIEW.md` questions/status,
   `RESULTS.md` follow-up record and `RESEARCH-TODO.md` B2. Recheck by native
   reviewers remains pending.
-- Handover refresh 2026-12-16: record current `main` `b560264`, PR #131
+- Handover refresh 2026-12-16: record current `main` `fe7d824`, PR #131
   `Posten/Kosten` correction status and verified run date.
 - Factual correction from the B4 fact-check: `Posten` and `Kosten` both have
   short open /ɔ/ (`[ˈpɔstn̩]`, `[ˈkɔstn̩]`) and are a clean two-syllable
@@ -808,7 +813,7 @@ were eval-tooling only; this release is the shipped-script half):
   `--index` walk; ranking scorer key-coverage and cut-bound checks;
   ledger/metadata shape validation with named errors throughout.
 
-- Published `v5.23.0`: annotated tag on `44966c8`, pre-release GitHub
+- Published `v5.23.0`: annotated tag on `8ea7c12`, pre-release GitHub
   Release, zip asset `taktwerk-beta-5.23.0.zip` (194,552 bytes, SHA-256
   `CFD298C255B8A1DAB61CF5AB1C2BFA5961EC7F2F68FA30E39DD766B273EB8AC9`).
   `HANDOVER.md` and `RESEARCH-TODO.md` record the tag and release. No skill file

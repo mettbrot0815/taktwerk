@@ -1,11 +1,11 @@
 # Provenance - blind test round 2, 2026-12-14
 
 - **Design:** `.github/eval/BLIND-TEST-PREREG-2026-12-R2.md`, committed at
-  `8b36c87` before the first sample existed.
+  `20a69e1` before the first sample existed.
 - **Model:** `opencode/deepseek-v4.1-flash-free`, the same model as round 1.
-- **Skill commit:** `8b36c87c3a776c3d42c139075b10d6d23d38890e`. No file under
+- **Skill commit:** `20a69e10416956bc8037ee24d7644a3f25689f0a`. No file under
   `SKILL.md` or `references/` changed between this commit and round 1's
-  `199a3d0`, so the two rounds test the same skill text.
+  `923791d`, so the two rounds test the same skill text.
 - **Samples:** 30/30, `B01`-`B05` x `A`/`B` x 3 takes. Every sample succeeded on
   the first attempt; no retry, no re-run, no dropped slot.
 - **Skill arm:** 15/15 loaded the skill and read `references/rap.md`; two also

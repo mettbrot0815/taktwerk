@@ -18,7 +18,7 @@ been selected, cleaned or re-generated because it read badly.
 ## Provenance
 
 - Model: `opencode/deepseek-v4.1-flash-free` for both arms.
-- Skill tree: `4b67d2c`; the last commit that changed skill content is `42e70dc`.
+- Skill tree: `5a8c880`; the last commit that changed skill content is `4a8daf4`.
 - The skill was installed as a live junction, so arm A read the same files a user
   would.
 - Each sample ran in a fresh empty temporary directory with a fresh archived
