@@ -157,6 +157,12 @@ PASS (PR #108).
   [reviewer] (native German speaker) was asked via issue #161 (Schritt 2b) to
   review as independent R2; 0/8 returned. Online handout:
   `docs/native-review.html` (`https://mettbrot0815.github.io/taktwerk/native-review.html`).
+  2026-12-22: reviewer code T66 (Hörer, Standarddeutsch; review dated
+  2026-12-20) returned all eight items via the page - silent read only,
+  self-declared independent (note `NEIN NIE!`); findings in `RESULTS.md`.
+  Six items now have R1 + T66 (one more independent each); T66's `Kaliber`
+  and `Zeugenzeile` notes match the pre-2026-12-15 lines, so those rechecks
+  stay open (`Kaliber` 0/3 non-owner on current text).
 - **B6 human validation sessions** (kit `.github/eval/human/`): ranking
   (4-6 people), rhyme labels (2 + adjudicator), blind A/B (3). Needs tester
   codes, consent and payment agreed first. The compressed 4-person pool
