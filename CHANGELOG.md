@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- 2026-12-22: Recorded the 5.25.1 release (PR #184, tag `v5.25.1`, asset
+  SHA-256) and post-release `npx skills add` verification in `HANDOVER.md`;
+  annotated the v5.25.0 GitHub Release as superseded. Docs-only; no skill
+  content change, no renders or credits.
+
 ## 5.25.1 - 2026-12-22
 
 Installability fix over `v5.25.0`, beta label intact. The 5.25.0 rewrite of the
