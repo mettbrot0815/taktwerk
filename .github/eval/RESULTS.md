@@ -28,8 +28,10 @@ in Kaliber and Zeugenzeile the quoted weakest lines and the natural-German /
 end-rhyme notes match the pre-2026-12-15 text (`ein Empfang`, `Schuh`,
 `dreh mich nicht` without `um`), while the hosted page shows the revised lines
 (`'nen Tresen`, `Schuhe`, `dreh mich nicht um`). Those two rows therefore do
-not verify the revised lines; confirm with T66 which page version was open or
-re-review on the current page. No item has three independent reviewers yet
+not verify the revised lines. T66 confirmed on 2026-12-22 (relayed by the
+owner) that the Kaliber and Zeugenzeile rows were reviewed on the pre-revision
+text; a re-review of those two items on the current page is requested and will
+be recorded as a T66 supplement. No item has three independent reviewers yet
 and no passage is native-reviewed.
 
 | Item | Reviewer | Role / region | Date | Natural German | Stress / sayability | Rhyme label correct | Meaning follows | Read | Best line | Weakest line | Comment |
@@ -50,15 +52,17 @@ and no passage is native-reviewed.
   reviewer each** to reach three. T66's `hakt` verdicts are concerns to
   surface, not fails; no `falsch` was given.
 - **`Zeugenzeile`:** R1 counts (with the line-21 concern that was revised);
-  T66's notes are on the old text. The revised line 21 still needs a native
-  recheck, and the item needs one more independent reviewer plus a current-text
-  reviewer to reach three.
-- **`Kaliber`:** R1 is not independent; T66 reviewed the old text. **0 of 3
-  non-owner independent reviewers** on the current text.
+  T66's notes are on the old text (confirmed by T66, 2026-12-22). The revised
+  line 21 still needs a native recheck, and the item needs one more independent
+  reviewer plus a current-text reviewer to reach three.
+- **`Kaliber`:** R1 is not independent; T66 reviewed the old text (confirmed
+  by T66, 2026-12-22). **0 of 3 non-owner independent reviewers** on the
+  current text.
 - **Recheck of revised lines:** `Laufzettel` L1 still reads written to T66
   (R1's concern survives the revision), L8 was not commented; `Spätschicht` L8
   was read (quiet/soft, acceptable ending) - no defect; `Kaliber` L21/L30 and
-  `Zeugenzeile` L21 were not seen in revised form.
+  `Zeugenzeile` L21 were reviewed on the pre-revision text (T66 confirmed
+  2026-12-22); re-review on the current page requested.
 
 ## 2026-12-19 - Startup-warning follow-up: suite, B14, second-reader check
 
