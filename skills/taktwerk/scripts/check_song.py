@@ -102,15 +102,12 @@ SLOP = (
     "in der heutigen",
     "es ist wichtig zu beachten",
     "spielt eine wichtige rolle",
-    "nicht nur",
     "sondern auch",
     "im herzen von",
     "atemberaubend",
     "das brennende herz",
     "die seele schreit",
-    "in mir",
     "regen wie tränen",
-    "für immer",
     "gegen den strom",
     "aus der asche",
     "mehr als nur",
@@ -123,6 +120,10 @@ SLOP = (
     "fire within",
     "neon lights",
     "echoes of you",
+)
+CLICHE = (
+    "die stille spricht",
+    "meine seele tanzt",
 )
 ABSTRACT = {
     "liebe",
@@ -432,7 +433,29 @@ CALQUES = (
     ),
     re.compile(r"\bdas ist,?\s+(?:wo|warum|wieso|weshalb)\b", re.I),
     re.compile(r"\bich habe\s+(?:kalt|warm|heiß)\b", re.I),
+    re.compile(r"\b(?:ich\s+)?erinnere\s+(?:das|es)\b", re.I),
+    re.compile(r"\b(?:das|es)\s+macht\s+Sinn\b", re.I),
+    re.compile(r"\bam\s+ende\s+des\s+tages\b", re.I),
 )
+WEIL_V2_RE = re.compile(
+    r"\bweil\s+(?:ich|du|er|sie|es|wir|ihr|sie)\s+"
+    r"(?:habe|hast|hat|haben|habt|bin|bist|ist|sind|seid|"
+    r"kann|kannst|können|könnt|will|willst|wollen|wollt|"
+    r"muss|musst|müssen|müsst|darf|darfst|dürfen|dürft|"
+    r"möchte|möchtest|möchten|weiß|weißt|wissen)\b",
+    re.I,
+)
+# Common words whose umlaut was dropped outright (not ae/oe/ue transliteration).
+# Conservative: excludes pairs where both spellings are valid German words.
+DROPPED_UMLAUT = {
+    "fur": "für",
+    "uber": "über",
+    "mussen": "müssen",
+    "konnen": "können",
+    "durfen": "dürfen",
+    "zuruck": "zurück",
+    "naturlich": "natürlich",
+}
 EN_STOP = {
     "the",
     "you",
@@ -1304,6 +1327,9 @@ def check(
             warnings.append(
                 f"possible stock phrase: {phrase!r}; check whether it has a function here"
             )
+    for phrase in CLICHE:
+        if re.search(rf"\b{re.escape(phrase)}\b", low):
+            warnings.append(f"possible cliché: {phrase!r}; replace the image or make it concrete")
     for fill in DE_FILLER + EN_FILLER:
         if re.search(rf"\b{re.escape(fill)}\b", low):
             warnings.append(f"filler: {fill!r}")
@@ -1348,6 +1374,22 @@ def check(
         )
         for phrase in calques:
             warnings.append(f"calque: {phrase!r}; write the German phrase")
+        for match in sorted({m.group(0).lower() for m in WEIL_V2_RE.finditer(text)}):
+            warnings.append(
+                f"suspected verb order after 'weil': {match!r}; put the verb at the end "
+                "of the clause"
+            )
+        dropped = sorted(
+            {
+                word.lower()
+                for word in TRANSLIT_WORD_RE.findall(text)
+                if word.lower() in DROPPED_UMLAUT
+            }
+        )
+        for word in dropped:
+            warnings.append(
+                f"dropped umlaut: {word!r}; keep the standard spelling {DROPPED_UMLAUT[word]!r}"
+            )
         if re.search(r"\b(?:du|dich|dir|dein\w*)\b", text, re.I) and re.search(r"\bIhnen\b", text):
             warnings.append("mixes du and Sie (`Ihnen`); pick one register")
         for m in re.finditer(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", text):
@@ -1904,6 +1946,50 @@ def self_test() -> int:
                 phrase,
                 calque_warns,
             )
+        for phrase, line in (
+            ("ich erinnere das", "Ich erinnere das und du bleibst hier"),
+            ("das macht sinn", "Das macht Sinn und du bleibst hier"),
+            ("am ende des tages", "Am Ende des Tages sind wir hier"),
+        ):
+            probe = german.replace("Ich bekomme müde, ich ruf dich an", line).replace(
+                "Ich hab dich gesehen, du warst so schoen",
+                "Wir warten hier bis morgen früh",
+            )
+            probe_warns = warns_for(probe)
+            assert any("calque" in w and phrase in w for w in probe_warns), (
+                phrase,
+                probe_warns,
+            )
+        for phrase, line in (
+            ("die stille spricht", "Die Stille spricht und du bleibst hier"),
+            ("meine seele tanzt", "Meine Seele tanzt und du bleibst hier"),
+        ):
+            probe = german.replace("Ich bekomme müde, ich ruf dich an", line).replace(
+                "Ich hab dich gesehen, du warst so schoen",
+                "Wir warten hier bis morgen früh",
+            )
+            probe_warns = warns_for(probe)
+            assert any("cliché" in w and phrase in w for w in probe_warns), (
+                phrase,
+                probe_warns,
+            )
+        verb_order = german.replace(
+            "Ich bekomme müde, ich ruf dich an",
+            "Ich bleib hier weil ich habe keine Wahl",
+        )
+        assert any("verb order after 'weil'" in w for w in warns_for(verb_order))
+        dropped = german.replace(
+            "Ich hab dich gesehen, du warst so schoen",
+            "Ich fahr fur dich uber den Fluss",
+        )
+        dropped_warns = warns_for(dropped)
+        assert any("dropped umlaut" in w and "'fur'" in w for w in dropped_warns)
+        assert any("dropped umlaut" in w and "'uber'" in w for w in dropped_warns)
+        pruned = german.replace(
+            "Ich hab dich gesehen, du warst so schoen",
+            "Ich sing nicht nur für immer in mir",
+        )
+        assert not any("stock phrase" in w for w in warns_for(pruned))
         missing_lang = german.replace("STYLE: German vocals,", "STYLE: ", 1)
         assert any("never names the language" in w for w in warns_for(missing_lang))
         wrong_lang = german.replace("German vocals,", "English vocals,", 1)
@@ -2057,7 +2143,7 @@ def self_test() -> int:
                 "Das Feuer in mir brennt und niemand sieht es",
             )
         )
-        assert any("'in mir'" in w for w in in_mir), in_mir
+        assert not any("'in mir'" in w for w in in_mir), in_mir
         mein_mirko = warns_for(
             good.replace(
                 "The door is open and the room is cold",
