@@ -67,14 +67,16 @@ npx skills check -g --source mettbrot0815/taktwerk
 npx skills update -g --source mettbrot0815/taktwerk
 ```
 
-**From a git clone.** Adjust the path for your agent:
+**From a git clone.** The repository keeps the skill in `skills/taktwerk/`;
+pull the repository, then refresh your copy or link to that folder:
 
 ```sh
-git -C ~/.config/opencode/skills/taktwerk pull
+git -C ~/taktwerk pull
 ```
 
-A symlink or junction to a git checkout should always use `git pull`. The
-installer tracks a content hash and can report an update for a current dev copy.
+A symlink or junction to the repository's `skills/taktwerk/` folder should
+always use `git pull`. The installer tracks a content hash and can report an
+update for a current dev copy.
 
 ## What is inside
 

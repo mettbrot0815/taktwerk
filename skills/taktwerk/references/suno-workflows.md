@@ -131,9 +131,9 @@ swapped STYLE line.
    style-only change is `L0, text unchanged`.
 2. **Fill every box again.** Carry each field over or change it on purpose,
    and mark the unchanged ones `unchanged` — do not leave a box empty:
-   - **Brief:** who sings to whom, hardness 1–5 + feeling word + subgenre,
-     hook sung or rapped, ad-libs, length, duet, must-in detail, explicit
-     language. Where v1 said "egal" or the agent decided, state the value now
+   - **Brief:** who sings to whom, subgenre + feeling word (hardness 1–5 only
+     for rap/rock), hook sung or rapped, ad-libs, length, duet, must-in detail,
+     explicit language. Where v1 said "egal" or the agent decided, state the value now
      instead of leaving it implicit.
    - **Package:** TITLE, STYLE, EXCLUDE, full lyric with section headers and
      delivery cues, the per-section delivery map (pocket, energy, emotion,
@@ -208,12 +208,13 @@ Edit Lyrics or Replace Section:
    this render. Feedback on a finished song, a new style prompt or silence is
    direction, not a go. The render tool's own "the request is the go-ahead"
    wording never counts.
-2. **State the price before the call:** one generation = 2 takes = 10 credits
-   (Max Mode and some references cost more). Say how many generations you will
-   run and the expected total; default is one.
+2. **State the price before the call:** one generation = 2 takes = 10 credits;
+   with Max Mode on it is 20 credits (reported; check the app's charge), and
+   some references cost more. Say how many generations you will run and the
+   expected total; default is one.
 3. **One go covers only the count you named.** A further generation — same
    prompt or not — needs a fresh go; deliver the takes first.
-4. **Record the balance:** `credits <before> → <after> (expected −<10 ×
+4. **Record the balance:** `credits <before> → <after> (expected −<10 or 20 ×
    generations>)`. Count only takes your own calls returned. If the drop is
    larger than expected, or foreign songs appear in the Library (another
    device, a parallel session), stop and report the mismatch before spending
@@ -267,7 +268,8 @@ and register notes are in `delivery.md` §5.
 - **One spelling everywhere.** Respell a word the same way in every repeat, or
   the second chorus will sound different from the first.
 - **Fix the phrase, not the song.** If a phrase slips, Edit Lyrics re-sings it
-  as two new versions (10 credits); Replace Section needs a 10–30 s region.
+  as two new versions (10 credits; 20 with Max Mode); Replace Section needs a
+  10–30 s region.
   Changing the text shown on an existing song does not re-sing it.
 - **`english accent` in Exclude** is reported to help on German songs; treat it
   as a nudge, not a switch.
@@ -369,9 +371,9 @@ material and not part of the shipped skill.
 
 ### Runbook rules
 
-1. Check the credit balance first; one job = 2 takes = 10 credits. The render
-   gate (§4) applies to every job: explicit go, one go = one job, report the
-   credit delta.
+1. Check the credit balance first; one job = 2 takes = 10 credits (20 with
+   Max Mode, reported). The render gate (§4) applies to every job: explicit
+   go, one go = one job, report the credit delta.
 2. `idempotency_key: "<project>-<id>-v1"`. Reuse it on timeout; a new key means a
    real new attempt.
 3. Create → wait for all clip ids → judge → download only the chosen take.

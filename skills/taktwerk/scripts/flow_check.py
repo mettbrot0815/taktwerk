@@ -12,10 +12,12 @@ Usage:
 
 The checker estimates syllables per second from an approximate syllable count
 and the seconds available in each line's bar allocation. Profiles are editorial
-starting points, not genre standards. It warns when a line falls above or below
-the selected target. It cannot hear stress placement, subdivision,
-syncopation, breath, or whether the performer sits ahead of or behind the beat.
-A warning means "perform this line", not "rewrite it".
+starting points, not genre standards. It warns only on outliers more than
+TOLERANCE_SPS (1.5 syllables/s) outside the selected target; lines inside that
+band are normal variation, because syllable counts are approximate and pockets
+overlap. It cannot hear stress placement, subdivision, syncopation, breath, or
+whether the performer sits ahead of or behind the beat. A warning means
+"perform this line", not "rewrite it".
 
 The legacy --syllables-per-bar option is an explicit fixed-capacity override.
 Stdlib only; Python 3.12+.
@@ -34,6 +36,11 @@ import check_song
 
 # Working targets derived from the repo's own illustrative syllables/bar ranges.
 # They are transparent editorial presets, not measured German-rap norms.
+# A line warns only when it is more than TOLERANCE_SPS away from the target:
+# 1.5 syllables/s is wide enough to absorb approximate syllable counts,
+# pocket overlap and one contrasting pocket, and narrow enough to catch a
+# spoken 4-syllable hook line in a 12-syllable bar or a line that cannot fit.
+TOLERANCE_SPS = 1.5
 PROFILES = {
     "boom-bap-relaxed": 4.5,  # ~12 syllables/bar at 90 BPM
     "boom-bap-technical": 6.0,  # ~16 syllables/bar at 90 BPM
@@ -136,7 +143,8 @@ def report(
             if direction:
                 warnings.append(
                     f"[{section['name']}] line {item['line']!r} estimates "
-                    f"{rate:.2f} syllables/s ({direction} the {target_sps:.2f} target); "
+                    f"{rate:.2f} syllables/s ({direction} the {target_sps:.2f} target by "
+                    f"more than the {TOLERANCE_SPS:g} syllables/s tolerance); "
                     f"profile {profile!r} is an editorial pocket, not a rule"
                 )
     if bars is not None:
@@ -155,6 +163,11 @@ def report(
                     "bar_seconds": round(seconds, 3),
                     "profile": profile,
                     "target_syllables_per_second": target_sps,
+                    "tolerance_syllables_per_second": TOLERANCE_SPS,
+                    "band_syllables_per_second": [
+                        round(max(0.0, target_sps - TOLERANCE_SPS), 2),
+                        round(target_sps + TOLERANCE_SPS, 2),
+                    ],
                     "bars_per_line": bars_per_line,
                     "capacity_syllables": round(capacity, 1),
                     "legacy_syllables_per_bar": legacy_syllables_per_bar,
@@ -182,7 +195,7 @@ def report(
     )
     print(
         f"  profile {profile}: {target_sps:.2f} syllables/s "
-        f"(about {capacity:.1f} syllables in this allocation)"
+        f"(outliers beyond ±{TOLERANCE_SPS:g}; about {capacity:.1f} syllables in this allocation)"
     )
     for section in sections:
         print(f"[{section['name']}]")
@@ -196,7 +209,9 @@ def report(
     for warning in warnings:
         print(f"  warn  {warning}")
     if not warnings:
-        print("  every line is within the selected density target")
+        print(
+            f"  every line is within ±{TOLERANCE_SPS:g} syllables/s of the selected density target"
+        )
     print("  estimate only; the ear and the take decide.")
     return 0
 
@@ -291,23 +306,38 @@ def self_test() -> int:
         short_file = Path(td) / "short.txt"
         short_file.write_text(short_text, encoding="utf-8")
         base_line = "Ich zähl die Stunden bis der Morgen kommt"
-        # The 10-syllable baseline is also slightly under 4.50 at 90 BPM; check
-        # the short line is picked out alongside them rather than suppressing it.
-        assert _density_warnings(short_sections, relaxed_sps) == [
-            short_line,
-            base_line,
-            base_line,
-            base_line,
-        ]
+        # The 10-syllable baseline (3.75 syll/s) is inside the 4.50 ± 1.5 band;
+        # only the short line (under 3.0 syll/s) is an outlier.
+        assert _density_warnings(short_sections, relaxed_sps) == [short_line]
         clean_text = text.replace(base_line, base_line + " und geh")
         clean_sections, _ = estimate(clean_text, 90, (4, 4), relaxed_sps, 1.0)
         assert clean_sections[0]["lines"][0]["syllables"] == 12
         assert _density_warnings(clean_sections, relaxed_sps) == []
+        # Band edges: 16 syllables/bar at 90 BPM (6.00 syll/s) is at the top
+        # edge of relaxed and stays quiet; 18 (6.75) and 4 (1.50) are outliers.
+        assert _density_direction(6.0, relaxed_sps) is None, _density_direction(6.0, relaxed_sps)
+        assert _density_direction(3.0, relaxed_sps) is None
+        assert _density_direction(6.75, relaxed_sps) == "over"
+        assert _density_direction(1.5, relaxed_sps) == "under"
+        assert _density_direction(4.5, relaxed_sps) is None
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = main(["--bpm", "90", "--profile", "boom-bap-relaxed", str(short_file)])
         assert code == 0, err.getvalue()
-        assert "under the 4.50 target" in out.getvalue(), out.getvalue()
+        assert "under the 4.50 target by more than the 1.5 syllables/s tolerance" in (
+            out.getvalue()
+        ), out.getvalue()
+        # Regression pin for the shipped Kaliber example (present only in a
+        # repository checkout; package installs skip this block): with the
+        # default relaxed profile, only the two short spoken hook lines are
+        # outliers, not the 12-16 syllable narrative verses.
+        fixture = Path(__file__).resolve().parents[3] / "examples" / "example-de.txt"
+        if fixture.is_file():
+            content, note = check_song.read_text(fixture)
+            assert content is not None, note
+            example_sections, _ = estimate(content, 90, (4, 4), relaxed_sps, 1.0)
+            outliers = _density_warnings(example_sections, relaxed_sps)
+            assert outliers == ["Sie liegt noch da", "Sein Zettel bleibt hier"], outliers
         # --rap belongs to check_song.py; an unknown option is rejected, not a no-op.
         ok = Path(td) / "ok.txt"
         ok.write_text(text, encoding="utf-8")
@@ -320,10 +350,12 @@ def self_test() -> int:
     return 0
 
 
-def _density_direction(rate: float, target_sps: float) -> str | None:
-    if rate > target_sps + 0.0001:
+def _density_direction(
+    rate: float, target_sps: float, tolerance_sps: float = TOLERANCE_SPS
+) -> str | None:
+    if rate > target_sps + tolerance_sps + 0.0001:
         return "over"
-    if rate < target_sps - 0.0001:
+    if rate < target_sps - tolerance_sps - 0.0001:
         return "under"
     return None
 
@@ -349,7 +381,7 @@ def main(argv: list[str]) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     if any(arg in ("--help", "-h") for arg in argv):
         print(__doc__.strip())
-        print("\nProfiles:")
+        print("\nProfiles (warnings only beyond ±1.5 syllables/s):")
         for name, rate in PROFILES.items():
             print(f"  {name}: {rate:.2f} syllables/s")
         return 0

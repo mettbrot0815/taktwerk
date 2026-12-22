@@ -231,9 +231,28 @@ def support_tier(platform_name: str = sys.platform) -> tuple[str, str]:
     return ("unsupported", f"{platform_name} is not tested; treat results as unsupported.")
 
 
+def help_commands(supported: bool) -> list[tuple[str, str]]:
+    """Paths from the skill root to useful local commands for this host."""
+    candidates = [
+        ("check_song.py", "python scripts/check_song.py --self-test"),
+        ("check_jobs.py", "python scripts/check_jobs.py --self-test"),
+        ("rhyme_lab.py", "python scripts/rhyme_lab.py --self-test"),
+        ("flow_check.py", "python scripts/flow_check.py --self-test"),
+        ("pronunciation_sheet.py", "python scripts/pronunciation_sheet.py --self-test"),
+    ]
+    if supported:
+        candidates.insert(0, ("setup_tools.py", "python scripts/setup_tools.py --all"))
+    return [
+        (script, command)
+        for script, command in candidates
+        if (root() / "scripts" / script).is_file()
+    ]
+
+
 def report() -> dict:
     missing = core_missing()
     tier, note = support_tier()
+    supported = sys.platform == "win32"
     return {
         "skill": "taktwerk",
         "version": skill_version(),
@@ -242,7 +261,7 @@ def report() -> dict:
         "platform": sys.platform,
         "support_tier": tier,
         "support_note": note,
-        "optional_tools_supported": sys.platform == "win32",
+        "optional_tools_supported": supported,
         "core_ok": not missing,
         "core_missing": missing,
         "known_issues": known_issues(),
@@ -251,19 +270,7 @@ def report() -> dict:
         "venv": venv_probe(),
         "host_note": "The host agent decides whether shell commands may run; "
         "the skill only reports what is installed.",
-        "commands": [
-            command
-            for script, command in (
-                ("setup_tools.py", "python scripts/setup_tools.py --all"),
-                ("check_song.py", "python scripts/check_song.py --self-test"),
-                ("check_jobs.py", "python scripts/check_jobs.py --self-test"),
-                ("rhyme_lab.py", "python scripts/rhyme_lab.py --self-test"),
-                ("flow_check.py", "python scripts/flow_check.py --self-test"),
-                ("pronunciation_sheet.py", "python scripts/pronunciation_sheet.py --self-test"),
-                ("package_beta.py", "python scripts/package_beta.py --self-test"),
-            )
-            if (root() / "scripts" / script).is_file()
-        ],
+        "commands": [command for _, command in help_commands(supported)],
     }
 
 
@@ -294,6 +301,11 @@ def self_test() -> int:
     assert data["support_tier"] == support_tier()[0]
     assert data["support_note"] == support_tier()[1]
     assert data["optional_tools_supported"] is (sys.platform == "win32")
+    if sys.platform == "win32":
+        assert any("setup_tools.py --all" in command for command in data["commands"])
+    else:
+        assert not any("setup_tools" in command for command in data["commands"])
+    assert all(command for command in data["commands"])
     assert set(data["known_issues"]) == {"path", "present", "checked"}
     assert data["known_issues"]["path"] == "references/known-issues.md"
     assert data["known_issues"]["present"] is True
@@ -335,7 +347,11 @@ def print_human(data: dict) -> None:
         print("  optional tools: supported on Windows only; treat experimental here")
     venv = data["venv"]
     if not venv["exists"]:
-        print(f"  venv: {venv['path']}  none (run python scripts/setup_tools.py --all)")
+        if data["optional_tools_supported"]:
+            hint = "none (run python scripts/setup_tools.py --all)"
+        else:
+            hint = "none (optional tools are Windows only)"
+        print(f"  venv: {venv['path']}  {hint}")
     else:
         print(f"  venv: {venv['path']}  OK")
         packages = ", ".join(

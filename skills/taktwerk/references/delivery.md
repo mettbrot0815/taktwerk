@@ -37,7 +37,7 @@ supported by the flow research in `sources.md`.)*
 
 **Energy is three words — low, medium, high — not a number.** It says how hard
 the voice pushes in a section, relative to the song. It is not the wizard's
-1–5 hardness meter (`suno.md` §6), which sets the track's sound weight and
+1–5 hardness meter for rap and rock (`suno.md` §6), which sets the track's sound weight and
 Style once; the map places sections around that baseline, so a quiet ballad and
 a hard trap track both get a curve.
 

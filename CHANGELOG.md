@@ -6,12 +6,35 @@
   SHA-256) and post-release `npx skills add` verification in `HANDOVER.md`;
   annotated the v5.25.0 GitHub Release as superseded. Docs-only; no skill
   content change, no renders or credits.
-- 2026-12-22: Scrubbed the third-party name/handle and private-mailbox path
-  from every Git commit tree and commit message (history rewritten), force-
-  updated all branches and tags, and remapped stale commit hashes in current
-  docs and eval records. Corrected the 5.25.0 note that history was not
-  purged. No skill-content or package-asset change; GitHub PR refs and cached
-  views can still serve old objects until GitHub purges them.
+- 2026-12-22: Refreshed repository history and published refs to remove
+  private data; remapped stale commit hashes in current docs and eval records.
+  Takedown details stay in owner-local records. No skill-content or
+  package-asset change.
+
+## 5.25.2 - 2026-12-22
+
+Audit-09 hardening patch over `v5.25.1`, beta label intact. The installable
+skill now lives in `skills/taktwerk/` so `npx skills add mettbrot0815/taktwerk`
+copies only that folder (no `.github/`, examples, handover or maintainer
+scripts); `scripts/package_beta.py` builds the same allowlisted zip layout.
+`flow_check.py` warns only on outliers more than 1.5 syllables/s outside the
+profile target (band pinned by a self-test and the `example-de.txt` regression
+instead of 39/40 warnings). `check_song.py` prunes everyday stock phrases
+(`nicht nur`, `in mir`, `für immer`), adds calques (`ich erinnere das`, `das
+macht Sinn`, `am Ende des Tages`), a `weil` verb-order check, two clichés and a
+conservative dropped-umlaut list; `SKILL.md` documents `--verse-only` and
+`--lyrics-only` for bare verses/16ers. Wizard Q3 is genre-aware, asks hardness
+only for rap/rock, and gives English wording for Q2–Q5. Suno rows now match the
+pricing page and FAQ checked 2026-12-22 (v6/v6.1/wild on paid tiers, picker
+note with unrecorded tier), Max Mode is labelled 20 credits (reported), and
+v6/v6.1 clean rates are labelled a lead rather than a result given the
+human-heard crowd caveat; `sources.md` records sources and dates. Also:
+`doctor.py` Windows-only advice on non-Windows hosts, `validate_skill.py
+--project` paths, `check_update.py` upstream URL for the new layout, install
+docs/manual clone routes, the stray quote in `examples/example-de.txt` and its
+`jobs-example.json` sync, `RELEASE-READINESS.md` release line, the AGENTS.md
+mailbox injection rule and checklist, and shortened privacy wording. No native,
+performance or superiority claim; no renders or credits spent.
 
 ## 5.25.1 - 2026-12-22
 
@@ -32,8 +55,8 @@ optional-tool behaviour changed; body token counts stay 4,908 `cl100k_base` /
 Trust and hardening beta patch over `v5.24.0`, beta label intact. Since
 `v5.24.0`: feedback report form fixed (public-sharing warning, short excerpt,
 consent, nonexistent label removed); every optional install, including DEEP
-`gruut`, requires an explicit yes; third-party names/handles/mailbox redacted
-from current public files (history scrubbed 2026-12-22; see Unreleased);
+`gruut`, requires an explicit yes; private data redacted from current public
+files (history refreshed 2026-12-22; see Unreleased);
 clean-lead contradictions
 and drift corrected; checker probes fixed and regression-tested (umlaut stems,
 calques, word-boundary stock phrases, German compound number tokens, contextual
