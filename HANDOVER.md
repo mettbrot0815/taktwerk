@@ -7,9 +7,9 @@ memory of the previous one.
 ## What this is
 
 A standalone songwriting product, packaged as an Agent Skill: a method, genre
-recipes, Suno v6 references and a text validator. Suno only, by design. It is not
-a feature of any band, album, game or agency project. Projects consume it; they
-do not own it.
+recipes, Suno v6-family references and a text validator. Suno only, by design.
+It is not a feature of any band, album, game or agency project. Projects consume
+it; they do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Layout (2026-12-22): the installable skill lives in `skills/taktwerk/`
