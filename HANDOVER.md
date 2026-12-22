@@ -165,10 +165,13 @@ PASS (PR #108).
   2026-12-22: reviewer code T66 (Hörer, Standarddeutsch; review dated
   2026-12-20) returned all eight items via the page - silent read only,
   self-declared independent (note `NEIN NIE!`); findings in `RESULTS.md`.
-  Six items now have R1 + T66 (one more independent each); T66 confirmed
-  (2026-12-22) that `Kaliber` and `Zeugenzeile` were reviewed on the
-  pre-2026-12-15 text, so those rechecks stay open and a re-review on the
-  current page is requested (`Kaliber` 0/3 non-owner on current text).
+  Six items now have R1 + T66 (one more independent each); `Kaliber` and
+  `Zeugenzeile` were first reviewed on the pre-2026-12-15 text, then T66
+  returned current-text supplements for both (three detailed questions each,
+  partial): `Kaliber` 1/3 non-owner current-text (needs two more; ending
+  prepared, hook and changed last line pay in), `Zeugenzeile` 2/3 independent
+  (needs one more; revised final line read without concern, R1 recheck
+  unrecorded).
 - **B6 human validation sessions** (kit `.github/eval/human/`): ranking
   (4-6 people), rhyme labels (2 + adjudicator), blind A/B (3). Needs tester
   codes, consent and payment agreed first. The compressed 4-person pool
