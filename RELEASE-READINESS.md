@@ -12,7 +12,7 @@ place when a candidate changes, and keep the date.
 
 - **Report date:** 2026-12-11
 - **Version:** 5.11.9 (public beta)
-- **Code baseline:** `42e70dc` (PR #7) — the last commit that changed skill
+- **Code baseline:** `4a8daf4` (PR #7) — the last commit that changed skill
   behaviour
 - **Docs head at time of writing:** `main` after the release-checklist PR
 - **Beta label:** kept
@@ -57,7 +57,7 @@ Run locally on Windows, Python 3.12.10, 2026-12-11.
 | `check_jobs.py --strict` on the example package | clean |
 | `tools/audio/take_check.py --self-test` | ok |
 
-CI on `main` at `886103b`: `checks (windows-latest)`,
+CI on `main` at `3a20db0`: `checks (windows-latest)`,
 `checks (ubuntu-latest)`, `checks (macos-latest)` and `optional-tools` all
 completed `success`. Job-level status was read, not only the badge.
 

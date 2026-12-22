@@ -28,7 +28,7 @@ a relaxed one, and do not read the warning count as a defect count.
 **Revision note (2026-12-15).** `Zeugenzeile` line 21 gained `um` and two
 `Kaliber` lines changed (`Schuhe`, `’nen Tresen`) after reviewer-1 native
 review. The Free-plan take notes in `HANDOVER.md` predate these line edits and
-remain the historical baseline; the old text stays in git history (`7a94dbd`).
+remain the historical baseline; the old text stays in git history (`d9274f7`).
 Record a fresh render check before attaching new performance claims to the
 revised text.
 
