@@ -53,7 +53,10 @@ do not own it.
   generation, version-2 feedback flow that re-fills every brief/package/
   generation box, DEEP evidence and every warning repeated on every version
   (`1fb0b3e`, `005932a`), and `flow_check.py`/`rhyme_lab.py` accept `--rap` as
-  a no-op.
+  a no-op; PR #173 (merge `6df2725`) refreshed this handover through #172;
+  PR #174 (merge `0f93fec`) updated `README.md` and `BETA-README.md` for the
+  delivery pass, render gate, version-2 flow, checker warnings and `--rap`
+  no-op.
   Stale public branches and non-main branches in the
   private reports repo were removed on 2026-12-19; only `main` remains.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
@@ -72,9 +75,10 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-22 after PR #172 (`f5f3b8e`, render gate, version-2
-box-by-box flow and repeated evidence; post-#157 merges #158-#172, see Git
-state above; PR #156 `ef3ca64`
+Updated 2026-12-22 after PR #174 (`0f93fec`; PR #172 `f5f3b8e` render gate,
+version-2 box-by-box flow and repeated evidence, PR #173 handover, PR #174
+README/BETA-README; post-#157 merges #158-#174, see Git state above; PR #156
+`ef3ca64`
 startup-warning register merged; v5.23.2 tagged 2026-12-15; `main` is the
 canonical distribution - see the release item below; B3 prompt fixes and
 packaged-install rerun merged with limits recorded in PR #148; Track C
