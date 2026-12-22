@@ -1,6 +1,6 @@
 # Known issues and evidence limits
 
-Last checked: 2026-12-19. This is the dated register behind the warning block
+Last checked: 2026-12-22. This is the dated register behind the warning block
 in `SKILL.md`. Facts trace to a row in `sources.md` or to the repository's own
 records; practice is labelled practice; judgement is opinion. Suno changes
 models, the picker and prices faster than a text file. If anything here decides
@@ -34,13 +34,25 @@ spending, recheck it on your own account.
 
 ## 2. What the evidence does not show
 
-- **No native-speaker certification (repository record, 2026-12-19).**
+- **Positioning is a careful, opinionated workflow (judgement).** No listener
+  benefit or superiority has been shown: the only blind A/B finished 7/15,
+  inside its stop-claim band. "Better songs" or similar outcome wording waits
+  on a positive pre-registered listener result.
+- **No native-speaker certification (repository record, 2026-12-22).**
   Reviewer 1 (project owner, native German speaker) reviewed all eight
-  repository review items aloud on 2026-12-15, but the protocol requires at
-  least three independent native German reviewers per item. The owner is not
-  independent on every item, and flagged lines await native recheck. No
-  shipped lyric, example or fixture is a gold standard. Repository-only:
-  `.github/eval/RESULTS.md`, `.github/eval/NATIVE-REVIEW.md`.
+  repository review items aloud on 2026-12-15. A second reviewer (code T66)
+  returned page-only, mostly silent read verdicts on the hosted page and later
+  supplements for two revised items; that is not an aloud/rap review. The
+  protocol requires at least three independent native German reviewers per
+  item, and the owner is not independent on every item. No item meets the
+  threshold, and no shipped lyric, example or fixture is a gold standard.
+  Repository-only: `.github/eval/RESULTS.md`, `.github/eval/NATIVE-REVIEW.md`.
+- **Evidence targets current skill outputs, not only fixtures
+  (repository decision, 2026-12-22).** Past review effort covered repository
+  fixtures, some of which have not shipped since 5.21.0. Native review for
+  any quality claim now targets outputs produced by the frozen current
+  version: 3 independent native German speakers for higher-tier claims, at
+  least 2 for a lower tier, never the owner plus one reader.
 - **No measured superiority claim (judgement from data).** The first blind
   A/B finished 7/15, inside the pre-registered 0-8 stop-claim band; the
   pre-registered round 2 is not complete. A test that small can miss a
@@ -58,11 +70,13 @@ spending, recheck it on your own account.
   see `sources.md`). Treat judge scores, model agreement, and vendor or
   community superlatives as not controlled evidence.
 - **Repository evaluation slots still have gaps (repository snapshot,
-  2026-12-19 morning).** W13 and W14 each had only two clean skill-loaded
-  craft-suite samples across prompt versions (W14 only one clean v2 review),
-  and behaviour case B14 (direct fragment request: no mode line or wizard,
-  return only the requested text, no tool call) had no recorded run yet.
-  Repository-only current ledger: `.github/eval/RESULTS.md`.
+  2026-12-22).** W13 now has three clean skill-loaded craft-suite samples
+  across prompt versions; W14 still has two, with only one clean v2 review.
+  Behaviour case B14 (direct fragment request: no mode line or wizard, return
+  only the requested text, no tool call) passed routing without a mode line or
+  package, with a noted excess heading/repeat note; the DEEP second-reader
+  completion check passed. This is workflow evidence, not native or
+  performance evidence. Repository-only current ledger: `.github/eval/RESULTS.md`.
 - **Repository fixtures have open defects awaiting native review (editorial
   record).** Fixture repairs in `.github/eval/fixtures/` wait for native
   readers of the changed lines. Fixtures are evaluation material, are not
@@ -78,22 +92,37 @@ spending, recheck it on your own account.
 
 - **The checker reports mechanics, not quality (fact).** `check_song.py`
   checks limits, structure, chorus consistency and text heuristics; it does
-  not analyse rhyme. Syllable counts are spelling heuristics. Warnings are
-  judgement calls, not rules; only hard limits and missing required sections
-  are errors. Suspected-style-tag, risk-word, bare-header and breath-tag
-  warnings are string heuristics, not a model test; they do not hear pocket,
-  emotion or delivery. A clean run certifies neither naturalness nor
-  flow.
+  not analyse rhyme. Syllable counts are spelling heuristics: listed vowel
+  pairs, doubled long vowels plus a short list for hiatus and loanwords
+  (`Feuer`, `Familie`, `Ruine`, `Museum`, `beenden`, `Money`, `Ocean`), not
+  every pronunciation. Warnings are judgement calls, not rules; only hard
+  limits and missing required sections are errors. Its language checks are spot
+  checks over short lists: transliterated umlaut stems, a few word-order
+  calques, stock phrases matched at word boundaries, explicit/contextual v6.1
+  risk phrases, and digits, years plus common German cardinal number words and
+  compounds. They miss many variants and can flag innocent lines; a risk word
+  such as `big room` or `wide chorus` needs the production phrase, so bare
+  `big`/`room` in `big heart` or `living room` does not trigger it. Suspected-
+  style-tag, risk-word, bare-header and breath-tag warnings are string
+  heuristics, not a model test; they do not hear pocket, emotion or delivery. A
+  clean run certifies neither naturalness nor flow.
 - **`--facts` is token presence only (fact).** It checks whether detected
-  number tokens occur in a supplied source file; it does not link a token to
-  a claim, verify the source or check truth.
+  number tokens occur in a supplied source file. Detection covers digits,
+  common cardinal words and German number compounds such as
+  `dreihundertfünfzig`, `zweitausend` and `zwölfhundert`, not every spelling,
+  fraction, ordinal or inflected form; it does not link a token to a claim,
+  verify the source or check truth.
 - **Other tools are candidates and estimates (fact).** `rhyme_lab.py` is a
   candidate finder (orthographic by default; IPA stress only when a backend
-  marks it; never a verdict), `flow_check.py` compares against editorial
-  density presets, `pronunciation_sheet.py` is a checklist, and
-  `take_check.py` beat and transcript output is an estimate. `check_jobs.py`
-  checks package consistency and lyric mechanics, not whether claims are true
-  or the style renders as written.
+  marks it; never a verdict). Shared stems, productive suffixes and compound
+  elements are reported as echo hints (`stem`, `suffix`, `element`), not
+  `exact` rhymes; a human ear still decides. `flow_check.py` compares against
+  editorial density presets and warns on both over-density and under-density;
+  `pronunciation_sheet.py` is a checklist, and `take_check.py` beat and
+  transcript output is an estimate. `check_jobs.py` checks package consistency
+  and lyric mechanics, not whether claims are true or the style renders as
+  written. `rhyme_lab.py` and `flow_check.py` reject unknown options such as
+  `--rap` with exit 2; only `check_song.py` takes `--rap`.
 - **A second reader is a witness, not a native ear (judgement).** A fresh
   context catches anchoring and over-explanation. It can share the writer's
   blind spots; two models agreeing is not pronunciation evidence.
@@ -113,25 +142,24 @@ spending, recheck it on your own account.
   fails, and prefer section repair when only one part drifts. Free plan: 50
   credits/day, personal non-commercial use; paid plans and download allowances
   have plan-specific limits (see `sources.md`).
-- **Windows only, Python 3.12+ (fact about this repo).** Core scripts are
-  stdlib-only and tested on Windows; Linux and macOS are unsupported. Optional
-  G2P and audio tools install into `tools/.venv` and may download packages or
-  models; the core's only network call is the opt-in read-only update check.
-- **`SKILL.md` size warning (fact about this repo, 2026-12-21).** The body is
-  ~6,600 tokens estimated (chars/4), 454 lines, under the project cap (~8,000
-  est.) and 500 lines; the Agent Skills recommendation is under ~5,000, so
-  `validate_skill.py` warns by design. Hosts that truncate or re-attach only
-  the first 5,000 tokens may drop later sections; always-needed rules stay
-  early and detail lives in `references/`.
+- **Windows official; Linux and macOS best effort; OpenCode is the only
+  host with recorded load runs (fact about this repo).** Core scripts are
+  stdlib-only. Windows is the official tested platform; Linux and macOS are
+  experimental/best effort, run by core CI and labelled as such by `doctor.py`.
+  Optional G2P and audio tools install into `tools/.venv` only after an explicit
+  yes and may download packages or models; the core's only network call is the
+  opt-in read-only update check. Load and behaviour runs are recorded on
+  OpenCode only: the other Agent Skills hosts listed in the install docs use
+  the same format, but two-host loading is not yet verified and no claim should
+  imply otherwise.
+- **`SKILL.md` size budget (fact about this repo, 2026-12-22).** The body is
+  ~18,800 chars and the file 350 lines total: 4,908 `cl100k_base` / 4,848
+  `o200k_base` tokens measured with `tiktoken` (chars/4 estimate 4,703), under
+  the 500-line guard and the 5,000-token limit checked by
+  `validate_skill.py --tokens` in CI. Detail stays in `references/`; the body
+  keeps always-needed rules early for hosts that truncate after the first
+  5,000 tokens.
 - **Running inside another project follows the host's call (fact).** The skill
   cannot grant itself shell access. If the host blocks Python or file reads,
   validation is skipped and must be reported as skipped, not faked. The
   project's instruction file comes first.
-
-## 5. Maintainer note
-
-- **Private mailbox protection is plan-limited (repository fact).** GitHub
-  Free rejects branch protection and rulesets on private repositories. The
-  private reports mailbox is therefore issue-only by convention: keep work in
-  issues and comments, and never push or merge to that repository's `main`.
-  The public repo's `main` stays protected and is the release line.

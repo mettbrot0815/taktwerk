@@ -335,7 +335,7 @@ Minimum für Option B (Fakt/mechanisch; mit Tests prüfen):
 
 Für einen echten Genre-Karten-PR heute (Fakten aus AGENTS/RELEASE plus vorgeschlagene Gates):
 
-1. Issue oder Tester:innenbericht öffnen/finden; Ziel und Cap nennen (wie viele Karten, welche Familien, erwartetes Evidenzniveau). Bestätigen, dass keine offenen Mailbox-Issues zu bearbeiten sind (`gh issue list -R mettbrot0815/taktwerk-reports --state open`).
+1. Issue oder Tester:innenbericht öffnen/finden; Ziel und Cap nennen (wie viele Karten, welche Familien, erwartetes Evidenzniveau). Bestätigen, dass keine offenen Mailbox-Issues zu bearbeiten sind (Owner-lokale private Mailbox, außerhalb dieses öffentlichen Repos konfiguriert).
 2. Von `main` abzweigen (`research/...`, `feat/...` oder `docs/...`); eine Sache pro Commit; per Pfad stagen, nie `git add -A`.
 3. Kartenstatus entscheiden (Recipe vs. getestet) und die Karte in die Familiendatei schreiben (oder `genres.md` für eine winzige Ergänzung) mit Proof-String, Tempo, Instrumenten inkl. Drums, Vocal, Produktion/Mix, Mood, einem Do/Don't-Bullet, Exclude; dry-first Solo-Default mit Opt-in-Stack-Zeile, wenn relevant; sechs konkrete Begriffe.
 4. Router/Index/Contents, `SKILL.md`-Referenzpointer, `AGENTS.md`-Familienwortlaut, Counts in README/SKILL/HANDOVER nur wo genannt, `references/sources.md`-Zeilen für jede Nicht-Rezept-Aussage aktualisieren; datierte `CHANGELOG.md`-Zeile ergänzen; Version nach Semver-Regeln bumpen (Minor für neues Genre; unter Post-Tag-Ausnahme im Kandidaten/Unreleased festhalten und beim nächsten Tag bumpen).
@@ -351,7 +351,7 @@ Ein Minimaldesign, wenn die Produktentscheidung „ja, separat“ lautet: eigene
 
 Geprüft am 2026-12-19 auf `main` `1c7fd83` vor dem Anlegen des Research-Branches:
 
-- **Mailbox:** `gh issue list -R mettbrot0815/taktwerk-reports --state open` → 0 offene Issues; keine Mailbox-Arbeit in dieser Session (Cursor in `HANDOVER.md` bleibt 0 offene Issues/PRs).
+- **Mailbox:** Owner-lokale private Mailbox geprüft (nicht in diesem öffentlichen Repo dokumentiert) → 0 offene Issues; keine Mailbox-Arbeit in dieser Session.
 - **Öffentliches Repo:** 0 offene Issues/PRs; letzter gemergter PR #158 (`docs/handover-eval-followup-2026-12-19`); geschütztes `main`-Ruleset `Protect main` aktiv, erfordert PR und `checks (windows-latest)`.
 - **Baseline-Checks (Fakt):** Alle 39 Befehle aus `RELEASE.md` §3 liefen auf diesem Host (Python 3.12.10, pre-commit 4.7.0, optionale Tools vorhanden). Alle bestanden. Der eine scheinbar rote Punkt war ein Parserfehler in meinem Lauf (ich übergab den nachgestellten Kommentar `# needs the optional audio tools` als CLI-Argumente an `take_check.py`); ein erneuter Lauf von `python tools/audio/take_check.py --self-test` bestand. Wichtige Ausgaben: `validate_skill.py . --project`: valid (430 Zeilen, 671 Zeichen Description, ~6.193 Tokens geschätzt); `package_beta.py --self-test` bestand; Examples clean; `pre-commit run --all-files` bestand (inkl. gitleaks); doctor meldet Python 3.12.10, Core-Dateien OK, Host- und venv-Tools vorhanden, espeak-portable vorhanden.
 - **Datenprüfung:** Den öffentlichen catalog.json-Snapshot (2026-09-17) in einen temporären Ordner außerhalb des Repos heruntergeladen; mit Python-Stdlib geparst; Zählungen oben berechnet. Keine Repo-Dateien daraus generiert; die temporäre Datei ist nicht committed.
@@ -413,7 +413,7 @@ Extern (URLs am 2026-12-19 geprüft, sofern nicht anders vermerkt; Labels wie im
 | Kommerzielle Genre-Prompt-Bundles: 200 Genres / 10.000 Prompts, Promo rund 20–30 $ | <https://sunoaipromptguide.org/10000-suno-ai-prompts> ; <https://chillpanic.store/en-usd/products/500-pop-prompts-for-suno-ai> ; <https://www.youtube.com/watch?v=qlYxYnpwHu8> | Marketing-Claims, berichtet; illustriert Commodity-Volumen, nicht Effektivität |
 | Taktwerks Namens-/Domain-/Markenfakten (Track C) | `RESEARCH-TODO.md` Track C / `HANDOVER.md` | Repo-Aufzeichnung vom 2026-12-18; keine Rechtsfolgerung oder Ausgaben |
 
-## 9. Fragen an Vacci
+## 9. Fragen an unabhängige Muttersprachler:innen
 
 1. **Grundsatz:** Siehst du mehr Genres in Taktwerk eher als kuratierte Referenzbreite für Nutzer:innen, die ein Genre nennen (Empfehlung des Berichts), oder würdest du ein eigenes Genre-Projekt/-Produkt wollen? Warum?
 2. **Erste Familie:** Welche 1–3 Genres oder Familien fehlen dir in der Praxis am meisten (z. B. Modern Pop/Dance-Pop, R&B/Soul, Indie/Alternative Rock, Metalcore/Heavy, Drill/Cloud Rap, Jazz)? Hast du konkrete Song-Anfragen oder Tests, die das stützen?

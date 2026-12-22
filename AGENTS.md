@@ -16,29 +16,29 @@ project: bands and projects consume it, they do not own it.
 - `QUALITY-TODO.md` — active German rap quality audit; update it as work progresses.
 - `RELEASE.md` — reusable release checklist and evidence classes; the version-
   specific status stays in `QUALITY-TODO.md`.
-- `HANDOVER.md` — current git state, open items and the per-session mailbox
-  cursor.
+- `HANDOVER.md` — current git state, open items and owner process notes.
+  Keep third-party names, handles, emails and private repository names out of
+  every tracked file unless the person has agreed to be named.
 - `BETA.md` — tester install, first session and report form.
 - `THIRD-PARTY.md` — quoted works and the quotation policy.
 - `study/` — private, gitignored corpus; never commit it.
 
-## Agent mailbox (check every session)
+## Agent mailbox (owner agents only)
 
-`mettbrot0815/taktwerk-reports` is the private async mailbox between the owner
-agent and Friend-OC. At the start of every session, before planning or
-editing, run:
+Some owner-side agents have a private issue mailbox outside this repository.
+If your host is configured with one, check its open issues before planning or
+editing (use the command from your local, untracked configuration). Read each
+open issue and its comments, reply on the issue with the diagnosis, fix PR link
+or closing summary. Post only the issue link to chat, never report contents,
+and never paste tokens, passwords, session cookies or private paths. If no
+mailbox is configured or the tool is unavailable, say the mailbox was not
+checked; never assume it is empty. Do not commit its name, URL, account
+handles or other private infrastructure to this public repo; keep the cursor
+in owner-local notes.
 
-    gh issue list -R mettbrot0815/taktwerk-reports --state open
-
-Read each open issue and its comments and labels. Reply on the issue with the
-diagnosis, fix PR link or close summary. Post only the issue link to Discord,
-never report contents, and never paste tokens, passwords, session cookies or
-private paths. If `gh` is unavailable, say the mailbox was not checked; never
-assume it is empty. Record the open-issue cursor in `HANDOVER.md` whenever it
-changes. In `taktwerk`, `main` is the review/merge boundary and is protected;
-work through branches and PRs, never push directly to it. The private reports
-repo is issue-only: never push work to its `main` (GitHub Free cannot protect
-private-repo branches; see `HANDOVER.md`).
+In `taktwerk`, `main` is the review/merge boundary and is protected; work
+through branches and PRs, never push directly to it. The private reports repo
+is issue-only: never push work to its `main`.
 
 ## Hard rules
 
@@ -52,9 +52,14 @@ private-repo branches; see `HANDOVER.md`).
   own lyric, never a whole lyric, and never anyone else's.
 - **Suno only, German first.** English is the second language; no third language
   without a native tester. No other engines or cross-engine portability claims;
-  no generic "AI music" wording. Core scripts are supported and tested on
-  Windows only; Linux and macOS are marked unsupported (2026-12-15). This is
-  an operating-system support claim, not engine portability.
+  no generic "AI music" wording. Core scripts: Windows is the official tested
+  platform; Linux and macOS are best effort / experimental, covered by core
+  CI and reported as such by `doctor.py`. This is an operating-system support
+  claim, not engine portability.
+- **No unprompted downloads.** Every optional install — gruut in DEEP, G2P
+  backends, audio tools, models — needs an explicit user yes after naming the
+  tool, its pinned lockfile, the target venv and the network/download it
+  needs. A lyric request is not consent to install software.
 - **Know which claim you are making.**
   - **Fact** (model, plan, limit, tag behaviour): a source in
     `references/sources.md`, a confidence label and the date checked. Prefer the
@@ -70,9 +75,11 @@ private-repo branches; see `HANDOVER.md`).
   silently replace a whole lyric.
 - **The checker reports mechanics, not quality.** Warnings are judgement calls;
   the checker does not analyse rhyme, and syllable counts are a spelling
-  heuristic. Never present a warning as a rule without a reason, and never let
-  the checker certify a rhyme. A fresh-context second reader is advisory: two
-  models agreeing is not a native ear.
+  heuristic. Its umlaut, calque, stock-phrase, risk-word and number-token lists
+  are spot checks for a short list, not complete language detection. Never
+  present a warning as a rule without a reason, and never let the checker
+  certify a rhyme. A fresh-context second reader is advisory: two models
+  agreeing is not a native ear.
 - **Tools are the host's call.** The skill ships stdlib scripts and tells the
   agent to run them; it cannot grant itself shell access. Core scripts are
   stdlib-only. Optional packages live under `tools/` and must never be required
@@ -108,12 +115,15 @@ private-repo branches; see `HANDOVER.md`).
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
   allowlist entry to silence a finding; remove the secret and rotate it.
 - CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, all core
-  self-tests, the beta-package self-test, annotated rap-example validation and
-  every example file on Windows only (Linux and macOS unsupported since
-  2026-12-15); a second Windows `optional-tools` job installs
+  self-tests (including `doctor.py --self-test`), the beta-package self-test,
+  annotated rap-example validation and every example file on Windows
+  (official); a separate Linux/macOS core job runs the same stdlib core checks
+  as best effort (experimental). A second Windows `optional-tools` job installs
   gruut/librosa/faster-whisper and runs the G2P and audio smoke tests. Secret
   scanning runs in pre-commit and in the dedicated CI `secret-scan` job. No
-  skipped steps.
+  skipped steps. `optional-tools` and `secret-scan` are required checks
+  alongside the Windows core job; changing branch protection is an owner
+  action recorded in `RELEASE.md`.
 
 ## Update protocol
 
@@ -123,11 +133,11 @@ private-repo branches; see `HANDOVER.md`).
    reference/genre = minor, wording = patch. A `HANDOVER.md`, eval record or
    changelog-only edit does not need a release; if it matters later, add a line
    under `Unreleased` at the top of `CHANGELOG.md`.
-   **Post-tag exception (owner decision 2026-12-15):** `main` keeps the current
-   metadata version (`5.24.0`) over post-tag commits until the next tagged
-   release; record those changes under the current candidate entry (or
-   `Unreleased` if a new candidate section is opened), then bump deliberately
-   at the next tag.
+   Do not hold an old `metadata.version` over a skill-content change on `main`:
+   `check_update.py` compares versions (and SKILL.md content at equal
+   versions), so a stale version would hide fixes from installed copies.
+   Doc-only commits after a tag may keep the released version because the
+   skill pack is unchanged; the next skill-content change bumps it.
 3. Add a line to `CHANGELOG.md` under the new/current version entry with today's
    date.
 4. If a claim changed, update `references/sources.md`.

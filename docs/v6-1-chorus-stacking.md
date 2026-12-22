@@ -134,8 +134,10 @@ on all ten clips.
 
 Guard behaviour (`scripts/check_song.py`, reused by `scripts/check_jobs.py`):
 warning only, never an error, for `ad-libs` in STYLE, a stack term plus
-reverb/hall language in STYLE, and a chorus/hook/final-chorus header that
-names a stack, hall reverb or `ad-libs` (also in `--lyrics-only` mode).
+reverb/hall language in STYLE, explicit or contextual clean-lead risk words in
+STYLE (`big room`, `wide chorus`, `choir`; bare `big heart`/`living room` do
+not trigger), and a chorus/hook/final-chorus header that names a stack, hall
+reverb or `ad-libs` (also in `--lyrics-only` mode).
 
 ## 5. Follow-up controlled clean-lead test and stripped diagnostic (2026-12-18, observed)
 

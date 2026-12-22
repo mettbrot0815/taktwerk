@@ -1,6 +1,6 @@
 # Secret scanning. Run with: gitleaks detect --source . --redact
-# Pre-commit runs it on staged changes. Full-history scans are manual; CI does
-# not run gitleaks (see HANDOVER).
+# Pre-commit runs it on staged changes; the CI `secret-scan` job also runs
+# gitleaks on pushes and pull requests. Full-history scans are manual.
 
 [extend]
 useDefault = true
