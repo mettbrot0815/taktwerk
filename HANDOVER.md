@@ -15,14 +15,15 @@ do not own it.
 - Layout (2026-12-22): the installable skill lives in `skills/taktwerk/`
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license);
   maintainer files stay at the repository root and are not installed.
-- Version: 5.25.2, on branch `release/5.25.2-audit09` (Audit-09 fixes, pending
-  merge and tag) over 5.25.1, released on `main` `d9c9332` (PR #184 merge,
-  2026-12-22). Latest published tag is `v5.25.1` on `d9c9332`; the previous
-  tag `v5.25.0` on `1549daf` stays as published (its GitHub Release annotated
-  superseded); prior release `v5.24.0` on `3a05339`.
-- 5.25.2 audit-09 fixes (2026-12-22): installable skill moved into
-  `skills/taktwerk/` (maintainer scripts, examples, `.github/`, root docs stay
-  at repo root); flow warnings limited to a ±1.5 syllables/s tolerance band;
+- Version: 5.25.2, merged on `main` `59b1841` (PR #187, 2026-12-22); tag and
+  release pending owner approval. Over 5.25.1, released on `main` `d9c9332`
+  (PR #184 merge, 2026-12-22). Latest published tag is `v5.25.1` on `d9c9332`;
+  the previous tag `v5.25.0` on `1549daf` stays as published (its GitHub
+  Release annotated superseded); prior release `v5.24.0` on `3a05339`.
+- 5.25.2 audit-09 fixes (2026-12-22): branch `release/5.25.2-audit09` off
+  `a32bf23`, five commits, merged in PR #187 (`59b1841`); installable skill
+  moved into `skills/taktwerk/` (maintainer scripts, examples, `.github/`, root
+  docs stay at repo root); flow warnings limited to a ±1.5 syllables/s band;
   checker short-lists pruned and extended; wizard Q3 genre-aware with English
   wording; Suno plan/picker/Max-Mode/clean-rate rows corrected from dated
   sources; Linux doctor advice, stray quote, checklist and stale release line
@@ -170,10 +171,11 @@ Defer the Song Blueprint, five user jobs, structured Song Package,
 afterward. **Non-beta promotion** requires all P0 audit items, a measured load
 rate and a completed blind round. The 5.25.0 and 5.25.1 commits, PRs, releases,
 tag/release actions, ruleset update and the 2026-12-22 history rewrite were
-approved and executed; further tags, releases, history rewrites, credit spend
-or recruitment still need owner approval. On 5.25.1 the PR macOS portability
-job was cancelled twice after queuing without a runner, but the post-merge run
-on `d9c9332` was green on all five jobs.
+approved and executed; 5.25.2 (PR #187) merged as the Audit-09 corrective fix.
+Further tags, releases, history rewrites, credit spend or recruitment still
+need owner approval; the 5.25.2 tag/release has not been created. On 5.25.1
+the PR macOS portability job was cancelled twice after queuing without a
+runner, but the post-merge run on `d9c9332` was green on all five jobs.
 
 Updated 2026-12-22 after PR #176 (`3a05339`, release 5.24.0; PR #172
 `ee40efa` render gate, version-2 box-by-box flow and repeated evidence, PR
@@ -724,7 +726,7 @@ label intact. Nothing in the right column is achieved yet.
 |---|---|---|
 | Positioning: "a careful, opinionated workflow" | Adopted; honest current position | Keep unless listener evidence; no outcome claim implied |
 | "Better songs" / superiority over a baseline | Not shown: blind A/B round 1 7/15, inside the pre-registered 0–8 stop-claim band; round 2 not run | Full R2: 30–40 briefs × 3–6 listeners, pre-registered cluster-aware primary analysis; publish regardless; drop "better songs" if null |
-| Clean lead on v6.1 / stacking protocol | Not guaranteed: stacked package 4/10 clean vs v6 10/10 (v6 control not reproduced later); follow-up 1/14 clean (70 credits, 14 takes; human heard crowd in first 12); stripped diagnostic 1/2 | Pre-registered human-listened render study: 3–4 packages × 2–3 generations; report all takes; separate lyric-caused from model-added defects; disclose stacking limitation; clean-rate gate before "clean lead on v6.1" |
+| Clean lead on v6.1 / stacking protocol | Not guaranteed: stacked package 4/10 clean vs v6 10/10 by `audio-listen`, a lead not a result (earlier v6 takes not human-checked; later human pass heard crowd in 12/12 takes `audio-listen` passed); follow-up 1/14 clean (70 credits, 14 takes; human heard crowd in first 12); stripped diagnostic 1/2 | Pre-registered human-listened render study: 3–4 packages × 2–3 generations; report all takes; separate lyric-caused from model-added defects; disclose stacking limitation; clean-rate gate before "clean lead on v6.1" |
 | Native naturalness / German quality | Not certified: only owner + one silent page reader on unshipped fixtures | 3 independent native German speakers on 10–12 fixed real current-skill outputs; minimum lower tier 2 independent natives, never owner + one; read-aloud/rap primary, page-only labelled separately; stop counting fixture reviews |
 | Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30–50 line checker precision/recall study |
 | Two-host loading | Not measured: only OpenCode recorded (rerun 8/12 loaded, 4 unassisted; W14-2 unassisted twice) | Second named host load rate; ≥95% two-host load gate; never claim two hosts before it |
@@ -735,6 +737,32 @@ label intact. Nothing in the right column is achieved yet.
 | Non-beta promotion / beta label | Not ready; beta label intact | All P0 audit items + measured load rate + completed blind round first |
 
 ## Verified before handover
+
+5.25.2 audit-09 (PR #187, `59b1841`, 2026-12-22) on the branch tree:
+`pre-commit run --all-files` passed (including gitleaks); `ruff check .` and
+`ruff format --check .` passed; canonical `RELEASE.md` section 3 list 38/38
+exited 0 (`validate_skill.py skills/taktwerk --project --tokens`: valid, 353
+lines, 671-char description, ~4,773 est., 4,992 `cl100k_base` / 4,931
+`o200k_base`; all core/eval self-tests, page `--check` syncs, examples and
+`check_jobs.py --strict`). Optional-tools smoke on the Windows host: `rhyme_lab
+--g2p gruut` exit 0, `av 16.1.0` / `faster_whisper 1.2.1` import,
+`take_check --self-test` and `--self-test-align` exit 0. PR CI run 51021195977
+green on all five jobs (`checks (windows-latest)` 52s, `optional-tools` 1m34s,
+`portability (ubuntu-latest)` 6s, `portability (macos-latest)` 11s,
+`secret-scan` 11s). `package_beta.py` built `dist/taktwerk-beta-5.25.2.zip`
+(358,739 bytes, SHA-256
+`e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`), 43
+entries, closed manifest, no forbidden entries; clean extract passed
+`validate_skill.py .` and all 8 shipped self-tests. Post-merge `npx
+skills@1.12.1 add mettbrot0815/taktwerk --agent opencode --global --yes --copy
+--no-telemetry` in an isolated HOME installed 1 skill (exit 0), 42 files,
+version 5.25.2, no `.github/`, handover, examples or maintainer scripts.
+Post-merge `main` run 51023310406 on `59b1841`: `checks (windows-latest)`,
+`optional-tools`, `portability (ubuntu-latest)` and `secret-scan` succeeded;
+`portability (macos-latest)` was cancelled by GitHub after 15 minutes queued
+without a runner (recorded, not a code failure). No renders or credits spent;
+a Suno test with the owner's friend was proposed via Discord and had no reply
+yet. Tag/release not created.
 
 Run the canonical list in `RELEASE.md` section 3. 5.25.0 release (PR #183,
 `a550333`, merge `1549daf`) was its last full run on the uncommitted 5.25.0
