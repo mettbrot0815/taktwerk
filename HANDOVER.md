@@ -15,8 +15,8 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.5, on branch `fix/5.25.5-subagent-truncation` (second-reader
-  partial-reply recovery for issue #200; pending merge/tag) over 5.25.4,
+- Version: 5.25.5, merged on `main` `5bbdc67` (second-reader partial-reply
+  recovery for issue #200; tag/release pending owner approval) over 5.25.4,
   released on `main` (annotated tag `v5.25.4`, pre-release GitHub Release
   `Taktwerk 5.25.4 (beta)` with asset `taktwerk-beta-5.25.4.zip`, 361,328
   bytes, SHA-256
@@ -28,12 +28,15 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-22)
 
-- **History rewritten twice, same day.** The second rewrite (owner-approved)
-  replaced personal author/committer email metadata with the GitHub no-reply
-  address on every commit, branch and tag (names preserved); all SHAs were
-  remapped in docs, eval records and GitHub Releases. New commits use the
-  no-reply address globally and repo-locally. Old objects stay cached on
-  GitHub until the owner's GitHub Support purge completes.
+- **History author/committer emails rewritten (2026-12-22).** Owner-approved
+  rewrites replaced personal author/committer email metadata with the GitHub
+  no-reply address on every commit, branch and tag (names preserved); a
+  follow-up cleanup also fixed GitHub web-merge commits authored with the
+  account's primary address. SHAs were remapped in docs, eval records and
+  GitHub Releases. Local commits use no-reply globally and repo-locally; enable
+  "Keep my email addresses private" in GitHub settings before web/API merges.
+  Old objects stay cached on GitHub until the owner's GitHub Support purge
+  completes.
 - **CI (`.github/workflows/validate.yml`)** requires `checks (windows-latest)`,
   `optional-tools`, `portability (ubuntu-latest)` and `secret-scan` on PRs
   (ruleset `Protect main`). macOS portability runs on `main` pushes and
@@ -68,7 +71,7 @@ design. It is not a feature of any band, album, game or agency project.
 | Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30–50 line checker precision/recall study |
 | Two-host loading | Not measured: only OpenCode recorded (rerun 8/12 loaded, 4 unassisted; W14-2 unassisted twice) | Second named host load rate; ≥95% two-host load gate; never claim two hosts before it |
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
-| Privacy and consent | Current tracked files genericized; second history rewrite 2026-12-22 removed personal author/committer emails on all refs; public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner |
+| Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (42 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
 | Release package | 5.25.4 released (`v5.25.4`, beta zip 361,328 bytes, SHA-256 `b33dca434ead0f2a3826c10c3d4f727606668f57c392704d83d5968ab7f9f625`); prior `v5.25.2` (`0ad89fe`, 358,739 bytes, SHA-256 `e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`) | Signed tags only when a key exists; record each asset's SHA-256 |
 | Non-beta promotion / beta label | Not ready; beta label intact | All audit P0 items, measured load rate and completed blind round first |
@@ -77,15 +80,16 @@ design. It is not a feature of any band, album, game or agency project.
 
 1. **Release 5.25.4 done (2026-12-22):** annotated tag `v5.25.4`,
    pre-release GitHub Release with beta zip (asset SHA-256 matches), and
-   post-publish `npx skills add` check (1 skill, 42 files, version 5.25.4). The
-   next skill-content change bumps to 5.25.5. GitHub web/API merge commits are
-   authored with the account's primary email unless "Keep my email addresses
-   private" is enabled in GitHub settings; enable that or merge locally before
-   using the web merge button again.
+   post-publish `npx skills add` check (1 skill, 42 files, version 5.25.4).
+   The next skill-content change bumps to 5.25.6. GitHub web/API merge commits
+   are authored with the account's primary email unless "Keep my email
+   addresses private" is enabled in GitHub settings; enable that or merge
+   locally before using web merges again.
 2. **GitHub Support purge:** owner checks the support portal/email, records
    the ticket number locally (never in this repo), and updates the request
-   with the new first-changed commit and PR refs from the second rewrite. The
-   local draft lives outside git in `taktwerk-business/reviews/skill-audits/`.
+   with the latest first-changed commits and PR refs from the metadata
+   rewrites. The local draft lives outside git in
+   `taktwerk-business/reviews/skill-audits/`.
 3. **Evidence gates:** blind round 2, native review (Kaliber needs 2 more
    non-owner reviewers; Zeugenzeile 1 more; T66's current-text supplements are
    partial), human-listened render study, native-labelled checker study and a
@@ -100,10 +104,10 @@ design. It is not a feature of any band, album, game or agency project.
    runners and evidence.
 5. **Local audits/records:** audit files, probes and trackers stay outside git
    under `taktwerk-business/reviews/skill-audits/`; `study/` stays gitignored.
-6. **Open fix pending merge/tag (5.25.5):** issue #200, a truncated DEEP
-   second-reader reply; `subagent-review.md` and `SKILL.md` now retry once for
-   `VERDICT`/`HARD ERRORS`/`FIRST THREE FIXES` before falling back, with
-   explicit `second reader skipped: truncated response` disclosure.
+6. **5.25.5 merged; tag/release pending owner approval:** issue #200, a
+   truncated DEEP second-reader reply; `subagent-review.md` and `SKILL.md` now
+   retry once for `VERDICT`/`HARD ERRORS`/`FIRST THREE FIXES` before falling
+   back, with explicit `second reader skipped: truncated response` disclosure.
 
 ## Working commands
 
