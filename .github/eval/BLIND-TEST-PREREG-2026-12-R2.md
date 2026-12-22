@@ -227,7 +227,7 @@ a pack). The packs built from it were destroyed and rebuilt below. The old
 seed remains in git history; that is why the replacement uses a fresh seed
 that is never printed or committed.
 
-All 30 samples were generated at `8b36c87` with no retry. The extraction ledger
+All 30 samples were generated at `20a69e1` with no retry. The extraction ledger
 is signed. No brief, band or judgment count changed.
 
 ### 2026-12-14T10:37:54+01:00 - rotated key commitment
