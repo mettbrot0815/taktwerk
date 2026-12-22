@@ -13,10 +13,11 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.23.2, public beta (metadata version on `main`; `v5.23.2` is the
-  latest tag, on `8b1dc20`, 2026-12-15). Post-tag commits ship via `main`;
-  bump deliberately at the next tagged release.
-- Git state: `main` holds `v5.23.2` (pre-release GitHub Release) plus the later
+- Version: 5.24.0, public beta (metadata version on `main`; `v5.24.0` is the
+  latest tag, 2026-12-22). Post-tag commits ship via `main`; bump deliberately
+  at the next tagged release.
+- Git state: `main` holds the `v5.24.0` beta release (pre-release GitHub
+  Release, 2026-12-22) plus the earlier post-`v5.23.2` work:
   audit, tooling, eval and docs PRs through #167 (merge `f62528c`, 2026-12-21;
   base PR #145 `45da28e`): native-review page, Windows-only support, B4
   experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
@@ -79,7 +80,8 @@ Updated 2026-12-22 after PR #174 (`0f93fec`; PR #172 `f5f3b8e` render gate,
 version-2 box-by-box flow and repeated evidence, PR #173 handover, PR #174
 README/BETA-README; post-#157 merges #158-#174, see Git state above; PR #156
 `ef3ca64`
-startup-warning register merged; v5.23.2 tagged 2026-12-15; `main` is the
+startup-warning register merged; v5.24.0 released 2026-12-22 (beta, tag +
+pre-release GitHub Release; v5.23.2 was tagged 2026-12-15); `main` is the
 canonical distribution - see the release item below; B3 prompt fixes and
 packaged-install rerun merged with limits recorded in PR #148; Track C
 trademark/domain facts recorded for the owner's decision in PR #149; PR #150
@@ -211,10 +213,13 @@ PASS (PR #108).
   `owner-local-mailbox` main. Revisit only if the mailbox becomes a deliberately
   public, sanitised repo or a paid plan is chosen.
 - **Release**: `v5.23.2` was tagged and published 2026-12-15 (option 2,
-  beta label intact). Owner decision 2026-12-15: the zip is deprioritised -
-  updates ship via `main` (`npx skills add` / git clone), which is how the
-  friend installs. `SKILL.md` metadata still reads 5.23.2 on `main` despite
-  the post-tag commits; bump deliberately at the next tagged release.
+  beta label intact). `v5.24.0` was tagged and published 2026-12-22 (option 2,
+  beta label intact): delivery/flow pass, hardness meter and energy scale,
+  checker warnings, render gate and version-2 full-package flow, evidence and
+  warning repetition; this bump resolves the post-tag version hold.
+  Owner decision 2026-12-15: the zip is deprioritised - updates ship via
+  `main` (`npx skills add` / git clone), which is how the friend installs
+  (the 5.24.0 zip is still built for the release asset).
   Blockers for anything broader than beta remain B1, a completed round 2
   and a listened render. If the skill is installed elsewhere as a copy (not
   a junction), refresh that copy from `main`.
@@ -485,7 +490,7 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 ## Open quality evidence
 
 The German-rap implementation baseline shipped in 5.11.7; the current
-metadata version is 5.23.2 (last tagged release: `v5.23.2`). What remains open
+metadata version is 5.24.0 (last tagged release: `v5.24.0`). What remains open
 is evidence, not an unmerged feature branch:
 
 - **Native review.** Reviewer 1 (owner, native German speaker, Standarddeutsch)
