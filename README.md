@@ -210,14 +210,16 @@ python scripts/check_update.py
 python scripts/check_update.py --json
 ```
 
-It compares the local `metadata.version` and `SKILL.md` with `main` and never
-downloads or installs anything. A higher upstream version is an update; at an
-equal version, differing upstream skill text is also reported as an update, so
-doc-only or post-tag commits cannot hide fixes. Exit 0 = current (or this copy
-is ahead), 1 = update available, 2 = could not check (offline, timeout,
-unreadable response). It sends one GET to raw.githubusercontent.com; `--url`
-is an explicit override for another HTTPS mirror. The rest of the core stays
-offline.
+It compares the local `metadata.version`, `SKILL.md` and
+`metadata.manifest_sha256` (a SHA-256 over every other shipped file in the
+folder) with `main`, and never downloads or installs anything. A higher
+upstream version is an update; at an equal version, differing upstream skill
+text or a differing shipped-files manifest is also reported as an update, so
+reference-only, doc-only or post-tag commits cannot hide fixes. Exit 0 =
+current (or this copy is ahead), 1 = update available, 2 = could not check
+(offline, timeout, unreadable response). It sends one GET to
+raw.githubusercontent.com; `--url` is an explicit override for another HTTPS
+mirror. The rest of the core stays offline.
 
 ## The checker
 
