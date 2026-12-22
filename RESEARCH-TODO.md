@@ -10,7 +10,7 @@ down.
 
 ## 2026-12-14 audit hardening - ordered execution list
 
-Source: full-repo audit at `71a21c4` (branch `eval/blind-test-round2`), findings
+Source: full-repo audit at `48bbe5a` (branch `eval/blind-test-round2`), findings
 reproduced locally unless noted. **Status 2026-12-14: Phases 0-8 implemented**
 (see Done notes per phase; the only deferred half is 6.4's label scoring,
 which waits for Track B6). This order preempted Tracks A-D until Phase 2 was
@@ -540,7 +540,7 @@ what the tool reports, and it says so.
       all three W11 slots are blocked; `W14-2` read repo-only eval files through
       the maintainer junction (contaminated); W08 said "four lines" while
       quoting two lines and W14 called bare lines "annotated". Follow-up done
-      2026-12-18: prompt v2 commit `389a3c1` fixed W08/W11/W14; a 12-slot rerun
+      2026-12-18: prompt v2 commit `4251da9` fixed W08/W11/W14; a 12-slot rerun
       (`W06-1`, `W08-1..3`, `W11-1..3`, `W13-1..2`, `W14-1..3`) from packaged
       zip `taktwerk-beta.zip` (SHA-256 `E63C12EB...BD41`, isolated config,
       `--standalone`) is in `.github/eval/suite/samples/2026-12-18-rerun/`
@@ -548,7 +548,7 @@ what the tool reports, and it says so.
       ran unassisted (`W08-2`, `W13-2`, `W14-1`, `W14-2`). W11 now has three
       skill-loaded reviews and W06-1/W13-1 loaded; W13 and W14 still have only
       two clean skill-loaded samples each across versions. Follow-up 2026-12-19
-      on merged startup-warning content `ef3ca64` (content `ca8104f`, packaged
+      on merged startup-warning content `00bf6e9` (content `4ff3011`, packaged
       zip SHA-256 `6DCED82A...96A63`): `W13-2` loaded the skill and read
       `rap.md` (`.github/eval/suite/samples/2026-12-19/`), giving W13 three
       clean skill-loaded samples across versions; `W14-2` ran unassisted again
@@ -641,7 +641,7 @@ what the tool reports, and it says so.
 ## Track D - Release and docs debt
 
 - [x] **D1 No tags, no releases - done 2026-12-14.** `v5.23.0` is an annotated
-      tag on `5b10b8f`; the GitHub Release is marked pre-release and carries
+      tag on `44966c8`; the GitHub Release is marked pre-release and carries
       `taktwerk-beta-5.23.0.zip` (194,552 bytes, SHA-256
       `CFD298C255B8A1DAB61CF5AB1C2BFA5961EC7F2F68FA30E39DD766B273EB8AC9`).
       `RELEASE.md` option 2 (verified beta maintenance release, beta label
@@ -661,7 +661,7 @@ what the tool reports, and it says so.
       `ranking.html`, `ranking_form.py` and `check_rap_examples.py` from the
       package, put `tools/` Python under MIT, fixed the examples link and named
       the update GET in the privacy section. The fixtures stay in the repository.
-      A rebuild from `5b10b8f` is byte-identical; zip SHA-256
+      A rebuild from `44966c8` is byte-identical; zip SHA-256
       `CFD298C255B8A1DAB61CF5AB1C2BFA5961EC7F2F68FA30E39DD766B273EB8AC9`.
 - [~] **D4 Beta status decision.** Decided 2026-12-14 for the maintenance
       path: `RELEASE.md` option 2 (verified beta maintenance release, beta
@@ -705,7 +705,7 @@ what the tool reports, and it says so.
 
 ## Decision log
 
-- 2026-12-14: full-repo audit at `71a21c4`. The ordered hardening list above
+- 2026-12-14: full-repo audit at `48bbe5a`. The ordered hardening list above
   (Phases 0-8) preempts Tracks A-D until Phase 2 is done: evidence integrity
   first, then core correctness, supply chain, docs truth, lean cleanup. The
   round-2 seed rotation (Phase 0) blocks sending any pack.
