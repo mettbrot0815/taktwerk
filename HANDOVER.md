@@ -12,11 +12,24 @@ a feature of any band, album, game or agency project. Projects consume it; they
 do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
-- Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.25.1, released on `main` `d9c9332` (PR #184 merge, 2026-12-22).
-  Latest published tag is `v5.25.1` on `d9c9332`; the previous tag `v5.25.0`
-  on `1549daf` stays as published (its GitHub Release annotated superseded);
-  prior release `v5.24.0` on `3a05339`.
+- Layout (2026-12-22): the installable skill lives in `skills/taktwerk/`
+  (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license);
+  maintainer files stay at the repository root and are not installed.
+- Version: 5.25.2, on branch `release/5.25.2-audit09` (Audit-09 fixes, pending
+  merge and tag) over 5.25.1, released on `main` `d9c9332` (PR #184 merge,
+  2026-12-22). Latest published tag is `v5.25.1` on `d9c9332`; the previous
+  tag `v5.25.0` on `1549daf` stays as published (its GitHub Release annotated
+  superseded); prior release `v5.24.0` on `3a05339`.
+- 5.25.2 audit-09 fixes (2026-12-22): installable skill moved into
+  `skills/taktwerk/` (maintainer scripts, examples, `.github/`, root docs stay
+  at repo root); flow warnings limited to a ±1.5 syllables/s tolerance band;
+  checker short-lists pruned and extended; wizard Q3 genre-aware with English
+  wording; Suno plan/picker/Max-Mode/clean-rate rows corrected from dated
+  sources; Linux doctor advice, stray quote, checklist and stale release line
+  fixed; mailbox issue-content rule added; privacy wording shortened. No
+  renders or credits spent; owner actions (global git author address, history
+  author-metadata rewrite decision, tag/release approval, GitHub Support purge
+  status) remain pending.
 - 5.25.1 installability fix (2026-12-22): branch `release/5.25.1-install-fix`
   off `1549daf`, commit `7cafeee`, merged in PR #184 (`d9c9332`); annotated tag
   `v5.25.1`, pre-release GitHub Release with asset `taktwerk-beta-5.25.1.zip`
@@ -36,12 +49,9 @@ do not own it.
   waited 15 minutes without a runner and was cancelled by GitHub (twice); the
   post-merge run 50981677000 on `d9c9332` then succeeded on all five jobs,
   including `portability (macos-latest)`.
-- History scrub (2026-12-22): all commits re-created without the third-party
-  name/handle and private-mailbox path (trees and commit messages); all
-  branches and tags force-updated with the ruleset temporarily disabled and
-  restored active; stale commit references in current docs/eval records
-  remapped. GitHub PR refs and cached views may still serve old objects until
-  GitHub purges them.
+- History maintenance (2026-12-22): repository history and published refs
+  were refreshed; stale commit references in current docs/eval records were
+  remapped. Takedown details stay in owner-local records.
 - 5.25.0 release (2026-12-22): branch `release/5.25.0-hardening` off `9269175`
   (PR #182 merge), 33 tracked files plus new `references/scripts.md`, merged in
   PR #183 (`a550333`, merge `1549daf`); annotated tag `v5.25.0`;
@@ -54,8 +64,9 @@ do not own it.
   now requires `checks (windows-latest)`, `optional-tools` and `secret-scan`,
   with no bypass actors; no credits spent.
 - Git state: `main` holds the `v5.25.1` beta release (pre-release GitHub
-  Release, 2026-12-22; install fixed) over the `v5.25.0` release and the earlier
-  post-`v5.23.2` work:
+  Release, 2026-12-22; install fixed); branch `release/5.25.2-audit09` carries
+  the Audit-09 fixes with `SKILL.md`/`pyproject.toml` at 5.25.2 (pending merge
+  and tag) over the `v5.25.0` release and the earlier post-`v5.23.2` work:
   audit, tooling, eval and docs PRs through #167 (merge `d7ea77a`, 2026-12-21;
   base PR #145 `d9ccd04`): native-review page, Windows-only support, B4
   experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
@@ -446,6 +457,9 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 
 ## Current state
 
+Skill files below live under `skills/taktwerk/`; repository-only tools, examples,
+`.github/` and root docs keep their repository-root paths.
+
 - `SKILL.md`: two entry paths (new song, your own text), 5-question wizard
   (mode line plus up to four content questions) and seven craft answers,
   workflow, the bar, edit levels, pointers. After the 5.25.0 trim: 350 lines,
@@ -482,12 +496,13 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   cards (including Deutschpop, Deutschrock, Partyschlager, Karneval, Hamburger
   Schule and Mittelalter-Rock) as dry-first cards with deliberate stacks as
   opt-in bullets, BPM map, exclude strategy, adaptation procedure.
-- `references/suno.md`: v6.1-only picker reality, v6.1 clean-lead protocol
+- `references/suno.md`: picker check (FAQ and pricing list v6 for paid tiers;
+  one live picker showed none, tier unrecorded), v6.1 clean-lead protocol
   (positive solo dry target, chorus lift, 2-4-batch stop rule, repair paths;
   no default Exclude list, slider starting points with non-Variety ranges
   labelled unvalidated), Simple vs Custom, field limits, directed section
-  headers, wizard Q3 hardness meter (1-5 anchors, separate feeling word),
-  bracket/parenthesis rules, Exclude.
+  headers, wizard Q3 hardness meter for rap/rock (1-5 anchors, separate feeling
+  word; other genres skip hardness), bracket/parenthesis rules, Exclude.
 - `references/delivery.md`: binding delivery/flow pass: per-section delivery
   map (pocket, low/medium/high energy relative to the track's hardness meter,
   emotion/focus, space/emphasis, contractions), pocket vocabulary, feeling to
@@ -525,10 +540,15 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   calques, word-boundary stock phrases, German compound number tokens for
   `--facts`, syllable fixes (`Ruine`, `Museum`, `beenden`, `Familie`, `Money`,
   `Ocean`), and contextual risk phrases (`big room`, `wide chorus` warn; `big
-  heart`, `living room` do not). `--rap` forces the rap profile (only here);
-  `--facts` checks whether detected number tokens occur in a source file but
-  does not verify their meaning or truth; `--json` prints one object per file;
-  `--lyrics-only` and `--verse-only` relax the structural requirements. Tags
+  heart`, `living room` do not). 5.25.2: pruned everyday stock phrases (`nicht
+  nur`, `in mir`, `für immer`), added calques (`ich erinnere das`, `das macht
+  Sinn`, `am Ende des Tages`), `weil` verb-order check, clichés (`Die Stille
+  spricht`, `Meine Seele tanzt`) and dropped-umlaut short list (`fur`, `uber`,
+  ...). `--rap` forces the rap profile (only here); `--facts` checks whether
+  detected number tokens occur in a source file but does not verify their
+  meaning or truth; `--json` prints one object per file; `--lyrics-only` and
+  `--verse-only` relax the structural requirements (documented in `SKILL.md`
+  for a bare verse/16er). Tags
   from the Suno vocabulary (`[Male Vocal]`, `[Whisper]`, `[Ad-lib]`,
   `[Piano Solo]`, ...) are accepted; suspected style tags (unknown style-like
   headers, inline bracket directions in lyric lines, brackets in STYLE) and
@@ -548,7 +568,8 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   options such as `--rap` with exit 2. Candidate finder, never a verdict.
 - `scripts/flow_check.py`: syllables/second against selectable boom-bap and
   trap density profiles, custom targets, bar allocation and `--bars` verse
-  checks; warns on both over-density and under-density against the target.
+  checks; warns only on outliers more than 1.5 syllables/s above or below the
+  target (band pinned by a self-test and the `example-de.txt` regression).
   Profiles are editorial starting points; rejects unknown options such as
   `--rap` with exit 2; cannot hear stress, syncopation, breath or delivery.
 - `scripts/pronunciation_sheet.py`: hard words for a take (sch/tsch, clusters,
@@ -583,9 +604,10 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   host and in `tools/.venv`, and ffmpeg, eSpeak NG and portable eSpeak; `--json`
   for agents; `--self-test`.
 - `scripts/check_update.py`: opt-in, read-only version check against `main`
-  (`--json`, exit 0/1/2); one GET, never installs; at equal versions, differing
-  upstream `SKILL.md` text counts as an update so doc-only or post-tag commits
-  cannot hide fixes. The rest of the core stays offline.
+  (`--json`, exit 0/1/2); one GET to `skills/taktwerk/SKILL.md`, never installs;
+  at equal versions, differing upstream `SKILL.md` text counts as an update so
+  doc-only or post-tag commits cannot hide fixes. The rest of the core stays
+  offline.
 - `tools/g2p/README.md` and `tools/audio/README.md`: optional backends and the
   take checker. `tools/audio/take_check.py` reports duration, tempo, beat grid,
   optional faster-whisper transcript, word-level lyric alignment
@@ -628,9 +650,10 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   separate venv while torch stays 2.2.2. Secret scanning runs in pre-commit
   and in the CI `secret-scan` job.
 - Installed locally as a junction:
-  `~/.config/opencode/skills/taktwerk` → this folder. Edits are live
-  without reinstalling; clean temporary install checks are separate from this
-  junction (see Verified before handover).
+  `~/.config/opencode/skills/taktwerk` → `skills/taktwerk/` after the 5.25.2
+  layout change (owner to repoint if the old junction still targets the repo
+  root). Edits are live without reinstalling; clean temporary install checks
+  are separate from this junction (see Verified before handover).
 
 ## Open quality evidence
 
@@ -706,7 +729,7 @@ label intact. Nothing in the right column is achieved yet.
 | Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30–50 line checker precision/recall study |
 | Two-host loading | Not measured: only OpenCode recorded (rerun 8/12 loaded, 4 unassisted; W14-2 unassisted twice) | Second named host load rate; ≥95% two-host load gate; never claim two hosts before it |
 | OS support | Windows official; Linux/macOS best effort (experimental) core CI; doctor reports tier; optional tools Windows-only | Keep tier labels; do not claim tested parity |
-| Privacy and consent | Current tracked files redacted/genericized and consent wording added; public feedback template warns. Git history rewritten 2026-12-22 to replace the third-party name/handle and private-mailbox path in every commit tree/message; all branches/tags force-updated; current hash references remapped. GitHub PR refs/caches may still serve old objects until GitHub purges them | Consent required before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install, including DEEP gruut; request GitHub Support purge of old PR refs/caches if needed |
+| Privacy and consent | Current tracked files redacted/genericized and consent wording added; public feedback template warns. New commits use the GitHub no-reply author address (repo-local config, 2026-12-22). History refreshed 2026-12-22; current hash references remapped. Takedown details stay in owner-local records | Consent required before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install, including DEEP gruut; author metadata rewrite decision stays with the owner |
 | Install path (`npx skills add`) | 5.25.0 broken: strict YAML rejected the unquoted `Core scripts: ...` in `compatibility` (Skills CLI 1.12.1, isolated home; `v5.24.0` control installed). Fixed in 5.25.1; post-publish `npx skills add mettbrot0815/taktwerk --agent opencode --global` from GitHub installed 1 skill, exit 0, version 5.25.1, `SKILL.md` hash matching `main` | Keep the validator's unquoted-`: ` check in CI; never move the published `v5.25.0` tag; v5.25.0 release annotated superseded |
 | Release package | 5.25.0 released (`v5.25.0` on `1549daf`, asset 355,125 bytes, five CI jobs green); 5.25.1 released (`v5.25.1` on `d9c9332`, asset 355,601 bytes, SHA-256 `08406a251d32a9b17f5c4bf79316f4e61f09bcfdcc526df38543883511614ac5`, beta zip drops `CHANGELOG.md`). 5.25.1 CI: PR #184 four jobs green with macOS cancelled twice after queuing; post-merge run 50981677000 on `d9c9332` green on all five jobs | Signed tags only when a key exists; keep PR-era macOS queue cancellations recorded; history rewrite already executed 2026-12-22 |
 | Non-beta promotion / beta label | Not ready; beta label intact | All P0 audit items + measured load rate + completed blind round first |
@@ -753,7 +776,7 @@ semicolons.
 quoted `compatibility`, validator scalar check + self-test, version bump; no
 body or checker change; merged in PR #184, `7cafeee` -> `d9c9332`, same tree):
 
-- `python scripts/validate_skill.py . --project --tokens`: valid, 350 lines,
+- `python skills/taktwerk/scripts/validate_skill.py skills/taktwerk --project --tokens`: valid, 350 lines,
   671-char description, ~4,703 chars/4 est., 4,908 `cl100k_base` / 4,848
   `o200k_base`; `--self-test` ok; PyYAML `safe_load` parses the frontmatter
   (version 5.25.1).
@@ -783,16 +806,6 @@ body or checker change; merged in PR #184, `7cafeee` -> `d9c9332`, same tree):
   -y` from GitHub (Skills CLI 1.12.1, fresh isolated home): installed 1 skill,
   exit 0; installed `SKILL.md` version 5.25.1 and SHA-256 matches the file on
   `main`. The v5.25.0 GitHub Release was annotated as superseded.
-- History scrub (2026-12-22): filtered a fresh full clone with
-  `git-filter-repo` (literal replacements in blobs and commit/tag messages);
-  scanned all 3,263 rewritten Git objects for the removed identifiers with 0
-  hits; `main` tip tree hash unchanged; all four branches and six tags
-  (`v5.23.0`-`v5.25.1`) force-pushed with ruleset `29248242` temporarily
-  disabled and restored active (3 required checks, no bypass actors); current
-  docs/eval commit references remapped to rewritten hashes. Residual: GitHub
-  still exposes old commits via `refs/pull/*` and cached views (old SHA URLs
-  return 200), which needs GitHub Support to purge; the local repo was pulled
-  to the rewritten refs and old objects pruned.
 - Optional G2P/audio self-tests were not run locally; CI `optional-tools` runs
   them. No native, performance or superiority evidence is added.
 
@@ -936,21 +949,17 @@ body or checker change; merged in PR #184, `7cafeee` -> `d9c9332`, same tree):
   never claim two hosts verified.
 - **Privacy and consent.** Every optional install, including DEEP `gruut`,
   needs an explicit yes after naming tool, pinned lock, venv and network. Fix
-  the feedback template and missing label; redact third-party names/handles/
-  mailbox from current files unless consent is recorded. The separately
-  approved 2026-12-22 history rewrite replaced those identifiers in every
-  commit and commit message, force-updated all branches and tags, and remapped
-  current references. Residual: GitHub PR refs/cached views may still serve old
-  objects until GitHub Support purges them; no further history rewrite without
-  separate approval.
+  the feedback template and missing label; redact private data from current
+  files unless consent is recorded. History was refreshed on 2026-12-22 and
+  current references were remapped; no further history rewrite without
+  separate approval. New commits use the GitHub no-reply author address.
 - **Release: one 5.25.0 trust/hardening beta patch, plus a 5.25.1
   installability fix-forward.** Skip 5.26/5.27 milestone numbers; 6.0 only
   after the gates. `v5.25.0` is never moved (RELEASE.md section 7); the
   published tag stays as released and 5.25.1 ships the frontmatter fix. Signed
-  tags if a key is available; the 2026-12-22 history rewrite was separately
-  approved and executed, and no further rewrite runs without separate approval.
-  Non-beta promotion requires all P0 audit items, measured two-host load rates
-  and a completed blind round.
+  tags if a key is available; no history rewrite runs without separate owner
+  approval. Non-beta promotion requires all P0 audit items, measured two-host
+  load rates and a completed blind round.
 
 ## Open questions
 
@@ -1149,9 +1158,9 @@ conditions produce an anecdote, not a result.
 ```sh
 git clone https://github.com/mettbrot0815/taktwerk.git
 pre-commit install
-python scripts/doctor.py
-python scripts/setup_tools.py --dry-run --all
-python scripts/setup_tools.py --all
+python skills/taktwerk/scripts/doctor.py
+python skills/taktwerk/scripts/setup_tools.py --dry-run --all
+python skills/taktwerk/scripts/setup_tools.py --all
 ```
 
 Verification commands: `RELEASE.md` section 3 (canonical list).

@@ -35,8 +35,8 @@ and credit costs, dated and labelled by confidence.
   pocket, energy, emotion, space and contractions (`references/delivery.md`),
   so the vocal changes on purpose instead of reading flat.
 - **Spend guardrails.** The agent asks before every generation, states what it
-  costs (one generation = 2 takes = 10 credits) and reports credits
-  before → after; feedback on a take never counts as a render go.
+  costs (one generation = 2 takes = 10 credits; Max Mode 20, reported) and
+  reports credits before → after; feedback on a take never counts as a render go.
 - **Bring your own text.** A draft, an existing lyric, a translation or a poem
   is reviewed at a stated level **L0–L3**, with the changes shown before
   anything is replaced.
@@ -56,8 +56,8 @@ and credit costs, dated and labelled by confidence.
   diagnoses, never rewrites. QUICK never spawns one.
 - **Optional power tools.** IPA-based rhyme candidates (stress-aware when the
   G2P backend supplies stress), tempo-aware rap-pocket density profiles that
-  flag lines above or below the chosen target, a pronunciation sheet, and a
-  take check with an optional Whisper transcript.
+  flag outliers more than 1.5 syllables/s above or below the chosen target, a
+  pronunciation sheet, and a take check with an optional Whisper transcript.
 
 ## Quick start
 
@@ -99,9 +99,10 @@ explicit `QUICK` or "kurz" switches. A direct request for just a hook, verse,
 16er or chorus skips the mode line and wizard and returns that text as QUICK.
 Otherwise you get one line: DEEP or QUICK, with DEEP named as the default —
 silence, "egal" or just answering the content questions means DEEP. Then at
-most four short questions (theme + who sings to whom; hardness 1–5 + feeling
-word + subgenre; hook sung or rapped plus ad-libs yes/few/no; anything else
-optional), and the agent writes autonomously.
+most four short questions (theme + who sings to whom; genre/subgenre +
+feeling word, plus hardness 1–5 only for rap or rock; hook sung or rapped
+plus ad-libs yes/few/no; anything else optional), and the agent writes
+autonomously.
 
 **DEEP is the default for new full songs**: draft, internal hook candidates,
 rhyme and checker pass (`check_song.py`, `rhyme_lab.py`, `flow_check.py`),
@@ -145,15 +146,23 @@ The one command with the [Skills CLI](https://github.com/vercel-labs/skills):
 npx skills add mettbrot0815/taktwerk
 ```
 
-It detects your agents and asks where to install. Skip the prompts with
+The skill lives in its own folder, `skills/taktwerk/`, so the CLI installs only
+that folder - not `.github/`, the handover, maintainer scripts or fixtures. It
+detects your agents and asks where to install. Skip the prompts with
 `--agent opencode --global` (or `hermes-agent`, `claude-code`, `codex`,
 `cursor`, `gemini-cli`, `github-copilot`, `cline`, `windsurf`).
 
-**Manual install.** Clone the public repo into your agent's skills folder:
+**Manual install.** Clone the public repo, then copy or link only its
+`skills/taktwerk/` folder into your agent's skills directory:
 
 ```sh
-git clone https://github.com/mettbrot0815/taktwerk.git ~/.config/opencode/skills/taktwerk
+git clone https://github.com/mettbrot0815/taktwerk.git ~/taktwerk
+cp -r ~/taktwerk/skills/taktwerk ~/.config/opencode/skills/taktwerk
 ```
+
+On Windows, copy the folder or create a junction:
+`mklink /J "%USERPROFILE%\.config\opencode\skills\taktwerk" "%USERPROFILE%\taktwerk\skills\taktwerk"`.
+Never copy the repository root as the skill folder.
 
 | Agent | Project | Global |
 |---|---|---|
@@ -181,17 +190,20 @@ npx skills check -g --source mettbrot0815/taktwerk   # read-only; exit 1 = updat
 npx skills update -g --source mettbrot0815/taktwerk  # applies it
 ```
 
-For a manual clone, or a symlink/junction to a git checkout, pull instead:
+For a manual clone, or a symlink/junction to the repository's
+`skills/taktwerk/` folder, pull the repository instead:
 
 ```sh
-git -C ~/.config/opencode/skills/taktwerk pull
+git -C ~/taktwerk pull
 ```
 
 `npx skills update` is the wrong tool for a symlinked dev copy: the installer
 tracks a content hash, so it can report an update even when the files are
 current. Use `git pull` there.
 
-The skill also carries a read-only version check that needs no Node:
+The skill also carries a read-only version check that needs no Node. Run the
+command examples in this section and the next two from inside the skill folder
+(`skills/taktwerk/` in a checkout, or your installed `taktwerk` folder):
 
 ```sh
 python scripts/check_update.py
@@ -209,8 +221,8 @@ offline.
 
 ## The checker
 
-Run these on an explicit check request or in DEEP; a QUICK pass does not call
-them.
+Run these from inside the skill folder (`skills/taktwerk/`) on an explicit check
+request or in DEEP; a QUICK pass does not call them.
 
 ```sh
 python scripts/check_song.py song.txt
@@ -240,14 +252,16 @@ verdict. Besides structure and limits, it warns on suspected style tags
 suspected v6.1 clean-lead risk words (explicit terms plus contextual phrases
 such as `big room` or `wide chorus`; bare `big`/`room` in ordinary prose is not
 flagged), full songs whose section headers carry no delivery cue, breath-like
-unknown tags such as `[breath]`, transliterated umlauts at common German stems,
-lines leaning English by a small stop-word heuristic, a Style that never says
-`German vocals`, German section tags, `du`/`Sie` mixing, selected word-order
-calques, and years, digits and common German cardinal number compounds. Warnings
+unknown tags such as `[breath]`, transliterated or dropped umlauts on short
+word lists, lines leaning English by a small stop-word heuristic, a Style that
+never says `German vocals`, German section tags, `du`/`Sie` mixing, a few
+word-order calques, `weil` verb order, clichés and stock phrases, and years,
+digits and common German cardinal number compounds. Warnings
 are judgement calls to surface and accept with a reason, never rules; the
 language checks are spot checks over short lists, not complete detection. It
-cannot reliably detect word-level code-switching. `flow_check.py` warns on both
-over-density and under-density against the selected target. `rhyme_lab.py` and
+cannot reliably detect word-level code-switching. `flow_check.py` warns only on
+outliers more than 1.5 syllables/s above or below the selected target.
+`rhyme_lab.py` and
 `flow_check.py` reject unknown options such as `--rap` with exit 2; pass `--rap`
 only to `check_song.py`.
 
@@ -259,9 +273,10 @@ python scripts/check_jobs.py --strict jobs.json
 
 ## Optional power tools
 
-The core is stdlib-only. The optional tools install into `tools/.venv`; the
-host Python stays clean. They are supported on Windows only. Every install
-needs your explicit yes (and uses the network); preview with `--dry-run`:
+From inside the skill folder: the core is stdlib-only. The optional tools
+install into `tools/.venv`; the host Python stays clean. They are supported on
+Windows only. Every install needs your explicit yes (and uses the network);
+preview with `--dry-run`:
 
 ```sh
 python scripts/setup_tools.py --all --dry-run
@@ -286,23 +301,24 @@ See `tools/README.md`, `tools/g2p/README.md` and `tools/audio/README.md`.
 ## What is inside
 
 ```text
-taktwerk/
+skills/taktwerk/             # the installable skill (Skills CLI copies this folder)
 ├── SKILL.md                 # the method, loaded on use
 ├── references/              # craft, delivery, anti-slop, rap, review, second reader, genres, Suno, workflows, scripts, sources, known issues
-├── scripts/                 # checkers, rhyme_lab, flow_check,
-│                            # check_rap_examples, pronunciation_sheet,
-│                            # setup_tools, doctor, check_update, ranking_form,
-│                            # package_beta, validate_skill
+├── scripts/                 # checkers, rhyme_lab, flow_check, pronunciation_sheet,
+│                            # setup_tools, doctor, check_update, validate_skill
 ├── tools/                   # optional G2P and audio
-├── examples/                # repository-only fixtures; not shipped in the package
 ├── BETA.md                  # 15-minute tester session and report form
-├── HANDOVER.md              # maintainer state, decisions, next moves
-├── QUALITY-TODO.md          # active German rap quality audit roadmap
-├── RELEASE.md               # reusable release checklist and evidence classes
-├── CONTRIBUTING.md          # pull-request checks and rules
-├── CHANGELOG.md
+├── BETA-README.md           # tester README, shipped as README.md in the beta zip
 ├── THIRD-PARTY.md
 └── LICENSE
+
+# repository only (not installed by the Skills CLI, not in the beta zip)
+scripts/                     # maintainer tools: package_beta, ranking_form, check_rap_examples
+examples/                    # fixtures; not shipped in the package
+.github/                     # CI, eval records and fixtures
+docs/                        # maintainer notes and research
+README.md, AGENTS.md, CLAUDE.md, HANDOVER.md, QUALITY-TODO.md, RESEARCH-TODO.md,
+RELEASE.md, RELEASE-READINESS.md, CONTRIBUTING.md, CHANGELOG.md, pyproject.toml
 ```
 
 ## Status and limits
@@ -330,8 +346,9 @@ or launch date. Interfaces and checks may change.
 - **No Suno API client.** It writes text; you paste, your agent sends, or Suno
   MCP (beta) creates from the same fields.
 - **No silent spending.** One generation costs 10 credits (2 takes); Max Mode
-  and some references cost more. Every generation needs a fresh explicit go
-  after the agent names the cost and count; the reply reports credits
+  costs 20 (reported; check the app's charge), and some references cost more.
+  Every generation needs a fresh explicit go after the agent names the cost and
+  count; the reply reports credits
   before → after and stops to ask when the drop is larger than expected.
 - **No moralising.** Hard language and profanity stay when the character and
   genre carry them; the skill does not sand them off or add them as decoration.
