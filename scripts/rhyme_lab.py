@@ -20,10 +20,13 @@ phonemes), phonemizer + eSpeak NG, or epitran. Stdlib only for the core;
 Python 3.12+.
 """
 
+import contextlib
+import io
 import json
 import os
 import re
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -593,6 +596,15 @@ def self_test() -> int:
         assert "limit" in str(exc), exc
     else:
         raise AssertionError("string echo limit was accepted")
+    # --rap is check_song.py's flag; tolerated here so a copied command runs.
+    with tempfile.TemporaryDirectory() as td:
+        path = Path(td) / "song.txt"
+        path.write_text("Ich zähl die Stunden bis der Morgen kommt\n", encoding="utf-8")
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main(["--rap", str(path)])
+        assert code == 0, err.getvalue()
+        assert out.getvalue()
     print("self-test ok")
     return 0
 
@@ -620,6 +632,10 @@ def main(argv: list[str]) -> int:
     while i < len(argv):
         arg = argv[i]
         if arg in ("--internal", "--json"):
+            i += 1
+            continue
+        if arg in ("--rap", "-r"):
+            # check_song.py's flag; accepted here so a copied command does not abort
             i += 1
             continue
         if arg == "--g2p":
