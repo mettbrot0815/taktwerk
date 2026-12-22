@@ -781,7 +781,18 @@ install 17-27 s (was 66-125 s; first cold run pays 56 s plus a 15 s cache save),
 optional-tools job 54-74 s (was 93-163 s), checks job 28-40 s with install
 4-5 s (was 32-52 s, install 9-21 s); the PR no longer waits on a queued macOS
 job. Runner CPU varies (audio self-test 9-17 s), so ranges are wider than the
-install savings.
+install savings. Not adopted: a docs-only fast path (extra conditionals inside
+a required check; revisit only if docs PR wall time matters again) and
+splitting `optional-tools` into parallel jobs (more runner minutes and a
+required-check rename; revisit only if cold-cache runs dominate). No new check
+runner: the local suite is 5 s; cross-checked `RELEASE.md` section 3 against
+`validate.yml` on 2026-12-22 - every canonical command except local-only
+`pre-commit run --all-files` appears in CI (ruff and gitleaks cover it), and
+CI extras are ruff, the lock install, the stress-mark regression and the
+portability `validate_skill --project` without tokens. Add a command-drift
+self-test only if that list diverges. The macOS matrix entry still runs on
+main pushes, so a queued macOS runner can still decide the post-merge run's
+conclusion, never a PR's.
 
 Run the canonical list in `RELEASE.md` section 3. 5.25.0 release (PR #183,
 `a550333`, merge `1549daf`) was its last full run on the uncommitted 5.25.0
