@@ -46,7 +46,14 @@ do not own it.
   delivery/flow pass (`references/delivery.md`, cross-links, `check_song.py`
   bare-header and breath-tag warnings, commit `7578e74`) plus the scale rework
   (`77b75ce`): wizard Q3's number is the hardness meter and the per-section
-  delivery map uses named low/medium/high energy relative to the track.
+  delivery map uses named low/medium/high energy relative to the track; PR
+  #170 (merge `9ec9f55`) refreshed this handover through #169; PR #171 (merge
+  `79bf4e8`) labelled the delivery thresholds as editorial and reconciled the
+  cue-free checker warning; PR #172 (merge `f5f3b8e`): render gate for every
+  generation, version-2 feedback flow that re-fills every brief/package/
+  generation box, DEEP evidence and every warning repeated on every version
+  (`1fb0b3e`, `005932a`), and `flow_check.py`/`rhyme_lab.py` accept `--rap` as
+  a no-op.
   Stale public branches and non-main branches in the
   private reports repo were removed on 2026-12-19; only `main` remains.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
@@ -65,9 +72,9 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-22 after PR #169 (`886a22d`, binding delivery/flow pass and
-hardness-meter/energy-scale rework; post-#157 merges #158-#169, see Git state
-above; PR #156 `ef3ca64`
+Updated 2026-12-22 after PR #172 (`f5f3b8e`, render gate, version-2
+box-by-box flow and repeated evidence; post-#157 merges #158-#172, see Git
+state above; PR #156 `ef3ca64`
 startup-warning register merged; v5.23.2 tagged 2026-12-15; `main` is the
 canonical distribution - see the release item below; B3 prompt fixes and
 packaged-install rerun merged with limits recorded in PR #148; Track C
@@ -87,7 +94,7 @@ Detail lives in `RESEARCH-TODO.md` (Tracks A-D); this is the short list.
 Read each open issue and its comments, then update the cursor below when it
 changes. The mailbox is the source of truth; Discord is notification only.
 
-**Mailbox cursor (2026-12-22):** rechecked during PR #169 and still **0 open
+**Mailbox cursor (2026-12-22):** rechecked before PR #172 and still **0 open
 issues / 0 open PRs** in `owner-local-mailbox`. Earlier owner-directed cleanup (2026-12-19T01:10Z):
 The private mailbox `owner-local-mailbox` has **0 open issues and 0
 open PRs**; issues #5, #8, #9 and #10 are closed as completed with closing
@@ -359,7 +366,10 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
   editorial and not measured.
 - `references/suno-workflows.md`: generate/judge loop, listening order, A/B
   rules and take log, repair without rerolling, Voices/Studio, troubleshooting,
-  render packages and their validator, plans and rights.
+  render packages and their validator, plans and rights; the render gate for
+  every generation (fresh quoted go, price stated up front, credit delta and
+  stop on a mismatch) and the version-2 feedback flow (re-fill every brief,
+  package, generation and evidence box; never swap only STYLE).
 - `references/known-issues.md`: dated register of known issues and evidence
   limits (picker uncertainty, v6.1 stacking, native/eval gaps, checker limits,
   spend, platform, `SKILL.md` size warning, maintainer mailbox limit).
@@ -520,14 +530,15 @@ these.
 ## Verified before handover
 
 Run the canonical list in `RELEASE.md` section 3. Last full run on the
-development host: 2026-12-22 before the PR #169 merge (branch head `77b75ce`),
-all commands passed including `pre-commit run --all-files`;
-`validate_skill.py . --project` valid (454 lines, ~6,598 tokens est. - the
+development host: 2026-12-22 before the PR #172 merge (branch head `005932a`),
+all non-audio commands passed including `pre-commit run --all-files`;
+`validate_skill.py . --project` valid (467 lines, ~6,844 tokens est. - the
 expected >5,000 warning is documented in `references/known-issues.md`). The
-2026-12-21 beta package was also rebuilt to a temp path, inspected (no
-forbidden entries) and its extracted copy passed `validate_skill.py` plus the
-shipped core self-tests. CI runs the core
-and eval
+PR #172 CI run (windows-latest, optional-tools, secret-scan) passed; the
+optional audio tools were not run locally. The 2026-12-21 beta package was
+also rebuilt to a temp path, inspected (no forbidden entries) and its extracted
+copy passed `validate_skill.py` plus the shipped core self-tests. CI runs the
+core and eval
 self-tests on Windows only (Linux and macOS are unsupported); the G2P/audio
 smoke tests run in `optional-tools`; secret scanning runs in pre-commit and in
 the CI `secret-scan` job.
