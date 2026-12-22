@@ -97,8 +97,9 @@ python skills/taktwerk/tools/audio/take_check.py --self-test-align
 
 This is the canonical list. `AGENTS.md`, `CONTRIBUTING.md`, and `HANDOVER.md`
 link here instead of repeating it. `validate_skill.py --tokens` is the only line
-that needs `tiktoken`; CI installs `tiktoken==0.12.0` (and `ruff==0.15.20`) in
-the Windows `checks` job. A bare machine without it reports the format check
+that needs `tiktoken`; CI installs the pins in `.github/ci-requirements.txt`
+(`ruff==0.15.20`, `tiktoken==0.12.0`) in the Windows `checks` job with a pip
+cache keyed on that file. A bare machine without it reports the format check
 passed and token check unavailable (exit 2), never a pass.
 
 `pre-commit` runs `gitleaks`; a secret finding is removed and rotated, never
@@ -126,11 +127,11 @@ allowlisted. CI also runs a dedicated secret-scan job.
 ## 5. CI
 
 - [ ] Every job on the release commit finished `success`: `checks` (Windows
-      core, official), `portability` (Linux/macOS core, best effort /
-      experimental), `optional-tools` (Windows) and `secret-scan`. The ruleset
-      `Protect main` should require `checks (windows-latest)`,
-      `optional-tools` and `secret-scan`; changing the ruleset is an owner
-      action outside this repository.
+      core, official), `portability` (Linux on PRs and main; macOS on main
+      pushes/manual runs; best effort / experimental), `optional-tools`
+      (Windows) and `secret-scan`. The ruleset `Protect main` should require
+      `checks (windows-latest)`, `optional-tools` and `secret-scan`; changing
+      the ruleset is an owner action outside this repository.
 - [ ] Read the failing job, not only the badge. A skipped step is not a pass.
 - [ ] Note the exact commit SHA that was green; later documentation commits do
       not inherit that run.
