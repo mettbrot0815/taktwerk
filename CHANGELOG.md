@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-22: Released 5.25.6: annotated tag `v5.25.6`, pre-release GitHub
+  Release with `taktwerk-beta-5.25.6.zip` (363,667 bytes, SHA-256
+  `95a909c99aece263e8040afdaf28793f7931333d4ebbd8a5d6a63f5d0514d3e8`), and
+  post-publish `npx skills add` check (1 skill, 42 files, version 5.25.6).
+  Docs-only entry; no skill-content change.
 - 2026-12-22: Released 5.25.5: annotated tag `v5.25.5`, pre-release GitHub
   Release with `taktwerk-beta-5.25.5.zip` (361,764 bytes, SHA-256
   `eecc217bfd119c154a710f68205692f7e3d1ce3e684778c13f24fba88ea5ad35`), and

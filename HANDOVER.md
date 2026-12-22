@@ -15,18 +15,16 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.6, on `main` (STYLE tuning-claim warning and A=432 Hz
-  post-shift guidance; tag/release pending owner approval) over 5.25.5,
-  released on `main` (annotated tag `v5.25.5`, pre-release GitHub Release
-  `Taktwerk 5.25.5 (beta)` with asset `taktwerk-beta-5.25.5.zip`, 361,764
-  bytes, SHA-256
-  `eecc217bfd119c154a710f68205692f7e3d1ce3e684778c13f24fba88ea5ad35`);
-  second-reader partial-reply recovery for issue #200. Over 5.25.4, released
-  on `main` (`v5.25.4`, beta zip 361,328 bytes, SHA-256
-  `b33dca434ead0f2a3826c10c3d4f727606668f57c392704d83d5968ab7f9f625`);
-  update-check manifest hash in 5.25.3 and title-warning wording fix in 5.25.4.
-  Prior release `v5.25.2` (`0ad89fe`, beta zip 358,739 bytes, SHA-256
-  `e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`).
+- Version: 5.25.6, released on `main` (annotated tag `v5.25.6`, pre-release
+  GitHub Release `Taktwerk 5.25.6 (beta)` with asset `taktwerk-beta-5.25.6.zip`,
+  363,667 bytes, SHA-256
+  `95a909c99aece263e8040afdaf28793f7931333d4ebbd8a5d6a63f5d0514d3e8`);
+  STYLE tuning-claim warning and A=432 Hz post-shift guidance. Over 5.25.5,
+  released on `main` (`v5.25.5`, beta zip 361,764 bytes, SHA-256
+  `eecc217bfd119c154a710f68205692f7e3d1ce3e684778c13f24fba88ea5ad35`;
+  second-reader partial-reply recovery for issue #200). Prior releases:
+  5.25.4 (`v5.25.4`, 361,328 bytes, title-warning fix), 5.25.3 (update-check
+  manifest hash), 5.25.2 (`0ad89fe`, 358,739 bytes).
 - License: text CC BY 4.0, code MIT.
 
 ## Current state (2026-12-22)
@@ -76,15 +74,15 @@ design. It is not a feature of any band, album, game or agency project.
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
 | Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (42 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
-| Release package | 5.25.5 released (`v5.25.5`, beta zip 361,764 bytes, SHA-256 `eecc217bfd119c154a710f68205692f7e3d1ce3e684778c13f24fba88ea5ad35`); prior `v5.25.4` (361,328 bytes) and `v5.25.2` (358,739 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
+| Release package | 5.25.6 released (`v5.25.6`, beta zip 363,667 bytes, SHA-256 `95a909c99aece263e8040afdaf28793f7931333d4ebbd8a5d6a63f5d0514d3e8`); prior `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
 | Non-beta promotion / beta label | Not ready; beta label intact | All audit P0 items, measured load rate and completed blind round first |
 
 ## Open work and owner actions
 
-1. **Releases 5.25.4 and 5.25.5 done (2026-12-22):** annotated tags and
-   pre-release GitHub Releases with beta zips (asset SHA-256 matches);
+1. **Releases 5.25.4, 5.25.5 and 5.25.6 done (2026-12-22):** annotated tags
+   and pre-release GitHub Releases with beta zips (asset SHA-256 matches);
    post-publish `npx skills add` check passed (1 skill, 42 files, version
-   5.25.5). The next skill-content change bumps to 5.25.7. GitHub web/API
+   5.25.6). The next skill-content change bumps to 5.25.7. GitHub web/API
    merge commits are authored with the account's primary email unless "Keep my
    email addresses private" is enabled in GitHub settings; enable that or merge
    locally before using web merges again.
@@ -111,11 +109,12 @@ design. It is not a feature of any band, album, game or agency project.
    `subagent-review.md` and `SKILL.md` now retry once for `VERDICT`/`HARD
    ERRORS`/`FIRST THREE FIXES` before falling back, with explicit `second
    reader skipped: truncated response` disclosure.
-7. **5.25.6 merged; tag/release pending owner approval (tuning claims):**
-   `tuned to A=432 Hz` in STYLE is not a tuning control (third-party
-   reported); `check_song.py` warns on tuning claims in STYLE, and docs give
-   the post shift (~-31.8 cents; Studio Clip Pitch on Premier/Platinum or
-   DAW). Next version: 5.25.7.
+7. **5.25.6 released (tuning claims):** `tuned to A=432 Hz` in STYLE is not
+   a tuning control (third-party reported); `check_song.py` warns on tuning
+   claims in STYLE, and docs give the post shift (~-31.8 cents; Studio Clip
+   Pitch on Premier/Platinum or DAW). Next version: 5.25.7. Vacci was sent a
+   combined Discord DM prompt (bridge repair + read-only Suno Pro questions);
+   his local bridge was not running yet.
 
 ## Working commands
 
