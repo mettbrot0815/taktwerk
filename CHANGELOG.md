@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-12-22: Recorded PR #173 and #174 in `HANDOVER.md` (Git state and next
+  session header). Docs-only; no skill content change, no renders or credits.
 - 2026-12-22: Updated `README.md` and `BETA-README.md` for the delivery pass,
   render gate, version-2 full-package flow, checker warnings and the `--rap`
   compatibility note. Docs-only; no skill content change, no renders or
