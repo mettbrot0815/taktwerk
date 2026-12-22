@@ -1,10 +1,12 @@
 # Suno: models, fields, tags, settings
 
 Load this before writing a style prompt, formatting lyrics for Suno, or choosing
-a model and sliders. The model family and download rules were rechecked against Suno's help centre
-on 2026-12-11; the v6.1 notes were checked against Suno's v6.1 announcement on
-2026-12-14. Anything marked **(reported)** comes from independent tests and
-is listed with its confidence in `sources.md`.
+a model and sliders. The model family, plan list and pricing rows were
+rechecked against Suno's help centre and pricing page on 2026-12-22; download
+and rights rows were last checked on 2026-12-11; the v6.1 notes were checked
+against Suno's v6.1 announcement on 2026-12-14 and FAQ on 2026-12-22. Anything
+marked **(reported)** comes from independent tests and is listed with its
+confidence in `sources.md`.
 
 ## Contents
 
@@ -16,32 +18,35 @@ typography · Exclude · Pre-flight checklist
 
 | Model | Who has it | Use |
 |---|---|---|
-| `v6` | Pro and Premier, per the v6 FAQ. Platinum pricing says “best models” but does not name v6 | Cleanest control for a dry single lead **if your picker still lists it**; a live picker on 2026-12-18 showed no v6, so never plan around it |
-| `v6.1` | Rolling out to subscribers from 2026-12-14 (official announcement; exact plan gate not named there) | Cleaner vocals, better bracket-cue adherence, longer prompts followed better **(reported)**, but own runs show stadium-choir/hall stacking on hooks; when v6 is absent, use the clean-lead protocol below **(reported)** |
-| `v6-wild` | Pro and Premier, per the v6 FAQ. Platinum model access is not named in that FAQ | Exploration, genre switches, texture, less predictable |
-| `v6.1-wild` | Rolling out with v6.1 (official announcement) | v6.1 improvements plus wider melodic variety per take **(reported)** |
-| `v6-mini` | All plans | Fast and free; sketches and lyric tests |
+| `v6` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); the v6.1 FAQ still says v6 remains in the picker (checked 2026-12-22). One live picker on 2026-12-18 showed no v6, account tier unrecorded | Cleanest control for a dry single lead **if your picker lists it**; check your own picker before planning |
+| `v6.1` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced rolling out to subscribers from 2026-12-14 | Cleaner vocals, better bracket-cue adherence, longer prompts followed better **(reported)**, but own runs show stadium-choir/hall stacking on hooks; when v6 is absent, use the clean-lead protocol below **(reported)** |
+| `v6-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22) | Exploration, genre switches, texture, less predictable |
+| `v6.1-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced with v6.1 | v6.1 improvements plus wider melodic variety per take **(reported)** |
+| `v6-mini` | All plans (v6 FAQ); pricing page lists it as Free's model | Fast and free; sketches and lyric tests |
 
 - **v6 replaced every older model for new generations.** Old songs stay
   playable, shareable, remixable and coverable, but new output uses the current v6 family.
-- **Check the picker; do not assume v6.** Suno's v6.1 FAQ (checked
-  2026-12-18) still says v6 models remain in the model picker, but a live
-  picker on 2026-12-18 showed no v6. The picker wins: if
-  v6 is there and the hook must stay a dry single lead, use it; if v6 is gone,
-  use the v6.1 clean-lead protocol below and expect retries.
+- **Check the picker; do not assume either way.** Suno's v6.1 FAQ (checked
+  2026-12-22) says v6 models remain in the model picker, and the pricing page
+  (checked 2026-12-22) lists v6, v6.1, v6-wild and v6.1-wild for Pro, Premier
+  and Platinum. One live picker on 2026-12-18 showed no v6, but its account tier
+  was not recorded. The picker you see wins: if v6 is there and the hook must
+  stay a dry single lead, use it; if not, use the v6.1 clean-lead protocol below
+  and expect retries.
 - **One generation = 2 takes = 10 credits.** v6 costs the same as previous
-  models did. Max Mode and many image/video references cost more.
+  models did. Max Mode costs double, 20 credits per generation (reported; check
+  the app's charge), and many image/video references cost more.
 - **Max Mode** is worth it for songs over two minutes, covers that must stay
   close to the source, style transfer, and keeping a voice consistent across a
   track. For short sketches, standard mode is enough.
 - **Plans:** Free receives 50 credits that renew daily. Paid tiers are Pro
   (2,500 song credits/month), Premier (10,000) and Platinum (15,000 plus 20,000
-  Visual credits); see `sources.md` for current page dates. The exact v6 model
-  selector eligibility on Platinum is not explicit in the v6 FAQ, even though
-  Platinum pricing advertises access to the best models. Download allowances
-  are separate from generation credits: Free has zero monthly download credits
-  but up to seven one-time lifetime trial downloads; Pro has 20/month, Premier
-  60 and Platinum 120. Studio workflows are not subject to those download limits.
+  Visual credits); see `sources.md` for current page dates. The pricing page
+  (checked 2026-12-22) lists v6, v6.1, v6-wild and v6.1-wild for all three paid
+  tiers; the older v6 FAQ names only Pro and Premier. Download allowances are
+  separate from generation credits: Free has zero monthly download credits but
+  up to seven one-time lifetime trial downloads; Pro has 20/month, Premier 60
+  and Platinum 120. Studio workflows are not subject to those download limits.
   The help-centre page that says there are only two paid plans is older than the
   current pricing page and Platinum FAQ.
 - **Feature gates:** Studio is Premier and up. Replace Section is Pro and up.
@@ -53,10 +58,13 @@ typography · Exclude · Pre-flight checklist
 Pick the model before writing the prompt: v6 rewards precision, v6-wild wants a
 shorter prompt and supplies the surprise, v6-mini is for testing whether a lyric
 sings before spending Pro credits. For a dry single-lead vocal, use **v6 only
-if your picker still offers it**: the same hardened packages stayed 10/10 clean
-on v6 but only 4/10 clean on v6.1. If v6 is gone, run the **v6.1 clean-lead
-protocol** below; do not promise a clean take, budget for 2–4 takes and use the
-repair path when only one section drifts.
+if your picker lists it**. One early combined-package run (2026-12-17) reported
+10/10 clean on v6 against 4/10 on v6.1, but the earlier v6 takes were not
+human-checked for crowd, and a later human pass heard crowd in 12/12 takes that
+Suno's `audio-listen` passed as crowd-free; treat the gap as a lead, not a
+result. If v6 is absent, run the **v6.1 clean-lead protocol** below; do not
+promise a clean take, budget for 2–4 takes and use the repair path when only
+one section drifts.
 
 ### v6.1 notes (reported, checked 2026-12-14)
 
@@ -81,11 +89,13 @@ repair path when only one section drifts.
   `ad-libs` in Style or chorus cues produced a stadium-choir/hall stack on the
   hook. On "Falsch, aber richtig", removing 14 parenthetical ad-libs, `ad-libs`
   from Style and the headers, and widening Exclude moved v6.1 from 0/10 to 4/10
-  fully clean takes; the same hardened packages on v6 stayed 10/10 clean. On
-  "Endlosschleife", all 10 v6.1 takes stacked when the styles or cues carried
-  `doubled`, `harmony stack` or wide reverb on a sung hook. Treat vocal
-  multiplicity as opt-in and keep a lead-only hook dry and close; run data is
-  in `../docs/v6-1-chorus-stacking.md` (repo-only). Independent corroboration
+  fully clean takes in that combined-package run; the same hardened packages
+  had been 10/10 clean on v6 earlier, but those takes were not human-checked
+  for crowd, so treat the gap as a lead, not a result. On "Endlosschleife", all
+  10 v6.1 takes stacked when the styles or cues carried `doubled`,
+  `harmony stack` or wide reverb on a sung hook. Treat vocal multiplicity as
+  opt-in and keep a lead-only hook dry and close; run data is in
+  `../docs/v6-1-chorus-stacking.md` (repo-only). Independent corroboration
   **(reported, 2026-12-16)**: a v6.1-vs-v6 review found v6.1 still doubled
   single-singer lines and added an unprompted crowd sound near the end of a
   duet with no crowd in the prompt. Suno has rolled v6.1 out to subscribers,
@@ -98,8 +108,9 @@ repair path when only one section drifts.
 
 Use this whenever the picker has no v6 and the song needs one dry lead singer.
 The evidence is R1/R2/R4: the combined package change (removing ad-libs/stack
-words and widening Exclude) moved v6.1 from 0/10 to only 4/10 clean — a
-combined-package result, not a per-step measurement, and none of it is a lock.
+words and widening Exclude) moved v6.1 from 0/10 to only 4/10 clean in one run
+— a combined-package result, not a per-step measurement, and none of it is a
+lock (`known-issues.md` §1 has the human-listen caveat).
 The remaining steps below are heuristics from community practice, not measured
 stacking results; treat them as starting points and keep what your own takes
 confirm.
@@ -271,7 +282,7 @@ the prompt tight (120-300 characters, 6-12 descriptors). Suno-specific rules:
 | Style Influence | Loose ↔ Strong | Raise it when the prompt is precise; leave it mid to let Suno interpret |
 | Audio Influence | Appears with an audio upload; higher stays closer to it | Covering a demo while keeping its feel |
 | Audio Strength | Add Vocals; how close the result stays to the uploaded instrumental | Adding vocals without losing the backing |
-| Max Mode | Spends more credits on one generation | Songs over two minutes, close covers, style transfer, voice consistency |
+| Max Mode | Spends more credits on one generation (reported: 2×, 20 credits for 2 takes; check the app's charge) | Songs over two minutes, close covers, style transfer, voice consistency |
 | Vocal Gender | Off / Male / Female | A nudge, not a guarantee; reinforce in Style |
 
 Variety is a five-stop control, not a percentage: 0 Off, 1 Normal, 2 High,
@@ -379,12 +390,12 @@ Rules that keep cues working:
   directions. A whole song on one cue and one pocket risks a uniform render
   even when each line scans.
 
-### Hardness meter (wizard Q3): translating the number
+### Hardness meter (wizard Q3, rap and rock only): translating the number
 
-Wizard Q3 has two separate inputs: a 1–5 **hardness** number ("Wie hart
-trifft's?") and an optional **feeling word**. Hardness is the track's sound
-weight — vocal character and drum/bass weight; the feeling word is its mood
-colour. Neither the number nor the German feeling word enters the Style prompt:
+Wizard Q3 asks for the genre/subgenre from `genres.md`; for rap and rock it also
+asks a 1–5 **hardness** number and an optional **feeling word** (other genres
+skip hardness). Hardness is the track's sound weight — vocal character and
+drum/bass weight; the feeling word is its mood colour. Neither the number nor the German feeling word enters the Style prompt:
 models respond to concrete production directions, not scale numbers
 **(practice)**. Translate both with the tables below.
 
@@ -416,9 +427,9 @@ judgement; the hardness anchors are editorial, not measured.)*
 **Feeling word** (mood colour, separate from hardness): `düster` → dark,
 minor-key, Exclude `cheerful, pop`; `traurig` → melancholic, sparse, held
 notes; `wütend` → aggressive, snarling delivery; `entspannt` → laid-back, warm;
-`euphorisch` → bright, powerful instrumental chorus. Silence at Q3 means
-hardness 3 plus a feeling word derived from theme/subgenre — never default to
-"neutral" **(practice)**.
+`euphorisch` → bright, powerful instrumental chorus. Silence on hardness
+(rap/rock) means 3; a missing feeling word is derived from theme/subgenre —
+never default to "neutral" **(practice)**.
 
 ### Repeat shorthand does not work
 

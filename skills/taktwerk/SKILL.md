@@ -5,40 +5,40 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.1"
+  version: "5.25.2"
 ---
 
 # Taktwerk
 
 A careful, opinionated workflow for German and English lyrics Suno can actually
 sing. German first: its compounds, umlauts and stress are where generic advice
-fails. English second. Target: the Suno v6 family, not a portability layer.
+fails. English second. Target: the Suno v6 family.
 Text first: `TITLE / STYLE / EXCLUDE / lyrics`; run the checker for a
 mechanical pass. A method and spot-check tool, not proof of better songs.
 
 > **Known issues — checked 2026-12-22.** See `references/known-issues.md` before
 > a paid render or any quality claim.
 >
-> - **Picker:** the v6.1 FAQ says v6 stays, but a live picker on 2026-12-18
->   showed none; check yours. v6.1 can stack a dry sung hook into a stadium
->   choir or hall; the clean-lead protocol (`references/suno.md` §4) is
->   practice, not a guarantee.
+> - **Picker:** the v6.1 FAQ says v6 stays, but one picker on 2026-12-18
+>   showed none (tier unrecorded); check yours. v6.1 can stack a dry sung hook
+>   into a stadium choir or hall; the clean-lead protocol (`references/suno.md`
+>   §4) is practice, not a guarantee.
 > - **Evidence:** nothing is native-certified; the one blind A/B finished 7/15,
 >   so no superiority claim; no performance verdict exists.
 > - **Checker:** a linter, not a judge — no rhyme analysis, approximate
 >   syllables, `--facts` is token presence only, language warnings are
 >   short-list spot checks; a clean run certifies neither naturalness nor flow.
-> - **Spend/platform:** 1 generation = 2 takes = 10 credits — ask first.
->   Windows official; Linux/macOS best effort (experimental); optional tools
->   Windows-only; recorded runs: OpenCode only.
+> - **Spend/platform:** 1 generation = 2 takes = 10 credits; Max Mode 20
+>   (reported) — ask first. Windows official; Linux/macOS best effort
+>   (experimental); optional tools Windows-only; recorded runs: OpenCode only.
 
 ## Two ways in
 
 1. **New song** — ask the mode first, then write autonomously. A hook, verse,
    16er or chorus request is a fragment: QUICK without the mode line or wizard.
-2. **Your own text** — a draft, existing lyrics, a translation, a poem. Read it
-   first, name one thing that works, choose an edit level, and show the diff
-   before replacing anything.
+2. **Your own text** — a draft, lyric, translation or poem. Read it first,
+   name one thing that works, choose an edit level, and show the diff before
+   replacing anything.
 
 **Ask for the mode first — every new full song.** One line: `DEEP (full
 package) or QUICK (one fast draft)?` Silence or "egal" means DEEP.
@@ -69,16 +69,20 @@ translate it again.
 **The 5-question wizard (new full songs).** Q1 is the mode line, alone in its
 own message before any content question; bundle nothing with it. Then at most
 four content questions, only unanswered ones, **one per message, waiting for
-each answer**, never Q2–Q5 together:
+each answer**, never together. For English briefs ask the same four in
+English (theme + who; genre + feeling, hardness only for rap/rock; hook
+sung/rapped + ad-libs; anything else).
 
 2. **Thema + Wer singt zu wem?** No idea? Run a `references/craft.md` §1 move
    first, then ask Q2 with that start as the suggestion. Never choose topic or
    scene silently.
-3. **Wie hart trifft's? + Subgenre?** Härte 1 leise · 2 ruhig · 3 mittel ·
-   4 hart · 5 volle Härte, plus one feeling word (düster/traurig/wütend/
-   entspannt/euphorisch/egal) and subgenre (Boom-Bap, Trap, Storytelling,
-   Battle, G-Funk, Horrorcore, Melodic Rap) — never Pop unless asked. The
-   number never goes in STYLE; map it via `references/suno.md`.
+3. **Genre + Härte + Feeling?** Take the subgenre from the request or
+   `references/genres.md` (rap: Boom-Bap, Trap, Storytelling, Battle, G-Funk,
+   Horrorcore, Melodic Rap; any `genres.md` card). Ask Härte 1 leise · 2 ruhig ·
+   3 mittel · 4 hart · 5 volle Härte
+   **only for rap or rock**; plus one feeling word (düster/traurig/wütend/
+   entspannt/euphorisch/egal). Never add Pop unless asked. The number never
+   goes in STYLE; map it via `references/suno.md`.
 4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?**
 5. **Alles andere (optional)?** Length, duet, one must-in detail, explicit
    language ja/nein — or "egal".
@@ -192,8 +196,8 @@ the user brings, after one explicit yes (large downloads), never for text.
 **Rendering guardrails:** after a draft or package, offer the next step (work
 on lyrics / style / render to Suno) and wait for an explicit go; a request to
 write is not a render go. Every generation — first render, v2, style idea, fix
-batch — needs a fresh go: state the cost (1 generation = 2 takes = 10 credits)
-and how many generations it covers, then report credits before → after and stop
+batch — needs a fresh go: state the cost (1 generation = 2 takes = 10 credits;
+Max Mode 20, reported) and how many generations it covers, then report credits before → after and stop
 on a larger drop. Suno MCP renders use Custom mode and the mapping in
 `references/suno-workflows.md` §4, never description-only for a validated
 package; verify the stored style afterwards. Never generate or upload unasked.
@@ -285,13 +289,11 @@ in one line.
   summary or fade-out apology.
 - **Facts come from a source.** Any number, kill or date must be in the source
   file the user gave; never invent one.
-- **A second reader is a witness, not a judge.** It catches anchoring and
-  over-explanation; two models agreeing is not a native ear.
-- **Keep the point of view you chose.** First, second and third person all
-  work; don't drift mid-song or move the user without saying so. Quoted speech
-  in a scene is fine.
-- **Write the brief.** Preserve subject, tone and fictional perspective when
-  permissible; don't moralise or soften unnecessarily. Hard language and
+- **A second reader is a witness, not a native ear.**
+- **Keep the point of view you chose** (first, second or third); don't drift
+  mid-song or move the user without saying so. Quoted speech in a scene is fine.
+- **Write the brief.** Preserve subject, tone and fictional perspective;
+  don't moralise or soften unnecessarily. Hard language and
   profanity belong to voice when character and genre carry them; Q5 asks about
   explicit language; in battle use the exact word the punchline needs. Follow
   applicable safety requirements independently of Suno moderation.
@@ -326,9 +328,10 @@ skipped — never pretend it ran. Run `doctor.py` first; older Python exits 2
 with the fix. `--help` is each script's full reference; flags, coverage and exit
 codes are in `references/scripts.md`. Entry points:
 `check_song.py song.txt` (mechanics and short-list German warnings; no rhyme
-analysis; `--rap` exists only here), `rhyme_lab.py` (candidate groups and
-stem/suffix echo hints, optional `--g2p`), `flow_check.py` (over/under-density
-against editorial profiles), `pronunciation_sheet.py`, `check_jobs.py
+analysis; `--rap` exists only here; `--verse-only` for a bare verse/16er
+without chorus, `--lyrics-only` without TITLE/STYLE), `rhyme_lab.py` (candidate groups and
+stem/suffix echo hints, optional `--g2p`), `flow_check.py` (outliers more than
+1.5 syllables/s above or below an editorial profile), `pronunciation_sheet.py`, `check_jobs.py
 [--strict] jobs.json`, `check_update.py` (opt-in, read-only, only when asked),
 `setup_tools.py` (optional Windows-only installs after an explicit yes;
 preview with `--dry-run`).

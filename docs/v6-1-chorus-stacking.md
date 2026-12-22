@@ -1,8 +1,9 @@
 # v6.1 chorus and hall stacking: own run notes
 
-Evidence base for the stacking guard in `scripts/check_song.py` and
-`scripts/check_jobs.py`, and for the stacking rules in `references/suno.md`
-(§4, §6–§9) and `references/genres.md` (§1–§3). All runs are original test
+Evidence base for the stacking guard in `skills/taktwerk/scripts/check_song.py`
+and `skills/taktwerk/scripts/check_jobs.py`, and for the stacking rules in
+`skills/taktwerk/references/suno.md` (§4, §6–§9) and
+`skills/taktwerk/references/genres.md` (§1–§3). All runs are original test
 songs, rendered in Suno Custom (Advanced) mode in December 2026. No lyrics,
 link IDs or private paths are reproduced here.
 
@@ -36,10 +37,14 @@ section 3.2 (Custom/Advanced, Vocal Gender male, Max Mode off, variety 0).
 parenthetical ad-libs, dropping `ad-libs` from STYLE and the chorus headers,
 and widening EXCLUDE (`backing vocals, gang vocals, crowd noise, reverb, sung
 chorus, autotune`) moved v6.1 from 0/10 confirmed clean to 4/10 fully clean.
-The same hardening on v6 moved 10/10, so the remaining 6/10 drift in R2 is a
-model-version difference, not a package difference. That is why the package
-rules now avoid the stacking vocabulary outright instead of relying on
-Exclude alone.
+The same hardening on v6 moved 10/10 in the earlier run. Read R2's 4/10 against
+R3's 10/10 as a **lead, not a result**: the earlier v6 takes were not
+human-checked for crowd, R1/R2 sliders were not logged and several prompt
+pieces changed together. The 2026-12-18 human pass (§5) heard stadium/crowd
+yelling in 12/12 takes that `audio-listen` passed as crowd-free, so the
+automated clean counts overstate how clean a hook is to a human ear. The
+package rules still avoid the stacking vocabulary outright instead of relying
+on Exclude alone, because the direction was consistent across runs.
 
 ## 2. Song A: exact STYLE, EXCLUDE and hook cues
 
@@ -124,13 +129,16 @@ on all ten clips.
 5. Genre cards whose wall is the point (arena rock, doom, Schlager, Karneval,
    cinematic, medieval rock) label the stack as deliberate and show the dry
    alternative.
-6. Picker reality (2026-12-18): Suno's FAQ says v6 remains in the model
-   picker, but a live picker no longer showed v6. If your picker still has v6
-   and the hook must stay a single dry lead, use v6 (R3 was 10/10 clean). If
-   v6 is gone, use the clean-lead protocol in `references/suno.md` §4: positive
-   solo dry target, chorus lift in instruments, no risk words, solo cues on
-   hook sections, and retries/repair. On v6.1, stripping
-   every trigger and widening Exclude still left only 4/10 fully clean (R2).
+6. Picker reality (rechecked 2026-12-22): Suno's FAQ says v6 remains in the
+   model picker and the pricing page lists v6/v6.1 for Pro, Premier and
+   Platinum; one live picker on 2026-12-18 showed no v6 but the account tier
+   was not recorded. Check your own picker. If it lists v6 and the hook must
+   stay a single dry lead, v6 was the better control in these runs (R3 10/10
+   automated clean, see the caveat above). If v6 is gone, use the clean-lead
+   protocol in `references/suno.md` §4: positive solo dry target, chorus lift
+   in instruments, no risk words, solo cues on hook sections, and
+   retries/repair. On v6.1, stripping every trigger and widening Exclude still
+   left only 4/10 fully clean by `audio-listen` (R2), with the same caveat.
 
 Guard behaviour (`scripts/check_song.py`, reused by `scripts/check_jobs.py`):
 warning only, never an error, for `ad-libs` in STYLE, a stack term plus

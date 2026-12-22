@@ -570,10 +570,12 @@ devoicing, a performer's vowel collapse, accent, cadence or whether the word
 group means anything in context.
 `flow_check.py` estimates syllables/second against an explicit pocket profile
 (`boom-bap-relaxed`, `boom-bap-technical`, `boom-bap-dense`,
-`trap-half-time`, `trap-conversational`, `trap-fast`) or a custom rate, and
-warns when a line falls above or below that target. Its
-profiles are editorial starting points, not scene standards. The legacy
-`--syllables-per-bar` option remains available. It still cannot hear stress,
+`trap-half-time`, `trap-conversational`, `trap-fast`) or a custom rate. It
+warns only on outliers more than 1.5 syllables/s above or below the target;
+lines inside that band are normal variation, because syllable counts are
+approximate and pockets overlap. Its profiles are editorial starting points,
+not scene standards. The legacy `--syllables-per-bar` option remains available.
+It still cannot hear stress,
 syncopation, breath or delivery. `--rap` belongs to `check_song.py`;
 `flow_check.py` and `rhyme_lab.py` reject unknown options with exit 2.
 `pronunciation_sheet.py` is a checklist of hard words, not a prediction.
