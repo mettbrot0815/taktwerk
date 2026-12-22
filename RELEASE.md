@@ -1,14 +1,15 @@
 # Release checklist
 
-A reusable checklist for any release. `QUALITY-TODO.md` holds the live status of
-the *current* release candidate; this file holds the steps that stay the same.
+A reusable checklist for any release. `HANDOVER.md` holds the live one-page
+status of the current release candidate; this file holds the steps that stay
+the same.
 Nothing here replaces evidence: a green checkbox is a completed step, not proof
 of lyric quality.
 
 Version policy, in one line: a bump in `metadata.version` and `pyproject.toml` is
 required when `SKILL.md`, `references/`, `scripts/`, `examples/` or the skill
 description change. Documentation outside the skill (`README.md`, `HANDOVER.md`,
-`QUALITY-TODO.md`, `.github/`) needs a line under `## Unreleased` in
+`.github/`, `archive/`) needs a line under `## Unreleased` in
 `CHANGELOG.md`, not a version bump. **Do not hold an old version on `main` over
 skill-content changes:** `check_update.py` compares versions (and SKILL.md
 content and `metadata.manifest_sha256` at equal versions), so a stale version
@@ -130,11 +131,12 @@ allowlisted. CI also runs a dedicated secret-scan job.
 ## 5. CI
 
 - [ ] Every job on the release commit finished `success`: `checks` (Windows
-      core, official), `portability` (Linux on PRs and main; macOS on main
+      core, official), `portability` (Ubuntu on PRs and main; macOS on main
       pushes/manual runs; best effort / experimental), `optional-tools`
       (Windows) and `secret-scan`. The ruleset `Protect main` should require
-      `checks (windows-latest)`, `optional-tools` and `secret-scan`; changing
-      the ruleset is an owner action outside this repository.
+      `checks (windows-latest)`, `optional-tools`, `portability (ubuntu-latest)`
+      and `secret-scan`; changing the ruleset is an owner action outside this
+      repository.
 - [ ] Read the failing job, not only the badge. A skipped step is not a pass.
 - [ ] Note the exact commit SHA that was green; later documentation commits do
       not inherit that run.
@@ -169,8 +171,8 @@ Blockers for option 3, until explicitly closed:
       `HANDOVER.md`, `AGENTS.md`, examples or maintainer scripts), or state
       that it was not re-verified.
 - [ ] Confirm the release notes and `SKILL.md` version agree.
-- [ ] Update `HANDOVER.md` and `QUALITY-TODO.md` with what shipped and what is
-      still evidence, not assumption.
+- [ ] Update `HANDOVER.md` with what shipped and what is still evidence, not
+      assumption; archive closed history instead of growing it.
 - [ ] If the description changed, run the trigger cases in `.github/eval/`
       before announcing.
 
