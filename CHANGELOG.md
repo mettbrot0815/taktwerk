@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 2026-12-22: Refreshed `HANDOVER.md` through PR #172 (Git state, mailbox
+  recheck, render-gate/version-2 workflow, 2026-12-22 verification run).
+  Docs-only; no skill content change, no renders or credits.
 - 2026-12-22: Tightened render and version-2 guardrails and delivery UX:
   `SKILL.md` and `references/suno-workflows.md` now define the render gate for
   every generation (quote the user's fresh go, state the expected credits and
