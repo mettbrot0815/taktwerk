@@ -45,6 +45,21 @@
   Takedown details stay in owner-local records. No skill-content or
   package-asset change.
 
+## 5.25.6 - 2026-12-22
+
+Tuning-claim limit over 5.25.5, beta label intact. `check_song.py` now warns
+when STYLE carries tuning/frequency claims (`432 Hz`/`440 Hz`/`444 Hz`/`528 Hz`,
+`A=432`/`A=440`, `concert pitch`): prompt text is a style cue, not a tuning
+control. Exact A=432 Hz needs a post pitch shift of about **-31.8 cents**
+(`1200*log2(432/440) = -31.77`; ratio `432/440 = 0.981818`); `suno.md` and
+`known-issues.md` document the math and paths (Studio Clip Settings -> Pitch in
+semitones.cents on Premier/Platinum, help negative-value example still a
+placeholder; otherwise a DAW; resampling to 98.18% speed also lengthens
+~1.85%). `sources.md` records the official Studio pitch pages (checked
+2026-12-22) and the third-party 20-generation no-retune report (low-medium
+confidence); `docs/v6-1-chorus-stacking.md` calls the phrase a style cue, not a
+tuning instruction. Manifest refreshed; no render or audio measurement claimed.
+
 ## 5.25.5 - 2026-12-22
 
 Second-reader recovery fix over 5.25.4, beta label intact. Issue #200 reported

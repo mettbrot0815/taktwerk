@@ -208,6 +208,13 @@ DIRECTION = re.compile(
 )
 NEGATION = re.compile(r"\b(?:no|without|avoid|don['’]?t|not)\s+[\w'’-]+", re.I)
 SHORTHAND = re.compile(r"\b(?:x\s?\d+|\d+\s?x|twice|repeat)\b", re.I)
+# Tuning/frequency words in STYLE are style cues, not a tuning control: Suno
+# has no documented A4-reference field in song creation. Exact A=432 Hz needs
+# about -31.8 cents in post (1200*log2(432/440)). Warning only; spot check.
+TUNING_CLAIM = re.compile(
+    r"\b(?:(?:a\s*=\s*)?(?:432|440|444|528)\s*hz\b|\ba\s*=\s*(?:432|440)\b|concert\s+pitch\b)",
+    re.I,
+)
 # v6.1 can turn a stacking word in Style or a hook cue, next to hall or wide
 # reverb, into a choir or crowd stack on the hook. The guard warns; it never
 # blocks, because a deliberate wall of voices is a valid choice.
@@ -1074,6 +1081,13 @@ def check(
             warnings.append(f"style {len(style)} chars; over 400 usually dilutes")
     for phrase in sorted({m.group(0).lower() for m in NEGATION.finditer(style)} - {"no wave"}):
         warnings.append(f"negation in STYLE: {phrase!r}; put it in EXCLUDE")
+    for claim in sorted({m.group(0).lower() for m in TUNING_CLAIM.finditer(style)}):
+        warnings.append(
+            f"tuning claim in STYLE: {claim!r}; prompt text is a style cue, not a "
+            "tuning control (no A4 reference field). Exact A=432 Hz needs about "
+            "-31.8 cents pitch shift in post (Studio Clip Pitch on Premier/Platinum, "
+            "or a DAW)"
+        )
     if len(exclude) > limits["exclude"]:
         errors.append(f"exclude {len(exclude)} chars > {limits['exclude']}")
     elif len(exclude) > 200:
@@ -1582,6 +1596,16 @@ def self_test() -> int:
             "negation in STYLE" in w
             for w in warns_for(good.replace("English vocals,", "no autotune, English vocals,", 1))
         )
+        tuned = warns_for(
+            good.replace(
+                "raw live mix",
+                "raw live mix, tuned to A=432 Hz concert pitch",
+                1,
+            )
+        )
+        assert any("tuning claim in STYLE" in w and "432 hz" in w for w in tuned), tuned
+        hum = warns_for(good.replace("raw live mix", "raw live mix, 60 Hz hum", 1))
+        assert not any("tuning claim in STYLE" in w for w in hum), hum
         stacked = good.replace(
             "gang vocals, raw live mix",
             "doubled vocal, gang vocals, cathedral reverb, raw live mix",

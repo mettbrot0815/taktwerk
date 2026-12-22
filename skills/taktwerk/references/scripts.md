@@ -41,8 +41,10 @@ flagged), full songs whose headers carry no delivery/arrangement cue,
 breath-like unknown tags, transliterated umlauts at common stems, dropped
 umlauts on a short common-word list, English-leaning lines, a Style that never
 says `German vocals`, German section tags, `du`/`Sie` mixing, a few word-order
-calques, `weil` verb order, clichés and stock phrases at word boundaries, and
-years/digits/number words. Title occurrences are reported as a `title mentions`
+calques, `weil` verb order, clichés and stock phrases at word boundaries,
+tuning claims in STYLE (frequency/concert-pitch words; prompt text is not a
+tuning control - exact A=432 Hz needs about -31.8 cents pitch shift in post),
+and years/digits/number words. Title occurrences are reported as a `title mentions`
 statistic, not a warning: repeating or placing the title is craft guidance
 (`craft.md`, `rap.md`), not a checker rule.
 

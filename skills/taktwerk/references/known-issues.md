@@ -91,6 +91,18 @@ spending, recheck it on your own account.
   another part of the prompt caused it is unverified. Test the same lyric with
   plain `[Verse]` headers before writing guidance from it (pending repository
   decision, 2026-12-18).
+- **Tuning/frequency words in STYLE are not a tuning control (reported; no
+  official A4 setting).** Suno's help documents no A4-reference field in song
+  creation; third-party spectral tests report `432 Hz` prompt text does not
+  retune output. Treat `tuned to A=432 Hz`, `440 Hz` and `concert pitch` as
+  style cues only. Exact A=432 Hz needs post-processing: pitch-shift the
+  render by about **-31.8 cents** (`1200*log2(432/440) = -31.77`; ratio
+  `432/440 = 0.981818`). Studio Clip Settings -> Pitch uses `semitones.cents`
+  (Premier/Platinum; the help page's negative-value example is still a
+  placeholder - verify the sign in the app); otherwise use a DAW. Resampling
+  to 98.18% speed lowers pitch too but lengthens about 1.85% unless
+  time-stretched. `check_song.py` warns on tuning claims in STYLE; warnings are
+  judgement calls, not verdicts.
 
 ## 3. Checker limits
 
@@ -103,9 +115,9 @@ spending, recheck it on your own account.
   limits and missing required sections are errors. Its language checks are spot
   checks over short lists: transliterated umlaut stems, dropped umlauts on a
   short word list, a few word-order calques, `weil` verb order, stock phrases
-  and clichés matched at word boundaries, explicit/contextual v6.1 risk
-  phrases, and digits, years plus common German cardinal number words and
-  compounds. They miss many variants and can flag innocent lines; a risk word
+  and clichés matched at word boundaries, tuning claims in STYLE (`432 Hz`,
+  `440 Hz`, `concert pitch`), explicit/contextual v6.1 risk phrases, and
+  digits, years plus common German cardinal number words and compounds. They miss many variants and can flag innocent lines; a risk word
   such as `big room` or `wide chorus` needs the production phrase, so bare
   `big`/`room` in `big heart` or `living room` does not trigger it. Suspected-
   style-tag, risk-word, bare-header and breath-tag warnings are string

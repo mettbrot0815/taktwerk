@@ -248,6 +248,17 @@ the prompt tight (120-300 characters, 6-12 descriptors). Suno-specific rules:
   language explicitly.
 - **BPM is guidance, not a lock.** `168 BPM` is clearer than `fast`, but do not
   expect sample-accurate tempo.
+- **Frequency/tuning words are style cues, not a tuning control.** Suno has no
+  documented A4-reference field in song creation; third-party tests report
+  `432 Hz` prompt text does not retune output. Treat `tuned to A=432 Hz`,
+  `440 Hz` or `concert pitch` as style flavor, never a guarantee. For true
+  A=432 Hz, pitch-shift the rendered audio by about -31.8 cents in post
+  (`1200*log2(432/440) = -31.77`; ratio `432/440 = 0.981818`): Studio Clip
+  Settings -> Pitch uses `semitones.cents` (Premier/Platinum; the help page's
+  negative-value example is still a placeholder, verify the sign in the app),
+  or use a DAW. Resampling to 98.18% speed also lowers pitch but lengthens
+  about 1.85%; time-stretch back if tempo must stay. Verify with a tuner.
+  **(reported + practice)**
 - **One lead voice unless stacking is intended.** Do not use multiplicity
   words (`doubled`, `double-tracked`, `harmony stack`, `layered harmonies`,
   `gang vocals`, `gang shouts`, `choir`, `crowd`, `call-and-response`) or

@@ -257,8 +257,10 @@ flagged), full songs whose section headers carry no delivery cue, breath-like
 unknown tags such as `[breath]`, transliterated or dropped umlauts on short
 word lists, lines leaning English by a small stop-word heuristic, a Style that
 never says `German vocals`, German section tags, `du`/`Sie` mixing, a few
-word-order calques, `weil` verb order, clichés and stock phrases, and years,
-digits and common German cardinal number compounds. Warnings
+word-order calques, `weil` verb order, clichés and stock phrases, tuning
+claims in STYLE (frequency/concert-pitch words; prompt text is not a tuning
+control), and years, digits and common German cardinal number compounds.
+Warnings
 are judgement calls to surface and accept with a reason, never rules; the
 language checks are spot checks over short lists, not complete detection. It
 cannot reliably detect word-level code-switching. `flow_check.py` warns only on

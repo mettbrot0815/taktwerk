@@ -181,8 +181,9 @@ human ear. Removing `battle rap`, `chorus lift from drums and bass`,
 `concert pitch` and `full beat` coincided with crowd disappearing in the two
 diagnostic clips. This is a signal, not a single-term cause: several prompt
 pieces changed together and only one batch (2 takes) was run. In particular
-432 Hz/concert pitch is a tuning instruction; its removal does not establish
-that it triggered crowd. The earlier 12 takes also showed the old R3 10/10
+432 Hz/concert pitch is a style cue, not a verified tuning control (see
+`references/known-issues.md`; `check_song.py` warns on it); its removal does
+not establish that it triggered crowd. The earlier 12 takes also showed the old R3 10/10
 clean v6 result did not reproduce on the Arm B package in this run (v6
 control 0/2, one hall TRACE and one backing), though package and slider
 settings differ. No claim beyond this run; keep changes one variable at a

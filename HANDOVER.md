@@ -15,9 +15,11 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.5, released on `main` (annotated tag `v5.25.5`, pre-release
-  GitHub Release `Taktwerk 5.25.5 (beta)` with asset `taktwerk-beta-5.25.5.zip`,
-  361,764 bytes, SHA-256
+- Version: 5.25.6, on `main` (STYLE tuning-claim warning and A=432 Hz
+  post-shift guidance; tag/release pending owner approval) over 5.25.5,
+  released on `main` (annotated tag `v5.25.5`, pre-release GitHub Release
+  `Taktwerk 5.25.5 (beta)` with asset `taktwerk-beta-5.25.5.zip`, 361,764
+  bytes, SHA-256
   `eecc217bfd119c154a710f68205692f7e3d1ce3e684778c13f24fba88ea5ad35`);
   second-reader partial-reply recovery for issue #200. Over 5.25.4, released
   on `main` (`v5.25.4`, beta zip 361,328 bytes, SHA-256
@@ -82,7 +84,7 @@ design. It is not a feature of any band, album, game or agency project.
 1. **Releases 5.25.4 and 5.25.5 done (2026-12-22):** annotated tags and
    pre-release GitHub Releases with beta zips (asset SHA-256 matches);
    post-publish `npx skills add` check passed (1 skill, 42 files, version
-   5.25.5). The next skill-content change bumps to 5.25.6. GitHub web/API
+   5.25.5). The next skill-content change bumps to 5.25.7. GitHub web/API
    merge commits are authored with the account's primary email unless "Keep my
    email addresses private" is enabled in GitHub settings; enable that or merge
    locally before using web merges again.
@@ -108,7 +110,12 @@ design. It is not a feature of any band, album, game or agency project.
 6. **5.25.5 released (issue #200):** a truncated DEEP second-reader reply;
    `subagent-review.md` and `SKILL.md` now retry once for `VERDICT`/`HARD
    ERRORS`/`FIRST THREE FIXES` before falling back, with explicit `second
-   reader skipped: truncated response` disclosure. Next version: 5.25.6.
+   reader skipped: truncated response` disclosure.
+7. **5.25.6 merged; tag/release pending owner approval (tuning claims):**
+   `tuned to A=432 Hz` in STYLE is not a tuning control (third-party
+   reported); `check_song.py` warns on tuning claims in STYLE, and docs give
+   the post shift (~-31.8 cents; Studio Clip Pitch on Premier/Platinum or
+   DAW). Next version: 5.25.7.
 
 ## Working commands
 
