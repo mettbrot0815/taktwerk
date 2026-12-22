@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- 2026-12-22: Easier human feedback. New
+  `.github/eval/pilot/r2/make_listener_page.py` builds one self-contained
+  listener page per round-2 pack (`T04.html`-`T06.html`, generated locally in
+  `out/blind-test-r2/send/`, never committed): eligibility check, big A/B
+  buttons, optional confidence and reason, one-tap save of the same `T0x.md`
+  with only the answer block filled (stimuli byte-identical, `decode.py`
+  unchanged), plus a copyable answer-block fallback. `session.html` now opens
+  in the facilitator view (`Sitzungsleitung`), with a plain participant note,
+  collapsed setup and the non-official quick round demoted behind the toggle;
+  `docs/session.html` regenerated. Runbook/pre-reg got the matching notes
+  (amendment 2026-12-22, before distribution). Eval tooling and docs only; no
+  skill content change, no renders or credits.
 - 2026-12-22: Added the Taktwerk brand assets in `docs/brand/`
   (`logo.png`, `logo.svg`, `banner.png`: metronome-T emblem with orange
   pendulum, Impact wordmark with orange block) and the banner in `README.md`.
