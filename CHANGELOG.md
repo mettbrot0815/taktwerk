@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- 2026-12-22: Tightened render and version-2 guardrails and delivery UX:
+  `SKILL.md` and `references/suno-workflows.md` now define the render gate for
+  every generation (quote the user's fresh go, state the expected credits and
+  generation count, record before → after and stop on a larger drop), the
+  feedback → version 2 flow (name text vs style, edit level, re-fill every
+  brief/package/generation box, re-check the full package including a pasted
+  style prompt), and repeat the DEEP evidence block
+  plus every checker warning on every version. `flow_check.py` and
+  `rhyme_lab.py` accept `--rap` as a no-op so a copied `check_song.py` command
+  runs; self-tests cover it. `metadata.version` stays `5.23.2` (post-tag rule).
+  No renders or credits.
 - 2026-12-22: Labeled the delivery-pass thresholds and hardness-meter anchors
   as editorial starting points, and reconciled the cue-free case with the
   checker: `delivery.md` §6/§7 now say explicitly that `check_song.py` warns on
