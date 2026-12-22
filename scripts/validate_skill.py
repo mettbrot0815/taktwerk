@@ -103,6 +103,36 @@ def frontmatter(text: str) -> tuple[dict, str]:
     return data, text[end + 4 :]
 
 
+def frontmatter_scalar_errors(text: str) -> list[str]:
+    """Invalid YAML in top-level plain frontmatter scalars.
+
+    A plain (unquoted) YAML scalar cannot contain ``: ``; strict parsers used
+    by skill installers reject the whole SKILL.md. The minimal frontmatter()
+    parser below accepts it, so flag it explicitly (seen in 5.25.0 with an
+    unquoted ``Core scripts: ...`` compatibility value).
+    """
+    errors: list[str] = []
+    normalized = text.replace("\r\n", "\n")
+    if not normalized.startswith("---"):
+        return errors
+    end = normalized.find("\n---", 3)
+    if end < 0:
+        return errors
+    for line in normalized[3:end].splitlines():
+        if not line or line[0] in " \t#" or ":" not in line:
+            continue
+        key, _, value = line.partition(":")
+        value = value.strip()
+        if not value or value[0] in "\"'|>":
+            continue
+        plain = re.split(r"\s#", value, maxsplit=1)[0]
+        if ": " in plain:
+            errors.append(
+                f"frontmatter {key.strip()}: unquoted ': ' in plain scalar (invalid YAML)"
+            )
+    return errors
+
+
 def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     """Return (errors, stats) for one skill folder."""
     path = skill / "SKILL.md"
@@ -115,7 +145,7 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
         }
     text = path.read_text(encoding="utf-8")
     meta, body = frontmatter(text)
-    errors: list[str] = []
+    errors: list[str] = frontmatter_scalar_errors(text)
 
     name = meta.get("name", "")
     if not name:
@@ -319,6 +349,26 @@ def self_test() -> int:
             ),
         )
         assert any("XML" in e for e in check_skill(xml)[0])
+        # Plain YAML scalars cannot contain ': '; strict installers reject the
+        # whole SKILL.md (5.25.0 regression). Quoted values stay valid.
+        bad_compat = make(
+            "badcompat",
+            "---\nname: badcompat\ndescription: a test skill\n"
+            "compatibility: Python 3.12+. Core scripts: Windows official\n"
+            'metadata:\n  version: "1.2.3"\n---\nBody.\n',
+        )
+        assert any("invalid YAML" in e for e in check_skill(bad_compat)[0]), check_skill(
+            bad_compat
+        )[0]
+        quoted_compat = make(
+            "quotedcompat",
+            "---\nname: quotedcompat\ndescription: a test skill\n"
+            'compatibility: "Python 3.12+. Core scripts: Windows official"\n'
+            'metadata:\n  version: "1.2.3"\n---\nBody.\n',
+        )
+        assert not any("invalid YAML" in e for e in check_skill(quoted_compat)[0]), check_skill(
+            quoted_compat
+        )[0]
         missing_ref = make(
             "refskill", _skill_text(name="refskill", extra="See references/nope.md.")
         )

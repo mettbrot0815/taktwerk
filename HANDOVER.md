@@ -13,19 +13,30 @@ do not own it.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
-- Version: 5.25.0, pending in the local hardening tree (uncommitted on
-  `release/5.25.0-hardening`); the latest tag and public release is `v5.24.0`
-  on `51c8eb9`, 2026-12-22. Nothing is committed, pushed, tagged or released
-  until the tested local diff is approved.
-- Local 5.25.0 hardening tree (2026-12-22, uncommitted): branch
-  `release/5.25.0-hardening` off `main` `1f7d6e6` (PR #182 merge), 33 tracked
-  files modified plus new `references/scripts.md`; audit/recommendation files
-  and probes stay outside git under `taktwerk-business/reviews/skill-audits/`.
-  Stop point: present the tested diff first; no commit, push, tag, release,
-  ruleset change, history rewrite, credit spend or human recruitment without
-  approval.
-- Git state: `main` holds the `v5.24.0` beta release (pre-release GitHub
-  Release, 2026-12-22) plus the earlier post-`v5.23.2` work:
+- Version: 5.25.1, installability fix on `release/5.25.1-install-fix` off
+  `main` `6732902` (PR #183 merge), pending merge and release. The latest
+  published tag is `v5.25.0` on `6732902` (2026-12-22), whose `SKILL.md`
+  frontmatter breaks `npx skills add` strict YAML; the previous release is
+  `v5.24.0` on `51c8eb9`.
+- 5.25.0 release (2026-12-22): branch `release/5.25.0-hardening` off `1f7d6e6`
+  (PR #182 merge), 33 tracked files plus new `references/scripts.md`, merged in
+  PR #183 (`15522b6`, merge `6732902`); annotated tag `v5.25.0`;
+  pre-release GitHub Release `Taktwerk 5.25.0 (beta)` with asset
+  `taktwerk-beta-5.25.0.zip` (355,125 bytes, SHA-256
+  `584dcab530791447648443f5601fc2389849ab4d5b4a25d9bcc43bf394bfeb2a`); PR CI
+  run 50975485557 and post-merge run 50975827294 green on all five jobs.
+  Audit/recommendation files and probes stay outside git under
+  `taktwerk-business/reviews/skill-audits/`. `Protect main` (ruleset 29248242)
+  now requires `checks (windows-latest)`, `optional-tools` and `secret-scan`,
+  with no bypass actors; no history rewrite and no credits spent.
+- 5.25.1 fix (pending): quote the `compatibility` frontmatter scalar, make
+  `validate_skill.py` reject unquoted `: ` in top-level plain scalars with a
+  self-test, bump the version and rebuild the beta zip. Post-release
+  `npx skills add` verification failed on 5.25.0 and passes locally on this
+  branch; details in "Verified before handover" below.
+- Git state: `main` holds the `v5.25.0` beta release (pre-release GitHub
+  Release, 2026-12-22; install broken, 5.25.1 pending) plus the earlier
+  post-`v5.23.2` work:
   audit, tooling, eval and docs PRs through #167 (merge `f62528c`, 2026-12-21;
   base PR #145 `45da28e`): native-review page, Windows-only support, B4
   experiment, review notes/line fixes, `Posten/Kosten` correction, v6.1
@@ -88,13 +99,19 @@ do not own it.
 
 ## Next session — open items
 
-**Updated 2026-12-22 — 5.25.0 hardening (local only).** On branch
-`release/5.25.0-hardening` off `1f7d6e6`, currently uncommitted: PR1 trust/
-drift/consent/privacy/CI/package fixes, PR2 checker probe fixes and claim
-narrowing, PR3 `SKILL.md` trim to 4,908 `cl100k_base` tokens (350 lines), and
-the 5.25.0 bump with rebuilt beta zip. Method and features are frozen for
-evidence. **Blocked on the owner before any broader claim or non-beta
-invitation:**
+**Updated 2026-12-22 — 5.25.0 released, 5.25.1 install fix pending.** 5.25.0
+shipped via PR #183 (`15522b6`, merge `6732902`), annotated tag `v5.25.0` and
+pre-release GitHub Release (asset above); CI was green on PR and post-merge
+runs, and `Protect main` now requires `checks (windows-latest)`,
+`optional-tools` and `secret-scan`. The post-publish `npx skills add` check
+(RELEASE.md section 8) failed with a strict YAML parse error: the rewritten
+`compatibility` scalar was unquoted and contained `: ` (`Core scripts: ...`).
+5.25.1 quotes it, adds a validator self-test for unquoted `: ` in top-level
+frontmatter plain scalars, and rebuilds the beta zip (no body/behaviour change;
+body tokens stay 4,908 `cl100k_base` / 4,848 `o200k_base`). PR1-3 content
+(trust/consent/privacy/CI/package, checker probes and claims narrowing, trimmed
+`SKILL.md`) is in 5.25.0. Method and features remain frozen for evidence.
+**Blocked on the owner before any broader claim or non-beta invitation:**
 
 1. Full pre-registered blind round 2 on the frozen version: 30–40 briefs ×
    3–6 listeners with the registered cluster-aware primary analysis. Publish
@@ -118,8 +135,11 @@ Defer the Song Blueprint, five user jobs, structured Song Package,
 `take_check` loop, and metrics dashboard/outcomes ledger. Product shape through
 6.0: a focused German-first Suno Skill; revisit an optional Blueprint only
 afterward. **Non-beta promotion** requires all P0 audit items, a measured load
-rate and a completed blind round. **Stop before** push, tag, release,
-branch-protection change, history rewrite, credit spend or recruitment.
+rate and a completed blind round. The 5.25.0 commit, PR, ruleset update, tag
+and release were approved and executed; further tags, releases, history
+rewrite, credit spend or recruitment still need owner approval. **Post-release
+open item:** ship 5.25.1 and re-run `npx skills add` from GitHub, then annotate
+the v5.25.0 release as superseded.
 
 Updated 2026-12-22 after PR #176 (`51c8eb9`, release 5.24.0; PR #172
 `f5f3b8e` render gate, version-2 box-by-box flow and repeated evidence, PR
@@ -268,7 +288,8 @@ kept only as history and no longer count. See the ledger above.
   decision; take 2's duet cause is unverified).
 - **Reports-repo protection: decided 2026-12-18 - keep private, accept the
   GitHub Free limit.** Public `mettbrot0815/taktwerk` main stays protected
-  (active ruleset `29248242`, requires `checks (windows-latest)`). The separate
+  (active ruleset `29248242`, requires `checks (windows-latest)`, `optional-tools`
+  and `secret-scan` since 2026-12-22). The separate
   private reports repo stays private and unprotected: GitHub Free rejects branch
   protection/rulesets on private repos (verified 403 on 2026-12-18) and rejects
   read/triage collaborator roles there (verified 422). Making it public just for
@@ -286,6 +307,10 @@ kept only as history and no longer count. See the ledger above.
   Owner decision 2026-12-15: the zip is deprioritised - updates ship via
   `main` (`npx skills add` / git clone), which is how the friend installs
   (the 5.24.0 zip is still built for the release asset).
+  `v5.25.0` was tagged and published 2026-12-22 (PR #183, merge `6732902`,
+  option 2, beta label intact) with the trust/checker/blob hardening; its
+  post-publish `npx skills add` check then failed on invalid frontmatter YAML,
+  so `v5.25.1` is the pending fix-forward (tag `v5.25.0` stays untouched).
   Blockers for anything broader than beta remain B1, a completed round 2
   and a listened render. If the skill is installed elsewhere as a copy (not
   a junction), refresh that copy from `main`.
@@ -585,8 +610,9 @@ The binding workflow since 5.11.7, defined in `SKILL.md`:
 ## Open quality evidence
 
 The German-rap implementation baseline shipped in 5.11.7; metadata version
-5.25.0 is pending in the local hardening tree (last tagged release: `v5.24.0`).
-What remains open is evidence, not an unmerged feature branch:
+5.25.1 is the pending installability fix over released 5.25.0 (latest tag
+`v5.25.0`; previous release `v5.24.0`). What remains open is evidence, not an
+unmerged feature branch:
 
 - **Native review.** 5.25.0 changes the target: fixture reviews recorded here
   stay as history and **no longer count** toward any quality claim. New gate:
@@ -640,10 +666,10 @@ What remains open is evidence, not an unmerged feature branch:
 A clean checker run, a green CI matrix or a second-reader verdict closes none of
 these.
 
-## Claims and evidence ledger (5.25.0)
+## Claims and evidence ledger (5.25.x)
 
-Facts and decisions as of 2026-12-22 in the local hardening tree. Nothing in the
-right column is achieved yet.
+Facts and decisions as of 2026-12-22: 5.25.0 is released; 5.25.1 is the pending
+installability fix over it. Nothing in the right column is achieved yet.
 
 | Claim | Status | Gate / next evidence |
 |---|---|---|
@@ -655,30 +681,27 @@ right column is achieved yet.
 | Two-host loading | Not measured: only OpenCode recorded (rerun 8/12 loaded, 4 unassisted; W14-2 unassisted twice) | Second named host load rate; ≥95% two-host load gate; never claim two hosts before it |
 | OS support | Windows official; Linux/macOS best effort (experimental) core CI; doctor reports tier; optional tools Windows-only | Keep tier labels; do not claim tested parity |
 | Privacy and consent | Current tracked files redacted/genericized and consent wording added; Git history still holds removed names/handles; public feedback template warns | Consent required before naming anyone; history rewrite needs separate approval (not done); explicit yes before every optional install, including DEEP gruut |
-| Release package | 5.25.0 uncommitted local hardening branch; beta zip drops `CHANGELOG.md`; final checks below | Show tested local diff; commit/push/tag/release/ruleset change need approval; signed tag if key available |
+| Install path (`npx skills add`) | 5.25.0 broken: strict YAML rejects the unquoted `Core scripts: ...` in `compatibility` (Skills CLI 1.12.1, isolated home; `v5.24.0` control installed). 5.25.1 quotes it; local preview install succeeds | Merge, tag and release 5.25.1, then re-run `npx skills add mettbrot0815/taktwerk --agent opencode --global` from GitHub; annotate the v5.25.0 release as superseded |
+| Release package | 5.25.0 released (`v5.25.0` on `6732902`, asset 355,125 bytes, five CI jobs green); 5.25.1 pending with rebuilt beta zip (355,601 bytes) that drops `CHANGELOG.md` | 5.25.1 PR CI, tag and prerelease; signed tags only when a key exists; no history rewrite |
 | Non-beta promotion / beta label | Not ready; beta label intact | All P0 audit items + measured load rate + completed blind round first |
 
 ## Verified before handover
 
-Run the canonical list in `RELEASE.md` section 3. Last full run on the
-development host: 2026-12-22 on the local uncommitted 5.25.0 hardening tree
-(HEAD `1f7d6e6` plus the working diff; `pre-commit run --all-files` passed
-after fixing mixed line endings in two files). Every canonical command passed:
-`validate_skill.py . --project --tokens` valid (350 lines, 671-char
-description, ~4,703 chars/4 est., 4,908 `cl100k_base` / 4,848 `o200k_base`
-tokens against the 5,000 limit), all core and eval self-tests, `--check` page
-syncs, both example checks and `check_jobs.py --strict
-examples/jobs-example.json` (clean). `ruff check .` and `ruff format --check .`
-passed. The audit probes in `taktwerk-business` also passed.
+Run the canonical list in `RELEASE.md` section 3. 5.25.0 release (PR #183,
+`15522b6`, merge `6732902`) was its last full run on the uncommitted 5.25.0
+tree: every canonical command passed (`pre-commit`, ruff, validator
+`--project --tokens` at 350 lines / 4,908 `cl100k_base` / 4,848 `o200k_base`,
+all core and eval self-tests, page `--check` syncs, examples and
+`check_jobs.py --strict`, plus external audit probes). PR CI run 50975485557
+and post-merge run 50975827294 both succeeded on all five jobs:
+`checks (windows-latest)`, `portability (ubuntu-latest)`,
+`portability (macos-latest)`, `optional-tools` and `secret-scan`.
 
-`package_beta.py` built `dist/taktwerk-beta-5.25.0.zip` (355,125 bytes,
-SHA-256 `584dcab530791447648443f5601fc2389849ab4d5b4a25d9bcc43bf394bfeb2a`),
-43 entries, closed manifest, no forbidden entries (`CHANGELOG.md`,
-`HANDOVER.md`, examples, `.github`, eval, caches), and includes
-`references/scripts.md`. Extracting the zip into an empty directory passed
-`validate_skill.py .` and the shipped core self-tests (`doctor`, `check_song`,
-`check_jobs`, `check_update`, `rhyme_lab`, `flow_check`, `pronunciation_sheet`,
-`setup_tools`).
+5.25.0 package: `dist/taktwerk-beta-5.25.0.zip` (355,125 bytes, SHA-256
+`584dcab530791447648443f5601fc2389849ab4d5b4a25d9bcc43bf394bfeb2a`), 43
+entries, closed manifest, no forbidden entries (`CHANGELOG.md`, `HANDOVER.md`,
+examples, `.github`, eval, caches), includes `references/scripts.md`; clean
+extraction passed `validate_skill.py .` and the shipped core self-tests.
 
 Clean OpenCode check from that zip (`run_suite.py --package-zip`, isolated
 config home, `--standalone`, OpenCode 2.6.6, model
@@ -690,10 +713,42 @@ out at 180 s on the free endpoint with no events; it is recorded as a local
 timeout, not a sample or a package failure. This is one installed load proof,
 not a load-rate measurement or quality evidence.
 
-CI has not run on this uncommitted tree; the last green CI run was for the
-5.24.0 release merge (PR #176). Optional audio tools were not run locally; the
-G2P/audio smoke tests run in CI `optional-tools`; secret scanning runs in
-pre-commit and the CI `secret-scan` job.
+Post-release `npx skills add` check (RELEASE.md section 8, Skills CLI 1.12.1,
+isolated temporary home): **failed on 5.25.0** with
+`[SKILLS_SKILL_SKIPPED] ... YAML parse error: Nested mappings are not allowed
+in compact mappings` at `compatibility: Python 3.12+. Core scripts: ...`, then
+`[SKILLS_NO_VALID_SKILLS]`, exit 1. PyYAML `safe_load` also rejects the
+frontmatter (`mapping values are not allowed here`). Control: `skills add` on a
+`v5.24.0` clone in the same isolated setup installed 1 skill, exit 0. The
+unquoted `: ` entered with the 5.25.0 compatibility rewrite; 5.24.0 used
+semicolons.
+
+5.25.1 fix verification on `release/5.25.1-install-fix` (off `6732902`: quoted
+`compatibility`, validator scalar check + self-test, version bump; no body or
+checker change):
+
+- `python scripts/validate_skill.py . --project --tokens`: valid, 350 lines,
+  671-char description, ~4,703 chars/4 est., 4,908 `cl100k_base` / 4,848
+  `o200k_base`; `--self-test` ok; PyYAML `safe_load` parses the frontmatter
+  (version 5.25.1).
+- `pre-commit run --all-files`, `ruff check .`, `ruff format --check .`:
+  passed. All canonical core and eval self-tests, page `--check` syncs, example
+  checks and `check_jobs.py --strict examples/jobs-example.json`: passed on the
+  development host.
+- `package_beta.py` built `dist/taktwerk-beta-5.25.1.zip` (355,601 bytes,
+  SHA-256 `08406a251d32a9b17f5c4bf79316f4e61f09bcfdcc526df38543883511614ac5`),
+  43 entries, closed manifest, no forbidden entries; clean extraction into an
+  empty directory passed `validate_skill.py .`, strict YAML frontmatter parse
+  and all 8 shipped core self-tests (`doctor`, `check_song`, `check_jobs`,
+  `check_update`, `rhyme_lab`, `flow_check`, `pronunciation_sheet`,
+  `setup_tools`).
+- Local `npx skills add <temp clone with fixed SKILL.md> --agent opencode
+  --global -y` (Skills CLI 1.12.1, fresh isolated home): installed 1 skill,
+  exit 0; installed `SKILL.md` shows `version: "5.25.1"`.
+- Not yet verified at this commit: PR CI, merge/tag/release for 5.25.1, and
+  `npx skills add` from GitHub `main` (recorded in the post-release docs PR).
+  Optional G2P/audio self-tests were not run locally; CI `optional-tools` runs
+  them. No native, performance or superiority evidence is added.
 
 ## Decisions
 
@@ -838,10 +893,13 @@ pre-commit and the CI `secret-scan` job.
   the feedback template and missing label; redact third-party names/handles/
   mailbox from current files unless consent is recorded. Redaction does not
   purge Git history; purging needs separate approval.
-- **Release: one 5.25.0 trust/hardening beta patch.** Skip 5.26/5.27 milestone
-  numbers; 6.0 only after the gates. Signed tags if a key is available; no
-  history rewrite without separate approval. Non-beta promotion requires all
-  P0 audit items, measured two-host load rates and a completed blind round.
+- **Release: one 5.25.0 trust/hardening beta patch, plus a 5.25.1
+  installability fix-forward.** Skip 5.26/5.27 milestone numbers; 6.0 only
+  after the gates. `v5.25.0` is never moved (RELEASE.md section 7); the
+  published tag stays as released and 5.25.1 ships the frontmatter fix. Signed
+  tags if a key is available; no history rewrite without separate approval.
+  Non-beta promotion requires all P0 audit items, measured two-host load rates
+  and a completed blind round.
 
 ## Open questions
 
@@ -880,11 +938,12 @@ pre-commit and the CI `secret-scan` job.
 ## Next moves
 
 Gates, freeze and stop point are in "Next session — open items", the claims
-ledger above and Decisions. Priority order on the local 5.25.0 tree:
+ledger above and Decisions. 5.25.0 is released; priority order on the pending
+5.25.1 tree:
 
-1. Present the tested local 5.25.0 diff; on approval decide commit/push/tag/
-   release and ruleset changes. No remote action before that.
-2. Freeze 10–12 real outputs from the tagged 5.25.0 skill, then recruit 3
+1. Merge/tag/release 5.25.1 after CI, verify `npx skills add` from GitHub in an
+   isolated home, and annotate the v5.25.0 release as superseded.
+2. Freeze 10–12 real outputs from the released 5.25.x skill, then recruit 3
    independent native German speakers (minimum tier 2, never owner + one;
    read-aloud/rap primary, page-only labelled separately).
 3. Run full R2 (30–40 briefs × 3–6 listeners, cluster-aware primary); publish
