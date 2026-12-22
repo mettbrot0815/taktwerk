@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-22: Updated `README.md` and `BETA-README.md` for the delivery pass,
+  render gate, version-2 full-package flow, checker warnings and the `--rap`
+  compatibility note. Docs-only; no skill content change, no renders or
+  credits.
 - 2026-12-22: Refreshed `HANDOVER.md` through PR #172 (Git state, mailbox
   recheck, render-gate/version-2 workflow, 2026-12-22 verification run).
   Docs-only; no skill content change, no renders or credits.
