@@ -14,8 +14,8 @@ do not own it.
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Skill entry point: `SKILL.md` (folder name must stay `taktwerk`)
 - Version: 5.24.0, public beta (metadata version on `main`; `v5.24.0` is the
-  latest tag, 2026-12-22). Post-tag commits ship via `main`; bump deliberately
-  at the next tagged release.
+  latest tag, on `51c8eb9`, 2026-12-22). Post-tag commits ship via `main`; bump
+  deliberately at the next tagged release.
 - Git state: `main` holds the `v5.24.0` beta release (pre-release GitHub
   Release, 2026-12-22) plus the earlier post-`v5.23.2` work:
   audit, tooling, eval and docs PRs through #167 (merge `f62528c`, 2026-12-21;
@@ -57,7 +57,11 @@ do not own it.
   a no-op; PR #173 (merge `6df2725`) refreshed this handover through #172;
   PR #174 (merge `0f93fec`) updated `README.md` and `BETA-README.md` for the
   delivery pass, render gate, version-2 flow, checker warnings and `--rap`
-  no-op.
+  no-op; PR #175 (merge `23f9de1`) recorded #173/#174 here; PR #176 (merge
+  `51c8eb9`, 2026-12-22) released 5.24.0: version bump to 5.24.0, CHANGELOG
+  `5.24.0`, annotated tag `v5.24.0`, pre-release GitHub Release with asset
+  `taktwerk-beta-5.24.0.zip` (393,135 bytes, SHA-256
+  `e72a7ab7e1eb38d3948b2535c1af94c361641848129e48b591ed4aee09c5847e`).
   Stale public branches and non-main branches in the
   private reports repo were removed on 2026-12-19; only `main` remains.
   5.23.2 follows 5.23.1 (tagged `v5.23.1` on
@@ -76,10 +80,10 @@ do not own it.
 
 ## Next session — open items
 
-Updated 2026-12-22 after PR #174 (`0f93fec`; PR #172 `f5f3b8e` render gate,
-version-2 box-by-box flow and repeated evidence, PR #173 handover, PR #174
-README/BETA-README; post-#157 merges #158-#174, see Git state above; PR #156
-`ef3ca64`
+Updated 2026-12-22 after PR #176 (`51c8eb9`, release 5.24.0; PR #172
+`f5f3b8e` render gate, version-2 box-by-box flow and repeated evidence, PR
+#173 handover, PR #174 README/BETA-README, PR #175 handover note; post-#157
+merges #158-#176, see Git state above; PR #156 `ef3ca64`
 startup-warning register merged; v5.24.0 released 2026-12-22 (beta, tag +
 pre-release GitHub Release; v5.23.2 was tagged 2026-12-15); `main` is the
 canonical distribution - see the release item below; B3 prompt fixes and
@@ -539,14 +543,16 @@ these.
 ## Verified before handover
 
 Run the canonical list in `RELEASE.md` section 3. Last full run on the
-development host: 2026-12-22 before the PR #172 merge (branch head `005932a`),
+development host: 2026-12-22 on the 5.24.0 release branch (head `3b9641b`),
 all non-audio commands passed including `pre-commit run --all-files`;
 `validate_skill.py . --project` valid (467 lines, ~6,844 tokens est. - the
 expected >5,000 warning is documented in `references/known-issues.md`). The
-PR #172 CI run (windows-latest, optional-tools, secret-scan) passed; the
-optional audio tools were not run locally. The 2026-12-21 beta package was
-also rebuilt to a temp path, inspected (no forbidden entries) and its extracted
-copy passed `validate_skill.py` plus the shipped core self-tests. CI runs the
+PR #176 CI run (windows-latest, optional-tools, secret-scan) passed; the
+optional audio tools were not run locally. The 5.24.0 beta zip
+(`dist/taktwerk-beta-5.24.0.zip`, 393,135 bytes, SHA-256
+`e72a7ab7e1eb38d3948b2535c1af94c361641848129e48b591ed4aee09c5847e`) was
+built, inspected (no forbidden entries) and its extracted copy passed
+`validate_skill.py` plus the shipped core self-tests. CI runs the
 core and eval
 self-tests on Windows only (Linux and macOS are unsupported); the G2P/audio
 smoke tests run in `optional-tools`; secret scanning runs in pre-commit and in
