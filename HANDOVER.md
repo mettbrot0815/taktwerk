@@ -15,11 +15,13 @@ do not own it.
 - Layout (2026-12-22): the installable skill lives in `skills/taktwerk/`
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license);
   maintainer files stay at the repository root and are not installed.
-- Version: 5.25.2, merged on `main` `59b1841` (PR #187, 2026-12-22); tag and
-  release pending owner approval. Over 5.25.1, released on `main` `d9c9332`
-  (PR #184 merge, 2026-12-22). Latest published tag is `v5.25.1` on `d9c9332`;
-  the previous tag `v5.25.0` on `1549daf` stays as published (its GitHub
-  Release annotated superseded); prior release `v5.24.0` on `3a05339`.
+- Version: 5.25.2, merged on `main` `59b1841` (PR #187, 2026-12-22); annotated
+  tag `v5.25.2` on `59b1841`, pre-release GitHub Release `Taktwerk 5.25.2
+  (beta)` with asset `taktwerk-beta-5.25.2.zip` (358,739 bytes, SHA-256
+  `e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`). Over
+  5.25.1, released on `main` `d9c9332` (PR #184 merge, 2026-12-22); tags
+  `v5.25.1` on `d9c9332` and `v5.25.0` on `1549daf` (release annotated
+  superseded) stay as published; prior release `v5.24.0` on `3a05339`.
 - 5.25.2 audit-09 fixes (2026-12-22): branch `release/5.25.2-audit09` off
   `a32bf23`, five commits, merged in PR #187 (`59b1841`); installable skill
   moved into `skills/taktwerk/` (maintainer scripts, examples, `.github/`, root
@@ -27,10 +29,11 @@ do not own it.
   checker short-lists pruned and extended; wizard Q3 genre-aware with English
   wording; Suno plan/picker/Max-Mode/clean-rate rows corrected from dated
   sources; Linux doctor advice, stray quote, checklist and stale release line
-  fixed; mailbox issue-content rule added; privacy wording shortened. No
-  renders or credits spent; owner actions (global git author address, history
-  author-metadata rewrite decision, tag/release approval, GitHub Support purge
-  status) remain pending.
+  fixed; mailbox issue-content rule added; privacy wording shortened. Released
+  2026-12-22 as tag `v5.25.2` and pre-release GitHub Release (asset above). No
+  renders or credits spent; global git `user.email` set to the GitHub no-reply
+  address; history author-metadata rewrite decision and GitHub Support purge
+  status stay with the owner.
 - 5.25.1 installability fix (2026-12-22): branch `release/5.25.1-install-fix`
   off `1549daf`, commit `7cafeee`, merged in PR #184 (`d9c9332`); annotated tag
   `v5.25.1`, pre-release GitHub Release with asset `taktwerk-beta-5.25.1.zip`
@@ -171,11 +174,11 @@ Defer the Song Blueprint, five user jobs, structured Song Package,
 afterward. **Non-beta promotion** requires all P0 audit items, a measured load
 rate and a completed blind round. The 5.25.0 and 5.25.1 commits, PRs, releases,
 tag/release actions, ruleset update and the 2026-12-22 history rewrite were
-approved and executed; 5.25.2 (PR #187) merged as the Audit-09 corrective fix.
-Further tags, releases, history rewrites, credit spend or recruitment still
-need owner approval; the 5.25.2 tag/release has not been created. On 5.25.1
-the PR macOS portability job was cancelled twice after queuing without a
-runner, but the post-merge run on `d9c9332` was green on all five jobs.
+approved and executed; 5.25.2 (PR #187) merged and released as the Audit-09
+corrective fix. Further tags, releases, history rewrites, credit spend or
+recruitment still need owner approval. On 5.25.1 the PR macOS portability job
+was cancelled twice after queuing without a runner, but the post-merge run on
+`d9c9332` was green on all five jobs.
 
 Updated 2026-12-22 after PR #176 (`3a05339`, release 5.24.0; PR #172
 `ee40efa` render gate, version-2 box-by-box flow and repeated evidence, PR
@@ -719,8 +722,8 @@ these.
 
 ## Claims and evidence ledger (5.25.x)
 
-Facts and decisions as of 2026-12-22: 5.25.0 and 5.25.1 are released; beta
-label intact. Nothing in the right column is achieved yet.
+Facts and decisions as of 2026-12-22: 5.25.0, 5.25.1 and 5.25.2 are released;
+beta label intact. Nothing in the right column is achieved yet.
 
 | Claim | Status | Gate / next evidence |
 |---|---|---|
@@ -731,9 +734,9 @@ label intact. Nothing in the right column is achieved yet.
 | Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30–50 line checker precision/recall study |
 | Two-host loading | Not measured: only OpenCode recorded (rerun 8/12 loaded, 4 unassisted; W14-2 unassisted twice) | Second named host load rate; ≥95% two-host load gate; never claim two hosts before it |
 | OS support | Windows official; Linux/macOS best effort (experimental) core CI; doctor reports tier; optional tools Windows-only | Keep tier labels; do not claim tested parity |
-| Privacy and consent | Current tracked files redacted/genericized and consent wording added; public feedback template warns. New commits use the GitHub no-reply author address (repo-local config, 2026-12-22). History refreshed 2026-12-22; current hash references remapped. Takedown details stay in owner-local records | Consent required before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install, including DEEP gruut; author metadata rewrite decision stays with the owner |
+| Privacy and consent | Current tracked files redacted/genericized and consent wording added; public feedback template warns. New commits use the GitHub no-reply author address (global and repo-local config, 2026-12-22). History refreshed 2026-12-22; current hash references remapped. Takedown details stay in owner-local records | Consent required before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install, including DEEP gruut; author metadata rewrite decision stays with the owner |
 | Install path (`npx skills add`) | 5.25.0 broken: strict YAML rejected the unquoted `Core scripts: ...` in `compatibility` (Skills CLI 1.12.1, isolated home; `v5.24.0` control installed). Fixed in 5.25.1; post-publish `npx skills add mettbrot0815/taktwerk --agent opencode --global` from GitHub installed 1 skill, exit 0, version 5.25.1, `SKILL.md` hash matching `main` | Keep the validator's unquoted-`: ` check in CI; never move the published `v5.25.0` tag; v5.25.0 release annotated superseded |
-| Release package | 5.25.0 released (`v5.25.0` on `1549daf`, asset 355,125 bytes, five CI jobs green); 5.25.1 released (`v5.25.1` on `d9c9332`, asset 355,601 bytes, SHA-256 `08406a251d32a9b17f5c4bf79316f4e61f09bcfdcc526df38543883511614ac5`, beta zip drops `CHANGELOG.md`). 5.25.1 CI: PR #184 four jobs green with macOS cancelled twice after queuing; post-merge run 50981677000 on `d9c9332` green on all five jobs | Signed tags only when a key exists; keep PR-era macOS queue cancellations recorded; history rewrite already executed 2026-12-22 |
+| Release package | 5.25.0 released (`v5.25.0` on `1549daf`, asset 355,125 bytes, five CI jobs green); 5.25.1 released (`v5.25.1` on `d9c9332`, asset 355,601 bytes, SHA-256 `08406a251d32a9b17f5c4bf79316f4e61f09bcfdcc526df38543883511614ac5`, beta zip drops `CHANGELOG.md`); 5.25.2 released (`v5.25.2` on `59b1841`, asset 358,739 bytes, SHA-256 `e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`). 5.25.1 CI: PR #184 four jobs green with macOS cancelled twice after queuing; post-merge run 50981677000 on `d9c9332` green on all five jobs. 5.25.2 CI: PR #187 run 51021195977 green on all five jobs; post-merge run 51023310406 on `59b1841` four jobs green with macOS cancelled after 15 min queued | Signed tags only when a key exists; keep macOS queue cancellations recorded; history rewrite already executed 2026-12-22 |
 | Non-beta promotion / beta label | Not ready; beta label intact | All P0 audit items + measured load rate + completed blind round first |
 
 ## Verified before handover
@@ -762,7 +765,10 @@ Post-merge `main` run 51023310406 on `59b1841`: `checks (windows-latest)`,
 `portability (macos-latest)` was cancelled by GitHub after 15 minutes queued
 without a runner (recorded, not a code failure). No renders or credits spent;
 a Suno test with the owner's friend was proposed via Discord and had no reply
-yet. Tag/release not created.
+yet. Release (owner-approved 2026-12-22): annotated tag `v5.25.2` on
+`59b1841` pushed; pre-release GitHub Release `Taktwerk 5.25.2 (beta)` with
+asset `taktwerk-beta-5.25.2.zip` published (size and SHA-256 match the local
+zip above); global git `user.email` set to the GitHub no-reply address.
 
 Run the canonical list in `RELEASE.md` section 3. 5.25.0 release (PR #183,
 `a550333`, merge `1549daf`) was its last full run on the uncommitted 5.25.0
