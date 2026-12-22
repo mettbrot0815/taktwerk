@@ -6,10 +6,12 @@ Usage:
   python package_beta.py --self-test
 
 The package is a zip with one top-level folder, taktwerk/. It contains the
-skill, its references, the stdlib checkers and the optional tools, plus a
-generated INSTALL.txt. Maintainer files, the example fixtures, caches, git data
-and the repository README are excluded. BETA-README.md becomes the package
-README.md.
+skill, its references, the stdlib checkers, the optional tools and a generated
+INSTALL.txt. Maintainer files (including CHANGELOG.md and HANDOVER.md),
+examples, eval material, caches, git data and the repository README are
+excluded. BETA-README.md becomes the package README.md. The manifest is a
+closed allowlist plus references/*.md; the self-test checks the archive
+against that manifest.
 
 Stdlib only; Python 3.12+. Exit 0 = built or self-test passed, 2 = bad usage.
 """
@@ -37,16 +39,17 @@ INSTALL = """TAKTWERK - BETA INSTALL
 5. To update: replace the whole folder with a newer package. Check first with
    python scripts/check_update.py.
 
-Supported platform: Windows only; Linux and macOS are not supported.
-Python 3.12+ is needed for the checkers. The core needs no packages.
-Optional G2P/audio: python scripts/setup_tools.py --all (into tools/.venv).
+Supported platforms: Windows is official; Linux and macOS are best effort
+(experimental). Python 3.12+ is needed for the checkers. The core needs no
+packages and is offline except the opt-in update check.
+Optional G2P/audio: python scripts/setup_tools.py --all --dry-run to preview;
+installs use the network and need your explicit yes.
 Update check (read-only, one GET): python scripts/check_update.py
 """
 
 FILES = (
     ("SKILL.md", "SKILL.md"),
     ("BETA.md", "BETA.md"),
-    ("CHANGELOG.md", "CHANGELOG.md"),
     ("LICENSE", "LICENSE"),
     ("THIRD-PARTY.md", "THIRD-PARTY.md"),
     ("BETA-README.md", "README.md"),
@@ -130,19 +133,30 @@ def self_test() -> int:
         )
         assert version(vroot) == "1.2.3"
         out = build(Path(tmp) / "taktwerk-beta.zip")
+        root = Path(__file__).resolve().parent.parent
+        expected = {f"taktwerk/{arc}" for _, arc in entries(root)}
+        expected.add("taktwerk/INSTALL.txt")
         with zipfile.ZipFile(out) as zf:
             names = zf.namelist()
             assert names == sorted(names), names
             assert all(name.startswith("taktwerk/") for name in names), names
+            # Closed manifest: every file is on the allowlist and nothing else.
+            assert set(names) == expected, sorted(set(names) ^ expected)
             assert "taktwerk/SKILL.md" in names
             assert "taktwerk/README.md" in names
             assert "taktwerk/INSTALL.txt" in names
+            assert "taktwerk/BETA.md" in names
             assert "taktwerk/scripts/check_song.py" in names
             assert "taktwerk/scripts/check_update.py" in names
             assert "taktwerk/tools/locks/gruut.lock" in names
             assert "taktwerk/tools/requirements-g2p.txt" in names
             assert "taktwerk/scripts/validate_skill.py" in names
             assert not any(name.startswith("taktwerk/examples/") for name in names)
+            assert "taktwerk/CHANGELOG.md" not in names
+            assert "taktwerk/HANDOVER.md" not in names
+            assert not any(
+                name.startswith(("taktwerk/.github/", "taktwerk/eval/")) for name in names
+            )
             assert "taktwerk/ranking.html" not in names
             assert not any(name.startswith("taktwerk/scripts/ranking_form") for name in names)
             assert not any(name.startswith("taktwerk/scripts/check_rap_examples") for name in names)
@@ -150,11 +164,20 @@ def self_test() -> int:
             assert not any(name.endswith("/") for name in names)
             zf.extractall(Path(tmp) / "x")
         package = Path(tmp) / "x" / "taktwerk"
+        extracted = {
+            f"taktwerk/{p.relative_to(package).as_posix()}"
+            for p in package.rglob("*")
+            if p.is_file()
+        }
+        assert extracted == expected, sorted(extracted ^ expected)
         errors, _ = validate_skill.check_skill(package)
         assert not errors, errors
         install = (package / "INSTALL.txt").read_text(encoding="utf-8")
         assert "Python 3.12" in install
-        assert "Windows only" in install
+        assert "Windows is official" in install
+        assert "Linux and macOS are best effort" in install
+        assert "Windows only" not in install
+        assert "explicit yes" in install
         assert "ranking" not in install.lower()
         assert (package / "README.md").read_text(encoding="utf-8").startswith("# Taktwerk")
     print("self-test ok")

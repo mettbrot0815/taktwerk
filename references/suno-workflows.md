@@ -146,8 +146,9 @@ swapped STYLE line.
 3. **Show the change and re-check** — old → new style, or the diff lines for
    text — and re-run `check_song.py` on the full new package (TITLE/STYLE/
    EXCLUDE and lyrics). A pasted style prompt is input, not a validated STYLE
-   field: check it for stacking, reverb/room and risk words like any other.
-   Report every warning.
+   field: check it for stacking, wet-room cues and risk words like any other
+   (the checker flags explicit risk terms and contextual phrases such as
+   `big room` or `wide chorus`; read for the rest). Report every warning.
 4. **Deliver v2 as a full package:** `changed from v1: …`, TITLE/STYLE/EXCLUDE/
    lyrics, the DEEP evidence block and the warnings. Repeat the block even if
    only STYLE changed (`second reader: not re-run (text unchanged)`).
@@ -289,9 +290,9 @@ have two pronunciations. If the wrong one is sung, respell that word only:
 | Chorus melody changes | Paste the chorus verbatim, same tag and cue every time |
 | Lines rushed or cut | Cut lyrics toward 1,500 characters; over 3,000 gets rushed |
 | Song fades or adds a chorus | Add `[End]`; extend with a clean new ending |
-| Vocal too clean or sterile | Add performance detail and room noise, try Max Mode |
+| Vocal too clean or sterile | Add delivery energy and texture to the vocal cues and arrangement, try Max Mode; add room or ambience words only when you are not on the clean-solo-lead protocol (on v6.1 they can invite hall/choir stacks) |
 | Takes too similar | Raise Weirdness or Variety one step, or switch to v6.1-wild (v6-wild if offered) |
-| Takes too chaotic | Lower Weirdness, raise Style Influence, return to v6 |
+| Takes too chaotic | Lower Weirdness, raise Style Influence, return to v6 only if your picker offers it |
 | Mix muddy | Remove instruments, drop "wall of sound", simplify the low end |
 | Weak hook | Rewrite the chorus; no slider fixes a weak line |
 | Lyrics ignored | Check for stray capitals or lyric-like text in Style |
@@ -345,10 +346,11 @@ python scripts/check_jobs.py jobs.json
 `--strict` makes warnings fail; use it when accepting a handoff. Before you
 call the package ready, apply the delivery pass in `delivery.md`: the lyric's
 section headers carry the pocket/energy changes, STYLE names the vocal
-delivery positively, repeated sections keep the same cue, and no stacking or
-room risk words contradict a clean solo lead. A package with only bare headers
-gets a checker warning in a full song; fix it or state why the delivery is
-deliberately uniform. The repository
+delivery positively, repeated sections keep the same cue, and no stacking term
+or wet-room cue (e.g. `big room reverb`) invites a choir, crowd or wet room
+against a clean solo lead. A package with only bare headers gets a checker
+warning in a full song; fix it or state why the delivery is deliberately
+uniform. The repository
 carries one worked package at `examples/jobs-example.json`; it is evaluation
 material and not part of the shipped skill.
 

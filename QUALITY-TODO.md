@@ -13,7 +13,8 @@ Milestone status: the German-rap implementation baseline was merged in PR #6
 (version 5.11.7); version 5.12.0 closes the Phase 0 findings of the 2026-12-13
 audit (the checker sees text after `[End]`, `SKILL.md` carries a rap minimum,
 and the pilot harness records which files a run reads). The implementation is
-shipped; CI is Windows-only (Linux and macOS are unsupported since 2026-12-15).
+shipped; CI runs the core on Windows (official) and Linux/macOS (best effort /
+experimental, added in 5.25.0); optional tools run on Windows only.
 Versions 5.13–5.17 added the opt-in update check, the one-time ranking form and
 the rating battery; none of them changes the quality evidence. Quality evidence
 remains open: native German listener review, clean skill-loaded evaluation
@@ -25,6 +26,15 @@ was rhyme-crosschecked, so that comparison is unverified in both directions.
 The rhyme rule ships as craft guidance; the 2026-12-15 six-sample W02
 experiment gave a pre-registered signal, not a measured quality result (see P2
 below).
+
+5.25.0 target and freeze (2026-12-22): native review now targets 10–12 fixed
+real outputs from the frozen current skill, read aloud or rapped by 3
+independent native German speakers (minimum lower tier: 2 independent natives,
+never owner + one; page-only reviews labelled separately). Fixture-review
+counts below remain history and no longer count toward a quality claim. Method
+and features are frozen while the gates in `HANDOVER.md` run; non-beta
+promotion requires all P0 audit items, measured two-host load rates and a
+completed blind round.
 
 ## Baseline
 
@@ -221,9 +231,11 @@ the work.
   script updates and the matching documentation; no unrelated feature work.
 - [x] Protect the default branch with active ruleset `Protect main`: PR required,
   deletion and force-push blocked, and the CI checks required (three platforms
-  at the time of 5.11.9; since 2026-12-15 the matrix and the ruleset require
-  only `checks (windows-latest)`, and Linux and macOS are unsupported). The
-  ruleset targets `~DEFAULT_BRANCH`; no approval requirement is imposed.
+  at the time of 5.11.9; 2026-12-15 to 5.24.0 required only
+  `checks (windows-latest)`). 5.25.0 restores a Linux/macOS best-effort core CI
+  job and documents `optional-tools` and `secret-scan` as required; adding
+  those two checks to the ruleset is an owner action. The ruleset targets
+  `~DEFAULT_BRANCH`; no approval requirement is imposed.
 
 ## Separate follow-up — Suno performance (not part of this pass)
 

@@ -263,7 +263,8 @@ Turn the delivery map into a small number of concrete signs:
   hook cue unless you intend that wall. Use `one solo male/female lead`,
   `dry close-mic`, `centered` and an instrument lift for the chorus; use
   `[Chorus: solo male lead, dry close-mic, full band]` only where needed.
-  `check_song.py` warns about the risk words; it cannot hear the take.
+  `check_song.py` flags explicit risk terms and contextual phrases such as
+  `big room` or `wide chorus`; it cannot hear the take.
 - **Spoken or rapped hook:** write `[Hook: spoken, full beat]` or `[Hook: dry
   rap vocal]` and put `sung chorus` in Exclude; `[Chorus]` or `[Hook: full
   band]` can invite a sung melody **(reported)**. Keep the hook cue on every
