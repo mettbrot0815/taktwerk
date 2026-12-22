@@ -445,7 +445,7 @@ def self_test() -> int:
         for required in ("README.md", "LICENSE", "CHANGELOG.md", "AGENTS.md", "HANDOVER.md"):
             (ref_in_reference / required).write_text("", encoding="utf-8")
         (ref_in_reference / "CHANGELOG.md").write_text("## 1.0.0\n", encoding="utf-8")
-        (ref_in_reference / "HANDOVER.md").write_text("Version: 1.0.0, beta\n", encoding="utf-8")
+        (ref_in_reference / "HANDOVER.md").write_text("Version: 1.0.0, test\n", encoding="utf-8")
         (ref_in_reference / "pyproject.toml").write_text(
             '[project]\nname = "x"\nversion = "1.0.0"\n', encoding="utf-8"
         )
@@ -459,7 +459,7 @@ def self_test() -> int:
             (project / required).write_text("", encoding="utf-8")
         (project / "README.md").write_text("This pack has 2 genre cards.\n", encoding="utf-8")
         (project / "CHANGELOG.md").write_text("## 1.0.0\n\n- first\n", encoding="utf-8")
-        (project / "HANDOVER.md").write_text("Version: 1.0.0, beta\n", encoding="utf-8")
+        (project / "HANDOVER.md").write_text("Version: 1.0.0, test\n", encoding="utf-8")
         (project / "pyproject.toml").write_text(
             '[project]\nname = "x"\nversion = "1.0.0"\n', encoding="utf-8"
         )

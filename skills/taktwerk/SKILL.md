@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.6"
-  manifest_sha256: "e9417b32bcf54d5612866398d71466d4a8ba140aa7f1b096b8d30d7f302c5f73"
+  version: "5.25.7"
+  manifest_sha256: "eb87ecc239187477aa95e785e75c10ecc04d593de85bad5ab117e65bd2ab71d5"
 ---
 
 # Taktwerk
@@ -348,7 +348,7 @@ lacks.
 
 ## Sharing this skill
 
-Move the extracted `taktwerk/` folder from the allowlist-built beta zip into
+Move the extracted `taktwerk/` folder from the allowlist-built release zip into
 the agent's skills directory; never copy a working repo folder by hand (venv,
 build output, `.git`). Lyrics are original, user-owned, public domain or
 licensed; quoted bars are marked and excluded from CC BY. Text CC BY 4.0, code

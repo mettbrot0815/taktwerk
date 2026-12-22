@@ -17,7 +17,7 @@ Usage:
     python .github/eval/suite/run_suite.py --out out/quality-2026-12-18 \\
         --only W03-1,W03-2,W03-3
     python .github/eval/suite/run_suite.py --out <dir> --model provider/model
-    python .github/eval/suite/run_suite.py --package-zip <beta.zip> --out <dir> \\
+    python .github/eval/suite/run_suite.py --package-zip <package.zip> --out <dir> \\
         --only W11-1,W11-2,W11-3
 
 With `--package-zip`, non-skill config files are copied into a fresh config home
@@ -486,7 +486,7 @@ def self_test() -> int:
         (source / "opencode.json").write_text('{"model": "x"}', encoding="utf-8")
         (source / "skills" / "taktwerk" / "SKILL.md").write_text("old", encoding="utf-8")
         (source / "skills" / "other").mkdir()
-        package_zip = root / "taktwerk-beta.zip"
+        package_zip = root / "taktwerk.zip"
         with zipfile.ZipFile(package_zip, "w") as archive:
             archive.writestr("taktwerk/SKILL.md", "new")
             archive.writestr("taktwerk/references/rap.md", "rap")
@@ -541,7 +541,7 @@ def main() -> int:
     parser.add_argument(
         "--package-zip",
         default=None,
-        help="extract this beta zip into an isolated config home and use only that skill copy",
+        help="extract this package zip into an isolated config home and use only that skill copy",
     )
     parser.add_argument("--self-test", action="store_true")
     opts = parser.parse_args()
@@ -593,7 +593,7 @@ def run_suite(opts: argparse.Namespace, cases: dict[str, str]) -> int:
             "skills/taktwerk/references",
             "skills/taktwerk/scripts",
             "skills/taktwerk/tools",
-            "skills/taktwerk/BETA.md",
+            "skills/taktwerk/TESTING.md",
         )
         or "unknown"
     )

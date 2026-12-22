@@ -12,19 +12,20 @@ design. It is not a feature of any band, album, game or agency project.
 
 - Repo: https://github.com/mettbrot0815/taktwerk
 - Layout (2026-12-22): the installable skill lives in `skills/taktwerk/`
-  (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license).
+  (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.6, released on `main` (annotated tag `v5.25.6`, pre-release
-  GitHub Release `Taktwerk 5.25.6 (beta)` with asset `taktwerk-beta-5.25.6.zip`,
-  363,667 bytes, SHA-256
+- Version: 5.25.7, released on `main` (annotated tag `v5.25.7`, GitHub
+  Release `Taktwerk 5.25.7` with asset `taktwerk-5.25.7.zip`, 363,696 bytes,
+  SHA-256
+  `7168477f9923378fac8e28818fec69bbd7b084d667767803bd7bfb137497039a`);
+  beta-label removal: active docs/scripts now say unfinished project, no
+  "beta" product label or prerelease framing. Previous 5.25.6 released
+  (`v5.25.6`, asset `taktwerk-5.25.6.zip`, 363,667 bytes, SHA-256
   `95a909c99aece263e8040afdaf28793f7931333d4ebbd8a5d6a63f5d0514d3e8`);
-  STYLE tuning-claim warning and A=432 Hz post-shift guidance. Over 5.25.5,
-  released on `main` (`v5.25.5`, beta zip 361,764 bytes, SHA-256
-  `eecc217bfd119c154a710f68205692f7e3d1ce3e684778c13f24fba88ea5ad35`;
-  second-reader partial-reply recovery for issue #200). Prior releases:
-  5.25.4 (`v5.25.4`, 361,328 bytes, title-warning fix), 5.25.3 (update-check
-  manifest hash), 5.25.2 (`0ad89fe`, 358,739 bytes).
+  STYLE tuning-claim warning and A=432 Hz post-shift guidance. Prior releases:
+  5.25.5 (`v5.25.5`, 361,764 bytes), 5.25.4 (`v5.25.4`, 361,328 bytes),
+  5.25.3 (manifest hash), 5.25.2 (`0ad89fe`, 358,739 bytes).
 - License: text CC BY 4.0, code MIT.
 
 ## Current state (2026-12-22)
@@ -45,21 +46,21 @@ design. It is not a feature of any band, album, game or agency project.
   runners often queue and cancel. Pip wheels are cached (lock files and
   `.github/ci-requirements.txt`); optional tools install with `--no-compile`.
 - **Install layout:** Skills CLI installs only `skills/taktwerk/` (42 files);
-  `scripts/package_beta.py` builds the 43-entry beta zip (adds `INSTALL.txt`,
-  renames `BETA-README.md` to `README.md`).
+  `scripts/package.py` builds the 43-entry package zip (adds `INSTALL.txt`,
+  renames `PACKAGE-README.md` to `README.md`).
 - **Update check:** `check_update.py` compares `metadata.version`, `SKILL.md`
   text and `metadata.manifest_sha256` (SHA-256 of the other shipped files) in
   one read-only GET. `--manifest` prints the hash after shipped-file edits;
   `--self-test` fails when it is stale. `validate_skill.py` checks a present
-  manifest field, including in extracted beta packages.
+  manifest field, including in extracted packages.
 - **Checker scope:** mechanics and short-list spot checks only; no rhyme
   analysis, no native-ear certification. Title mentions are reported as a
   statistic, not warned (title placement is craft guidance in `craft.md` /
   `rap.md`).
 - **Freeze:** no new methodology, features, scorers, dashboards or eval tooling
   beyond regression tests, pre-registration and minimal round-2 analysis.
-  Future tags/releases, history rewrites, credit spend or recruitment need
-  owner approval.
+  Releases are approved for this agent from 2026-12-22; history rewrites,
+  credit spend or recruitment still need owner approval.
 
 ## Claims and evidence ledger
 
@@ -74,18 +75,18 @@ design. It is not a feature of any band, album, game or agency project.
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
 | Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (42 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
-| Release package | 5.25.6 released (`v5.25.6`, beta zip 363,667 bytes, SHA-256 `95a909c99aece263e8040afdaf28793f7931333d4ebbd8a5d6a63f5d0514d3e8`); prior `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
-| Non-beta promotion / beta label | Not ready; beta label intact | All audit P0 items, measured load rate and completed blind round first |
+| Release package | 5.25.7 released (`v5.25.7`, package zip 363,696 bytes, SHA-256 `7168477f9923378fac8e28818fec69bbd7b084d667767803bd7bfb137497039a`); prior `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
+| Public-release readiness | Not ready; the project is unfinished | All audit P0 items, measured load rate and completed blind round first |
 
 ## Open work and owner actions
 
-1. **Releases 5.25.4, 5.25.5 and 5.25.6 done (2026-12-22):** annotated tags
-   and pre-release GitHub Releases with beta zips (asset SHA-256 matches);
-   post-publish `npx skills add` check passed (1 skill, 42 files, version
-   5.25.6). The next skill-content change bumps to 5.25.7. GitHub web/API
-   merge commits are authored with the account's primary email unless "Keep my
-   email addresses private" is enabled in GitHub settings; enable that or merge
-   locally before using web merges again.
+1. **Releases 5.25.4 through 5.25.7 done (2026-12-22):** annotated tags and
+   GitHub Releases with package zips (asset SHA-256 matches); post-publish
+   `npx skills add` check passed (1 skill, 42 files, version 5.25.7). The next
+   skill-content change bumps to 5.25.8. GitHub web/API merge commits are
+   authored with the account's primary email unless "Keep my email addresses
+   private" is enabled in GitHub settings; enable that or merge locally before
+   using web merges again.
 2. **GitHub Support purge:** owner checks the support portal/email, records
    the ticket number locally (never in this repo), and updates the request
    with the latest first-changed commits and PR refs from the metadata
@@ -112,9 +113,15 @@ design. It is not a feature of any band, album, game or agency project.
 7. **5.25.6 released (tuning claims):** `tuned to A=432 Hz` in STYLE is not
    a tuning control (third-party reported); `check_song.py` warns on tuning
    claims in STYLE, and docs give the post shift (~-31.8 cents; Studio Clip
-   Pitch on Premier/Platinum or DAW). Next version: 5.25.7. Vacci was sent a
-   combined Discord DM prompt (bridge repair + read-only Suno Pro questions);
-   his local bridge was not running yet.
+   Pitch on Premier/Platinum or DAW). Vacci was sent a combined Discord DM
+   prompt (bridge repair + read-only Suno Pro questions); his local bridge was
+   not running yet.
+8. **5.25.7 released (beta-label removal):** active docs/scripts/issue
+   template say unfinished project and carry no beta product label;
+   `TESTING.md`, `PACKAGE-README.md`, `scripts/package.py` and
+   `dist/taktwerk-<version>.zip` replace the old beta names; historical
+   archive/changelog and factual Suno MCP (beta) references keep their wording.
+   Next version: 5.25.8.
 
 ## Working commands
 
@@ -130,7 +137,7 @@ python skills/taktwerk/scripts/setup_tools.py --all
 - Refresh the shipped-files hash after editing anything else under
   `skills/taktwerk/`: `python skills/taktwerk/scripts/check_update.py --manifest`
   then paste it into `metadata.manifest_sha256` in `SKILL.md`.
-- Build the beta zip: `python scripts/package_beta.py`.
+- Build the package zip: `python scripts/package.py`.
 - Update protocol, review checklist and learning rules: `AGENTS.md`.
 
 ## Archive

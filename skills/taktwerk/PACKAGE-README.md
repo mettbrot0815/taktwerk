@@ -1,4 +1,4 @@
-# Taktwerk — beta
+# Taktwerk
 
 German lyrics that sound like a person. A checker is there for when you want a
 mechanical pass; it is not run automatically and it does not certify quality.
@@ -30,7 +30,7 @@ Or unzip this package. You get one folder named `taktwerk`.
    Gemini CLI:  `~/.gemini/skills/taktwerk`
 2. Reload or restart the agent and ask: `Which skill did you use?`
    If the answer is `none`, the folder is in the wrong place.
-3. Read `BETA.md` for the 15-minute session and the report form.
+3. Read `TESTING.md` for the 15-minute session and the report form.
 
 Platform support: Windows is official; Linux and macOS are best effort
 (experimental) for the core checkers, and optional tools are supported on
@@ -85,7 +85,7 @@ taktwerk/
 ├── README.md             # this file
 ├── INSTALL.txt
 ├── SKILL.md              # the method, loaded on use
-├── BETA.md               # first session and report form
+├── TESTING.md               # first session and report form
 ├── references/           # craft, delivery, rap, anti-slop, review, second reader, genres, Suno, workflows, scripts, sources, known issues
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
 │                         # setup_tools, doctor, check_update, validate_skill

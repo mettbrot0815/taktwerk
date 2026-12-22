@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-22: Released 5.25.7: annotated tag `v5.25.7`, GitHub Release
+  `Taktwerk 5.25.7` with `taktwerk-5.25.7.zip` (363,696 bytes, SHA-256
+  `7168477f9923378fac8e28818fec69bbd7b084d667767803bd7bfb137497039a`), and
+  post-publish `npx skills add` check (1 skill, 42 files, version 5.25.7);
+  existing releases/assets renamed and unflagged as pre-release.
 - 2026-12-22: Released 5.25.6: annotated tag `v5.25.6`, pre-release GitHub
   Release with `taktwerk-beta-5.25.6.zip` (363,667 bytes, SHA-256
   `95a909c99aece263e8040afdaf28793f7931333d4ebbd8a5d6a63f5d0514d3e8`), and
@@ -49,6 +54,20 @@
   private data; remapped stale commit hashes in current docs and eval records.
   Takedown details stay in owner-local records. No skill-content or
   package-asset change.
+
+## 5.25.7 - 2026-12-22
+
+Beta-label removal over 5.25.6: Taktwerk is one unfinished project, not a beta
+product. Removed the active-project beta framing from README (status badge
+removed; "unfinished project" wording), `TESTING.md` (named `BETA.md` before),
+`PACKAGE-README.md` (before `BETA-README.md`), `RELEASE.md`, `CONTRIBUTING.md`,
+`AGENTS.md`, `HANDOVER.md`, the issue template (now `feedback.yml`, title
+`[feedback]`), and the packaging script (`scripts/package_beta.py` ->
+`scripts/package.py`, package output `dist/taktwerk-<version>.zip`).
+`check_update.py` package-README alias and self-tests updated; manifest
+refreshed. Historical archive, changelog entries and eval records keep their
+historical wording; factual "Suno MCP (beta)" references remain. No checker
+behaviour changed.
 
 ## 5.25.6 - 2026-12-22
 

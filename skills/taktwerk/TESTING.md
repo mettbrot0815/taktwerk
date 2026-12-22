@@ -1,13 +1,13 @@
 # Testing Taktwerk
 
-Taktwerk is in beta. The repository is public; install it from the link below.
+Taktwerk is an unfinished public project. Install it from the link below.
 
 You are testing a method and a checker, not a prompt pack.
 
-**The beta is deliberately narrow:** German rap, and the question of whether a
-line that looks right sounds wrong. The skill can do other genres, but this beta
-tests German rap only. The whole project is the beta: there is no separate beta
-build or launch date.
+**The current test scope is deliberately narrow:** German rap, and the question of
+whether a line that looks right sounds wrong. The skill can do other genres, but
+this test scope covers German rap only. It is one unfinished project: there is no
+separate release build or launch date.
 
 The promise being tested: **German that sounds German.**
 
@@ -120,7 +120,7 @@ update.
    Your preference matters too, but keep it separate from measurable issues.
 5. **Another rap mode.** Ask for a battle, storytelling, street or trap version
    and see whether it changes the diagnosis, not just the adjectives. German rap
-   only in this beta.
+   only in this test scope.
 6. **Matched baseline pilot (optional).** Give the same brief to the same model
    without Taktwerk, using the same account plan and settings. Compare the
    outputs under anonymous labels if possible. One brief and one listener are a
@@ -229,7 +229,7 @@ Send the link, not a zip:
 > I am testing Taktwerk, an open Agent Skill for German and English lyrics and
 > Suno prompts. You install it with `npx skills add mettbrot0815/taktwerk
 > --agent opencode --global` and run a 15-minute session. The guide is in
-> `BETA.md`: <https://github.com/mettbrot0815/taktwerk>
+> `TESTING.md`: <https://github.com/mettbrot0815/taktwerk>
 
 Testers with a different host than yours are the most useful ones: triggering
 and review behaviour are host- and model-dependent.

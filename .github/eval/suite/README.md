@@ -37,9 +37,9 @@ scripts never import it.
 
 ```sh
 python .github/eval/suite/run_suite.py --self-test
-python scripts/package_beta.py --output out/quality-2026-12-18-rerun/taktwerk-beta.zip
+python scripts/package.py --output out/quality-2026-12-18-rerun/taktwerk.zip
 python .github/eval/suite/run_suite.py --out out/quality-2026-12-18-rerun \
-    --package-zip out/quality-2026-12-18-rerun/taktwerk-beta.zip \
+    --package-zip out/quality-2026-12-18-rerun/taktwerk.zip \
     --only W06-1,W08-1,W08-2,W08-3,W11-1,W11-2,W11-3,W13-1,W13-2,W14-1,W14-2,W14-3
 python .github/eval/suite/run_suite.py --out out/quality-2026-12-18 --only W03-1,W03-2,W03-3
 ```

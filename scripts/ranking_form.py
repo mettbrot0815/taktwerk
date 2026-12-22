@@ -7,7 +7,7 @@ Usage:
   python ranking_form.py --out dist/ranking --open
   python ranking_form.py --self-test
 
-This script is not shipped in the beta zip, and the zip ships no prebuilt
+This script is not shipped in the release package, and the zip ships no prebuilt
 form. In a git checkout it builds the form from the current examples (or
 into --out when given). A previously built dist/ranking/rank.html is only a
 fallback when building fails. It never uploads, scores or edits anything.

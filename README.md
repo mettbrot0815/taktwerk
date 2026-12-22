@@ -4,7 +4,6 @@
 
 **German and English songwriting for Suno, with a checker.**
 
-![status: beta](https://img.shields.io/badge/status-beta-orange)
 ![license: CC BY 4.0 / MIT](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20MIT-blue)
 ![python: 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB)
 
@@ -49,7 +48,7 @@ and credit costs, dated and labelled by confidence.
 - **Rap as the lead wedge.** A mode-relative diagnosis (battle, storytelling,
   street, trap), a high-skill axis table and a scene map instead of a canon.
   Repository evaluation material also holds four annotated 8-bar rap drafts:
-  editorial candidates, not shipped in the beta zip, not native- or
+  editorial candidates, not shipped in the package, not native- or
   performance-certified.
 - **A second reader for DEEP work.** For DEEP new songs, reviews and audits,
   when your agent supports subagents, a fresh context checks the text; it
@@ -311,13 +310,13 @@ skills/taktwerk/             # the installable skill (Skills CLI copies this fol
 ├── scripts/                 # checkers, rhyme_lab, flow_check, pronunciation_sheet,
 │                            # setup_tools, doctor, check_update, validate_skill
 ├── tools/                   # optional G2P and audio
-├── BETA.md                  # 15-minute tester session and report form
-├── BETA-README.md           # tester README, shipped as README.md in the beta zip
+├── TESTING.md               # 15-minute tester session and report form
+├── PACKAGE-README.md        # package README, shipped as README.md in the zip
 ├── THIRD-PARTY.md
 └── LICENSE
 
-# repository only (not installed by the Skills CLI, not in the beta zip)
-scripts/                     # maintainer tools: package_beta, ranking_form, check_rap_examples
+# repository only (not installed by the Skills CLI, not in the package zip)
+scripts/                     # maintainer tools: package, ranking_form, check_rap_examples
 examples/                    # fixtures; not shipped in the package
 .github/                     # CI, eval harness/fixtures and results summaries
 docs/                        # maintainer notes and research
@@ -328,8 +327,8 @@ CHANGELOG.md, pyproject.toml
 
 ## Status and limits
 
-Taktwerk is in beta. The repository is public; there is no separate beta build
-or launch date. Interfaces and checks may change.
+Taktwerk is an unfinished project. The repository is public; there is no
+separate release build or launch date. Interfaces and checks may change.
 
 - **A careful, opinionated workflow.** Taktwerk is a method and spot-check
   checker, not a proven way to make better songs. The one blind listener A/B
@@ -360,7 +359,7 @@ or launch date. Interfaces and checks may change.
 - **A second reader is advisory and DEEP-only.** Two models agreeing is not a
   native ear, and a clean checker is not a hit.
 
-## Beta feedback
+## Feedback
 
 Open an issue: <https://github.com/mettbrot0815/taktwerk/issues>.
 
@@ -369,7 +368,7 @@ output, which rule failed (hook, concreteness, prosody, tags, style prompt), and
 what the take actually did. Issues are public: share at most one line of your
 own lyric and a few style keywords, never a whole lyric, anyone else's lyrics,
 your Suno login or API keys. If the full example is private, say so without
-pasting it and ask for a private channel. `BETA.md` has a 15-minute first
+pasting it and ask for a private channel. `TESTING.md` has a 15-minute first
 session.
 
 ## Contributing

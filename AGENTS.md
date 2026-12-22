@@ -12,9 +12,9 @@ project: bands and projects consume it, they do not own it.
   - `scripts/` — shipped core tools; stdlib only, so the skill installs with
     zero setup. Commands inside the skill run from this folder.
   - `tools/` — optional extras (G2P, audio); may need packages, never required.
-  - `BETA.md` — tester install, first session and report form.
+  - `TESTING.md` — tester install, first session and report form.
   - `THIRD-PARTY.md` — quoted works and the quotation policy.
-- `scripts/` — repository-only maintainer tools (`package_beta.py`,
+- `scripts/` — repository-only maintainer tools (`package.py`,
   `ranking_form.py`, `check_rap_examples.py`); not shipped.
 - `examples/` — regression fixtures and teaching drafts; see `examples/README.md`
   for their purpose and review status.
@@ -57,7 +57,7 @@ is issue-only: never push work to its `main`.
   analysis; a reference may quote up to two bars of a work for criticism, with
   the source and a third-party notice, and those bars stay outside the CC BY
   grant. A private study corpus lives in `study/` (gitignored) and is never
-  distributed. Beta reports are public issues: quote at most one line of your
+  distributed. Reports are public issues: quote at most one line of your
   own lyric, never a whole lyric, and never anyone else's.
 - **Suno only, German first.** English is the second language; no third language
   without a native tester. No other engines or cross-engine portability claims;
@@ -108,7 +108,7 @@ is issue-only: never push work to its `main`.
 - References stay one level deep, focused, and named for the question they
   answer.
 - Shipped skill files live under `skills/taktwerk/`. Maintainer-only files
-  (`.github/`, `HANDOVER.md`, `AGENTS.md`, `examples/`, `scripts/package_beta.py`
+  (`.github/`, `HANDOVER.md`, `AGENTS.md`, `examples/`, `scripts/package.py`
   and the other root `scripts/`) stay outside that folder.
 - Scripts are stdlib-only, Python 3.12+. Every core script carries
   `--self-test` (including `validate_skill.py`); `validate_skill.py` is also
@@ -128,7 +128,7 @@ is issue-only: never push work to its `main`.
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
   allowlist entry to silence a finding; remove the secret and rotate it.
 - CI (`.github/workflows/validate.yml`) runs ruff, the skill validator, all core
-  self-tests (including `doctor.py --self-test`), the beta-package self-test,
+  self-tests (including `doctor.py --self-test`), the package self-test,
   annotated rap-example validation and every example file on Windows
   (official); a separate `portability` job runs the same stdlib core checks on
   Ubuntu on every PR and on macOS on `main` pushes/manual runs, as best effort
@@ -196,13 +196,13 @@ is issue-only: never push work to its `main`.
       16er with `--verse-only`, or the documented bare-verse invocation) and
       pass `--self-test`?
 - [ ] Do `check_jobs`, `check_update`, `rhyme_lab`, `flow_check`,
-      `pronunciation_sheet`, `setup_tools` and `package_beta` still pass
+      `pronunciation_sheet`, `setup_tools` and `package` still pass
       `--self-test`?
 - [ ] Does the optional CI job still pass `rhyme_lab --g2p gruut` and the audio
       self-test?
 - [ ] If a second reader was run, did it get the brief, text and checker output,
       and did the answer report what was rejected?
-- [ ] Does `package_beta.py` produce a zip with no caches or git data?
+- [ ] Does `package.py` produce a zip with no caches or git data?
 - [ ] Is `examples/jobs-example.json` regenerated after an example lyric or
       style change?
 - [ ] If the description changed, did every should-load trigger case load and

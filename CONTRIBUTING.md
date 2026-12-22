@@ -1,6 +1,6 @@
 # Contributing
 
-Taktwerk is a public beta. For a bug, a wrong claim or a genre correction, open
+Taktwerk is an unfinished public project. For a bug, a wrong claim or a genre correction, open
 an issue first. For a code or reference change, keep it small and one concern
 per commit.
 

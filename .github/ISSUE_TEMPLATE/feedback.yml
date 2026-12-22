@@ -1,6 +1,6 @@
-name: Beta feedback
+name: Feedback
 description: Report what the Taktwerk did well or badly in a real session
-title: "[beta] "
+title: "[feedback] "
 body:
   - type: markdown
     attributes:

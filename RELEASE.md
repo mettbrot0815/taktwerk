@@ -29,7 +29,7 @@ Record each class separately. A pass in one never substitutes for another.
 | Native | A named native German speaker reading the text aloud | A named human |
 | Performance | A recorded read or Suno render at the stated tempo | A named human |
 
-The beta label stays until Native and Performance evidence exist for the
+The project stays unfinished until Native and Performance evidence exist for the
 examples a release claims. "Editorial candidate" is the honest label before
 that.
 
@@ -68,7 +68,7 @@ python scripts/check_rap_examples.py --self-test
 python scripts/check_rap_examples.py
 python skills/taktwerk/scripts/pronunciation_sheet.py --self-test
 python skills/taktwerk/scripts/setup_tools.py --self-test
-python scripts/package_beta.py --self-test
+python scripts/package.py --self-test
 python skills/taktwerk/scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
 python skills/taktwerk/scripts/check_song.py --verse-only examples/example-de-rap-16.txt
 python skills/taktwerk/scripts/check_jobs.py --strict examples/jobs-example.json
@@ -111,7 +111,7 @@ allowlisted. CI also runs a dedicated secret-scan job.
 
 ## 4. Package
 
-- [ ] `python scripts/package_beta.py` produces `dist/taktwerk-beta-<version>.zip` from `skills/taktwerk/`.
+- [ ] `python scripts/package.py` produces `dist/taktwerk-<version>.zip` from `skills/taktwerk/`.
 - [ ] Inspect the archive: no `.git`, no `__pycache__`, no `tools/.venv`, no
       `study/`, no `out/`, no `dist/`.
 - [ ] Extract into an empty directory and re-run
@@ -124,7 +124,7 @@ allowlisted. CI also runs a dedicated secret-scan job.
 - [ ] Confirm `INSTALL.txt` and the packaged `README.md` name the supported
       agents, the Python requirement and the support tier (Windows official;
       Linux and macOS best effort / experimental).
-- [ ] Package contents match the manifest test (`package_beta.py --self-test`):
+- [ ] Package contents match the manifest test (`package.py --self-test`):
       skill core, references, scripts, tools and docs needed by the skill only;
       no `examples/`, `.github/`, `CHANGELOG.md`, `HANDOVER.md` or caches.
 
@@ -145,8 +145,9 @@ allowlisted. CI also runs a dedicated secret-scan job.
 
 Choose one, and write down why:
 
-1. Continue public beta, no tag.
-2. Verified beta maintenance release: tag and GitHub Release, beta label intact.
+1. Continue public work-in-progress, no tag.
+2. Verified maintenance release: tag and GitHub Release as an ordinary release;
+   the project stays unfinished.
 3. Broader stable release: only when Native and Performance evidence exist.
 
 Blockers for option 3, until explicitly closed:
@@ -161,7 +162,7 @@ Blockers for option 3, until explicitly closed:
 - [ ] `git tag -a v<version> -m "Taktwerk <version>"` on the exact verified
       commit; push the tag.
 - [ ] Create the GitHub Release from that tag with the `CHANGELOG.md` entry as the
-      body and the beta label kept.
+      body; keep it a normal release (the project remains unfinished).
 - [ ] Never move or re-create a published tag; ship a new patch version instead.
 
 ## 8. After publishing

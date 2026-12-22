@@ -59,7 +59,7 @@ EXCLUDED_DIRS = frozenset(
 )
 EXCLUDED_SUFFIXES = (".pyc", ".pyo")
 SKIPPED_FILES = frozenset({"SKILL.md", "INSTALL.txt", ".DS_Store", "Thumbs.db"})
-README_SOURCE = "BETA-README.md"
+README_SOURCE = "PACKAGE-README.md"
 README_TARGET = "README.md"
 
 
@@ -153,7 +153,7 @@ def local_version() -> tuple[int, int, int] | None:
 def _shipped_files(root: Path) -> list[tuple[str, Path]]:
     """Canonical relative path (and source path) for each shipped file under root."""
     files: list[tuple[str, Path]] = []
-    has_beta_readme = (root / README_SOURCE).is_file()
+    has_package_readme = (root / README_SOURCE).is_file()
     for dirpath, dirnames, filenames in os.walk(root):
         rel_dir = os.path.relpath(dirpath, root)
         parts = () if rel_dir == "." else Path(rel_dir).parts
@@ -169,7 +169,7 @@ def _shipped_files(root: Path) -> list[tuple[str, Path]]:
             if filename in SKIPPED_FILES or filename.endswith(EXCLUDED_SUFFIXES):
                 continue
             rel = Path(*parts, filename).as_posix()
-            if has_beta_readme and rel == README_TARGET:
+            if has_package_readme and rel == README_TARGET:
                 continue
             canonical = README_TARGET if rel == README_SOURCE else rel
             files.append((canonical, Path(dirpath) / filename))
@@ -181,7 +181,7 @@ def manifest_sha256(root: Path) -> str:
     """SHA-256 over all shipped files except SKILL.md (compared as text).
 
     Covers relative paths and LF-normalised bytes so Windows CRLF checkouts
-    and the beta-zip rename BETA-README.md -> README.md match. Local-only
+    and the package-zip rename PACKAGE-README.md -> README.md match. Local-only
     caches/venvs, tools/espeak and generated INSTALL.txt are ignored.
     """
     digest = hashlib.sha256()
@@ -359,7 +359,7 @@ def self_test() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "SKILL.md").write_text("---\nname: x\n---\n", encoding="utf-8")
-        (root / "BETA-README.md").write_text("# Readme\nline\n", encoding="utf-8")
+        (root / "PACKAGE-README.md").write_text("# Readme\nline\n", encoding="utf-8")
         (root / "references").mkdir()
         (root / "references" / "a.md").write_text("alpha\n", encoding="utf-8")
         (root / "scripts").mkdir()
@@ -382,13 +382,13 @@ def self_test() -> int:
         (root / "INSTALL.txt").write_text("other\n", encoding="utf-8")
         (root / "tools" / ".venv" / "junk2.txt").write_text("more\n", encoding="utf-8")
         assert manifest_sha256(root) == base
-        # CRLF endings and the beta-zip README rename do not change the hash.
+        # CRLF endings and the package-zip README rename do not change the hash.
         (root / "references" / "a.md").write_bytes(b"alpha\r\n")
         assert manifest_sha256(root) == base
-        (root / "BETA-README.md").rename(root / "README.md")
+        (root / "PACKAGE-README.md").rename(root / "README.md")
         assert manifest_sha256(root) == base
         # A real shipped-file change does.
-        (root / "references" / "a.md").write_text("beta\n", encoding="utf-8")
+        (root / "references" / "a.md").write_text("changed\n", encoding="utf-8")
         assert manifest_sha256(root) != base
     # Version is read from the local text, not only from the remote fetch.
     assert check(v12, lambda: v13)["status"] == "update"

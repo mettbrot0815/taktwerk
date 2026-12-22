@@ -2,14 +2,14 @@
 """Build the tester package from an explicit allowlist.
 
 Usage:
-  python package_beta.py [--output PATH]
-  python package_beta.py --self-test
+  python package.py [--output PATH]
+  python package.py --self-test
 
 The package is a zip with one top-level folder, taktwerk/. It contains the
 skill, its references, the stdlib checkers, the optional tools and a generated
 INSTALL.txt. Maintainer files (including CHANGELOG.md and HANDOVER.md),
 examples, eval material, caches, git data and the repository README are
-excluded. BETA-README.md becomes the package README.md. The manifest is a
+excluded. PACKAGE-README.md becomes the package README.md. The manifest is a
 closed allowlist plus references/*.md; the self-test checks the archive
 against that manifest.
 
@@ -28,7 +28,7 @@ sys.path.insert(0, str(SKILL_DIR / "scripts"))
 import validate_skill  # noqa: E402
 
 ZIP_EPOCH = (2026, 1, 1, 0, 0, 0)
-INSTALL = """TAKTWERK - BETA INSTALL
+INSTALL = """TAKTWERK - INSTALL
 
 1. Unzip. You get one folder named taktwerk.
 2. Move the folder into the skills directory your agent reads.
@@ -39,7 +39,7 @@ INSTALL = """TAKTWERK - BETA INSTALL
    Gemini CLI:  ~/.gemini/skills/taktwerk
 3. Restart the agent and ask: Which skill did you use?
    If the answer is none, the folder is in the wrong place.
-4. Read README.md, then BETA.md for the 15-minute session and the report form.
+4. Read README.md, then TESTING.md for the 15-minute session and the report form.
 5. To update: replace the whole folder with a newer package. Check first with
    python scripts/check_update.py.
 
@@ -53,10 +53,10 @@ Update check (read-only, one GET): python scripts/check_update.py
 
 FILES = (
     ("SKILL.md", "SKILL.md"),
-    ("BETA.md", "BETA.md"),
+    ("TESTING.md", "TESTING.md"),
     ("LICENSE", "LICENSE"),
     ("THIRD-PARTY.md", "THIRD-PARTY.md"),
-    ("BETA-README.md", "README.md"),
+    ("PACKAGE-README.md", "README.md"),
     ("tools/README.md", "tools/README.md"),
     ("tools/g2p/README.md", "tools/g2p/README.md"),
     ("tools/audio/README.md", "tools/audio/README.md"),
@@ -135,7 +135,7 @@ def self_test() -> int:
             encoding="utf-8",
         )
         assert version(vroot) == "1.2.3"
-        out = build(Path(tmp) / "taktwerk-beta.zip")
+        out = build(Path(tmp) / "taktwerk.zip")
         expected = {f"taktwerk/{arc}" for _, arc in entries(SKILL_DIR)}
         expected.add("taktwerk/INSTALL.txt")
         with zipfile.ZipFile(out) as zf:
@@ -147,7 +147,7 @@ def self_test() -> int:
             assert "taktwerk/SKILL.md" in names
             assert "taktwerk/README.md" in names
             assert "taktwerk/INSTALL.txt" in names
-            assert "taktwerk/BETA.md" in names
+            assert "taktwerk/TESTING.md" in names
             assert "taktwerk/scripts/check_song.py" in names
             assert "taktwerk/scripts/check_update.py" in names
             assert "taktwerk/tools/locks/gruut.lock" in names
@@ -210,7 +210,7 @@ def main(argv: list[str]) -> int:
     if args:
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
         return 2
-    target = output or ROOT / "dist" / f"taktwerk-beta-{version(SKILL_DIR)}.zip"
+    target = output or ROOT / "dist" / f"taktwerk-{version(SKILL_DIR)}.zip"
     path = build(target)
     print(f"{path} ({path.stat().st_size} bytes)")
     return 0

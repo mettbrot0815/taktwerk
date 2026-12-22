@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a self-contained ranking form for beta testers.
+"""Build a self-contained ranking form for testers.
 
 Usage:
   python make_pack.py

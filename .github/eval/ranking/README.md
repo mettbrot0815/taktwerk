@@ -1,6 +1,6 @@
 # Tester ranking form
 
-A self-contained form for beta testers, plus a stdlib scorer. The form runs in
+A self-contained form for testers, plus a stdlib scorer. The form runs in
 the browser, keeps answers in `localStorage`, and exports one JSON file per
 tester. Nothing is sent to a server.
 

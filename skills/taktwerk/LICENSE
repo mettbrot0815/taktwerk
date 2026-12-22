@@ -5,7 +5,7 @@ This repository is dual-licensed by file type.
 ## Text and documentation — CC BY 4.0
 
 All Markdown files outside `.github/` — including `SKILL.md`, `README.md`,
-`AGENTS.md`, `CLAUDE.md`, `BETA.md`, `BETA-README.md`, `HANDOVER.md`,
+`AGENTS.md`, `CLAUDE.md`, `TESTING.md`, `PACKAGE-README.md`, `HANDOVER.md`,
 `CHANGELOG.md`, `THIRD-PARTY.md`, `RELEASE.md`, `RELEASE-READINESS.md`,
 everything under `references/` and
 `examples/`, and the Markdown under `tools/` — are licensed under the Creative
