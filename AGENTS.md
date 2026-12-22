@@ -20,12 +20,14 @@ project: bands and projects consume it, they do not own it.
   for their purpose and review status.
 - `.github/eval/` — manual trigger and behaviour cases; results in `RESULTS.md`,
   plus the tester ranking form/scorer and the human validation kit.
-- `QUALITY-TODO.md` — active German rap quality audit; update it as work progresses.
-- `RELEASE.md` — reusable release checklist and evidence classes; the version-
-  specific status stays in `QUALITY-TODO.md`.
-- `HANDOVER.md` — current git state, open items and owner process notes.
-  Keep third-party names, handles, emails and private repository names out of
-  every tracked file unless the person has agreed to be named.
+- `RELEASE.md` — reusable release checklist and evidence classes.
+- `HANDOVER.md` — the one-page current state, evidence ledger, open items and
+  owner actions. Keep it current and short; put history and closed backlogs in
+  `archive/` instead of growing it. Keep third-party names, handles, emails and
+  private repository names out of every tracked file unless the person has
+  agreed to be named.
+- `archive/` — historical handover, backlogs and superseded reports; frozen
+  records, not live status.
 - `study/` — private, gitignored corpus; never commit it.
 
 ## Agent mailbox (owner agents only)
@@ -134,9 +136,10 @@ is issue-only: never push work to its `main`.
   gruut/librosa/faster-whisper (pip wheels cached by lock hash) and runs the G2P
   and audio smoke tests. Secret
   scanning runs in pre-commit and in the dedicated CI `secret-scan` job. No
-  skipped steps. `optional-tools` and `secret-scan` are required checks
-  alongside the Windows core job; changing branch protection is an owner
-  action recorded in `RELEASE.md`.
+  skipped steps. `portability (ubuntu-latest)`, `optional-tools` and
+  `secret-scan` are required checks alongside the Windows core job; macOS
+  stays best effort (experimental) on `main` pushes/manual runs. Changing
+  branch protection is an owner action recorded in `RELEASE.md`.
 
 ## Update protocol
 
