@@ -9,10 +9,11 @@ QUICK runs no subagent. Do not start a reader for a normal verse, 16er, hook or
 straightforward rewrite, and do not turn a QUICK request into a DEEP workflow
 just to obtain one. In DEEP, run it on the checker-clean candidate text before
 delivery (new full song, review or audit), or when the user explicitly asks for
-a second opinion. If the host has no subagent or it returns no verdict, use the
-Hosts fallback below and disclose it in the evidence line — "no reader
-available" or "second reader skipped: <reason>" is a stated skip, not a
-silent one.
+a second opinion. If the host has no subagent, a run errors out, or a completed
+reply is truncated and lacks `VERDICT`, follow the partial-response rule below
+(one resend request to the same reader), then use the Hosts fallback and
+disclose it in the evidence line — "no reader available" or "second reader
+skipped: <reason>" is a stated skip, not a silent one.
 
 ## Contents
 
@@ -128,11 +129,22 @@ CANNOT JUDGE FROM TEXT: actual stress realisation, pocket, timing, breath, rhyme
 
 If a section does not apply, write NONE. Do not invent a defect to fill a field.
 A deliberate deviation is not an error merely because it breaks a default.
-Do not rewrite a line or give a score. If it is good, say SHIP and stop.
+Do not rewrite a line or give a score. If it is good, say SHIP and stop. Keep
+the report compact; never omit `VERDICT`, `HARD ERRORS` or `FIRST THREE FIXES`.
 ```
 
 ## How to use the answer
 
+- **Partial reply / truncation.** A completed child message that lacks
+  `VERDICT` (for example, only the last fields arrived because the host or
+  provider truncated it) is **pending**, neither SHIP nor skipped. Ask the same
+  subagent once to resend the report with every field, starting with
+  `VERDICT`, `HARD ERRORS`, `FIRST THREE FIXES`; do not deliver while waiting.
+  If the resend still lacks `VERDICT`, disclose
+  `second reader skipped: truncated response` and use the Hosts fallback. A
+  provider error with no reply (e.g. "Provider blocked the response") is a host
+  failure, not a verdict; retry once in a fresh subagent if available, else use
+  the fallback with the reason.
 - Fix the hard errors.
 - For each of the three failures, diagnose before editing. The reader may be
   wrong; it has no beat and no native ear.
@@ -149,10 +161,11 @@ Do not rewrite a line or give a score. If it is good, say SHIP and stop.
 - **No pending delivery.** Do not present a DEEP package as finished while the
   reader is still running, and do not end the turn with "läuft noch"/"still
   running" or promise a verdict later. Wait for the reader's result in the
-  task; if no `VERDICT` arrives or the host cannot wait, treat the second look
-  as skipped, use the Hosts fallback below where it fits, and write
-  `second reader skipped: <reason>` in the evidence line. A late verdict after
-  delivery is a follow-up, not the pre-delivery read.
+  task; if a complete-looking reply lacks `VERDICT`, use the partial-reply rule
+  above first; if no `VERDICT` arrives after that retry or the host cannot wait,
+  treat the second look as skipped, use the Hosts fallback below where it fits,
+  and write `second reader skipped: <reason>` in the evidence line. A late
+  verdict after delivery is a follow-up, not the pre-delivery read.
 
 ## Hosts
 
@@ -160,9 +173,9 @@ Do not rewrite a line or give a score. If it is good, say SHIP and stop.
 - Claude Code: the Task tool.
 - Codex, Cursor, Gemini CLI and others: use a fresh-context reviewer if the host
   has one.
-- No subagent or no verdict: run the same prompt in a separate conversation, or
-  use the diagnosis order in `review.md` §2 and the keep-list in §5, and say
-  which one you did.
+- No subagent, provider error, or still no verdict after the one partial-reply
+  resend: run the same prompt in a separate conversation, or use the diagnosis
+  order in `review.md` §2 and the keep-list in §5, and say which one you did.
 
 ## Limits
 

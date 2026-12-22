@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.4"
-  manifest_sha256: "9c40026b8df51d7752e7b04a793f21778b99ba6562ba4dbf6f4700b41a1a4563"
+  version: "5.25.5"
+  manifest_sha256: "36508931d0be59707fe42b553cc994e0d171c274d4b2074dcf2de985be72ce34"
 ---
 
 # Taktwerk
@@ -36,15 +36,15 @@ mechanical pass. A method and spot-check tool, not proof of better songs.
 ## Two ways in
 
 1. **New song** — ask the mode first, then write autonomously. A hook, verse,
-   16er or chorus request is a fragment: QUICK without the mode line or wizard.
+   16er or chorus request is a fragment: QUICK without mode line or wizard.
 2. **Your own text** — a draft, lyric, translation or poem. Read it first,
    name one thing that works, choose an edit level, and show the diff before
    replacing anything.
 
 **Ask for the mode first — every new full song.** One line: `DEEP (full
 package) or QUICK (one fast draft)?` Silence or "egal" means DEEP.
-`prüf`/`check`/`review`/`audit` is DEEP without asking; `QUICK`/"kurz" switches;
-a direct fragment is QUICK. Never silently downgrade DEEP to QUICK.
+`prüf`/`check`/`review`/`audit` is DEEP without asking; `QUICK`/"kurz" switches.
+Never silently downgrade DEEP to QUICK.
 
 - **DEEP** — at most four more questions, then autonomous full package + evidence.
 - **QUICK** — one draft, one self-check; no subagents, repeated checks or
@@ -176,9 +176,10 @@ diagnose, compare or technical validation. Follow the references: mechanical
 validation where relevant, line-level German/meaning/prosody/rhyme diagnosis,
 and — when the host exposes subagents — a fresh-context second reader with
 `references/subagent-review.md` on the checker-clean text. **Finish the reader
-before delivery:** collect its verdict, or on failure, no `VERDICT` or a host
-that cannot wait, use the fallback and write `second reader skipped: <reason>`
-in the evidence line. A pending reader is not delivery.
+before delivery:** a completed report lacking `VERDICT` means ask that reader
+once for `VERDICT`, `HARD ERRORS`, `FIRST THREE FIXES`; still missing or host
+error: fall back with `second reader skipped: <reason>` in evidence. A pending
+reader is not delivery.
 
 For a full audit or repeatable review, work through
 `references/audit-checklist.md` (~100 checks; report PASS, FAIL with line, or

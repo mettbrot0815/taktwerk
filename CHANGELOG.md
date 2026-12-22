@@ -40,6 +40,21 @@
   Takedown details stay in owner-local records. No skill-content or
   package-asset change.
 
+## 5.25.5 - 2026-12-22
+
+Second-reader recovery fix over 5.25.4, beta label intact. Issue #200 reported
+a DEEP second-reader subagent whose completed reply arrived truncated (tail
+fields only, no `VERDICT`). `references/subagent-review.md` now treats a
+completed reply missing `VERDICT` as pending, not as SHIP or skipped: ask the
+same reader once to resend the report with every field, starting with
+`VERDICT`, `HARD ERRORS` and `FIRST THREE FIXES`; only if the resend still
+lacks `VERDICT` (or a host/provider error leaves no reply) fall back and
+disclose `second reader skipped: truncated response` (or the failure reason).
+The prompt asks for a compact report and never to omit those three fields;
+`SKILL.md` carries the same rule (trimmed elsewhere to stay at the 5,000-token
+body limit) and `metadata.manifest_sha256` is refreshed. No script behaviour
+changed.
+
 ## 5.25.4 - 2026-12-22
 
 Checker wording fix over 5.25.3, beta label intact. `check_song.py` no longer

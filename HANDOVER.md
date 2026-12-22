@@ -15,9 +15,11 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.4, released on `main` (annotated tag `v5.25.4`,
-  pre-release GitHub Release `Taktwerk 5.25.4 (beta)` with asset
-  `taktwerk-beta-5.25.4.zip`, 361,328 bytes, SHA-256
+- Version: 5.25.5, on branch `fix/5.25.5-subagent-truncation` (second-reader
+  partial-reply recovery for issue #200; pending merge/tag) over 5.25.4,
+  released on `main` (annotated tag `v5.25.4`, pre-release GitHub Release
+  `Taktwerk 5.25.4 (beta)` with asset `taktwerk-beta-5.25.4.zip`, 361,328
+  bytes, SHA-256
   `b33dca434ead0f2a3826c10c3d4f727606668f57c392704d83d5968ab7f9f625`);
   update-check manifest hash added in 5.25.3, title-warning wording fix in
   5.25.4. Prior release `v5.25.2` (`0ad89fe`, beta zip 358,739 bytes, SHA-256
@@ -98,6 +100,10 @@ design. It is not a feature of any band, album, game or agency project.
    runners and evidence.
 5. **Local audits/records:** audit files, probes and trackers stay outside git
    under `taktwerk-business/reviews/skill-audits/`; `study/` stays gitignored.
+6. **Open fix pending merge/tag (5.25.5):** issue #200, a truncated DEEP
+   second-reader reply; `subagent-review.md` and `SKILL.md` now retry once for
+   `VERDICT`/`HARD ERRORS`/`FIRST THREE FIXES` before falling back, with
+   explicit `second reader skipped: truncated response` disclosure.
 
 ## Working commands
 
