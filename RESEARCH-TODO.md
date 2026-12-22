@@ -502,9 +502,10 @@ what the tool reports, and it says so.
       dated 2026-12-20) returned all eight items via the hosted page; silent
       read only (`still gelesen`), self-declared independent (`Unabhängig: ja`,
       note verbatim `NEIN NIE!`). Findings in `RESULTS.md`. Six items now have
-      R1 + T66 (one more independent reviewer each); `Zeugenzeile` and
-      `Kaliber` quotes match the pre-2026-12-15 text, so the revised lines are
-      not rechecked: `Zeugenzeile` L21 recheck + one more independent +
+      R1 + T66 (one more independent reviewer each); T66 confirmed (2026-12-22)
+      that `Zeugenzeile` and `Kaliber` were reviewed on the pre-2026-12-15
+      text, so the revised lines are not rechecked (re-review on the current
+      page requested): `Zeugenzeile` L21 recheck + one more independent +
       current-text reviewer still open; `Kaliber` 0/3 non-owner independent on
       current text. `Laufzettel` L1 still reads written to T66. No passage
       native-reviewed yet.

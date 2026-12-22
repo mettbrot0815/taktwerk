@@ -28,6 +28,10 @@
   `NATIVE-REVIEW.md` status, `QUALITY-TODO.md`, `RESEARCH-TODO.md` and
   `HANDOVER.md`. Docs/eval record only; no skill content change, no renders or
   credits.
+- 2026-12-22: Recorded T66's confirmation that the `Kaliber` and `Zeugenzeile`
+  items were reviewed on the pre-revision text; re-review on the current page
+  requested (the other six rows stand). Docs/eval record only; no skill
+  content change, no renders or credits.
 
 ## 5.24.0 - 2026-12-22
 
