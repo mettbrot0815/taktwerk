@@ -2,10 +2,10 @@
 name: taktwerk
 description: Write, critique, rework and validate German and English song lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
 license: CC-BY-4.0 for text, MIT for code
-compatibility: Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check.
+compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.0"
+  version: "5.25.1"
 ---
 
 # Taktwerk
