@@ -164,6 +164,12 @@ def self_test() -> int:
     else:
         raise AssertionError("pack with placeholder prefix was embedded")
 
+    # The hosted page opens in the facilitator view (strict), not the legacy
+    # quick round; the quick round stays reachable through the toggle.
+    template_text = TEMPLATE.read_text(encoding="utf-8")
+    assert 'person: "P1", mode: "strict", persons' in template_text
+    assert 'setMode(S.mode || "strict")' in template_text
+    assert "Teilnehmer:in?" in template_text and "T04.html" in template_text
     # Real data: frozen pack builds and validates; page has no placeholders
     # left and the embedded pairs carry only the safe columns.
     real_pack = frozen_ranking_pack()

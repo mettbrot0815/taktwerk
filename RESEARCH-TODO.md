@@ -655,9 +655,12 @@ what the tool reports, and it says so.
 
 ## Blocked on you
 
-- [ ] Send the round-2 packs (`out/blind-test-r2/send/T04.md`-`T06.md`, one
-      file per listener, never the key). Do not rebuild them. Save returns
-      verbatim; decode only after all three are in.
+- [ ] Send the round-2 listener pages (`out/blind-test-r2/send/T04.html`-
+      `T06.html`, one per listener, private; generated from the `T0x.md` packs
+      with `pilot/r2/make_listener_page.py --send-dir out/blind-test-r2/send`,
+      never the key). Listener saves `T04.md`-style file (same pack, answer
+      block only); the `.md` pack stays the fallback. Do not rebuild packs.
+      Save returns verbatim; decode only after all three are in.
 - [ ] Native-review details: who, when, which passages, read or rapped,
       findings. Without them B1 stays open.
 - [ ] B6 testers: recruit ranking (4-6), rhyme labellers (2 + adjudicator)
