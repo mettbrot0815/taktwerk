@@ -317,7 +317,7 @@ skills/taktwerk/             # the installable skill (Skills CLI copies this fol
 # repository only (not installed by the Skills CLI, not in the beta zip)
 scripts/                     # maintainer tools: package_beta, ranking_form, check_rap_examples
 examples/                    # fixtures; not shipped in the package
-.github/                     # CI, eval records and fixtures
+.github/                     # CI, eval harness/fixtures and results summaries
 docs/                        # maintainer notes and research
 archive/                     # historical handover, backlogs and superseded reports
 README.md, AGENTS.md, CLAUDE.md, HANDOVER.md, RELEASE.md, CONTRIBUTING.md,

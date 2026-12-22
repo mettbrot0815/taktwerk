@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-22: Archived 172 frozen eval run records (`suite/samples`,
+  `pilot/samples`, blind-test, behaviour and loading-gate outputs) from
+  `.github/eval/` to the public `mettbrot0815/taktwerk-eval-records` repo;
+  harness scripts, fixtures, templates and `RESULTS.md` stay in the product
+  repo. No skill-content change.
 - 2026-12-22: Collapsed status into the one-page `HANDOVER.md` and moved the
   old handover, `QUALITY-TODO.md`, `RESEARCH-TODO.md` and
   `RELEASE-READINESS.md` verbatim to `archive/`; added
