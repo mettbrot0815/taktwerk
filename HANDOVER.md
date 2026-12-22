@@ -756,9 +756,13 @@ entries, closed manifest, no forbidden entries; clean extract passed
 `validate_skill.py .` and all 8 shipped self-tests. Post-merge `npx
 skills@1.12.1 add mettbrot0815/taktwerk --agent opencode --global --yes --copy
 --no-telemetry` in an isolated HOME installed 1 skill (exit 0), 42 files,
-version 5.25.2, no `.github/`, handover, examples or maintainer scripts. No
-renders or credits spent; a Suno test with the owner's friend was proposed via
-Discord and had no reply yet. Tag/release not created.
+version 5.25.2, no `.github/`, handover, examples or maintainer scripts.
+Post-merge `main` run 51023310406 on `59b1841`: `checks (windows-latest)`,
+`optional-tools`, `portability (ubuntu-latest)` and `secret-scan` succeeded;
+`portability (macos-latest)` was cancelled by GitHub after 15 minutes queued
+without a runner (recorded, not a code failure). No renders or credits spent;
+a Suno test with the owner's friend was proposed via Discord and had no reply
+yet. Tag/release not created.
 
 Run the canonical list in `RELEASE.md` section 3. 5.25.0 release (PR #183,
 `a550333`, merge `1549daf`) was its last full run on the uncommitted 5.25.0
