@@ -11,10 +11,10 @@ description change. Documentation outside the skill (`README.md`, `HANDOVER.md`,
 `QUALITY-TODO.md`, `.github/`) needs a line under `## Unreleased` in
 `CHANGELOG.md`, not a version bump. **Do not hold an old version on `main` over
 skill-content changes:** `check_update.py` compares versions (and SKILL.md
-content at equal versions), so a stale version would tell a copy without the
-fixes that it is current. Doc-only commits may sit after a tag under the same
-version because the skill pack is unchanged; the next skill-content change
-bumps the version and ships in the next tag.
+content and `metadata.manifest_sha256` at equal versions), so a stale version
+would tell a copy without the fixes that it is current. Doc-only commits may
+sit after a tag under the same version because the skill pack is unchanged;
+the next skill-content change bumps the version and ships in the next tag.
 
 ## 1. Evidence classes
 
@@ -38,6 +38,9 @@ that.
       changes and no uncommitted user work.
 - [ ] Version is consistent in `SKILL.md` (`metadata.version`),
       `pyproject.toml` and `CHANGELOG.md`.
+- [ ] `metadata.manifest_sha256` in `SKILL.md` matches the shipped files
+      (`check_update.py --self-test`; refresh with
+      `check_update.py --manifest` after shipped-file edits).
 - [ ] `CHANGELOG.md` describes what shipped, not what was attempted.
 - [ ] No new claim in a reference lacks a row in `references/sources.md`, or a
       fact/practice/judgement label.

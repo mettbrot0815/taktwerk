@@ -19,6 +19,20 @@
   Takedown details stay in owner-local records. No skill-content or
   package-asset change.
 
+## 5.25.3 - 2026-12-22
+
+Update-check hardening patch over `v5.25.2`, beta label intact. `SKILL.md`
+metadata now carries `manifest_sha256`, a SHA-256 over every other shipped
+file (relative path plus LF-normalised content; local venvs/caches,
+`tools/espeak` and generated `INSTALL.txt` ignored; the beta-zip
+`BETA-README.md` -> `README.md` rename maps to one path). `check_update.py`
+compares it alongside version and `SKILL.md` in its single read-only GET, so
+reference- or script-only changes at an equal version are detected;
+`--manifest` prints the local hash (no network) after shipped-file edits and
+`--self-test` fails when the field is stale. `validate_skill.py` verifies a
+present manifest field, including in the extracted beta package. No new
+network call, render or evidence claim.
+
 ## 5.25.2 - 2026-12-22
 
 Audit-09 hardening patch over `v5.25.1`, beta label intact. The installable

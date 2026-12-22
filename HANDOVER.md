@@ -15,13 +15,29 @@ it; they do not own it.
 - Layout (2026-12-22): the installable skill lives in `skills/taktwerk/`
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license);
   maintainer files stay at the repository root and are not installed.
-- Version: 5.25.2, merged on `main` `59b1841` (PR #187, 2026-12-22); annotated
-  tag `v5.25.2` on `59b1841`, pre-release GitHub Release `Taktwerk 5.25.2
-  (beta)` with asset `taktwerk-beta-5.25.2.zip` (358,739 bytes, SHA-256
+- Version: 5.25.3, on branch `release/5.25.3-manifest` (update-check manifest
+  hash; pending merge and tag) over 5.25.2, merged on `main` `59b1841` (PR
+  #187, 2026-12-22); annotated tag `v5.25.2` on `59b1841`, pre-release GitHub
+  Release `Taktwerk 5.25.2 (beta)` with asset `taktwerk-beta-5.25.2.zip`
+  (358,739 bytes, SHA-256
   `e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`). Over
   5.25.1, released on `main` `d9c9332` (PR #184 merge, 2026-12-22); tags
   `v5.25.1` on `d9c9332` and `v5.25.0` on `1549daf` (release annotated
   superseded) stay as published; prior release `v5.24.0` on `3a05339`.
+- 5.25.3 update-check manifest (2026-12-22): `SKILL.md` metadata adds
+  `manifest_sha256`, a SHA-256 over every other shipped file (relative path
+  plus LF-normalised content; local caches/venvs, `tools/espeak` and generated
+  `INSTALL.txt` ignored; beta-zip `BETA-README.md` -> `README.md` maps to one
+  path). `check_update.py` compares it with the single upstream GET; `--manifest`
+  prints the local hash (no network) after shipped-file edits and `--self-test`
+  fails when stale. `validate_skill.py` verifies a present manifest field,
+  including in the extracted beta package. Version bump in `SKILL.md` and
+  `pyproject.toml`; no new network call, render or credits. Verified locally:
+  ruff lint/format, `validate_skill.py --project --tokens` (354 lines,
+  4,992 `cl100k_base` / 4,931 `o200k_base` body tokens), canonical 38/38
+  checks, `package_beta.py` (361,242 bytes, 43 entries) with clean extract
+  passing `validate_skill.py .` and `check_update.py --self-test`.
+  Tag/release pending owner approval.
 - 5.25.2 audit-09 fixes (2026-12-22): branch `release/5.25.2-audit09` off
   `a32bf23`, five commits, merged in PR #187 (`59b1841`); installable skill
   moved into `skills/taktwerk/` (maintainer scripts, examples, `.github/`, root
@@ -589,9 +605,10 @@ Skill files below live under `skills/taktwerk/`; repository-only tools, examples
   settings ranges, relative source paths, missing or stale sources; every lyric
   runs through `check_song.py`).
 - `scripts/validate_skill.py`: checks the folder against the Agent Skills spec,
-  plus version, pyproject and genre-count consistency across the docs;
-  `--tokens` measures `SKILL.md` against the 5,000 `cl100k_base` limit (CI
-  installs `tiktoken==0.12.0` and runs `--project --tokens`).
+  plus version, pyproject and genre-count consistency across the docs, and a
+  present `metadata.manifest_sha256` against the shipped files; `--tokens`
+  measures `SKILL.md` against the 5,000 `cl100k_base` limit (CI installs
+  `tiktoken==0.12.0` and runs `--project --tokens`).
 - `scripts/package_beta.py`: builds the tester zip from an allowlist (drops
   `CHANGELOG.md` since 5.25.0), with a generated `INSTALL.txt` and
   `BETA-README.md` as the package README; the self-test extracts, validates and
@@ -610,9 +627,11 @@ Skill files below live under `skills/taktwerk/`; repository-only tools, examples
   for agents; `--self-test`.
 - `scripts/check_update.py`: opt-in, read-only version check against `main`
   (`--json`, exit 0/1/2); one GET to `skills/taktwerk/SKILL.md`, never installs;
-  at equal versions, differing upstream `SKILL.md` text counts as an update so
-  doc-only or post-tag commits cannot hide fixes. The rest of the core stays
-  offline.
+  at equal versions, differing upstream `SKILL.md` text or `manifest_sha256` of
+  the other shipped files counts as an update so reference-only, doc-only or
+  post-tag commits cannot hide fixes. `--manifest` prints the local hash (no
+  network) after shipped-file edits; `--self-test` fails when the field is
+  stale. The rest of the core stays offline.
 - `tools/g2p/README.md` and `tools/audio/README.md`: optional backends and the
   take checker. `tools/audio/take_check.py` reports duration, tempo, beat grid,
   optional faster-whisper transcript, word-level lyric alignment

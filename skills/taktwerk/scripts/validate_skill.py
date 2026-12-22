@@ -8,6 +8,7 @@ Without --project, only the format is checked: SKILL.md, frontmatter, name and
 folder agreement, description, referenced files and the line limit. With
 --project, Taktwerk's own release hygiene is checked too: README, LICENSE,
 CHANGELOG, AGENTS, HANDOVER, pyproject, version consistency and the genre count.
+A present metadata.manifest_sha256 in SKILL.md must match the shipped files.
 --tokens additionally counts the real body tokens with tiktoken (cl100k_base
 and o200k_base, CI installs it) and fails above 5,000 cl100k_base tokens.
 
@@ -19,6 +20,8 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+
+from check_update import manifest_sha256, metadata_manifest
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 REF_RE = re.compile(
@@ -221,6 +224,15 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     if not version:
         errors.append("missing metadata.version")
 
+    manifest = metadata_manifest(text)
+    if manifest is not None:
+        try:
+            expected_manifest = manifest_sha256(skill)
+        except OSError:
+            expected_manifest = ""
+        if expected_manifest != manifest:
+            errors.append("metadata.manifest_sha256 does not match the shipped files")
+
     if project:
         # The shipped skill lives in skills/taktwerk/; its project documents
         # (README, CHANGELOG, HANDOVER, pyproject) live at the repository root.
@@ -387,6 +399,22 @@ def self_test() -> int:
             "refskill", _skill_text(name="refskill", extra="See references/nope.md.")
         )
         assert any("referenced file missing" in e for e in check_skill(missing_ref)[0])
+        # A present shipped-files manifest must match the files in the folder.
+        manifest_skill = make("manifest", _skill_text(name="manifest"))
+        (manifest_skill / "note.md").write_text("shipped\n", encoding="utf-8")
+        digest = manifest_sha256(manifest_skill)
+        (manifest_skill / "SKILL.md").write_text(
+            _skill_text(name="manifest").replace(
+                '  version: "1.0.0"\n',
+                f'  version: "1.0.0"\n  manifest_sha256: "{digest}"\n',
+            ),
+            encoding="utf-8",
+        )
+        assert not check_skill(manifest_skill)[0], check_skill(manifest_skill)[0]
+        (manifest_skill / "note.md").write_text("changed\n", encoding="utf-8")
+        assert any("manifest_sha256" in e for e in check_skill(manifest_skill)[0]), check_skill(
+            manifest_skill
+        )[0]
         # Token budget: warn past the spec's ~5,000 recommendation, error
         # only past the 8,000 project cap (chars/4 estimate).
         assert not check_skill(good)[1].get("warnings")

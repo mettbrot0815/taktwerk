@@ -97,9 +97,9 @@ taktwerk/
 ## What it does not do
 
 - No Suno API calls. It writes text; you paste it into Suno. The core's one
-  opt-in network call is `python scripts/check_update.py`, a read-only version
-  and text check. Optional tool installs use the network only after your
-  explicit yes.
+  opt-in network call is `python scripts/check_update.py`, a read-only version,
+  text and shipped-files manifest check. Optional tool installs use the
+  network only after your explicit yes.
 - No hidden renders or charges. Every generation needs a fresh explicit go
   after the agent names the cost and count; the reply reports credits
   before → after and stops to ask when the drop is larger than expected.
