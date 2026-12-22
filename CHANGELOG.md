@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- 2026-12-22: Collapsed status into the one-page `HANDOVER.md` and moved the
+  old handover, `QUALITY-TODO.md`, `RESEARCH-TODO.md` and
+  `RELEASE-READINESS.md` verbatim to `archive/`; added
+  `portability (ubuntu-latest)` to the required ruleset checks and left macOS
+  best-effort on main/manual runs. Docs/CI governance only; no skill-content
+  change.
 - 2026-12-22: Rewrote author and committer email metadata across all commits,
   branches and tags to the GitHub no-reply address (names preserved);
   remapped stale commit hashes in current docs, eval records and GitHub

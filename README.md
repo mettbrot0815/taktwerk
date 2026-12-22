@@ -319,8 +319,9 @@ scripts/                     # maintainer tools: package_beta, ranking_form, che
 examples/                    # fixtures; not shipped in the package
 .github/                     # CI, eval records and fixtures
 docs/                        # maintainer notes and research
-README.md, AGENTS.md, CLAUDE.md, HANDOVER.md, QUALITY-TODO.md, RESEARCH-TODO.md,
-RELEASE.md, RELEASE-READINESS.md, CONTRIBUTING.md, CHANGELOG.md, pyproject.toml
+archive/                     # historical handover, backlogs and superseded reports
+README.md, AGENTS.md, CLAUDE.md, HANDOVER.md, RELEASE.md, CONTRIBUTING.md,
+CHANGELOG.md, pyproject.toml
 ```
 
 ## Status and limits
