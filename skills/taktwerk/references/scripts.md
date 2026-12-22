@@ -38,9 +38,11 @@ sung parentheses and text after `[End]`. It also warns on suspected style tags
 clean-lead risk words (explicit terms plus contextual production phrases such
 as `big room` or `wide chorus`; bare `big`/`room` in ordinary prose is not
 flagged), full songs whose headers carry no delivery/arrangement cue,
-breath-like unknown tags, transliterated umlauts at common stems, English-
-leaning lines, a Style that never says `German vocals`, German section tags,
-`du`/`Sie` mixing, selected word-order calques, and years/digits/number words.
+breath-like unknown tags, transliterated umlauts at common stems, dropped
+umlauts on a short common-word list, English-leaning lines, a Style that never
+says `German vocals`, German section tags, `du`/`Sie` mixing, a few word-order
+calques, `weil` verb order, clichés and stock phrases at word boundaries, and
+years/digits/number words.
 
 Syllable counts are approximate: a short list of written vowel pairs, doubled
 long vowels and a brief list for hiatus/loanwords (`Feuer`, `Familie`, `Ruine`,
@@ -89,10 +91,12 @@ seconds available in each line's bar allocation against an explicit pocket
 profile (`boom-bap-relaxed`, `boom-bap-technical`, `boom-bap-dense`,
 `trap-half-time`, `trap-conversational`, `trap-fast`) or a custom
 `--target-sps`. Profiles are editorial starting points, not genre standards. It
-warns when a line falls above or below the selected target. It cannot hear
-stress placement, subdivision, syncopation, breath or whether the performer
-sits ahead of or behind the beat. The legacy `--syllables-per-bar` option is an
-explicit fixed-capacity override. Exits 1 when the input has no lyric lines.
+warns only on outliers more than 1.5 syllables/s above or below the selected
+target; the tolerance band absorbs approximate counts and overlapping pockets.
+It cannot hear stress placement, subdivision, syncopation, breath or whether
+the performer sits ahead of or behind the beat. The legacy
+`--syllables-per-bar` option is an explicit fixed-capacity override. Exits 1
+when the input has no lyric lines.
 `--rap` is not accepted.
 
 ## Other scripts

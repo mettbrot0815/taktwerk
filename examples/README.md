@@ -17,11 +17,13 @@ German, rhyme quality, rap flow, originality or performance quality.
 | `example-en.txt` | English indie-folk fixture | Package and song-structure checks | Independent English-language songwriting review |
 | `jobs-example.json` | Example render package containing `Kaliber` and an English song | Schema, source freshness and lyric/package consistency | Whether the style metadata and actual takes behave as intended on every account tier |
 
-**Kaliber pocket.** At 90 BPM the lyric runs 12-16 syllables per bar. That fits
-`flow_check.py --profile boom-bap-technical`; the relaxed profile flags 25 bars.
+**Kaliber pocket.** At 90 BPM the verse lines run roughly 12-16 syllables per
+bar. That fits `flow_check.py --profile boom-bap-technical`; the relaxed profile
+flags only the two short spoken hook lines (`Sie liegt noch da`, `Sein Zettel
+bleibt hier`), and the technical profile flags twelve hook and Verse 2 lines.
 The STYLE does not name a pocket, so either the style or the lyric should move.
 Until a native read decides, treat the file as a technical-pocket narrative, not
-a relaxed one, and do not read the 25 relaxed warnings as a defect count.
+a relaxed one, and do not read the warning count as a defect count.
 
 **Revision note (2026-12-15).** `Zeugenzeile` line 21 gained `um` and two
 `Kaliber` lines changed (`Schuhe`, `’nen Tresen`) after reviewer-1 native

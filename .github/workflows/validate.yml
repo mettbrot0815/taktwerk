@@ -30,35 +30,35 @@ jobs:
       - name: Ruff format
         run: ruff format --check .
       - name: Validate skill folder
-        run: python scripts/validate_skill.py . --project --tokens
+        run: python skills/taktwerk/scripts/validate_skill.py skills/taktwerk --project --tokens
       - name: Skill validator self-test
-        run: python scripts/validate_skill.py --self-test
+        run: python skills/taktwerk/scripts/validate_skill.py --self-test
       - name: Doctor self-test
-        run: python scripts/doctor.py --self-test
+        run: python skills/taktwerk/scripts/doctor.py --self-test
       - name: Doctor report
-        run: python scripts/doctor.py
+        run: python skills/taktwerk/scripts/doctor.py
       - name: Validator self-test
-        run: python scripts/check_song.py --self-test
+        run: python skills/taktwerk/scripts/check_song.py --self-test
       - name: Jobs validator self-test
-        run: python scripts/check_jobs.py --self-test
+        run: python skills/taktwerk/scripts/check_jobs.py --self-test
       - name: Update-check self-test
-        run: python scripts/check_update.py --self-test
+        run: python skills/taktwerk/scripts/check_update.py --self-test
       - name: Ranking-form self-test
         run: python scripts/ranking_form.py --self-test
       - name: Rhyme-lab self-test
-        run: python scripts/rhyme_lab.py --self-test
+        run: python skills/taktwerk/scripts/rhyme_lab.py --self-test
       - name: Flow-check self-test
-        run: python scripts/flow_check.py --self-test
+        run: python skills/taktwerk/scripts/flow_check.py --self-test
       - name: Pronunciation-sheet self-test
-        run: python scripts/pronunciation_sheet.py --self-test
+        run: python skills/taktwerk/scripts/pronunciation_sheet.py --self-test
       - name: Setup wizard self-test
-        run: python scripts/setup_tools.py --self-test
+        run: python skills/taktwerk/scripts/setup_tools.py --self-test
       - name: Validate example package
-        run: python scripts/check_jobs.py --strict examples/jobs-example.json
+        run: python skills/taktwerk/scripts/check_jobs.py --strict examples/jobs-example.json
       - name: Validate examples
-        run: python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
+        run: python skills/taktwerk/scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
       - name: Validate rap example
-        run: python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
+        run: python skills/taktwerk/scripts/check_song.py --verse-only examples/example-de-rap-16.txt
       - name: Validate annotated rap examples
         run: python scripts/check_rap_examples.py
       - name: Rap-example validator self-test
@@ -91,7 +91,7 @@ jobs:
       - name: Native review page copy matches
         run: python .github/eval/human/make_native_review.py --check
       - name: Take-check alignment self-test (model-free)
-        run: python tools/audio/take_check.py --self-test-align
+        run: python skills/taktwerk/tools/audio/take_check.py --self-test-align
 
   portability:
     strategy:
@@ -107,28 +107,28 @@ jobs:
         with:
           python-version: "3.12"
       - name: Doctor self-test (best effort tier)
-        run: python scripts/doctor.py --self-test
+        run: python skills/taktwerk/scripts/doctor.py --self-test
       - name: Doctor report (best effort tier)
-        run: python scripts/doctor.py
+        run: python skills/taktwerk/scripts/doctor.py
       - name: Core self-tests
         run: |
-          python scripts/validate_skill.py --self-test
-          python scripts/validate_skill.py . --project
-          python scripts/check_song.py --self-test
-          python scripts/check_jobs.py --self-test
-          python scripts/check_update.py --self-test
+          python skills/taktwerk/scripts/validate_skill.py --self-test
+          python skills/taktwerk/scripts/validate_skill.py skills/taktwerk --project
+          python skills/taktwerk/scripts/check_song.py --self-test
+          python skills/taktwerk/scripts/check_jobs.py --self-test
+          python skills/taktwerk/scripts/check_update.py --self-test
           python scripts/ranking_form.py --self-test
-          python scripts/rhyme_lab.py --self-test
-          python scripts/flow_check.py --self-test
-          python scripts/pronunciation_sheet.py --self-test
-          python scripts/setup_tools.py --self-test
+          python skills/taktwerk/scripts/rhyme_lab.py --self-test
+          python skills/taktwerk/scripts/flow_check.py --self-test
+          python skills/taktwerk/scripts/pronunciation_sheet.py --self-test
+          python skills/taktwerk/scripts/setup_tools.py --self-test
           python scripts/package_beta.py --self-test
           python scripts/check_rap_examples.py --self-test
       - name: Core examples and package
         run: |
-          python scripts/check_jobs.py --strict examples/jobs-example.json
-          python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
-          python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
+          python skills/taktwerk/scripts/check_jobs.py --strict examples/jobs-example.json
+          python skills/taktwerk/scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
+          python skills/taktwerk/scripts/check_song.py --verse-only examples/example-de-rap-16.txt
           python scripts/check_rap_examples.py
 
   optional-tools:
@@ -143,22 +143,22 @@ jobs:
       - name: Install optional tools
         run: >-
           pip install --require-hashes
-          -r tools/locks/gruut.lock -r tools/locks/audio.lock
-          -r tools/locks/transcribe.lock
+          -r skills/taktwerk/tools/locks/gruut.lock -r skills/taktwerk/tools/locks/audio.lock
+          -r skills/taktwerk/tools/locks/transcribe.lock
       - name: Setup wizard self-test
-        run: python scripts/setup_tools.py --self-test
+        run: python skills/taktwerk/scripts/setup_tools.py --self-test
       - name: Doctor
-        run: python scripts/doctor.py
+        run: python skills/taktwerk/scripts/doctor.py
       - name: G2P smoke test
-        run: python scripts/rhyme_lab.py --g2p gruut examples/example-de.txt
+        run: python skills/taktwerk/scripts/rhyme_lab.py --g2p gruut examples/example-de.txt
       - name: German stress-mark regression
         run: >-
-          python -c "import sys; sys.path.insert(0, 'scripts'); import rhyme_lab;
+          python -c "import sys; sys.path.insert(0, 'skills/taktwerk/scripts'); import rhyme_lab;
           g = rhyme_lab.backend('gruut'); words = ('Morgen', 'gesehen', 'Straßenbahn');
           rows = [rhyme_lab.ipa_signature(w, g) for w in words];
           assert all(row and row['stress'] != 'unknown' for row in rows), rows"
       - name: Audio self-test
-        run: python tools/audio/take_check.py --self-test
+        run: python skills/taktwerk/tools/audio/take_check.py --self-test
       - name: Transcription import
         run: python -c "import av, faster_whisper; print(av.__version__, faster_whisper.__version__)"
 

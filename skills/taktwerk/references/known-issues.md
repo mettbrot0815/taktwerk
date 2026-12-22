@@ -9,20 +9,24 @@ spending, recheck it on your own account.
 ## 1. Model picker and v6.1 vocal stacking
 
 - **Check your picker; do not trust a fixed model list (fact, official and
-  observed).** Suno's v6.1 FAQ (checked 2026-12-18) says v6 models remain in
-  the model picker, but a live picker on 2026-12-18 showed no v6. The FAQ and
-  the live rollout disagree, so the picker you see wins. Exact v6 access on
-  Platinum is still unnamed in the v6 FAQ. See `sources.md`.
+  observed).** Suno's v6.1 FAQ (checked 2026-12-22) says v6 models remain in
+  the model picker, and the pricing page (checked 2026-12-22) lists v6, v6.1,
+  v6-wild and v6.1-wild for Pro, Premier and Platinum. One live picker on
+  2026-12-18 showed no v6, but its account tier was not recorded. The picker
+  you see wins; see `sources.md`.
 - **v6.1 can stack a dry sung hook into a stadium choir or hall (reported;
   low-medium confidence, single-tester runs, 2026-12-17).** `ad-libs`,
   `doubled`, `double-tracked`, `harmony stack`, `layered harmonies`,
   `wide`/`cathedral`/`hall` reverb in Style or hook cues produced stacked
-  takes on v6.1. Removing them and widening Exclude moved one packaged test
-  from 0/10 to 4/10 fully clean, while the same packages on v6 were 10/10
-  clean. That is a combined-package result, not a per-word law. An independent
-  v6.1 review (reported, 2026-12-16) also saw doubled single-singer lines and
-  an unprompted crowd sound. No prompt trick guarantees a clean v6.1 take when
-  the model adds unprompted voices.
+  takes on v6.1. In one combined-package run, removing them and widening
+  Exclude moved one packaged test from 0/10 to 4/10 fully clean, while the same
+  packages had been 10/10 clean on v6 earlier. Those earlier v6 takes were not
+  human-checked for crowd, and a later human listening pass (2026-12-18) heard
+  stadium/crowd yelling in all 12 takes that Suno's `audio-listen` passed as
+  crowd-free. Treat 4/10 against 10/10 as a lead, not a result; it is not a
+  per-word law. An independent v6.1 review (reported, 2026-12-16) also saw
+  doubled single-singer lines and an unprompted crowd sound. No prompt trick
+  guarantees a clean v6.1 take when the model adds unprompted voices.
 - **The clean-lead protocol is a starting point, not a lock (practice).**
   Positive solo target, dry lead cues, stop after 2-4 failed batches, and
   repair one drifting section instead of rerolling the song where the plan
@@ -97,9 +101,10 @@ spending, recheck it on your own account.
   (`Feuer`, `Familie`, `Ruine`, `Museum`, `beenden`, `Money`, `Ocean`), not
   every pronunciation. Warnings are judgement calls, not rules; only hard
   limits and missing required sections are errors. Its language checks are spot
-  checks over short lists: transliterated umlaut stems, a few word-order
-  calques, stock phrases matched at word boundaries, explicit/contextual v6.1
-  risk phrases, and digits, years plus common German cardinal number words and
+  checks over short lists: transliterated umlaut stems, dropped umlauts on a
+  short word list, a few word-order calques, `weil` verb order, stock phrases
+  and clichés matched at word boundaries, explicit/contextual v6.1 risk
+  phrases, and digits, years plus common German cardinal number words and
   compounds. They miss many variants and can flag innocent lines; a risk word
   such as `big room` or `wide chorus` needs the production phrase, so bare
   `big`/`room` in `big heart` or `living room` does not trigger it. Suspected-
@@ -117,8 +122,9 @@ spending, recheck it on your own account.
   marks it; never a verdict). Shared stems, productive suffixes and compound
   elements are reported as echo hints (`stem`, `suffix`, `element`), not
   `exact` rhymes; a human ear still decides. `flow_check.py` compares against
-  editorial density presets and warns on both over-density and under-density;
-  `pronunciation_sheet.py` is a checklist, and `take_check.py` beat and
+  editorial density presets and warns only on outliers more than 1.5
+  syllables/s above or below the target; `pronunciation_sheet.py` is a
+  checklist, and `take_check.py` beat and
   transcript output is an estimate. `check_jobs.py` checks package consistency
   and lyric mechanics, not whether claims are true or the style renders as
   written. `rhyme_lab.py` and `flow_check.py` reject unknown options such as
@@ -129,11 +135,12 @@ spending, recheck it on your own account.
 
 ## 4. Spending and platform
 
-- **Every generation costs credits (fact, official).** One generation gives
-  two takes and costs 10 credits; Max Mode and many image or video references
-  cost more. Edit Lyrics also generates two new songs, so it costs a
-  generation (10 credits). Check the balance and get an explicit user go
-  before rendering; never render to test a lyric unasked.
+- **Every generation costs credits (fact, official; Max Mode reported).** One
+  generation gives two takes and costs 10 credits; Max Mode costs 20 credits
+  per generation (reported: 2×; check the app's charge), and many image or
+  video references cost more. Edit Lyrics also generates two new songs, so it
+  costs a generation (10 credits; 20 with Max Mode). Check the balance and get
+  an explicit user go before rendering; never render to test a lyric unasked.
 - **Retries are the normal case on v6.1 (practice; own run record).** A
   controlled v6.1 clean-lead test (2026-12-18) spent 70 credits on 14 takes
   for 1/14 fully clean by Suno's `audio-listen`; a human listening pass heard
