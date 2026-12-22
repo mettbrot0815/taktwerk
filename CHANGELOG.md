@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-22: Added the Taktwerk brand assets in `docs/brand/`
+  (`logo.png`, `logo.svg`, `banner.png`: metronome-T emblem with orange
+  pendulum, Impact wordmark with orange block) and the banner in `README.md`.
+  Docs-only; no skill content change, no renders or credits.
 - 2026-12-22: Recorded the 5.24.0 release (PR #176, tag `v5.24.0`, asset
   SHA-256) in `HANDOVER.md`. Docs-only; no skill content change, no renders or
   credits.

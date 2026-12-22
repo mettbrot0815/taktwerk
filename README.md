@@ -1,5 +1,7 @@
 # Taktwerk
 
+![Taktwerk — metronome T with orange pendulum](docs/brand/banner.png)
+
 **German and English songwriting for Suno, with a checker.**
 
 ![status: beta](https://img.shields.io/badge/status-beta-orange)
