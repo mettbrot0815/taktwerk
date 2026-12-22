@@ -283,10 +283,14 @@ For a song being prepared for Suno:
   because …, second-reader verdict and what you rejected or `second reader
   skipped: <reason>`; a pending reader is not a delivery. A DEEP delivery
   without these lines is incomplete — finish the steps, or write the skip
-  reasons, before sending. Repeat the block on every version and revision
-  (style-only v2: `second reader: not re-run (text unchanged)`), list every
-  checker warning one per line with reason or fix — "warnings only" or a count
-  is not enough — and add the line `changed from v1: …` (text, style, or both).
+  reasons, before sending. A version 2 of the same text is a full package
+  again: re-fill every box (brief, TITLE/STYLE/EXCLUDE/lyrics, delivery map,
+  generation settings) by carrying it over or changing it on purpose — never
+  swap only STYLE (`references/suno-workflows.md` §3). Repeat the evidence
+  block on every version and revision (style-only v2: `second reader: not
+  re-run (text unchanged)`), list every checker warning one per line with
+  reason or fix — "warnings only" or a count is not enough — and add the line
+  `changed from v1: …` (text, style, or both).
   (QUICK deliveries skip this by design: the user chose speed.)
 - `jobs.json` only if someone else renders it.
 

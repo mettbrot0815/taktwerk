@@ -122,21 +122,36 @@ composition.
 ### Feedback after a render: version 2
 
 When the user has heard takes and gives feedback, do not regenerate first.
+A new version of the same text is a **complete new package**, never just a
+swapped STYLE line.
 
 1. **Name what the feedback targets** — text, style, or both — in one line.
    "Too little horror" is ambiguous between lyric and sound: ask one short
    question or propose the split. Say the edit level for text (L0–L3); a
    style-only change is `L0, text unchanged`.
-2. **Show the change** — old → new style, or the diff lines for text — and
-   re-run `check_song.py` on the full new package (TITLE/STYLE/EXCLUDE and
-   lyrics). A style prompt the user pasted is input, not a validated STYLE
+2. **Fill every box again.** Carry each field over or change it on purpose,
+   and mark the unchanged ones `unchanged` — do not leave a box empty:
+   - **Brief:** who sings to whom, hardness 1–5 + feeling word + subgenre,
+     hook sung or rapped, ad-libs, length, duet, must-in detail, explicit
+     language. Where v1 said "egal" or the agent decided, state the value now
+     instead of leaving it implicit.
+   - **Package:** TITLE, STYLE, EXCLUDE, full lyric with section headers and
+     delivery cues, the per-section delivery map (pocket, energy, emotion,
+     space, contractions) and the assumptions line.
+   - **Generation:** model, Custom mode, variety, weirdness, style influence,
+     vocal gender, Max Mode — plus the user's pasted style prompt treated as
+     input and checked.
+   - **Evidence:** references read, checker run and result, second-reader
+     verdict, every warning one per line with reason or fix.
+3. **Show the change and re-check** — old → new style, or the diff lines for
+   text — and re-run `check_song.py` on the full new package (TITLE/STYLE/
+   EXCLUDE and lyrics). A pasted style prompt is input, not a validated STYLE
    field: check it for stacking, reverb/room and risk words like any other.
-   Report every warning, one line each.
-3. **Deliver v2 as a full package:** TITLE/STYLE/EXCLUDE/lyrics, one line
-   `changed from v1: …`, the DEEP evidence block, and the warnings. Repeat the
-   block even if only STYLE changed (`second reader: not re-run (text
-   unchanged)`).
-4. **v2 is a new render.** It goes through the render gate (§4): no generation
+   Report every warning.
+4. **Deliver v2 as a full package:** `changed from v1: …`, TITLE/STYLE/EXCLUDE/
+   lyrics, the DEEP evidence block and the warnings. Repeat the block even if
+   only STYLE changed (`second reader: not re-run (text unchanged)`).
+5. **v2 is a new render.** It goes through the render gate (§4): no generation
    until the user has seen v2 and given a fresh go.
 
 ## 4. Voices, Personas, Studio, MCP
