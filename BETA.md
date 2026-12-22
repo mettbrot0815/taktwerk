@@ -16,13 +16,18 @@ The promise being tested: **German that sounds German.**
 - An agent that reads Agent Skills: OpenCode, Claude Code, Codex, Gemini CLI,
   Cursor, GitHub Copilot, Cline, Windsurf or any other client that reads the
   [Agent Skills](https://agentskills.io) format.
-- Windows is the only supported platform. Linux and macOS are not supported.
+- Windows is the official supported platform. Linux and macOS are best effort
+  (experimental): core checks run there in CI, optional tools are supported on
+  Windows only.
 - Python 3.12+ if you want the validator. The core is stdlib only; no packages
   to install. Run `python scripts/doctor.py` to check first (Windows:
-  `py -3.12 scripts/doctor.py` if plain `python` resolves older).
-- Optional: `python scripts/setup_tools.py --all` creates `tools/.venv` with
-  German IPA (`gruut`), audio take analysis (`librosa`) and transcription
-  (`faster-whisper`). Skip it and the core still works.
+  `py -3.12 scripts/doctor.py` if plain `python` resolves older). It reports
+  the OS support tier.
+- Optional, Windows-supported: `python scripts/setup_tools.py --all --dry-run`
+  previews what `--all` would install into `tools/.venv`: German IPA (`gruut`),
+  audio take analysis (`librosa`) and transcription (`faster-whisper`). The
+  install uses the network and asks for your explicit yes; skip it and the
+  core still works.
 - A Suno account only if you want to render. The skill writes text; it never
   calls the API.
 
@@ -43,7 +48,9 @@ git clone https://github.com/mettbrot0815/taktwerk.git ~/.config/opencode/skills
 ```
 
 Other hosts: use whatever directory that host scans for skills, and keep the
-folder name. If you already have an older copy, replace it; do not merge.
+folder name. If you already have an older copy, replace it; do not merge. Only
+OpenCode has recorded load and behaviour runs so far; the other hosts read the
+same format but are untested here.
 
 Reload OpenCode (or restart it). Then ask your agent `Which skill did you use?`
 after the first task. If the answer is `none`, the folder is in the wrong place.
@@ -51,12 +58,14 @@ after the first task. If the answer is `none`, the folder is in the wrong place.
 Optional, from inside the folder:
 
 ```sh
+python scripts/setup_tools.py --all --dry-run
 python scripts/setup_tools.py --all
 ```
 
-That creates `tools/.venv` and installs the optional G2P/audio tools there. It
-never touches your system Python. On Windows use
-`tools/.venv/Scripts/python.exe` for `rhyme_lab.py --g2p gruut` and
+The preview lists the pinned packages and paths. The install uses the network,
+creates `tools/.venv` and asks for an explicit yes before downloading; it never
+touches your system Python. Optional tools are supported on Windows only. On
+Windows use `tools/.venv/Scripts/python.exe` for `rhyme_lab.py --g2p gruut` and
 `tools/audio/take_check.py`.
 
 ## Keeping it current
@@ -78,7 +87,9 @@ No Node? From inside the skill folder:
 python scripts/check_update.py
 ```
 
-It compares the local version with `main` and never installs anything.
+It compares the local version and `SKILL.md` with `main` and never installs
+anything. Equal versions with different upstream skill text still count as an
+update.
 
 ## First session, 15 minutes
 
@@ -140,19 +151,27 @@ rhymed `Herz` with `Schmerz` and I asked for punk" can.
 
 Tell us if the skill pretends otherwise.
 
-- **Syllable counts are approximate.** It understands diphthongs and hiatus but
-  cannot know every pronunciation.
+- **The checker reports mechanics, not quality.** Its language checks are
+  spot checks over short lists (common umlaut stems, selected calques, stock
+  phrases at word boundaries, explicit/contextual risk phrases, common cardinal
+  number words and compounds), so they miss variants and can still flag
+  innocent lines; a risk word needs a production term, and a stem or suffix
+  match is labelled as an echo hint. Syllable counts are approximate, including
+  a short spelling list for hiatus and loanwords. It does not analyse rhyme or
+  hear stress. Warnings are judgement calls.
 - **The main checker does not analyse or score rhyme.** `rhyme_lab.py` finds
   candidates: orthographic mode uses spelling; `--g2p gruut`/`--g2p phonemizer`/
   `--g2p epitran` use IPA and anchor at a marked stress nucleus when the
   backend supplies one. An unmarked stress is reported as unknown. It can
   inspect a pronunciation model's stress marks, but cannot hear how a rapper
   performs the word, final devoicing, accent, cadence or whether the rhyme
-  works in context. A native ear still decides.
+  works in context. Shared stems and productive suffixes are reported as echo
+  hints, not exact rhymes. A native ear still decides.
 - **The flow checker is not a flow judge.** `flow_check.py` estimates
-  syllables/second against editable rap-pocket presets or a custom target. The
-  presets are editorial starting points, not genre standards; the tool cannot
-  hear syncopation, subdivisions, breath or delivery.
+  syllables/second against editable rap-pocket presets or a custom target and
+  warns when a line falls above or below it. The presets are editorial starting
+  points, not genre standards; the tool cannot hear syncopation, subdivisions,
+  breath or delivery. `--rap` belongs to `check_song.py`; unknown options exit 2.
 - **Bar adherence is take-dependent.** First baseline, two takes: one held all 16
   lines, one dropped four and rushed three. Judge two takes.
 - **The take check is an estimate.** Tempo and beat tracking can double or halve;
@@ -192,8 +211,10 @@ are usually better.
 
 The core makes one optional network call: `python scripts/check_update.py`
 performs a single read-only GET to `raw.githubusercontent.com` to compare the
-version. It sends no local data beyond the request, installs nothing and has no
-telemetry. Every other core script runs offline.
+version and skill text. It sends no local data beyond the request, installs
+nothing and has no telemetry. Every other core script runs offline. The
+optional installer `setup_tools.py` downloads packages only after your
+explicit yes.
 
 ## Share
 

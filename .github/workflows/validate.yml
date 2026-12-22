@@ -23,16 +23,20 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Install linters
-        run: pip install ruff==0.15.20
+      - name: Install linters and tokenizer
+        run: pip install ruff==0.15.20 tiktoken==0.12.0
       - name: Ruff lint
         run: ruff check .
       - name: Ruff format
         run: ruff format --check .
       - name: Validate skill folder
-        run: python scripts/validate_skill.py . --project
+        run: python scripts/validate_skill.py . --project --tokens
       - name: Skill validator self-test
         run: python scripts/validate_skill.py --self-test
+      - name: Doctor self-test
+        run: python scripts/doctor.py --self-test
+      - name: Doctor report
+        run: python scripts/doctor.py
       - name: Validator self-test
         run: python scripts/check_song.py --self-test
       - name: Jobs validator self-test
@@ -45,6 +49,10 @@ jobs:
         run: python scripts/rhyme_lab.py --self-test
       - name: Flow-check self-test
         run: python scripts/flow_check.py --self-test
+      - name: Pronunciation-sheet self-test
+        run: python scripts/pronunciation_sheet.py --self-test
+      - name: Setup wizard self-test
+        run: python scripts/setup_tools.py --self-test
       - name: Validate example package
         run: python scripts/check_jobs.py --strict examples/jobs-example.json
       - name: Validate examples
@@ -84,6 +92,44 @@ jobs:
         run: python .github/eval/human/make_native_review.py --check
       - name: Take-check alignment self-test (model-free)
         run: python tools/audio/take_check.py --self-test-align
+
+  portability:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Doctor self-test (best effort tier)
+        run: python scripts/doctor.py --self-test
+      - name: Doctor report (best effort tier)
+        run: python scripts/doctor.py
+      - name: Core self-tests
+        run: |
+          python scripts/validate_skill.py --self-test
+          python scripts/validate_skill.py . --project
+          python scripts/check_song.py --self-test
+          python scripts/check_jobs.py --self-test
+          python scripts/check_update.py --self-test
+          python scripts/ranking_form.py --self-test
+          python scripts/rhyme_lab.py --self-test
+          python scripts/flow_check.py --self-test
+          python scripts/pronunciation_sheet.py --self-test
+          python scripts/setup_tools.py --self-test
+          python scripts/package_beta.py --self-test
+          python scripts/check_rap_examples.py --self-test
+      - name: Core examples and package
+        run: |
+          python scripts/check_jobs.py --strict examples/jobs-example.json
+          python scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
+          python scripts/check_song.py --verse-only examples/example-de-rap-16.txt
+          python scripts/check_rap_examples.py
 
   optional-tools:
     runs-on: windows-latest

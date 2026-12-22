@@ -32,11 +32,14 @@ Or unzip this package. You get one folder named `taktwerk`.
    If the answer is `none`, the folder is in the wrong place.
 3. Read `BETA.md` for the 15-minute session and the report form.
 
-Windows is the only supported platform; Linux and macOS are not supported.
-Python 3.12+ is needed only for the checker. The core needs no packages.
-Optional G2P and audio tools install into `tools/.venv`:
+Platform support: Windows is official; Linux and macOS are best effort
+(experimental) for the core checkers, and optional tools are supported on
+Windows only. Python 3.12+ is needed only for the checker. The core needs no
+packages. Optional G2P and audio tools install into `tools/.venv` on Windows
+after an explicit yes (the install uses the network):
 
 ```sh
+python scripts/setup_tools.py --all --dry-run
 python scripts/setup_tools.py --all
 ```
 
@@ -50,8 +53,9 @@ Check what you have first:
 python scripts/check_update.py
 ```
 
-It is read-only. Exit 0 means current, 1 means an update exists, 2 means it
-could not check (offline, timeout).
+It is read-only and compares the local version and `SKILL.md` with `main`.
+Exit 0 means current, 1 means an update exists (including different skill text
+at the same version), 2 means it could not check (offline, timeout).
 
 **From this zip.** Download the new package and replace the whole `taktwerk`
 folder. Do not merge old and new files.
@@ -80,11 +84,10 @@ taktwerk/
 ├── INSTALL.txt
 ├── SKILL.md              # the method, loaded on use
 ├── BETA.md               # first session and report form
-├── references/           # craft, delivery, rap, anti-slop, review, second reader, genres, Suno, sources, known issues
+├── references/           # craft, delivery, rap, anti-slop, review, second reader, genres, Suno, workflows, scripts, sources, known issues
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
 │                         # setup_tools, doctor, check_update, validate_skill
 ├── tools/                # optional G2P and audio; install into tools/.venv
-├── CHANGELOG.md
 ├── THIRD-PARTY.md
 └── LICENSE
 ```
@@ -93,16 +96,19 @@ taktwerk/
 
 - No Suno API calls. It writes text; you paste it into Suno. The core's one
   opt-in network call is `python scripts/check_update.py`, a read-only version
-  check.
+  and text check. Optional tool installs use the network only after your
+  explicit yes.
 - No hidden renders or charges. Every generation needs a fresh explicit go
   after the agent names the cost and count; the reply reports credits
   before → after and stops to ask when the drop is larger than expected.
 - It does not promise that a tag will be obeyed.
-- Syllable counts are approximate. `check_song.py` does not analyse rhyme;
-  `rhyme_lab.py` finds spelling- or IPA-based candidates but cannot judge a
-  performed rhyme. Its IPA parser is a candidate heuristic, not a phonological
-  authority. `flow_check.py` estimates density against editorial
-  syllables/second presets; it cannot hear pocket, syncopation or breath.
+- Syllable counts are approximate. `check_song.py` does not analyse rhyme and
+  its language warnings are spot checks over short lists. `rhyme_lab.py` finds
+  spelling- or IPA-based candidates but cannot judge a performed rhyme; shared
+  stems and suffixes are echo hints, not exact rhymes. Its IPA parser is a
+  candidate heuristic, not a phonological authority. `flow_check.py` estimates
+  density against editorial syllables/second presets and warns above or below
+  the target; it cannot hear pocket, syncopation or breath.
 - Annotated rap examples are teaching drafts, not native-perfect reference
   lyrics. The package ships no example lyrics; the audit checklist in
   `references/audit-checklist.md` is the review instrument. Repository fixtures

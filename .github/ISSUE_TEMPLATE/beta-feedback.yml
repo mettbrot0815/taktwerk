@@ -1,13 +1,16 @@
 name: Beta feedback
 description: Report what the Taktwerk did well or badly in a real session
 title: "[beta] "
-labels: ["beta-feedback"]
 body:
   - type: markdown
     attributes:
       value: |
-        Specific feedback beats "it was good". Paste the request, the text it
-        produced, and what the render actually did.
+        **This issue is public.** Specific feedback beats "it was good", but do
+        not paste a full lyric, a full song package, or anyone else's text.
+        Share at most one line of your own lyric and a few style keywords, or
+        redact names and details. If you would rather send the full example
+        privately, say so without pasting it and the maintainer will suggest a
+        private channel.
   - type: input
     id: agent
     attributes:
@@ -32,11 +35,9 @@ body:
   - type: textarea
     id: output
     attributes:
-      label: What it produced
-      description: Paste the TITLE / STYLE / EXCLUDE / lyrics block, or the relevant part.
+      label: Short redacted excerpt
+      description: At most one line of your own lyric and a few STYLE/EXCLUDE keywords, or write "private channel requested". Do not paste a full lyric or package.
       render: text
-    validations:
-      required: true
   - type: dropdown
     id: failure
     attributes:
@@ -66,3 +67,10 @@ body:
       label: What the skill should say instead
       description: One concrete rule, card or check you would add.
       render: text
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Public sharing
+      options:
+        - label: Everything pasted here is my own or licensed to me, contains no third-party lyrics, and is safe to publish.
+          required: true
