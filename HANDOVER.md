@@ -770,6 +770,19 @@ yet. Release (owner-approved 2026-12-22): annotated tag `v5.25.2` on
 asset `taktwerk-beta-5.25.2.zip` published (size and SHA-256 match the local
 zip above); global git `user.email` set to the GitHub no-reply address.
 
+CI speed (2026-12-22, PR #191): `.github/ci-requirements.txt` pins
+`ruff==0.15.20`/`tiktoken==0.12.0`; `validate.yml` enables the setup-python pip
+cache keyed on that file and the three optional-tool lock files, installs
+optional tools with `--no-compile` (compiling all modules measured slower than
+the extra import compile in the smoke tests), adds `workflow_dispatch`, and
+runs the macOS matrix entry only on main pushes/manual runs (Ubuntu on PRs;
+macOS core stays best effort). Measured on PR runs with warm caches: optional
+install 17-27 s (was 66-125 s; first cold run pays 56 s plus a 15 s cache save),
+optional-tools job 54-74 s (was 93-163 s), checks job 28-40 s with install
+4-5 s (was 32-52 s, install 9-21 s); the PR no longer waits on a queued macOS
+job. Runner CPU varies (audio self-test 9-17 s), so ranges are wider than the
+install savings.
+
 Run the canonical list in `RELEASE.md` section 3. 5.25.0 release (PR #183,
 `a550333`, merge `1549daf`) was its last full run on the uncommitted 5.25.0
 tree: every canonical command passed (`pre-commit`, ruff, validator
