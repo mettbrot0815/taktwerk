@@ -219,6 +219,11 @@ package, and verify the stored style afterwards. **Never generate or upload
 unasked:** after delivering a draft or package, offer the next step
 (work on the lyrics / work on the style / render to Suno) and wait for an
 explicit go for that render; a request to write is not a request to render.
+**Render gate — every generation, not only the first:** quote the user's fresh
+explicit go (feedback, a style idea or silence is not a go), state the expected
+cost (1 generation = 2 takes = 10 credits) and how many generations you will
+run — the go covers exactly that count — then report credits before → after and
+stop on a larger drop (`references/suno-workflows.md` §4).
 
 ### Shared writing principles
 
@@ -278,7 +283,14 @@ For a song being prepared for Suno:
   because …, second-reader verdict and what you rejected or `second reader
   skipped: <reason>`; a pending reader is not a delivery. A DEEP delivery
   without these lines is incomplete — finish the steps, or write the skip
-  reasons, before sending.
+  reasons, before sending. A version 2 of the same text is a full package
+  again: re-fill every box (brief, TITLE/STYLE/EXCLUDE/lyrics, delivery map,
+  generation settings) by carrying it over or changing it on purpose — never
+  swap only STYLE (`references/suno-workflows.md` §3). Repeat the evidence
+  block on every version and revision (style-only v2: `second reader: not
+  re-run (text unchanged)`), list every checker warning one per line with
+  reason or fix — "warnings only" or a count is not enough — and add the line
+  `changed from v1: …` (text, style, or both).
   (QUICK deliveries skip this by design: the user chose speed.)
 - `jobs.json` only if someone else renders it.
 
@@ -415,10 +427,11 @@ mid-run. Each script's
   over 5 MiB rejected). Exit 1 = error; warnings are judgement calls.
 - `scripts/rhyme_lab.py` - candidate rhyme groups by vowel, quantity and
   stress level, with echo hints; `--g2p gruut|phonemizer|epitran` (epitran
-  has no stress marks) anchors at marked IPA stress. Not a verdict.
+  has no stress marks) anchors at marked IPA stress. Not a verdict. Accepts
+  `--rap` as a no-op.
 - `scripts/flow_check.py` - syllables/second against a rap-pocket profile or
   `--target-sps`; profiles are editorial starting points, not standards.
-  Exits 1 when the input has no lyric lines.
+  Exits 1 when the input has no lyric lines. Accepts `--rap` as a no-op.
 - `scripts/pronunciation_sheet.py` - clusters, umlauts, English-looking
   words, abbreviations and numbers a take may blur. Exits 1 on unreadable input.
 - `python scripts/setup_tools.py --all|--g2p <backend>|--audio|--transcribe`
