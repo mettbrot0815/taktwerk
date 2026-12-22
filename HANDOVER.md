@@ -139,13 +139,18 @@ PASS (PR #108).
 
 **Blocked on the owner:**
 
-- Send the round-2 listener packs (`out/blind-test-r2/send/T04.md`-`T06.md`,
-  one file per listener; never send the key). Do not rebuild them - they are
-  built for the committed final key. On return: save each file exactly as it
-  arrives, open the key only when all three are in, then `decode.py`.
+- Send the round-2 listener pages (`out/blind-test-r2/send/T04.html`-`T06.html`,
+  one page per listener, private like the pack; generated locally from each
+  `T0x.md` with `.github/eval/pilot/r2/make_listener_page.py --send-dir
+  out/blind-test-r2/send`; never send the key). The listener taps A/B, saves
+  `T04.md` (same pack, answer block only) and returns it; the markdown pack
+  remains the fallback. Do not rebuild packs/key - they are built for the
+  committed final key. On return: save each file exactly as it arrives, open
+  the key only when all three are in, then `decode.py`.
   Round 1 finished 7/15 (no superiority claim); round 2 is pre-registered
   with per-brief bands plus a pooled >=20/30 secondary in
-  `.github/eval/BLIND-TEST-PREREG-2026-12-R2.md`.
+  `.github/eval/BLIND-TEST-PREREG-2026-12-R2.md` (amendment 2026-12-22:
+  optional listener input page).
 - **B1 native reviewer** (packet `.github/eval/NATIVE-REVIEW.md`): name one
   native German rapper/listener with date and findings. Gates B2 fixture
   repairs and every native-evidence claim. Reviewer 1 (owner, native German
@@ -162,8 +167,11 @@ PASS (PR #108).
   codes, consent and payment agreed first. The compressed 4-person pool
   (P1/P2 vote + label, P3 votes + adjudicates, P4 reviews, everyone ranks)
   can be run through the guided `session.html` interface there (locked
-  stage order, exports feed the existing scorers); the separate-days
-  preference and the round-2 no-discussion rule still apply.
+  stage order, exports feed the existing scorers; it now opens in the
+  facilitator view, quick round behind the toggle); the separate-days
+  preference and the round-2 no-discussion rule still apply. Round-2
+  listeners can instead use their personal `T04.html`-`T06.html` page and
+  return the same `T0x.md`.
 - **Track C (deferred 2026-12-21):** the owner deferred the commercial track
   until they bring the business topic up again — no commercial next steps, no
   name/domain/brand spend decisions, no KYC/USt-IdNr. Background facts
