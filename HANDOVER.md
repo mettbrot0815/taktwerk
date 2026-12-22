@@ -15,15 +15,18 @@ it; they do not own it.
 - Layout (2026-12-22): the installable skill lives in `skills/taktwerk/`
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `BETA.md`, license);
   maintainer files stay at the repository root and are not installed.
-- Version: 5.25.3, on branch `release/5.25.3-manifest` (update-check manifest
-  hash; pending merge and tag) over 5.25.2, merged on `main` `59b1841` (PR
-  #187, 2026-12-22); annotated tag `v5.25.2` on `59b1841`, pre-release GitHub
-  Release `Taktwerk 5.25.2 (beta)` with asset `taktwerk-beta-5.25.2.zip`
-  (358,739 bytes, SHA-256
-  `e990f79ce76b02b1e52f619023f4c89da57cd972ac833c1754582f4576967163`). Over
-  5.25.1, released on `main` `d9c9332` (PR #184 merge, 2026-12-22); tags
-  `v5.25.1` on `d9c9332` and `v5.25.0` on `1549daf` (release annotated
-  superseded) stay as published; prior release `v5.24.0` on `3a05339`.
+- Version: 5.25.4, on branch `release/5.25.4-title-fix` (title warnings
+  removed; pending merge and tag) over 5.25.3, merged on `main` `1b610f9` (PR
+  #193, 2026-12-22), the update-check manifest patch (manifest_sha256); latest
+  published tag is still `v5.25.2` on `59b1841` (pre-release GitHub Release
+  with beta zip 358,739 bytes, SHA-256 `e990f79c...`); over 5.25.1 on `d9c9332`
+  (PR #184) and earlier tags `v5.25.1`/`v5.25.0` as published.
+- 5.25.4 title-warning fix (2026-12-22): `check_song.py` drops the two
+  `title never appears` warnings; title repetition/placement is guidance in
+  `craft.md`/`rap.md` (craft.md now conditional), title mentions stay a
+  reported stat, `scripts.md` documents it, `check_rap_examples.py` drops its
+  exemption; manifest refreshed. Version 5.25.4 in `SKILL.md`/`pyproject.toml`;
+  no renders or credits.
 - 5.25.3 update-check manifest (2026-12-22): `SKILL.md` metadata adds
   `manifest_sha256`, a SHA-256 over every other shipped file (relative path
   plus LF-normalised content; local caches/venvs, `tools/espeak` and generated

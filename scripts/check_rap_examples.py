@@ -42,10 +42,7 @@ def extract_examples(document: str) -> list[str]:
 
 def example_warnings(warnings: list[str]) -> list[str]:
     """Drop full-song-only warnings that cannot apply to 8-bar excerpts."""
-    ignored_prefixes = (
-        "lyrics only ",
-        "title never appears in the lyric;",
-    )
+    ignored_prefixes = ("lyrics only ",)
     return [warning for warning in warnings if not warning.startswith(ignored_prefixes)]
 
 
@@ -113,7 +110,6 @@ Not a song: `[Verse]`.
     assert example_warnings(
         [
             "lyrics only 400 chars; enough for a full song?",
-            "title never appears in the lyric; fine if deliberate",
             "filler: 'ganz'",
         ]
     ) == ["filler: 'ganz'"]

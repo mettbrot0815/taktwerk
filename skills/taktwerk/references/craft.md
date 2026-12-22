@@ -147,8 +147,9 @@ in a sung hook are where renders garble or rush. A spoken rap hook is under
 no such constraint: rhythmic consonants and verse density are its tools.
 Judge each hook by its own mode, and say in the header which mode it is.
 
-**Placement and payoff.** Put the title phrase at the hook's first or last
-line, not buried mid-chorus. Write the final chorus line early: it is the
+**Placement and payoff.** If the hook uses the title, put it at the hook's
+first or last line, not buried mid-chorus; a title-free hook is fine too
+(`rap.md`). Write the final chorus line early: it is the
 destination (decision, image, consequence), and the lines before it set it
 up. Hearing symptoms and their usual causes: middle words mumbled or
 swallowed → lines too long or too clustered; chorus indistinguishable from a
