@@ -5,6 +5,7 @@ Usage:
   python check_update.py
   python check_update.py --json
   python check_update.py --timeout 5
+  python check_update.py --ref v5.25.11
   python check_update.py --url https://.../SKILL.md
   python check_update.py --manifest
   python check_update.py --self-test
@@ -18,7 +19,11 @@ reported as an update so post-tag or main-only edits are not hidden by a held
 version number. One read-only GET; it never downloads, installs or writes
 anything, and it sends no local data beyond the request itself. `--url` is an
 explicit user-supplied HTTPS override for mirrors or testing; the default is
-the official upstream. `--manifest` prints the current shipped-files hash
+the official upstream. `--ref NAME` checks an upstream tag or branch (for
+example a release tag) instead of main; it cannot be combined with `--url`.
+Because this compares skill text, it is an advisory check only: the update
+itself must still be installed from a pinned release tag and verified with the
+published SHA-256/attestation (see README). `--manifest` prints the current shipped-files hash
 (no network) for updating the SKILL.md field after changing shipped files.
 
 Exit 0 = current (or this copy is ahead of upstream), 1 = update available,
@@ -40,7 +45,11 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-UPSTREAM = "https://raw.githubusercontent.com/mettbrot0815/taktwerk/main/skills/taktwerk/SKILL.md"
+UPSTREAM_TEMPLATE = (
+    "https://raw.githubusercontent.com/mettbrot0815/taktwerk/{ref}/skills/taktwerk/SKILL.md"
+)
+UPSTREAM = UPSTREAM_TEMPLATE.format(ref="main")
+RELEASES_URL = "https://github.com/mettbrot0815/taktwerk/releases"
 MAX_BYTES = 128_000
 DEFAULT_TIMEOUT = 5.0
 EXIT = {"current": 0, "ahead": 0, "update": 1, "error": 2}
@@ -207,6 +216,11 @@ def valid_url(url: str) -> bool:
     return parsed.scheme.lower() == "https" and bool(parsed.netloc)
 
 
+def valid_ref(ref: str) -> bool:
+    """Allow a tag or branch name, not a URL/path injection."""
+    return bool(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,99}", ref)) and ".." not in ref
+
+
 class _HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
     """Refuse redirects away from HTTPS (to http/ftp/file targets)."""
 
@@ -292,7 +306,9 @@ def render(result: dict, url: str) -> None:
         print(f"  upstream: {result['remote']}")
     print(f"  status: {result['message']}")
     if result["status"] == "update":
-        print("  update: https://github.com/mettbrot0815/taktwerk")
+        print(
+            f"  update: {RELEASES_URL} (install a pinned tag and verify its checksum/attestation)"
+        )
     elif result["status"] == "error":
         print(f"  url: {url}")
 
@@ -412,6 +428,9 @@ def self_test() -> int:
     assert metadata_manifest(real_local) == manifest_sha256(ROOT)
     assert valid_url(UPSTREAM)
     assert UPSTREAM.endswith("/main/skills/taktwerk/SKILL.md")
+    assert valid_ref("v5.25.11") and valid_ref("release/5.25.12") and valid_ref("main")
+    assert not valid_ref("../main") and not valid_ref("https://evil.example")
+    assert UPSTREAM_TEMPLATE.format(ref="v5.25.11").endswith("/v5.25.11/skills/taktwerk/SKILL.md")
     assert not valid_url("file:///C:/Users/x/SKILL.md")
     assert not valid_url("http://127.0.0.1:9/SKILL.md")
     assert not valid_url("https://")
@@ -458,7 +477,8 @@ def main(argv: list[str]) -> int:
         return 0
 
     as_json = "--json" in argv
-    url = UPSTREAM
+    url = None
+    ref = None
     timeout = DEFAULT_TIMEOUT
     args = list(argv)
     while args:
@@ -471,6 +491,12 @@ def main(argv: list[str]) -> int:
             url = args.pop(0)
         elif arg.startswith("--url="):
             url = arg.split("=", 1)[1]
+        elif arg == "--ref":
+            if not args:
+                return usage("--ref needs a tag or branch name")
+            ref = args.pop(0)
+        elif arg.startswith("--ref="):
+            ref = arg.split("=", 1)[1]
         elif arg == "--timeout":
             if not args:
                 return usage("--timeout needs a value")
@@ -487,6 +513,14 @@ def main(argv: list[str]) -> int:
         else:
             return usage(f"unknown option {arg!r}")
 
+    if url is not None and ref is not None:
+        return usage("--url and --ref cannot be combined")
+    if ref is not None:
+        if not valid_ref(ref):
+            return usage("--ref must be a simple tag or branch name")
+        url = UPSTREAM_TEMPLATE.format(ref=ref)
+    elif url is None:
+        url = UPSTREAM
     if not valid_url(url):
         return usage("--url must be an https URL")
     local = local_text()
@@ -500,6 +534,8 @@ def main(argv: list[str]) -> int:
         return 2
     result = check(local, lambda: fetch(url, timeout), local_manifest)
     result["url"] = url
+    if ref is not None:
+        result["ref"] = ref
     if as_json:
         print(json.dumps(result, ensure_ascii=False))
     else:
