@@ -1047,6 +1047,28 @@ def style_tag_warnings(style: str, lyrics: str) -> list[str]:
     return warnings
 
 
+def effective_modes(
+    song: dict,
+    lyrics_only: bool,
+    verse_only: bool,
+    rap_profile: bool,
+) -> tuple[bool, bool]:
+    """Treat a package-less draft passed with --rap as a bare verse.
+
+    ``--rap`` still forces the rap profile for a full package; it only relaxes
+    the TITLE/STYLE/chorus requirements when the file has neither field.
+    """
+    if (
+        not lyrics_only
+        and not verse_only
+        and rap_profile
+        and not song["title"]
+        and not song["style"]
+    ):
+        return lyrics_only, True
+    return lyrics_only, verse_only
+
+
 def check(
     path: Path,
     lyrics_only: bool = False,
@@ -1069,6 +1091,7 @@ def check(
         song["exclude"],
         song["lyrics"],
     )
+    lyrics_only, verse_only = effective_modes(song, lyrics_only, verse_only, rap_profile)
 
     if not (lyrics_only or verse_only):
         if not title:
@@ -1107,7 +1130,7 @@ def check(
             f"long lyric input ({len(lyrics)} chars); review syllable density, "
             "section length and tempo - compression is model- and take-dependent"
         )
-    elif len(lyrics) < 600:
+    elif len(lyrics) < 600 and not (lyrics_only or verse_only):
         warnings.append(f"lyrics only {len(lyrics)} chars; enough for a full song?")
 
     secs = sections(lyrics)
@@ -1160,7 +1183,8 @@ def check(
     if other_unknown:
         warnings.append("unknown section tags: " + ", ".join(f"[{u}]" for u in other_unknown))
     missing = errors if not (lyrics_only or verse_only) else warnings
-    if not any(n.startswith("verse") for n in names):
+    bare_draft = not any(names)
+    if not any(n.startswith("verse") for n in names) and not (lyrics_only or verse_only):
         missing.append("no [Verse] section")
     chorus_sections = [
         (name, lines)
@@ -1168,9 +1192,9 @@ def check(
         if section_kind(name) in ("chorus", "final chorus", "hook")
     ]
     finals = [lines for name, lines in chorus_sections if section_kind(name) == "final chorus"]
-    if not chorus_sections and not verse_only:
+    if not chorus_sections and not verse_only and not (lyrics_only and bare_draft):
         missing.append("no [Chorus] section")
-    elif len(chorus_sections) < 2 and not verse_only:
+    elif len(chorus_sections) < 2 and not verse_only and not (lyrics_only and bare_draft):
         warnings.append("only one [Chorus]; a song usually needs a repeat")
     if (
         not verse_only
@@ -1183,7 +1207,7 @@ def check(
             "a bare tag - add short cues where pocket, energy or arrangement changes "
             "(e.g. [Verse 1: laid-back, sparse drums], [Hook: spoken, full beat])"
         )
-    if not any(n == "end" for n in names):
+    if not any(n == "end" for n in names) and not bare_draft:
         warnings.append("no [End]; the model may add a fade or a bonus chorus")
     after_end = [
         line.strip()
@@ -1226,8 +1250,20 @@ def check(
         warnings.append(
             "[Final Chorus] is identical to the first chorus; change one line so it pays"
         )
+    hooks = [(name, lines) for name, lines in secs if section_kind(name) == "hook"]
+    if len(hooks) > 1:
+        first_hook = chorus_norm_lines(hooks[0][1])
+        for i, (_, lines) in enumerate(hooks[1:], 2):
+            other_hook = chorus_norm_lines(lines)
+            diff = sum(1 for a, b in zip(first_hook, other_hook, strict=False) if a != b)
+            diff += abs(len(first_hook) - len(other_hook))
+            if diff > 1:
+                warnings.append(
+                    f"hook {i} differs from hook 1 by {diff} lines; "
+                    "repeat it verbatim or change one line deliberately"
+                )
     hook, hook_count, hook_norm = hook_of(secs)
-    if hook_norm and hook_count == 1 and not verse_only:
+    if hook_norm and hook_count == 1 and not verse_only and not (lyrics_only and bare_draft):
         warnings.append("no line repeats; the hook may be buried")
     elif hook_norm and chorus_sections and not verse_only:
         chorus_counts = Counter(
@@ -1353,7 +1389,8 @@ def check(
         warnings.append("abstract nouns: " + ", ".join(abstract))
 
     de_lines, en_lines = language_mix(secs)
-    if de_lines >= 2 and de_lines > en_lines:
+    german_style = bool(style and re.search(r"\b(?:german|deutsch)\b", style, re.I))
+    if (de_lines >= 1 or german_style) and de_lines > en_lines:
         text = "\n".join(body_lines(secs))
         if style and re.search(r"\benglish vocals\b", style, re.I):
             warnings.append("German lyric but STYLE says English vocals; state the language once")
@@ -1405,8 +1442,15 @@ def check(
             warnings.append(
                 f"dropped umlaut: {word!r}; keep the standard spelling {DROPPED_UMLAUT[word]!r}"
             )
-        if re.search(r"\b(?:du|dich|dir|dein\w*)\b", text, re.I) and re.search(r"\bIhnen\b", text):
-            warnings.append("mixes du and Sie (`Ihnen`); pick one register")
+        du_hit = re.search(r"\b(?:du|dich|dir|dein\w*)\b", text, re.I)
+        formal_hit = re.search(
+            r"\b(?:Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihrs|Ihres)\b",
+            text,
+        )
+        if du_hit and formal_hit:
+            warnings.append(
+                f"mixes du and formal address (`{formal_hit.group(0)}`); pick one register"
+            )
         for m in re.finditer(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", text):
             warnings.append(f"year as digits: {m.group(0)}; write it out")
 
@@ -1440,6 +1484,7 @@ def analyze(
     song, note = load_song(path)
     if song is None:
         return None, [note or "cannot read"], []
+    lyrics_only, verse_only = effective_modes(song, lyrics_only, verse_only, rap_profile)
     errors, warnings = check(path, lyrics_only, verse_only, rap_profile, facts)
     lyrics = song["lyrics"]
     secs = sections(lyrics)
@@ -1516,7 +1561,13 @@ def report(
     if as_json:
         print(json.dumps(data, ensure_ascii=False))
         return 1 if errors else 0
-    suffix = " [lyrics only]" if lyrics_only else " [verse only]" if verse_only else ""
+    suffix = (
+        " [lyrics only]"
+        if data["mode"] == "lyrics-only"
+        else " [verse only]"
+        if data["mode"] == "verse-only"
+        else ""
+    )
     print(f"{path}: {data['title']}{suffix}")
     print(
         f"  style {data['style_chars']} | exclude {data['exclude_chars']} | "
@@ -1767,7 +1818,17 @@ def self_test() -> int:
         unchecked.write_text("just one line with no tags\n", encoding="utf-8")
         errors, warnings = check(unchecked, lyrics_only=True)
         assert not errors, errors
-        assert any("Verse" in w for w in warnings), warnings
+        assert not any(
+            phrase in w
+            for w in warnings
+            for phrase in (
+                "Verse",
+                "Chorus",
+                "no [End]",
+                "enough for a full song",
+                "no line repeats",
+            )
+        ), warnings
         numbered = good.replace("[Chorus]", "[Chorus 1]", 1).replace("[Chorus]", "[Chorus 2]", 1)
         p.write_text(numbered, encoding="utf-8")
         assert not any("no [Chorus]" in e for e in check(p)[0]), numbered
@@ -1917,11 +1978,40 @@ def self_test() -> int:
         for expected in (
             "transliterated umlaut",
             "calque",
-            "mixes du and Sie",
+            "mixes du and formal address",
             "year as digits",
             "lines lean English by stop-word count",
         ):
             assert any(expected in w for w in german_warnings), (expected, german_warnings)
+        # Short one-line German drafts still get the language spot checks.
+        one_line = Path(tmp) / "one-line.txt"
+        one_line.write_text("Ich hoer die Strasse nicht mehr", encoding="utf-8")
+        one_warns = warns_for(one_line.read_text(encoding="utf-8"), lyrics_only=True)
+        assert any("umlaut" in w for w in one_warns), one_warns
+        # du + unambiguous formal forms (Ihr/Ihnen/...) warns; plain sie does not.
+        formal = Path(tmp) / "formal.txt"
+        formal.write_text(
+            "TITLE: Formal\nSTYLE: German vocals, pop\nEXCLUDE: \n\n"
+            "[Verse 1]\nKannst du mir sagen, wohin Ihre Reise geht\n\n[End]\n",
+            encoding="utf-8",
+        )
+        assert any("mixes du and formal address" in w for w in check(formal)[1])
+        plain_sie = Path(tmp) / "plain-sie.txt"
+        plain_sie.write_text(
+            "TITLE: Plain\nSTYLE: German vocals, pop\nEXCLUDE: \n\n"
+            "[Verse 1]\nKannst du sehen, wie sie lacht\n\n[End]\n",
+            encoding="utf-8",
+        )
+        assert not any("mixes du and formal" in w for w in check(plain_sie)[1])
+        # Two hook sections differing by more than one line are flagged.
+        hooks = Path(tmp) / "hooks.txt"
+        hooks.write_text(
+            "TITLE: Hooks\nSTYLE: German vocals, pop\nEXCLUDE: \n\n"
+            "[Hook]\nWir sind da\nWir sind laut\n\n"
+            "[Hook]\nNur zu zweit\nNur für uns\n\n[End]\n",
+            encoding="utf-8",
+        )
+        assert any("hook 2 differs from hook 1" in w for w in check(hooks)[1])
         calque = german.replace("Ich bekomme müde", "Das ist, warum ich hier bin")
         assert any("calque" in warning for warning in warns_for(calque))
         # Regression probes from the 2026-12-22 audit: transliterated umlauts,
@@ -2117,13 +2207,30 @@ def self_test() -> int:
         )
         errors, warnings = check(untagged, verse_only=True)
         assert not errors, errors
-        assert any("no [Verse]" in w for w in warnings), warnings
+        assert not any("no [Verse]" in w for w in warnings), warnings
 
         bare_verse = Path(tmp) / "bare-verse.txt"
         bare_verse.write_text("Eine Zeile ohne Paket\nNoch eine Zeile\n", encoding="utf-8")
         errors, warnings = check(bare_verse, verse_only=True, rap_profile=True)
         assert not errors, errors
-        assert any("no [Verse]" in w for w in warnings), warnings
+        assert not any("no [Verse]" in w for w in warnings), warnings
+        # --rap alone must accept the same package-less draft (README example).
+        errors, warnings = check(bare_verse, rap_profile=True)
+        assert not errors, errors
+        assert not any("no [Verse]" in w for w in warnings), warnings
+        data, _, _ = analyze(bare_verse, rap_profile=True)
+        assert data["mode"] == "verse-only", data
+        # Bare modes must not emit full-song completeness warnings.
+        for w in warnings:
+            assert not any(
+                phrase in w
+                for phrase in (
+                    "enough for a full song",
+                    "no [End]",
+                    "no [Chorus]",
+                    "no line repeats",
+                )
+            ), w
 
         swiss = (
             "TITLE: Swiss\n"
