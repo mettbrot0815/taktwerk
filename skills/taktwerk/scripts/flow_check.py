@@ -109,7 +109,7 @@ def estimate(
 
 
 def target_warnings(sections: list[dict], bars: int, bars_per_line: float) -> list[str]:
-    verse_sections = [s for s in sections if s["name"].lower().startswith("verse")]
+    verse_sections = [s for s in sections if s["name"].lower().startswith(("verse", "strophe"))]
     if not verse_sections:
         return [f"--bars {bars}: no verse section found"]
     warnings = []
@@ -451,11 +451,15 @@ def main(argv: list[str]) -> int:
         or bpm <= 0
         or not math.isfinite(bars_per_line)
         or bars_per_line <= 0
-        or (target_sps is not None and (not math.isfinite(target_sps) or target_sps <= 0))
+        or (
+            target_sps is not None
+            and (not math.isfinite(target_sps) or target_sps < 0.1 or target_sps > 50.0)
+        )
         or (bars is not None and bars <= 0)
     ):
         print(
-            "bpm, density, bars-per-line and bars must be positive finite values",
+            "bpm, density (0.1-50 syllables/s), bars-per-line and bars must be "
+            "positive finite values",
             file=sys.stderr,
         )
         return 2

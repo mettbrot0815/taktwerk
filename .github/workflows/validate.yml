@@ -10,8 +10,13 @@ permissions:
   contents: read
   pull-requests: read
 
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   checks:
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -101,6 +106,7 @@ jobs:
         run: python skills/taktwerk/tools/audio/take_check.py --self-test-align
 
   portability:
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -143,6 +149,7 @@ jobs:
           python scripts/check_rap_examples.py
 
   optional-tools:
+    timeout-minutes: 30
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -179,6 +186,7 @@ jobs:
         run: python -c "import av, faster_whisper; print(av.__version__, faster_whisper.__version__)"
 
   secret-scan:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
