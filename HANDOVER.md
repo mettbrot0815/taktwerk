@@ -78,9 +78,9 @@ design. It is not a feature of any band, album, game or agency project.
 |---|---|---|
 | Positioning: "a careful, opinionated workflow" | Adopted; honest current position | Keep unless listener evidence; no outcome claim implied |
 | "Better songs" / superiority over a baseline | Not shown: blind A/B round 1 7/15 (QUICK arm, pre-5.25.8), inside the pre-registered 0–8 stop-claim band; round 2 not run | R2 pre-registration: 5 briefs × 3 listeners = 15 judgments, pooled secondary n=30; complete and publish regardless. A larger 30–40-brief cluster-aware trial needs separate pre-registration; drop "better songs" if null |
-| Clean lead on v6.1 / stacking protocol | Not guaranteed: 4/10 clean vs v6 10/10 by `audio-listen` is a lead, not a result (earlier v6 takes not human-checked; later human pass heard crowd in 12/12 takes `audio-listen` passed); follow-up 1/14 clean (70 credits, 14 takes); stripped diagnostic 1/2 | Pre-registered human-listened render study: 3–4 packages × 2–3 generations; report all takes; separate lyric-caused from model-added defects; disclose stacking limitation; clean-rate gate before "clean lead on v6.1" |
+| Clean lead on v6.1 / stacking protocol | Not guaranteed: 4/10 clean vs v6 10/10 by `audio-listen` is a lead, not a result (earlier v6 takes not human-checked; later human pass heard crowd in 12/12 takes `audio-listen` passed); follow-up 1/14 clean (70 credits, 14 takes); stripped diagnostic 1/2 | Pre-registered human-listened render study: 3–4 packages × 2–3 generations; report all takes; separate lyric-caused from model-added defects; disclose stacking limitation; clean-rate gate before "clean lead on v6.1"; design and gate fixed in `.github/eval/RENDER-STUDY-PREREG-2026-12.md` |
 | Native naturalness / German quality | Not certified: owner read-aloud/rap evidence (not independent) plus independent page/unspecified-read records T66, r369 and R-2026-12-20 (free-text, AI-assisted write-up of own verdicts; role/region/read mode missing) on unshipped fixtures; six items at 3 of 3 independent records with open concerns, Kaliber/Zeugenzeile at 2 full + T66 partial; no independent read-aloud/rap pass yet; owner reports no further independent reviewers available (2026-12-23), so the fixture packet is at its ceiling; TTS/LLM/owner re-reads cannot substitute | 3 independent non-owner native German speakers on 10–12 fixed real current-skill outputs; minimum lower tier 2 independent natives, never owner + one; read-aloud/rap primary, page-only labelled separately; stop counting fixture reviews; needs new human reviewers |
-| Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30–50 line checker precision/recall study |
+| Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30-50 line checker precision/recall study; design fixed in `.github/eval/CHECKER-STUDY-PREREG-2026-12.md` |
 | Two-host loading | Not measured: only OpenCode recorded (rerun 8/12 loaded, 4 unassisted; W14-2 unassisted twice) | Second named host load rate; ≥95% two-host load gate; never claim two hosts before it |
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
 | Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
@@ -120,9 +120,11 @@ design. It is not a feature of any band, album, game or agency project.
    jargon from question text and added a neutral `weiß nicht` (`uncertain`)
    verdict button; pack layout revision `2026-12-23-r3` split quick pack C into
    C (Technik §1 + §2) and F (Technik §6); existing human returns are
-   unchanged. Human-listened render study,
-   native-labelled checker study and a second-host load measurement remain
-   open. The owner's friend (Suno Pro/Premier tester)
+   unchanged. Human-listened render study, native-labelled checker study and a second-host
+   load measurement remain open; designs for the first two are pre-registered
+   in `.github/eval/RENDER-STUDY-PREREG-2026-12.md` and
+   `.github/eval/CHECKER-STUDY-PREREG-2026-12.md` (not run; need owner
+   approval, listeners/labellers and credits). The owner's friend (Suno Pro/Premier tester)
    completed the no-credit read-only Suno UI/MCP check on 2026-12-22; the
    optional human-listened v6 vs v6.1 test was not run (needs explicit credit
    approval).
