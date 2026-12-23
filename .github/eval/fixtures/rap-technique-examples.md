@@ -40,8 +40,9 @@ Du tippst alles neu ein und schaust nicht mehr hoch
   `[ˈpɔstn̩]` and `Kosten` `[ˈkɔstn̩]` both carry short open `/ɔ/` (Wiktionary;
   `rhyme_lab --g2p gruut`; checked 2026-12-15). It is a genuine internal rhyme,
   not a multi chain across phrases; its meaning stays in the parallelism.
-- `kalkuliert / notiert / halbiert` is a clear end-rhyme chain on the
-  stressed `/iːɐ̯t/` ending. It is a one-syllable rhyme, not a multi.
+- `kalkuliert / notiert / halbiert` is a clear one-syllable rhyme chain on the
+  stressed `/iːɐ̯t/` ending: `kalkuliert` is internal to its line, `notiert` and
+  `halbiert` end their lines. It is not a multi.
 - The repeated `Summe` is deliberate emphasis and self-correction, not a
   failed attempt at variety.
 - The last two bars move the scene forward instead of explaining the point: the

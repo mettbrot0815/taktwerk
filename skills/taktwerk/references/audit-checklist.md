@@ -64,14 +64,14 @@ defaults; the brief is the spec.
 |---|---|---|---|
 | A1 | B | Lyrics fit the field | Count characters of the lyrics block, tags and line breaks included. FAIL above 5,000. |
 | A2 | B | The requested range is met | If the user named a range (for example 4,000-5,000), the count sits inside it. FAIL outside. |
-| A3 | B | `[End]` is present | Search the block for `[End]`. |
+| A3 | M | `[End]` is present | Search the block for `[End]`; a missing tag is a warning, not a render blocker. |
 | A4 | B | Section tags are well formed | Each tag sits on its own line in single brackets, `[Verse]`. Suno has no closing-tag syntax: do not expect `[/Verse]`. |
 | A5 | B | No commentary inside the lyric | No prose, notes, translations or stage directions between tags. Parentheses are **sung**, not interpreted: a cue in `(...)` is a FAIL; move it into a bracketed header. |
 | A6 | B | Title fits | At most 80 characters, one line. |
 | A7 | B | Style fits | At most 1,000 characters. |
 | A8 | B | Exclude fits | At most 1,000 characters. |
 | A9 | M | Style carries no negations | Search Style for `no`, `not`, `ohne`, `kein`. Move to Exclude. |
-| A10 | B | One language per lyric | No line switches language without a reason stated in the brief. |
+| A10 | M | Language switches are intentional | Any switch has a reason in the brief or voice; otherwise treat it as a rewrite candidate. |
 | A11 | M | Section order matches the brief | Compare the tag sequence with what was asked. |
 | A12 | M | Line count matches the stated shape | If the handback says 3 x 12 + 3 x 4, count the lines. Allow +/- 2. |
 
@@ -109,7 +109,7 @@ defaults; the brief is the spec.
 | C13 | M | Tense is consistent | Mark the tense of each verb; note intentional shifts. |
 | C14 | M | No dangling participle | The participle's subject must be the clause subject. |
 | C15 | M | Adjective endings agree | Check case, number and gender. |
-| C16 | M | No invented words | Any word not in a dictionary is a FAIL unless glossed. |
+| C16 | M | No opaque invented words | Coined words or compounds must stay intelligible in context; FAIL only when the meaning is obscured. |
 | C17 | M | Contractions match register | `hab`, `is`, `nem` only where the register allows. |
 | C18 | M | No abstraction pile-up | Count abstract nouns per line. More than one without a referent is a FAIL. |
 | C19 | M | No genitive metaphor chain | Look for `der X des Y` used as an image without a scene. |
@@ -120,7 +120,7 @@ defaults; the brief is the spec.
 
 | ID | Tier | Check | Test |
 |---|---|---|---|
-| D1 | M | Stress falls where the rhyme needs it | Mark the primary stress of the rhyme words. |
+| D1 | M | Stress falls where the word wants it | Mark the primary stress; compare word stress, sentence focus and beat placement separately. |
 | D2 | M | No accidental stress shift | Read aloud; a shifted stress on a content word is a FAIL. |
 | D3 | M | Line length is stable within its genre | In rap, syllables per line stay within +/-3 inside a section. In sung genres, compare against the melody phrase, not the line: variation that follows the tune is not a defect. |
 | D4 | M | No line outruns its section | Compare each line with the section's median; 30% longer needs a breath mark or a split. In rap at 90 BPM or faster, also flag any line over 60 characters. Do not apply the 60-character figure to slow sung genres. |
@@ -133,7 +133,7 @@ defaults; the brief is the spec.
 | D11 | M | Hook vowels are open | Check the stressed vowel of the hook's key words. |
 | D12 | M | Hook has no tongue-twister | Say the hook twice at tempo. |
 | D13 | M | Pauses are not padding | Every pause must mark a turn, a breath or a beat. |
-| D14 | M | Line ends land on the beat | Mark the final stress; it should sit on or near the beat. |
+| D14 | E | Do line ends land on the beat? | Ask; only a recorded take answers — the page cannot show it. |
 | D15 | M | Enjambment does not break meaning | Read across the line break; if the sense stalls, FAIL. |
 | D16 | E | Does it sit on the beat? | Ask; only a recorded take answers. |
 | D17 | M | Delivery varies with the section's job | Mark pocket and energy (low / medium / high) per section. Whole song at one pocket/energy with no deliberate contrast or development is a FAIL unless the brief asks for it. |
@@ -153,7 +153,7 @@ defaults; the brief is the spec.
 | E6 | M | Vowel length matches for a perfect rhyme | Long against short is a near rhyme. |
 | E7 | M | Coda matches for a perfect rhyme | The sounds after the stressed vowel must agree. |
 | E8 | M | The scheme is consistent within a section | Mark the scheme; an unannounced break is a FAIL. |
-| E9 | M | No rhyme word repeats inside four bars | List rhyme words; check distance. |
+| E9 | M | Rhyme words are not repeated by habit | List rhyme words and distance; a repeat is fine as a deliberate device, otherwise a rewrite candidate. |
 | E10 | M | No filler to reach a rhyme | Any word that exists only for the ending is a FAIL. |
 | E11 | M | No inverted syntax for a rhyme | Reorder the line; if the natural order loses the rhyme, FAIL. |
 | E12 | M | The punchline lands on the rhyme | Mark the punch word; it should be the rhyme word. |
@@ -199,7 +199,7 @@ defaults; the brief is the spec.
 | H2 | M | No `Seele` / `Herz` / `Feuer` cluster | Count within the whole text. Three or more is a FAIL. |
 | H3 | M | No `jede Nacht` / `jeden Tag` filler | Search; each needs a specific content. |
 | H4 | M | No `wir sind` statement lines | Search; a definition line is usually an explanation. |
-| H5 | M | No `doch` at every turn | Count; more than one per section is a tic. |
+| H5 | M | No `doch` at every turn | Count; more than one per section is a tic unless the repetition is deliberate. |
 | H6 | M | No three-adjective list | Search for triples; each needs a reason. |
 | H7 | M | No rhyme-driven nonsense | Every line must survive being read without its rhyme. |
 | H8 | M | No machine-symmetry | Check for identical line lengths and closed couplets throughout. |
@@ -237,7 +237,7 @@ The delivery-pass checks C21 and D17–D20 were added 2026-12-21 from the
 `delivery.md` pass and have not yet been calibrated against a listener panel;
 treat them as practice questions, not measured thresholds.
 
-Three texts, one model per run, all 109 items applied:
+Three texts, one model per run, all 109 items then in the list applied (the list now has 114):
 
 - **5,467 characters, over the field limit:** 11 FAIL, 1 of them tier B (A1).
   Beyond the length it found unrhymed couplets, a suffix-only match

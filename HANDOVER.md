@@ -15,9 +15,10 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.8, released on `main` (annotated tag `v5.25.8`, GitHub
-  Release `Taktwerk 5.25.8` with asset `taktwerk-5.25.8.zip`, 364,490 bytes,
-  SHA-256
+- Version: 5.25.9, source prepared on `main` (2026-12-23 audit remediation;
+  tag/release not yet cut). Latest release: 5.25.8 on `main` (annotated tag
+  `v5.25.8`, GitHub Release `Taktwerk 5.25.8` with asset `taktwerk-5.25.8.zip`,
+  364,490 bytes, SHA-256
   `7b239199018a09113289cbe97153924ee601574b3a25f3acc366e290352749d2`);
   Suno Premier read-only UI/MCP check: v6 still in picker and `allowed_models`,
   Max Mode info label "Costs 2x credits per song" (no price on Create button),
@@ -71,7 +72,7 @@ design. It is not a feature of any band, album, game or agency project.
 | Claim | Status | Gate / next evidence |
 |---|---|---|
 | Positioning: "a careful, opinionated workflow" | Adopted; honest current position | Keep unless listener evidence; no outcome claim implied |
-| "Better songs" / superiority over a baseline | Not shown: blind A/B round 1 7/15, inside the pre-registered 0–8 stop-claim band; round 2 not run | Full R2: 30–40 briefs × 3–6 listeners, pre-registered cluster-aware primary analysis; publish regardless; drop "better songs" if null |
+| "Better songs" / superiority over a baseline | Not shown: blind A/B round 1 7/15 (QUICK arm, pre-5.25.8), inside the pre-registered 0–8 stop-claim band; round 2 not run | R2 pre-registration: 5 briefs × 3 listeners = 15 judgments, pooled secondary n=30; complete and publish regardless. A larger 30–40-brief cluster-aware trial needs separate pre-registration; drop "better songs" if null |
 | Clean lead on v6.1 / stacking protocol | Not guaranteed: 4/10 clean vs v6 10/10 by `audio-listen` is a lead, not a result (earlier v6 takes not human-checked; later human pass heard crowd in 12/12 takes `audio-listen` passed); follow-up 1/14 clean (70 credits, 14 takes); stripped diagnostic 1/2 | Pre-registered human-listened render study: 3–4 packages × 2–3 generations; report all takes; separate lyric-caused from model-added defects; disclose stacking limitation; clean-rate gate before "clean lead on v6.1" |
 | Native naturalness / German quality | Not certified: only owner + one silent page reader on unshipped fixtures | 3 independent native German speakers on 10–12 fixed real current-skill outputs; minimum lower tier 2 independent natives, never owner + one; read-aloud/rap primary, page-only labelled separately; stop counting fixture reviews |
 | Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30–50 line checker precision/recall study |
@@ -79,15 +80,17 @@ design. It is not a feature of any band, album, game or agency project.
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
 | Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (42 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
-| Release package | 5.25.8 released (`v5.25.8`, package zip 364,490 bytes, SHA-256 `7b239199018a09113289cbe97153924ee601574b3a25f3acc366e290352749d2`); prior `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
+| Release package | 5.25.8 latest release (`v5.25.8`, package zip 364,490 bytes, SHA-256 `7b239199018a09113289cbe97153924ee601574b3a25f3acc366e290352749d2`); 5.25.9 source prepared, tag/release pending; prior `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
 | Public-release readiness | Not ready; the project is unfinished | All audit P0 items, measured load rate and completed blind round first |
 
 ## Open work and owner actions
 
-1. **Releases 5.25.4 through 5.25.8 done (2026-12-22):** annotated tags and
-   GitHub Releases with package zips (asset SHA-256 matches); post-publish
-   `npx skills add` check passed (1 skill, 42 files, version 5.25.8). The next
-   skill-content change bumps to 5.25.9. GitHub web/API merge commits are
+1. **Releases 5.25.4 through 5.25.8 done (2026-12-22); 5.25.9 source
+   prepared (2026-12-23):** annotated tags and GitHub Releases with package
+   zips (asset SHA-256 matches); post-publish `npx skills add` check passed
+   (1 skill, 42 files, version 5.25.8). The 5.25.9 audit-remediation source is
+   on `main`; cut the tag, release asset and post-publish check when ready.
+   GitHub web/API merge commits are
    authored with the account's primary email unless "Keep my email addresses
    private" is enabled in GitHub settings; enable that or merge locally before
    using web merges again.
@@ -99,7 +102,7 @@ design. It is not a feature of any band, album, game or agency project.
 3. **Evidence gates:** blind round 2, native review (Kaliber needs 2 more
    non-owner reviewers; Zeugenzeile 1 more; T66's current-text supplements are
    partial), human-listened render study, native-labelled checker study and a
-   second-host load measurement. Vacci (owner's friend, Suno Pro/Premier user)
+   second-host load measurement. The owner's friend (Suno Pro/Premier tester)
    completed the no-credit read-only Suno UI/MCP check on 2026-12-22; the
    optional human-listened v6 vs v6.1 test was not run (needs explicit credit
    approval).
@@ -118,7 +121,7 @@ design. It is not a feature of any band, album, game or agency project.
 7. **5.25.6 released (tuning claims):** `tuned to A=432 Hz` in STYLE is not
    a tuning control (third-party reported); `check_song.py` warns on tuning
    claims in STYLE, and docs give the post shift (~-31.8 cents; Studio Clip
-   Pitch on Premier/Platinum or DAW). Vacci was sent a combined Discord DM
+   Pitch on Premier/Platinum or DAW). The tester was sent a combined Discord DM
    prompt (bridge repair + read-only Suno Pro questions); his local bridge was
    not running yet.
 8. **5.25.7 released (beta-label removal):** active docs/scripts/issue
@@ -126,7 +129,7 @@ design. It is not a feature of any band, album, game or agency project.
    `TESTING.md`, `PACKAGE-README.md`, `scripts/package.py` and
    `dist/taktwerk-<version>.zip` replace the old beta names; historical
    archive/changelog and factual Suno MCP (beta) references keep their wording.
-9. **5.25.8 released (Vacci's Premier Suno UI/MCP check, 2026-12-22):**
+9. **5.25.8 released (friend's Premier Suno UI/MCP check, 2026-12-22):**
    `allowed_models`/picker still included `v6`, `v6-mini`, `v6-wild`, `v6.1`,
    `v6.1-wild`; Max Mode info label "Costs 2x credits per song" (Create button
    shows no price); Custom labeled Advanced, Lyrics 0/5000, Styles 0/1000,

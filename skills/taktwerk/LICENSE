@@ -4,13 +4,13 @@ This repository is dual-licensed by file type.
 
 ## Text and documentation — CC BY 4.0
 
-All Markdown files outside `.github/` — including `SKILL.md`, `README.md`,
+All Markdown files in the repository — including `SKILL.md`, `README.md`,
 `AGENTS.md`, `CLAUDE.md`, `TESTING.md`, `PACKAGE-README.md`, `HANDOVER.md`,
-`CHANGELOG.md`, `THIRD-PARTY.md`, `RELEASE.md`, `RELEASE-READINESS.md`,
-everything under `references/` and
-`examples/`, and the Markdown under `tools/` — are licensed under the Creative
-Commons Attribution 4.0 International License, except `LICENSE` itself and
-third-party quotations (see below).
+`CHANGELOG.md`, `THIRD-PARTY.md`, `RELEASE.md`, everything under
+`references/` and `examples/`, the Markdown under `tools/`, and the
+documentation and eval Markdown under `.github/eval/`, `docs/` and `archive/`
+— are licensed under the Creative Commons Attribution 4.0 International
+License, except `LICENSE` itself and third-party quotations (see below).
 
 You may share and adapt the material for any purpose, including commercially,
 provided you give appropriate credit and indicate whether changes were made.

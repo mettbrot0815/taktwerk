@@ -1,5 +1,9 @@
 # Eval results
 
+> **Archived registers.** `QUALITY-TODO.md` and `RESEARCH-TODO.md`, referenced in
+> older entries below, were archived on 2026-12-22 as
+> `archive/QUALITY-TODO-2026-12-22.md` and `archive/RESEARCH-TODO-2026-12-22.md`.
+
 Manual trigger and behaviour runs. Setup: `opencode run` in a fresh empty temp
 directory, no project instruction file, skill installed globally as a junction.
 One conversation per case, archived.

@@ -69,6 +69,33 @@
   Takedown details stay in owner-local records. No skill-content or
   package-asset change.
 
+## 5.25.9 - 2026-12-23
+
+Audit remediation (P0 truth, consistency, checker and method conflicts; no
+native, performance or human-listener evidence added, no credits spent):
+
+- Evidence and method wording: positioned the blind A/B as a QUICK-arm 7/15
+  pilot, made final-chorus changes conditional, marked performance beats as
+  ear-only, softened over-absolute rhyme/mixing rules, fixed phonetic examples
+  (`Tag/Takt` vowel length, `Stammtisch/nicht` coda, `lyke` -> `lyve`, open
+  vowel examples, `is`/`ham`/`nich` register wording), and replaced negations
+  inside four genre Style cards with positive cues.
+- Truth and docs: added root `LICENSE` and `THIRD-PARTY.md`, dual-licence
+  metadata, updated Cline/Windsurf/Codex host notes, clarified Suno upload,
+  Free trial-download and MCP wording with dated source notes, documented the
+  archived `gruut` upstream, updated update-check manifest wording, R2
+  pre-registration wording, checklist count/tiers and privacy anonymisation.
+- Checker and tools: fixed `check_song.py` syllabifier cases (`ay` diphthong,
+  `Familie`/`Familien`, `Museen`, `Team`/`Beat`, `aero*`), fixed
+  `pronunciation_sheet.py` number advice and mixed-case abbreviation reasons,
+  handled embedded-NUL job paths in `check_jobs.py`, and gated
+  `take_check.py` Whisper downloads behind `--allow-model-download` with
+  `--model-revision` pinning.
+- Evaluation and CI: guarded `make_blind.py` against empty input, used the
+  actually drawn seed in `make_ab_packs.py`, widened local-path redaction and
+  redacted error prints, hash-locked CI lint/tokenizer requirements with
+  `--require-hashes`, and archived-register notes in active eval docs.
+
 ## 5.25.8 - 2026-12-22
 
 Suno Premier read-only UI/MCP check over 5.25.6/5.25.7 (no renders, no credits

@@ -37,6 +37,8 @@ and credit costs, dated and labelled by confidence.
   costs (one generation = 2 takes = 10 credits; Max Mode 20, app label
   "Costs 2x credits per song", observed 2026-12-22) and
   reports credits before → after; feedback on a take never counts as a render go.
+  Project instruction files guide craft but never override consent, spending or
+  safety rules.
 - **Bring your own text.** A draft, an existing lyric, a translation or a poem
   is reviewed at a stated level **L0–L3**, with the changes shown before
   anything is replaced.
@@ -172,9 +174,11 @@ Never copy the repository root as the skill folder.
 | Claude Code | `.claude/skills/taktwerk` | `~/.claude/skills/taktwerk` |
 | Cursor | `.agents/skills/taktwerk` | `~/.cursor/skills/taktwerk` |
 | Gemini CLI | `.agents/skills/taktwerk` | `~/.gemini/skills/taktwerk` |
-| GitHub Copilot | `.agents/skills/taktwerk` | `~/.copilot/skills/taktwerk` |
-| Cline | `.agents/skills/taktwerk` | `~/.agents/skills/taktwerk` |
-| Windsurf | `.windsurf/skills/taktwerk` | `~/.codeium/windsurf/skills/taktwerk` |
+| GitHub Copilot | `.agents/skills/taktwerk` (also `.github/skills/`, `.claude/skills/`) | `~/.copilot/skills/taktwerk` (also `~/.agents/skills/`) |
+| Cline | `.cline/skills/taktwerk` | `~/.cline/skills/taktwerk` |
+| Windsurf / Devin Desktop | `.devin/skills/taktwerk` (`.agents/skills/` and legacy `.windsurf/skills/` also read) | `~/.config/devin/skills/taktwerk` (`~/.agents/skills/` also read) |
+
+Notes: **Codex CLI 0.176.0+ omits skill descriptions from the initial list by default** — invoke `$taktwerk` or set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` if it does not auto-trigger. Only OpenCode has recorded load and behaviour runs so far; the other hosts are format-compatible but untested here (`references/known-issues.md` §4).
 
 Reload OpenCode (or restart it), then ask `Which skill did you use?` after the
 first task. If the answer is `none`, the folder is in the wrong place. If your
@@ -333,9 +337,10 @@ separate release build or launch date. Interfaces and checks may change.
 
 - **A careful, opinionated workflow.** Taktwerk is a method and spot-check
   checker, not a proven way to make better songs. The one blind listener A/B
-  finished 7/15, inside its pre-registered stop-claim band; no performance
-  verdict exists. Superiority wording waits on a positive pre-registered
-  listener result. See `references/known-issues.md`.
+  (QUICK arm, pre-5.25.8, one model, page-only) finished 7/15, inside its
+  pre-registered stop-claim band; no performance verdict exists. Superiority
+  wording waits on a positive pre-registered listener result.
+  See `references/known-issues.md`.
 - **The checker reports mechanics, not quality.** Warnings are judgement calls.
   It cannot hear stress, rhyme or whether a line sounds native. The German rap
   examples are editorial candidates until native-speaker and performance checks

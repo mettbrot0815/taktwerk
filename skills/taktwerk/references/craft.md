@@ -307,8 +307,8 @@ bar budget are in `rap.md`.
   sit on the downbeat; rap uses both alignment and deliberate displacement.
   Function words (`the`, `a`, `of`, `it`) are weak by default, but contrast
   can promote them. Judge the phrase against the actual beat, not a printed grid.
-- Held and high notes want open vowels (`ah`, `oh`, `ay`). Closed vowels (`ee`,
-  `oo`) and hard final consonants are hard to hold.
+- Held and high notes want open vowels (`ah`, `oh`, `a`, `o`); diphthongs
+  (`ay`, `ei`) and closed vowels (`ee`, `oo`) are harder to hold.
 - Fast notes punish consonant clusters (`strengths`, `sixths`) and phrases with
   no place to breathe. Leave breath room at line ends.
 - Lines that share a melody usually need a compatible phrase shape and a
@@ -369,7 +369,7 @@ a syllable count.
 change: the performance copy is what goes in the lyrics field, the reader copy is
 clean text for the user. They should differ only in words that actually fail.
 
-- **Respell one word, not the line.** `lyke` for the adjective `live`,
+- **Respell one word, not the line.** `lyve` for the adjective `live`,
   `ree-lax` only if the model splits it wrong. Standard spelling first, always.
 - **Do not transliterate umlauts as house style.** `schoen` for `schön` and
   `Strasse` for `Straße` invite English vowels back; keep the standard form and
@@ -395,8 +395,8 @@ syllables, then:
   count that matters is the one under each note group.
 - **Put the remembered word on the long or high note.** A title that lands on a
   passing 16th is not the hook.
-- **Hold an open vowel where the note is held** (`ah`, `oh`, `ei`), and keep a
-  hard final consonant off a sustained note.
+- **Hold an open vowel where the note is held** (`ah`, `oh`, `a`, `o`), and keep
+  a hard final consonant off a sustained note.
 - **Write to the breath.** If the phrase has no gap, the singer steals one from
   the next word.
 

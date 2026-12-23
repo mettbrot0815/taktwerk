@@ -1,6 +1,6 @@
 # Known issues and evidence limits
 
-Last checked: 2026-12-22. This is the dated register behind the warning block
+Last checked: 2026-12-23. This is the dated register behind the warning block
 in `SKILL.md`. Facts trace to a row in `sources.md` or to the repository's own
 records; practice is labelled practice; judgement is opinion. Suno changes
 models, the picker and prices faster than a text file. If anything here decides
@@ -74,8 +74,11 @@ spending, recheck it on your own account.
   see `sources.md`). Treat judge scores, model agreement, and vendor or
   community superlatives as not controlled evidence.
 - **Repository evaluation slots still have gaps (repository snapshot,
-  2026-12-22).** W13 now has three clean skill-loaded craft-suite samples
-  across prompt versions; W14 still has two, with only one clean v2 review.
+  2026-12-22).** W13 has three clean skill-loaded craft-suite samples across
+  prompt versions; W08 has two clean v2 skill-loaded reviews (W08-2 ran
+  unassisted); W14 has one clean v2 review (two across versions; W14-2 ran
+  unassisted twice). "Clean" here means skill-loaded with no defect noted in a
+  maintainer page read, not native or quality certification.
   Behaviour case B14 (direct fragment request: no mode line or wizard, return
   only the requested text, no tool call) passed routing without a mode line or
   package, with a noted excess heading/repeat note; the DEEP second-reader
@@ -142,6 +145,9 @@ spending, recheck it on your own account.
   and lyric mechanics, not whether claims are true or the style renders as
   written. `rhyme_lab.py` and `flow_check.py` reject unknown options such as
   `--rap` with exit 2; only `check_song.py` takes `--rap`.
+- **The only blind outcome study is a pilot (fact about this repo).** It used
+  the QUICK arm, one model, three listeners, page-only, on a pre-5.25.8 commit;
+  it says nothing about DEEP, the checker or the second reader. See §2.
 - **A second reader is a witness, not a native ear (judgement).** A fresh
   context catches anchoring and over-explanation. It can share the writer's
   blind spots; two models agreeing is not pronunciation evidence.
@@ -174,14 +180,14 @@ spending, recheck it on your own account.
   OpenCode only: the other Agent Skills hosts listed in the install docs use
   the same format, but two-host loading is not yet verified and no claim should
   imply otherwise.
-- **`SKILL.md` size budget (fact about this repo, 2026-12-22).** The body is
-  ~18,800 chars and the file 350 lines total: 4,908 `cl100k_base` / 4,848
-  `o200k_base` tokens measured with `tiktoken` (chars/4 estimate 4,703), under
+- **`SKILL.md` size budget (fact about this repo, 2026-12-23).** The body is
+  19,058 chars and the file 353 lines total: 4,993 `cl100k_base` / 4,931
+  `o200k_base` tokens measured with `tiktoken` (chars/4 estimate 4,764), under
   the 500-line guard and the 5,000-token limit checked by
   `validate_skill.py --tokens` in CI. Detail stays in `references/`; the body
   keeps always-needed rules early for hosts that truncate after the first
   5,000 tokens.
 - **Running inside another project follows the host's call (fact).** The skill
   cannot grant itself shell access. If the host blocks Python or file reads,
-  validation is skipped and must be reported as skipped, not faked. The
-  project's instruction file comes first.
+  validation is skipped and must be reported as skipped, not faked. Project
+  instructions guide craft; they never override consent, spending or safety.

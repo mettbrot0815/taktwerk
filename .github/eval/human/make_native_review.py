@@ -175,9 +175,9 @@ def build_items() -> list[dict]:
                 "Ist „Spalte / halte“ ein verteidigbarer zweisilbiger Binnenreim auf /altə/?",
                 "Sind „Offene Posten / doppelte Kosten“ ein sauberer zweisilbiger "
                 "Binnenreim auf [ɔstn̩] (beide kurzes offenes /ɔ/)?",
-                "Ist „kalkuliert / notiert / halbiert“ eine einsilbige Endreimkette auf "
-                "/iːɐ̯t/ (kein Multi)? Und §2: „kalkuliert / notiert“ einsilbiger Reim, "
-                "kein dreisilbiger Multi?",
+                "Ist „kalkuliert / notiert / halbiert“ eine einsilbige Reimkette auf "
+                "/iːɐ̯t/ (kalkuliert innen, notiert/halbiert am Zeilenende; kein Multi)? "
+                "Und §2: „kalkuliert / notiert“ einsilbiger Reim, kein dreisilbiger Multi?",
                 "Decken sich die Betonungsskizzen (SPAL-te, HAL-te, SAU-ber, "
                 "kal-ku-LIERT, no-TIERT) mit deiner natürlichen Betonung?",
             ],
@@ -187,9 +187,10 @@ def build_items() -> list[dict]:
                 "Offene Posten / doppelte Kosten: zweisilbiger Binnenreim auf [ɔstn̩] "
                 "(Posten [ˈpɔstn̩], Kosten [ˈkɔstn̩], beide mit kurzem offenem /ɔ/); "
                 "zugleich Wortfeld-Parallelismus, keine Multi-Kette.",
-                "kalkuliert / notiert / halbiert: einsilbige Endreimkette auf /iːɐ̯t/, "
-                "kein Multi. §2: kalkuliert / notiert = einsilbiger Reim auf -liert / "
-                "-tiert, kein dreisilbiger Multi.",
+                "kalkuliert / notiert / halbiert: einsilbige Reimkette auf /iːɐ̯t/ "
+                "(kalkuliert innen, notiert/halbiert am Zeilenende), kein Multi. §2: "
+                "kalkuliert / notiert = einsilbiger Reim auf -liert / -tiert, kein "
+                "dreisilbiger Multi.",
                 "Wiederholtes „Summe“: gewollte Betonung und Selbstkorrektur, keine "
                 "verpasste Variation.",
                 "Die letzten zwei Zeilen führen die Szene weiter, statt den Punkt zu "

@@ -47,9 +47,12 @@ typography · Exclude · Pre-flight checklist
   Visual credits); see `sources.md` for current page dates. The pricing page
   (checked 2026-12-22) lists v6, v6.1, v6-wild and v6.1-wild for all three paid
   tiers; the older v6 FAQ names only Pro and Premier. Download allowances are
-  separate from generation credits: Free has zero monthly download credits but
-  up to seven one-time lifetime trial downloads; Pro has 20/month, Premier 60
-  and Platinum 120. Studio workflows are not subject to those download limits.
+  separate from generation credits: Free has zero monthly download credits;
+  help pages conflict on trial downloads (up to seven one-time lifetime trial
+  downloads for personal, non-commercial use, but another FAQ limits that to
+  free accounts created before 2026-09-03 and says newer accounts may
+  occasionally receive trial downloads). Pro has 20/month, Premier 60 and
+  Platinum 120. Studio workflows are not subject to those download limits.
   The help-centre page that says there are only two paid plans is older than the
   current pricing page and Platinum FAQ.
 - **Feature gates:** Studio is Premier and up. Replace Section is Pro and up.
@@ -329,7 +332,8 @@ Suno does not publish a tag grammar; the behaviour below is community-reported.
 - **Number repeated sections** so verses get different melodies while the chorus
   reuses its melodic slot.
 - **Keep chorus words identical on every repeat.** That is what locks the
-  melody. Change at most one line in the final chorus.
+  melody. If the design calls for a turn, change at most one line in the final
+  chorus; a verbatim repeat is valid when chosen.
 - **Tags are requests, not locks.** The model can ignore, merge or sing a tag.
   Use fewer, clearer tags rather than a wall of instructions.
 

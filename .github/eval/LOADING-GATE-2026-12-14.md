@@ -1,5 +1,9 @@
 # `rap.md` loading gate - 2026-12-14
 
+> Historical record: `QUALITY-TODO.md` and `RESEARCH-TODO.md` were archived on
+> 2026-12-22 as `archive/QUALITY-TODO-2026-12-22.md` and
+> `archive/RESEARCH-TODO-2026-12-22.md`.
+
 **Question:** when the harness forces the `taktwerk` skill for a German rap
 brief, does the run actually read `references/rap.md`, on more than one model?
 

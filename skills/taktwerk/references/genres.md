@@ -24,7 +24,7 @@ A style prompt is a recording brief, not a mood board. Fill these six slots in
 this order; order matters less than coverage:
 
 1. **Language + who sings** — `sung in German, Deutschrap`, `English male lead`,
-   `no vocals`
+   `instrumental`
 2. **Genre + tempo** — one lead genre, then a BPM. `Oi! street punk at 168 BPM`
 3. **Three to five instruments, with a role** — `distorted power chords`,
    `D-beat drums`, `picked bass`
@@ -136,7 +136,7 @@ the card, never the default string.
 - Exclude: `pop, autotune, ballad, clean vocals, EDM`
 
 ### Hardcore punk / D-beat
-`hardcore punk at 190 BPM, D-beat drums, distorted power chords, barked male lead, dry close-mic, short brutal lines, no melody, dry punchy mix`
+`hardcore punk at 190 BPM, D-beat drums, distorted power chords, barked male lead, dry close-mic, short brutal lines, atonal and percussive, dry punchy mix`
 - Lines are one idea, 8–10 syllables. Nothing decorative.
 - `gang shouts` are an opt-in crowd hook; keep the lead solo by default.
 - Exclude: `metalcore, clean vocals, chorus, pop`
@@ -270,9 +270,9 @@ the card, never the default string.
 
 ### Deutschrap
 `German vocals, Deutschrap at 88 BPM, boom-bap drums, deep 808 sub bass, dark sampled piano loop, gritty male rap vocals with clear German diction, dry punchy mix, confident`
-- Language and tradition go first: `sung in German, Deutschrap`. Rap lives on
-  multisyllabic rhyme, so German compounds are an asset, not a problem.
-- Build multisyllabic and split rhymes, not only line ends: `Straßenbahn` /
+- Language and tradition go first: `sung in German, Deutschrap`. Rap often
+  rewards multisyllabic rhyme, so German compounds are an asset, not a problem.
+- Try multisyllabic and split rhymes, not only line ends: `Straßenbahn` /
   `Straßenrand`, `Hausaufgaben` / `aufgeben`, on the beat.
 - Ad-libs are opt-in: leave `ad-libs` out of the style line, write `[Ad-lib]`
   or sparse parentheses where an answer belongs, and keep the hook one dry lead.
@@ -283,13 +283,13 @@ the card, never the default string.
   - Exclude: `trap, drill, autotune, sung chorus`
 
 ### Piano ballad
-`piano ballad at 72 BPM, felt piano, soft string swell, intimate close-mic vocal, no drums until the last chorus, restrained production, aching`
+`piano ballad at 72 BPM, felt piano, soft string swell, intimate close-mic vocal, drums enter only at the final chorus, restrained production, aching`
 - The lyric carries it. Do not add a drum kit early.
 - Exclude: `EDM, rock band, autotune, upbeat`
 
 ### Boom-bap
 `boom-bap at 90 BPM, dusty sampled drums, upright bass loop, vinyl crackle, laid-back male rap lead, internal rhymes, dry close mix, 1990s`
-- Rap needs multis and internal rhyme, not just line ends.
+- Rap often rewards multis and internal rhyme beyond line ends.
 - Exclude: `trap, autotune, EDM, clean vocals`
 
 ### Trap
@@ -323,7 +323,7 @@ the card, never the default string.
 - Exclude: `rock, rap, ballad, lo-fi`
 
 ### Gabber / hardstyle
-`gabber at 180 BPM, distorted kick drum, relentless snare, shouted male lead, dry close-mic, industrial noise stabs, no melody, brutal and short`
+`gabber at 180 BPM, distorted kick drum, relentless snare, shouted male lead, dry close-mic, industrial noise stabs, atonal and percussive, brutal and short`
 - Everything is percussion, including the vocal.
 - `gang shouts` are an opt-in crowd hook; keep the lead solo by default.
 - Exclude: `melodic, ballad, pop, clean vocals`

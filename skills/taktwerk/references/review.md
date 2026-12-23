@@ -128,7 +128,7 @@ Ich fühl mich kalt und ganz allein
 
 after
 Dein Becher steht noch auf dem Tisch
-Der Kaffee trocknet ein, ein brauner Rand
+Der Kaffee trocknet ein, der Rand wird braun
 Ich zieh die Jacke von der Tür
 Und häng sie auf, als wärst du da
 ```

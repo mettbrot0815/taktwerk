@@ -1,5 +1,9 @@
 # B4 rhyme-claim experiment — pre-registration, December 2026
 
+> Historical record: `QUALITY-TODO.md` and `RESEARCH-TODO.md` were archived on
+> 2026-12-22 as `archive/QUALITY-TODO-2026-12-22.md` and
+> `archive/RESEARCH-TODO-2026-12-22.md`.
+
 **Status:** pre-registered before generation. Do not change the prompt, model,
 sample count, scoring definition or bands after generation starts; record any
 change as a dated amendment and restart the affected samples.

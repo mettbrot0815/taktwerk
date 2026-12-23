@@ -1,5 +1,9 @@
 # Genre-Erweiterung in Taktwerk: Recherche-Notiz
 
+> Historischer Hinweis: Die unten genannten `QUALITY-TODO.md` und
+> `RESEARCH-TODO.md` wurden am 2026-12-22 archiviert als
+> `archive/QUALITY-TODO-2026-12-22.md` und `archive/RESEARCH-TODO-2026-12-22.md`.
+
 **Deutsche Übersetzung** der englischen Originalfassung
 [`docs/genre-expansion-research.md`](genre-expansion-research.md), Stand 2026-12-19.
 

@@ -53,9 +53,10 @@ Check what you have first:
 python scripts/check_update.py
 ```
 
-It is read-only and compares the local version and `SKILL.md` with `main`.
-Exit 0 means current, 1 means an update exists (including different skill text
-at the same version), 2 means it could not check (offline, timeout).
+It is read-only and compares the local version, `SKILL.md` and shipped-files
+manifest with `main`. Exit 0 means current, 1 means an update exists
+(including different skill text or shipped files at the same version), 2 means
+it could not check (offline, timeout).
 
 **From this zip.** Download the new package and replace the whole `taktwerk`
 folder. Do not merge old and new files.

@@ -1,5 +1,9 @@
 # Genre expansion in Taktwerk: research note
 
+> Historical note: `QUALITY-TODO.md` and `RESEARCH-TODO.md` referenced below
+> were archived on 2026-12-22 as `archive/QUALITY-TODO-2026-12-22.md` and
+> `archive/RESEARCH-TODO-2026-12-22.md`.
+
 **Status:** research note on branch `research/genre-expansion-2026-12-19`, written
 2026-12-19 against `main` `06d812b` (after PR #158). Decision pending. Docs-only:
 no skill content, references, scripts, renders, credits or version bump.

@@ -344,8 +344,8 @@ asked, the final line that explains the song.
 The model sings what it is given, and it smooths everything:
 
 - **Every line end-stopped, no breath.** Add a comma, or a short line, for air.
-- **The chorus identical in the final pass** → no reveal. Change one line or the
-  last two words.
+- **The chorus identical in the final pass when a turn is needed** → no reveal.
+  Change one line or the last two words; a verbatim repeat is valid when chosen.
 - **Filler syllables** (`oh-oh`, `na na`) where a line should be → write the line.
 - **Over-regular syllable counts** → see machine symmetry.
 - **Perfect diction in a genre that needs dirt** → ask for a dry, close, raw lead

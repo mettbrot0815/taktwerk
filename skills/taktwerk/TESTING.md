@@ -93,9 +93,9 @@ No Node? From inside the skill folder:
 python scripts/check_update.py
 ```
 
-It compares the local version and `SKILL.md` with `main` and never installs
-anything. Equal versions with different upstream skill text still count as an
-update.
+It compares the local version, `SKILL.md` and shipped-files manifest with `main`
+and never installs anything. Equal versions with different upstream skill text
+or shipped files still count as an update.
 
 ## First session, 15 minutes
 

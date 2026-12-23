@@ -123,7 +123,7 @@ based on the delivery-verb and mood rows in `sources.md`.)*
 | Euphorie / joy | forward, open vowels, lift in the hook (high) | repeated chantable phrase, bright release | louder as the only idea of joy; no change in the final hook |
 | Müdigkeit / exhaustion | half-spoken, trailing `...`, uneven but controlled (low) | flat sentence after a long one; stop before finishing the thought | random errors in syntax meant to look tired |
 | Zärtlichkeit / intimacy | close, soft, on or behind beat (low) | specific detail, low volume, short breath | a whispered cliché; no clear consonant |
-| Entschlossenheit / resolve | steady on-beat, low register, forward (medium) | short final line, changed final-chorus line | a moral or a summary; the changed line is the turn |
+| Entschlossenheit / resolve | steady on-beat, low register, forward (medium) | short final line; if the design calls for a turn, a changed final-chorus line | a moral or a summary; a changed line only when it turns the song |
 
 ### Emphasis on the page
 
@@ -195,12 +195,13 @@ how much to spell is the style decision.
 | `so ein`, `einen`, `eine`, `ein` | `so'n`, `'nen`, `'ne`, `'n` | clearly informal; not for formal `Sie` speech, titles or documents |
 | `nichts` | `nix` | colloquial; use where the voice is casual |
 
-### Forms that are regional or costume, not a neutral contraction
+### Forms that are strongly colloquial or region-marked
 
 - `is`/`is'` for `ist`, `nich'` for `nicht`, `wa` for `wir`, `isch`/`ick` for
-  `ich`, `n'` for `ein` beyond fixed `'nen`/`'ne`, `ham` for `haben`: these
-  belong to a stated region or a clearly colloquial character, not to every
-  German rap line. Keep one variety consistent (craft §6, §13 of `rap.md`).
+  `ich`, `n'` for `ein` beyond fixed `'nen`/`'ne`, `ham` for `haben`: common
+  colloquial reductions in many regions. Write them only when the speaker's
+  register carries them consistently, not as decoration; keep one variety
+  where a regional voice is stated (craft §6, §13 of `rap.md`).
 - `un'`, `un` for `und`, `un soweiter` spellings of ordinary reductions:
   speech already reduces these; respelling them is usually costume, not
   naturalness. Let the standard spelling carry the ordinary pronunciation.

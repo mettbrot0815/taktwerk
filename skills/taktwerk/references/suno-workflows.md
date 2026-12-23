@@ -19,7 +19,7 @@ packages for someone else's account · Plans, downloads, rights · Free-plan rea
 | Only the words need to change | Edit Lyrics (web); Replace Section if a 10–30 s phrase still misses |
 | An existing Suno song to keep | Extend, Replace Section, Remaster, Cover |
 | The agent has Suno MCP (beta) | Create from chat, cover/extend; keep the validated text as the source of truth |
-| A melody or voice memo to keep | Upload audio (free up to 8 min, paid up to 30 min), then Cover |
+| A melody or voice memo to keep | Upload audio (pricing/plan page: free up to 8 min, paid up to 30 min; an older help article says 60 s free / 8 min paid — check your upload dialog), then Cover |
 | Same voice across songs | Voices menu (Style Persona) or Voice (your voice) |
 | Production, stems, MIDI, mixing | Studio (Premier and up) |
 
@@ -170,12 +170,14 @@ swapped STYLE line.
 - **Studio** is a DAW-like environment for Premier and up: stems, take lanes,
   effects, automation, MIDI. Studio downloads are exempt from the download
   allowance. It is not needed to write or validate a lyric.
-- **Suno MCP** connects Suno to Claude, ChatGPT, Claude Code and other MCP
-  clients at `https://api.suno.com/mcp`: sign in and authorise the account, no
-  API key. It is available on all plans, some features need a paid plan, created
-  songs land in the Library, and every action uses your credits. It creates
-  songs from a chat and can cover, extend or remix. Keep the validated text as
-  the source of truth and do not let the client improvise the fields.
+- **Suno MCP** (official beta, launched 2026-10-28) connects Suno to Claude,
+  ChatGPT, Claude Code and other MCP clients at `https://api.suno.com/mcp`:
+  sign in and authorise the account, no API key. It is available on all plans
+  including Free (some features need a paid plan), created songs land in the
+  Library, and every action uses your credits. It creates songs from a chat and
+  can cover, extend, remix, edit sections, split stems, convert MIDI and make
+  visuals. Keep the validated text as the source of truth and do not let the
+  client improvise the fields.
   **Rendering through MCP `audio-create` (official tool schema, checked
   2026-12-15):** two modes, never mixed (mixing returns 400) — Simple is
   `description` alone (Suno writes lyrics and style itself); Custom is
@@ -258,9 +260,9 @@ and register notes are in `delivery.md` §5.
   synonym before you respell anything.
 - **Keep section tags in English.** `[Strophe]`, `[Refrain]` are reported to be
   sung as words, and English tags also help hold the German accent.
-- **Write full German.** Mixed German/English lines tend to flip the accent to
-  English mid-song. If the song is bilingual by design, tag the sections
-  (`[Verse – DE]`, `[Chorus – EN]`) and expect more takes.
+- **Keep German lines German.** Mixed German/English lines can flip the accent
+  to English mid-song; test it in the take. If the song is bilingual by design,
+  tag the sections (`[Verse – DE]`, `[Chorus – EN]`) and expect more takes.
 - **Lead Style with language and tradition:** `sung in German, Deutschrap, …`.
   Name the vocal (`German male rap vocals`), not only the genre.
 - **English-looking words are triggers:** `Handy`, `cool`, `Spirit`, `Kids`.
@@ -282,7 +284,7 @@ and register notes are in `delivery.md` §5.
 
 **English heteronyms.** `live`, `read`, `wind`, `lead`, `tear` and many names
 have two pronunciations. If the wrong one is sung, respell that word only:
-`lyke` for the adjective `live`, `red` for the past tense of `read`.
+`lyve` for the adjective `live`, `red` for the past tense of `read`.
 
 ## 6. Troubleshooting
 
@@ -382,9 +384,10 @@ material and not part of the shipped skill.
 3. Create → wait for all clip ids → judge → download only the chosen take.
 4. Downloads consume the paid-plan allowance (Pro 20/month, Premier 60/month,
    Platinum 120/month). Multiple formats and stems for one song count as one
-   download. Free has no monthly download credits; it has up to seven one-time
-   lifetime trial downloads for personal, non-commercial use. Ask the owner
-   before confirming.
+   download. Free has no monthly download credits; help pages conflict on
+   trial downloads (up to seven one-time lifetime trial downloads for personal,
+   non-commercial use, or only for accounts created before 2026-09-03 with
+   occasional trials for newer accounts). Ask the owner before confirming.
 5. Save `out/<order>_<id>_take<A|B>.wav` and write ids, chosen take, model and
    settings to `out/manifest.json`.
 6. Never re-render released songs; never publish; do not switch model, enable
@@ -394,8 +397,10 @@ material and not part of the shipped skill.
 ## 8. Plans, downloads, rights
 
 - **Free:** 50 credits/day and v6-mini. Free use is personal and non-commercial.
-  There are no monthly download credits, but each Free account gets up to seven
-  one-time lifetime trial downloads; trial downloads are non-commercial.
+  There are no monthly download credits; trial-download wording conflicts
+  between help pages (up to seven one-time lifetime trial downloads for
+  personal, non-commercial use, or only for accounts created before 2026-09-03
+  with occasional trials for newer accounts; check your account).
 - **Paid plans:** Pro has 2,500 song credits and 20 downloads/month; Premier has
   10,000 credits and 60 downloads/month; Platinum has 15,000 credits, 20,000
   Visual credits and 120 downloads/month. Premier and Platinum include Studio;
@@ -416,8 +421,10 @@ material and not part of the shipped skill.
 ## 9. Free-plan realities
 
 - v6-mini only; `negative_style` may be rejected by API wrappers.
-- Every Free account has up to seven one-time lifetime trial downloads; they
-  do not reset and are not licensed for commercial use.
+- Free trial downloads are not licensed for commercial use. Help pages conflict
+  on whether every Free account gets up to seven one-time lifetime trials or
+  only accounts created before 2026-09-03 do (newer accounts may get occasional
+  trials); check your account.
 - Expect more artifacts: quantized drums, heavy compression, a stacked
   mechanical lead, little room spill. Judge realism with that in mind, and keep
   the best take rather than the loudest.

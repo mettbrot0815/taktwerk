@@ -19,9 +19,10 @@ python scripts/check_song.py --json song.txt
 python scripts/check_song.py --self-test
 ```
 
-- `--lyrics-only` reviews a pasted lyric without requiring TITLE, STYLE or
-  EXCLUDE; `--verse-only` accepts a bare verse without a chorus or package.
-  Missing sections are warnings in both relaxed modes, not errors.
+- `--lyrics-only` reviews a pasted lyric without requiring TITLE or STYLE;
+  `--verse-only` accepts a bare verse without a chorus or package. EXCLUDE is
+  optional in every mode (recommended, never an error when empty). Missing
+  sections are warnings in both relaxed modes, not errors.
 - `--rap` forces the rap profile for a bare draft. It belongs only to this
   script; `rhyme_lab.py` and `flow_check.py` reject it as an unknown option.
 - `--facts source.txt` checks whether detected number tokens occur in the

@@ -153,7 +153,7 @@ second line exists to close the one before it, the rhyme is writing the verse.
 
 **Do not call a rhyme perfect by habit.** `hat/gesagt` is imperfect (vowel
 quantity and coda), `nicht/Stift` shares a vowel but not the coda, and
-`Stammtisch/nicht` depends on the compound's secondary stress. Say what the
+`Stammtisch/nicht` differs in stress and coda (`/ʃ/` vs `/çt/`). Say what the
 rhyme sacrifices; do not upgrade a near rhyme to close a paragraph.
 
 ## 4. What actually rhymes
@@ -184,7 +184,7 @@ following internal rhyme; none is automatically approved as a line ending.
 
 ### Not rhymes
 
-- `Tag/Takt` — `/k/` against `/kt/`. *(Established)*
+- `Tag/Takt` — short /a/ against long /aː/, and `/k/` against `/kt/`. *(Established)*
 - `Bit/Lied` — short against long vowel. *(Established)*
 - `Herz/heiß` — different vowel and coda. *(Established)*
 
@@ -463,8 +463,8 @@ The general mechanisms are in `anti-slop.md`. These are the rap costumes.
 - **System abstractions.** `das System`, `die Gesellschaft`, `die Politik` as the
   villain, with no mechanism and no face.
 - **The `-en` wall.**
-- **English ad-libs** on a German verse flip the accent. If the song is bilingual
-  by design, tag the sections.
+- **English ad-libs** on a German verse can flip the accent; test them in the
+  take. If the song is bilingual by design, tag the sections.
 - **Profanity as costume.** A curse is a register marker, not a punchline. If
   every line has one, it says nothing; use it where the character loses control.
 - **Borrowed geography.** Traps, blocks and corners with no German referent. Use
