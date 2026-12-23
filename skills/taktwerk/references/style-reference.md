@@ -21,6 +21,11 @@ This file turns a reference into a **technique profile**, not a quote bank.
 - Do not reproduce full lyrics from memory. If no sample is supplied, ask for
   two or three songs or a few observable features; otherwise use `genres.md`
   and label the result as a genre starting point.
+- Two or three songs are the minimum for a profile; with one song, call it a
+  sketch and say so. With only titles or links and no rights-cleared text,
+  do not ingest lyrics: use public metadata, interviews or technique
+  descriptions, ask for 2-3 songs' observable features, or fall back to the
+  `genres.md` starting point.
 
 ## How to read the reference
 
@@ -85,3 +90,25 @@ lines, signature phrases or artist-name prompt text.
   a battle verse), the brief wins; name the conflict.
 - In STYLE, translate the profile into generic production and delivery
   descriptors and leave the artist name out (`genres.md`).
+
+## No-copy gate (transient audit)
+
+Keep every profile field schema-level: no stored rhyme-word lists, signature
+phrases, line-length tables, ad-lib lists or metaphor tokens lifted from the
+reference; any comparison data is transient and never saved.
+
+Ban these copy leaks: signature phrases, hook cadence, ad-lib catchwords,
+distinctive metaphor families, syntax tics and persona biography, plus 1:1
+line lengths or section shapes.
+
+If the reference text is available transiently, compare the draft against it
+before delivery:
+
+- shared word 5-grams and near-identical line spans;
+- line-ending rhyme words, suffixes and homophones;
+- syllables per bar and hook repetition skeleton.
+
+Flag verbatim or deck-level overlap for rewrite. Do not flag common near
+rhymes, a shared genre metaphor family, syntax register or ad-lib conventions:
+those are style, not copying. Before any render or delivery, check
+mechanically that the artist name is absent from STYLE and the lyrics.
