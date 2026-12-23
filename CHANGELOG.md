@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-23: Released 5.25.9: annotated tag `v5.25.9`, GitHub Release
+  `Taktwerk 5.25.9` with `taktwerk-5.25.9.zip` (366,899 bytes, SHA-256
+  `e6171335402edbb0cbaa2107ac04b3fa2302a3189f3efcdf9c9506b7f8cfa0ec`), and
+  post-publish `npx skills add` check (1 skill, 42 files, version 5.25.9).
+  Docs-only record; changes listed under 5.25.9.
 - 2026-12-23: Fixed the hosted native-review page
   (`docs/native-review.html`, generator `.github/eval/human/make_native_review.py`,
   template `.github/eval/human/native-review.html`): `Technik §1 + §2` and

@@ -15,10 +15,12 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.9, source prepared on `main` (2026-12-23 audit remediation;
-  tag/release not yet cut). Latest release: 5.25.8 on `main` (annotated tag
-  `v5.25.8`, GitHub Release `Taktwerk 5.25.8` with asset `taktwerk-5.25.8.zip`,
-  364,490 bytes, SHA-256
+- Version: 5.25.9, released on `main` (2026-12-23 audit remediation; annotated
+  tag `v5.25.9`, GitHub Release `Taktwerk 5.25.9` with asset
+  `taktwerk-5.25.9.zip`, 366,899 bytes, SHA-256
+  `e6171335402edbb0cbaa2107ac04b3fa2302a3189f3efcdf9c9506b7f8cfa0ec`).
+  Previous 5.25.8 on `main` (annotated tag `v5.25.8`, GitHub Release
+  `Taktwerk 5.25.8` with asset `taktwerk-5.25.8.zip`, 364,490 bytes, SHA-256
   `7b239199018a09113289cbe97153924ee601574b3a25f3acc366e290352749d2`);
   Suno Premier read-only UI/MCP check: v6 still in picker and `allowed_models`,
   Max Mode info label "Costs 2x credits per song" (no price on Create button),
@@ -33,7 +35,7 @@ design. It is not a feature of any band, album, game or agency project.
   358,739 bytes).
 - License: text CC BY 4.0, code MIT.
 
-## Current state (2026-12-22)
+## Current state (2026-12-23)
 
 - **History author/committer emails rewritten (2026-12-22).** Owner-approved
   rewrites replaced personal author/committer email metadata with the GitHub
@@ -80,17 +82,16 @@ design. It is not a feature of any band, album, game or agency project.
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
 | Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (42 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
-| Release package | 5.25.8 latest release (`v5.25.8`, package zip 364,490 bytes, SHA-256 `7b239199018a09113289cbe97153924ee601574b3a25f3acc366e290352749d2`); 5.25.9 source prepared, tag/release pending; prior `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
+| Release package | 5.25.9 latest release (`v5.25.9`, package zip 366,899 bytes, SHA-256 `e6171335402edbb0cbaa2107ac04b3fa2302a3189f3efcdf9c9506b7f8cfa0ec`); prior `v5.25.8` (364,490 bytes), `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
 | Public-release readiness | Not ready; the project is unfinished | All audit P0 items, measured load rate and completed blind round first |
 
 ## Open work and owner actions
 
-1. **Releases 5.25.4 through 5.25.8 done (2026-12-22); 5.25.9 source
-   prepared (2026-12-23):** annotated tags and GitHub Releases with package
-   zips (asset SHA-256 matches); post-publish `npx skills add` check passed
-   (1 skill, 42 files, version 5.25.8). The 5.25.9 audit-remediation source is
-   on `main`; cut the tag, release asset and post-publish check when ready.
-   GitHub web/API merge commits are
+1. **Releases 5.25.4 through 5.25.9 done (2026-12-22/23):** annotated tags
+   and GitHub Releases with package zips (asset SHA-256 matches); post-publish
+   `npx skills add` check passed (1 skill, 42 files, version 5.25.9, no
+   `.github`/handover/examples/maintainer scripts). The next skill-content
+   change bumps to 5.25.10. GitHub web/API merge commits are
    authored with the account's primary email unless "Keep my email addresses
    private" is enabled in GitHub settings; enable that or merge locally before
    using web merges again.
@@ -138,7 +139,7 @@ design. It is not a feature of any band, album, game or agency project.
    label; Studio Pitch accepts `-0.32` in Semitones field (shows -32 cents),
    Cents field turns `-32` into `+0.32`. `suno.md`, `known-issues.md`,
    `suno-workflows.md`, `sources.md`, README updated; manifest refreshed; no
-   credits spent or renders made. Next version: 5.25.9.
+   credits spent or renders made. Next version: 5.25.10.
 
 ## Working commands
 
