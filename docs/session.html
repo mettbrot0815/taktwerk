@@ -1605,6 +1605,7 @@ function renderRanking(person, card) {
     const pre = el("pre", null, (item.lines || []).join("\n"));
     details.appendChild(pre);
     box.appendChild(details);
+    const lines = item.lines || [];
     const selectableCount = lines.filter(l => l.trim() && !l.trim().startsWith("[")).length;
     if (selectableCount === 0) {
       box.appendChild(el("p", "muted", "Hinweis: Dieser Text hat keine auswählbare Zeile — bitte der Sitzungsleitung Bescheid geben."));
@@ -1612,7 +1613,6 @@ function renderRanking(person, card) {
     const cutLab = el("label", null, "Schwächste Zeile");
     const sel = document.createElement("select");
     if (selectableCount === 0) sel.disabled = true;
-    const lines = item.lines || [];
     const ph = document.createElement("option");
     ph.value = ""; ph.textContent = "— bitte wählen —";
     sel.appendChild(ph);
