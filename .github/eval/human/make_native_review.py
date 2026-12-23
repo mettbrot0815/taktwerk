@@ -33,7 +33,7 @@ KALIBER = ROOT / "examples" / "example-de.txt"
 ZEUGENZEILE = ROOT / "examples" / "example-de-rap-16.txt"
 ITEMS_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_ITEMS__"
 PACK_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_PACK__"
-PAGE_REVISION = "2026-12-23-r2"
+PAGE_REVISION = "2026-12-23-r3"
 MAIN_PACK = {
     "id": "",
     "revision": PAGE_REVISION,
@@ -74,13 +74,13 @@ QUICK_PACKS = (
         "id": "c",
         "filename": "native-review-quick-c.html",
         "lede": (
-            "Päckchen C: zwei Technik-Beispiele, etwa 6–8 Minuten. Lies die "
-            "Texte, tippe pro Text vier kurze Einschätzungen (optional eine "
+            "Päckchen C: Technik §1 + §2, ein kurzes Beispiel, etwa 3 Minuten. "
+            "Lies den Text, tippe vier kurze Einschätzungen (optional eine "
             "Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem "
             "Browser."
         ),
-        "heading": "Päckchen C: Technik §1 + §2 und §6",
-        "ids": ("technik-1-2", "technik-6"),
+        "heading": "Päckchen C: Technik §1 + §2",
+        "ids": ("technik-1-2",),
     },
     {
         "id": "d",
@@ -104,6 +104,17 @@ QUICK_PACKS = (
         ),
         "heading": "Päckchen E: Zeugenzeile",
         "ids": ("zeugenzeile",),
+    },
+    {
+        "id": "f",
+        "filename": "native-review-quick-f.html",
+        "lede": (
+            "Päckchen F: Technik §6, ein kurzes Beispiel, etwa 3 Minuten. Lies "
+            "den Text, tippe vier kurze Einschätzungen (optional eine Notiz) "
+            "und schick Datei oder Text zurück. Alles bleibt in deinem Browser."
+        ),
+        "heading": "Päckchen F: Technik §6",
+        "ids": ("technik-6",),
     },
 )
 
@@ -533,8 +544,12 @@ def self_test() -> int:
         "collectGaps",
         'pack: PACK.id || "full"',
         '["uncertain", "weiß nicht"]',
+        "native-review-quick-f.html",
     ):
         assert marker in template_text, marker
+    assert len(QUICK_PACKS) == 6
+    assert len({spec["id"] for spec in QUICK_PACKS}) == 6
+    assert len({spec["filename"] for spec in QUICK_PACKS}) == 6
     for old_english in (
         "Native German Review",
         "Taktwerk Native Review",
