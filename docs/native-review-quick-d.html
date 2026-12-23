@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taktwerk · Muttersprachliche Textprüfung</title>
+<style>
+  :root { --bg:#f4f1ea; --card:#fffdf8; --ink:#1d1a16; --muted:#6b6459; --line:#ddd3c2;
+          --accent:#8a3324; --accent2:#14532d; --warn:#9a6b00; --err:#a1121c; --soft:#f7f0e3; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:18px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header, main { max-width:960px; margin:0 auto; padding:16px; }
+  h1 { font-size:30px; margin:10px 0 4px; }
+  h2 { font-size:23px; margin:6px 0 8px; }
+  p { margin:8px 0; }
+  .lede { font-size:19px; }
+  .muted { color:var(--muted); font-size:16px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:16px;
+          padding:18px 20px; margin:18px 0; }
+  button { font:inherit; font-size:17px; min-height:46px; padding:8px 14px;
+           border-radius:12px; border:2px solid var(--line); background:#fff;
+           cursor:pointer; color:var(--ink); }
+  button:hover { border-color:var(--accent); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline:4px solid #2b6cb0; outline-offset:2px; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  input[type=text], input[type=date], textarea {
+    font:inherit; font-size:17px; padding:10px 12px; border:2px solid var(--line);
+    border-radius:12px; width:100%; background:#fff; color:var(--ink); }
+  textarea { min-height:70px; resize:vertical; }
+  .field { margin:10px 0; }
+  .field-label { display:block; font-weight:700; margin:12px 0 5px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+  .grid .field { margin:0; }
+  .checkline { display:flex; gap:12px; align-items:flex-start; margin:14px 0 4px; }
+  .checkline input[type=checkbox] { width:26px; height:26px; margin-top:2px; flex:none; }
+  .checkline label { font-weight:600; }
+  .progress-wrap { margin:12px 0 4px; }
+  .progress { height:14px; background:#e8e0cf; border-radius:7px; overflow:hidden; }
+  .progress > div { height:100%; width:0; background:var(--accent2); transition:width .2s; }
+  .item-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:720px) { .item-nav { grid-template-columns:repeat(2,1fr); } }
+  .nav-item { text-align:left; padding:7px 10px; min-height:48px; font-size:15px;
+              display:flex; gap:7px; align-items:center; }
+  .nav-item.active { border-color:var(--accent); background:#fdeed9; }
+  .nav-item.done { background:#dcefe0; border-color:var(--accent2); }
+  .nav-num { font-weight:800; color:var(--muted); }
+  .nav-state { margin-left:auto; font-weight:800; color:var(--accent2); }
+  .chip { display:inline-block; padding:3px 10px; border-radius:999px; font-size:14px;
+          font-weight:700; border:2px solid var(--line); background:#fff; }
+  .chip.open { background:#fdeec9; border-color:var(--warn); color:#7a5500; }
+  .chip.done { background:#dcefe0; border-color:var(--accent2); color:var(--accent2); }
+  .item-head { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .item-head h2 { flex:1; margin:0; }
+  .passage { white-space:pre-wrap; font:inherit; background:var(--soft);
+             border:2px solid var(--line); border-radius:12px; padding:14px 16px;
+             margin:12px 0; line-height:1.5; overflow-wrap:anywhere; }
+  .note { background:#fff6df; border:2px solid var(--warn); border-radius:12px;
+          padding:10px 12px; margin:10px 0; font-size:16px; }
+  .quick-title { font-weight:800; margin:18px 0 4px; }
+  .verdict-row { display:grid; grid-template-columns:160px minmax(0,1fr); gap:10px;
+                 align-items:center; margin:8px 0; }
+  .verdict-label { font-weight:700; }
+  .seg { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 4px; }
+  .verdict-row .seg { margin:0; }
+  .seg-btn { flex:1; min-width:0; padding:7px 8px; font-size:16px; }
+  .seg-btn[aria-pressed="true"] { background:var(--accent2); border-color:var(--accent2);
+                                  color:#fff; font-weight:700; }
+  details.help { background:#f1f5f0; border:2px solid #b9cdbf; border-radius:12px;
+                 padding:10px 14px; margin:14px 0; }
+  details.help summary { cursor:pointer; font-weight:700; }
+  details.help ul { margin:6px 0 8px; padding-left:22px; }
+  details.help .help-title { font-weight:700; margin-top:10px; }
+  .done-toggle { display:flex; gap:12px; align-items:center; font-weight:700;
+                 margin:18px 0 8px; font-size:18px; }
+  .done-toggle input { width:26px; height:26px; }
+  .status { min-height:26px; font-weight:700; margin-top:10px; }
+  .status.err { color:var(--err); }
+  .status.ok { color:var(--accent2); }
+  footer { max-width:960px; margin:0 auto 40px; padding:0 16px; color:var(--muted); font-size:15px; }
+  @media (max-width:640px) {
+    .grid { grid-template-columns:1fr; }
+    .verdict-row { grid-template-columns:1fr; gap:4px; margin:12px 0; }
+  }
+  @media print {
+    body { background:#fff; }
+    .item-nav, .row, #export-card button, #reset-all, .status { display:none !important; }
+    .card { break-inside:avoid; border-color:#999; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Taktwerk · Muttersprachliche Textprüfung</h1>
+  <p class="lede" id="pack-lede">Acht kurze Deutschrap-Texte lesen, kurz einschätzen, fertig.
+  Dauert ca. 15 Minuten. Alles bleibt in deinem Browser; am Ende Datei oder
+  Text zurückschicken.</p>
+  <p class="muted" id="pack-links">Kurz auf Zeit? Fünf kleine Päckchen (ca. 3–4 Minuten):
+  <a href="native-review-quick-a.html">A</a> ·
+  <a href="native-review-quick-b.html">B</a> ·
+  <a href="native-review-quick-c.html">C</a> ·
+  <a href="native-review-quick-d.html">D</a> ·
+  <a href="native-review-quick-e.html">E</a></p>
+  <p class="muted">Bitte allein und ohne KI in eigenen Worten urteilen, nicht mit
+  anderen Reviewer:innen absprechen. Die Reimprüfungen erst nach dem Lesen ansehen.</p>
+  <div class="progress-wrap" aria-live="polite">
+    <div class="progress"><div id="progress-fill"></div></div>
+    <p class="muted" id="progress-text">0 von 8 Texten fertig</p>
+  </div>
+</header>
+<main>
+  <section class="card" id="setup-card">
+    <h2>1 · Deine Angaben</h2>
+    <p class="muted">Nur für den Export (Reviewer-Code statt Klarname, keine
+    Kontaktdaten).</p>
+    <div class="grid">
+      <div><label class="field-label" for="rev-code">Reviewer-Code</label>
+        <input type="text" id="rev-code" maxlength="20" placeholder="z. B. R2" autocomplete="off"></div>
+      <div><label class="field-label" for="rev-date">Datum</label>
+        <input type="date" id="rev-date"></div>
+      <div><label class="field-label" for="rev-role">Rolle</label>
+        <input type="text" id="rev-role" maxlength="80" placeholder="z. B. Rapper / Liedtexter / Hörer"></div>
+      <div><label class="field-label" for="rev-region">Region / Varietät</label>
+        <input type="text" id="rev-region" maxlength="80" placeholder="z. B. Norddeutschland / Standarddeutsch"></div>
+    </div>
+    <div class="checkline">
+      <input type="checkbox" id="rev-independent">
+      <label for="rev-independent">Ich habe die Texte nicht geschrieben und nicht
+      gesehen, wie sie entstanden sind.</label>
+    </div>
+    <details class="help">
+      <summary>Unabhängigkeits-Notiz (optional, z. B. Kaliber früher gesehen?)</summary>
+      <textarea id="rev-note" rows="2" aria-label="Unabhängigkeits-Notiz"></textarea>
+    </details>
+  </section>
+
+  <section class="card" id="review-card">
+    <h2 id="review-heading">2 · Die acht Texte</h2>
+    <p class="muted">Text lesen, unten kurz einschätzen und abhaken. Der Fortschritt
+    bleibt gespeichert.</p>
+    <nav class="item-nav" id="item-nav" aria-label="Texte auswählen"></nav>
+    <div id="item-stage"></div>
+    <div class="row">
+      <button type="button" id="prev-btn">← Zurück</button>
+      <button type="button" id="next-btn">Nächster Text →</button>
+    </div>
+  </section>
+
+  <section class="card" id="export-card">
+    <h2>3 · Fertig? Antworten zurückgeben</h2>
+    <p class="muted">Datei herunterladen (JSON) oder Text kopieren und an die
+    Sitzungsleitung schicken. Eine Sprachnachricht mit deinen Antworten geht auch.</p>
+    <div class="row">
+      <button type="button" id="export-json" class="primary">Antworten herunterladen (JSON)</button>
+      <button type="button" id="copy-text">Antworten als Text kopieren</button>
+      <button type="button" id="reset-all">Alles zurücksetzen</button>
+    </div>
+    <p class="status" id="global-status" role="status" aria-live="polite"></p>
+    <textarea id="copy-fallback" rows="6" class="muted" hidden readonly
+              aria-label="Kopierter Antworttext"></textarea>
+  </section>
+</main>
+<footer>
+  Diese Seite gehört zu den Taktwerk-Prüfwerkzeugen (nicht Teil des
+  ausgelieferten Pakets). Sie lädt nichts hoch und speichert nur lokal in
+  deinem Browser. Eine Rückmeldung ist eine Stimme, keine Zertifizierung.
+</footer>
+
+<script type="application/json" id="native-review-data">[{"id": "kaliber", "title": "Kaliber", "subtitle": "Vollständiger Song · 90 BPM · gesprochener Hook", "text": "[Strophe 1]\nIm Schuhkarton, tief unten, zwischen Fotos und Papier\nEin Lappen, alt und grau, und darunter liegt sie hier\nNeun Millimeter, geölt und kalt, ein Magazin daneben\nMein Vater hat so viel erzählt, doch nie von diesem Leben\nNur ein Zettel, verwischt, in seiner Schrift, mit einem Satz\n„Nicht laden, Kind“ – der Zettel liegt noch da, an seinem Platz\nWas mach ich damit? Ich ruf meine Schwester an, sie geht ran\nSie sagt: „Zur Polizei. Und fass das Ding nicht nochmal an.“\nIch sag: „Die war von Papa.“ Sie sagt: „Eben. Bring sie hin.“\nOder willst du, dass mal einer fragt: „Was ist im Karton drin?“\nIch leg die Scheißwaffe auf den Tisch, sie macht sofort ’nen Fleck\nIch wisch mit meinem Ärmel drüber, doch der geht nicht mehr weg\nDraußen fährt der erste Bus, die Heizung tickt im Flur\nAm Haken neben der Tür hängt noch seine Montur\nIch pack sie in die Sporttasche und zieh den Reißverschluss zu\nDie Tasche schlägt mir gegens Bein, ich bind nicht mal die Schuhe\n\n[Hook: gesprochen, voller Beat]\nDu hast „nicht laden“ geschrieben\nNicht, was ich damit machen soll\nKaliber, Öl auf meinen Händen\nSie liegt noch da\n\n[Strophe 2]\nDas Revier hat Linoleum, ’nen Tresen, eine Uhr\nIch klingel, und ein Beamter öffnet mir die Tür\nDie Frau am Empfang fragt mich: „Waffe oder Fund?“\nIch sag: „Ein Erbstück.“ Sie sagt: „Dann füllen Sie das aus“\nSie schiebt ein Formular herüber, drei Seiten, eng bedruckt\nIch schreib den Namen meines Vaters, und ich schreib ihn falsch\nSie fragt: „Wann haben Sie sie gefunden?“ Ich sag: „Heute Nacht“\nSie fragt: „War sie geladen?“ Ich sag: „Ich hab nicht nachgesehen“\nSie legt die Waffe in die Kiste\nSie schaut auf meine Hände, auf das Öl, und nickt nur\nIch unterschreib, und meine Unterschrift sieht aus wie seine\nSie legt den Stift hin und sagt nichts\nDraußen wartet ein Bus, und ich steig nicht ein\nIch geh zu Fuß nach Haus, der Karton liegt noch im Flur\nIch räum die Fotos ein, den Lappen, den Zettel, das Papier\nUnd ich lass die Schublade offen\n\n[Hook: gesprochen, voller Beat, letzte Zeile geändert]\nDu hast „nicht laden“ geschrieben\nNicht, was ich damit machen soll\nKaliber, Öl auf meinen Händen\nSein Zettel bleibt hier\n\n[Ende]", "note": "Hinweis: Der Eigentümer hat Kaliber früher seitenweise bearbeitet. Bist du unabhängig davon? Bitte in der Unabhängigkeits-Notiz vermerken.", "questions": ["Wer spricht, was verändert sich – und endet der Text auf einem vorbereiteten Bild oder auf einer Überraschungs-Requisite?", "Welche Zeilen würdest du zuerst streichen – und warum?", "Landet der gesprochene Hook – und zahlt die geänderte letzte Zeile ein?"], "annotations": ["Keine Reim-Annotation im Text; prüfe stattdessen, ob der Hook und die Schlusszeile tragen."]}]</script>
+<script type="application/json" id="native-review-pack">{"id": "d", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen D", "lede": "Päckchen D: Kaliber, ein vollständiger Song, etwa 4–5 Minuten. Lies den Text, tippe vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen D: Kaliber"}</script>
+<script>
+"use strict";
+const PACK = (() => {
+  const node = document.getElementById("native-review-pack");
+  try { return JSON.parse(node.textContent) || {}; } catch (e) { return {}; }
+})();
+const STORE_KEY = "taktwerk-native-review-v2" + (PACK.id ? ":" + PACK.id : "");
+if (PACK.title) document.title = PACK.title;
+if (PACK.lede) {
+  const node = document.getElementById("pack-lede");
+  if (node) node.textContent = PACK.lede;
+}
+if (PACK.heading) {
+  const node = document.getElementById("review-heading");
+  if (node) node.textContent = "2 · " + PACK.heading;
+}
+const ITEMS = (() => {
+  const node = document.getElementById("native-review-data");
+  try { return JSON.parse(node.textContent); } catch (e) { return []; }
+})();
+const READ_LABELS = { page: "still gelesen", spoken: "laut gelesen", rapped: "gerappt" };
+const VERDICT_LABELS = { pass: "passt", concern: "hakt", fail: "falsch" };
+const VERDICT_KEYS = ["natural", "stress", "rhyme", "meaning"];
+const READ_MODES = ["", "page", "spoken", "rapped"];
+const VERDICTS = ["", "pass", "concern", "fail"];
+
+function today() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+function blankItem() {
+  return { readMode: "", natural: "", stress: "", rhyme: "", meaning: "",
+           best: "", weakest: "", note: "", done: false };
+}
+
+function defaultState() {
+  const items = {};
+  for (const item of ITEMS) items[item.id] = blankItem();
+  return {
+    reviewer: { code: "", role: "", region: "", date: today(),
+                independent: false, independenceNote: "" },
+    items,
+    current: 0,
+  };
+}
+
+let S = defaultState();
+let saveWarned = false;
+
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(S));
+  } catch (e) {
+    if (!saveWarned) {
+      saveWarned = true;
+      setStatus("Speichern im Browser nicht möglich — bitte am Ende die JSON-Datei herunterladen und gut aufbewahren.", false);
+    }
+  }
+}
+
+function load() {
+  const d = defaultState();
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return d;
+    const p = JSON.parse(raw);
+    if (!p || typeof p !== "object") return d;
+    if (p.reviewer && typeof p.reviewer === "object") {
+      for (const k of Object.keys(d.reviewer)) {
+        if (typeof p.reviewer[k] === typeof d.reviewer[k]) d.reviewer[k] = p.reviewer[k];
+      }
+    }
+    if (p.items && typeof p.items === "object") {
+      for (const item of ITEMS) {
+        const src = p.items[item.id];
+        if (!src || typeof src !== "object") continue;
+        const dst = d.items[item.id];
+        if (READ_MODES.includes(src.readMode)) dst.readMode = src.readMode;
+        for (const k of VERDICT_KEYS) {
+          if (VERDICTS.includes(src[k])) dst[k] = src[k];
+        }
+        for (const k of ["best", "weakest", "note"]) {
+          if (typeof src[k] === "string") dst[k] = src[k];
+        }
+        if (typeof src.done === "boolean") dst.done = src.done;
+      }
+    }
+    if (Number.isInteger(p.current) && p.current >= 0 && p.current < ITEMS.length) {
+      d.current = p.current;
+    }
+  } catch (e) { /* frisch beginnen */ }
+  return d;
+}
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function setStatus(msg, ok) {
+  setStatusNode(document.getElementById("global-status"), msg, ok);
+}
+
+function setStatusNode(node, msg, ok) {
+  if (!node) return;
+  node.textContent = msg;
+  node.className = "status " + (ok ? "ok" : "err");
+}
+
+function makeTextarea(value, placeholder, rows) {
+  const t = el("textarea");
+  t.value = value || "";
+  if (placeholder) t.placeholder = placeholder;
+  if (rows) t.rows = rows;
+  return t;
+}
+
+function makeInput(value, placeholder) {
+  const inp = el("input");
+  inp.type = "text";
+  inp.value = value || "";
+  if (placeholder) inp.placeholder = placeholder;
+  return inp;
+}
+
+function withLabel(text, control) {
+  const wrap = el("div", "field");
+  const lab = el("label");
+  lab.appendChild(el("span", "field-label", text));
+  lab.appendChild(control);
+  wrap.appendChild(lab);
+  return wrap;
+}
+
+function makeSeg(options, initial, onChange, ariaLabel) {
+  let value = initial || "";
+  const seg = el("div", "seg");
+  seg.setAttribute("role", "group");
+  if (ariaLabel) seg.setAttribute("aria-label", ariaLabel);
+  const buttons = options.map(([val, label]) => {
+    const b = el("button", "seg-btn", label);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(value === val));
+    b.addEventListener("click", () => {
+      value = value === val ? "" : val;
+      buttons.forEach(([v, node]) => node.setAttribute("aria-pressed", String(value === v)));
+      onChange(value);
+    });
+    seg.appendChild(b);
+    return [val, b];
+  });
+  return seg;
+}
+
+function populateSetup() {
+  document.getElementById("rev-code").value = S.reviewer.code || "";
+  document.getElementById("rev-role").value = S.reviewer.role || "";
+  document.getElementById("rev-region").value = S.reviewer.region || "";
+  document.getElementById("rev-date").value = S.reviewer.date || today();
+  document.getElementById("rev-independent").checked = !!S.reviewer.independent;
+  document.getElementById("rev-note").value = S.reviewer.independenceNote || "";
+}
+
+function itemState(id) {
+  return S.items[id] || blankItem();
+}
+
+function updateProgress() {
+  const done = ITEMS.filter((it) => itemState(it.id).done).length;
+  const total = ITEMS.length || 8;
+  const fill = document.getElementById("progress-fill");
+  if (fill) fill.style.width = `${total ? Math.round(done / total * 100) : 0}%`;
+  const text = document.getElementById("progress-text");
+  if (text) {
+    text.textContent = `${done} von ${total} Texten fertig` +
+      (done === total ? " — jetzt unten Antworten speichern und schicken." : "");
+  }
+}
+
+function renderNav() {
+  const nav = document.getElementById("item-nav");
+  if (!nav) return;
+  nav.innerHTML = "";
+  ITEMS.forEach((item, idx) => {
+    const b = el("button", "nav-item");
+    b.type = "button";
+    if (idx === S.current) b.classList.add("active");
+    if (itemState(item.id).done) b.classList.add("done");
+    b.setAttribute("aria-current", idx === S.current ? "step" : "false");
+    b.appendChild(el("span", "nav-num", String(idx + 1)));
+    b.appendChild(el("span", "nav-title", item.title));
+    b.appendChild(el("span", "nav-state", itemState(item.id).done ? "✓" : ""));
+    b.addEventListener("click", () => selectItem(idx));
+    nav.appendChild(b);
+  });
+}
+
+function selectItem(idx) {
+  if (idx < 0 || idx >= ITEMS.length) return;
+  S.current = idx;
+  save();
+  renderItem();
+  renderNav();
+  const card = document.getElementById("review-card");
+  if (card && card.scrollIntoView) card.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
+function renderItem() {
+  const stage = document.getElementById("item-stage");
+  if (!stage) return;
+  stage.innerHTML = "";
+  const idx = S.current || 0;
+  const item = ITEMS[idx];
+  if (!item) return;
+  const st = itemState(item.id);
+
+  const head = el("div", "item-head");
+  head.appendChild(el("h2", null, `${idx + 1}/${ITEMS.length} · ${item.title}`));
+  const chip = el("span", "chip " + (st.done ? "done" : "open"), st.done ? "✓ fertig" : "offen");
+  head.appendChild(chip);
+  stage.appendChild(head);
+  stage.appendChild(el("p", "muted", item.subtitle || ""));
+  if (item.note) stage.appendChild(el("div", "note", item.note));
+  stage.appendChild(el("pre", "passage", item.text || ""));
+
+  const readRow = el("div", "verdict-row");
+  readRow.appendChild(el("div", "verdict-label", "Wie gelesen?"));
+  readRow.appendChild(makeSeg(
+    [["page", "still"], ["spoken", "laut"], ["rapped", "gerappt"]],
+    st.readMode,
+    (v) => { st.readMode = v; save(); },
+    "Wie gelesen?"
+  ));
+  stage.appendChild(readRow);
+
+  stage.appendChild(el("div", "quick-title", "Kurz einschätzen"));
+  const verdicts = [
+    ["natural", "Natürliches Deutsch"],
+    ["stress", "Betonung / Flow"],
+    ["rhyme", "Reime & Annotationen"],
+    ["meaning", "Sinn & Verlauf"],
+  ];
+  for (const [key, label] of verdicts) {
+    const row = el("div", "verdict-row");
+    row.appendChild(el("div", "verdict-label", label));
+    row.appendChild(makeSeg(
+      [["pass", "passt"], ["concern", "hakt"], ["fail", "falsch"]],
+      st[key],
+      (v) => { st[key] = v; save(); },
+      label
+    ));
+    stage.appendChild(row);
+  }
+
+  const details = el("details", "help");
+  details.appendChild(el("summary", null, "Fragen & Reimprüfungen zu diesem Text"));
+  if ((item.questions || []).length) {
+    details.appendChild(el("div", "help-title", "Fragen"));
+    const ql = el("ul");
+    item.questions.forEach((q) => ql.appendChild(el("li", null, q)));
+    details.appendChild(ql);
+  }
+  if ((item.annotations || []).length) {
+    details.appendChild(el("div", "help-title", "Reim- und Textprüfungen"));
+    const al = el("ul");
+    item.annotations.forEach((a) => al.appendChild(el("li", null, a)));
+    details.appendChild(al);
+  }
+  details.appendChild(el("p", "muted",
+    "Wenn dir etwas auffällt, reicht ein kurzer Satz in der Notiz unten (am besten mit Zeilennummer)."));
+  stage.appendChild(details);
+
+  const linesGrid = el("div", "grid");
+  const best = makeInput(st.best, "Zeile oder Zitat");
+  best.addEventListener("input", () => { st.best = best.value; save(); });
+  linesGrid.appendChild(withLabel("Stärkste Zeile (optional)", best));
+  const weakest = makeInput(st.weakest, "Zeile oder Zitat");
+  weakest.addEventListener("input", () => { st.weakest = weakest.value; save(); });
+  linesGrid.appendChild(withLabel("Schwächste Zeile (optional)", weakest));
+  stage.appendChild(linesGrid);
+
+  const note = makeTextarea(st.note, "Was hakt? Betroffene Zeile, Reim-Korrektur, warum …", 3);
+  note.addEventListener("input", () => { st.note = note.value; save(); });
+  stage.appendChild(withLabel("Notiz (was fällt auf?)", note));
+
+  const doneLabel = el("label", "done-toggle");
+  const doneBox = el("input");
+  doneBox.type = "checkbox";
+  doneBox.checked = !!st.done;
+  doneBox.addEventListener("change", () => {
+    st.done = doneBox.checked;
+    save();
+    chip.textContent = st.done ? "✓ fertig" : "offen";
+    chip.className = "chip " + (st.done ? "done" : "open");
+    renderNav();
+    updateProgress();
+  });
+  doneLabel.appendChild(doneBox);
+  doneLabel.appendChild(document.createTextNode("Diesen Text fertig angesehen"));
+  stage.appendChild(doneLabel);
+
+  const prev = document.getElementById("prev-btn");
+  const next = document.getElementById("next-btn");
+  if (prev) prev.disabled = idx <= 0;
+  if (next) next.disabled = idx >= ITEMS.length - 1;
+}
+
+function renderAll() {
+  populateSetup();
+  renderItem();
+  renderNav();
+  updateProgress();
+}
+
+function exportPayload() {
+  return {
+    tool: "taktwerk-native-review",
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    reviewer: {
+      code: (S.reviewer.code || "").trim(),
+      role: (S.reviewer.role || "").trim(),
+      region: (S.reviewer.region || "").trim(),
+      date: S.reviewer.date || today(),
+      independent: !!S.reviewer.independent,
+      independenceNote: (S.reviewer.independenceNote || "").trim(),
+    },
+    items: ITEMS.map((item) => ({
+      id: item.id,
+      title: item.title,
+      subtitle: item.subtitle || "",
+      ...itemState(item.id),
+    })),
+  };
+}
+
+function exportFilename() {
+  const code = (S.reviewer.code || "reviewer").replace(/[^A-Za-z0-9_-]+/g, "-") || "reviewer";
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  const stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+  return `native-review-${code}-${stamp}.json`;
+}
+
+function download(filename, text, type) {
+  const blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function exportJson() {
+  const payload = exportPayload();
+  download(exportFilename(), JSON.stringify(payload, null, 2), "application/json");
+  const done = ITEMS.filter((it) => itemState(it.id).done).length;
+  setStatus(
+    `Datei heruntergeladen (${done} von ${ITEMS.length} Texten fertig markiert). Bitte an die Sitzungsleitung schicken.`,
+    true
+  );
+}
+
+function readableText() {
+  const rev = S.reviewer;
+  const lines = [
+    "TAKTWERK · MUTTERSPRACHLICHE TEXTPRÜFUNG",
+    `Reviewer-Code: ${(rev.code || "").trim() || "-"}`,
+    `Rolle: ${(rev.role || "").trim() || "-"}`,
+    `Region/Varietät: ${(rev.region || "").trim() || "-"}`,
+    `Datum: ${rev.date || today()}`,
+    `Unabhängig: ${rev.independent ? "ja" : "nein"}`,
+    `Unabhängigkeits-Notiz: ${(rev.independenceNote || "").trim() || "-"}`,
+    "",
+  ];
+  ITEMS.forEach((item, idx) => {
+    const st = itemState(item.id);
+    lines.push("=".repeat(50));
+    lines.push(`${idx + 1}. ${item.title}${item.subtitle ? ` (${item.subtitle})` : ""}`);
+    lines.push(`Gelesen: ${READ_LABELS[st.readMode] || "-"}`);
+    lines.push(`Natürliches Deutsch: ${VERDICT_LABELS[st.natural] || "-"}`);
+    lines.push(`Betonung / Flow: ${VERDICT_LABELS[st.stress] || "-"}`);
+    lines.push(`Reime & Annotationen: ${VERDICT_LABELS[st.rhyme] || "-"}`);
+    lines.push(`Sinn & Verlauf: ${VERDICT_LABELS[st.meaning] || "-"}`);
+    lines.push(`Stärkste Zeile: ${st.best || "-"}`);
+    lines.push(`Schwächste Zeile: ${st.weakest || "-"}`);
+    lines.push(`Notiz: ${st.note || "-"}`);
+    lines.push(`Fertig angesehen: ${st.done ? "ja" : "nein"}`);
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+
+async function copyText() {
+  const text = readableText();
+  try {
+    await navigator.clipboard.writeText(text);
+    setStatus("Antworten als Text kopiert — jetzt in Chat/E-Mail einfügen.", true);
+    return;
+  } catch (e) { /* Fallback unten */ }
+  const fallback = document.getElementById("copy-fallback");
+  if (fallback) {
+    fallback.hidden = false;
+    fallback.value = text;
+    fallback.focus();
+    fallback.select();
+  }
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  setStatus(ok
+    ? "Antworten als Text kopiert — jetzt in Chat/E-Mail einfügen."
+    : "Kopieren hat nicht geklappt; der Text steht im Feld unten und kann von Hand kopiert werden.", ok);
+}
+
+function resetAll() {
+  if (!confirm("Alle Antworten in diesem Browser löschen? Heruntergeladene Dateien bleiben auf deinem Gerät.")) return;
+  try { localStorage.removeItem(STORE_KEY); } catch (e) { /* Speicher blockiert */ }
+  S = defaultState();
+  renderAll();
+  const fallback = document.getElementById("copy-fallback");
+  if (fallback) { fallback.hidden = true; fallback.value = ""; }
+  setStatus("Alles zurückgesetzt.", true);
+}
+
+function init() {
+  S = load();
+  const bind = (id, prop, eventName) => {
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.addEventListener(eventName, (e) => {
+      S.reviewer[prop] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+      save();
+    });
+  };
+  bind("rev-code", "code", "input");
+  bind("rev-role", "role", "input");
+  bind("rev-region", "region", "input");
+  bind("rev-date", "date", "input");
+  bind("rev-independent", "independent", "change");
+  bind("rev-note", "independenceNote", "input");
+  document.getElementById("prev-btn").addEventListener("click", () => selectItem(S.current - 1));
+  document.getElementById("next-btn").addEventListener("click", () => selectItem(S.current + 1));
+  document.getElementById("export-json").addEventListener("click", exportJson);
+  document.getElementById("copy-text").addEventListener("click", copyText);
+  document.getElementById("reset-all").addEventListener("click", resetAll);
+  renderAll();
+}
+
+if (typeof document !== "undefined") init();
+</script>
+</body>
+</html>

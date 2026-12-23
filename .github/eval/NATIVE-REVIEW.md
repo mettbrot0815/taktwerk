@@ -34,7 +34,9 @@ reviewer for any owner-authored or owner-edited item in this repository; owner
 read-aloud/rap reviews are recorded separately as owner evidence and never
 count toward the three independent reviewers. An independent reviewer must be
 outside the writing/editing process. Any mix of these roles is acceptable;
-record the role.
+record the role. A reviewer may cover one short quick pack (§3) instead of all
+eight items; the minimum of three independent reviewer records applies **per
+item**, not per person across the whole packet.
 
 1. An active German rap listener who can judge scene, register and costume.
 2. A German-language writer, rapper or editor.
@@ -72,6 +74,27 @@ annotation checks sit in a collapsed help block; progress saving and
 JSON/text export stay local. CI checks the generated copy with `--check` and
 `--self-test`. Do not send `RESULTS.md` or the audit files before submission
 either.
+
+**Quick packs (2026-12-23, one text or two short texts each, ca. 3–5 minutes).**
+A reviewer does not have to read all eight items in one sitting. The same
+generator builds five standalone pages with the same v2 export schema,
+reviewer fields, read-mode choice, four verdicts and optional note:
+
+| Pack | Page | Items | Approx. |
+|---|---|---|---|
+| A | `native-review-quick-a.html` | Laufzettel + Rückgabe | 3 min |
+| B | `native-review-quick-b.html` | Nicht rangehen + Spätschicht | 3 min |
+| C | `native-review-quick-c.html` | Technik §1 + §2 and §6 | 4 min |
+| D | `native-review-quick-d.html` | Kaliber | 4–5 min |
+| E | `native-review-quick-e.html` | Zeugenzeile | 3–4 min |
+
+Hosted URLs use the same base:
+`https://mettbrot0815.github.io/taktwerk/native-review-quick-a.html` (etc.).
+Send one pack link per person; a pack export counts only for the items it
+contains. Every item still needs three independent reviewer records, and every
+return is labelled by read mode (`still` page / `laut` spoken / `gerappt`
+rapped); a page-only return never becomes a performance claim. The full
+eight-item page stays available for reviewers willing to do the whole packet.
 
 ## 4. Procedure per item
 
@@ -215,7 +238,8 @@ dimension; add the exact line.
   and `Technik §6` show only the German passages (not the raw English fixture
   notes), with German rhyme claims and stress sketches in the collapsed help
   block; English Suno metadata lines are omitted and section tags translated.
-  No fixture or lyric change.
+  Quick packs A–E added 2026-12-23 (see §3); same texts, same schema, separate
+  browser storage per pack. No fixture or lyric change.
 
 Until section 8 changes, every passage in `.github/eval/fixtures/rap-examples.md`
 and `.github/eval/fixtures/rap-technique-examples.md` stays an **editorial

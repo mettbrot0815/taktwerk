@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Generate the hosted native-review page (docs/native-review.html).
+"""Generate the hosted native-review pages (docs/native-review*.html).
 
 Usage:
-  python make_native_review.py            # write docs/native-review.html
-  python make_native_review.py --check    # exit 1 if the docs copy is stale
+  python make_native_review.py            # write docs/native-review*.html
+  python make_native_review.py --check    # exit 1 if any docs copy is stale
   python make_native_review.py --self-test
 
-The template (.github/eval/human/native-review.html) carries one placeholder.
-This script fills it with the eight review items built from the fixture and
-example files, so the hosted page stays in sync with the texts and questions
-in NATIVE-REVIEW.md. The page keeps answers in the browser only; reviewers
-download/copy their answers and send them back.
+The template (.github/eval/human/native-review.html) carries the review items
+and pack metadata placeholders. This script fills the full eight-item page and
+five short quick-pack pages (2 short items or 1 long item, ca. 3-4 minutes)
+from the fixture and example files, so the hosted pages stay in sync with the
+texts and questions in NATIVE-REVIEW.md. The pages keep answers in the browser
+only; reviewers download/copy their answers and send them back.
 
 Maintainer tooling only; stdlib only; Python 3.12+.
 """
@@ -31,6 +32,78 @@ TECHNIQUE = ROOT / ".github" / "eval" / "fixtures" / "rap-technique-examples.md"
 KALIBER = ROOT / "examples" / "example-de.txt"
 ZEUGENZEILE = ROOT / "examples" / "example-de-rap-16.txt"
 ITEMS_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_ITEMS__"
+PACK_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_PACK__"
+MAIN_PACK = {
+    "id": "",
+    "title": "Taktwerk · Muttersprachliche Textprüfung",
+    "lede": (
+        "Acht kurze Deutschrap-Texte lesen, kurz einschätzen, fertig. "
+        "Dauert ca. 15 Minuten. Alles bleibt in deinem Browser; am Ende Datei "
+        "oder Text zurückschicken."
+    ),
+    "heading": "Die acht Texte",
+}
+QUICK_PACKS = (
+    {
+        "id": "a",
+        "filename": "native-review-quick-a.html",
+        "lede": (
+            "Päckchen A: zwei kurze Texte (je 8 Bars), etwa 3 Minuten. Lies "
+            "beide Texte, tippe pro Text vier kurze Einschätzungen (optional "
+            "eine Notiz) und schick Datei oder Text zurück. Alles bleibt in "
+            "deinem Browser."
+        ),
+        "heading": "Päckchen A: Laufzettel + Rückgabe",
+        "ids": ("laufzettel", "rueckgabe"),
+    },
+    {
+        "id": "b",
+        "filename": "native-review-quick-b.html",
+        "lede": (
+            "Päckchen B: zwei kurze Texte (je 8 Bars), etwa 3 Minuten. Lies "
+            "beide Texte, tippe pro Text vier kurze Einschätzungen (optional "
+            "eine Notiz) und schick Datei oder Text zurück. Alles bleibt in "
+            "deinem Browser."
+        ),
+        "heading": "Päckchen B: Nicht rangehen + Spätschicht",
+        "ids": ("nicht-rangehen", "spaetschicht"),
+    },
+    {
+        "id": "c",
+        "filename": "native-review-quick-c.html",
+        "lede": (
+            "Päckchen C: zwei Technik-Beispiele, etwa 4 Minuten. Lies die "
+            "Texte, tippe pro Text vier kurze Einschätzungen (optional eine "
+            "Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem "
+            "Browser."
+        ),
+        "heading": "Päckchen C: Technik §1 + §2 und §6",
+        "ids": ("technik-1-2", "technik-6"),
+    },
+    {
+        "id": "d",
+        "filename": "native-review-quick-d.html",
+        "lede": (
+            "Päckchen D: Kaliber, ein vollständiger Song, etwa 4–5 Minuten. "
+            "Lies den Text, tippe vier kurze Einschätzungen (optional eine "
+            "Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem "
+            "Browser."
+        ),
+        "heading": "Päckchen D: Kaliber",
+        "ids": ("kaliber",),
+    },
+    {
+        "id": "e",
+        "filename": "native-review-quick-e.html",
+        "lede": (
+            "Päckchen E: Zeugenzeile, ein 16-Bar-Text, etwa 3–4 Minuten. Lies "
+            "den Text, tippe vier kurze Einschätzungen (optional eine Notiz) "
+            "und schick Datei oder Text zurück. Alles bleibt in deinem Browser."
+        ),
+        "heading": "Päckchen E: Zeugenzeile",
+        "ids": ("zeugenzeile",),
+    },
+)
 
 TAG_TRANSLATIONS = {
     "[Verse 1]": "[Strophe 1]",
@@ -281,18 +354,36 @@ def embedded_json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")
 
 
-def render(template: str, items: list[dict]) -> str:
-    if template.count(ITEMS_PLACEHOLDER) != 1:
-        raise ValueError(f"template must contain exactly one {ITEMS_PLACEHOLDER}")
+def render(template: str, items: list[dict], pack: dict | None = None) -> str:
+    for placeholder in (ITEMS_PLACEHOLDER, PACK_PLACEHOLDER):
+        if template.count(placeholder) != 1:
+            raise ValueError(f"template must contain exactly one {placeholder}")
     payload = embedded_json(items)
-    if "__EMBEDDED_" in payload:
-        raise ValueError("items contain the placeholder prefix; refusing to embed")
-    return template.replace(ITEMS_PLACEHOLDER, payload)
+    pack_payload = embedded_json(pack or {})
+    if "__EMBEDDED_" in payload or "__EMBEDDED_" in pack_payload:
+        raise ValueError("items or pack contain the placeholder prefix; refusing to embed")
+    return template.replace(ITEMS_PLACEHOLDER, payload).replace(PACK_PLACEHOLDER, pack_payload)
+
+
+def generate_outputs(items: list[dict] | None = None) -> dict[Path, str]:
+    template = TEMPLATE.read_text(encoding="utf-8")
+    items = items if items is not None else build_items()
+    by_id = {item["id"]: item for item in items}
+    outputs = {OUTPUT: render(template, items, MAIN_PACK)}
+    for spec in QUICK_PACKS:
+        selected = [by_id[item_id] for item_id in spec["ids"]]
+        meta = {
+            "id": spec["id"],
+            "title": f"Taktwerk · Muttersprachliche Textprüfung · Päckchen {spec['id'].upper()}",
+            "lede": spec["lede"],
+            "heading": spec["heading"],
+        }
+        outputs[ROOT / "docs" / spec["filename"]] = render(template, selected, meta)
+    return outputs
 
 
 def generate() -> str:
-    template = TEMPLATE.read_text(encoding="utf-8")
-    return render(template, build_items())
+    return generate_outputs()[OUTPUT]
 
 
 def extract_items(page: str) -> list[dict]:
@@ -302,6 +393,16 @@ def extract_items(page: str) -> list[dict]:
     data = json.loads(page[start:end])
     if not isinstance(data, list):
         raise ValueError("embedded review data is not a list")
+    return data
+
+
+def extract_pack(page: str) -> dict:
+    marker = 'id="native-review-pack">'
+    start = page.index(marker) + len(marker)
+    end = page.index("</script>", start)
+    data = json.loads(page[start:end])
+    if not isinstance(data, dict):
+        raise ValueError("embedded pack data is not an object")
     return data
 
 
@@ -372,24 +473,31 @@ def self_test() -> int:
         assert item["questions"], item["id"]
         assert item["annotations"], item["id"]
 
-    # Rendering: one placeholder, embedded JSON parses back, '<' escaped.
+    # Rendering: placeholders parses back, '<' escaped in both payloads.
     template = (
-        f'<script type="application/json" id="native-review-data">{ITEMS_PLACEHOLDER}</script>'
+        f'<script type="application/json" id="native-review-data">{ITEMS_PLACEHOLDER}</script>\n'
+        f'<script type="application/json" id="native-review-pack">{PACK_PLACEHOLDER}</script>'
     )
     hostile = [{"id": "x", "text": "</script><script>alert(1)</script>"}]
-    rendered = render(template, hostile)
-    assert rendered.count("</script>") == 1
+    hostile_pack = {"id": "x", "title": "</script><script>alert(1)</script>"}
+    rendered = render(template, hostile, hostile_pack)
+    assert rendered.count("</script>") == 2
     assert "\\u003c/script>" in rendered
     assert extract_items(rendered) == hostile
+    assert extract_pack(rendered) == hostile_pack
 
     template_text = TEMPLATE.read_text(encoding="utf-8")
     assert template_text.count(ITEMS_PLACEHOLDER) == 1
+    assert template_text.count(PACK_PLACEHOLDER) == 1
     assert '<html lang="de">' in template_text
     for marker in (
         'id="export-json"',
+        'id="native-review-pack"',
+        'id="pack-links"',
         "taktwerk-native-review-v2",
         "version: 2",
         "Muttersprachliche Textprüfung",
+        "PACK.id",
     ):
         assert marker in template_text, marker
     for old_english in (
@@ -400,10 +508,27 @@ def self_test() -> int:
     ):
         assert old_english not in template_text, old_english
 
-    page = generate()
-    assert ITEMS_PLACEHOLDER not in page
+    outputs = generate_outputs(items)
+    expected_paths = {OUTPUT} | {ROOT / "docs" / spec["filename"] for spec in QUICK_PACKS}
+    assert set(outputs) == expected_paths, set(outputs) ^ expected_paths
+    covered: list[str] = []
+    for spec in QUICK_PACKS:
+        quick_page = outputs[ROOT / "docs" / spec["filename"]]
+        assert ITEMS_PLACEHOLDER not in quick_page and PACK_PLACEHOLDER not in quick_page
+        quick_items = extract_items(quick_page)
+        assert [item["id"] for item in quick_items] == list(spec["ids"])
+        assert quick_items == [by_id[item_id] for item_id in spec["ids"]]
+        quick_meta = extract_pack(quick_page)
+        assert quick_meta["id"] == spec["id"]
+        assert quick_meta["heading"] == spec["heading"]
+        assert spec["id"].upper() in quick_meta["title"]
+        covered.extend(spec["ids"])
+    assert len(covered) == 8 and sorted(covered) == sorted(by_id)
+    page = outputs[OUTPUT]
+    assert ITEMS_PLACEHOLDER not in page and PACK_PLACEHOLDER not in page
     embedded = extract_items(page)
     assert embedded == items
+    assert extract_pack(page)["id"] == ""
     print("self-test ok")
     return 0
 
@@ -413,36 +538,44 @@ def main(argv: list[str]) -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="exit 1 if docs/native-review.html is stale",
+        help="exit 1 if any docs/native-review*.html copy is stale",
     )
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
-    generated = generate()
+    outputs = generate_outputs()
     if args.check:
-        current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.is_file() else ""
-        if current == generated:
-            print(f"{OUTPUT.relative_to(ROOT)} is up to date")
+        stale = []
+        for path, generated in outputs.items():
+            current = path.read_text(encoding="utf-8") if path.is_file() else ""
+            if current != generated:
+                stale.append((path, generated))
+        if not stale:
+            print(f"{len(outputs)} native-review pages up to date")
             return 0
+        path, generated = stale[0]
+        current = path.read_text(encoding="utf-8") if path.is_file() else ""
         diff = list(
             difflib.unified_diff(
                 current.splitlines(),
                 generated.splitlines(),
-                fromfile="docs/native-review.html (committed)",
-                tofile="docs/native-review.html (regenerated)",
+                fromfile=f"{path.relative_to(ROOT)} (committed)",
+                tofile=f"{path.relative_to(ROOT)} (regenerated)",
                 lineterm="\n",
             )
         )
         print("\n".join(diff[:40]), file=sys.stderr)
-        print(
-            "docs/native-review.html is stale; run .github/eval/human/make_native_review.py",
-            file=sys.stderr,
-        )
+        for path, _ in stale:
+            print(
+                f"{path.relative_to(ROOT)} is stale; run .github/eval/human/make_native_review.py",
+                file=sys.stderr,
+            )
         return 1
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(generated, encoding="utf-8", newline="\n")
-    print(f"wrote {OUTPUT.relative_to(ROOT)} ({len(generated.encode('utf-8'))} bytes)")
+    for path, generated in outputs.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(generated, encoding="utf-8", newline="\n")
+        print(f"wrote {path.relative_to(ROOT)} ({len(generated.encode('utf-8'))} bytes)")
     return 0
 
 

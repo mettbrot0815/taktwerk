@@ -95,9 +95,15 @@
 <body>
 <header>
   <h1>Taktwerk · Muttersprachliche Textprüfung</h1>
-  <p class="lede">Acht kurze Deutschrap-Texte lesen, kurz einschätzen, fertig.
+  <p class="lede" id="pack-lede">Acht kurze Deutschrap-Texte lesen, kurz einschätzen, fertig.
   Dauert ca. 15 Minuten. Alles bleibt in deinem Browser; am Ende Datei oder
   Text zurückschicken.</p>
+  <p class="muted" id="pack-links">Kurz auf Zeit? Fünf kleine Päckchen (ca. 3–4 Minuten):
+  <a href="native-review-quick-a.html">A</a> ·
+  <a href="native-review-quick-b.html">B</a> ·
+  <a href="native-review-quick-c.html">C</a> ·
+  <a href="native-review-quick-d.html">D</a> ·
+  <a href="native-review-quick-e.html">E</a></p>
   <p class="muted">Bitte allein und ohne KI in eigenen Worten urteilen, nicht mit
   anderen Reviewer:innen absprechen. Die Reimprüfungen erst nach dem Lesen ansehen.</p>
   <div class="progress-wrap" aria-live="polite">
@@ -132,7 +138,7 @@
   </section>
 
   <section class="card" id="review-card">
-    <h2>2 · Die acht Texte</h2>
+    <h2 id="review-heading">2 · Die acht Texte</h2>
     <p class="muted">Text lesen, unten kurz einschätzen und abhaken. Der Fortschritt
     bleibt gespeichert.</p>
     <nav class="item-nav" id="item-nav" aria-label="Texte auswählen"></nav>
@@ -164,9 +170,23 @@
 </footer>
 
 <script type="application/json" id="native-review-data">__EMBEDDED_NATIVE_REVIEW_ITEMS__</script>
+<script type="application/json" id="native-review-pack">__EMBEDDED_NATIVE_REVIEW_PACK__</script>
 <script>
 "use strict";
-const STORE_KEY = "taktwerk-native-review-v2";
+const PACK = (() => {
+  const node = document.getElementById("native-review-pack");
+  try { return JSON.parse(node.textContent) || {}; } catch (e) { return {}; }
+})();
+const STORE_KEY = "taktwerk-native-review-v2" + (PACK.id ? ":" + PACK.id : "");
+if (PACK.title) document.title = PACK.title;
+if (PACK.lede) {
+  const node = document.getElementById("pack-lede");
+  if (node) node.textContent = PACK.lede;
+}
+if (PACK.heading) {
+  const node = document.getElementById("review-heading");
+  if (node) node.textContent = "2 · " + PACK.heading;
+}
 const ITEMS = (() => {
   const node = document.getElementById("native-review-data");
   try { return JSON.parse(node.textContent); } catch (e) { return []; }
