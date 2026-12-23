@@ -74,9 +74,9 @@ def portable_read_path(raw: str, workdir: Path | None = None) -> str:
 
 
 def redact_local_paths(text: str) -> str:
-    """Strip absolute local paths from error text before storing it."""
-    text = re.sub(r"(?i)\b[A-Za-z]:[\\/][^\s\"']+", "<path>", text)
-    text = re.sub(r"(?i)(?<![A-Za-z0-9_])/(?:Users|home|tmp|var|private)/[^\s\"']+", "<path>", text)
+    """Strip absolute local paths (including paths with spaces) from error text."""
+    text = re.sub(r"(?i)\b[A-Za-z]:[\\/][^\"'\r\n]*?(?=(?::\s|\s\(|[\"')\r\n]|$))", "<path>", text)
+    text = re.sub(r"(?i)(?<![A-Za-z0-9_])/(?:Users|home|tmp|var|private)/[^\"'\s]+", "<path>", text)
     return text
 
 
@@ -442,7 +442,8 @@ def self_test() -> int:
         assert portable_read_path(str(workdir), workdir) == "<workdir>"
     assert portable_read_path(r"C:\Users\Alice\secret.md") == "<external>/secret.md"
     assert portable_read_path("references/rap.md") == "references/rap.md"
-    assert "<path>" in redact_local_paths(r"failed at C:\Users\Alice\x.txt")
+    assert redact_local_paths(r"failed at C:\Users\Alice\x.txt") == "failed at <path>"
+    assert "Alice Smith" not in redact_local_paths(r"failed at C:\Users\Alice Smith\x.txt")
     assert "<path>" in redact_local_paths("failed at /home/alice/x.txt")
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -555,7 +556,7 @@ def main() -> int:
     try:
         cases = parse_cases(DOC.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        print(f"error: {exc}", file=sys.stderr)
+        print(f"error: {redact_local_paths(str(exc))}", file=sys.stderr)
         return 2
     opts.install_mode = "user-config"
     opts.package_sha256 = ""

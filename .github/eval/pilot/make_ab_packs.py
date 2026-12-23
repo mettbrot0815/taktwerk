@@ -87,8 +87,8 @@ def build(
     resolved_out = out.resolve()
     if resolved_key.resolve() == resolved_out or resolved_out in resolved_key.resolve().parents:
         raise ValueError("key file must not be inside the packs output folder")
-    rng = random.Random(seed)
     skill_first_map, used_seed = side_assignment(seed)
+    rng = random.Random(used_seed)
     key: dict[str, dict] = {}
     sheets: dict[str, list[str]] = {listener: [] for listener in LISTENERS}
     missing: list[str] = []

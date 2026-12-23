@@ -178,6 +178,9 @@ def main() -> None:
         rng.shuffle(items)
         packs[case] = items
 
+    if not any(packs.values()):
+        print("error: no usable samples found; nothing written", file=sys.stderr)
+        raise SystemExit(2)
     written: set[str] = set()
     for case, items in packs.items():
         for order in ("forward", "reverse"):

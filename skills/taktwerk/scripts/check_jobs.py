@@ -88,21 +88,21 @@ def check_source(job: dict, base: Path, errors: list[str], warnings: list[str]) 
     if not isinstance(source, str) or not source.strip():
         errors.append("source must be a non-empty string")
         return
-    path = Path(source)
-    if path.is_absolute():
-        errors.append("source must be relative to the jobs file")
-        return
     try:
+        path = Path(source)
+        if path.is_absolute():
+            errors.append("source must be relative to the jobs file")
+            return
         target = (base / path).resolve()
         root = base.resolve()
-    except OSError as exc:
-        errors.append(f"source path invalid: {source} ({exc})")
-        return
-    if target != root and root not in target.parents:
-        errors.append(f"source {source!r} leaves the package folder")
-        return
-    if not target.is_file():
-        errors.append(f"source not found: {source}")
+        if target != root and root not in target.parents:
+            errors.append(f"source {source!r} leaves the package folder")
+            return
+        if not target.is_file():
+            errors.append(f"source not found: {source}")
+            return
+    except (OSError, ValueError) as exc:
+        errors.append(f"source path invalid: {source!r} ({exc})")
         return
     text, note = check_song.read_text(target)
     if text is None:

@@ -39,16 +39,17 @@ bundles its own FFmpeg via PyAV, so transcription does not need a system ffmpeg.
 ```sh
 tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav
 tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --bpm 90 --lyric song.txt
-tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --transcribe
-tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --lyric song.txt --align
-tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --lyric song.txt --align --separate
+tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --transcribe --allow-model-download
+tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --lyric song.txt --align --allow-model-download
+tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --lyric song.txt --align --separate --allow-model-download
 tools/.venv/Scripts/python.exe tools/audio/take_check.py take.wav --json
 ```
 
 The transcription default is `base`. `tiny` can loop on sung German over a
 beat (observed 2026-12-14); `base` and `small` are slower and download larger
-models. Use `--model large-v3-turbo` when a line-level check matters. The first
-run downloads the model.
+models. Use `--model large-v3-turbo` when a line-level check matters. A model
+is loaded only from the local cache unless `--allow-model-download` is passed;
+`--model-revision <commit>` pins the faster-whisper download.
 
 ## What it reports
 

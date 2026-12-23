@@ -14,7 +14,8 @@ platform command when one is missing, and installs the Python packages you
 selected. Use the venv's Python for the optional tools; the core checkers still
 run on the host Python.
 
-G2P choices: gruut (recommended on Windows, pure Python, needs gruut-lang-de),
+G2P choices: gruut (default on Windows, needs gruut-lang-de and Python deps;
+upstream archived 2024-11-15),
 phonemizer (needs the eSpeak NG system binary), epitran.
 Audio: librosa, soundfile, numpy. Transcription: faster-whisper (CPU int8 is
 fine; the first run downloads a model). PyAV is pinned below 19 because
@@ -339,7 +340,10 @@ def main(argv: list[str]) -> int:
     if sys.platform == "win32" and not espeak:
         print("    add --espeak-portable to extract it without admin")
     if args.transcribe or args.all:
-        print("  transcription: the first run downloads a model; start with tiny")
+        print(
+            "  transcription: the first run needs --allow-model-download to fetch a model; "
+            "base is the default, tiny loops on sung German"
+        )
     if not venv.exists():
         print(f"  create: {sys.executable} -m venv {venv}")
     for job_venv, job_locks in jobs:

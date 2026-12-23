@@ -54,7 +54,7 @@ SUGGESTIONS = {
     "umlaut": "keep ä/ö/ü/ß; transliteration is a one-word repair, not house style",
     "english": "expect German pronunciation; if it flips, respell that word once",
     "abbreviation": "write it how it is spoken (Ka-I for KI, Di-Dschei for DJ)",
-    "number": "write it as words when it is sung (twenty-five, not 25)",
+    "number": "write it as words when it is sung (fünfundzwanzig, nicht 25)",
 }
 
 
@@ -96,13 +96,17 @@ def analyze(text: str) -> list[dict]:
     raw = Counter(tokens(text))
     counts: Counter[str] = Counter()
     spelling: dict[str, str] = {}
+    found_reasons: dict[str, set[str]] = {}
     for word, count in raw.items():
         lower = word.lower()
         counts[lower] += count
         spelling.setdefault(lower, word)
-    why = {lower: reasons(word) for lower, word in spelling.items()}
+        # A lowercase occurrence may be followed by an uppercase abbreviation:
+        # collect reasons across every raw spelling, not only the first one.
+        found_reasons.setdefault(lower, set()).update(reasons(word))
     rows = []
-    for lower, found in why.items():
+    for lower, found_set in found_reasons.items():
+        found = [reason for reason in SUGGESTIONS if reason in found_set]
         if not found:
             continue
         rows.append(
@@ -146,6 +150,8 @@ def self_test() -> int:
     assert "english" in rows["handy"]["reasons"], rows["handy"]
     assert rows["herbst"]["count"] == 1, rows["herbst"]
     assert "abbreviation" in rows["ki"]["reasons"], rows["ki"]
+    mixed = {row["word"].lower(): row for row in analyze("ki KI\n")}
+    assert "abbreviation" in mixed["ki"]["reasons"], mixed
     assert "number" in rows["25"]["reasons"], rows["25"]
     assert "sch" in rows["heiß"]["reasons"] or "umlaut" in rows["heiß"]["reasons"]
     # Unknown options are usage errors (2), not unreadable files (1).

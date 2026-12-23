@@ -21,11 +21,11 @@ Interpreter: `tools/.venv/Scripts/python.exe`.
 
 | Need | Packages | Notes |
 |---|---|---|
-| G2P (default) | `gruut`, `gruut-lang-de` | Pure Python; German lexicon and G2P model; no eSpeak binary |
-| G2P (alternative) | `phonemizer` | Needs the eSpeak NG system binary |
-| G2P (alternative) | `epitran` | German `deu-Latn` |
+| G2P (default) | `gruut`, `gruut-lang-de` | German lexicon and G2P model; no eSpeak binary; pulls Python deps (`python-crfsuite`/NumPy). Upstream GitHub repo archived 2024-11-15; long-term default at risk |
+| G2P (alternative) | `phonemizer` | Needs the eSpeak NG system binary; GPL-3.0+ (optional, separate venv) |
+| G2P (alternative) | `epitran` | German `deu-Latn`; MIT-style; no stress marks |
 | Audio | `librosa`, `soundfile`, `numpy` | WAV works; ffmpeg for MP3/M4A |
-| Transcription | `faster-whisper`, `av>=18,<19` | CPU int8; model downloads on first use |
+| Transcription | `faster-whisper`, `av>=18,<19` | CPU int8; model downloads only with `--allow-model-download`; `--model-revision` pins a faster-whisper commit (no built-in model hash) |
 
 ## eSpeak NG
 

@@ -4,8 +4,8 @@
 Usage:
   python tools/audio/take_check.py take.wav
   python tools/audio/take_check.py take.wav --bpm 90 --lyric song.txt
-  python tools/audio/take_check.py take.wav --transcribe --model base
-  python tools/audio/take_check.py take.wav --lyric song.txt --align
+  python tools/audio/take_check.py take.wav --transcribe --model base --allow-model-download
+  python tools/audio/take_check.py take.wav --lyric song.txt --align --allow-model-download
   python tools/audio/take_check.py take.wav --json
   python tools/audio/take_check.py --self-test
   python tools/audio/take_check.py --self-test-align
@@ -18,7 +18,9 @@ This is a measurement, not a verdict. Beat tracking is an estimate; the
 transcript is a model output, not a native ear. Use it to find a take worth
 listening to, then judge by ear. The default model is `base`; `tiny` is not
 recommended for sung German because it can loop, and `large-v3-turbo` is the
-reference when a line-level check matters.
+reference when a line-level check matters. Transcription uses only an
+already-cached model unless `--allow-model-download` is passed; pass
+`--model-revision <commit>` to pin the faster-whisper download.
 
 `--align` additionally transcribes with word timestamps (large-v3-turbo
 unless --model is given) and sequence-aligns the heard words against the
@@ -139,7 +141,13 @@ def analyze(
     return data
 
 
-def transcribe(path: Path, model: str, language: str) -> list[dict]:
+def transcribe(
+    path: Path,
+    model: str,
+    language: str,
+    allow_download: bool = False,
+    revision: str | None = None,
+) -> list[dict]:
     try:
         from faster_whisper import WhisperModel
     except ImportError:
@@ -150,6 +158,17 @@ def transcribe(path: Path, model: str, language: str) -> list[dict]:
                 "transcription needs faster-whisper or openai-whisper; "
                 "run python scripts/setup_tools.py --transcribe"
             ) from exc
+        if revision:
+            raise SystemExit(
+                "--model-revision needs faster-whisper; openai-whisper cannot pin it"
+            ) from None
+        if not allow_download:
+            cache = Path.home() / ".cache" / "whisper" / f"{model}.pt"
+            if not cache.is_file():
+                raise SystemExit(
+                    f"Whisper model {model!r} is not cached at {cache}; "
+                    "pass --allow-model-download to fetch it"
+                ) from None
         engine = whisper.load_model(model)
         result = engine.transcribe(str(path), language=language, beam_size=5)
         return [
@@ -160,7 +179,21 @@ def transcribe(path: Path, model: str, language: str) -> list[dict]:
             }
             for segment in result["segments"]
         ]
-    engine = WhisperModel(model, device="cpu", compute_type="int8")
+    try:
+        engine = WhisperModel(
+            model,
+            device="cpu",
+            compute_type="int8",
+            local_files_only=not allow_download,
+            revision=revision,
+        )
+    except Exception as exc:
+        if not allow_download:
+            raise SystemExit(
+                f"Whisper model {model!r} is not cached locally; "
+                "pass --allow-model-download to allow the first-use download"
+            ) from exc
+        raise
     segments, _ = engine.transcribe(str(path), language=language, beam_size=5, vad_filter=True)
     return [
         {
@@ -508,7 +541,13 @@ def vocal_active_share(path: Path, window_s: float = 0.5, threshold_db: float = 
     return round(active / len(frames), 3) if frames else 0.0
 
 
-def transcribe_words(path: Path, model: str, language: str) -> list[dict]:
+def transcribe_words(
+    path: Path,
+    model: str,
+    language: str,
+    allow_download: bool = False,
+    revision: str | None = None,
+) -> list[dict]:
     """Word-timestamped transcript via faster-whisper (openai-whisper fallback)."""
     try:
         from faster_whisper import WhisperModel
@@ -520,6 +559,17 @@ def transcribe_words(path: Path, model: str, language: str) -> list[dict]:
                 "alignment needs faster-whisper or openai-whisper; "
                 "run python scripts/setup_tools.py --transcribe"
             ) from exc
+        if revision:
+            raise SystemExit(
+                "--model-revision needs faster-whisper; openai-whisper cannot pin it"
+            ) from None
+        if not allow_download:
+            cache = Path.home() / ".cache" / "whisper" / f"{model}.pt"
+            if not cache.is_file():
+                raise SystemExit(
+                    f"Whisper model {model!r} is not cached at {cache}; "
+                    "pass --allow-model-download to fetch it"
+                ) from None
         engine = whisper.load_model(model)
         result = engine.transcribe(str(path), language=language, beam_size=5, word_timestamps=True)
         return [
@@ -527,7 +577,21 @@ def transcribe_words(path: Path, model: str, language: str) -> list[dict]:
             for segment in result["segments"]
             for w in segment.get("words") or []
         ]
-    engine = WhisperModel(model, device="cpu", compute_type="int8")
+    try:
+        engine = WhisperModel(
+            model,
+            device="cpu",
+            compute_type="int8",
+            local_files_only=not allow_download,
+            revision=revision,
+        )
+    except Exception as exc:
+        if not allow_download:
+            raise SystemExit(
+                f"Whisper model {model!r} is not cached locally; "
+                "pass --allow-model-download to allow the first-use download"
+            ) from exc
+        raise
     segments, _ = engine.transcribe(
         str(path), language=language, beam_size=5, vad_filter=True, word_timestamps=True
     )
@@ -923,6 +987,16 @@ def main(argv: list[str]) -> int:
         help="Whisper model (default: base; large-v3-turbo with --align); "
         "'tiny' loops on sung German",
     )
+    parser.add_argument(
+        "--allow-model-download",
+        action="store_true",
+        help="allow Whisper to download the model on first use (otherwise cached only)",
+    )
+    parser.add_argument(
+        "--model-revision",
+        default=None,
+        help="pin the faster-whisper model revision (commit hash) for reproducibility",
+    )
     parser.add_argument("--language", default="de")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--self-test", action="store_true")
@@ -985,7 +1059,13 @@ def main(argv: list[str]) -> int:
             return 1
     if args.transcribe:
         try:
-            transcript = transcribe(heard_path, model, args.language)
+            transcript = transcribe(
+                heard_path,
+                model,
+                args.language,
+                args.allow_model_download,
+                args.model_revision,
+            )
         except SystemExit:
             raise
         except Exception as exc:
@@ -993,7 +1073,13 @@ def main(argv: list[str]) -> int:
             return 1
     if args.align:
         try:
-            heard = transcribe_words(heard_path, model, args.language)
+            heard = transcribe_words(
+                heard_path,
+                model,
+                args.language,
+                args.allow_model_download,
+                args.model_revision,
+            )
             lyric_text, lyric_note = check_song.read_text(Path(args.lyric))
             if lyric_text is None:
                 print(f"lyric unreadable: {lyric_note}", file=sys.stderr)

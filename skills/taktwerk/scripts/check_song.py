@@ -10,7 +10,8 @@ Usage:
   python check_song.py --json song.txt
   python check_song.py --self-test
 
---lyrics-only reviews a pasted lyric without requiring TITLE, STYLE or EXCLUDE;
+--lyrics-only reviews a pasted lyric without requiring TITLE or STYLE
+(EXCLUDE is always optional);
 --verse-only accepts a bare verse without a chorus or package; --rap forces the
 rap profile for a bare draft; --facts checks whether each detected number token
 appears in a provided source file. It is a token cross-check, not semantic or
@@ -190,7 +191,7 @@ NUM_WORDS = re.compile(
 )
 SECTION_RE = re.compile(r"^\[([^\]]+)\]\s*$")
 VOWELS = re.compile(r"[aeiouyäöü]+")
-DIPHTHONGS = {"ei", "ai", "au", "äu", "eu", "ie", "ey", "ou", "oi"}
+DIPHTHONGS = {"ei", "ai", "au", "äu", "eu", "ie", "ey", "ay", "ou", "oi"}
 LONG_VOWELS = {"aa", "ee", "oo", "uu"}
 RAP_STYLE = re.compile(
     r"\b(?:rap|deutschrap|hip[- ]?hop|trap|drill|boom[- ]?bap|grime|phonk|"
@@ -833,11 +834,18 @@ def _word_syllables(word: str) -> int:
         ("beend", "beerb", "beerd", "beehr", "geeh", "geerb", "geerd", "geeb", "ideen")
     ):
         total += 1
-    if "familie" in cleaned:
+    # Familie = Fa-mi-lie (3); plural Familien = Fa-mi-li-en (4), where the
+    # spelling run count alone yields only three nuclei.
+    if cleaned.endswith("familien"):
         total += 1
-    if "museum" in cleaned or cleaned.endswith(("eum", "eums")):
+    if "museum" in cleaned or "museen" in cleaned or cleaned.endswith(("eum", "eums")):
         total += 1
     if cleaned.startswith("ocean"):
+        total -= 1
+    # Common German/English loanwords where written vowel pairs are one nucleus.
+    if "team" in cleaned or "beat" in cleaned:
+        total -= 1
+    if cleaned.startswith("aero"):
         total -= 1
     return total
 
@@ -2244,9 +2252,14 @@ def self_test() -> int:
         "Treue": 2,
         "Bauer": 2,
         "Chaos": 2,
-        "Familie": 4,
+        "Familie": 3,
+        "Familien": 4,
         "Ruine": 3,
         "Museum": 3,
+        "Museen": 3,
+        "Aerobic": 3,
+        "Team": 1,
+        "Beat": 1,
         "beenden": 3,
         "Money": 2,
         "Ocean": 2,

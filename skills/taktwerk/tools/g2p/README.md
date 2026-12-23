@@ -13,10 +13,13 @@ python scripts/rhyme_lab.py song.txt
 python scripts/rhyme_lab.py --g2p gruut song.txt
 ```
 
-## Default: gruut
+## Default: gruut (upstream archived 2024-11-15)
 
-`gruut` + `gruut-lang-de` is the recommended backend on Windows: pure Python, a
-German lexicon and G2P model, no system binary.
+`gruut` + `gruut-lang-de` is the current default backend on Windows: a German
+lexicon and G2P model, no system binary; it pulls Python dependencies
+(`python-crfsuite`/NumPy). The upstream GitHub repository is archived and gets
+no fixes, so treat the default as legacy and evaluate the maintained
+alternatives below.
 
 ```sh
 python scripts/setup_tools.py --g2p gruut
