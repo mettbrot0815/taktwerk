@@ -247,15 +247,15 @@ def build_items() -> list[dict]:
             "subtitle": "Binnenreim & einsilbiger Reim · 90 BPM",
             "text": tech_12,
             "questions": [
-                "Ist „Spalte / halte“ ein verteidigbarer zweisilbiger Binnenreim "
-                "(Reimteil „-alte“)?",
-                "Sind „Offene Posten / doppelte Kosten“ ein sauberer zweisilbiger "
-                "Binnenreim (Posten/Kosten, beide mit kurzem offenem o-Laut)?",
-                "Ist „kalkuliert / notiert / halbiert“ eine einsilbige Reimkette auf "
-                "„-iert“ (kalkuliert innen, notiert/halbiert am Zeilenende) – also "
-                "kein mehrsilbiger Reim?",
-                "Stimmt es, dass „kalkuliert / notiert“ in §2 nur ein einsilbiger Reim "
-                "auf -liert / -tiert ist – kein dreisilbiger Reim?",
+                "Reimen sich „Spalte“ und „halte“ sauber auf „-alte“ (zweisilbig, "
+                "mitten in der Zeile)?",
+                "Reimen sich „Offene Posten / doppelte Kosten“ sauber? (Posten und "
+                "Kosten sind zweisilbig, mit kurzem offenem o-Laut.)",
+                "Reimt sich bei „kalkuliert / notiert / halbiert“ nur die letzte "
+                "Silbe („-iert“) – also kein mehrsilbiger Reim, obwohl die Wörter "
+                "mehrere Silben haben?",
+                "Stimmt es, dass „kalkuliert / notiert“ in §2 nur auf der letzten Silbe "
+                "reimt (-liert / -tiert) – kein dreisilbiger Reim?",
                 "Decken sich die Betonungsskizzen (SPAL-te, HAL-te, SAU-ber, "
                 "kal-ku-LIERT, no-TIERT) mit deiner natürlichen Betonung?",
             ],
@@ -292,9 +292,9 @@ def build_items() -> list[dict]:
                 "gesprochene Verdichtung?",
                 "Stimmen die Reimannotationen: „Kunden / Stunden“ = zweisilbiger "
                 "Binnenreim, „Bericht / Gesicht“ = einsilbiger Endreim?",
-                "Stimmt die Einordnung, dass „rausgerechnet / angerechnet“ nur ein "
-                "morphologischer Parallelismus ist (kein Reim, weil die Hauptbetonung "
-                "auf RAUS- bzw. AN- liegt) und „Lohn / falsch“ kein Reim ist?",
+                "Stimmt es, dass „rausgerechnet / angerechnet“ nicht reimen, weil "
+                "die Hauptbetonung auf RAUS- bzw. AN- liegt (nur gleich gebaut, kein "
+                "Reim), und dass „Lohn / falsch“ kein Reim ist?",
                 "Decken sich die Betonungsskizzen (KUN-den, STUN-den, RAUS/AN, "
                 "beRICHT, GeSICHT) mit deiner natürlichen Betonung?",
                 "Ist „Der Druck war falsch“ als Auflösung zu bequem – oder eine "
@@ -331,8 +331,8 @@ def build_items() -> list[dict]:
             "Bist du unabhängig davon? Bitte oben unter „Hinweis (optional)“ vermerken.",
             "questions": [
                 "Wer spricht – und was verändert sich im Lauf des Textes?",
-                "Endet der Text auf einem vorbereiteten Bild oder auf einer "
-                "Überraschungs-Requisite? Begründe kurz.",
+                "Endet der Text mit einem Bild, das vorher vorbereitet wurde, oder "
+                "taucht plötzlich ein neuer Gegenstand auf? Begründe kurz.",
                 "Welche Zeilen würdest du zuerst streichen – und warum?",
                 "Landet der gesprochene Hook – und zahlt die geänderte letzte Zeile ein?",
             ],
@@ -351,7 +351,7 @@ def build_items() -> list[dict]:
                 "Wer spricht – und worum geht es?",
                 "Was verändert sich im Lauf des Textes?",
                 "Welche Zeilenenden hörst du als Reim, als unreinen Reim oder als keinen Reim?",
-                "Hilft die ungereimte Strecke oder wirkt sie gebrochen?",
+                "Hilft die ungereimte Strecke oder wirkt sie holprig?",
                 "Welche Zeilen würdest du zuerst streichen – und warum?",
             ],
             "annotations": [
