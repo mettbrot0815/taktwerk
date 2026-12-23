@@ -24,6 +24,24 @@ One conversation per case, archived.
 > `Zeugenzeile` have 2 full current-text records plus T66's partial supplement.
 > No independent read-aloud/rap performance evidence exists; no passage is
 > certified for performance or as a quality gold standard.
+>
+> **Limitations (2026-12-23).** All independent records were recruited through
+> the owner's personal circle; independence is self-declared and unaudited, and
+> social-desirability/selection bias remains an uncontrolled limitation.
+> Always quote the six-item count with its qualifiers: three records, one
+> metadata-incomplete free-text record with AI-assisted write-up,
+> page/unspecified-read only, concerns open, no performance claim.
+>
+> **Instrument erratum (2026-12-23; no lyric text changed).** The reviewer
+> instrument was revised after an advisory QA review (page revision
+> `2026-12-23`; see `NATIVE-REVIEW.md` §8): the stale `aus / auf` Spätschicht
+> question and `Stichwort / wer du bist` Laufzettel annotation were replaced
+> with the actual line endings (`aus / still`, `Stichwort / nicht`), the Technik
+> §2 heading `mehrsilbiger Reim` was corrected to `einsilbiger Reim`, and
+> several wording/UX fixes followed. T66's table note and the R-2026-12-20
+> record confirmed the absent `aus / auf` pair; those confirmations concern the
+> withdrawn wording only and do not validate the current last couplet. Verdicts
+> and notes below stay as returned.
 
 ## 2026-12-23 - Native German review, r369 (silent page-only; gate still open)
 
@@ -31,10 +49,10 @@ Reviewer code r369 (role: Hörer; region/variety: Frankfurt; review dated
 2026-12-23; JSON export returned 2026-12-23 through the owner's intake; raw
 return kept privately, not committed; attachment SHA-256
 `25915fb1ef85f794809e3d8cc5e37d395d89b91fb2e34047e37d32c4226b0d67`)
-completed all eight items (`done: true`). Every item is page-only:
-`readMode: page` on seven items and the field blank on Technik §1 + §2 (no
-spoken/rapped mode selected) - no read-aloud or rapped pass, so this adds no
-performance evidence. The reviewer self-declared independent
+completed all eight items (`done: true`). `readMode: page` on seven items; the
+field is blank on Technik §1 + §2 (recorded as unspecified; no spoken/rapped
+mode was selected there, and the seven other items are `page`) - no read-aloud
+or rapped pass, so this adds no performance evidence. The reviewer self-declared independent
 (`independent: true`; independence note `nein`, no prior exposure reported).
 Verdicts use `pass` / `concern`; no `fail` was given. Notes are recorded
 verbatim below (line breaks flattened).
@@ -45,7 +63,7 @@ verbatim below (line breaks flattened).
 | Rückgabe | r369 | Hörer; Frankfurt | 2026-12-23 | pass | pass | pass | concern | page | Am Klingelschild klebt mein Name; ihrer fehlt seit April | Die Schrift kenn ich von den Zetteln, die sie früher für mich schrieb. (aber ich find den satz eigentlich gut nur irgendwie stört das "den" vor zetteln. obwohl es absolut sinnig ist. aber irgendwie stört es xD ) | Die Schrift kenn ich von den Zetteln, die sie früher für mich schrieb. (aber ich find den satz eigentlich gut nur irgendwie stört das "den" vor zetteln. obwohl es absolut sinnig ist. aber irgendwie stört es xD ) zu deinen fragen. 1: ja die abfolge und alles passt nur versteh ich irgendwie nicht die letzten beiden sätze: Der Aufzug fährt nach oben; ich geh die Treppe hinab Sie öffnet erst, als ich die Haustür hinter mir hab" was öffnet sie? den brief? haben die sich verpasst knapp oder wie? 2:nicht so natürlich, ich würde sagen; sie öffnet erst, als ich die haustür hinter mir schloss"  3: ja die reim checks passen aber ich find brief/schrieb trotzdem einen guten reim. auch wenn er unrein ist |
 | Nicht rangehen | r369 | Hörer; Frankfurt | 2026-12-23 | pass | concern | concern | pass | page | Drei Anrufe von dir — dein Name noch im Display | Ich lass es klingeln, bis die Küche wieder still ist | zu deinen fragen: 1: druck baut sie nicht auf, aber sie erzeugt mitunter das bild im kopf. man sieht in schwitzend da. und ich würde vielleicht sagen: Nicht rangehen, blos nicht rangehen 2: klingt veraltet, aber geht schonmal.  3: ein unverbundenes requisit.  zum reim check, ja das stimmt würd ich so sagen. |
 | Spätschicht | r369 | Hörer; Frankfurt | 2026-12-23 | pass | pass | pass | concern | page | Am Kioskfenster klebt ein Zettel: „Suche Nachmieter, ab sofort“ | Der Fahrer bremst so sanft, dass der Junge weiterschläft; kommt vermutlich nie vor also unrealistisch würd ich sagen xD | keine ahung um was es geht. gehts um den bus. oder den kiosk? |
-| Technik §1 + §2 | r369 | Hörer; Frankfurt | 2026-12-23 | pass | pass | pass | pass | page (field blank) | Offene Posten, doppelte Kosten, ich leg sie dir hin | Du tippst alles neu ein und schaust nicht mehr hoch | zu den fragen: 1: ja  2: ja  3: hmm bin mir nicht sicher was du wissen willst aber kal-ku-liert, no-tiert, hal-biert, ich bin aber sau schlecht in deutsch und hab echt keine ahnung xD  4: ja definitv |
+| Technik §1 + §2 | r369 | Hörer; Frankfurt | 2026-12-23 | pass | pass | pass | pass | unspecified (field blank; seven other items page) | Offene Posten, doppelte Kosten, ich leg sie dir hin | Du tippst alles neu ein und schaust nicht mehr hoch | zu den fragen: 1: ja  2: ja  3: hmm bin mir nicht sicher was du wissen willst aber kal-ku-liert, no-tiert, hal-biert, ich bin aber sau schlecht in deutsch und hab echt keine ahnung xD  4: ja definitv |
 | Technik §6 | r369 | Hörer; Frankfurt | 2026-12-23 | concern | pass | pass | concern | page | - | - | an sich alles gut, aber so würd keiner reden, übers holz schieben? keine ahung xD also reimen tut sich alles soweit. |
 | Kaliber | r369 | Hörer; Frankfurt | 2026-12-23 | pass | pass | pass | pass | page | - | - | zu deinen fragen: 1: der sohn spricht und keine ahung was du meinst. ich frag mich halt wieso lässt er die schublade jetzt offen?  2: Oder willst du, dass mal einer fragt: „Was ist im Karton drin?“ unrealistische frage meiner meinujng nach. sowieso sind so dialoge im rap bzw für suno immer so ein ding. kann gehen aber auch nicht.  3: hm keine ahung. wenn ich es in suno hören würde vielleicht. beim lesen jetzt wirkt sie schwach |
 | Zeugenzeile | r369 | Hörer; Frankfurt | 2026-12-23 | pass | concern | concern | pass | page | - | - | also keine ahnung, gefällt mir gar nicht. so beim lesen reimt sich nicht viel und sowieso dieser langer dialog und immer wieder; er sagt, ich sag, ich mag das nciht. |

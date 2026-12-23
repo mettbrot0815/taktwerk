@@ -10,7 +10,7 @@ sentence natural and make the thought clearer, sharper or more musical.
 
 ## Contents
 
-Internal sound without rhyme-first syntax · A multi that serves the sentence · Density
+Internal sound without rhyme-first syntax · A one-syllable rhyme that serves the sentence · Density
 contrast: straight phrase, fast burst, release · Syncopation and pickup: annotate the
 intention, then test it · Technique versus line quality · Review checklist · Technical
 boom-bap: two defensible rhyme devices in one scene
@@ -58,10 +58,11 @@ Du tippst alles neu ein und schaust nicht mehr hoch
 The capital letters show lexical stress only. They do not prescribe where the
 kick or snare lands.
 
-## 2. A multi that serves the sentence
+## 2. A one-syllable rhyme that serves the sentence
 
 A multi is a correspondence of sounds after the stressed vowel, not a
-similar-looking spelling pattern. This pair uses the same stressed ending:
+similar-looking spelling pattern. This pair uses the same stressed ending and
+is a one-syllable rhyme, not a multi:
 
 ```text
 Du hast sauber kalkuliert
@@ -161,10 +162,11 @@ Dann änderst du die Zahl ganz still und sagst: „Der Druck war falsch“
   correspondence used as an internal rhyme in the first bar.
 - `Bericht / Gesicht`: the stressed tails `/ɪçt/` match; this is a
   one-syllable end rhyme across bars 3–4.
-- `rausgerechnet / angerechnet` share a conspicuous unstressed
-  `-gerechnet` sequence, but their main lexical stresses fall on different
-  prefixes (`RAUS-` and `AN-`). Treat this as morphological parallelism,
-  not as a rhyme or multi. Do not count it toward the rhyme audit.
+- `rausgerechnet / angerechnet` share a conspicuous, full-vowel, secondary-stressed
+  `-gerechnet` sequence (`rech-` carries secondary stress), but their main
+  lexical stresses fall on different prefixes (`RAUS-` and `AN-`). Treat this as
+  morphological parallelism, not as a primary-stress rhyme or multi. Do not
+  count it toward the rhyme audit.
 - `Lohn / falsch` is not a rhyme. Do not count it because the bars form a
   semantic pair.
 - The final two bars move from accusation to a visible correction. The quiet
