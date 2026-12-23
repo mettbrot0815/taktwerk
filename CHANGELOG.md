@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.25.15 - 2026-12-23
+
+- Added `references/style-reference.md`: turns a named rapper, song, album or
+  scene into a compact technique profile (bar shape, flow/stress, rhyme
+  architecture, imagery mechanics, register, structure) without ingesting or
+  quoting third-party lyrics. Covers rights boundaries, no-memory-lyrics,
+  copying check and artist-name-free STYLE translation; listed in `SKILL.md`.
+- Scrubbed remaining concrete example props from shipped references: `Flur` in
+  `anti-slop.md` and `Koffer im Flur` in `craft.md` now use placeholders or
+  meta-description.
+- Version 5.25.15, manifest refreshed. No checker or evidence claim changes.
+
 ## 5.25.14 - 2026-12-23
 
 - Stop reference-example leakage: removed kitchen/coffee motifs from shipped
