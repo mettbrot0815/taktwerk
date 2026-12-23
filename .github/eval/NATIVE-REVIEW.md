@@ -124,6 +124,9 @@ contains. Every item still needs three independent reviewer records, and every
 return is labelled by read mode (`still` page / `laut` spoken / `gerappt`
 rapped); a page-only return never becomes a performance claim. The full
 eight-item page stays available for reviewers willing to do the whole packet.
+Quick packs close individual fixture rows only; they do not satisfy the
+`HANDOVER.md` quality gate (10–12 fixed current-skill outputs, human
+read-aloud/rap primary), and AI/LLM/TTS inputs never count toward coverage.
 
 ## 4. Procedure per item
 
@@ -219,6 +222,16 @@ a missing value: a blank stays "not answered".
 - Only after three independent reviewers have returned verdicts may a passage
   be described as native-reviewed, and only for the dimensions actually
   covered. A page-only review never becomes a performance claim.
+- Intake of returns: keep each export verbatim as received, one file per
+  export; supplements stay separate; a later whole export from the same code
+  replaces an earlier one only with a dated note in the entry. Missing
+  metadata is recorded as not recorded and never inferred silently; an explicit
+  inference (e.g. "unspecified (field blank; seven other items page)") must say
+  that it is one and what it is based on.
+- When quoting coverage, keep the qualifiers: three independent records, one
+  metadata-incomplete free-text record with AI-assisted write-up,
+  page/unspecified-read only, concerns open, no performance claim. Do not
+  shorten this to "three native reviewers" or "native-reviewed".
 
 ## 8. Status
 
