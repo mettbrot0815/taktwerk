@@ -225,6 +225,15 @@ dimension; add the exact line.
   re-entered). Owner R1 is not counted. No independent read-aloud/rap
   performance evidence exists for any item; no passage is certified for
   performance or as a quality gold standard.
+- Availability ceiling (owner, 2026-12-23): no further independent native
+  reviewers are available for now. The fixture packet is closed at this level:
+  six items have 3 of 3 independent page/unspecified-read records with open
+  concerns; `Kaliber` and `Zeugenzeile` have 2 full + T66 partial and stay below
+  the three-full-verdict threshold; no independent read-aloud/rap evidence
+  exists. TTS, synthetic voices, LLM judges and maintainer re-reads do not
+  substitute for a native reader. The quality gate in `HANDOVER.md` (10–12
+  fixed current-skill outputs, read-aloud/rap primary) remains unmet until new
+  human reviewers exist.
 - Text revisions after reviewer 1 (2026-12-15): `Laufzettel` lines 1 and 8,
   `Spätschicht` line 8, `Kaliber` lines 21 and 30, `Zeugenzeile` line 21.
   The revised lines await native recheck; `Laufzettel` line 1 still reads

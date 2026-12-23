@@ -76,14 +76,14 @@ design. It is not a feature of any band, album, game or agency project.
 | Positioning: "a careful, opinionated workflow" | Adopted; honest current position | Keep unless listener evidence; no outcome claim implied |
 | "Better songs" / superiority over a baseline | Not shown: blind A/B round 1 7/15 (QUICK arm, pre-5.25.8), inside the pre-registered 0–8 stop-claim band; round 2 not run | R2 pre-registration: 5 briefs × 3 listeners = 15 judgments, pooled secondary n=30; complete and publish regardless. A larger 30–40-brief cluster-aware trial needs separate pre-registration; drop "better songs" if null |
 | Clean lead on v6.1 / stacking protocol | Not guaranteed: 4/10 clean vs v6 10/10 by `audio-listen` is a lead, not a result (earlier v6 takes not human-checked; later human pass heard crowd in 12/12 takes `audio-listen` passed); follow-up 1/14 clean (70 credits, 14 takes); stripped diagnostic 1/2 | Pre-registered human-listened render study: 3–4 packages × 2–3 generations; report all takes; separate lyric-caused from model-added defects; disclose stacking limitation; clean-rate gate before "clean lead on v6.1" |
-| Native naturalness / German quality | Not certified: owner read-aloud/rap evidence (not independent) plus independent page/unspecified-read records T66, r369 and R-2026-12-20 (free-text, AI-assisted write-up of own verdicts; role/region/read mode missing) on unshipped fixtures; six items at 3 of 3 independent records with open concerns, Kaliber/Zeugenzeile at 2 full + T66 partial; no independent read-aloud/rap pass yet | 3 independent non-owner native German speakers on 10–12 fixed real current-skill outputs; minimum lower tier 2 independent natives, never owner + one; read-aloud/rap primary, page-only labelled separately; stop counting fixture reviews |
+| Native naturalness / German quality | Not certified: owner read-aloud/rap evidence (not independent) plus independent page/unspecified-read records T66, r369 and R-2026-12-20 (free-text, AI-assisted write-up of own verdicts; role/region/read mode missing) on unshipped fixtures; six items at 3 of 3 independent records with open concerns, Kaliber/Zeugenzeile at 2 full + T66 partial; no independent read-aloud/rap pass yet; owner reports no further independent reviewers available (2026-12-23), so the fixture packet is at its ceiling; TTS/LLM/owner re-reads cannot substitute | 3 independent non-owner native German speakers on 10–12 fixed real current-skill outputs; minimum lower tier 2 independent natives, never owner + one; read-aloud/rap primary, page-only labelled separately; stop counting fixture reviews; needs new human reviewers |
 | Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30–50 line checker precision/recall study |
 | Two-host loading | Not measured: only OpenCode recorded (rerun 8/12 loaded, 4 unassisted; W14-2 unassisted twice) | Second named host load rate; ≥95% two-host load gate; never claim two hosts before it |
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
 | Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (42 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
 | Release package | 5.25.9 latest release (`v5.25.9`, package zip 366,899 bytes, SHA-256 `e6171335402edbb0cbaa2107ac04b3fa2302a3189f3efcdf9c9506b7f8cfa0ec`); prior `v5.25.8` (364,490 bytes), `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
-| Public-release readiness | Not ready; the project is unfinished | All audit P0 items, measured load rate and completed blind round first |
+| Public-release readiness | Not ready; the project is unfinished | All audit P0 items, measured load rate and completed blind round first; with no new human reviewers/listeners the native/performance evidence gates stay open and no quality claim is added |
 
 ## Open work and owner actions
 
@@ -107,8 +107,10 @@ design. It is not a feature of any band, album, game or agency project.
    independent records at page/unspecified-read level with open concerns,
    Kaliber/Zeugenzeile at 2 full + T66 partial; those two still need one more
    full independent non-owner reviewer, preferably read aloud/rapped; no
-   independent read-aloud/rap pass exists), human-listened render study,
-   native-labelled checker study and a second-host load measurement. The owner's friend (Suno Pro/Premier tester)
+   independent read-aloud/rap pass exists; owner reports no further
+   independent reviewers available, so the fixture packet is closed at this
+   ceiling), human-listened render study, native-labelled checker study and a
+   second-host load measurement. The owner's friend (Suno Pro/Premier tester)
    completed the no-credit read-only Suno UI/MCP check on 2026-12-22; the
    optional human-listened v6 vs v6.1 test was not run (needs explicit credit
    approval).
