@@ -27,9 +27,14 @@ What it cannot establish, even with three reviewers:
 
 ## 2. Reviewers
 
-Minimum three independent reviewers. Independence means they did not write the
-passages, did not see how they were generated, and do not review each other's
-sheets before submitting. Any mix of these roles is acceptable; record the role.
+Minimum three independent reviewers. Independence means they did not write or
+edit the passages, did not see how they were generated, and do not review each
+other's sheets before submitting. The repository owner is not an independent
+reviewer for any owner-authored or owner-edited item in this repository; owner
+read-aloud/rap reviews are recorded separately as owner evidence and never
+count toward the three independent reviewers. An independent reviewer must be
+outside the writing/editing process. Any mix of these roles is acceptable;
+record the role.
 
 1. An active German rap listener who can judge scene, register and costume.
 2. A German-language writer, rapper or editor.
@@ -154,34 +159,41 @@ dimension; add the exact line.
 - Any line that a reviewer fails on natural German goes back to
   `.github/eval/fixtures/rap-examples.md` for a rewrite, and the rewrite is re-reviewed. Do
   not fix the annotation to match a bad line.
-- Only after three reviewers have returned verdicts may a passage be described
-  as native-reviewed, and only for the dimensions actually covered. A page-only
-  review never becomes a performance claim.
+- Count only independent non-owner reviewers toward the threshold; keep owner
+  read-aloud/rap evidence separate and label it as owner evidence.
+- Only after three independent reviewers have returned verdicts may a passage
+  be described as native-reviewed, and only for the dimensions actually
+  covered. A page-only review never becomes a performance claim.
 
 ## 8. Status
 
 - Packet prepared: 2026-12-11.
-- Reviewers recruited: 2 of minimum 3 — reviewer 1 (native German speaker;
-  Standarddeutsch, North/Middle German colouring) reviewed all eight items on
-  2026-12-15; **not independent for `Kaliber`** (prior owner page-only edit).
-  Reviewer code T66 (Hörer; Standarddeutsch) returned all eight items on
-  2026-12-22 (review dated 2026-12-20), self-declared independent
-  (`Unabhängig: ja`; note verbatim `NEIN NIE!`), **silent page read only**
-  (`still gelesen`, no read-aloud or rap). T66 confirmed on 2026-12-22 that
-  `Kaliber` and `Zeugenzeile` were first reviewed on the pre-revision text and
-  then returned current-text answers to the three detailed questions for both
-  items (supplements in `RESULTS.md`; partial - quick verdicts not re-entered).
-- Verdicts recorded: reviewer 1 and T66; findings in `RESULTS.md` under
-  `2026-12-15 - Native German review, reviewer 1 of minimum 3` and
-  `2026-12-22 - Native German review, reviewer 2 (T66; silent page-only, gate
-  still open)`, with T66 supplements for Kaliber and Zeugenzeile. Minimum
-  three independent reviewers per item not reached: the six items with R1 +
-  T66 need one more independent reviewer each; `Zeugenzeile` has R1 + T66
-  current-text = 2 of 3 and needs one more independent reviewer (R1's recheck
-  of revised L21 is not recorded); `Kaliber` has one current-text non-owner
-  reviewer (T66 supplement, 1 of 3, partial) and needs two more non-owner
-  independent reviewers. Recruiting three independent native speakers on the
-  current page covers all eight items.
+- Reviewer 1 is the repository owner (native German speaker; Standarddeutsch,
+  North/Middle German colouring); owner read-aloud/rap review on 2026-12-15
+  covered all eight items. It is recorded as **owner evidence, not independent**
+  for any item (owner-authored/owner-edited material) and does not count toward
+  the three-independent-reviewer threshold (corrected 2026-12-23).
+- Independent reviewers recruited: **1 of minimum 3** — reviewer code T66
+  (Hörer; Standarddeutsch) returned all eight items on 2026-12-22 (review dated
+  2026-12-20), self-declared independent (`Unabhängig: ja`; note verbatim
+  `NEIN NIE!`), **silent page read only** (`still gelesen`, no read-aloud or
+  rap). T66 confirmed on 2026-12-22 that `Kaliber` and `Zeugenzeile` were first
+  reviewed on the pre-revision text and then returned current-text answers to
+  the three detailed questions for both items (supplements in `RESULTS.md`;
+  partial - quick verdicts not re-entered).
+- Verdicts recorded: owner review and T66; findings in `RESULTS.md` under
+  `2026-12-15 - Native German review, reviewer 1 (owner; read-aloud/rap, not
+  independent)` and `2026-12-22 - Native German review, reviewer 2 (T66; silent
+  page-only, gate still open)`, with T66 supplements for Kaliber and
+  Zeugenzeile. Minimum three independent reviewers per item not reached:
+  T66 is the only independent reviewer on the six unchanged items (silent
+  page-only) = 1 of 3, so each needs two more independent non-owner reviewers;
+  for `Zeugenzeile` and `Kaliber`, T66's current-text supplement is partial
+  (three detailed questions only; quick verdicts not re-entered) = 1 of 3
+  partial, so each needs two more independent non-owner reviewers, preferably
+  full current-text read-aloud/rap reviews. Owner R1 is not counted. Recruiting
+  two more independent non-owner native speakers on the current page covers
+  all eight items.
 - Text revisions after reviewer 1 (2026-12-15): `Laufzettel` lines 1 and 8,
   `Spätschicht` line 8, `Kaliber` lines 21 and 30, `Zeugenzeile` line 21.
   The revised lines await native recheck; `Laufzettel` line 1 still reads

@@ -76,7 +76,7 @@ design. It is not a feature of any band, album, game or agency project.
 | Positioning: "a careful, opinionated workflow" | Adopted; honest current position | Keep unless listener evidence; no outcome claim implied |
 | "Better songs" / superiority over a baseline | Not shown: blind A/B round 1 7/15 (QUICK arm, pre-5.25.8), inside the pre-registered 0–8 stop-claim band; round 2 not run | R2 pre-registration: 5 briefs × 3 listeners = 15 judgments, pooled secondary n=30; complete and publish regardless. A larger 30–40-brief cluster-aware trial needs separate pre-registration; drop "better songs" if null |
 | Clean lead on v6.1 / stacking protocol | Not guaranteed: 4/10 clean vs v6 10/10 by `audio-listen` is a lead, not a result (earlier v6 takes not human-checked; later human pass heard crowd in 12/12 takes `audio-listen` passed); follow-up 1/14 clean (70 credits, 14 takes); stripped diagnostic 1/2 | Pre-registered human-listened render study: 3–4 packages × 2–3 generations; report all takes; separate lyric-caused from model-added defects; disclose stacking limitation; clean-rate gate before "clean lead on v6.1" |
-| Native naturalness / German quality | Not certified: only owner + one silent page reader on unshipped fixtures | 3 independent native German speakers on 10–12 fixed real current-skill outputs; minimum lower tier 2 independent natives, never owner + one; read-aloud/rap primary, page-only labelled separately; stop counting fixture reviews |
+| Native naturalness / German quality | Not certified: owner read-aloud/rap evidence (owner not independent for any item) plus one independent silent page-only reviewer (T66) on unshipped fixtures; no item meets 3 independent reviewers | 3 independent non-owner native German speakers on 10–12 fixed real current-skill outputs; minimum lower tier 2 independent natives, never owner + one; read-aloud/rap primary, page-only labelled separately; stop counting fixture reviews |
 | Checker precision / recall | Not measured; self-tests and audit probes only; public claims narrowed to short-list spot checks | Native-labelled 30–50 line checker precision/recall study |
 | Two-host loading | Not measured: only OpenCode recorded (rerun 8/12 loaded, 4 unassisted; W14-2 unassisted twice) | Second named host load rate; ≥95% two-host load gate; never claim two hosts before it |
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
@@ -100,9 +100,11 @@ design. It is not a feature of any band, album, game or agency project.
    with the latest first-changed commits and PR refs from the metadata
    rewrites. The local draft lives outside git in
    `taktwerk-business/reviews/skill-audits/`.
-3. **Evidence gates:** blind round 2, native review (Kaliber needs 2 more
-   non-owner reviewers; Zeugenzeile 1 more; T66's current-text supplements are
-   partial), human-listened render study, native-labelled checker study and a
+3. **Evidence gates:** blind round 2, native review (owner R1 is not
+   independent for any item; T66 is the only independent reviewer to date,
+   silent page-only, and the Kaliber/Zeugenzeile current-text supplements are
+   partial; every item needs two more independent non-owner reviewers),
+   human-listened render study, native-labelled checker study and a
    second-host load measurement. The owner's friend (Suno Pro/Premier tester)
    completed the no-credit read-only Suno UI/MCP check on 2026-12-22; the
    optional human-listened v6 vs v6.1 test was not run (needs explicit credit

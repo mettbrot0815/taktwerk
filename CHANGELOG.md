@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- 2026-12-23: Corrected native-review independence accounting in
+  `.github/eval/NATIVE-REVIEW.md`, `.github/eval/RESULTS.md`, `HANDOVER.md`
+  and the genre-expansion research notes: the repository owner (R1) is not an
+  independent reviewer for any item, not only `Kaliber`; T66 is the only
+  independent reviewer to date (silent page-only; supplements partial), so
+  every item needs two more independent non-owner reviewers. Docs-only; no
+  skill-content change, no manifest or version change.
 - 2026-12-23: Released 5.25.9: annotated tag `v5.25.9`, GitHub Release
   `Taktwerk 5.25.9` with `taktwerk-5.25.9.zip` (366,899 bytes, SHA-256
   `e6171335402edbb0cbaa2107ac04b3fa2302a3189f3efcdf9c9506b7f8cfa0ec`), and

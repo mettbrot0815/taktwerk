@@ -287,9 +287,10 @@ in examples, `.github/eval/`, `docs/v6-1-chorus-stacking.md`, `HANDOVER.md`):
 
 Also fact: there is **no** independent native review panel for any shipped
 fixture yet (minimum three independent native reviewers not met; reviewer 1 is
-the owner, with `Kaliber` non-independent; open B1/B6 in `RESEARCH-TODO.md`),
-and the repo's release blockers list native review, blind round 2 and a
-listened render (RELEASE.md §6). So the existing 36 cards are already far ahead
+the owner and therefore not independent for any item — corrected 2026-12-23;
+T66 is the only independent reviewer so far and is silent page-only — open
+B1/B6 in `RESEARCH-TODO.md`), and the repo's release blockers list native
+review, blind round 2 and a listened render (RELEASE.md §6). So the existing 36 cards are already far ahead
 of the evidence base. Adding more cards increases the number of untested
 recipes, not the number of validated genres.
 

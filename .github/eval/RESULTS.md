@@ -12,6 +12,14 @@ One conversation per case, archived.
 > predates the QUICK/DEEP split introduced in 5.11.7. Its recorded validator use
 > describes what that version did at the time; it is not a current requirement
 > that every finished lyric be checked. Current expectations live in `README.md`.
+>
+> **Independence correction (2026-12-23).** Reviewer 1 (R1) is the repository
+> owner and is not counted as an independent reviewer for any item, not only
+> `Kaliber`. Owner read-aloud/rap reviews stay recorded below as owner evidence.
+> T66 is the only independent reviewer to date (silent page-only; current-text
+> supplements for `Kaliber` and `Zeugenzeile` are partial). Every item therefore
+> has at most 1 of 3 independent reviewers; each item needs two more independent
+> non-owner reviewers.
 
 ## 2026-12-22 - Native German review, reviewer 2 (T66; silent page-only, gate still open)
 
@@ -25,9 +33,10 @@ ja`); the independence note is kept verbatim as `NEIN NIE!` (the page's
 optional note prompt gives "Kaliber früher gesehen?" as an example). Verdicts
 are recorded verbatim: `passt` = pass, `hakt` = concern; no `falsch` was used.
 
-This is the **second reviewer on six items** (Laufzettel, Rückgabe, Nicht
-rangehen, Spätschicht, Technique §1/§2, Technique §6) and the first page-only
-look at Kaliber and Zeugenzeile from someone other than the owner. **Caveat:**
+This is the **first independent reviewer on six items** (Laufzettel, Rückgabe,
+Nicht rangehen, Spätschicht, Technique §1/§2, Technique §6) and the first
+page-only look at Kaliber and Zeugenzeile from someone other than the owner.
+**Caveat:**
 in Kaliber and Zeugenzeile the quoted weakest lines and the natural-German /
 end-rhyme notes match the pre-2026-12-15 text (`ein Empfang`, `Schuh`,
 `dreh mich nicht` without `um`), while the hosted page shows the revised lines
@@ -52,22 +61,23 @@ reviewers yet and no passage is native-reviewed.
 ### Coverage after T66
 
 - **Six items (Laufzettel, Rückgabe, Nicht rangehen, Spätschicht, Technique
-  §1/§2, Technique §6):** R1 + T66 = 2 reviewers; **one more independent
-  reviewer each** to reach three. T66's `hakt` verdicts are concerns to
-  surface, not fails; no `falsch` was given.
-- **`Zeugenzeile`:** R1 counts (with the line-21 concern that was revised) and
-  T66's current-text supplement (three detailed questions) reads the current
-  text: **2 of 3 independent reviewers** on current text; **one more
-  independent reviewer** needed. T66 lists `leer / her` as a clear end rhyme
-  (L3-4), `Zeile / Zeile` as a motif repeat (L7, 13) and `stumm / um` as an
-  assonance/echo frame (L2, 16); the revised final line got no concern. The
-  unrhymed stretch reads as protocol realism but the middle (L5-12) is very
-  prosaic-dialogic and loses the 90-BPM drive. Cut-first: L4, L6, L14. R1's
-  recheck of revised L21 is not recorded.
-- **`Kaliber`:** R1 is not independent; T66's current-text supplement (three
-  detailed questions) is the **first non-owner current-text reviewer = 1 of 3**
-  (partial: no re-entered quick verdicts); **two more non-owner independent
-  reviewers** needed. The supplement calls the ending a prepared image
+  §1/§2, Technique §6):** T66 is the only independent reviewer (silent
+  page-only) = **1 of 3**; **two more independent non-owner reviewers each**
+  are needed. Owner R1 is not counted (corrected 2026-12-23). T66's `hakt`
+  verdicts are concerns to surface, not fails; no `falsch` was given.
+- **`Zeugenzeile`:** owner R1 is not counted, and T66's first export was on
+  the pre-revision text; T66's current-text supplement (three detailed
+  questions) = **1 of 3 partial** (quick verdicts not re-entered); **two more
+  independent non-owner reviewers** are needed on current text. T66 lists
+  `leer / her` as a clear end rhyme (L3-4), `Zeile / Zeile` as a motif repeat
+  (L7, 13) and `stumm / um` as an assonance/echo frame (L2, 16); the revised
+  final line got no concern. The unrhymed stretch reads as protocol realism
+  but the middle (L5-12) is very prosaic-dialogic and loses the 90-BPM drive.
+  Cut-first: L4, L6, L14. Owner R1's recheck of revised L21 is not recorded.
+- **`Kaliber`:** owner R1 is not independent for any item; T66's current-text
+  supplement (three detailed questions) is **1 of 3 partial** (no re-entered
+  quick verdicts); **two more non-owner independent reviewers** needed. The
+  supplement calls the ending a prepared image
   (Schuhkarton/Fotos/Zettel/Schublade, not a surprise prop), reads the change
   as taking over the father's role/trace (signature, oil, not taking the bus),
   confirms the spoken hook carries if pauses sit and that the changed last
@@ -222,15 +232,19 @@ the current fixture/W14 note calling it a non-rhyme is wrong. A3's claim is
 not counted as an over-claim. Reviewer-1's earlier confirmation of the false
 note is retracted pending recheck.
 
-## 2026-12-15 - Native German review, reviewer 1 of minimum 3 (gate still open)
+## 2026-12-15 - Native German review, reviewer 1 (owner; read-aloud/rap, not independent)
 
 One native German speaker (repository owner; Standarddeutsch, North/Middle
 German colouring) reviewed the eight items in `NATIVE-REVIEW.md` in a chat
 session on 2026-12-15, reading aloud and rapping the boom-bap items at the
-stated tempo. This is **reviewer 1 of the minimum three independent reviewers**
-required by the packet; no passage is native-reviewed yet. The reviewer was
-independent for all items except `Kaliber`, where the earlier owner page-only
-edit makes this row non-independent.
+stated tempo. This is an **owner review, not an independent reviewer** under
+the packet's independence rule (owner-authored/owner-edited material; corrected
+2026-12-23, previously described as reviewer 1 of the minimum three). It is
+recorded as owner evidence and does not count toward the three-independent-
+reviewer threshold; no passage is native-reviewed yet.
+
+All rows below are owner evidence and are not counted as independent for any
+item.
 
 | Item | Reviewer | Role / region | Date | Natural German | Stress / sayability | Rhyme label correct | Meaning follows | Read | Best line | Weakest line | Comment |
 |---|---|---|---|---|---|---|---|---|---|---|---|
