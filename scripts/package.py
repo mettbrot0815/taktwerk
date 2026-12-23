@@ -39,6 +39,11 @@ INSTALL = """TAKTWERK - INSTALL
    Gemini CLI:  ~/.gemini/skills/taktwerk
 3. Restart the agent and ask: Which skill did you use?
    If the answer is none, the folder is in the wrong place.
+   Codex CLI 0.176.0+ omits skill descriptions from the initial list by
+   default: invoke $taktwerk or set omit_skill_descriptions = false under
+   [features] in ~/.codex/config.toml if it does not auto-trigger. Only
+   OpenCode has recorded load/behaviour runs; other hosts are format-compatible
+   but untested (see references/known-issues.md section 4).
 4. Read README.md, then TESTING.md for the 15-minute session and the report form.
 5. To update: replace the whole folder with a newer package. Check first with
    python scripts/check_update.py.

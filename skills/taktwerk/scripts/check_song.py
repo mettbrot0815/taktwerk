@@ -230,13 +230,13 @@ STACK_RE = re.compile(
 HALL_RE = re.compile(r"\b(?:reverb|hall|cathedral|cavernous)\b", re.I)
 AD_LIB_RE = re.compile(r"\b(?:ad[- ]?libs?|adlibs?)\b", re.I)
 HOOK_KINDS = ("chorus", "final chorus", "hook")
-# v6.1 clean-lead risk vocabulary from references/suno.md §4 and genres.md §1
+# v6.1 clean-lead risk vocabulary from references/suno.md §1 and genres.md §1
 # (practice, not a guarantee; a deliberate wall or wet room stays possible).
 # Generic words that are common in ordinary style prose ("big heart",
 # "living room recording") are matched only with a production noun. This is a
 # spot check for explicit cues, not language understanding.
 STYLE_RISK_RE = re.compile(
-    r"\b(?:anthem|anthemic|stadium|arena|festival|live|concert|hall|reverb|"
+    r"\b(?:anthem|anthemic|stadium|arena|festival|concert|hall|reverb|"
     r"echo|cathedral|cavernous|choirs?|crowds?|gang\s+vocals?|group\s+vocals?|"
     r"gang\s+(?:shouts?|chants?)|call[- ]and[- ]response|singalong|chant|"
     r"harmon(?:y|ies)|layered|stacked|doubled|double[- ]track(?:ed|ing)?|"

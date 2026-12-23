@@ -2,7 +2,7 @@
 
 Evidence base for the stacking guard in `skills/taktwerk/scripts/check_song.py`
 and `skills/taktwerk/scripts/check_jobs.py`, and for the stacking rules in
-`skills/taktwerk/references/suno.md` (§4, §6–§9) and
+`skills/taktwerk/references/suno.md` (§1, §6–§9) and
 `skills/taktwerk/references/genres.md` (§1–§3). All runs are original test
 songs, rendered in Suno Custom (Advanced) mode in December 2026. No lyrics,
 link IDs or private paths are reproduced here.
@@ -135,7 +135,7 @@ on all ten clips.
    was not recorded. Check your own picker. If it lists v6 and the hook must
    stay a single dry lead, v6 was the better control in these runs (R3 10/10
    automated clean, see the caveat above). If v6 is gone, use the clean-lead
-   protocol in `references/suno.md` §4: positive solo dry target, chorus lift
+   checklist in `references/suno.md` §1: positive solo dry target, chorus lift
    in instruments, no risk words, solo cues on hook sections, and
    retries/repair. On v6.1, stripping every trigger and widening Exclude still
    left only 4/10 fully clean by `audio-listen` (R2), with the same caveat.

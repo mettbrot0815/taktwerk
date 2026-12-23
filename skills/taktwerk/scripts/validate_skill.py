@@ -186,15 +186,16 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     lines = len(text.splitlines())
     if lines > 500:
         errors.append(f"SKILL.md is {lines} lines; keep it under 500")
-    # Rough token estimate (~4 chars/token). The Agent Skills specification
-    # recommends <500 lines and <~5,000 instruction tokens. This chars/4
-    # estimate is only a rough local hint and undercounts German compounds
-    # (measured 2026-12-22: 27,374 chars -> 6,844 est. vs 7,008 cl100k_base
-    # and 6,940 o200k_base). CI runs `--tokens` with tiktoken to measure real
-    # BPE tokens and fails above 5,000 cl100k_base. Warn past the
-    # recommendation here; error only past the 8,000 project cap so the line
-    # limit stays the binding stdlib guardrail.
-    token_estimate = len(body) // 4
+    # Rough token estimate (~3.85 chars/token for mixed German/English prose).
+    # The Agent Skills specification recommends <500 lines and <~5,000
+    # instruction tokens. This local hint undercounted German compounds:
+    # measured 2026-12-22, 27,374 chars gave 6,844 with chars/4 against
+    # 7,008 cl100k_base and 6,940 o200k_base; 2026-12-23, 17,206 chars gave
+    # 4,301 vs 4,484 cl100k_base (0.26 tokens/char). CI runs `--tokens` with
+    # tiktoken to measure real BPE tokens and fails above 5,000 cl100k_base.
+    # Warn past the recommendation here; error only past the 8,000 project cap
+    # so the line limit stays the binding stdlib guardrail.
+    token_estimate = int(len(body) * 0.26)
     warnings: list[str] = []
     if token_estimate > 8000:
         errors.append(
@@ -416,7 +417,7 @@ def self_test() -> int:
             manifest_skill
         )[0]
         # Token budget: warn past the spec's ~5,000 recommendation, error
-        # only past the 8,000 project cap (chars/4 estimate).
+        # only past the 8,000 project cap (0.26 tokens/char estimate).
         assert not check_skill(good)[1].get("warnings")
         warn_skill = make("warnskill", _skill_text(name="warnskill", extra="word " * 5000))
         warn_errors, warn_stats = check_skill(warn_skill)
@@ -522,6 +523,11 @@ def main(argv: list[str]) -> int:
             f"tokens: cl100k_base {counts['cl100k_base']} / o200k_base {counts['o200k_base']} "
             f"(limit {TOKEN_LIMIT} cl100k_base)"
         )
+        if 4700 < counts["cl100k_base"] <= TOKEN_LIMIT:
+            print(
+                f"warning: only {TOKEN_LIMIT - counts['cl100k_base']} tokens below the "
+                f"{TOKEN_LIMIT} limit; trim toward 4,500 for headroom"
+            )
         if counts["cl100k_base"] > TOKEN_LIMIT:
             print(
                 f"ERROR SKILL.md body is {counts['cl100k_base']} cl100k_base tokens; "
