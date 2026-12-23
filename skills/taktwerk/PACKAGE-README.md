@@ -60,19 +60,23 @@ python scripts/check_update.py
 ```
 
 It is read-only and compares the local version, `SKILL.md` and shipped-files
-manifest with `main`. Exit 0 means current, 1 means an update exists
-(including different skill text or shipped files at the same version), 2 means
-it could not check (offline, timeout).
+manifest with `main` (or `--ref vX.Y.Z` for a release tag). Exit 0 means
+current, 1 means an update exists (including different skill text or shipped
+files at the same version), 2 means it could not check (offline, timeout).
+The check is advisory; update from a pinned tag or verified zip.
 
-**From this zip.** Download the new package and replace the whole `taktwerk`
-folder. Do not merge old and new files.
+**From this zip.** Download the new package plus `SHA256SUMS` from the GitHub
+Release, run `sha256sum -c SHA256SUMS` and
+`gh attestation verify taktwerk-<version>.zip --repo mettbrot0815/taktwerk`,
+then replace the whole `taktwerk` folder. Do not merge old and new files.
 
 **With the Skills CLI.**
 
 ```sh
-npx skills check -g --source mettbrot0815/taktwerk
-npx skills update -g --source mettbrot0815/taktwerk
+npx skills add mettbrot0815/taktwerk@v5.25.12 --agent opencode --global
 ```
+
+A release tag is reproducible; omit the tag only if you intend to track `main`.
 
 **From a git clone.** The repository keeps the skill in `skills/taktwerk/`;
 pull the repository, then refresh your copy or link to that folder:

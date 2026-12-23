@@ -142,11 +142,15 @@ packages (and some models), and run only after an explicit yes.
 (experimental).** Core stdlib checks run on all three in CI; optional G2P/audio
 tools are supported on Windows only.
 
-The one command with the [Skills CLI](https://github.com/vercel-labs/skills):
+The one command with the [Skills CLI](https://github.com/vercel-labs/skills),
+pinned to a release tag (recommended):
 
 ```sh
-npx skills add mettbrot0815/taktwerk
+npx skills add mettbrot0815/taktwerk@v5.25.12 --agent opencode --global
 ```
+
+Omit `@v5.25.12` to follow `main`; a pinned tag is reproducible and can be
+checked against the release's `SHA256SUMS` and build attestation (below).
 
 The skill lives in its own folder, `skills/taktwerk/`, so the CLI installs only
 that folder - not `.github/`, the handover, maintainer scripts or fixtures. It
@@ -185,6 +189,21 @@ first task. If the answer is `none`, the folder is in the wrong place. If your
 client does not auto-load skills, tell it to read `SKILL.md` at the start of a
 songwriting session.
 
+### Verify a release
+
+Every `v*` tag is built by `.github/workflows/release.yml` from that tagged
+commit and publishes three assets: `taktwerk-X.Y.Z.zip`, `SHA256SUMS`, and a
+GitHub build attestation. To verify a package you downloaded:
+
+```sh
+sha256sum -c SHA256SUMS
+gh attestation verify taktwerk-5.25.12.zip --repo mettbrot0815/taktwerk
+```
+
+The zip's `metadata.manifest_sha256` still catches stale shipped files, but the
+release checksum and attestation are the provenance record: prefer a pinned tag
+(`@v5.25.12`) or the verified zip over an unpinned branch install.
+
 ## Keeping it current
 
 If you installed with the Skills CLI, its lock file tracks the commit:
@@ -216,14 +235,16 @@ python scripts/check_update.py --json
 
 It compares the local `metadata.version`, `SKILL.md` and
 `metadata.manifest_sha256` (a SHA-256 over every other shipped file in the
-folder) with `main`, and never downloads or installs anything. A higher
-upstream version is an update; at an equal version, differing upstream skill
-text or a differing shipped-files manifest is also reported as an update, so
-reference-only, doc-only or post-tag commits cannot hide fixes. Exit 0 =
-current (or this copy is ahead), 1 = update available, 2 = could not check
-(offline, timeout, unreadable response). It sends one GET to
-raw.githubusercontent.com; `--url` is an explicit override for another HTTPS
-mirror. The rest of the core stays offline.
+folder) with `main` (or `--ref v5.25.12` for a tag), and never downloads or
+installs anything. A higher upstream version is an update; at an equal
+version, differing upstream skill text or a differing shipped-files manifest
+is also reported as an update, so reference-only, doc-only or post-tag commits
+cannot hide fixes. Exit 0 = current (or this copy is ahead), 1 = update
+available, 2 = could not check (offline, timeout, unreadable response). It
+sends one GET to raw.githubusercontent.com; `--url` is an explicit override
+for another HTTPS mirror, and cannot be combined with `--ref`. The check is
+advisory: install a pinned tag or zip and verify its checksum/attestation. The
+rest of the core stays offline.
 
 ## The checker
 
