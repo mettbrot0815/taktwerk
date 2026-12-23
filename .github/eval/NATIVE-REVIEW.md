@@ -88,16 +88,19 @@ and would anchor the answer. Compare afterwards.
 the current fixture/example texts by `.github/eval/human/make_native_review.py`.
 It presents the same eight items in a short local form: one read-mode choice
 (still/laut/gerappt), four quick verdicts (natural German, stress/sayability,
-rhyme label or rhyme design, sense) and one note per text. Passages show line
-numbers; "Reime & Annotationen" reads "Reimklang / -design (keine Annotation)"
-on items without formal rhyme annotations. The detailed questions and
-annotation checks sit in a collapsed help block; progress saving and
-JSON/text export stay local. The export JSON keeps the v2 schema and adds
-`pack` (`full` or `a`–`e`), `pageRevision` (`2026-12-23` for this instrument
-revision) and reviewer `writeUpHelp`; the export confirms missing metadata or a
-blank read mode before downloading and the filename includes the pack. CI
-checks the generated copy with `--check` and `--self-test`. Do not send
-`RESULTS.md` or the audit files before submission either.
+rhyme label or rhyme design, sense) and one note per text. Each verdict offers
+`passt` / `hakt` / `falsch` / `weiß nicht` (`uncertain`) so a reviewer can stay
+neutral instead of guessing. Passages show line numbers; "Reime &
+Annotationen" reads "Reimklang / -design (keine Annotation)" on items without
+formal rhyme annotations. The detailed questions and annotation checks sit in
+a collapsed help block; progress saving and JSON/text export stay local. The
+export JSON keeps the v2 schema and adds `pack` (`full` or `a`–`e`),
+`pageRevision` (`2026-12-23-r2` for the current questionnaire revision; the
+earlier errata revision was `2026-12-23`) and reviewer `writeUpHelp`; the
+export confirms missing metadata or a blank read mode before downloading and
+the filename includes the pack. CI checks the generated copy with `--check`
+and `--self-test`. Do not send `RESULTS.md` or the audit files before
+submission either.
 
 **Quick packs (2026-12-23, one text or two short texts each, ca. 3–8 minutes).**
 A reviewer does not have to read all eight items in one sitting. The same
@@ -157,8 +160,8 @@ These are the points the maintainers are least sure about. Answer them directly.
 
 **Nicht rangehen (trap)**
 - Does the repetition build pressure, or does it read as filler on the page?
-- Is `mir wird davon flau` something this speaker would say in 2026, or is it
-  dated?
+- Is `mir wird davon flau` something this speaker would say in 2026, or does
+  it sound too soft/set for the trap register?
 - Is the unopened bank letter a second pressure point or an unrelated prop?
 
 **Spätschicht (street portrait)**
@@ -185,8 +188,9 @@ These are the points the maintainers are least sure about. Answer them directly.
 
 ## 6. Recording form
 
-Copy one row per item per reviewer. Use `pass`, `concern` or `fail` for each
-dimension; add the exact line.
+Copy one row per item per reviewer. Use `pass`, `concern`, `fail` or
+`uncertain` ("weiß nicht") for each dimension; add the exact line. Never infer
+a missing value: a blank stays "not answered".
 
 | Item | Reviewer | Role / region | Date | Natural German | Stress / sayability | Rhyme label correct | Meaning follows | Read | Best line | Weakest line | Comment |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -295,6 +299,18 @@ dimension; add the exact line.
   remain the records as returned; confirmations of the withdrawn `aus / auf`
   wording do not validate the current last couplet. Any question/annotation
   edit is an instrument change and is recorded as such, not as a lyric change.
+- Questionnaire revision `2026-12-23-r2` (no lyric text change; page revision
+  `2026-12-23-r2`): compound questions were split into single questions
+  (Technik §1+§2 4→5, including the §2 pair as its own question; Technik §6
+  4→6, separating rhyme annotations and stress sketches; Kaliber 3→4,
+  separating speaker/change from the prepared-vs-surprise question; Zeugenzeile
+  3→5, separating speaker/topic from change and rhyme perception from the
+  unrhymed-stretch question). IPA/jargon removed from question text (details
+  stay in the collapsed annotation block); the Nicht-rangehen "dated?" question
+  now asks about register fit. The reviewer page adds a neutral `weiß nicht`
+  (`uncertain`) verdict button; v2 schema-compatible (new allowed value
+  `uncertain`, additive). Existing human returns and batch-1/2 prompts keep
+  their earlier wording.
 - Coverage wording guardrail: whenever the six items' count is quoted, keep
   the qualifiers - three independent reviewer records, one metadata-incomplete
   free-text record with AI-assisted write-up, page/unspecified-read only,

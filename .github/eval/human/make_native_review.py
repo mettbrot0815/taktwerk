@@ -33,7 +33,7 @@ KALIBER = ROOT / "examples" / "example-de.txt"
 ZEUGENZEILE = ROOT / "examples" / "example-de-rap-16.txt"
 ITEMS_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_ITEMS__"
 PACK_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_PACK__"
-PAGE_REVISION = "2026-12-23"
+PAGE_REVISION = "2026-12-23-r2"
 MAIN_PACK = {
     "id": "",
     "revision": PAGE_REVISION,
@@ -215,7 +215,7 @@ def build_items() -> list[dict]:
                 "Baut die Wiederholung Druck auf – oder wirkt sie auf der Seite (ohne "
                 "Beat) wie Füllsel?",
                 "Würde diese Sprecherfigur 2026 „mir wird davon flau“ sagen – oder "
-                "klingt es veraltet?",
+                "klingt das zu weich/gesetzt für das Trap-Register?",
                 "Ist der ungeöffnete Bankbrief ein zweiter Druckpunkt oder ein "
                 "unverbundenes Requisit?",
             ],
@@ -247,12 +247,15 @@ def build_items() -> list[dict]:
             "subtitle": "Binnenreim & einsilbiger Reim · 90 BPM",
             "text": tech_12,
             "questions": [
-                "Ist „Spalte / halte“ ein verteidigbarer zweisilbiger Binnenreim auf /altə/?",
+                "Ist „Spalte / halte“ ein verteidigbarer zweisilbiger Binnenreim "
+                "(Reimteil „-alte“)?",
                 "Sind „Offene Posten / doppelte Kosten“ ein sauberer zweisilbiger "
-                "Binnenreim auf [ɔstn̩] (beide kurzes offenes /ɔ/)?",
+                "Binnenreim (Posten/Kosten, beide mit kurzem offenem o-Laut)?",
                 "Ist „kalkuliert / notiert / halbiert“ eine einsilbige Reimkette auf "
-                "/iːɐ̯t/ (kalkuliert innen, notiert/halbiert am Zeilenende; kein Multi)? "
-                "Und §2: „kalkuliert / notiert“ einsilbiger Reim, kein dreisilbiger Multi?",
+                "„-iert“ (kalkuliert innen, notiert/halbiert am Zeilenende) – also "
+                "kein mehrsilbiger Reim?",
+                "Stimmt es, dass „kalkuliert / notiert“ in §2 nur ein einsilbiger Reim "
+                "auf -liert / -tiert ist – kein dreisilbiger Reim?",
                 "Decken sich die Betonungsskizzen (SPAL-te, HAL-te, SAU-ber, "
                 "kal-ku-LIERT, no-TIERT) mit deiner natürlichen Betonung?",
             ],
@@ -287,11 +290,13 @@ def build_items() -> list[dict]:
                 "gehetzt zu klingen?",
                 "Ist „für mich ist’s halber Lohn“ für diese Sprecherfigur glaubwürdige "
                 "gesprochene Verdichtung?",
-                "Stimmen die Annotationen: Kunden / Stunden = zweisilbiger Binnenreim "
-                "/ʊndən/; Bericht / Gesicht = einsilbiger Endreim /ɪçt/; "
-                "rausgerechnet / angerechnet = nur morphologischer Parallelismus, kein "
-                "Reim (Akzent RAUS- / AN-); Lohn / falsch = kein Reim; Betonung KUN-den, "
-                "STUN-den, RAUS/AN, beRICHT, GeSICHT?",
+                "Stimmen die Reimannotationen: „Kunden / Stunden“ = zweisilbiger "
+                "Binnenreim, „Bericht / Gesicht“ = einsilbiger Endreim?",
+                "Stimmt die Einordnung, dass „rausgerechnet / angerechnet“ nur ein "
+                "morphologischer Parallelismus ist (kein Reim, weil die Hauptbetonung "
+                "auf RAUS- bzw. AN- liegt) und „Lohn / falsch“ kein Reim ist?",
+                "Decken sich die Betonungsskizzen (KUN-den, STUN-den, RAUS/AN, "
+                "beRICHT, GeSICHT) mit deiner natürlichen Betonung?",
                 "Ist „Der Druck war falsch“ als Auflösung zu bequem – oder eine "
                 "funktionierende Ausrede?",
             ],
@@ -325,8 +330,9 @@ def build_items() -> list[dict]:
             "note": "Hinweis: Der Eigentümer hat Kaliber früher seitenweise bearbeitet. "
             "Bist du unabhängig davon? Bitte oben unter „Hinweis (optional)“ vermerken.",
             "questions": [
-                "Wer spricht, was verändert sich – und endet der Text auf einem "
-                "vorbereiteten Bild oder auf einer Überraschungs-Requisite?",
+                "Wer spricht – und was verändert sich im Lauf des Textes?",
+                "Endet der Text auf einem vorbereiteten Bild oder auf einer "
+                "Überraschungs-Requisite? Begründe kurz.",
                 "Welche Zeilen würdest du zuerst streichen – und warum?",
                 "Landet der gesprochene Hook – und zahlt die geänderte letzte Zeile ein?",
             ],
@@ -342,9 +348,10 @@ def build_items() -> list[dict]:
             "text": review_text(zeugenzeile),
             "note": "Diese Zeile prüft Sprache und Endreim-Design, nicht das Renderverhalten.",
             "questions": [
-                "Wer spricht, worum geht es, was verändert sich?",
-                "Welche Zeilenenden hörst du als Reim, als unreinen Reim oder als "
-                "keinen Reim? Hilft die ungereimte Strecke oder wirkt sie gebrochen?",
+                "Wer spricht – und worum geht es?",
+                "Was verändert sich im Lauf des Textes?",
+                "Welche Zeilenenden hörst du als Reim, als unreinen Reim oder als keinen Reim?",
+                "Hilft die ungereimte Strecke oder wirkt sie gebrochen?",
                 "Welche Zeilen würdest du zuerst streichen – und warum?",
             ],
             "annotations": [
@@ -448,6 +455,14 @@ def self_test() -> int:
     assert "wer du bist" not in by_id["laufzettel"]["annotations"][0]
     assert "weder Reim noch Assonanz" in by_id["spaetschicht"]["questions"][2]
     assert "aus / auf" not in json.dumps(items, ensure_ascii=False)
+    assert "zu weich/gesetzt" in by_id["nicht-rangehen"]["questions"][1]
+    assert len(by_id["technik-1-2"]["questions"]) == 5
+    assert len(by_id["technik-6"]["questions"]) == 6
+    assert len(by_id["kaliber"]["questions"]) == 4
+    assert len(by_id["zeugenzeile"]["questions"]) == 5
+    assert any("kein mehrsilbiger Reim" in q for q in by_id["technik-1-2"]["questions"])
+    assert any("kein dreisilbiger Reim" in q for q in by_id["technik-1-2"]["questions"])
+    assert any("Nebenton" in a for a in tech_6["annotations"])
     assert "Nebenton" in tech_6["annotations"][2]
     assert tech_6["text"].startswith("Du zählst die Kunden")
     assert "Dann änderst du die Zahl ganz still" in tech_6["text"]
@@ -519,6 +534,7 @@ def self_test() -> int:
         "renderPassage",
         "collectGaps",
         'pack: PACK.id || "full"',
+        '["uncertain", "weiß nicht"]',
     ):
         assert marker in template_text, marker
     for old_english in (
