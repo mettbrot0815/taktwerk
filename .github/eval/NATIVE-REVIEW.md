@@ -173,34 +173,35 @@ dimension; add the exact line.
   covered all eight items. It is recorded as **owner evidence, not independent**
   for any item (owner-authored/owner-edited material) and does not count toward
   the three-independent-reviewer threshold (corrected 2026-12-23).
-- Independent reviewers recruited: **2 of minimum 3** — reviewer code T66
-  (Hörer; Standarddeutsch) returned all eight items on 2026-12-22 (review dated
-  2026-12-20), self-declared independent (`Unabhängig: ja`; note verbatim
-  `NEIN NIE!`), **silent page read only** (`still gelesen`, no read-aloud or
-  rap). T66 confirmed on 2026-12-22 that `Kaliber` and `Zeugenzeile` were first
-  reviewed on the pre-revision text and then returned current-text answers to
-  the three detailed questions for both items (supplements in `RESULTS.md`;
-  partial - quick verdicts not re-entered). Reviewer code r369 (Hörer;
-  Frankfurt) returned all eight items on 2026-12-23 by JSON export (review
-  dated 2026-12-23), self-declared independent (`independent: true`; note
-  `nein`), **silent page only** (`readMode: page` on seven items; field blank
-  on Technik §1 + §2), no read-aloud or rap; no `fail` given.
-- Verdicts recorded: owner review, T66 and r369; findings in `RESULTS.md` under
-  `2026-12-15 - Native German review, reviewer 1 (owner; read-aloud/rap, not
-  independent)`, `2026-12-22 - Native German review, reviewer 2 (T66; silent
-  page-only, gate still open)` and `2026-12-23 - Native German review, r369
-  (silent page-only; gate still open)`, with T66 supplements for Kaliber and
-  Zeugenzeile. Minimum three independent reviewers per item not reached: the
-  six unchanged items have T66 + r369 = 2 of 3 independent (both silent
-  page-only), so each needs one more independent non-owner reviewer. For
-  `Kaliber` and `Zeugenzeile`, r369 is 1 of 3 full on the current text and
-  T66's current-text supplement is partial (three detailed questions only;
-  quick verdicts not re-entered); each needs one more full independent
-  non-owner reviewer on current text, preferably read aloud/rapped (re-enter
-  T66's quick verdicts if a three-full-verdict panel is required). Owner R1 is
-  not counted. Recruiting one more full independent non-owner native speaker
-  on the current page brings the six unchanged items to 3 of 3 and gives
-  Kaliber/Zeugenzeile 2 full + T66 partial.
+- Independent reviewers recruited: **3 of minimum 3 records** — reviewer code
+  T66 (Hörer; Standarddeutsch) returned all eight items on 2026-12-22 (review
+  dated 2026-12-20), self-declared independent (`Unabhängig: ja`; note
+  verbatim `NEIN NIE!`), **silent page read only** (`still gelesen`, no
+  read-aloud or rap). T66 confirmed on 2026-12-22 that `Kaliber` and
+  `Zeugenzeile` were first reviewed on the pre-revision text and then returned
+  current-text answers to the three detailed questions for both items
+  (supplements in `RESULTS.md`; partial - quick verdicts not re-entered).
+  Reviewer code r369 (Hörer; Frankfurt) returned all eight items on 2026-12-23
+  by JSON export (review dated 2026-12-23), self-declared independent
+  (`independent: true`; note `nein`), **silent page only** (`readMode: page`
+  on seven items; field blank on Technik §1 + §2), no read-aloud or rap; no
+  `fail` given. `R-2026-12-20` (code assigned; free-text return dated
+  2026-12-20, recovered 2026-12-23) covers all eight items; the owner
+  confirmed the reviewer used AI only to write down his own verdicts; role,
+  region/variety, read mode and self-declared independence were not recorded.
+- Verdicts recorded: owner review, T66, r369 and R-2026-12-20; findings in
+  `RESULTS.md` under the 2026-12-15, 2026-12-20, 2026-12-22 and 2026-12-23
+  native-review headings, with T66 supplements for Kaliber and Zeugenzeile.
+  Coverage: the six unchanged items (Laufzettel, Rückgabe, Nicht rangehen,
+  Spätschicht, Technique §1/§2, Technique §6) have **3 of 3 independent
+  reviewer records** at the page/unspecified-read level (T66 and r369 silent
+  page-only; R-2026-12-20 free-text, read mode not recorded); concerns remain
+  open. `Kaliber` and `Zeugenzeile` have r369 + R-2026-12-20 = **2 full
+  current-text records** plus T66's partial supplement; each needs one more
+  full independent non-owner reviewer on current text (or T66's quick verdicts
+  re-entered). Owner R1 is not counted. No independent read-aloud/rap
+  performance evidence exists for any item; no passage is certified for
+  performance or as a quality gold standard.
 - Text revisions after reviewer 1 (2026-12-15): `Laufzettel` lines 1 and 8,
   `Spätschicht` line 8, `Kaliber` lines 21 and 30, `Zeugenzeile` line 21.
   The revised lines await native recheck; `Laufzettel` line 1 still reads

@@ -13,15 +13,17 @@ One conversation per case, archived.
 > describes what that version did at the time; it is not a current requirement
 > that every finished lyric be checked. Current expectations live in `README.md`.
 >
-> **Independence and coverage correction (2026-12-23).** Reviewer 1 (R1) is the
+> **Independence and coverage update (2026-12-23).** Reviewer 1 (R1) is the
 > repository owner and is not counted as an independent reviewer for any item,
 > not only `Kaliber`. Owner read-aloud/rap reviews stay recorded below as owner
-> evidence. T66 and r369 are the independent reviewers to date (both silent
-> page-only; T66's `Kaliber`/`Zeugenzeile` current-text supplements are
-> partial). Six items have 2 of 3 independent inputs; `Kaliber` and
-> `Zeugenzeile` have 1 full plus one partial. No item has three independent
-> reviewers yet; every item needs at least one more full independent non-owner
-> reviewer.
+> evidence. Independent reviewer records to date: T66 and r369 (both silent
+> page-only), and `R-2026-12-20` (free-text return written down with AI
+> assistance from the reviewer's own verdicts; read mode and role/region not
+> recorded). Six items now have 3 of 3 independent reviewer records at the
+> page/unspecified-read level, with concerns still open; `Kaliber` and
+> `Zeugenzeile` have 2 full current-text records plus T66's partial supplement.
+> No independent read-aloud/rap performance evidence exists; no passage is
+> certified for performance or as a quality gold standard.
 
 ## 2026-12-23 - Native German review, r369 (silent page-only; gate still open)
 
@@ -49,6 +51,9 @@ verbatim below (line breaks flattened).
 | Zeugenzeile | r369 | Hörer; Frankfurt | 2026-12-23 | pass | concern | concern | pass | page | - | - | also keine ahnung, gefällt mir gar nicht. so beim lesen reimt sich nicht viel und sowieso dieser langer dialog und immer wieder; er sagt, ich sag, ich mag das nciht. |
 
 ### Coverage after r369 (2026-12-23)
+
+Snapshot before `R-2026-12-20` was recovered; see
+`Coverage after R-2026-12-20` below for the current counts.
 
 Owner R1 is not counted as an independent reviewer for any item.
 
@@ -285,6 +290,80 @@ is a valid standard-German rhyme (`[ˈpɔstn̩]`, `[ˈkɔstn̩]`, both short ope
 the current fixture/W14 note calling it a non-rhyme is wrong. A3's claim is
 not counted as an over-claim. Reviewer-1's earlier confirmation of the false
 note is retracted pending recheck.
+
+## 2026-12-20 - Native German review, R-2026-12-20 (free-text; AI-assisted write-up of reviewer's own verdicts; read mode not recorded)
+
+Reviewer code `R-2026-12-20` (assigned by the maintainer because the free-text
+return had no header; returned 2026-12-20 through the owner; raw text kept
+privately in `out/b1-returns/R-2026-12-20.txt`, not committed; SHA-256
+`ea5914c0351ca6eab7fa590eaf5c9e5ae1b5684147500c28950fd2aad04c4e2e`)
+reviewed all eight items. The return ends with `Gesamtfazit (KI-Sicht)`; the
+owner confirmed with the reviewer on 2026-12-23 that AI was used only to write
+down the reviewer's own verdicts, so it is recorded as the reviewer's verdicts
+and not rejected as AI opinion. Role, region/variety, read mode and
+self-declared independence were not in the return; no read-aloud or rapped
+pass is claimed. Verdicts below are recorded from the free-text return;
+concerns are findings, not fails (no `falsch` was stated).
+
+- **Laufzettel:** natural concern — `Du kommst mit deinem Lebenslauf, als wär
+  er ein Beleg` reads "eher geschrieben als spontan gesprochen", academic; the
+  beat-drop line lands only partly without context; `Angst ... im Türrahmen`
+  is a familiar personification; overall "sauberer, technisch präziser
+  Battle-Text ... stellenweise etwas geschrieben".
+- **Rückgabe:** physical sequence very followable ("filmisch und logisch");
+  `Sie öffnet erst, als ich die Haustür hinter mir hab` is natural spoken
+  German ("einer der besten im gesamten Set"); overall strong restrained
+  storytelling.
+- **Nicht rangehen:** repetition reads as filler on the page, can build
+  pressure only with beat/delivery; `mir wird davon flau` is dated/literary;
+  the bank letter works as a second pressure point but is underdeveloped;
+  overall atmospheric but thinner than the others.
+- **Spätschicht:** kiosk → bus → kiosk reads as one closed scene; the closing
+  line is quiet/soft but fits as a fade, not a hard punch; `aus / auf` is
+  correctly assonance, not end rhyme; overall nice restrained portrait,
+  dramatically somewhat flat.
+- **Technik §1 + §2:** confirms `Spalte / halte` (two-syllable internal rhyme
+  on `/altə/`), `Offene Posten / doppelte Kosten` (`[ɔstn̩]`, short open /ɔ/),
+  `kalkuliert / notiert / halbiert` as a one-syllable chain on `/iːɐ̯t/` (not a
+  multi), and the stress sketches; technically clean and didactic.
+- **Technik §6:** first four lines "passen voraussichtlich" into one bar each
+  at 90 BPM; `für mich ist's halber Lohn` credible; confirms `Kunden / Stunden`,
+  `Bericht / Gesicht`, `rausgerechnet / angerechnet` as parallel not rhyme,
+  `Lohn / falsch` no rhyme and the stress marks; `Der Druck war falsch` is a
+  convenient resolution; overall technically clean.
+- **Kaliber:** adult son, police, returns home; ending is a prepared image
+  (the `Nicht laden` note remains); cut-first: the oil/table detail and one of
+  the two bus mentions; spoken hook lands dry/unsentimental; changed last line
+  `Sein Zettel bleibt hier` pays in; called the strongest text in the set.
+- **Zeugenzeile:** worker refuses to sign a whitewashing reference, the
+  Meister forges his name; lists rhymes/near-rhymes and non-rhymes (including
+  `nicht / Stift` near, `Schicht / um` no rhyme); the unrhymed stretches work
+  as documentary dryness; cut-first `Scheiß auf die Zeugenzeile, ich geb sie
+  nicht her`; credible work scene.
+- **Reviewer's overall ranking:** strongest Rückgabe, Kaliber and the two
+  Technique pieces; weakest Nicht rangehen.
+
+### Coverage after R-2026-12-20 (recorded 2026-12-23)
+
+- **Six items (Laufzettel, Rückgabe, Nicht rangehen, Spätschicht, Technique
+  §1/§2, Technique §6):** T66 + r369 + R-2026-12-20 = **3 of 3 independent
+  reviewer records** at the page/unspecified-read level (T66 and r369 silent
+  page-only; R-2026-12-20 free-text, read mode not recorded). The minimum
+  reviewer count is reached for these six items; concerns remain open and no
+  independent read-aloud/rap performance evidence exists, so no performance
+  verdict is claimed. Missing reviewer role/region metadata should be filled
+  if the reviewer supplies it.
+- **`Kaliber`:** r369 (full page-only) + R-2026-12-20 (free-text) = **2 full
+  independent current-text reviewers**; T66's supplement remains partial
+  (three detailed questions only). Needs one more full independent non-owner
+  reviewer on current text (or T66's quick verdicts re-entered) to reach three
+  full.
+- **`Zeugenzeile`:** r369 (full page-only) + R-2026-12-20 (free-text) = **2
+  full independent current-text reviewers**; T66's supplement remains partial.
+  Needs one more full independent non-owner reviewer on current text (or
+  T66's quick verdicts re-entered).
+- No independent read-aloud/rap pass exists for any item; owner R1 remains
+  excluded from independent counts.
 
 ## 2026-12-15 - Native German review, reviewer 1 (owner; read-aloud/rap, not independent)
 

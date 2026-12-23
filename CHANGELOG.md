@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- 2026-12-23: Recovered and recorded native reviewer `R-2026-12-20` after
+  confirming with the reviewer that AI was used only to write down his own
+  verdicts (not AI-generated opinions). Raw free-text return preserved
+  privately; verdicts recorded in `.github/eval/RESULTS.md`; metadata
+  (role/region/read mode) not recorded, no read-aloud/rap claim. Six items
+  now have 3 of 3 independent reviewer records at page/unspecified-read level
+  with open concerns; Kaliber/Zeugenzeile have 2 full + T66 partial and need
+  one more full independent reviewer; no quality gold standard or performance
+  claim added. Docs-only; no skill-content, manifest or version change.
 - 2026-12-23: Recorded native reviewer r369 (Hörer; Frankfurt; page-only;
   self-declared independent, no prior exposure) in `.github/eval/RESULTS.md`
   with verbatim verdicts and notes; updated `.github/eval/NATIVE-REVIEW.md`
