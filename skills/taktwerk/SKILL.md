@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.13"
-  manifest_sha256: "0b6e64ae287d7ce8eaad638d9766c2f68a2bee8f08eeae09683b72034002feba"
+  version: "5.25.14"
+  manifest_sha256: "512becb574a4aaecd9e1c030fab6727c85a4727748a3a100c7b4435d40a4552e"
 ---
 
 # Taktwerk
@@ -65,6 +65,12 @@ translated-sounding line is the problem, rewrite it natively at L1/L2; do not
 translate it again.
 
 ## Before you write
+
+**Fresh material, not examples.** Never reuse a prop, image, phrase or line from
+`references/` examples or from an earlier draft or turn in this conversation.
+Each draft takes its concrete nouns and actions from the brief or the speaker's
+world; repeat only the user's words or a chosen hook. Reusing the same formula,
+opening or closing move across drafts is a rewrite trigger.
 
 **The 5-question wizard (new full songs).** Q1 is the mode line, alone in its
 own message before any content question; bundle nothing with it. Then at most

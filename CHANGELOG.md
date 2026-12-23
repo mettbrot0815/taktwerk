@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.25.14 - 2026-12-23
+
+- Stop reference-example leakage: removed kitchen/coffee motifs from shipped
+  `references/anti-slop.md` and `references/review.md`; concrete repairs and
+  before/after examples now use bracketed placeholders. Added an explicit
+  "examples are patterns, not material" rule to both files and a "fresh
+  material, not examples" rule in `SKILL.md` against copying props, lines or
+  stock formulas from references or earlier drafts in the same conversation.
+- Skill wording and reference examples only; version 5.25.14, manifest
+  refreshed. No checker or evidence claim changes.
+
 ## 5.25.13 - 2026-12-23
 
 - Security hardening/docs: added `SECURITY.md` (trust model, reporting,

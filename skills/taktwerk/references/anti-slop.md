@@ -16,6 +16,11 @@ unearned or detached from the speaker. The repair is not to ban words but to add
 a **referent** (what the line points to), a **cost** (what the speaker risks or
 loses) and a **break** (a choice this particular speaker would make).
 
+**Examples are patterns, not material.** Never reuse a prop, image, phrase or
+line from this file (or from an earlier draft in this conversation) in a lyric.
+Every repair takes its concrete nouns and actions from the user's brief or the
+speaker's world; placeholders in brackets show where they go.
+
 **These are low-specificity patterns, not proof of AI authorship.** A human can
 write every one of them, and a model can write a good line with a familiar
 metaphor. The question is whether the line does its job, not who typed it.
@@ -95,8 +100,8 @@ Inwardness with no content. The preposition promises an interior and delivers a
 pronoun.
 *Test:* replace `in mir` with the place the singer actually is. If the line dies,
 it had no place.
-*Repair:* give the interior an address — `in der Küche um halb vier`, `im Bus`,
-`auf dem Treppenabsatz`. Only go inside the body when it is literal.
+*Repair:* give the interior an address — a place and a time (`[Ort] um [Uhrzeit]`),
+not a body part. Only go inside the body when it is literal.
 
 ### Personified abstraction
 
@@ -194,8 +199,8 @@ doing the work of the line. The adjective is the conclusion; the line skips the
 evidence.
 *Test:* delete the adjective. If the line means the same, the adjective was
 decoration; if it means nothing, the line had no evidence.
-*Repair:* the thing that made you choose the adjective. `Die Wohnung ist leer` →
-`Die zweite Tasse bleibt in der Küche stehen`.
+*Repair:* the thing that made you choose the adjective. `[Raum] ist leer` →
+`[Gegenstand] bleibt in [Raum] stehen`.
 
 ### Register collision
 
@@ -250,15 +255,16 @@ Und die Sehnsucht brennt in mir
 Four lines, four abstractions, one genitive metaphor, one `in mir`, uniform
 length, no referent.
 
-Ladder: a Sunday, the flat after someone moved out; the drill holes where the
-shelf was; the deposit, and the holes that stay. Mouth: `Die Löcher sind noch da.`
-Cut the explanation. Break with a two-word line.
+Ladder: a Sunday, the flat after someone moved out; the marks where furniture
+stood; the deposit, and the marks that stay. Mouth: `Die Löcher sind noch da.`
+Cut the explanation. Break with a two-word line. Fill every bracket from the
+brief; this skeleton is a pattern, not lyrics.
 
 ```
-Sonntag, die Bohrlöcher sind noch da
-Vier Stück, über der Küchenbank
-Die Schrauben hat er mitgenommen
-Nur die Löcher nicht
+[Wochentag], [was noch da ist]
+[Anzahl] Stück, [wo genau]
+[was fehlt] hat er mitgenommen
+Nur [was bleibt] nicht
 ```
 
 Same loss, no abstraction, and the last line is the one the average would not

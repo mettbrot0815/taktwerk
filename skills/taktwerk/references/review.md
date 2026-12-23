@@ -119,32 +119,34 @@ you changed and say the number.
 Keep the frame, the best lines and the hook idea. Rewrite only the sections the
 user named, or the one section the diagnosis proved is broken.
 
+The bracketed slots are placeholders from the brief, not lines to copy.
+
 German, verse 1 — same absence, concrete scene:
 
 ```text
 before
-Die Wohnung ist so leer ohne dich
-Ich fühl mich kalt und ganz allein
+[abstract claim: how empty it is without you]
+[abstract claim: how cold and alone the speaker feels]
 
 after
-Dein Becher steht noch auf dem Tisch
-Der Kaffee trocknet ein, der Rand wird braun
-Ich zieh die Jacke von der Tür
-Und häng sie auf, als wärst du da
+[a concrete object of yours still sits where it was]
+[what about it is visibly changing]
+[a small action the speaker takes]
+[what the speaker does with it, or cannot do]
 ```
 
 English, chorus — same claim, no abstract summary:
 
 ```text
 before
-I feel so empty without you
-I don't know what I'm gonna do
+[abstract claim about emptiness]
+[abstract claim about not knowing what to do]
 
 after
-I keep your chair pushed in
-And the light on in the hall
-I don't know what I'm doing
-But I'm doing it without you
+[a detail of yours still where you left it]
+[what is visibly changing about it]
+[a small action the speaker takes]
+[the turn or consequence of that action]
 ```
 
 L2 keeps the hook concept but may change the hook wording. Say so explicitly if
