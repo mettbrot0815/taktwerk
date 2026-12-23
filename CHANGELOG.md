@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- 2026-12-23: Added pre-registration designs for the two open evidence studies:
+  `.github/eval/RENDER-STUDY-PREREG-2026-12.md` (3 frozen example packages x 3
+  v6.1 generations = 18 takes, blind human-listened clean-lead verdicts, all
+  takes reported, gate at 15/18 with Wilson 95% lower bound >= 60% and >= 4/6
+  per package; 90 credits plus optional v6 control) and
+  `.github/eval/CHECKER-STUDY-PREREG-2026-12.md` (fixed 40-line native-labelled
+  sample: 20 controls + 20 probes across the five lyric-language warning
+  families F1-F5, strict/lenient warning precision, probe recall, control
+  warnings, agreement). Neither study is run; credits, listeners and native
+  labellers need owner approval. Docs-only; no skill-content, manifest or
+  version change.
 - 2026-12-23: Documented native-review return intake (verbatim, one file per
   export, supplements separate, replacement only with dated note, missing
   metadata never inferred silently) and that quick packs close fixture rows
