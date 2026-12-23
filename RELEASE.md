@@ -128,9 +128,12 @@ allowlisted. CI also runs a dedicated secret-scan job.
 - [ ] Package contents match the manifest test (`package.py --self-test`):
       skill core, references, scripts, tools and docs needed by the skill only;
       no `examples/`, `.github/`, `CHANGELOG.md`, `HANDOVER.md` or caches.
-- [ ] Record the local zip size and SHA-256; the release workflow rebuilds
-      from the tag and must produce the same hash (deterministic zip epoch).
-      Do not hand-upload an un-attested asset.
+- [ ] Record the local zip size and SHA-256 for reference. The release
+      workflow rebuilds from the tag on Ubuntu; byte hashes can differ from a
+      Windows local build even with the same contents (observed on 5.25.12), so
+      the CI-built asset hash in `SHA256SUMS` is the canonical release hash.
+      Do not hand-upload an un-attested asset; verify the attestation and then
+      record the published hash in `HANDOVER.md`.
 
 ## 5. CI
 
