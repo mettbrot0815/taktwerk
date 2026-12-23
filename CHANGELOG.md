@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- 2026-12-23: Revised the native-review instrument (page revision `2026-12-23`;
+  no lyric text changed): fixed the stale Spätschicht `aus / auf` question and
+  Laufzettel `Stichwort / wer du bist` annotation, the Technik §2
+  `mehrsilbiger Reim` heading and the §6 `-gerechnet` wording; renamed the
+  stress row to "Betonung / Sprechbarkeit", showed line numbers, added the
+  export guard plus `pack`/`pageRevision`/`writeUpHelp` fields, stated the AI
+  write-up rule and recruitment limitation, relabelled Pack C 6–8 minutes;
+  regenerated the six hosted pages and recorded the erratum in
+  `RESULTS.md`/`NATIVE-REVIEW.md`. Docs/eval-tooling only; no fixture lyric
+  change, no skill-content, manifest or version change.
 - 2026-12-23: Released 5.25.10: annotated tag `v5.25.10`, GitHub Release
   `Taktwerk 5.25.10` with `taktwerk-5.25.10.zip` (367,037 bytes, SHA-256
   `690a2d927c21a72b47027fde852da3b400d112129b28ee385f74fe075a020004`), and

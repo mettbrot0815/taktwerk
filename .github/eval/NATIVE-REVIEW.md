@@ -25,6 +25,16 @@ What it cannot establish, even with three reviewers:
 - That any passage is "the best" German rap. The packet asks for defects and
   disagreements, not a ranking.
 
+Two limitations apply to every record in this packet:
+
+- **Page-only reads are page views.** A page-only return certifies nothing about
+  beat fit, breath, timing or delivery. On the page, "Betonung / Sprechbarkeit"
+  means word stress and sayability only.
+- **Recruitment and independence.** All independent records so far were
+  recruited through the owner's personal circle. Independence is self-declared
+  and unaudited; social-desirability and selection bias remain uncontrolled
+  limitations.
+
 ## 2. Reviewers
 
 Minimum three independent reviewers. Independence means they did not write or
@@ -44,7 +54,16 @@ item**, not per person across the whole packet.
 
 DACH variety matters. Record where the reviewer is from and which variety they
 judge in. A line that is wrong in one variety may be right in another; that is a
-finding, not a tie-breaker.
+finding, not a tie-breaker. Record role, region/variety and read mode for every
+item; the page warns before export if reviewer code, role, region, independence
+or a done item's read mode is missing (export stays possible, blanks stay
+visible and must be recorded as not recorded, never inferred silently).
+
+Reviewers judge in their own words. AI may help only to write down or format
+the reviewer's own verdicts, and the reviewer declares this in the export
+(`writeUpHelp`). AI-generated opinions, LLM judges, TTS and synthetic voices do
+not count as reviewer evidence. Do not review each other's sheets before
+submitting.
 
 Do not invent a reviewer, a name, a credential or a verdict. An unfilled row is
 the correct state until a real person fills it.
@@ -68,14 +87,19 @@ and would anchor the answer. Compare afterwards.
 (`https://mettbrot0815.github.io/taktwerk/native-review.html`) is generated from
 the current fixture/example texts by `.github/eval/human/make_native_review.py`.
 It presents the same eight items in a short local form: one read-mode choice
-(still/laut/gerappt), four quick verdicts (natural German, stress/flow,
-rhyme/annotations, sense) and one note per text. The detailed questions and
+(still/laut/gerappt), four quick verdicts (natural German, stress/sayability,
+rhyme label or rhyme design, sense) and one note per text. Passages show line
+numbers; "Reime & Annotationen" reads "Reimklang / -design (keine Annotation)"
+on items without formal rhyme annotations. The detailed questions and
 annotation checks sit in a collapsed help block; progress saving and
-JSON/text export stay local. CI checks the generated copy with `--check` and
-`--self-test`. Do not send `RESULTS.md` or the audit files before submission
-either.
+JSON/text export stay local. The export JSON keeps the v2 schema and adds
+`pack` (`full` or `a`–`e`), `pageRevision` (`2026-12-23` for this instrument
+revision) and reviewer `writeUpHelp`; the export confirms missing metadata or a
+blank read mode before downloading and the filename includes the pack. CI
+checks the generated copy with `--check` and `--self-test`. Do not send
+`RESULTS.md` or the audit files before submission either.
 
-**Quick packs (2026-12-23, one text or two short texts each, ca. 3–5 minutes).**
+**Quick packs (2026-12-23, one text or two short texts each, ca. 3–8 minutes).**
 A reviewer does not have to read all eight items in one sitting. The same
 generator builds five standalone pages with the same v2 export schema,
 reviewer fields, read-mode choice, four verdicts and optional note:
@@ -84,7 +108,7 @@ reviewer fields, read-mode choice, four verdicts and optional note:
 |---|---|---|---|
 | A | `native-review-quick-a.html` | Laufzettel + Rückgabe | 3 min |
 | B | `native-review-quick-b.html` | Nicht rangehen + Spätschicht | 3 min |
-| C | `native-review-quick-c.html` | Technik §1 + §2 and §6 | 4 min |
+| C | `native-review-quick-c.html` | Technik §1 + §2 and §6 | 6–8 min |
 | D | `native-review-quick-d.html` | Kaliber | 4–5 min |
 | E | `native-review-quick-e.html` | Zeugenzeile | 3–4 min |
 
@@ -141,7 +165,8 @@ These are the points the maintainers are least sure about. Answer them directly.
 - Does the camera movement (kiosk → bus → kiosk) read as one scene?
 - Is `Über dem Kiosk brennt noch Licht, die Straße bleibt still` a real closing
   image or too quiet/soft a fade after the concrete observations?
-- Is `aus / auf` correctly labelled assonance rather than end rhyme?
+- Do the last two line endings `aus` / `still` form a rhyme or an assonance, or
+  neither?
 
 **Technique annotations**
 - Is `Spalte / halte` a defensible two-syllable internal rhyme on `/altə/`?
@@ -149,8 +174,9 @@ These are the points the maintainers are least sure about. Answer them directly.
   `[ɔstn̩]` (both short open /ɔ/), not a non-rhyme? (Corrected 2026-12-15 from
   the earlier false non-rhyme claim.)
 - Is `kalkuliert / notiert` correctly called a one-syllable rhyme?
-- Is the refusal to count `rausgerechnet / angerechnet` as a rhyme correct,
-  given that the stress falls on different prefixes?
+- Is the refusal to count `rausgerechnet / angerechnet` as a primary-stress
+  rhyme correct, given that the shared `-gerechnet` is fully pronounced and
+  secondary-stressed while the main stresses fall on different prefixes?
 - Do the capitalised stress sketches match where you actually put the stress?
 
 **Kaliber and Zeugenzeile**
@@ -249,6 +275,31 @@ dimension; add the exact line.
   block; English Suno metadata lines are omitted and section tags translated.
   Quick packs A–E added 2026-12-23 (see §3); same texts, same schema, separate
   browser storage per pack. No fixture or lyric change.
+- Instrument revision 2026-12-23 (page revision `2026-12-23`, **no lyric text
+  changed**): (a) Spätschicht question 3 now asks about the actual last couplet
+  `aus` / `still`; the former `aus / auf` pair is absent from the item and was
+  withdrawn (T66's table note and the R-2026-12-20 record had confirmed that
+  absent pair; r369 gave no answer on it); (b) the Laufzettel annotation now
+  names the actual last couplet `Stichwort / nicht` (was `Stichwort / wer du
+  bist`); (c) the Technik §2 heading is now `Ein einsilbiger Reim ...` (was
+  `mehrsilbiger`, contradicting the example) and the fixture §2 heading is
+  aligned; (d) the Technik §6 `-gerechnet` annotation now says full-vowel /
+  secondary-stressed instead of "unbetont" (the no-primary-rhyme ruling is
+  unchanged); (e) UI labels: "Betonung / Sprechbarkeit" (was "Flow"),
+  unannotated items show "Reimklang / -design (keine Annotation)"; (f) export
+  adds `pack`, `pageRevision`, `writeUpHelp`, the filename includes the pack,
+  missing metadata or a blank read mode triggers a confirm, and passages show
+  line numbers; (g) Pack C is labelled 6–8 minutes; (h) the AI write-up rule,
+  the page-only limits and the owner-circle recruitment limitation are stated
+  on the page and in this protocol. Existing human returns are unchanged and
+  remain the records as returned; confirmations of the withdrawn `aus / auf`
+  wording do not validate the current last couplet. Any question/annotation
+  edit is an instrument change and is recorded as such, not as a lyric change.
+- Coverage wording guardrail: whenever the six items' count is quoted, keep
+  the qualifiers - three independent reviewer records, one metadata-incomplete
+  free-text record with AI-assisted write-up, page/unspecified-read only,
+  concerns open, no performance claim. Do not shorten this to "three native
+  reviewers" or "native-reviewed".
 
 Until section 8 changes, every passage in `.github/eval/fixtures/rap-examples.md`
 and `.github/eval/fixtures/rap-technique-examples.md` stays an **editorial

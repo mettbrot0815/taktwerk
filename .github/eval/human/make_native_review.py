@@ -33,8 +33,10 @@ KALIBER = ROOT / "examples" / "example-de.txt"
 ZEUGENZEILE = ROOT / "examples" / "example-de-rap-16.txt"
 ITEMS_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_ITEMS__"
 PACK_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_PACK__"
+PAGE_REVISION = "2026-12-23"
 MAIN_PACK = {
     "id": "",
+    "revision": PAGE_REVISION,
     "title": "Taktwerk · Muttersprachliche Textprüfung",
     "lede": (
         "Acht kurze Deutschrap-Texte lesen, kurz einschätzen, fertig. "
@@ -72,7 +74,7 @@ QUICK_PACKS = (
         "id": "c",
         "filename": "native-review-quick-c.html",
         "lede": (
-            "Päckchen C: zwei Technik-Beispiele, etwa 4 Minuten. Lies die "
+            "Päckchen C: zwei Technik-Beispiele, etwa 6–8 Minuten. Lies die "
             "Texte, tippe pro Text vier kurze Einschätzungen (optional eine "
             "Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem "
             "Browser."
@@ -165,7 +167,7 @@ def build_items() -> list[dict]:
     tech_12 = (
         "§1 · Binnenreim ohne reimgetriebene Syntax\n\n"
         f"{tech_1}\n\n"
-        "§2 · Ein mehrsilbiger Reim, der dem Satz dient\n\n"
+        "§2 · Ein einsilbiger Reim, der dem Satz dient\n\n"
         f"{tech_2}"
     )
     tech_6 = "\n".join(technique_blocks(tech, 6))
@@ -185,8 +187,7 @@ def build_items() -> list[dict]:
             ],
             "annotations": [
                 "„Beleg / längst“, „passiert / bist“, „wegsieht / steht“ und "
-                "„Stichwort / wer du bist“ sind als keine sauberen Reime (höchstens "
-                "Assonanz) gekennzeichnet. Stimmt das?",
+                "„Stichwort / nicht“ sind keine sauberen Reime. Stimmt das?",
             ],
         },
         {
@@ -232,7 +233,8 @@ def build_items() -> list[dict]:
                 "Liest sich die Kamerafahrt (Kiosk → Bus → Kiosk) als eine Szene?",
                 "Ist „Über dem Kiosk brennt noch Licht, die Straße bleibt still“ ein "
                 "echter Schluss – oder zu leise/weich?",
-                "Stimmt die Einordnung „aus / auf“ = Assonanz, kein Endreim?",
+                "Stimmt es, dass die letzten beiden Zeilenenden „aus“ / „still“ "
+                "weder Reim noch Assonanz bilden?",
             ],
             "annotations": [
                 "Die ersten sechs Zeilenenden (Mal / Dienstkleidung / Kurve / "
@@ -242,7 +244,7 @@ def build_items() -> list[dict]:
         {
             "id": "technik-1-2",
             "title": "Technik §1 + §2",
-            "subtitle": "Binnenreim & mehrsilbiger Reim · 90 BPM",
+            "subtitle": "Binnenreim & einsilbiger Reim · 90 BPM",
             "text": tech_12,
             "questions": [
                 "Ist „Spalte / halte“ ein verteidigbarer zweisilbiger Binnenreim auf /altə/?",
@@ -297,9 +299,11 @@ def build_items() -> list[dict]:
                 "Kunden / Stunden: zweisilbiger Binnenreim auf /ʊndən/ (KUN-den / "
                 "STUN-den) in Takt 1.",
                 "Bericht / Gesicht: einsilbiger Endreim auf /ɪçt/ über die Takte 3–4.",
-                "rausgerechnet / angerechnet: teilen die unbetonte Folge „-gerechnet“, "
-                "aber die Hauptakzente liegen auf verschiedenen Präfixen (RAUS- / AN-); "
-                "morphologischer Parallelismus, kein Reim und kein Multi.",
+                "rausgerechnet / angerechnet: teilen die nicht hauptbetonte, aber "
+                "vollvokalische und nebentonige Folge „-gerechnet“ (Nebenton auf "
+                "„rech-“), aber die Hauptakzente liegen auf verschiedenen Präfixen "
+                "(RAUS- / AN-); morphologischer Parallelismus, kein primärbetonter "
+                "Reim und kein Multi.",
                 "Lohn / falsch: kein Reim; zählt nicht, nur weil die Zeilen ein "
                 "semantisches Paar bilden.",
                 "Die letzten zwei Takte führen von der Anklage zu einer sichtbaren "
@@ -319,7 +323,7 @@ def build_items() -> list[dict]:
             "subtitle": "Vollständiger Song · 90 BPM · gesprochener Hook",
             "text": review_text(kaliber),
             "note": "Hinweis: Der Eigentümer hat Kaliber früher seitenweise bearbeitet. "
-            "Bist du unabhängig davon? Bitte in der Unabhängigkeits-Notiz vermerken.",
+            "Bist du unabhängig davon? Bitte oben unter „Hinweis (optional)“ vermerken.",
             "questions": [
                 "Wer spricht, was verändert sich – und endet der Text auf einem "
                 "vorbereiteten Bild oder auf einer Überraschungs-Requisite?",
@@ -344,7 +348,8 @@ def build_items() -> list[dict]:
                 "Welche Zeilen würdest du zuerst streichen – und warum?",
             ],
             "annotations": [
-                "Keine formale Reim-Annotation; beschreibe oben, welche Endungen du hörst.",
+                "Keine formale Reim-Annotation; beschreibe in der Notiz unten, welche "
+                "Endungen du hörst.",
             ],
         },
     ]
@@ -374,6 +379,7 @@ def generate_outputs(items: list[dict] | None = None) -> dict[Path, str]:
         selected = [by_id[item_id] for item_id in spec["ids"]]
         meta = {
             "id": spec["id"],
+            "revision": PAGE_REVISION,
             "title": f"Taktwerk · Muttersprachliche Textprüfung · Päckchen {spec['id'].upper()}",
             "lede": spec["lede"],
             "heading": spec["heading"],
@@ -434,8 +440,15 @@ def self_test() -> int:
     tech_12 = by_id["technik-1-2"]
     tech_6 = by_id["technik-6"]
     assert tech_12["text"].startswith("§1 · Binnenreim ohne reimgetriebene Syntax")
+    assert "§2 · Ein einsilbiger Reim, der dem Satz dient" in tech_12["text"]
+    assert "mehrsilbiger Reim" not in tech_12["text"] + tech_12["subtitle"]
     assert "Spalte für Spalte, ich halte den Zettel ins Licht" in tech_12["text"]
     assert "Du hast sauber kalkuliert\nIch hab jede Schicht notiert" in tech_12["text"]
+    assert "Stichwort / nicht" in by_id["laufzettel"]["annotations"][0]
+    assert "wer du bist" not in by_id["laufzettel"]["annotations"][0]
+    assert "weder Reim noch Assonanz" in by_id["spaetschicht"]["questions"][2]
+    assert "aus / auf" not in json.dumps(items, ensure_ascii=False)
+    assert "Nebenton" in tech_6["annotations"][2]
     assert tech_6["text"].startswith("Du zählst die Kunden")
     assert "Dann änderst du die Zahl ganz still" in tech_6["text"]
     assert "```" not in tech_12["text"] + tech_6["text"]
@@ -498,6 +511,14 @@ def self_test() -> int:
         "version: 2",
         "Muttersprachliche Textprüfung",
         "PACK.id",
+        "Betonung / Sprechbarkeit",
+        "Reimklang / -design (keine Annotation)",
+        "rev-writeup",
+        "writeUpHelp",
+        "pageRevision",
+        "renderPassage",
+        "collectGaps",
+        'pack: PACK.id || "full"',
     ):
         assert marker in template_text, marker
     for old_english in (
@@ -521,6 +542,7 @@ def self_test() -> int:
         quick_meta = extract_pack(quick_page)
         assert quick_meta["id"] == spec["id"]
         assert quick_meta["heading"] == spec["heading"]
+        assert quick_meta["revision"] == PAGE_REVISION
         assert spec["id"].upper() in quick_meta["title"]
         covered.extend(spec["ids"])
     assert len(covered) == 8 and sorted(covered) == sorted(by_id)
@@ -529,6 +551,7 @@ def self_test() -> int:
     embedded = extract_items(page)
     assert embedded == items
     assert extract_pack(page)["id"] == ""
+    assert extract_pack(page)["revision"] == PAGE_REVISION
     print("self-test ok")
     return 0
 
