@@ -91,6 +91,8 @@ jobs:
           python .github/eval/pilot/r2/merge.py --self-test
       - name: Session page copies match
         run: python .github/eval/human/make_session_page.py --check
+      - name: Session page JS smoke
+        run: node .github/eval/human/smoke_session_page.mjs
       - name: Native review page self-test
         run: python .github/eval/human/make_native_review.py --self-test
       - name: Native review page copy matches

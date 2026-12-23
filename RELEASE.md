@@ -80,6 +80,7 @@ python .github/eval/human/rhyme-gold/score_rhyme_gold.py --self-test
 python .github/eval/human/rhyme-gold/score_rhyme_tool.py --self-test
 python .github/eval/human/make_session_page.py --self-test
 python .github/eval/human/make_session_page.py --check
+node .github/eval/human/smoke_session_page.mjs
 python .github/eval/human/make_native_review.py --self-test
 python .github/eval/human/make_native_review.py --check
 python .github/eval/pilot/make_ab_packs.py --self-test

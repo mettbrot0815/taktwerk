@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- 2026-12-23: Fixed the ranking-stage `ReferenceError` in the maintainer
+  session page (`session.html` template and regenerated `docs/session.html`):
+  `lines` is now declared before `selectableCount` uses it. Added
+  `.github/eval/human/smoke_session_page.mjs` (Node VM smoke test that unlocks
+  the ranking stage for P1-P4) and wired it into CI and `RELEASE.md`. Eval
+  tooling only; no shipped skill-content, manifest or version change.
+
 - 2026-12-23: Added pre-registration designs for the two open evidence studies:
   `.github/eval/RENDER-STUDY-PREREG-2026-12.md` (3 frozen example packages x 3
   v6.1 generations = 18 takes, blind human-listened clean-lead verdicts, all
