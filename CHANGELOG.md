@@ -14,6 +14,11 @@
   per host; status BLOCKED: no second host CLI installed; claims freeze holds).
 - Docs only + one shipped script; version 5.25.13, manifest refreshed. No
   methodology/evidence claim changes.
+- Release verification 2026-12-23: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; extracted package
+  validated and core self-tests passed. CI-built zip SHA-256 is
+  `8c1ccf81653d859423b9127ce1a9370961c5f0d6cc62cf732b653c1f1bed24e7`
+  (370,611 bytes).
 
 ## 5.25.12 - 2026-12-23
 
