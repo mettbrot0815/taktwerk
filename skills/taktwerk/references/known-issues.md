@@ -42,15 +42,20 @@ spending, recheck it on your own account.
   benefit or superiority has been shown: the only blind A/B finished 7/15,
   inside its stop-claim band. "Better songs" or similar outcome wording waits
   on a positive pre-registered listener result.
-- **No native-speaker certification (repository record, 2026-12-22).**
-  Reviewer 1 (project owner, native German speaker) reviewed all eight
-  repository review items aloud on 2026-12-15. A second reviewer (code T66)
-  returned page-only, mostly silent read verdicts on the hosted page and later
-  supplements for two revised items; that is not an aloud/rap review. The
-  protocol requires at least three independent native German reviewers per
-  item, and the owner is not independent on every item. No item meets the
-  threshold, and no shipped lyric, example or fixture is a gold standard.
-  Repository-only: `.github/eval/RESULTS.md`, `.github/eval/NATIVE-REVIEW.md`.
+- **No native-speaker certification (repository record, 2026-12-23).**
+  The repository owner reviewed all eight review items aloud/rapped on
+  2026-12-15; owner evidence is not independent for any item and is not
+  counted toward the reviewer threshold. Independent records on the current
+  text: T66 (silent page-only; `Kaliber`/`Zeugenzeile` current-text supplements
+  are partial), r369 (page-only), and `R-2026-12-20` (free-text own verdicts
+  written down with AI help; role/region/read mode not recorded). Six items
+  have three independent records at page/unspecified-read level, with open
+  concerns; `Kaliber` and `Zeugenzeile` have two full records plus T66's partial
+  supplement. No independent read-aloud/rap pass exists, no item is a
+  performance verdict or gold standard, and the owner reports no further
+  independent reviewers available for now; TTS, LLM judges and owner re-reads
+  do not substitute. Repository-only: `.github/eval/RESULTS.md`,
+  `.github/eval/NATIVE-REVIEW.md`.
 - **Evidence targets current skill outputs, not only fixtures
   (repository decision, 2026-12-22).** Past review effort covered repository
   fixtures, some of which have not shipped since 5.21.0. Native review for

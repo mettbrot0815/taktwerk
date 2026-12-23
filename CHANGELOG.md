@@ -113,6 +113,19 @@
   Takedown details stay in owner-local records. No skill-content or
   package-asset change.
 
+## 5.25.10 - 2026-12-23
+
+Corrected the shipped native-review status in `references/known-issues.md` to
+match the evidence ledger: the repository owner is not independent for any
+item; independent records are T66 (silent page-only; Kaliber/Zeugenzeile
+current-text supplements partial), r369 (page-only), and R-2026-12-20
+(free-text own verdicts written down with AI help; role/region/read mode not
+recorded); six items have three independent page/unspecified-read records with
+open concerns, Kaliber/Zeugenzeile have two full records plus T66 partial; no
+independent read-aloud/rap evidence exists and no further reviewers are
+available for now. No fixture, example, method or checker change; manifest
+refreshed; version 5.25.10.
+
 ## 5.25.9 - 2026-12-23
 
 Audit remediation (P0 truth, consistency, checker and method conflicts; no

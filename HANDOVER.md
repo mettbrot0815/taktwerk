@@ -15,9 +15,10 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.9, released on `main` (2026-12-23 audit remediation; annotated
-  tag `v5.25.9`, GitHub Release `Taktwerk 5.25.9` with asset
-  `taktwerk-5.25.9.zip`, 366,899 bytes, SHA-256
+- Version: 5.25.10, source prepared on `main` (2026-12-23 shipped
+  known-issues native-status truth correction; tag/release not yet cut).
+  Latest release: 5.25.9 on `main` (annotated tag `v5.25.9`, GitHub Release
+  `Taktwerk 5.25.9` with asset `taktwerk-5.25.9.zip`, 366,899 bytes, SHA-256
   `e6171335402edbb0cbaa2107ac04b3fa2302a3189f3efcdf9c9506b7f8cfa0ec`).
   Previous 5.25.8 on `main` (annotated tag `v5.25.8`, GitHub Release
   `Taktwerk 5.25.8` with asset `taktwerk-5.25.8.zip`, 364,490 bytes, SHA-256
