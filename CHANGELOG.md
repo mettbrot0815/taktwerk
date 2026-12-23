@@ -13,6 +13,12 @@
   say the check is advisory and point to releases. Docs updated.
 - Maintainer-only changes plus shipped script/docs; version 5.25.12, manifest
   refreshed. No methodology/evidence claim changes.
+- Release verification 2026-12-23: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; extracted package
+  validated and core self-tests passed. CI-built zip SHA-256 is
+  `2fad4f89d0db272fe9ed9a5ede0bb52619c238e74ea63fcefab5d1d22aa4b3e6`
+  (370,389 bytes), which differs from the local Windows rebuild hash; the
+  CI-built hash is canonical.
 
 ## 5.25.11 - 2026-12-23
 
