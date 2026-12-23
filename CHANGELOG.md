@@ -1,13 +1,35 @@
 # Changelog
 
-## Unreleased
+## 5.25.11 - 2026-12-23
 
-- 2026-12-23: Fixed the ranking-stage `ReferenceError` in the maintainer
-  session page (`session.html` template and regenerated `docs/session.html`):
-  `lines` is now declared before `selectableCount` uses it. Added
-  `.github/eval/human/smoke_session_page.mjs` (Node VM smoke test that unlocks
-  the ranking stage for P1-P4) and wired it into CI and `RELEASE.md`. Eval
-  tooling only; no shipped skill-content, manifest or version change.
+- Master-audit Week 1 fixes. Checker: `--rap` now also acts as a bare-verse
+  check on a package-less draft; `--verse-only`/`--lyrics-only` no longer emit
+  full-song completeness warnings for bare drafts; German language spot checks
+  run on one-line drafts; `du` plus formal address (`Ihnen`, `Ihr...`) warns
+  while ambiguous capitalised `Sie` does not; two `[Hook]` sections differing
+  by more than one line warn; bare `live` is no longer flagged as a v6.1 risk
+  word.
+- Rhyme lab: orthographic signatures keep the stripped ending in the coda, so
+  inflected pairs such as `Hund/Stunde` and `Kind/Kinder` no longer print
+  `exact`; tokenizer keeps apostrophes/hyphens and accented letters (`geht's`,
+  `Café`, `STRAẞE`).
+- Skill guidance: artist names are now a Suno-moderation risk (translated into
+  traits; pre-flight added); v6.1 stacking advice softened to a confounded
+  single-tester lead, contradictory `chorus lift` phrase qualified, batch units
+  defined; stale `suno.md §4` clean-lead references corrected to §1; repo-only
+  doc citations removed from shipped references; package README/INSTALL carry
+  the Codex description caveat; gruut archive date corrected (2025-10-06) and
+  labelled legacy; edit/cover/extend price arithmetic clarified as unpublished.
+- `SKILL.md` trimmed from 4,993 to 4,484 cl100k_base tokens; seven craft
+  answers moved into `craft.md`; validator estimate calibrated (0.26
+  tokens/char) and `--tokens` warns below 300 tokens of headroom.
+- Eval tooling: fixed the ranking-stage `ReferenceError` in the maintainer
+  session page (template and regenerated `docs/session.html`) and added a Node
+  VM smoke test wired into CI and `RELEASE.md`.
+- Refreshed `metadata.manifest_sha256`; version and `pyproject.toml` bumped to
+  5.25.11.
+
+## Unreleased
 
 - 2026-12-23: Added pre-registration designs for the two open evidence studies:
   `.github/eval/RENDER-STUDY-PREREG-2026-12.md` (3 frozen example packages x 3

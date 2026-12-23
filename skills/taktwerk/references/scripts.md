@@ -23,8 +23,10 @@ python scripts/check_song.py --self-test
   `--verse-only` accepts a bare verse without a chorus or package. EXCLUDE is
   optional in every mode (recommended, never an error when empty). Missing
   sections are warnings in both relaxed modes, not errors.
-- `--rap` forces the rap profile for a bare draft. It belongs only to this
-  script; `rhyme_lab.py` and `flow_check.py` reject it as an unknown option.
+- `--rap` forces the rap profile; on a package-less draft it also acts as
+  `--verse-only`, so `--rap verse.txt` works without extra flags. It belongs only
+  to this script; `rhyme_lab.py` and `flow_check.py` reject it as an unknown
+  option.
 - `--facts source.txt` checks whether detected number tokens occur in the
   source text. It is token presence only: digits, years, and common cardinal
   words and German compounds (`dreihundertfünfzig`, `zweitausend`,
@@ -32,7 +34,7 @@ python scripts/check_song.py --self-test
   does not link a token to a claim, verify the source or check truth.
 - `--json` prints one object per file.
 
-It checks limits, structure, chorus consistency, line length, syllable and
+It checks limits, structure, chorus/hook consistency, line length, syllable and
 number density, filler/slop, Style negations, repeat shorthand, overlong cues,
 sung parentheses and text after `[End]`. It also warns on suspected style tags
 (bracket directions in lyrics or STYLE, unknown style-like headers), v6.1
@@ -41,7 +43,8 @@ as `big room` or `wide chorus`; bare `big`/`room` in ordinary prose is not
 flagged), full songs whose headers carry no delivery/arrangement cue,
 breath-like unknown tags, transliterated umlauts at common stems, dropped
 umlauts on a short common-word list, English-leaning lines, a Style that never
-says `German vocals`, German section tags, `du`/`Sie` mixing, a few word-order
+says `German vocals`, German section tags, `du` plus formal address (`Ihnen`,
+`Ihr…`), a few word-order
 calques, `weil` verb order, clichés and stock phrases at word boundaries,
 tuning claims in STYLE (frequency/concert-pitch words; prompt text is not a
 tuning control - exact A=432 Hz needs about -31.8 cents pitch shift in post),

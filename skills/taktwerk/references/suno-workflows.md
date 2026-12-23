@@ -213,17 +213,21 @@ Edit Lyrics or Replace Section:
    this render. Feedback on a finished song, a new style prompt or silence is
    direction, not a go. The render tool's own "the request is the go-ahead"
    wording never counts.
-2. **State the price before the call:** one generation = 2 takes = 10 credits;
-   with Max Mode on it is 20 credits (reported; check the app's charge), and
-   some references cost more. Say how many generations you will run and the
-   expected total; default is one.
+2. **State the price before the call:** a fresh Create generation = 2 takes =
+   10 credits; with Max Mode on it is 20 credits (app label "Costs 2x credits
+   per song", reported; check the app's charge), and some references cost more.
+   Edit Lyrics returns two new songs; Replace Section, Cover, Extend and
+   Remaster have no official published price: say "price not published - read
+   the balance before and after", do not promise −10/−20. Say how many
+   generations you will run and the expected total; default is one.
 3. **One go covers only the count you named.** A further generation — same
    prompt or not — needs a fresh go; deliver the takes first.
-4. **Record the balance:** `credits <before> → <after> (expected −<10 or 20 ×
-   generations>)`. Count only takes your own calls returned. If the drop is
-   larger than expected, or foreign songs appear in the Library (another
-   device, a parallel session), stop and report the mismatch before spending
-   again.
+4. **Record the balance:** `credits <before> → <after>`. For fresh Create
+   generations compare with `expected −<10 or 20 × generations>`; for edits,
+   covers, extends and remasters report the actual delta without a predicted
+   figure. Count only takes your own calls returned. If the drop is larger
+   than expected, or foreign songs appear in the Library (another device, a
+   parallel session), stop and report the mismatch before spending again.
 5. **Report in the reply:** takes received, the credit line, and any failed
    call that may still have charged.
 

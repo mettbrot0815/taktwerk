@@ -40,10 +40,16 @@ Rules that hold in Suno:
 - **Concrete production beats evaluative adjectives.** `dry close-mic drums`
   steers; `amazing production` does not. Mood words (`dark`, `euphoric`) work;
   judgements (`beautiful`, `high quality`) do not.
-- **Artist names are allowed as touchstones.** One or two names pin a sound fast;
-  add the era, instrument and vocal trait you mean (`Fugazi-style dry guitars,
-  1990s Dischord mix`), so the descriptors do the work and the name does not
-  carry the whole prompt. Do not stack a list of five.
+- **Artist names are a moderation risk, not a shortcut.** Suno's moderation
+  page says songs may not generate if they include well-known artist or people
+  names (checked 2026-12-23). Translate the sound into era, instrument, vocal
+  and production traits (`1990s Dischord-style dry guitars, close male vocal`)
+  and leave the name out unless the user accepts a possible rejection. Do not
+  stack a list of five.
+- **Moderation pre-flight before a paid render:** remove well-known artist or
+  person names, copyrighted lyrics and trademarked terms; check impersonation
+  and excessive profanity. Suno can refuse a generation before credits buy a
+  usable take.
 - **Negatives belong in the Exclude field**, not as "no reverb" inside Style.
 - **Keep it tight.** In a public catalog of 21k Suno tracks, the median style
   prompt was 9 descriptors / ~185 characters; high-traction tracks were shorter
@@ -53,24 +59,26 @@ Rules that hold in Suno:
   section header. Two signals land; one is a suggestion.
 - **One hook voice unless the wall is the point.** The stacking words (`gang
   vocals`, `choir`, `layered harmonies`, `double-tracked`, `doubled`, `harmony
-  stack`, `call-and-response`) next to `wide`, `hall` or `cathedral` reverb turn
-  a v6.1 hook into a choir or crowd wash. Keep a single dry lead with
+  stack`, `call-and-response`) next to `wide`, `hall` or `cathedral` reverb have
+  been observed to turn a v6.1 hook into a choir or crowd wash; this is a
+  single-tester risk lead, not a per-word law. Keep a single dry lead with
   `dry close-mic`; the cards below are written dry-first, and every
   deliberate stack (`crowd gang vocals`, `funeral choir`, `backing choir`,
   `gang shouts`, `full choir`, etc.) is an opt-in bullet, not the default.
-- **v6.1 clean-lead risk words (practice).** When the picker has no v6, keep
-  large-energy (`anthem`, `anthemic`, `stadium`, `arena`, `festival`, `huge`,
-  `big`, `massive`, `epic`, `wall`, `glossy`), group/response (`choir`, `crowd`,
-  `gang`, `group vocals`, `call-and-response`, `singalong`, `chant`),
-  vocal-thickness (`harmony`, `harmonies`, `layered`, `stacked`, `doubled`,
-  `double-tracked`, `backing vocals`) and room words (`live`, `concert`, `room`,
-  `hall`, `reverb`, `echo`, `wide`, `cathedral`, `cavernous`) out of the style
-  prompt. Replace them with a positive solo target (`one solo male lead, dry
-  close-mic, centered, upfront`) and put the chorus lift in instruments
-  (`chorus lift from drums, bass and guitars`). `check_song.py` is a spot check
-  for explicit terms and contextual phrases such as `big room` or `wide
-  chorus`; it does not flag bare `big heart` or `living room` and never blocks.
-  Full workflow and Exclude list: `suno.md` §4 clean-lead protocol.
+- **v6.1 clean-lead risk words (practice; community heuristics, unvalidated
+  per word).** When the picker has no v6 and the hook is a sung lead, be
+  cautious with large-energy (`anthem`, `anthemic`, `stadium`, `arena`,
+  `festival`, `huge`, `big`, `massive`, `epic`, `wall`, `glossy`),
+  group/response (`choir`, `crowd`, `gang`, `group vocals`,
+  `call-and-response`, `singalong`, `chant`), vocal-thickness (`harmony`,
+  `harmonies`, `layered`, `stacked`, `doubled`, `double-tracked`, `backing
+  vocals`) and room words (`live`, `concert`, `room`, `hall`, `reverb`, `echo`,
+  `wide`, `cathedral`, `cavernous`). Prefer a positive target (`one solo male
+  lead, dry close-mic, centered, upfront`) and describe the chorus lift in
+  instruments. `check_song.py` is a spot check for explicit terms and
+  contextual phrases such as `big room` or `wide chorus`; it does not flag bare
+  `big heart` or `living room` and never blocks. Full checklist and Exclude
+  list: `suno.md` §1 clean-lead checklist.
 - **Ad-libs belong in a section, not in Style.** Do not write `ad-libs` into
   the style string: opt in with `[Ad-lib]` or sparse parentheses where an answer
   belongs, otherwise leave the track dry.
