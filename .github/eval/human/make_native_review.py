@@ -247,13 +247,11 @@ def build_items() -> list[dict]:
             "subtitle": "Binnenreim & einsilbiger Reim · 90 BPM",
             "text": tech_12,
             "questions": [
-                "Reimen sich „Spalte“ und „halte“ sauber auf „-alte“ (zweisilbig, "
-                "mitten in der Zeile)?",
+                "Reimen sich „Spalte“ und „halte“ sauber auf „-alte“ (mitten in der Zeile)?",
                 "Reimen sich „Offene Posten / doppelte Kosten“ sauber? (Posten und "
                 "Kosten sind zweisilbig, mit kurzem offenem o-Laut.)",
-                "Reimt sich bei „kalkuliert / notiert / halbiert“ nur die letzte "
-                "Silbe („-iert“) – also kein mehrsilbiger Reim, obwohl die Wörter "
-                "mehrere Silben haben?",
+                "Reimt sich bei „kalkuliert / notiert / halbiert“ nur die Endsilbe "
+                "„-iert“ – egal, wie viele Silben das Wort hat?",
                 "Stimmt es, dass „kalkuliert / notiert“ in §2 nur auf der letzten Silbe "
                 "reimt (-liert / -tiert) – kein dreisilbiger Reim?",
                 "Decken sich die Betonungsskizzen (SPAL-te, HAL-te, SAU-ber, "
@@ -292,9 +290,9 @@ def build_items() -> list[dict]:
                 "gesprochene Verdichtung?",
                 "Stimmen die Reimannotationen: „Kunden / Stunden“ = zweisilbiger "
                 "Binnenreim, „Bericht / Gesicht“ = einsilbiger Endreim?",
-                "Stimmt es, dass „rausgerechnet / angerechnet“ nicht reimen, weil "
-                "die Hauptbetonung auf RAUS- bzw. AN- liegt (nur gleich gebaut, kein "
-                "Reim), und dass „Lohn / falsch“ kein Reim ist?",
+                "Stimmt die Einordnung, dass „rausgerechnet / angerechnet“ nicht "
+                "reimen (die Betonung liegt auf RAUS- bzw. AN-, nur gleich gebaut) "
+                "und „Lohn / falsch“ kein Reim ist?",
                 "Decken sich die Betonungsskizzen (KUN-den, STUN-den, RAUS/AN, "
                 "beRICHT, GeSICHT) mit deiner natürlichen Betonung?",
                 "Ist „Der Druck war falsch“ als Auflösung zu bequem – oder eine "
@@ -460,7 +458,7 @@ def self_test() -> int:
     assert len(by_id["technik-6"]["questions"]) == 6
     assert len(by_id["kaliber"]["questions"]) == 4
     assert len(by_id["zeugenzeile"]["questions"]) == 5
-    assert any("kein mehrsilbiger Reim" in q for q in by_id["technik-1-2"]["questions"])
+    assert any("Endsilbe" in q and "-iert" in q for q in by_id["technik-1-2"]["questions"])
     assert any("kein dreisilbiger Reim" in q for q in by_id["technik-1-2"]["questions"])
     assert any("Nebenton" in a for a in tech_6["annotations"])
     assert "Nebenton" in tech_6["annotations"][2]
