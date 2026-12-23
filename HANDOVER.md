@@ -15,9 +15,13 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.11, released on `main` (2026-12-23 master-audit Week 1 fixes;
-  annotated tag `v5.25.11`, GitHub Release `Taktwerk 5.25.11` with asset
-  `taktwerk-5.25.11.zip`, 369,631 bytes, SHA-256
+- Version: 5.25.12, released on `main` (2026-12-23 release provenance and
+  `check_update.py --ref`; annotated tag `v5.25.12`, GitHub Release
+  `Taktwerk 5.25.12` with asset `taktwerk-5.25.12.zip`, 370,389 bytes, SHA-256
+  `fe8757869afca4f545c9d55921e45dbced3df5c4b8d2a820dc51c65db820c3d9`, plus
+  `SHA256SUMS` and a build attestation).
+  Previous 5.25.11 on `main` (master-audit Week 1 fixes; annotated tag
+  `v5.25.11`, asset `taktwerk-5.25.11.zip`, 369,631 bytes, SHA-256
   `92858dc4d4e8dc2e41862975396b18f244198ab771449ee854ec5545f35a87a2`).
   Previous 5.25.10 on `main` (known-issues native-status truth correction;
   annotated tag `v5.25.10`, GitHub Release `Taktwerk 5.25.10` with asset
@@ -89,7 +93,7 @@ design. It is not a feature of any band, album, game or agency project.
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
 | Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (42 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
-| Release package | 5.25.11 latest release (`v5.25.11`, package zip 369,631 bytes, SHA-256 `92858dc4d4e8dc2e41862975396b18f244198ab771449ee854ec5545f35a87a2`); prior `v5.25.10` (367,037 bytes, SHA-256 `690a2d927c21a72b47027fde852da3b400d112129b28ee385f74fe075a020004`), `v5.25.9` (366,899 bytes), `v5.25.8` (364,490 bytes), `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 |
+| Release package | 5.25.12 latest release (`v5.25.12`, package zip 370,389 bytes, SHA-256 `fe8757869afca4f545c9d55921e45dbced3df5c4b8d2a820dc51c65db820c3d9`, `SHA256SUMS` + build attestation); prior `v5.25.11` (369,631 bytes, SHA-256 `92858dc4d4e8dc2e41862975396b18f244198ab771449ee854ec5545f35a87a2`), `v5.25.10` (367,037 bytes, SHA-256 `690a2d927c21a72b47027fde852da3b400d112129b28ee385f74fe075a020004`), `v5.25.9` (366,899 bytes), `v5.25.8` (364,490 bytes), `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 and verify the attestation |
 | Public-release readiness | Not ready; the project is unfinished | All audit P0 items, measured load rate and completed blind round first; with no new human reviewers/listeners the native/performance evidence gates stay open and no quality claim is added |
 
 ## Open work and owner actions

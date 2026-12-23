@@ -115,15 +115,18 @@ when the input has no lyric lines.
 - `check_jobs.py [--strict] jobs.json` — validates a render package (shape,
   keys, models, settings, in-package sources); each lyric is checked with
   `check_song.py`. `--strict` makes warnings fail, for accepting a handoff.
-- `check_update.py` — the core's one opt-in network call: a single read-only
-  GET comparing local `metadata.version`, `SKILL.md` and
+- `check_update.py [--ref TAG] [--json]` — the core's one opt-in network call:
+  a single read-only GET comparing local `metadata.version`, `SKILL.md` and
   `metadata.manifest_sha256` (SHA-256 over the other shipped files: paths plus
   LF-normalised content; local venvs/caches and generated `INSTALL.txt`
-  ignored) with `main`. Exit 0 = current (or ahead), 1 = update (including
-  equal versions with different skill text or shipped files), 2 = could not
-  check. Run only when the user asks whether the skill is current.
-  `--manifest` prints the local hash (no network) after changing shipped
-  files; `--self-test` fails if the `SKILL.md` field is stale.
+  ignored) with `main`, or with `--ref TAG` (a release tag). Exit 0 = current
+  (or ahead), 1 = update (including equal versions with different skill text
+  or shipped files), 2 = could not check. Run only when the user asks whether
+  the skill is current. The result is advisory: update from a pinned tag/zip
+  and verify the release checksum/attestation. `--url` is an HTTPS override
+  and cannot be combined with `--ref`. `--manifest` prints the local hash (no
+  network) after changing shipped files; `--self-test` fails if the `SKILL.md`
+  field is stale.
 - `setup_tools.py --all|--g2p <backend>|--audio|--transcribe` — installs
   optional tools (`gruut`, `librosa` + `soundfile`, `faster-whisper`) into
   `tools/.venv` from the hashed lockfiles in `tools/locks/`. Every optional

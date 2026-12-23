@@ -1,5 +1,19 @@
 # Changelog
 
+## 5.25.12 - 2026-12-23
+
+- Release provenance: added `.github/workflows/release.yml` for `v*` tags. It
+  checks the tag against `metadata.version`, builds the allowlist package,
+  writes `SHA256SUMS`, attests build provenance with
+  `actions/attest-build-provenance`, and creates/updates the GitHub Release
+  with the zip and checksum file. README/PACKAGE-README/RELEASE document
+  tag-pinned install and verification (`sha256sum -c`, `gh attestation verify`).
+- `check_update.py`: added `--ref TAG` (tag/branch instead of `main`;
+  mutually exclusive with `--url`), validated ref names, and made the output
+  say the check is advisory and point to releases. Docs updated.
+- Maintainer-only changes plus shipped script/docs; version 5.25.12, manifest
+  refreshed. No methodology/evidence claim changes.
+
 ## 5.25.11 - 2026-12-23
 
 - Master-audit Week 1 fixes. Checker: `--rap` now also acts as a bare-verse

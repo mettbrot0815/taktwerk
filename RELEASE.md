@@ -128,6 +128,9 @@ allowlisted. CI also runs a dedicated secret-scan job.
 - [ ] Package contents match the manifest test (`package.py --self-test`):
       skill core, references, scripts, tools and docs needed by the skill only;
       no `examples/`, `.github/`, `CHANGELOG.md`, `HANDOVER.md` or caches.
+- [ ] Record the local zip size and SHA-256; the release workflow rebuilds
+      from the tag and must produce the same hash (deterministic zip epoch).
+      Do not hand-upload an un-attested asset.
 
 ## 5. CI
 
@@ -162,17 +165,27 @@ Blockers for option 3, until explicitly closed:
 - [ ] Merge the release PR; `main` stays the tested line.
 - [ ] `git tag -a v<version> -m "Taktwerk <version>"` on the exact verified
       commit; push the tag.
-- [ ] Create the GitHub Release from that tag with the `CHANGELOG.md` entry as the
-      body; keep it a normal release (the project remains unfinished).
+- [ ] The tag push runs `.github/workflows/release.yml`: it checks the tag
+      matches `metadata.version`, builds the allowlist zip, writes
+      `SHA256SUMS`, attests build provenance (`actions/attest-build-provenance`),
+      and creates/updates the GitHub Release with the zip and `SHA256SUMS`.
+      Wait for that workflow to pass; do not create a competing un-attested
+      release asset by hand. Add the `CHANGELOG.md` entry as release notes if
+      the generated note is too short.
+- [ ] Verify the release: download the zip and `SHA256SUMS` in a clean temp
+      dir, run `sha256sum -c SHA256SUMS`, and run
+      `gh attestation verify taktwerk-<version>.zip --repo mettbrot0815/taktwerk`.
 - [ ] Never move or re-create a published tag; ship a new patch version instead.
 
 ## 8. After publishing
 
-- [ ] Verify `npx skills add mettbrot0815/taktwerk --agent opencode --global`
+- [ ] Verify `npx skills add mettbrot0815/taktwerk@v<version> --agent opencode --global`
       installs only `skills/taktwerk/` from a clean copy (no `.github/`,
       `HANDOVER.md`, `AGENTS.md`, examples or maintainer scripts), or state
-      that it was not re-verified.
-- [ ] Confirm the release notes and `SKILL.md` version agree.
+      that it was not re-verified. Also record whether the unpinned command was
+      checked.
+- [ ] Confirm the release notes and `SKILL.md` version agree, and that the
+      release has the zip, `SHA256SUMS` and a verifying attestation.
 - [ ] Update `HANDOVER.md` with what shipped and what is still evidence, not
       assumption; archive closed history instead of growing it.
 - [ ] If the description changed, run the trigger cases in `.github/eval/`

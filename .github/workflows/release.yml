@@ -1,0 +1,80 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check tag matches skill version
+        run: |
+          python skills/taktwerk/scripts/validate_skill.py skills/taktwerk --project
+          python - <<'PY'
+          import os
+          import pathlib
+          import re
+
+          text = pathlib.Path("skills/taktwerk/SKILL.md").read_text(encoding="utf-8")
+          match = re.search(r'^\s+version: "([^"]+)"', text, re.M)
+          assert match, "metadata.version not found"
+          expected = "v" + match.group(1)
+          actual = os.environ["GITHUB_REF_NAME"]
+          assert actual == expected, f"tag {actual!r} != skill version tag {expected!r}"
+          print(f"tag {actual} matches skill version {match.group(1)}")
+          PY
+      - name: Build allowlist package
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          python scripts/package.py --output "dist/taktwerk-${version}.zip"
+          python - <<'PY'
+          import os
+          import zipfile
+
+          version = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          path = f"dist/taktwerk-{version}.zip"
+          with zipfile.ZipFile(path) as archive:
+              assert archive.testzip() is None, "corrupt zip"
+              names = archive.namelist()
+              assert len(names) == 43, f"expected 43 entries, got {len(names)}"
+              assert "taktwerk/INSTALL.txt" in names and "taktwerk/SKILL.md" in names
+          print(f"package ok: {path} ({len(names)} entries)")
+          PY
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum taktwerk-*.zip > SHA256SUMS
+          cat SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/taktwerk-*.zip
+      - name: Create or update GitHub Release and upload assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          version="${tag#v}"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
+              --title "Taktwerk ${version}" \
+              --notes "Release assets for ${tag}. Verify SHA256SUMS and the build attestation: gh attestation verify taktwerk-${version}.zip --repo ${GITHUB_REPOSITORY}"
+          fi
+          gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber \
+            "dist/taktwerk-${version}.zip" dist/SHA256SUMS
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size) \(.digest)"'
