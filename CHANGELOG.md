@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 2026-12-23: Split quick pack C into C (Technik §1 + §2, ~3 min) and new
+  pack F (Technik §6, ~3 min); six quick packs A–F, page revision
+  `2026-12-23-r3`, header/nav and `NATIVE-REVIEW.md` §3 updated, seven hosted
+  pages regenerated. No lyric or question-text change; eval-tooling/docs only.
 - 2026-12-23: Questionnaire revision `2026-12-23-r2` for the native-review
   page (no lyric text change; schema v2-compatible, additive `uncertain`):
   split compound questions into single questions (Technik §1+§2 4→5 with the

@@ -95,25 +95,27 @@ Annotationen" reads "Reimklang / -design (keine Annotation)" on items without
 formal rhyme annotations. The detailed questions and annotation checks sit in
 a collapsed help block; progress saving and JSON/text export stay local. The
 export JSON keeps the v2 schema and adds `pack` (`full` or `a`–`e`),
-`pageRevision` (`2026-12-23-r2` for the current questionnaire revision; the
-earlier errata revision was `2026-12-23`) and reviewer `writeUpHelp`; the
+`pageRevision` (`2026-12-23-r3` for the current revision; earlier revisions
+were `2026-12-23-r2` questionnaire and `2026-12-23` errata) and reviewer
+`writeUpHelp`; the
 export confirms missing metadata or a blank read mode before downloading and
 the filename includes the pack. CI checks the generated copy with `--check`
 and `--self-test`. Do not send `RESULTS.md` or the audit files before
 submission either.
 
-**Quick packs (2026-12-23, one text or two short texts each, ca. 3–8 minutes).**
+**Quick packs (2026-12-23, one text or two short texts each, ca. 3–5 minutes).**
 A reviewer does not have to read all eight items in one sitting. The same
-generator builds five standalone pages with the same v2 export schema,
+generator builds six standalone pages with the same v2 export schema,
 reviewer fields, read-mode choice, four verdicts and optional note:
 
 | Pack | Page | Items | Approx. |
 |---|---|---|---|
 | A | `native-review-quick-a.html` | Laufzettel + Rückgabe | 3 min |
 | B | `native-review-quick-b.html` | Nicht rangehen + Spätschicht | 3 min |
-| C | `native-review-quick-c.html` | Technik §1 + §2 and §6 | 6–8 min |
+| C | `native-review-quick-c.html` | Technik §1 + §2 | 3 min |
 | D | `native-review-quick-d.html` | Kaliber | 4–5 min |
 | E | `native-review-quick-e.html` | Zeugenzeile | 3–4 min |
+| F | `native-review-quick-f.html` | Technik §6 | 3 min |
 
 Hosted URLs use the same base:
 `https://mettbrot0815.github.io/taktwerk/native-review-quick-a.html` (etc.).
@@ -311,6 +313,11 @@ a missing value: a blank stays "not answered".
   (`uncertain`) verdict button; v2 schema-compatible (new allowed value
   `uncertain`, additive). Existing human returns and batch-1/2 prompts keep
   their earlier wording.
+- Pack layout revision `2026-12-23-r3` (no lyric or question-text change;
+  page revision `2026-12-23-r3`): quick pack C was split into **C** (Technik
+  §1 + §2, ~3 min) and **F** (Technik §6, ~3 min), giving six quick packs
+  A–F; header links and `NATIVE-REVIEW.md` §3 updated. The old two-item C
+  page (6–8 min) is replaced; no quick-pack returns existed.
 - Coverage wording guardrail: whenever the six items' count is quoted, keep
   the qualifiers - three independent reviewer records, one metadata-incomplete
   free-text record with AI-assisted write-up, page/unspecified-read only,
