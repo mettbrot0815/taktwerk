@@ -332,7 +332,7 @@ brief asks for something else.
   that one cue or contraction changes a given take.
 - **Suno can ignore, merge or overdo cues.** v6.1 follows bracket cues more
   reliably **(reported)**, but a clean lead can still stack into a choir or
-  hall on v6.1; the clean-lead protocol is in `suno.md` §4 and the run record
+  hall on v6.1; the clean-lead checklist is in `suno.md` §1 and the run record
   in `known-issues.md` §1–2.
 - **The checker cannot hear any of this.** `check_song.py` warns about bare
   headers with no cue in a full song and about unknown tags such as `[breath]`;

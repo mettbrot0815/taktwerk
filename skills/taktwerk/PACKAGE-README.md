@@ -32,6 +32,12 @@ Or unzip this package. You get one folder named `taktwerk`.
    If the answer is `none`, the folder is in the wrong place.
 3. Read `TESTING.md` for the 15-minute session and the report form.
 
+Codex CLI 0.176.0+ omits skill descriptions from the initial list by default:
+invoke `$taktwerk` or set `omit_skill_descriptions = false` under `[features]`
+in `~/.codex/config.toml` if it does not auto-trigger. Only OpenCode has
+recorded load and behaviour runs so far; the other hosts are format-compatible
+but untested here (see `references/known-issues.md` §4).
+
 Platform support: Windows is official; Linux and macOS are best effort
 (experimental) for the core checkers, and optional tools are supported on
 Windows only. Python 3.12+ is needed only for the checker. The core needs no

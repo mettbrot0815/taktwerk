@@ -93,8 +93,12 @@ def content_lines(text: str) -> list[tuple[int, str]]:
     return out
 
 
+WORD_RE = re.compile(r"[^\W\d_]+(?:['’\-][^\W\d_]+)*", re.UNICODE)
+VOWEL_RUN_RE = re.compile(r"[aeiouyäöüéèêáàâóòôúùûïë]+")
+
+
 def words_in(line: str) -> list[str]:
-    return re.findall(r"[A-Za-zÄÖÜäöüß]+", line)
+    return WORD_RE.findall(line)
 
 
 def last_word(line: str) -> str:
@@ -102,16 +106,21 @@ def last_word(line: str) -> str:
     return words[-1] if words else ""
 
 
+def clean_word(word: str) -> str:
+    """Normalise apostrophes/hyphens for lookup (geht's -> gehts)."""
+    return re.sub(r"['’\-]", "", word)
+
+
 def orthographic(word: str) -> dict | None:
     """Return a spelling-based candidate; lexical stress is unknown here."""
-    w = word.lower()
+    w = clean_word(word).lower()
     suffix = ""
     for candidate in SUFFIXES:
         if w.endswith(candidate) and len(w) > len(candidate) + 1:
             w = w[: -len(candidate)]
             suffix = candidate
             break
-    matches = list(re.finditer(r"[aeiouäöü]+", w))
+    matches = list(VOWEL_RUN_RE.finditer(w))
     if not matches:
         return None
     match = matches[-1]
@@ -139,7 +148,9 @@ def orthographic(word: str) -> dict | None:
         "word": word,
         "vowel": vowel,
         "length": length,
-        "coda": after or "∅",
+        # Keep the stripped ending in the coda: Hund/Stunde and Kind/Kinder
+        # share a stem but not an ending, so they must never compare as exact.
+        "coda": (after + suffix) or "∅",
         "stress": "unknown",
         "ipa": None,
         "source": "orthographic",
@@ -153,7 +164,7 @@ def ipa_signature(word: str, backend) -> dict | None:
     word ending, so both primary and secondary markers are retained. The
     returned signature remains a candidate, not an automatic rhyme verdict.
     """
-    raw = backend(word).strip()
+    raw = backend(clean_word(word)).strip()
     ipa = re.sub(r"[̯͜͡]", "", re.sub(r"\s+", "", raw))
     matches = list(IPA_NUCLEI.finditer(ipa))
     if not matches:
@@ -515,6 +526,15 @@ def self_test() -> int:
 
     check_pair("Haus", "Maus", "exact")
     check_pair("Herz", "Schmerz", "exact")
+    # Inflected forms must not collapse to the bare stem as "exact".
+    check_pair("Hund", "Stunde", "near")
+    check_pair("Kind", "Kinder", "near")
+    check_pair("Haus", "hausen", "near")
+    check_pair("Held", "Helden", "near")
+    assert words_in("Ich sag's") == ["Ich", "sag's"]
+    assert last_word("geht’s") == "geht’s"
+    assert last_word("Café") == "Café"
+    assert last_word("STRAẞE") == "STRAẞE"
     check_pair("Berechnung", "Verrechnung", "stem")
     check_pair("argumentieren", "dokumentieren", "suffix")
     check_pair("Minusstunden", "Überstunden", "element")

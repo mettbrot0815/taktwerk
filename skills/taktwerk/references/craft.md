@@ -38,6 +38,27 @@ is a mobile phone, `Ich bin heiß` means aroused or enthusiastic (`Mir ist heiß
 terms that players/speakers actually use (`First Blood`, `Build`, `Feed`); the
 official translation of those terms usually sounds dubbed.
 
+### The seven craft answers
+
+Settle these before the first line (new full song or rewrite):
+
+1. **Who sings, to whom?** A band to a room, a character to one person, a
+   narrator to themselves; pick one and keep it.
+2. **What is the frame?** A heist, funeral, trial, phone call: what makes it a
+   song, not a fact list.
+3. **Genre and tempo?** See `genres.md`. A genre is a set of promises; break
+   one for a joke, four for noise.
+4. **Language and register.** German or English; write natively, never draft
+   in one and translate.
+5. **Length.** Start 1,200–2,500 chars; ceiling 5,000 (tags and breaks
+   included, ~850 German words). A user-named length wins: 4,000–5,000 aims
+   for ~4,500, warns once it may rush, never cuts to the default band.
+6. **One number by default.** One sourced number usually lands best on the
+   punchline; more only if each adds a necessary real detail.
+7. **Load-bearing detail.** One true, specific user detail (name, street,
+   object, quoted sentence) or an invented one that belongs to the character
+   and world. Don't interrogate obvious fiction.
+
 ### No idea yet
 
 "Ich hab keine Idee" is not a brief, and it is not answered by a menu of ten

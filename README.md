@@ -243,9 +243,10 @@ python scripts/check_song.py --self-test
 
 `--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`;
 `--verse-only` accepts a bare verse without a chorus or package; `--rap` forces
-the rap profile for a bare draft; `--facts` checks whether detected number tokens
-appear in a source file (it does not verify meaning or truth); `--json` is for
-agents.
+the rap profile and, on a package-less draft, acts as a bare-verse check (so
+`--rap verse.txt` works without extra flags); `--facts` checks whether detected
+number tokens appear in a source file (it does not verify meaning or truth);
+`--json` is for agents.
 
 Syllable counts are approximate: the checker handles listed vowel pairs,
 doubled long vowels and a short spelling list for hiatus and loanwords (`Feuer`,
@@ -260,7 +261,8 @@ such as `big room` or `wide chorus`; bare `big`/`room` in ordinary prose is not
 flagged), full songs whose section headers carry no delivery cue, breath-like
 unknown tags such as `[breath]`, transliterated or dropped umlauts on short
 word lists, lines leaning English by a small stop-word heuristic, a Style that
-never says `German vocals`, German section tags, `du`/`Sie` mixing, a few
+never says `German vocals`, German section tags, `du` plus formal address
+(`Ihnen`, `Ihr…`), a few
 word-order calques, `weil` verb order, clichés and stock phrases, tuning
 claims in STYLE (frequency/concert-pitch words; prompt text is not a tuning
 control), and years, digits and common German cardinal number compounds.
