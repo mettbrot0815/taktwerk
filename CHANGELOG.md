@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.26.0 - 2026-12-23
+
+- Rhyme reference: added `references/rhyme-catalog.md` (German end-rhyme word
+  fields, quantity traps, near-rhyme and echo labels, multisyllabic anchors,
+  compound patterns, chain moves and pre-ship checks). Editorial working lists
+  and practice/judgement, not a corpus, frequency ranking or quality claim; no
+  artist texts or quotations. Linked from `SKILL.md` and `rap.md` §4; origin and
+  confidence recorded in `sources.md`.
+- Practice/reference only; no script or evidence-claim change. Version 5.26.0,
+  manifest refreshed.
+
 ## 5.25.13 - 2026-12-23
 
 - Security hardening/docs: added `SECURITY.md` (trust model, reporting,

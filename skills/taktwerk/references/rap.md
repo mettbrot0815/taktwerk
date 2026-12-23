@@ -158,6 +158,10 @@ rhyme sacrifices; do not upgrade a near rhyme to close a paragraph.
 
 ## 4. What actually rhymes
 
+Fresh word fields, quantity traps, multisyllabic anchors and chain moves:
+`references/rhyme-catalog.md` (practice; candidates, not verdicts). The rules
+below decide.
+
 ### Safe, perfect pairs
 
 `Tag/Schlag`, `Kopf/Tropf`, `Licht/Sicht`, `Herz/Schmerz` (exhausted — irony or

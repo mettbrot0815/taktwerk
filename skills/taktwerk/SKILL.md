@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.13"
-  manifest_sha256: "0b6e64ae287d7ce8eaad638d9766c2f68a2bee8f08eeae09683b72034002feba"
+  version: "5.26.0"
+  manifest_sha256: "b5ef57bde6221ce201f3f3d78a01f7c3392093ae6781f5d56973ab52e3a63c7f"
 ---
 
 # Taktwerk
@@ -94,9 +94,10 @@ autonomously; never interrogate.
 **Rap requests.** A Deutschrap, boom-bap or trap request starts by reading
 `references/rap.md` and `references/delivery.md` before drafting. If files
 cannot be read, say so and follow the rap minimum below. Build rhyme from
-sound, not spelling. Draft eight bars first when no length is given. Battle
-payoffs often land at block endings; storytelling may delay them. Name the
-mode (battle, storytelling, street, trap) and judge against it.
+sound, not spelling; fresh German word fields are in
+`references/rhyme-catalog.md`. Draft eight bars first when no length is given.
+Battle payoffs often land at block endings; storytelling may delay them. Name
+the mode (battle, storytelling, street, trap) and judge against it.
 
 **Seven craft answers:** who sings to whom, the frame, genre and tempo,
 language and register, length (1,200–2,500 start, 5,000 ceiling; a user-named
@@ -285,6 +286,7 @@ warning with a reason. Don't rewrite unless asked; offer your level in one line.
 - `craft.md` — voice, seven answers, gates, structure, rhyme, prosody, stress.
 - `anti-slop.md` — six tests, AI-sounding German, repairs.
 - `rap.md` — bars, rhyme ladder, phonetics, flow, QA, modes.
+- `rhyme-catalog.md` — German rhyme word fields, quantity traps, multi anchors, chain moves.
 - `delivery.md` — pocket/energy, emotion, breath, contractions, cues.
 - `german-rap-quality.md` — mouth test, review order, diagnostics.
 - `audit-checklist.md` — 114 DEEP checks; findings, no score.

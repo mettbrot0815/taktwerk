@@ -15,10 +15,12 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.13, released on `main` (2026-12-23 hardening/docs; annotated
-  tag `v5.25.13`; GitHub Release built by the release workflow with
-  `SHA256SUMS` and a build attestation, verified 2026-12-23: asset
-  `taktwerk-5.25.13.zip`, 370,611 bytes, SHA-256
+- Version: 5.26.0, release candidate on `feat/reimkatalog-2026-12-23`
+  (2026-12-23: new `references/rhyme-catalog.md`, German rhyme word fields and
+  chain moves, practice/judgement, no artist texts). Previous release 5.25.13 on
+  `main` (2026-12-23 hardening/docs; annotated tag `v5.25.13`; GitHub Release
+  built by the release workflow with `SHA256SUMS` and a build attestation,
+  verified 2026-12-23: asset `taktwerk-5.25.13.zip`, 370,611 bytes, SHA-256
   `8c1ccf81653d859423b9127ce1a9370961c5f0d6cc62cf732b653c1f1bed24e7`).
   Previous 5.25.12 on `main` (release provenance and `check_update.py --ref`;
   annotated tag `v5.25.12`, asset `taktwerk-5.25.12.zip`, 370,389 bytes,
@@ -68,8 +70,8 @@ design. It is not a feature of any band, album, game or agency project.
   `workflow_dispatch` as best effort / experimental because hosted macOS
   runners often queue and cancel. Pip wheels are cached (lock files and
   `.github/ci-requirements.txt`); optional tools install with `--no-compile`.
-- **Install layout:** Skills CLI installs only `skills/taktwerk/` (42 files);
-  `scripts/package.py` builds the 43-entry package zip (adds `INSTALL.txt`,
+- **Install layout:** Skills CLI installs only `skills/taktwerk/` (43 files);
+  `scripts/package.py` builds the 44-entry package zip (adds `INSTALL.txt`,
   renames `PACKAGE-README.md` to `README.md`).
 - **Update check:** `check_update.py` compares `metadata.version`, `SKILL.md`
   text and `metadata.manifest_sha256` (SHA-256 of the other shipped files) in

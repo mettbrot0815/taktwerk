@@ -332,6 +332,12 @@ it as proof.
   listener can judge delivery. The energy anchors, hardness-meter anchors and
   emotion-to-direction rows are editorial starting points, not measured
   effects. Checked 2026-12-22.
+- The German rhyme catalog in `references/rhyme-catalog.md` (end-rhyme word
+  fields, quantity traps, multisyllabic anchors, compound patterns and chain
+  moves) is our editorial working list and practice/judgement, not a corpus
+  study, frequency ranking or claim that every listed pair is natural or
+  idiomatic. No artist texts or lyric quotations are included. The ear and the
+  rules in `rap.md` still decide; checked 2026-12-23.
 
 
 ## Research — German word stress and rap flow
