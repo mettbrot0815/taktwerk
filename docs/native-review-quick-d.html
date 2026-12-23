@@ -55,9 +55,14 @@
   .chip.done { background:#dcefe0; border-color:var(--accent2); color:var(--accent2); }
   .item-head { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
   .item-head h2 { flex:1; margin:0; }
-  .passage { white-space:pre-wrap; font:inherit; background:var(--soft);
-             border:2px solid var(--line); border-radius:12px; padding:14px 16px;
-             margin:12px 0; line-height:1.5; overflow-wrap:anywhere; }
+  .passage { font:inherit; background:var(--soft);
+             border:2px solid var(--line); border-radius:12px; padding:10px 12px;
+             margin:12px 0; line-height:1.5; }
+  .pline { display:grid; grid-template-columns:2.6em minmax(0,1fr); gap:8px; }
+  .lnum { color:var(--muted); text-align:right; user-select:none;
+          font-variant-numeric:tabular-nums; font-size:15px; padding-top:2px; }
+  .ltext { white-space:pre-wrap; overflow-wrap:anywhere; }
+  .read-warn { color:var(--err); font-weight:700; font-size:15px; margin:2px 0 8px; }
   .note { background:#fff6df; border:2px solid var(--warn); border-radius:12px;
           padding:10px 12px; margin:10px 0; font-size:16px; }
   .quick-title { font-weight:800; margin:18px 0 4px; }
@@ -95,20 +100,22 @@
 <body>
 <header>
   <h1>Taktwerk · Muttersprachliche Textprüfung</h1>
-  <p class="lede" id="pack-lede">Acht kurze Deutschrap-Texte lesen, kurz einschätzen, fertig.
+  <p class="lede" id="pack-lede" hidden>Acht kurze Deutschrap-Texte lesen, kurz einschätzen, fertig.
   Dauert ca. 15 Minuten. Alles bleibt in deinem Browser; am Ende Datei oder
   Text zurückschicken.</p>
-  <p class="muted" id="pack-links">Kurz auf Zeit? Fünf kleine Päckchen (ca. 3–4 Minuten):
+  <p class="muted" id="pack-links">Kurz auf Zeit? Fünf kleine Päckchen (ca. 3–8 Minuten):
   <a href="native-review-quick-a.html">A</a> ·
   <a href="native-review-quick-b.html">B</a> ·
   <a href="native-review-quick-c.html">C</a> ·
   <a href="native-review-quick-d.html">D</a> ·
   <a href="native-review-quick-e.html">E</a></p>
-  <p class="muted">Bitte allein und ohne KI in eigenen Worten urteilen, nicht mit
-  anderen Reviewer:innen absprechen. Die Reimprüfungen erst nach dem Lesen ansehen.</p>
+  <p class="muted">Bitte allein urteilen: Deine Einschätzungen sind von dir, nicht
+  von KI. KI darf nur beim Aufschreiben/Formatieren helfen – dann bitte unten
+  angeben. KI-Meinungen, LLM-Judges und TTS zählen nicht. Die Reimprüfungen erst
+  nach dem Lesen ansehen.</p>
   <div class="progress-wrap" aria-live="polite">
     <div class="progress"><div id="progress-fill"></div></div>
-    <p class="muted" id="progress-text">0 von 8 Texten fertig</p>
+    <p class="muted" id="progress-text">Fortschritt …</p>
   </div>
 </header>
 <main>
@@ -128,17 +135,23 @@
     </div>
     <div class="checkline">
       <input type="checkbox" id="rev-independent">
-      <label for="rev-independent">Ich habe die Texte nicht geschrieben und nicht
-      gesehen, wie sie entstanden sind.</label>
+      <label for="rev-independent">Ich bin unabhängig: Ich habe die Texte weder
+      geschrieben noch bearbeitet und nicht gesehen, wie sie entstanden sind.</label>
+    </div>
+    <div class="checkline">
+      <input type="checkbox" id="rev-writeup">
+      <label for="rev-writeup">Nur zum Aufschreiben/Formatieren habe ich KI-Hilfe
+      genutzt; die Einschätzungen sind meine eigenen.</label>
     </div>
     <details class="help">
-      <summary>Unabhängigkeits-Notiz (optional, z. B. Kaliber früher gesehen?)</summary>
-      <textarea id="rev-note" rows="2" aria-label="Unabhängigkeits-Notiz"></textarea>
+      <summary>Hinweis (optional)</summary>
+      <textarea id="rev-note" rows="2" aria-label="Hinweis (optional)"
+                placeholder="Nur falls du einen Text früher gesehen hast: welchen und wann?"></textarea>
     </details>
   </section>
 
   <section class="card" id="review-card">
-    <h2 id="review-heading">2 · Die acht Texte</h2>
+    <h2 id="review-heading" hidden>2 · Die acht Texte</h2>
     <p class="muted">Text lesen, unten kurz einschätzen und abhaken. Der Fortschritt
     bleibt gespeichert.</p>
     <nav class="item-nav" id="item-nav" aria-label="Texte auswählen"></nav>
@@ -167,10 +180,11 @@
   Diese Seite gehört zu den Taktwerk-Prüfwerkzeugen (nicht Teil des
   ausgelieferten Pakets). Sie lädt nichts hoch und speichert nur lokal in
   deinem Browser. Eine Rückmeldung ist eine Stimme, keine Zertifizierung.
+  Stand: <span id="page-revision"></span>.
 </footer>
 
-<script type="application/json" id="native-review-data">[{"id": "kaliber", "title": "Kaliber", "subtitle": "Vollständiger Song · 90 BPM · gesprochener Hook", "text": "[Strophe 1]\nIm Schuhkarton, tief unten, zwischen Fotos und Papier\nEin Lappen, alt und grau, und darunter liegt sie hier\nNeun Millimeter, geölt und kalt, ein Magazin daneben\nMein Vater hat so viel erzählt, doch nie von diesem Leben\nNur ein Zettel, verwischt, in seiner Schrift, mit einem Satz\n„Nicht laden, Kind“ – der Zettel liegt noch da, an seinem Platz\nWas mach ich damit? Ich ruf meine Schwester an, sie geht ran\nSie sagt: „Zur Polizei. Und fass das Ding nicht nochmal an.“\nIch sag: „Die war von Papa.“ Sie sagt: „Eben. Bring sie hin.“\nOder willst du, dass mal einer fragt: „Was ist im Karton drin?“\nIch leg die Scheißwaffe auf den Tisch, sie macht sofort ’nen Fleck\nIch wisch mit meinem Ärmel drüber, doch der geht nicht mehr weg\nDraußen fährt der erste Bus, die Heizung tickt im Flur\nAm Haken neben der Tür hängt noch seine Montur\nIch pack sie in die Sporttasche und zieh den Reißverschluss zu\nDie Tasche schlägt mir gegens Bein, ich bind nicht mal die Schuhe\n\n[Hook: gesprochen, voller Beat]\nDu hast „nicht laden“ geschrieben\nNicht, was ich damit machen soll\nKaliber, Öl auf meinen Händen\nSie liegt noch da\n\n[Strophe 2]\nDas Revier hat Linoleum, ’nen Tresen, eine Uhr\nIch klingel, und ein Beamter öffnet mir die Tür\nDie Frau am Empfang fragt mich: „Waffe oder Fund?“\nIch sag: „Ein Erbstück.“ Sie sagt: „Dann füllen Sie das aus“\nSie schiebt ein Formular herüber, drei Seiten, eng bedruckt\nIch schreib den Namen meines Vaters, und ich schreib ihn falsch\nSie fragt: „Wann haben Sie sie gefunden?“ Ich sag: „Heute Nacht“\nSie fragt: „War sie geladen?“ Ich sag: „Ich hab nicht nachgesehen“\nSie legt die Waffe in die Kiste\nSie schaut auf meine Hände, auf das Öl, und nickt nur\nIch unterschreib, und meine Unterschrift sieht aus wie seine\nSie legt den Stift hin und sagt nichts\nDraußen wartet ein Bus, und ich steig nicht ein\nIch geh zu Fuß nach Haus, der Karton liegt noch im Flur\nIch räum die Fotos ein, den Lappen, den Zettel, das Papier\nUnd ich lass die Schublade offen\n\n[Hook: gesprochen, voller Beat, letzte Zeile geändert]\nDu hast „nicht laden“ geschrieben\nNicht, was ich damit machen soll\nKaliber, Öl auf meinen Händen\nSein Zettel bleibt hier\n\n[Ende]", "note": "Hinweis: Der Eigentümer hat Kaliber früher seitenweise bearbeitet. Bist du unabhängig davon? Bitte in der Unabhängigkeits-Notiz vermerken.", "questions": ["Wer spricht, was verändert sich – und endet der Text auf einem vorbereiteten Bild oder auf einer Überraschungs-Requisite?", "Welche Zeilen würdest du zuerst streichen – und warum?", "Landet der gesprochene Hook – und zahlt die geänderte letzte Zeile ein?"], "annotations": ["Keine Reim-Annotation im Text; prüfe stattdessen, ob der Hook und die Schlusszeile tragen."]}]</script>
-<script type="application/json" id="native-review-pack">{"id": "d", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen D", "lede": "Päckchen D: Kaliber, ein vollständiger Song, etwa 4–5 Minuten. Lies den Text, tippe vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen D: Kaliber"}</script>
+<script type="application/json" id="native-review-data">[{"id": "kaliber", "title": "Kaliber", "subtitle": "Vollständiger Song · 90 BPM · gesprochener Hook", "text": "[Strophe 1]\nIm Schuhkarton, tief unten, zwischen Fotos und Papier\nEin Lappen, alt und grau, und darunter liegt sie hier\nNeun Millimeter, geölt und kalt, ein Magazin daneben\nMein Vater hat so viel erzählt, doch nie von diesem Leben\nNur ein Zettel, verwischt, in seiner Schrift, mit einem Satz\n„Nicht laden, Kind“ – der Zettel liegt noch da, an seinem Platz\nWas mach ich damit? Ich ruf meine Schwester an, sie geht ran\nSie sagt: „Zur Polizei. Und fass das Ding nicht nochmal an.“\nIch sag: „Die war von Papa.“ Sie sagt: „Eben. Bring sie hin.“\nOder willst du, dass mal einer fragt: „Was ist im Karton drin?“\nIch leg die Scheißwaffe auf den Tisch, sie macht sofort ’nen Fleck\nIch wisch mit meinem Ärmel drüber, doch der geht nicht mehr weg\nDraußen fährt der erste Bus, die Heizung tickt im Flur\nAm Haken neben der Tür hängt noch seine Montur\nIch pack sie in die Sporttasche und zieh den Reißverschluss zu\nDie Tasche schlägt mir gegens Bein, ich bind nicht mal die Schuhe\n\n[Hook: gesprochen, voller Beat]\nDu hast „nicht laden“ geschrieben\nNicht, was ich damit machen soll\nKaliber, Öl auf meinen Händen\nSie liegt noch da\n\n[Strophe 2]\nDas Revier hat Linoleum, ’nen Tresen, eine Uhr\nIch klingel, und ein Beamter öffnet mir die Tür\nDie Frau am Empfang fragt mich: „Waffe oder Fund?“\nIch sag: „Ein Erbstück.“ Sie sagt: „Dann füllen Sie das aus“\nSie schiebt ein Formular herüber, drei Seiten, eng bedruckt\nIch schreib den Namen meines Vaters, und ich schreib ihn falsch\nSie fragt: „Wann haben Sie sie gefunden?“ Ich sag: „Heute Nacht“\nSie fragt: „War sie geladen?“ Ich sag: „Ich hab nicht nachgesehen“\nSie legt die Waffe in die Kiste\nSie schaut auf meine Hände, auf das Öl, und nickt nur\nIch unterschreib, und meine Unterschrift sieht aus wie seine\nSie legt den Stift hin und sagt nichts\nDraußen wartet ein Bus, und ich steig nicht ein\nIch geh zu Fuß nach Haus, der Karton liegt noch im Flur\nIch räum die Fotos ein, den Lappen, den Zettel, das Papier\nUnd ich lass die Schublade offen\n\n[Hook: gesprochen, voller Beat, letzte Zeile geändert]\nDu hast „nicht laden“ geschrieben\nNicht, was ich damit machen soll\nKaliber, Öl auf meinen Händen\nSein Zettel bleibt hier\n\n[Ende]", "note": "Hinweis: Der Eigentümer hat Kaliber früher seitenweise bearbeitet. Bist du unabhängig davon? Bitte oben unter „Hinweis (optional)“ vermerken.", "questions": ["Wer spricht, was verändert sich – und endet der Text auf einem vorbereiteten Bild oder auf einer Überraschungs-Requisite?", "Welche Zeilen würdest du zuerst streichen – und warum?", "Landet der gesprochene Hook – und zahlt die geänderte letzte Zeile ein?"], "annotations": ["Keine Reim-Annotation im Text; prüfe stattdessen, ob der Hook und die Schlusszeile tragen."]}]</script>
+<script type="application/json" id="native-review-pack">{"id": "d", "revision": "2026-12-23", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen D", "lede": "Päckchen D: Kaliber, ein vollständiger Song, etwa 4–5 Minuten. Lies den Text, tippe vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen D: Kaliber"}</script>
 <script>
 "use strict";
 const PACK = (() => {
@@ -181,11 +195,15 @@ const STORE_KEY = "taktwerk-native-review-v2" + (PACK.id ? ":" + PACK.id : "");
 if (PACK.title) document.title = PACK.title;
 if (PACK.lede) {
   const node = document.getElementById("pack-lede");
-  if (node) node.textContent = PACK.lede;
+  if (node) { node.textContent = PACK.lede; node.hidden = false; }
 }
 if (PACK.heading) {
   const node = document.getElementById("review-heading");
-  if (node) node.textContent = "2 · " + PACK.heading;
+  if (node) { node.textContent = "2 · " + PACK.heading; node.hidden = false; }
+}
+if (PACK.revision) {
+  const node = document.getElementById("page-revision");
+  if (node) node.textContent = PACK.revision;
 }
 const ITEMS = (() => {
   const node = document.getElementById("native-review-data");
@@ -213,7 +231,7 @@ function defaultState() {
   for (const item of ITEMS) items[item.id] = blankItem();
   return {
     reviewer: { code: "", role: "", region: "", date: today(),
-                independent: false, independenceNote: "" },
+                independent: false, writeUpHelp: false, independenceNote: "" },
     items,
     current: 0,
   };
@@ -335,6 +353,7 @@ function populateSetup() {
   document.getElementById("rev-region").value = S.reviewer.region || "";
   document.getElementById("rev-date").value = S.reviewer.date || today();
   document.getElementById("rev-independent").checked = !!S.reviewer.independent;
+  document.getElementById("rev-writeup").checked = !!S.reviewer.writeUpHelp;
   document.getElementById("rev-note").value = S.reviewer.independenceNote || "";
 }
 
@@ -349,9 +368,29 @@ function updateProgress() {
   if (fill) fill.style.width = `${total ? Math.round(done / total * 100) : 0}%`;
   const text = document.getElementById("progress-text");
   if (text) {
-    text.textContent = `${done} von ${total} Texten fertig` +
+    const noun = total === 1 ? "Text" : "Texten";
+    text.textContent = `${done} von ${total} ${noun} fertig` +
       (done === total ? " — jetzt unten Antworten speichern und schicken." : "");
   }
+}
+
+function isUnannotated(item) {
+  return /keine\s+.*annotation/i.test((item.annotations || []).join(" "));
+}
+
+function rhymeLabel(item) {
+  return isUnannotated(item) ? "Reimklang / -design (keine Annotation)" : "Reime & Annotationen";
+}
+
+function renderPassage(text) {
+  const box = el("div", "passage");
+  String(text || "").split("\n").forEach((line, i) => {
+    const row = el("div", "pline");
+    row.appendChild(el("span", "lnum", String(i + 1)));
+    row.appendChild(el("span", "ltext", line.length ? line : " "));
+    box.appendChild(row);
+  });
+  return box;
 }
 
 function renderNav() {
@@ -398,23 +437,33 @@ function renderItem() {
   stage.appendChild(head);
   stage.appendChild(el("p", "muted", item.subtitle || ""));
   if (item.note) stage.appendChild(el("div", "note", item.note));
-  stage.appendChild(el("pre", "passage", item.text || ""));
+  stage.appendChild(renderPassage(item.text || ""));
 
+  let readWarn = null;
+  const updateReadWarn = () => {
+    if (readWarn) readWarn.hidden = !(st.done && !st.readMode);
+  };
   const readRow = el("div", "verdict-row");
   readRow.appendChild(el("div", "verdict-label", "Wie gelesen?"));
   readRow.appendChild(makeSeg(
     [["page", "still"], ["spoken", "laut"], ["rapped", "gerappt"]],
     st.readMode,
-    (v) => { st.readMode = v; save(); },
+    (v) => { st.readMode = v; save(); updateReadWarn(); },
     "Wie gelesen?"
   ));
   stage.appendChild(readRow);
+  readWarn = el("p", "read-warn",
+    "Bitte wähle oben, wie du gelesen hast (still = Seitenansicht).");
+  readWarn.hidden = !(st.done && !st.readMode);
+  stage.appendChild(readWarn);
+  stage.appendChild(el("p", "muted",
+    "still = Seitenansicht, kein Performance-Nachweis. „Betonung / Sprechbarkeit“ meint Wortbetonung und Sprechbarkeit auf der Seite."));
 
   stage.appendChild(el("div", "quick-title", "Kurz einschätzen"));
   const verdicts = [
     ["natural", "Natürliches Deutsch"],
-    ["stress", "Betonung / Flow"],
-    ["rhyme", "Reime & Annotationen"],
+    ["stress", "Betonung / Sprechbarkeit"],
+    ["rhyme", rhymeLabel(item)],
     ["meaning", "Sinn & Verlauf"],
   ];
   for (const [key, label] of verdicts) {
@@ -469,6 +518,7 @@ function renderItem() {
     save();
     chip.textContent = st.done ? "✓ fertig" : "offen";
     chip.className = "chip " + (st.done ? "done" : "open");
+    updateReadWarn();
     renderNav();
     updateProgress();
   });
@@ -493,6 +543,8 @@ function exportPayload() {
   return {
     tool: "taktwerk-native-review",
     version: 2,
+    pack: PACK.id || "full",
+    pageRevision: PACK.revision || "",
     exportedAt: new Date().toISOString(),
     reviewer: {
       code: (S.reviewer.code || "").trim(),
@@ -500,6 +552,7 @@ function exportPayload() {
       region: (S.reviewer.region || "").trim(),
       date: S.reviewer.date || today(),
       independent: !!S.reviewer.independent,
+      writeUpHelp: !!S.reviewer.writeUpHelp,
       independenceNote: (S.reviewer.independenceNote || "").trim(),
     },
     items: ITEMS.map((item) => ({
@@ -512,11 +565,29 @@ function exportPayload() {
 }
 
 function exportFilename() {
+  const pack = (PACK.id || "full").replace(/[^A-Za-z0-9_-]+/g, "-") || "full";
   const code = (S.reviewer.code || "reviewer").replace(/[^A-Za-z0-9_-]+/g, "-") || "reviewer";
   const d = new Date();
   const p = (n) => String(n).padStart(2, "0");
   const stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
-  return `native-review-${code}-${stamp}.json`;
+  return `native-review-${pack}-${code}-${stamp}.json`;
+}
+
+function collectGaps() {
+  const gaps = [];
+  const rev = S.reviewer;
+  if (!(rev.code || "").trim()) gaps.push("Reviewer-Code fehlt");
+  if (!(rev.role || "").trim()) gaps.push("Rolle fehlt");
+  if (!(rev.region || "").trim()) gaps.push("Region / Varietät fehlt");
+  if (!rev.independent) gaps.push("Unabhängigkeits-Häkchen fehlt oder ist nicht gesetzt");
+  const open = ITEMS.filter((it) => !itemState(it.id).done);
+  if (open.length) gaps.push(`${open.length} von ${ITEMS.length} Texten nicht als fertig markiert`);
+  const noRead = ITEMS.filter((it) => {
+    const st = itemState(it.id);
+    return st.done && !st.readMode;
+  });
+  if (noRead.length) gaps.push(`Wie gelesen? fehlt bei: ${noRead.map((it) => it.title).join(", ")}`);
+  return gaps;
 }
 
 function download(filename, text, type) {
@@ -532,11 +603,21 @@ function download(filename, text, type) {
 }
 
 function exportJson() {
+  const gaps = collectGaps();
+  if (gaps.length) {
+    const ok = confirm(
+      "Einige Angaben fehlen oder sind unvollständig:\n\n- " + gaps.join("\n- ") +
+      "\n\nTrotzdem herunterladen? Fehlende Angaben bleiben im Export leer bzw. unmarkiert."
+    );
+    if (!ok) return;
+  }
   const payload = exportPayload();
   download(exportFilename(), JSON.stringify(payload, null, 2), "application/json");
   const done = ITEMS.filter((it) => itemState(it.id).done).length;
   setStatus(
-    `Datei heruntergeladen (${done} von ${ITEMS.length} Texten fertig markiert). Bitte an die Sitzungsleitung schicken.`,
+    `Datei heruntergeladen (${done} von ${ITEMS.length} Texten fertig markiert` +
+    (gaps.length ? "; Hinweis: unvollständig" : "") +
+    "). Bitte an die Sitzungsleitung schicken.",
     true
   );
 }
@@ -545,12 +626,15 @@ function readableText() {
   const rev = S.reviewer;
   const lines = [
     "TAKTWERK · MUTTERSPRACHLICHE TEXTPRÜFUNG",
+    `Päckchen: ${PACK.id ? PACK.id.toUpperCase() : "vollständig"}`,
+    `Stand: ${PACK.revision || "-"}`,
     `Reviewer-Code: ${(rev.code || "").trim() || "-"}`,
     `Rolle: ${(rev.role || "").trim() || "-"}`,
     `Region/Varietät: ${(rev.region || "").trim() || "-"}`,
     `Datum: ${rev.date || today()}`,
     `Unabhängig: ${rev.independent ? "ja" : "nein"}`,
-    `Unabhängigkeits-Notiz: ${(rev.independenceNote || "").trim() || "-"}`,
+    `KI-Schreibhilfe: ${rev.writeUpHelp ? "ja" : "nein"}`,
+    `Hinweis: ${(rev.independenceNote || "").trim() || "-"}`,
     "",
   ];
   ITEMS.forEach((item, idx) => {
@@ -559,8 +643,8 @@ function readableText() {
     lines.push(`${idx + 1}. ${item.title}${item.subtitle ? ` (${item.subtitle})` : ""}`);
     lines.push(`Gelesen: ${READ_LABELS[st.readMode] || "-"}`);
     lines.push(`Natürliches Deutsch: ${VERDICT_LABELS[st.natural] || "-"}`);
-    lines.push(`Betonung / Flow: ${VERDICT_LABELS[st.stress] || "-"}`);
-    lines.push(`Reime & Annotationen: ${VERDICT_LABELS[st.rhyme] || "-"}`);
+    lines.push(`Betonung / Sprechbarkeit: ${VERDICT_LABELS[st.stress] || "-"}`);
+    lines.push(`${rhymeLabel(item)}: ${VERDICT_LABELS[st.rhyme] || "-"}`);
     lines.push(`Sinn & Verlauf: ${VERDICT_LABELS[st.meaning] || "-"}`);
     lines.push(`Stärkste Zeile: ${st.best || "-"}`);
     lines.push(`Schwächste Zeile: ${st.weakest || "-"}`);
@@ -617,6 +701,7 @@ function init() {
   bind("rev-region", "region", "input");
   bind("rev-date", "date", "input");
   bind("rev-independent", "independent", "change");
+  bind("rev-writeup", "writeUpHelp", "change");
   bind("rev-note", "independenceNote", "input");
   document.getElementById("prev-btn").addEventListener("click", () => selectItem(S.current - 1));
   document.getElementById("next-btn").addEventListener("click", () => selectItem(S.current + 1));

@@ -42,8 +42,9 @@ Du kannst den Auftritt auswendig — nur dich selbst nicht
 **Craft notes:** The angle is now explicit: the opponent recites a borrowed
 career and depends on a cue. The final couplet pays off that setup in plain
 language. „Beleg / längst“, „passiert / bist“ and „wegsieht / steht“ are not
-presented as clean rhyme pairs; this is an argument-led battle example, not a
-technical rhyme demonstration. „Angst, die sich verkleidet“ is a familiar
+presented as clean rhyme pairs; the last couplet ends `Stichwort / nicht`,
+also not a rhyme. This is an argument-led battle example, not a technical
+rhyme demonstration. „Angst, die sich verkleidet“ is a familiar
 personification and may be the least distinctive image in the block. The
 first-hearing punchline and delivery still need listener and performance tests.
 
@@ -140,10 +141,11 @@ a narrator's toughness. The driver now has a clear action connected to the
 sleeping passenger. The camera moves between the kiosk and the bus, then ends
 on the bus leaving and the kiosk closing; that montage needs to feel intentional
 in performance, not like unrelated snapshots. The first six line endings do
-not form a coherent rhyme scheme. „aus / auf“ shares the diphthong /aʊ/ but has different final consonants;
-call it assonance, not an end rhyme. The final couplet now closes on a
-concrete window image instead of the earlier summary line; it still needs an
-unprompted listener read.
+not form a coherent rhyme scheme. The final couplet ends `aus / still`: no
+shared stressed vowel and no shared coda, so it is neither an end rhyme nor an
+assonance. Do not annotate a pair that is not in the text. The final couplet
+now closes on a concrete window image instead of the earlier summary line; it
+still needs an unprompted listener read.
 
 ## Adversarial pair — when the rhyme chooses the sentence
 
