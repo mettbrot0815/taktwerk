@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-23: Documented native-review return intake (verbatim, one file per
+  export, supplements separate, replacement only with dated note, missing
+  metadata never inferred silently) and that quick packs close fixture rows
+  only, not the HANDOVER quality gate. Protocol/docs only; no skill-content,
+  manifest or version change.
 - 2026-12-23: Split quick pack C into C (Technik §1 + §2, ~3 min) and new
   pack F (Technik §6, ~3 min); six quick packs A–F, page revision
   `2026-12-23-r3`, header/nav and `NATIVE-REVIEW.md` §3 updated, seven hosted
