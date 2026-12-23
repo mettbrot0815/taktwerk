@@ -114,7 +114,7 @@ Personification can be vivid and intentional. It becomes generic when the
 feeling performs a stock action and the speaker's point of view disappears.
 *Test:* who is doing it? If the answer is a feeling, there is no scene.
 *Repair:* give the action to a person or an object. `Die Angst kriecht` →
-`Ich stehe im Flur und zähle die Stufen`.
+`[Figur] steht [wo] und [was sie tut]`.
 
 ### Machine symmetry
 

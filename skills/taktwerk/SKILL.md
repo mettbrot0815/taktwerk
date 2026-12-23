@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.14"
-  manifest_sha256: "512becb574a4aaecd9e1c030fab6727c85a4727748a3a100c7b4435d40a4552e"
+  version: "5.25.15"
+  manifest_sha256: "2e9072f9e8222fb96aed0815d065b2377448948b512455503e05f97d9d9e1061"
 ---
 
 # Taktwerk
@@ -290,6 +290,7 @@ warning with a reason. Don't rewrite unless asked; offer your level in one line.
 - `known-issues.md` — picker, stacking, evidence gaps, limits, hosts.
 - `craft.md` — voice, seven answers, gates, structure, rhyme, prosody, stress.
 - `anti-slop.md` — six tests, AI-sounding German, repairs.
+- `style-reference.md` — named artist/song/text to a technique profile, no copying.
 - `rap.md` — bars, rhyme ladder, phonetics, flow, QA, modes.
 - `delivery.md` — pocket/energy, emotion, breath, contractions, cues.
 - `german-rap-quality.md` — mouth test, review order, diagnostics.

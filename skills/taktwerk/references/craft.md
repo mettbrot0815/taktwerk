@@ -141,8 +141,8 @@ valid.
 
 **Candidates before chorus.** *(Practice)* For a hook-led song, write the
 hook candidates before filling the section: eight to twelve short phrases
-(title variants, a direct statement, a question, an image — "Koffer im Flur,
-ich wohne nur zu Besuch" beats "Ich habe mein Leben nicht ausgepackt"). In
+(title variants, a direct statement, a question, one image that turns the
+feeling into a concrete situation, never an abstract summary). In
 QUICK, draft at least three silently. Test each candidate three ways before
 choosing: say it aloud at speed (one breath, natural stress), hum it on one
 note (does the rhythm survive without melody?), and recall it after one

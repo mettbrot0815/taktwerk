@@ -15,11 +15,12 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.14, unreleased fix on branch (2026-12-23 anti-example-reuse:
-  removed kitchen/coffee motifs from shipped examples, bracketed placeholders
-  and a fresh-material rule; previous 5.25.13 released on `main` 2026-12-23
-  hardening/docs; annotated tag `v5.25.13`; GitHub Release built by the release
-  workflow with
+- Version: 5.25.15, unreleased fix on branch (2026-12-23 anti-example-reuse +
+  style-reference technique profile: removed kitchen/coffee/Flur motifs from
+  shipped examples, bracketed placeholders, fresh-material rule, new
+  `references/style-reference.md`; previous 5.25.14 on `main`; 5.25.13
+  released 2026-12-23 hardening/docs; annotated tag `v5.25.13`; GitHub
+  Release built by the release workflow with
   `SHA256SUMS` and a build attestation, verified 2026-12-23: asset
   `taktwerk-5.25.13.zip`, 370,611 bytes, SHA-256
   `8c1ccf81653d859423b9127ce1a9370961c5f0d6cc62cf732b653c1f1bed24e7`).
@@ -56,11 +57,13 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-23)
 
-- **Reference-example leakage fix (5.25.14, unreleased).** Shipped examples no
-  longer carry kitchen/coffee motifs; concrete repairs use bracketed
-  placeholders, and `SKILL.md` forbids reusing reference props, lines or stock
-  formulas from earlier drafts. Motivated by a free flash model copying
-  `anti-slop.md` examples as fallback imagery and repeating its own prior turns.
+- **Reference-example leakage fix (5.25.14/5.25.15, unreleased).** Shipped
+  examples no longer carry kitchen/coffee/Flur motifs; concrete repairs use
+  bracketed placeholders, and `SKILL.md` forbids reusing reference props, lines
+  or stock formulas from earlier drafts. `references/style-reference.md` turns
+  a named artist/song into a technique profile without lyric ingestion or
+  quoting. Motivated by a free flash model copying `anti-slop.md` examples as
+  fallback imagery and repeating its own prior turns.
 - **History author/committer emails rewritten (2026-12-22).** Owner-approved
   rewrites replaced personal author/committer email metadata with the GitHub
   no-reply address on every commit, branch and tag (names preserved); a
