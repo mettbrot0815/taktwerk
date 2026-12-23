@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- 2026-12-23: Recorded native reviewer r369 (Hörer; Frankfurt; page-only;
+  self-declared independent, no prior exposure) in `.github/eval/RESULTS.md`
+  with verbatim verdicts and notes; updated `.github/eval/NATIVE-REVIEW.md`
+  status and `HANDOVER.md` counts. Six items now have 2 of 3 independent
+  reviewers (T66 + r369, both page-only); Kaliber and Zeugenzeile have 1 full
+  current-text reviewer (r369) plus T66's partial supplement; one more full
+  independent non-owner reviewer is needed. Raw JSON kept privately in
+  `out/b1-returns/`, not committed. Docs-only; no skill-content, manifest or
+  version change.
 - 2026-12-23: Corrected native-review independence accounting in
   `.github/eval/NATIVE-REVIEW.md`, `.github/eval/RESULTS.md`, `HANDOVER.md`
   and the genre-expansion research notes: the repository owner (R1) is not an

@@ -13,13 +13,64 @@ One conversation per case, archived.
 > describes what that version did at the time; it is not a current requirement
 > that every finished lyric be checked. Current expectations live in `README.md`.
 >
-> **Independence correction (2026-12-23).** Reviewer 1 (R1) is the repository
-> owner and is not counted as an independent reviewer for any item, not only
-> `Kaliber`. Owner read-aloud/rap reviews stay recorded below as owner evidence.
-> T66 is the only independent reviewer to date (silent page-only; current-text
-> supplements for `Kaliber` and `Zeugenzeile` are partial). Every item therefore
-> has at most 1 of 3 independent reviewers; each item needs two more independent
-> non-owner reviewers.
+> **Independence and coverage correction (2026-12-23).** Reviewer 1 (R1) is the
+> repository owner and is not counted as an independent reviewer for any item,
+> not only `Kaliber`. Owner read-aloud/rap reviews stay recorded below as owner
+> evidence. T66 and r369 are the independent reviewers to date (both silent
+> page-only; T66's `Kaliber`/`Zeugenzeile` current-text supplements are
+> partial). Six items have 2 of 3 independent inputs; `Kaliber` and
+> `Zeugenzeile` have 1 full plus one partial. No item has three independent
+> reviewers yet; every item needs at least one more full independent non-owner
+> reviewer.
+
+## 2026-12-23 - Native German review, r369 (silent page-only; gate still open)
+
+Reviewer code r369 (role: Hörer; region/variety: Frankfurt; review dated
+2026-12-23; JSON export returned 2026-12-23 through the owner's intake; raw
+return kept privately, not committed; attachment SHA-256
+`25915fb1ef85f794809e3d8cc5e37d395d89b91fb2e34047e37d32c4226b0d67`)
+completed all eight items (`done: true`). Every item is page-only:
+`readMode: page` on seven items and the field blank on Technik §1 + §2 (no
+spoken/rapped mode selected) - no read-aloud or rapped pass, so this adds no
+performance evidence. The reviewer self-declared independent
+(`independent: true`; independence note `nein`, no prior exposure reported).
+Verdicts use `pass` / `concern`; no `fail` was given. Notes are recorded
+verbatim below (line breaks flattened).
+
+| Item | Reviewer | Role / region | Date | Natural German | Stress / sayability | Rhyme label correct | Meaning follows | Read | Best line | Weakest line | Comment |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Laufzettel | r369 | Hörer; Frankfurt | 2026-12-23 | pass | pass | pass | concern | page | Du willst den Platz im Rampenlicht, doch wartest auf mein Stichwort | Du kannst den Auftritt auswendig — nur dich selbst nicht | zu deinen fragen, 1: ja das würd ein rapper so sagen 2: beim ersten hören nicht sofort 3: ja ist ein lebendiges bild, für mich definitiv ja aber verrmutlich für viele andere eher nicht so. und 4: ja das passt |
+| Rückgabe | r369 | Hörer; Frankfurt | 2026-12-23 | pass | pass | pass | concern | page | Am Klingelschild klebt mein Name; ihrer fehlt seit April | Die Schrift kenn ich von den Zetteln, die sie früher für mich schrieb. (aber ich find den satz eigentlich gut nur irgendwie stört das "den" vor zetteln. obwohl es absolut sinnig ist. aber irgendwie stört es xD ) | Die Schrift kenn ich von den Zetteln, die sie früher für mich schrieb. (aber ich find den satz eigentlich gut nur irgendwie stört das "den" vor zetteln. obwohl es absolut sinnig ist. aber irgendwie stört es xD ) zu deinen fragen. 1: ja die abfolge und alles passt nur versteh ich irgendwie nicht die letzten beiden sätze: Der Aufzug fährt nach oben; ich geh die Treppe hinab Sie öffnet erst, als ich die Haustür hinter mir hab" was öffnet sie? den brief? haben die sich verpasst knapp oder wie? 2:nicht so natürlich, ich würde sagen; sie öffnet erst, als ich die haustür hinter mir schloss"  3: ja die reim checks passen aber ich find brief/schrieb trotzdem einen guten reim. auch wenn er unrein ist |
+| Nicht rangehen | r369 | Hörer; Frankfurt | 2026-12-23 | pass | concern | concern | pass | page | Drei Anrufe von dir — dein Name noch im Display | Ich lass es klingeln, bis die Küche wieder still ist | zu deinen fragen: 1: druck baut sie nicht auf, aber sie erzeugt mitunter das bild im kopf. man sieht in schwitzend da. und ich würde vielleicht sagen: Nicht rangehen, blos nicht rangehen 2: klingt veraltet, aber geht schonmal.  3: ein unverbundenes requisit.  zum reim check, ja das stimmt würd ich so sagen. |
+| Spätschicht | r369 | Hörer; Frankfurt | 2026-12-23 | pass | pass | pass | concern | page | Am Kioskfenster klebt ein Zettel: „Suche Nachmieter, ab sofort“ | Der Fahrer bremst so sanft, dass der Junge weiterschläft; kommt vermutlich nie vor also unrealistisch würd ich sagen xD | keine ahung um was es geht. gehts um den bus. oder den kiosk? |
+| Technik §1 + §2 | r369 | Hörer; Frankfurt | 2026-12-23 | pass | pass | pass | pass | page (field blank) | Offene Posten, doppelte Kosten, ich leg sie dir hin | Du tippst alles neu ein und schaust nicht mehr hoch | zu den fragen: 1: ja  2: ja  3: hmm bin mir nicht sicher was du wissen willst aber kal-ku-liert, no-tiert, hal-biert, ich bin aber sau schlecht in deutsch und hab echt keine ahnung xD  4: ja definitv |
+| Technik §6 | r369 | Hörer; Frankfurt | 2026-12-23 | concern | pass | pass | concern | page | - | - | an sich alles gut, aber so würd keiner reden, übers holz schieben? keine ahung xD also reimen tut sich alles soweit. |
+| Kaliber | r369 | Hörer; Frankfurt | 2026-12-23 | pass | pass | pass | pass | page | - | - | zu deinen fragen: 1: der sohn spricht und keine ahung was du meinst. ich frag mich halt wieso lässt er die schublade jetzt offen?  2: Oder willst du, dass mal einer fragt: „Was ist im Karton drin?“ unrealistische frage meiner meinujng nach. sowieso sind so dialoge im rap bzw für suno immer so ein ding. kann gehen aber auch nicht.  3: hm keine ahung. wenn ich es in suno hören würde vielleicht. beim lesen jetzt wirkt sie schwach |
+| Zeugenzeile | r369 | Hörer; Frankfurt | 2026-12-23 | pass | concern | concern | pass | page | - | - | also keine ahnung, gefällt mir gar nicht. so beim lesen reimt sich nicht viel und sowieso dieser langer dialog und immer wieder; er sagt, ich sag, ich mag das nciht. |
+
+### Coverage after r369 (2026-12-23)
+
+Owner R1 is not counted as an independent reviewer for any item.
+
+- **Six items (Laufzettel, Rückgabe, Nicht rangehen, Spätschicht, Technique
+  §1/§2, Technique §6):** T66 + r369 = **2 of 3 independent reviewers** (both
+  silent page-only); **one more independent non-owner reviewer** is needed for
+  each. T66's `hakt` verdicts and r369's concerns are findings to surface, not
+  fails; neither gave `falsch`/`fail`.
+- **`Kaliber`:** r369 full current-text page-only = **1 of 3 full**; T66's
+  current-text supplement (three detailed questions; no re-entered quick
+  verdicts) = 1 partial. **One more full independent non-owner reviewer** on
+  the current text is needed; T66's supplement stays partial unless the quick
+  verdicts are re-entered. r369 reports no prior exposure (`nein`) and gives
+  `pass` on natural German, stress, rhyme labels and meaning; notes ask why the
+  drawer stays open, call one dialogue question unrealistic, and say the hook
+  reads weak on the page.
+- **`Zeugenzeile`:** r369 full current-text page-only = **1 of 3 full**; T66's
+  current-text supplement = 1 partial. **One more full independent non-owner
+  reviewer** on the current text is needed. r369 gives natural `pass`, meaning
+  `pass`, and `concern` on stress and rhyme labels; the note dislikes the long
+  dialogue and low rhyme density.
+- No item has three independent reviewers yet; no passage is native-reviewed.
 
 ## 2026-12-22 - Native German review, reviewer 2 (T66; silent page-only, gate still open)
 
@@ -59,6 +110,9 @@ reviewers yet and no passage is native-reviewed.
 | Zeugenzeile | T66 | same | 2026-12-20 | hakt | hakt | hakt | hakt | silent read | `Ich lass die Weste hängen, sie riecht nach der Schicht` | `Ich geh raus und dreh mich nicht` (pre-revision text) | **first export quotes pre-2026-12-15 line 21 without `um`**; natural-German and end-rhyme notes refer to the old text; current-text supplement below. Stress pass; meaning pass; first written-sounding: line 3 (`als Prüfer`, `Zeugenzeile`); cut-first: `Er zuckt mit den Schultern und nimmt den Stift`, `Seine Unterschrift darunter, klein und sauber`; unrhymed stretch reads documentary |
 
 ### Coverage after T66
+
+Historical snapshot before r369; current counts are in the 2026-12-23
+correction at the top and `Coverage after r369` above.
 
 - **Six items (Laufzettel, Rückgabe, Nicht rangehen, Spätschicht, Technique
   §1/§2, Technique §6):** T66 is the only independent reviewer (silent
