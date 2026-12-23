@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- 2026-12-23: Released 5.25.10: annotated tag `v5.25.10`, GitHub Release
+  `Taktwerk 5.25.10` with `taktwerk-5.25.10.zip` (367,037 bytes, SHA-256
+  `690a2d927c21a72b47027fde852da3b400d112129b28ee385f74fe075a020004`), and
+  post-publish `npx skills add` check (1 skill, 42 files, version 5.25.10).
+  Docs-only record; changes listed under 5.25.10.
 - 2026-12-23: Recorded the native-review availability ceiling: owner reports no
   further independent native reviewers available. Fixture packet closed at six
   items 3 of 3 independent page/unspecified-read records (concerns open) and
