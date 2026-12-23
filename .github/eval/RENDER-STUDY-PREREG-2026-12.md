@@ -19,7 +19,8 @@ affected part.
 
 ## 1. Why this study exists (facts checked 2026-12-23)
 
-- R1 (v6.1, unhardened package): 0/10 takes clean by `audio-listen`.
+- R1 (v6.1, unhardened package): 0/10 takes confirmed clean (the set was
+  audibly stadium-choir/hall).
 - R2 (v6.1, hardened package): 4/10 takes clean by `audio-listen`; the same
   packages on v6 (R3) were 10/10 by `audio-listen`. R1/R2 sliders were not
   logged, several prompt pieces changed together, and the v6 takes were not
