@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.12"
-  manifest_sha256: "bbd641f2513839e0309bc37d50f385231e58933f874ad54015901c0aaa32b001"
+  version: "5.25.13"
+  manifest_sha256: "0b6e64ae287d7ce8eaad638d9766c2f68a2bee8f08eeae09683b72034002feba"
 ---
 
 # Taktwerk
@@ -302,15 +302,15 @@ not shipped, not teaching models, never normative; a DEEP audit uses
 
 ## Scripts
 
-Core scripts are stdlib-only (Python 3.12+); the host runs them. If Python is
-blocked, report validation skipped — never pretend it ran. Run `doctor.py`
-first; `--help` is each script's reference; contracts, flags and exit codes are
-in `references/scripts.md`. Entry points: `check_song.py song.txt` (mechanics
-and short-list German warnings; no rhyme analysis; `--rap`, `--verse-only`,
-`--lyrics-only`), `rhyme_lab.py`, `flow_check.py`, `pronunciation_sheet.py`,
-`check_jobs.py [--strict] jobs.json`, `check_update.py` (opt-in, read-only, only
-when asked), `setup_tools.py` (optional Windows-only installs after an explicit
-yes; preview with `--dry-run`).
+Core scripts are stdlib-only (Python 3.12+); resolve `scripts/` under this
+skill folder (Claude Code: `${CLAUDE_SKILL_DIR}/scripts/`), never a workspace
+copy. If Python is blocked, report validation skipped. Run `doctor.py` first;
+`--help` is each script's reference; contracts/flags/exit codes:
+`references/scripts.md`. Entry points: `check_song.py song.txt` (mechanics/spot
+checks; no rhyme analysis; `--rap`, `--verse-only`, `--lyrics-only`),
+`rhyme_lab.py`, `flow_check.py`, `pronunciation_sheet.py`, `check_jobs.py
+[--strict] jobs.json`, `check_update.py` (opt-in, read-only, only when asked),
+`setup_tools.py` (optional Windows-only, explicit yes; preview `--dry-run`).
 
 ## Working inside someone else's project
 

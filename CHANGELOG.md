@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.25.13 - 2026-12-23
+
+- Security hardening/docs: added `SECURITY.md` (trust model, reporting,
+  release verification, OWASP Agentic Skills Top 10 self-check); documented
+  base-directory-qualified script invocation for hosts that run commands in
+  the session cwd (Claude Code `${CLAUDE_SKILL_DIR}`); added CI timeouts and
+  concurrency and a release-workflow timeout.
+- `flow_check.py`: accepts `[Strophe]` as a verse section for `--bars` and
+  bounds `--target-sps` to 0.1-50 (finite) so absurd values exit 2 instead of
+  crashing with an overflow traceback.
+- Added `.github/eval/SECOND-HOST-LOADING-PREREG-2026-12.md` (10-session packet
+  per host; status BLOCKED: no second host CLI installed; claims freeze holds).
+- Docs only + one shipped script; version 5.25.13, manifest refreshed. No
+  methodology/evidence claim changes.
+
 ## 5.25.12 - 2026-12-23
 
 - Release provenance: added `.github/workflows/release.yml` for `v*` tags. It

@@ -226,7 +226,12 @@ current. Use `git pull` there.
 
 The skill also carries a read-only version check that needs no Node. Run the
 command examples in this section and the next two from inside the skill folder
-(`skills/taktwerk/` in a checkout, or your installed `taktwerk` folder):
+(`skills/taktwerk/` in a checkout, or your installed `taktwerk` folder). On
+hosts that run commands in the session shell's working directory (Claude Code
+documents this), qualify script paths with the skill's base directory
+(`${CLAUDE_SKILL_DIR}/scripts/check_song.py` on Claude Code) rather than a bare
+`scripts/...` when you are not actually inside the skill folder; do not let a
+workspace `scripts/` folder shadow the skill's scripts.
 
 ```sh
 python scripts/check_update.py
@@ -388,6 +393,12 @@ separate release build or launch date. Interfaces and checks may change.
   genre carry them; the skill does not sand them off or add them as decoration.
 - **A second reader is advisory and DEEP-only.** Two models agreeing is not a
   native ear, and a clean checker is not a hit.
+
+## Security
+
+See [`SECURITY.md`](SECURITY.md) for the trust model, release verification,
+reporting a vulnerability and the OWASP Agentic Skills Top 10 self-check. Never
+post tokens, private repository names or exploit details in a public issue.
 
 ## Feedback
 
