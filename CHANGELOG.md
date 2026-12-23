@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.25.16 - 2026-12-24
+
+- Strengthened `references/style-reference.md` after a design review with a
+  second OpenCode session: 2-3 songs minimum for a profile (one song = sketch),
+  titles/links-only path without lyric ingestion, and a No-copy gate section
+  (schema-level profile fields only; ban signature phrases, hook cadence,
+  ad-lib catchwords, metaphor families, syntax tics, persona biography and
+  1:1 line/section shapes; transient word 5-gram, line-ending rhyme and
+  hook-skeleton audit with false-positive boundaries; mechanical artist-name
+  check for STYLE and lyrics).
+- Wording only; version 5.25.16, manifest refreshed.
+
 ## 5.25.15 - 2026-12-23
 
 - Added `references/style-reference.md`: turns a named rapper, song, album or
