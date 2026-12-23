@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- 2026-12-23: Questionnaire revision `2026-12-23-r2` for the native-review
+  page (no lyric text change; schema v2-compatible, additive `uncertain`):
+  split compound questions into single questions (Technik §1+§2 4→5 with the
+  §2 pair separate, Technik §6 4→6 separating annotations and stress sketches,
+  Kaliber 3→4 separating speaker/change from prepared-vs-surprise, Zeugenzeile
+  3→5 separating speaker/topic, change, rhyme perception and unrhymed-stretch),
+  removed IPA/jargon from question text (kept in annotations), reworded the
+  Nicht-rangehen "dated?" question to register fit, added a neutral
+  `weiß nicht` (`uncertain`) verdict button, regenerated the six hosted pages.
+  Eval-tooling/docs only; no skill-content, manifest or version change.
 - 2026-12-23: Revised the native-review instrument (page revision `2026-12-23`;
   no lyric text changed): fixed the stale Spätschicht `aus / auf` question and
   Laufzettel `Stichwort / wer du bist` annotation, the Technik §2

@@ -116,7 +116,9 @@ design. It is not a feature of any band, album, game or agency project.
    independent reviewers available, so the fixture packet is closed at this
    ceiling); instrument erratum 2026-12-23 (page revision `2026-12-23`) fixed
    stale reviewer questions/annotations and added export guards/qualifiers;
-   existing human returns are unchanged. Human-listened render study,
+   questionnaire revision `2026-12-23-r2` split compound questions, removed
+   jargon from question text and added a neutral `weiß nicht` (`uncertain`)
+   verdict button; existing human returns are unchanged. Human-listened render study,
    native-labelled checker study and a second-host load measurement remain
    open. The owner's friend (Suno Pro/Premier tester)
    completed the no-credit read-only Suno UI/MCP check on 2026-12-22; the

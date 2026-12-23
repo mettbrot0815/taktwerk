@@ -210,10 +210,10 @@ const ITEMS = (() => {
   try { return JSON.parse(node.textContent); } catch (e) { return []; }
 })();
 const READ_LABELS = { page: "still gelesen", spoken: "laut gelesen", rapped: "gerappt" };
-const VERDICT_LABELS = { pass: "passt", concern: "hakt", fail: "falsch" };
+const VERDICT_LABELS = { pass: "passt", concern: "hakt", fail: "falsch", uncertain: "weiß nicht" };
 const VERDICT_KEYS = ["natural", "stress", "rhyme", "meaning"];
 const READ_MODES = ["", "page", "spoken", "rapped"];
-const VERDICTS = ["", "pass", "concern", "fail"];
+const VERDICTS = ["", "pass", "concern", "fail", "uncertain"];
 
 function today() {
   const d = new Date();
@@ -470,7 +470,7 @@ function renderItem() {
     const row = el("div", "verdict-row");
     row.appendChild(el("div", "verdict-label", label));
     row.appendChild(makeSeg(
-      [["pass", "passt"], ["concern", "hakt"], ["fail", "falsch"]],
+      [["pass", "passt"], ["concern", "hakt"], ["fail", "falsch"], ["uncertain", "weiß nicht"]],
       st[key],
       (v) => { st[key] = v; save(); },
       label
