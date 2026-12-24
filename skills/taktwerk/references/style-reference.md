@@ -90,6 +90,10 @@ lines, signature phrases or artist-name prompt text.
   a battle verse), the brief wins; name the conflict.
 - In STYLE, translate the profile into generic production and delivery
   descriptors and leave the artist name out (`genres.md`).
+- For rap references, turn the profile into explicit task QA targets: a
+  syllables-per-bar range, at least two end-rhyme pairs (or the profile's
+  rhyme architecture), and a pocket/energy target. These are editorial checks
+  for the draft, not `check_song.py` rules; the checker never certifies rhyme.
 
 ## No-copy gate (transient audit)
 

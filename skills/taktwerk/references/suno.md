@@ -516,6 +516,14 @@ Community-reported behaviour:
 
 ## 8. Exclude
 
+- **Vocal songs need a positive vocal descriptor.** Derive it from the brief
+  (for example `dry close-mic male lead`); never write `no vocals` or
+  `without vocals` in STYLE (`check_song.py` warns on negations). Put unwanted
+  vocal layers in Exclude; use `instrumental` in Style plus `vocals, singing`
+  in Exclude only for instrumentals.
+- **EXCLUDE is a concrete term list or omitted.** Write comma-separated terms
+  (for example `autotune, trap`); never write meta labels such as `freitext` or
+  `keine offiziellen Begriffe`.
 - **No official term list.** Suno does not publish a controlled vocabulary or
   list of valid Exclude terms (checked 2026-12-24). Official help says only to
   enter unwanted elements (instruments, etc.) under Advanced Options; the
