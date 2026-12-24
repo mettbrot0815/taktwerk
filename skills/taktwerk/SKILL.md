@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.19"
-  manifest_sha256: "b3381de449d8e90a4783454a2b55954689c63dc55bc7eaa886dcc6f8ca7edd69"
+  version: "5.25.20"
+  manifest_sha256: "cf541a540831ddc0114e99188efab17b9e391f33aacb48bccac3dbb98e0a5f13"
 ---
 
 # Taktwerk
@@ -287,7 +287,7 @@ warning with a reason. Don't rewrite unless asked; offer your level in one line.
 
 ## References — load what the task needs (`references/`)
 
-- `known-issues.md` — picker, stacking, evidence gaps, limits, hosts.
+- `known-issues.md` — picker, stacking, evidence gaps, limits, hosts, session reload after updates.
 - `craft.md` — voice, seven answers, gates, structure, rhyme, prosody, stress.
 - `anti-slop.md` — six tests, AI-sounding German, repairs.
 - `style-reference.md` — named artist/song/text to a technique profile, no copying.

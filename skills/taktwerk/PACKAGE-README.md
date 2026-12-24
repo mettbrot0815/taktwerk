@@ -28,8 +28,10 @@ Or unzip this package. You get one folder named `taktwerk`.
    Codex:       `~/.agents/skills/taktwerk`
    Cursor:      `~/.cursor/skills/taktwerk`
    Gemini CLI:  `~/.gemini/skills/taktwerk`
-2. Reload or restart the agent and ask: `Which skill did you use?`
-   If the answer is `none`, the folder is in the wrong place.
+2. If the skill does not appear, reload the host (`/reload` or
+   `opencode reload` in OpenCode V2) or restart it; start a new session for the
+   first task. Ask: `Which skill did you use?` If the answer is `none`, the
+   folder is in the wrong place.
 3. Read `TESTING.md` for the 15-minute session and the report form.
 
 Codex CLI 0.176.0+ omits skill descriptions from the initial list by default:

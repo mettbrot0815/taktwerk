@@ -15,11 +15,12 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.19, released on `main` (2026-12-24: public-record Exclude
-  practice/reports added to `suno.md`/`sources.md` beyond the official
-  minimum; annotated tag `v5.25.19`; asset `taktwerk-5.25.19.zip`, 374,927
-  bytes, SHA-256
-  `0ccc967777f934c9982f537801c9675edab0731b5159a260b7c5c6e8ae44c149`,
+- Version: 5.25.20, release candidate on `main` (2026-12-24: OpenCode V2
+  session/reload update guidance added to `known-issues.md`, `TESTING.md`,
+  `PACKAGE-README.md`, `sources.md`; previous 5.25.19 released 2026-12-24:
+  public-record Exclude practice/reports added beyond the official minimum;
+  annotated tag `v5.25.19`; asset `taktwerk-5.25.19.zip`, 374,927 bytes,
+  SHA-256 `0ccc967777f934c9982f537801c9675edab0731b5159a260b7c5c6e8ae44c149`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
   install: 1 skill, 43 files, version 5.25.19, no forbidden files. Previous
   5.25.18 released 2026-12-24: official Suno Exclude wording clarified - no
@@ -69,6 +70,11 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **Session update guidance (5.25.20, release candidate).** `known-issues.md`,
+  `TESTING.md`, `PACKAGE-README.md` and `sources.md` explain OpenCode V2 skill
+  reload/session behavior (`/reload` / `opencode reload`, per-step skill list,
+  on-disk references, old context persists; start a new session or reset
+  bridge sessions after updating).
 - **Exclude clarification (5.25.18/5.25.19, released).** `suno.md` §8
   and `sources.md` record that Suno publishes no official Exclude term list or
   controlled vocabulary (help 3161921 + 2024-09-19 release note, checked

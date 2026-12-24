@@ -57,8 +57,11 @@ folder name. If you already have an older copy, replace it; do not merge. Only
 OpenCode has recorded load and behaviour runs so far; the other hosts read the
 same format but are untested here.
 
-Reload OpenCode (or restart it). Then ask your agent `Which skill did you use?`
-after the first task. If the answer is `none`, the folder is in the wrong place.
+OpenCode V2 picks up skill changes without a full restart; `/reload` in the TUI
+or `opencode reload` from a shell forces a full configuration/skill reload.
+Start a new session for the first task so no older loaded skill text lingers.
+Then ask your agent `Which skill did you use?` after the first task. If the
+answer is `none`, the folder is in the wrong place.
 
 Optional, from inside the folder:
 
@@ -96,6 +99,24 @@ python scripts/check_update.py
 It compares the local version, `SKILL.md` and shipped-files manifest with `main`
 and never installs anything. Equal versions with different upstream skill text
 or shipped files still count as an update.
+
+### After an update: sessions and reload
+
+OpenCode V2 lists skills at each model step (ID, name and description only) and
+loads the body from the current definition when the `skill` tool runs. Updated
+`references/*.md` files are read from disk on demand, so they take effect the
+next time the agent reads them. Skill text and conversation history already
+loaded in an existing session do not change - start a fresh session for a clean
+run.
+
+To force a reload without a full restart, run `/reload` in the TUI or
+`opencode reload` from a shell; running sessions continue with fresh services
+at the next step boundary.
+
+To signal an update inside a session: state the installed `metadata.version`
+and `manifest_sha256`, reload the host, then load `@taktwerk` again (or better,
+start a new session). Long-lived bridge/bot sessions should be reset after an
+update.
 
 ## First session, 15 minutes
 
