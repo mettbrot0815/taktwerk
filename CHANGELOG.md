@@ -11,6 +11,12 @@
   Glossary as vocabulary-only and a `sources.md` row for community
   practice/reports with confidence labels.
 - Version 5.25.19, manifest refreshed. No checker or evidence claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.19` install: 1 skill, 43 files, version 5.25.19, no forbidden
+  files. CI-built zip SHA-256
+  `0ccc967777f934c9982f537801c9675edab0731b5159a260b7c5c6e8ae44c149`
+  (374,927 bytes).
 
 ## 5.25.18 - 2026-12-24
 
