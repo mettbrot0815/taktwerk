@@ -1085,6 +1085,26 @@ def placeholder_warnings(style: str, exclude: str) -> list[str]:
     return warnings
 
 
+def duplicate_verse_warnings(secs: list[tuple[str, list[str]]]) -> list[str]:
+    """Warn when two verse sections repeat the same lyrics word for word."""
+    warnings: list[str] = []
+    seen: dict[tuple[str, ...], str] = {}
+    for name, lines in secs:
+        if not section_kind(name).startswith("verse"):
+            continue
+        key = tuple(n for line in lines if (n := norm_line(line)))
+        if not key:
+            continue
+        if key in seen:
+            warnings.append(
+                f"verse sections [{seen[key]}] and [{name}] have identical lyrics; "
+                "rewrite one or make the repeat deliberate"
+            )
+        else:
+            seen[key] = name
+    return warnings
+
+
 def effective_modes(
     song: dict,
     lyrics_only: bool,
@@ -1175,6 +1195,7 @@ def check(
     secs = sections(lyrics)
     warnings.extend(stacking_warnings(style, secs))
     warnings.extend(style_tag_warnings(style, lyrics))
+    warnings.extend(duplicate_verse_warnings(secs))
     empty_lyric_kinds = {
         "verse",
         "chorus",
@@ -1741,6 +1762,14 @@ def self_test() -> int:
             good.replace("[Verse 2]\nThe kettle", "[Verse 2]\n[Break]\nThe kettle", 1)
         )
         assert any("empty section [Verse 2]" in w for w in empty_verse), empty_verse
+        dup_verse = warns_for(
+            good.replace(
+                "The kettle ticks and the window shakes\nI count the cars that never stop",
+                "The door is open and the room is cold\nA chair still holds your coat",
+                1,
+            )
+        )
+        assert any("identical lyrics" in w for w in dup_verse), dup_verse
         stacked = good.replace(
             "gang vocals, raw live mix",
             "doubled vocal, gang vocals, cathedral reverb, raw live mix",

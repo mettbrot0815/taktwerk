@@ -15,9 +15,10 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.27, released on `main` (2026-12-24: scope/docs alignment from
-  overnight audit; annotated tag `v5.25.27`; asset `taktwerk-5.25.27.zip`,
-  379,223 bytes, SHA-256
+- Version: 5.25.28, release candidate on `main` (2026-12-24: duplicate-verse
+  warning in `check_song.py`; previous 5.25.27 released 2026-12-24:
+  scope/docs alignment from overnight audit; annotated tag `v5.25.27`; asset
+  `taktwerk-5.25.27.zip`, 379,223 bytes, SHA-256
   `17b20cd0fd48b4d926a2536993b6299dd49f63936cbd5f3f3e5fbc436ef94024`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
   install: 1 skill, 43 files, version 5.25.27, no forbidden files. Previous
@@ -97,6 +98,8 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **Duplicate-verse guard (5.25.28, release candidate).** `check_song.py`
+  warns when two verse sections repeat identical lyrics; warning only.
 - **Scope/docs alignment (5.25.27, released).** Description, intro,
   README and TESTING share text aligned to German rap focus; English words
   inside German lyrics okay; English-language song only on explicit request.
