@@ -216,6 +216,17 @@ TUNING_CLAIM = re.compile(
     r"\b(?:(?:a\s*=\s*)?(?:432|440|444|528)\s*hz\b|\ba\s*=\s*(?:432|440)\b|concert\s+pitch\b)",
     re.I,
 )
+# Placeholder/template leakage in STYLE or EXCLUDE (5.25.24). Brackets are
+# lyric section cues, not STYLE/EXCLUDE metadata; template words/phrases are
+# warnings, not errors, and legitimate labels with real values stay unflagged.
+PLACEHOLDER_PHRASE = re.compile(
+    r"\b(?:gef(?:ü|ue)hl\s*(?:&|und|\+)\s*energie|szenen-?grund|"
+    r"freitext|template|platzhalter|placeholder|"
+    r"keine\s+offiziellen\s+begriffe|no\s+official\s+list)\b",
+    re.I,
+)
+BRACKET_TOKEN = re.compile(r"\[[^\]\n]{1,60}\]")
+META_STIMMUNG = re.compile(r"\bstimmung\s*[:=]", re.I)
 # v6.1 can turn a stacking word in Style or a hook cue, next to hall or wide
 # reverb, into a choir or crowd stack on the hook. The guard warns; it never
 # blocks, because a deliberate wall of voices is a valid choice.
@@ -1047,6 +1058,33 @@ def style_tag_warnings(style: str, lyrics: str) -> list[str]:
     return warnings
 
 
+def placeholder_warnings(style: str, exclude: str) -> list[str]:
+    """Warn on placeholder/template tokens in STYLE or EXCLUDE.
+
+    Brackets are legitimate lyric section cues, not STYLE/EXCLUDE metadata.
+    """
+    warnings: list[str] = []
+    for field, text in (("STYLE", style), ("EXCLUDE", exclude)):
+        if not text:
+            continue
+        for token in sorted({m.group(0) for m in BRACKET_TOKEN.finditer(text)}):
+            warnings.append(
+                f"bracket token in {field}: {token!r}; brackets belong in lyrics only - "
+                "replace with a concrete word"
+            )
+        for phrase in sorted({m.group(0).lower() for m in PLACEHOLDER_PHRASE.finditer(text)}):
+            warnings.append(
+                f"placeholder/template text in {field}: {phrase!r}; "
+                "replace with concrete scene words"
+            )
+        if META_STIMMUNG.search(text):
+            warnings.append(
+                f"meta label 'Stimmung:' in {field}; translate feeling/energy into "
+                "concrete sound words"
+            )
+    return warnings
+
+
 def effective_modes(
     song: dict,
     lyrics_only: bool,
@@ -1119,6 +1157,7 @@ def check(
             "-31.8 cents pitch shift in post (Studio Clip Pitch on Premier/Platinum, "
             "or a DAW)"
         )
+    warnings.extend(placeholder_warnings(style, exclude))
     if len(exclude) > limits["exclude"]:
         errors.append(f"exclude {len(exclude)} chars > {limits['exclude']}")
     elif len(exclude) > 200:
@@ -1665,6 +1704,27 @@ def self_test() -> int:
         assert any("tuning claim in STYLE" in w and "432 hz" in w for w in tuned), tuned
         hum = warns_for(good.replace("raw live mix", "raw live mix, 60 Hz hum", 1))
         assert not any("tuning claim in STYLE" in w for w in hum), hum
+        bracketed = warns_for(good.replace("raw live mix", "raw live mix, [mood]", 1))
+        assert any("bracket token in STYLE" in w for w in bracketed), bracketed
+        bracketed_verse = warns_for(good.replace("raw live mix", "raw live mix, [Verse]", 1))
+        assert any("bracket token in STYLE" in w for w in bracketed_verse), bracketed_verse
+        template = warns_for(
+            good.replace(
+                "English vocals, indie rock at 120 BPM",
+                "English vocals, Stimmung: Gefuehl & Energie (Szenen-Grund), indie rock at 120 BPM",
+                1,
+            )
+        )
+        assert any("placeholder/template text in STYLE" in w for w in template), template
+        assert any("meta label 'Stimmung:' in STYLE" in w for w in template), template
+        leak_exclude = warns_for(
+            good.replace("EXCLUDE: pop, autotune, ballad", "EXCLUDE: freitext", 1)
+        )
+        assert any("placeholder/template text in EXCLUDE" in w for w in leak_exclude), leak_exclude
+        neg_exclude = warns_for(
+            good.replace("EXCLUDE: pop, autotune, ballad", "EXCLUDE: no vocals", 1)
+        )
+        assert not any("placeholder" in w or "bracket token" in w for w in neg_exclude), neg_exclude
         stacked = good.replace(
             "gang vocals, raw live mix",
             "doubled vocal, gang vocals, cathedral reverb, raw live mix",
