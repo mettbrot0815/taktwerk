@@ -6,6 +6,12 @@
   for word after normalisation); self-test covers a duplicated Verse 2.
   `scripts.md` updated. Version 5.25.28, manifest refreshed. Warning only; no
   evidence-claim change.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.28` install: 1 skill, 43 files, version 5.25.28, no forbidden
+  files. CI-built zip SHA-256
+  `4bf96a5fbf436b5ec2951950c794817f08d7dea81c33fb0455bb5b467fb9a308`
+  (379,450 bytes).
 
 ## 5.25.27 - 2026-12-24
 
