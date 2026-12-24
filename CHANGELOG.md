@@ -10,6 +10,12 @@
   STYLE strings carried the filler). Added official Suno v6.1 `[bracket]`
   production-cue source row in `sources.md`.
 - Version 5.25.21, manifest refreshed. No checker or evidence claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.21` install: 1 skill, 43 files, version 5.25.21, no forbidden
+  files. CI-built zip SHA-256
+  `f06411f99506ee2e773661d9b18c4e14c6154272246649d0fec95e7a478a8a76`
+  (376,232 bytes).
 
 ## 5.25.20 - 2026-12-24
 
