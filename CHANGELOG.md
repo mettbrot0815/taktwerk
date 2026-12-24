@@ -9,6 +9,12 @@
   all intact. Refreshed the size fact in `known-issues.md`. Version 5.25.29,
   manifest refreshed.
 - No checker or evidence-claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.29` install: 1 skill, 43 files, version 5.25.29, no forbidden
+  files. CI-built zip SHA-256
+  `50386a1b84fa2aaba79a353e5d797d1a13475984ad5e935a82128110b2fa5f78`
+  (379,102 bytes).
 
 ## 5.25.28 - 2026-12-24
 
