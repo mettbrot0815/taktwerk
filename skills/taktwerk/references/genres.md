@@ -31,7 +31,30 @@ this order; order matters less than coverage:
 4. **Vocal character and delivery** — `shouted male lead`, `dry close-mic`,
    `nasal, snotty` (group/response words are opt-in; see the v6.1 rule below)
 5. **Production / era** — `dry punchy mix`, `tape saturation`, `1980s gated snare`
-6. **Mood or stance** — `belligerent and sarcastic`, `mournful, black humour`
+6. **Mood or stance** - `belligerent and sarcastic`, `mournful, black humour`
+
+**Optional scene-fitting menu (wizard Q3).** When the user's scene is concrete
+and Q3 still needs genre, hardness or feeling, you may append two or three
+optional style bundles as a one-line A/B/C menu:
+
+`A — Stimmung: [Gefühl] & [Energie] ([kurzer Szenen-Grund]) · [subgenre] at [BPM] · [3-5 instruments] · [vocal/delivery] · [production]`
+
+The Stimmung is a human-facing label made of two plain German words - one
+feeling and one energy word - placed first so the user can recognise the vibe
+at a glance; no number, no slider, no bare `[mood]` placeholder at the end and
+no vague "neutral". The short scene reason in brackets is optional. It is not
+a raw STYLE tag: in STYLE translate the feeling through the feeling table and
+the energy through the hardness/delivery tables in `suno.md` into concrete
+delivery, instrument and production words, and put the mood/energy cue right
+after genre + tempo (community tag-order practice: early descriptors weigh
+more), not as an abstract adjective at the end. Keep one feeling + one energy
+word at most.
+
+Mark the list optional, keep a free-text path ("eigener Wunsch" / "or name your
+own"), and skip it if the user already named a genre or the one-question message
+would get crowded. No artist names, no tuning claims, no Pop unless asked. If
+the user picks a letter, use that bundle as the base of STYLE; never choose one
+silently.
 
 Rules that hold in Suno:
 

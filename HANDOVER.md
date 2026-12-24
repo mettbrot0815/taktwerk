@@ -15,9 +15,10 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.21, released on `main` (2026-12-24: no-default tuning-claim
-  rule in `suno.md`/`known-issues.md`, historical-filler warning in
-  `docs/v6-1-chorus-stacking.md`, official v6.1 bracket-cue source; annotated
+- Version: 5.25.22, release candidate on `main` (2026-12-24: optional
+  scene-fitting style-tag A/B/C menu in wizard Q3, added to `SKILL.md` and
+  `genres.md`; previous 5.25.21 released 2026-12-24: no-default tuning-claim
+  rule, historical-filler warning, official v6.1 bracket-cue source; annotated
   tag `v5.25.21`; asset `taktwerk-5.25.21.zip`, 376,232 bytes, SHA-256
   `f06411f99506ee2e773661d9b18c4e14c6154272246649d0fec95e7a478a8a76`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
@@ -76,6 +77,13 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **Wizard scene-fitting style menu (5.25.22, release candidate).** Q3 may
+  offer 2-3 optional A/B/C bundles matching the scene, each starting with a
+  plain-German human label `Stimmung: Gefühl & Energie` (optional scene
+  reason), then technical tags, always with a free-text path; no bare
+  last-slot `[mood]` placeholder and no numeric mood meter. In STYLE the
+  feeling/energy is translated to concrete words after genre + tempo; skip
+  when genre is given or it crowds the question.
 - **No default tuning claim (5.25.21, released).** Tuning keywords
   (`tuned to A=432 Hz`, `440 Hz`, `concert pitch`) are only included when the
   user explicitly asks; never a house rule for every STYLE. Old test filler in

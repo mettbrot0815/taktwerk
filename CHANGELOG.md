@@ -1,5 +1,22 @@
 # Changelog
 
+## 5.25.22 - 2026-12-24
+
+- Wizard Q3 option: when the scene is concrete and genre/hardness/feeling are
+  still open, the skill may append 2-3 optional scene-fitting bundles as an
+  A/B/C menu; each starts with a plain-German human-facing
+  `Stimmung: Gefühl & Energie` label (optional scene reason), then
+  subgenre/BPM, 3-5 instruments, vocal/delivery and production; clearly
+  optional with a free-text path; skip if genre is given or it crowds the
+  one-question message. Replaced the bare last-slot `[mood]` placeholder: no
+  numeric mood meter, no abstract adjective at the end. In STYLE translate
+  feeling via `suno.md` feeling table and energy via hardness/delivery tables,
+  placed after genre + tempo (community tag-order practice; research sources
+  in `sources.md`). No artist names, no tuning claims, no Pop unless asked;
+  never choose silently. Added to `SKILL.md` wizard step 3 and `genres.md`
+  style formula.
+- Version 5.25.22, manifest refreshed; refreshed SKILL.md size fact.
+
 ## 5.25.21 - 2026-12-24
 
 - Tuning-claim rule corrected: `suno.md` now says never add tuning keywords

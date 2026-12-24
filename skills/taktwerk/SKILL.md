@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.21"
-  manifest_sha256: "226b2046cb7782eea0c8765e6e118db30f5091a18b8a56152574c063a2f43dca"
+  version: "5.25.22"
+  manifest_sha256: "a3bb3325f0c38d736609929cd42f7566e0708f61c0aa049f596d15242b9b26e4"
 ---
 
 # Taktwerk
@@ -88,7 +88,12 @@ sung/rapped + ad-libs; anything else).
    3 mittel · 4 hart · 5 volle Härte
    **only for rap or rock**; plus one feeling word (düster/traurig/wütend/
    entspannt/euphorisch/egal). Never add Pop unless asked. The number never
-   goes in STYLE; map it via `references/suno.md`.
+   goes in STYLE; map it via `references/suno.md`. Optional: if the scene
+   suggests clear directions, append 2–3 scene-fitting bundles as an A/B/C
+   menu (`genres.md` §1): each starts with a plain-German human label
+   (`Stimmung: Gefühl & Energie`, optional scene reason), then technical tags;
+   clearly optional with a free-text path; skip when genre is already given or
+   it would crowd the question.
 4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?**
 5. **Alles andere (optional)?** Length, duet, one must-in detail, explicit
    language ja/nein — or "egal".
