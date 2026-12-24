@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.25.18 - 2026-12-24
+
+- Clarified official Suno Exclude guidance after a premium-user prompt to check
+  the official list instead of guessing: Suno publishes no official Exclude
+  term list or controlled vocabulary (help article 3161921 and the 2024-09-19
+  Exclude Styles release note, checked 2026-12-24). Exclude is free text for
+  unwanted instruments, styles and vocal styles; concrete term lists in the
+  skill are practice/community choices, not official. `suno.md` §8 and the
+  field table updated; `sources.md` row expanded with official quotes.
+- Version 5.25.18, manifest refreshed. No checker or evidence claim changes.
+
 ## 5.25.17 - 2026-12-24
 
 - Fixed the release workflow package-entry assertion for the 44-entry package
