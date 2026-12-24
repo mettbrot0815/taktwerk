@@ -9,6 +9,12 @@
   Scenario-test log written in owner-side research notes; CR7z reference
   remains optional only (not a hard rule).
 - Version 5.25.26, manifest refreshed. No checker or evidence-claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.26` install: 1 skill, 43 files, version 5.25.26, no forbidden
+  files. CI-built zip SHA-256
+  `01119e2ced327ac2f1296a315b735bb1958fa42514ddca64f2ac816c307ff3df`
+  (379,217 bytes).
 
 ## 5.25.25 - 2026-12-24
 
