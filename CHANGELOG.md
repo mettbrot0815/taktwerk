@@ -8,6 +8,12 @@
   the lopsided fixture and the near-balance no-warning case. `scripts.md`
   updated. Version 5.25.30, manifest refreshed.
 - No evidence-claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.30` install: 1 skill, 43 files, version 5.25.30, no forbidden
+  files. CI-built zip SHA-256
+  `7aea6352bfd0a40ebf1b05f9c952332601d55c9e52ef354a284aeeab37ad845a`
+  (379,536 bytes).
 
 ## 5.25.29 - 2026-12-24
 
