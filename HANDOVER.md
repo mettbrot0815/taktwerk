@@ -15,8 +15,9 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.29, released on `main` (2026-12-24: trim `SKILL.md` headroom
-  to 4,499 cl100k tokens, validator warning gone; annotated tag `v5.25.29`;
+- Version: 5.25.30, release candidate on `main` (2026-12-24: verse-length
+  imbalance warning in `check_song.py`; previous 5.25.29 released 2026-12-24:
+  trim `SKILL.md` headroom to 4,499 cl100k tokens; annotated tag `v5.25.29`;
   asset `taktwerk-5.25.29.zip`, 379,102 bytes, SHA-256
   `50386a1b84fa2aaba79a353e5d797d1a13475984ad5e935a82128110b2fa5f78`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
@@ -103,6 +104,8 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **Verse-length warning (5.25.30, release candidate).** `check_song.py` warns
+  when one verse is at least twice as long as another and 4+ lines apart.
 - **SKILL.md headroom trim (5.25.29, released).** `SKILL.md` trimmed
   to 4,499 cl100k tokens (321 lines); validator warning gone, all rules kept.
 - **Duplicate-verse guard (5.25.28, released).** `check_song.py`

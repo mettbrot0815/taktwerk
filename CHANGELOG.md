@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.25.30 - 2026-12-24
+
+- `check_song.py` warns when verse sections have strongly imbalanced line counts
+  (one verse at least twice as long as another and 4+ lines apart), catching
+  drafts that promise 16 bars but deliver 8 + 4. Warning only; self-test covers
+  the lopsided fixture and the near-balance no-warning case. `scripts.md`
+  updated. Version 5.25.30, manifest refreshed.
+- No evidence-claim changes.
+
 ## 5.25.29 - 2026-12-24
 
 - Trim `SKILL.md` headroom from 4,755 to 4,499 `cl100k_base` tokens (321

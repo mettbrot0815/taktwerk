@@ -1105,6 +1105,27 @@ def duplicate_verse_warnings(secs: list[tuple[str, list[str]]]) -> list[str]:
     return warnings
 
 
+def verse_length_warnings(secs: list[tuple[str, list[str]]]) -> list[str]:
+    """Warn when one verse is far shorter or longer than another verse."""
+    verses: list[tuple[str, int]] = []
+    for name, lines in secs:
+        if section_kind(name) != "verse":
+            continue
+        count = sum(1 for line in lines if line.strip() and not line.strip().startswith(("(", "[")))
+        if count:
+            verses.append((en_section(name).title(), count))
+    if len(verses) < 2:
+        return []
+    short = min(verses, key=lambda v: v[1])
+    long = max(verses, key=lambda v: v[1])
+    if long[1] >= 2 * short[1] and long[1] - short[1] >= 4:
+        return [
+            f"verse sections differ in length ([{long[0]}] {long[1]} lines vs "
+            f"[{short[0]}] {short[1]} lines); check the bar count is intentional"
+        ]
+    return []
+
+
 def effective_modes(
     song: dict,
     lyrics_only: bool,
@@ -1196,6 +1217,7 @@ def check(
     warnings.extend(stacking_warnings(style, secs))
     warnings.extend(style_tag_warnings(style, lyrics))
     warnings.extend(duplicate_verse_warnings(secs))
+    warnings.extend(verse_length_warnings(secs))
     empty_lyric_kinds = {
         "verse",
         "chorus",
@@ -1770,6 +1792,27 @@ def self_test() -> int:
             )
         )
         assert any("identical lyrics" in w for w in dup_verse), dup_verse
+        lopsided = good.replace(
+            "[Verse 1]\nThe door is open and the room is cold\nA chair still holds your coat",
+            "[Verse 1]\nLine one here\nLine two here\nLine three here\nLine four here\n"
+            "Line five here\nLine six here\nLine seven here\nLine eight here",
+            1,
+        )
+        assert any(
+            "verse sections differ in length" in w and "[Verse 1] 8 lines" in w
+            for w in warns_for(lopsided)
+        ), warns_for(lopsided)
+        assert not any(
+            "verse sections differ in length" in w
+            for w in warns_for(
+                good.replace(
+                    "[Verse 2]\nThe kettle ticks and the window shakes\n"
+                    "I count the cars that never stop",
+                    "[Verse 2]\nThe kettle ticks and the window shakes",
+                    1,
+                )
+            )
+        )
         stacked = good.replace(
             "gang vocals, raw live mix",
             "doubled vocal, gang vocals, cathedral reverb, raw live mix",
