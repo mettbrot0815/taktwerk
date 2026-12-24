@@ -15,7 +15,8 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.25, released on `main` (2026-12-24: scenario-test fixes -
+- Version: 5.25.26, release candidate on `main` (2026-12-24: German-rap scope
+  clarification; previous 5.25.25 released 2026-12-24: scenario-test fixes -
   empty lyric section warning, `[Chorus]/[Hook]` wording, EXCLUDE scope;
   annotated tag `v5.25.25`; asset `taktwerk-5.25.25.zip`, 379,150 bytes,
   SHA-256 `f13c5b9826e7097165ee63b55d61acdd98e009df2a946dd017b079bf14a41b44`,
@@ -90,6 +91,10 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **German-rap scope (5.25.26, release candidate).** `SKILL.md` states German
+  rap is the home turf; English words inside German lyrics are fine; do not
+  switch to an English-language song unless explicitly asked. Scenario log in
+  owner-side research notes; CR7z reference optional only.
 - **Scenario-test fixes (5.25.25, released).** `check_song.py` warns
   on empty lyric sections and names `[Chorus]/[Hook]` in the repeat warning;
   `suno.md` restricts EXCLUDE to sound/style/vocal elements (no story

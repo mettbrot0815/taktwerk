@@ -201,7 +201,7 @@ spending, recheck it on your own account.
   to clear old instructions and drafts. Reset long-lived bridge/bot sessions
   after an update.
 - **`SKILL.md` size budget (fact about this repo, 2026-12-24).** The file is
-  333 lines and the body 18,077 chars: 4,694 `cl100k_base` / 4,627 `o200k_base`
+  337 lines and the body 18,286 chars: 4,738 `cl100k_base` / 4,671 `o200k_base`
   tokens measured with `tiktoken`, under the 500-line guard and the
   5,000-token limit checked by `validate_skill.py --tokens` in CI. Detail
   stays in `references/`; the body keeps always-needed rules early for hosts

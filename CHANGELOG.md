@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.25.26 - 2026-12-24
+
+- Scope clarification after owner correction: German rap is the home turf;
+  English words inside German lyrics are fine, but do not switch the song
+  language to English unless the user explicitly asks for an English-language
+  song. Added to `SKILL.md`; refreshed SKILL.md size fact in `known-issues.md`.
+  Scenario-test log written in owner-side research notes; CR7z reference
+  remains optional only (not a hard rule).
+- Version 5.25.26, manifest refreshed. No checker or evidence-claim changes.
+
 ## 5.25.25 - 2026-12-24
 
 - Scenario-test fixes: `check_song.py` warns on empty lyric sections (for

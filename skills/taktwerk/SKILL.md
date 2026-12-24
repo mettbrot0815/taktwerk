@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.25"
-  manifest_sha256: "5a38becff000ff7737085d4604f15b2378e0069ec7a3d26804e196882591cdad"
+  version: "5.25.26"
+  manifest_sha256: "76ea0c76ec279f3e0d32038ac5219928cc78a3759bab6fe38ab04158d11453e3"
 ---
 
 # Taktwerk
@@ -65,6 +65,10 @@ translated-sounding line is the problem, rewrite it natively at L1/L2; do not
 translate it again.
 
 ## Before you write
+
+**Scope: German rap first.** German rap is the home turf; English words inside
+German lyrics are fine. Do not switch the song language to English unless the
+user explicitly asks for an English-language song.
 
 **Fresh material, not examples.** Never reuse a prop, image, phrase or line from
 `references/` examples or from an earlier draft or turn in this conversation.
