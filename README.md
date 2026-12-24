@@ -147,10 +147,10 @@ The one command with the [Skills CLI](https://github.com/vercel-labs/skills),
 pinned to a release tag (recommended):
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.26 --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.31 --agent opencode --global
 ```
 
-Omit `@v5.25.26` to follow `main`; a pinned tag is reproducible and can be
+Omit `@v5.25.31` to follow `main`; a pinned tag is reproducible and can be
 checked against the release's `SHA256SUMS` and build attestation (below).
 
 The skill lives in its own folder, `skills/taktwerk/`, so the CLI installs only
@@ -203,7 +203,7 @@ gh attestation verify taktwerk-5.25.12.zip --repo mettbrot0815/taktwerk
 
 The zip's `metadata.manifest_sha256` still catches stale shipped files, but the
 release checksum and attestation are the provenance record: prefer a pinned tag
-(`@v5.25.26`) or the verified zip over an unpinned branch install.
+(`@v5.25.31`) or the verified zip over an unpinned branch install.
 
 ## Keeping it current
 
@@ -241,7 +241,7 @@ python scripts/check_update.py --json
 
 It compares the local `metadata.version`, `SKILL.md` and
 `metadata.manifest_sha256` (a SHA-256 over every other shipped file in the
-folder) with `main` (or `--ref v5.25.26` for a tag), and never downloads or
+folder) with `main` (or `--ref v5.25.31` for a tag), and never downloads or
 installs anything. A higher upstream version is an update; at an equal
 version, differing upstream skill text or a differing shipped-files manifest
 is also reported as an update, so reference-only, doc-only or post-tag commits

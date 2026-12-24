@@ -311,7 +311,9 @@ BRACKET_RE = re.compile(r"\[([^\[\]]+)\]")
 # spelling spot checks over common stems, not complete language detection.
 TRANSLIT_STEMS = (
     "schoen",
+    "buendel",
     "koenn",
+    "koennt",
     "moecht",
     "moeg",
     "gruen",
@@ -321,6 +323,7 @@ TRANSLIT_STEMS = (
     "rueck",
     "laeuf",
     "haelt",
+    "haett",
     "tuer",
     "hoer",
     "stoer",
@@ -329,6 +332,7 @@ TRANSLIT_STEMS = (
     "mued",
     "mueh",
     "muess",
+    "muesst",
     "kuend",
     "kuenst",
     "fuenf",
@@ -367,6 +371,7 @@ TRANSLIT_STEMS = (
     "hoeh",
     "hoech",
     "woert",
+    "wuensch",
     "koerper",
     "koepf",
     "koeln",
@@ -2172,6 +2177,11 @@ def self_test() -> int:
             "Tuer",
             "Uebung",
             "Ausuebung",
+            "Buendel",
+            "haette",
+            "wuenschte",
+            "koennte",
+            "muesste",
         ):
             probe_text = german.replace(
                 "Ich hab dich gesehen, du warst so schoen",

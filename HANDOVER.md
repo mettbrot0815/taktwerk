@@ -15,9 +15,11 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.30, released on `main` (2026-12-24: verse-length imbalance
-  warning in `check_song.py`; annotated tag `v5.25.30`; asset
-  `taktwerk-5.25.30.zip`, 379,536 bytes, SHA-256
+- Version: 5.25.31, release candidate on `main` (2026-12-24: transliterated
+  umlaut stems from scenario findings + install-tag docs refresh; previous
+  5.25.30 released 2026-12-24: verse-length imbalance warning in
+  `check_song.py`; annotated tag `v5.25.30`; asset `taktwerk-5.25.30.zip`,
+  379,536 bytes, SHA-256
   `7aea6352bfd0a40ebf1b05f9c952332601d55c9e52ef354a284aeeab37ad845a`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
   install: 1 skill, 43 files, version 5.25.30, no forbidden files. Previous
@@ -106,6 +108,9 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **Transliterated-umlaut stems (5.25.31, release candidate).**
+  `check_song.py` now catches `Buendel`, `haette`, `wuenschte`, `koennte`,
+  `muesste`; install-tag examples point at `v5.25.31`.
 - **Verse-length warning (5.25.30, released).** `check_song.py` warns
   when one verse is at least twice as long as another and 4+ lines apart.
 - **SKILL.md headroom trim (5.25.29, released).** `SKILL.md` trimmed
