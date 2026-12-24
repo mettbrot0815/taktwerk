@@ -11,6 +11,11 @@ Labels: **observed** = our own renders plus `audio-listen` and a listening
 pass; **reported** = platform behaviour as listed in `references/sources.md`.
 No Suno renders or credits were spent for this note.
 
+> **Historical test filler:** `tuned to A=432 Hz concert pitch` appears in the
+> example STYLE strings below because it was used as filler in these December
+> 2026 experiments. It is not a house rule and not a tuning control; include a
+> tuning claim only when the user explicitly asks for it.
+
 Independent corroboration (reported, 2026-12-16): an external v6.1-vs-v6
 review also saw v6.1 double single-singer lines and add an unprompted crowd
 sound with no crowd in the prompt; Suno's v6.1 FAQ says v6 remains available

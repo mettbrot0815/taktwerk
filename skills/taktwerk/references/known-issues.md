@@ -103,7 +103,9 @@ spending, recheck it on your own account.
   official A4 setting).** Suno's help documents no A4-reference field in song
   creation; third-party spectral tests report `432 Hz` prompt text does not
   retune output. Treat `tuned to A=432 Hz`, `440 Hz` and `concert pitch` as
-  style cues only. Exact A=432 Hz needs post-processing: pitch-shift the
+  style cues only, and include them only when the user explicitly asks for
+  that tuning claim - never as a default house rule. Exact A=432 Hz needs
+  post-processing: pitch-shift the
   render by about **-31.8 cents** (`1200*log2(432/440) = -31.77`; ratio
   `432/440 = 0.981818`). Studio Clip Settings -> Pitch uses `semitones.cents`
   (Premier/Platinum; UI check 2026-12-22: enter `-0.32` in the Semitones field
