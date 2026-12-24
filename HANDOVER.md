@@ -15,9 +15,10 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.26, released on `main` (2026-12-24: German-rap scope
-  clarification; annotated tag `v5.25.26`; asset `taktwerk-5.25.26.zip`,
-  379,217 bytes, SHA-256
+- Version: 5.25.27, release candidate on `main` (2026-12-24: scope/docs
+  alignment from overnight audit; previous 5.25.26 released 2026-12-24:
+  German-rap scope clarification; annotated tag `v5.25.26`; asset
+  `taktwerk-5.25.26.zip`, 379,217 bytes, SHA-256
   `01119e2ced327ac2f1296a315b735bb1958fa42514ddca64f2ac816c307ff3df`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
   install: 1 skill, 43 files, version 5.25.26, no forbidden files. Previous
@@ -94,6 +95,10 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **Scope/docs alignment (5.25.27, release candidate).** Description, intro,
+  README and TESTING share text aligned to German rap focus; English words
+  inside German lyrics okay; English-language song only on explicit request.
+  Known-issues date 2026-12-24; README install examples 5.25.26.
 - **German-rap scope (5.25.26, released).** `SKILL.md` states German
   rap is the home turf; English words inside German lyrics are fine; do not
   switch to an English-language song unless explicitly asked. Scenario log in

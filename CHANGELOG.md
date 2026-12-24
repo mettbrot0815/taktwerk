@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.25.27 - 2026-12-24
+
+- Scope/docs alignment from the overnight audit: `SKILL.md` description and
+  intro now say German rap is the focus (English words inside German lyrics
+  fine; English-language song only on explicit request); README tagline/bullets
+  and TESTING share text aligned; README install-tag examples updated to
+  5.25.26; known-issues date refreshed to 2026-12-24 and SKILL.md size fact
+  updated. Version 5.25.27, manifest refreshed.
+- No checker or evidence-claim changes.
+
 ## 5.25.26 - 2026-12-24
 
 - Scope clarification after owner correction: German rap is the home turf;

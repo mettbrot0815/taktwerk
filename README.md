@@ -2,7 +2,7 @@
 
 ![Taktwerk — metronome T with orange pendulum](docs/brand/banner.png)
 
-**German and English songwriting for Suno, with a checker.**
+**German rap songwriting for Suno, with a checker.**
 
 ![license: CC BY 4.0 / MIT](https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20MIT-blue)
 ![python: 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB)
@@ -11,7 +11,7 @@ Taktwerk is an **Agent Skill for coding agents**: OpenCode, Claude Code, Codex,
 Cursor, Gemini CLI, GitHub Copilot, Cline, Windsurf and any other client that
 reads the open [Agent Skills](https://agentskills.io) format.
 
-It writes and reviews German-first lyrics, builds Suno v6-family style prompts,
+It writes and reviews German rap lyrics, builds Suno v6-family style prompts,
 and can validate the text before you spend credits. It is not a prompt pack, and
 it is not an API client: it produces text you paste into Suno.
 
@@ -23,9 +23,10 @@ and credit costs, dated and labelled by confidence.
 
 ## Why Taktwerk
 
-- **German first.** Compounds, umlauts, word stress and the pronunciation
-  failures Suno actually makes are the centre of the method. English is the
-  second language.
+- **German rap first.** Compounds, umlauts, word stress and the pronunciation
+  failures Suno actually makes are the centre of the method. English words
+  inside German lyrics are fine; an English-language song only on explicit
+  request.
 - **A method, not a word list.** A five-question wizard (mode line plus up to
   four content questions), seven craft answers, three gates (concrete detail,
   spoken language, hook), and an anti-slop repair ladder that names the
@@ -146,10 +147,10 @@ The one command with the [Skills CLI](https://github.com/vercel-labs/skills),
 pinned to a release tag (recommended):
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.12 --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.26 --agent opencode --global
 ```
 
-Omit `@v5.25.12` to follow `main`; a pinned tag is reproducible and can be
+Omit `@v5.25.26` to follow `main`; a pinned tag is reproducible and can be
 checked against the release's `SHA256SUMS` and build attestation (below).
 
 The skill lives in its own folder, `skills/taktwerk/`, so the CLI installs only
@@ -202,7 +203,7 @@ gh attestation verify taktwerk-5.25.12.zip --repo mettbrot0815/taktwerk
 
 The zip's `metadata.manifest_sha256` still catches stale shipped files, but the
 release checksum and attestation are the provenance record: prefer a pinned tag
-(`@v5.25.12`) or the verified zip over an unpinned branch install.
+(`@v5.25.26`) or the verified zip over an unpinned branch install.
 
 ## Keeping it current
 
@@ -240,7 +241,7 @@ python scripts/check_update.py --json
 
 It compares the local `metadata.version`, `SKILL.md` and
 `metadata.manifest_sha256` (a SHA-256 over every other shipped file in the
-folder) with `main` (or `--ref v5.25.12` for a tag), and never downloads or
+folder) with `main` (or `--ref v5.25.26` for a tag), and never downloads or
 installs anything. A higher upstream version is an update; at an equal
 version, differing upstream skill text or a differing shipped-files manifest
 is also reported as an update, so reference-only, doc-only or post-tag commits
