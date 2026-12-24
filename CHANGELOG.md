@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.25.31 - 2026-12-24
+
+- `check_song.py`: added the scenario-observed transliterated umlaut stems
+  `buendel`, `haett`, `wuensch`, `koennt`, `muesst`; self-test probes extended.
+  (Friend-OC repeatedly wrote `Buendel` and `haette` while the checker stayed
+  silent.) README and PACKAGE-README install-tag examples refreshed to
+  `v5.25.31`. Version 5.25.31, manifest refreshed.
+- No evidence-claim changes.
+
 ## 5.25.30 - 2026-12-24
 
 - `check_song.py` warns when verse sections have strongly imbalanced line counts
