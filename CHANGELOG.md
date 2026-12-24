@@ -8,6 +8,12 @@
   assertion before publishing any release; `v5.25.17` is the verified release
   candidate containing 5.25.14-5.25.17.
 - Release tooling/docs only; no skill-content change beyond the version bump.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.17` install: 1 skill, 43 files, version 5.25.17, no forbidden
+  files. CI-built zip SHA-256
+  `b3affba3820c458e4863d9c7a8f141d37591dc671c496ab9538b3c1d2c319717`
+  (373,839 bytes).
 
 ## 5.25.16 - 2026-12-24
 
