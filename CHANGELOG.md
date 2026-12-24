@@ -8,6 +8,12 @@
   silent.) README and PACKAGE-README install-tag examples refreshed to
   `v5.25.31`. Version 5.25.31, manifest refreshed.
 - No evidence-claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.31` install: 1 skill, 43 files, version 5.25.31, no forbidden
+  files. CI-built zip SHA-256
+  `c3818fab5d2b88af8854bd945d36fe290cf2b66e7b86f0550af7a578550e6238`
+  (379,592 bytes).
 
 ## 5.25.30 - 2026-12-24
 
