@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.25.25 - 2026-12-24
+
+- Scenario-test fixes: `check_song.py` warns on empty lyric sections (for
+  example a bare `[Verse 2]` header before the next section; `[End]` and
+  non-lyric sections stay exempt) and the single-chorus warning now names
+  both `[Chorus]/[Hook]`. `suno.md` says EXCLUDE takes sound/style/vocal
+  elements only - never story/content constraints or forbidden-motif lists
+  from the brief (they can prime the lyrics). `scripts.md` updated; self-test
+  covers an empty verse.
+- Version 5.25.25, manifest refreshed. Warning-only; no evidence-claim change.
+
 ## 5.25.24 - 2026-12-24
 
 - `check_song.py` placeholder/template QA guard: warns on bracketed tokens in

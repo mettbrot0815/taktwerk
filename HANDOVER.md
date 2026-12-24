@@ -15,8 +15,10 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.24, released on `main` (2026-12-24: placeholder/template QA
-  guard in `check_song.py` + docs; annotated tag `v5.25.24`; asset
+- Version: 5.25.25, release candidate on `main` (2026-12-24: scenario-test
+  fixes - empty lyric section warning, `[Chorus]/[Hook]` wording, EXCLUDE
+  scope; previous 5.25.24 released 2026-12-24: placeholder/template QA guard
+  in `check_song.py` + docs; annotated tag `v5.25.24`; asset
   `taktwerk-5.25.24.zip`, 378,898 bytes, SHA-256
   `e5b1bebc2d0dfd8c28051a6cfbfbc63c54272dbbb3a9b360107d8425c4b250fa`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
@@ -87,6 +89,10 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **Scenario-test fixes (5.25.25, release candidate).** `check_song.py` warns
+  on empty lyric sections and names `[Chorus]/[Hook]` in the repeat warning;
+  `suno.md` restricts EXCLUDE to sound/style/vocal elements (no story
+  constraints or forbidden-motif lists).
 - **Placeholder/template QA guard (5.25.24, released).**
   `check_song.py` warns on bracketed tokens in STYLE/EXCLUDE, template phrases
   (`Gefühl & Energie`, `Szenen-Grund`, `freitext`, `template`) and `Stimmung:`

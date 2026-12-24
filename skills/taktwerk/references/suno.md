@@ -523,7 +523,9 @@ Community-reported behaviour:
   in Exclude only for instrumentals.
 - **EXCLUDE is a concrete term list or omitted.** Write comma-separated terms
   (for example `autotune, trap`); never write meta labels such as `freitext` or
-  `keine offiziellen Begriffe`.
+  `keine offiziellen Begriffe`. EXCLUDE takes sound, style and vocal elements
+  only: never put story/content constraints or forbidden-motif lists from the
+  brief there (that can prime them) - keep those out of the lyrics instead.
 - **Never output placeholder/template tokens in STYLE or EXCLUDE.** No `[mood]`,
   `[subgenre]`, `Gefühl & Energie`, `Szenen-Grund`, `template`, `platzhalter`
   or a bare `Stimmung:` label; fill with concrete scene words. Bracketed
