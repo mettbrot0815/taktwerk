@@ -9,6 +9,12 @@
   5.25.26; known-issues date refreshed to 2026-12-24 and SKILL.md size fact
   updated. Version 5.25.27, manifest refreshed.
 - No checker or evidence-claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.27` install: 1 skill, 43 files, version 5.25.27, no forbidden
+  files. CI-built zip SHA-256
+  `17b20cd0fd48b4d926a2536993b6299dd49f63936cbd5f3f3e5fbc436ef94024`
+  (379,223 bytes).
 
 ## 5.25.26 - 2026-12-24
 
