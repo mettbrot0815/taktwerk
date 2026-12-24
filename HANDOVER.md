@@ -15,10 +15,11 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.23, released on `main` (2026-12-24: E2E follow-up - positive
-  vocal descriptor, concrete EXCLUDE terms, fill menu brackets, style-reference
-  rap QA targets; annotated tag `v5.25.23`; asset `taktwerk-5.25.23.zip`,
-  377,865 bytes, SHA-256
+- Version: 5.25.24, release candidate on `main` (2026-12-24: placeholder/
+  template QA guard in `check_song.py` + docs; previous 5.25.23 released
+  2026-12-24: E2E follow-up - positive vocal descriptor, concrete EXCLUDE
+  terms, fill menu brackets, style-reference rap QA targets; annotated tag
+  `v5.25.23`; asset `taktwerk-5.25.23.zip`, 377,865 bytes, SHA-256
   `eab94099f045366cb67467a3ea08cead0370000fb3e35b181ed377f608db745e`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
   install: 1 skill, 43 files, version 5.25.23, no forbidden files. Previous
@@ -84,6 +85,10 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **Placeholder/template QA guard (5.25.24, release candidate).**
+  `check_song.py` warns on bracketed tokens in STYLE/EXCLUDE, template phrases
+  (`Gefühl & Energie`, `Szenen-Grund`, `freitext`, `template`) and `Stimmung:`
+  meta labels; only lyrics may carry bracket section cues; warning-only.
 - **E2E follow-up (5.25.23, released).** Positive vocal descriptor
   required for vocal songs (never `no vocals` in STYLE), EXCLUDE concrete terms
   or omitted, menu brackets must be filled with real scene words, and

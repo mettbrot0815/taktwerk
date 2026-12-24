@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.23"
-  manifest_sha256: "30867e23259ec86aa8a7e6e271662cb0a454cabfd84a3474aa3815d31319b251"
+  version: "5.25.24"
+  manifest_sha256: "1930e438d5699afc49721f77bc8be93a0a1094651aa418419d676a6bc2a656f3"
 ---
 
 # Taktwerk

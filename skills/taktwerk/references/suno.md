@@ -524,6 +524,10 @@ Community-reported behaviour:
 - **EXCLUDE is a concrete term list or omitted.** Write comma-separated terms
   (for example `autotune, trap`); never write meta labels such as `freitext` or
   `keine offiziellen Begriffe`.
+- **Never output placeholder/template tokens in STYLE or EXCLUDE.** No `[mood]`,
+  `[subgenre]`, `Gefühl & Energie`, `Szenen-Grund`, `template`, `platzhalter`
+  or a bare `Stimmung:` label; fill with concrete scene words. Bracketed
+  section cues belong in lyrics only. `check_song.py` warns on these.
 - **No official term list.** Suno does not publish a controlled vocabulary or
   list of valid Exclude terms (checked 2026-12-24). Official help says only to
   enter unwanted elements (instruments, etc.) under Advanced Options; the

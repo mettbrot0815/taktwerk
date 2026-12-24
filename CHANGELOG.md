@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.25.24 - 2026-12-24
+
+- `check_song.py` placeholder/template QA guard: warns on bracketed tokens in
+  STYLE/EXCLUDE (`[mood]`, `[Verse]` - brackets belong in lyrics only),
+  template phrases (`Gefühl & Energie`, `Szenen-Grund`, `freitext`, `template`,
+  `Platzhalter`, `keine offiziellen Begriffe`) and bare `Stimmung:` meta labels
+  in STYLE/EXCLUDE. Negation `no vocals` in EXCLUDE is not a placeholder
+  warning (separate STYLE negation check exists). Self-tests cover all cases.
+- Docs updated in `scripts.md`, `suno.md`, `genres.md`; research session
+  summary in owner-side research notes. Version 5.25.24, manifest refreshed.
+  Warning-only; no errors and no evidence-claim changes.
+
 ## 5.25.23 - 2026-12-24
 
 - E2E follow-up after the 5.25.22 wizard test: `suno.md` now requires a
