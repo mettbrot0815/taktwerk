@@ -14,6 +14,12 @@
   reset long-lived bridge sessions. Refreshed the stale `SKILL.md` size fact
   in `known-issues.md` (328 lines, 17,719 chars, 4,605/4,542 tokens).
 - Version 5.25.20, manifest refreshed. No checker or evidence claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.20` install: 1 skill, 43 files, version 5.25.20, no forbidden
+  files. CI-built zip SHA-256
+  `8316df61781c4a65516fc4115a0d3b965fb592824435b86b9bd4d7fb12092f78`
+  (376,035 bytes).
 
 ## 5.25.19 - 2026-12-24
 
