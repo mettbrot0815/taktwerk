@@ -10,6 +10,12 @@
   from the brief (they can prime the lyrics). `scripts.md` updated; self-test
   covers an empty verse.
 - Version 5.25.25, manifest refreshed. Warning-only; no evidence-claim change.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.25` install: 1 skill, 43 files, version 5.25.25, no forbidden
+  files. CI-built zip SHA-256
+  `f13c5b9826e7097165ee63b55d61acdd98e009df2a946dd017b079bf14a41b44`
+  (379,150 bytes).
 
 ## 5.25.24 - 2026-12-24
 
