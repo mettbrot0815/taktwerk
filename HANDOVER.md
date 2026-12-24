@@ -15,9 +15,10 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.28, released on `main` (2026-12-24: duplicate-verse warning in
-  `check_song.py`; annotated tag `v5.25.28`; asset `taktwerk-5.25.28.zip`,
-  379,450 bytes, SHA-256
+- Version: 5.25.29, release candidate on `main` (2026-12-24: trim `SKILL.md`
+  headroom to 4,499 cl100k tokens, validator warning gone; previous 5.25.28
+  released 2026-12-24: duplicate-verse warning in `check_song.py`; annotated
+  tag `v5.25.28`; asset `taktwerk-5.25.28.zip`, 379,450 bytes, SHA-256
   `4bf96a5fbf436b5ec2951950c794817f08d7dea81c33fb0455bb5b467fb9a308`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
   install: 1 skill, 43 files, version 5.25.28, no forbidden files. Previous
@@ -100,6 +101,8 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **SKILL.md headroom trim (5.25.29, release candidate).** `SKILL.md` trimmed
+  to 4,499 cl100k tokens (321 lines); validator warning gone, all rules kept.
 - **Duplicate-verse guard (5.25.28, released).** `check_song.py`
   warns when two verse sections repeat identical lyrics; warning only.
 - **Scope/docs alignment (5.25.27, released).** Description, intro,

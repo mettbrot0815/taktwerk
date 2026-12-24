@@ -201,11 +201,12 @@ spending, recheck it on your own account.
   to clear old instructions and drafts. Reset long-lived bridge/bot sessions
   after an update.
 - **`SKILL.md` size budget (fact about this repo, 2026-12-24).** The file is
-  338 lines and the body 18,369 chars: 4,755 `cl100k_base` / 4,688 `o200k_base`
+  321 lines and the body 17,402 chars: 4,499 `cl100k_base` / 4,435 `o200k_base`
   tokens measured with `tiktoken`, under the 500-line guard and the
-  5,000-token limit checked by `validate_skill.py --tokens` in CI. Detail
-  stays in `references/`; the body keeps always-needed rules early for hosts
-  that truncate after the first 5,000 tokens.
+  5,000-token limit checked by `validate_skill.py --tokens` in CI (and below
+  the 4,700 warning line). Detail stays in `references/`; the body keeps
+  always-needed rules early for hosts that truncate after the first 5,000
+  tokens.
 - **Running inside another project follows the host's call (fact).** The skill
   cannot grant itself shell access. If the host blocks Python or file reads,
   validation is skipped and must be reported as skipped, not faked. Project
