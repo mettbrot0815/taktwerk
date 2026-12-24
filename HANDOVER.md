@@ -15,10 +15,11 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.18, released on `main` (2026-12-24: official Suno Exclude
-  wording clarified in `suno.md`/`sources.md` - no official term list,
-  free-text field; annotated tag `v5.25.18`; asset `taktwerk-5.25.18.zip`,
-  374,237 bytes, SHA-256
+- Version: 5.25.19, release candidate on `main` (2026-12-24: public-record
+  Exclude practice/reports added to `suno.md`/`sources.md` beyond the official
+  minimum; previous 5.25.18 released 2026-12-24: official Suno Exclude
+  wording clarified - no official term list, free-text field; annotated tag
+  `v5.25.18`; asset `taktwerk-5.25.18.zip`, 374,237 bytes, SHA-256
   `36471194e584fd7d822e17c70f0b11264d5b6c3bb3f1ee858a124fa0951f9bfa`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
   install: 1 skill, 43 files, version 5.25.18, no forbidden files. Previous
@@ -64,11 +65,14 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
-- **Official Exclude clarification (5.25.18, released).** `suno.md` §8
+- **Exclude clarification (5.25.18/5.25.19, release candidate).** `suno.md` §8
   and `sources.md` record that Suno publishes no official Exclude term list or
   controlled vocabulary (help 3161921 + 2024-09-19 release note, checked
   2026-12-24); Exclude is free text and concrete community term lists are
-  practice, not official.
+  practice, not official. 5.25.19 adds labelled community practice/reports
+  (2-5 terms as a working default, comma-separated plain terms, steer not
+  guarantee, one change per round) and the official Music Glossary as
+  vocabulary-only.
 - **Reference-example leakage fix (5.25.14-5.25.17, released).** Shipped
   examples no longer carry kitchen/coffee/Flur motifs; concrete repairs use
   bracketed placeholders, and `SKILL.md` forbids reusing reference props, lines

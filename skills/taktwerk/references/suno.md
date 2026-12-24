@@ -522,6 +522,19 @@ Community-reported behaviour:
   `ballad`, `clean vocals`, `choir`, `backing vocals`, `reverb`, ...) are
   practice/community choices, not an official list; do not present them as
   official or spend credits testing guesses.
+- **What the public record adds** *(practice/reported, not official spec)*:
+  third-party guides and field logs agree on plain comma-separated terms (not
+  `no piano`), a working default around 2-5 specific items (other guides say
+  under 10; Suno publishes no item count), never excluding what Style asks for
+  (a contradiction usually lets the genre win), changing one exclusion per
+  round and comparing takes, and expecting a steer that can still be ignored.
+  Field logs say Exclude rarely fixed drift alone; changing the positive Style
+  text did the work. Community reports on v6 also treat prompt-level negations
+  in Style as ingredients (a reported 585-generation test, `sources.md`).
+  These are practitioner reports, not controlled measurements.
+- **Vocabulary:** Suno's official Music Glossary lists general music terms
+  (genres, instruments, vocal techniques, production effects), not Exclude
+  terms; it is useful for plain descriptors.
 - Put unwanted elements in **Exclude**, never as negations inside Style.
 - **Two to four concrete drifts**, in plain descriptors: `pop, autotune,
   ballad, clean vocals`.

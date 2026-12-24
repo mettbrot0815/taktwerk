@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.25.19 - 2026-12-24
+
+- Expanded `suno.md` §8 Exclude beyond the official minimum: added what the
+  public record says (practice/reported, not official spec) - plain
+  comma-separated terms, working default around 2-5 specific items, never
+  exclude what Style asks for, one change per round, Exclude is a steer that
+  can be ignored and rarely fixed drift alone; community reports treat v6
+  prompt-level negations in Style as ingredients. Added official Music
+  Glossary as vocabulary-only and a `sources.md` row for community
+  practice/reports with confidence labels.
+- Version 5.25.19, manifest refreshed. No checker or evidence claim changes.
+
 ## 5.25.18 - 2026-12-24
 
 - Clarified official Suno Exclude guidance after a premium-user prompt to check
