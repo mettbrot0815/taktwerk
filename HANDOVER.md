@@ -15,9 +15,11 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.20, released on `main` (2026-12-24: OpenCode V2 session/reload
-  update guidance added to `known-issues.md`, `TESTING.md`, `PACKAGE-README.md`,
-  `sources.md`; annotated tag `v5.25.20`; asset `taktwerk-5.25.20.zip`,
+- Version: 5.25.21, release candidate on `main` (2026-12-24: no-default
+  tuning-claim rule in `suno.md`/`known-issues.md`, historical-filler warning
+  in `docs/v6-1-chorus-stacking.md`, official v6.1 bracket-cue source;
+  previous 5.25.20 released 2026-12-24: OpenCode V2 session/reload update
+  guidance added; annotated tag `v5.25.20`; asset `taktwerk-5.25.20.zip`,
   376,035 bytes, SHA-256
   `8316df61781c4a65516fc4115a0d3b965fb592824435b86b9bd4d7fb12092f78`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
@@ -72,6 +74,11 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **No default tuning claim (5.25.21, release candidate).** Tuning keywords
+  (`tuned to A=432 Hz`, `440 Hz`, `concert pitch`) are only included when the
+  user explicitly asks; never a house rule for every STYLE. Old test filler in
+  `docs/v6-1-chorus-stacking.md` carries a historical warning. Official v6.1
+  bracket production-cue source added to `sources.md`.
 - **Session update guidance (5.25.20, released).** `known-issues.md`,
   `TESTING.md`, `PACKAGE-README.md` and `sources.md` explain OpenCode V2 skill
   reload/session behavior (`/reload` / `opencode reload`, per-step skill list,

@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.25.21 - 2026-12-24
+
+- Tuning-claim rule corrected: `suno.md` now says never add tuning keywords
+  (`tuned to A=432 Hz`, `440 Hz`, `concert pitch`) by default; include them
+  only when the user explicitly asks for that tuning claim, never as a house
+  rule for every STYLE. Same clarification in `known-issues.md`, plus a
+  historical-filler warning on `docs/v6-1-chorus-stacking.md` (its old test
+  STYLE strings carried the filler). Added official Suno v6.1 `[bracket]`
+  production-cue source row in `sources.md`.
+- Version 5.25.21, manifest refreshed. No checker or evidence claim changes.
+
 ## 5.25.20 - 2026-12-24
 
 - Documented skill updates inside running OpenCode V2 sessions: skills are

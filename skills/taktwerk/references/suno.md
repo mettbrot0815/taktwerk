@@ -274,6 +274,9 @@ characters, 6-12 descriptors). Suno-specific rules:
   language explicitly.
 - **BPM is guidance, not a lock.** `168 BPM` is clearer than `fast`, but do not
   expect sample-accurate tempo.
+- **Never add tuning keywords by default.** Include `tuned to A=432 Hz`,
+  `440 Hz` or `concert pitch` only when the user explicitly asks for that
+  tuning claim; it is not a house rule and must not be filled into every STYLE.
 - **Frequency/tuning words are style cues, not a tuning control.** Suno has no
   documented A4-reference field in song creation; third-party tests report
   `432 Hz` prompt text does not retune output. Treat `tuned to A=432 Hz`,
