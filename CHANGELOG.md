@@ -10,6 +10,12 @@
   `style-reference.md` adds rap task-QA targets (syllables per bar, at least
   two end-rhyme pairs, pocket/energy) as editorial checks, not checker rules.
 - Version 5.25.23, manifest refreshed. No checker or evidence claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.23` install: 1 skill, 43 files, version 5.25.23, no forbidden
+  files. CI-built zip SHA-256
+  `eab94099f045366cb67467a3ea08cead0370000fb3e35b181ed377f608db745e`
+  (377,865 bytes).
 
 ## 5.25.22 - 2026-12-24
 
