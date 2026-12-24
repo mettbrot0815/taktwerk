@@ -15,16 +15,19 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.22, release candidate on `main` (2026-12-24: optional
-  scene-fitting style-tag A/B/C menu in wizard Q3, added to `SKILL.md` and
-  `genres.md`; previous 5.25.21 released 2026-12-24: no-default tuning-claim
-  rule, historical-filler warning, official v6.1 bracket-cue source; annotated
-  tag `v5.25.21`; asset `taktwerk-5.25.21.zip`, 376,232 bytes, SHA-256
-  `f06411f99506ee2e773661d9b18c4e14c6154272246649d0fec95e7a478a8a76`,
+- Version: 5.25.22, released on `main` (2026-12-24: optional scene-fitting
+  style bundles in wizard Q3 with plain-German `Stimmung: Gefühl & Energie`
+  label, no bare `[mood]` placeholder/meter; annotated tag `v5.25.22`; asset
+  `taktwerk-5.25.22.zip`, 377,506 bytes, SHA-256
+  `3b6d9832e20afbf0296d7edf82a5d4ca47b2c3a4a8658754586552bfab156fbf`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
-  install: 1 skill, 43 files, version 5.25.21, no forbidden files. Previous
-  5.25.20 released 2026-12-24: OpenCode V2 session/reload update guidance
-  added; asset `taktwerk-5.25.20.zip`, 376,035 bytes, SHA-256
+  install: 1 skill, 43 files, version 5.25.22, no forbidden files. Previous
+  5.25.21 released 2026-12-24: no-default tuning-claim rule, historical-filler
+  warning, official v6.1 bracket-cue source; asset `taktwerk-5.25.21.zip`,
+  376,232 bytes, SHA-256
+  `f06411f99506ee2e773661d9b18c4e14c6154272246649d0fec95e7a478a8a76`.
+  Previous 5.25.20 released 2026-12-24: OpenCode V2 session/reload update
+  guidance added; asset `taktwerk-5.25.20.zip`, 376,035 bytes, SHA-256
   `8316df61781c4a65516fc4115a0d3b965fb592824435b86b9bd4d7fb12092f78`.
   Previous 5.25.19 released 2026-12-24: public-record Exclude practice/reports
   added beyond the official minimum; asset `taktwerk-5.25.19.zip`, 374,927
@@ -77,7 +80,7 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
-- **Wizard scene-fitting style menu (5.25.22, release candidate).** Q3 may
+- **Wizard scene-fitting style menu (5.25.22, released).** Q3 may
   offer 2-3 optional A/B/C bundles matching the scene, each starting with a
   plain-German human label `Stimmung: Gefühl & Energie` (optional scene
   reason), then technical tags, always with a free-text path; no bare
@@ -156,7 +159,7 @@ design. It is not a feature of any band, album, game or agency project.
 | OS support | Windows official; Linux best-effort core required in CI; macOS best-effort/experimental on main/manual only; optional tools Windows-only | Keep tier labels; do not claim tested parity or make macOS required until the runner queue is reliable |
 | Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (43 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
-| Release package | 5.25.21 latest release (`v5.25.21`, package zip 376,232 bytes, SHA-256 `f06411f99506ee2e773661d9b18c4e14c6154272246649d0fec95e7a478a8a76`, `SHA256SUMS` + build attestation, verified); prior `v5.25.20` (376,035 bytes, SHA-256 `8316df61781c4a65516fc4115a0d3b965fb592824435b86b9bd4d7fb12092f78`), `v5.25.19` (374,927 bytes, SHA-256 `0ccc967777f934c9982f537801c9675edab0731b5159a260b7c5c6e8ae44c149`), `v5.25.18` (374,237 bytes, SHA-256 `36471194e584fd7d822e17c70f0b11264d5b6c3bb3f1ee858a124fa0951f9bfa`), `v5.25.17` (373,839 bytes, SHA-256 `b3affba3820c458e4863d9c7a8f141d37591dc671c496ab9538b3c1d2c319717`), `v5.25.13` (370,611 bytes, SHA-256 `8c1ccf81653d859423b9127ce1a9370961c5f0d6cc62cf732b653c1f1bed24e7`), `v5.25.12` (370,389 bytes, SHA-256 `2fad4f89d0db272fe9ed9a5ede0bb52619c238e74ea63fcefab5d1d22aa4b3e6`), `v5.25.11` (369,631 bytes, SHA-256 `92858dc4d4e8dc2e41862975396b18f244198ab771449ee854ec5545f35a87a2`), `v5.25.10` (367,037 bytes, SHA-256 `690a2d927c21a72b47027fde852da3b400d112129b28ee385f74fe075a020004`), `v5.25.9` (366,899 bytes), `v5.25.8` (364,490 bytes), `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 and verify the attestation |
+| Release package | 5.25.22 latest release (`v5.25.22`, package zip 377,506 bytes, SHA-256 `3b6d9832e20afbf0296d7edf82a5d4ca47b2c3a4a8658754586552bfab156fbf`, `SHA256SUMS` + build attestation, verified); prior `v5.25.21` (376,232 bytes, SHA-256 `f06411f99506ee2e773661d9b18c4e14c6154272246649d0fec95e7a478a8a76`), `v5.25.20` (376,035 bytes, SHA-256 `8316df61781c4a65516fc4115a0d3b965fb592824435b86b9bd4d7fb12092f78`), `v5.25.19` (374,927 bytes, SHA-256 `0ccc967777f934c9982f537801c9675edab0731b5159a260b7c5c6e8ae44c149`), `v5.25.18` (374,237 bytes, SHA-256 `36471194e584fd7d822e17c70f0b11264d5b6c3bb3f1ee858a124fa0951f9bfa`), `v5.25.17` (373,839 bytes, SHA-256 `b3affba3820c458e4863d9c7a8f141d37591dc671c496ab9538b3c1d2c319717`), `v5.25.13` (370,611 bytes, SHA-256 `8c1ccf81653d859423b9127ce1a9370961c5f0d6cc62cf732b653c1f1bed24e7`), `v5.25.12` (370,389 bytes, SHA-256 `2fad4f89d0db272fe9ed9a5ede0bb52619c238e74ea63fcefab5d1d22aa4b3e6`), `v5.25.11` (369,631 bytes, SHA-256 `92858dc4d4e8dc2e41862975396b18f244198ab771449ee854ec5545f35a87a2`), `v5.25.10` (367,037 bytes, SHA-256 `690a2d927c21a72b47027fde852da3b400d112129b28ee385f74fe075a020004`), `v5.25.9` (366,899 bytes), `v5.25.8` (364,490 bytes), `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 and verify the attestation |
 | Public-release readiness | Not ready; the project is unfinished | All audit P0 items, measured load rate and completed blind round first; with no new human reviewers/listeners the native/performance evidence gates stay open and no quality claim is added |
 
 ## Master-audit follow-up (2026-12-23)
