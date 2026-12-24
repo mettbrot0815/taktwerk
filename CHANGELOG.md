@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.25.28 - 2026-12-24
+
+- `check_song.py` warns when two verse sections carry identical lyrics (word
+  for word after normalisation); self-test covers a duplicated Verse 2.
+  `scripts.md` updated. Version 5.25.28, manifest refreshed. Warning only; no
+  evidence-claim change.
+
 ## 5.25.27 - 2026-12-24
 
 - Scope/docs alignment from the overnight audit: `SKILL.md` description and

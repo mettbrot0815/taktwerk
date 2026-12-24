@@ -55,7 +55,8 @@ tuning control - exact A=432 Hz needs about -31.8 cents pitch shift in post),
 placeholder/template tokens in STYLE or EXCLUDE (bracketed tokens belong in
 lyrics only; `Gefühl & Energie`, `Szenen-Grund`, `freitext`, `template`, bare
 `Stimmung:` labels), empty lyric sections (for example an empty `[Verse 2]`),
-and years/digits/number words. Title occurrences are reported as a `title mentions`
+two verse sections with identical lyrics, and years/digits/number words.
+Title occurrences are reported as a `title mentions`
 statistic, not a warning: repeating or placing the title is craft guidance
 (`craft.md`, `rap.md`), not a checker rule.
 
