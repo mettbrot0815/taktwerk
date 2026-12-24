@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.25.17 - 2026-12-24
+
+- Fixed the release workflow package-entry assertion for the 44-entry package
+  (43 installed files plus `INSTALL.txt` after `references/style-reference.md`);
+  updated HANDOVER install-layout counts. `v5.25.16` tag push stopped at this
+  assertion before publishing any release; `v5.25.17` is the verified release
+  candidate containing 5.25.14-5.25.17.
+- Release tooling/docs only; no skill-content change beyond the version bump.
+
 ## 5.25.16 - 2026-12-24
 
 - Strengthened `references/style-reference.md` after a design review with a
