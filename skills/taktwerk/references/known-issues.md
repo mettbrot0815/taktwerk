@@ -1,6 +1,6 @@
 # Known issues and evidence limits
 
-Last checked: 2026-12-23. This is the dated register behind the warning block
+Last checked: 2026-12-24. This is the dated register behind the warning block
 in `SKILL.md`. Facts trace to a row in `sources.md` or to the repository's own
 records; practice is labelled practice; judgement is opinion. Suno changes
 models, the picker and prices faster than a text file. If anything here decides
@@ -201,7 +201,7 @@ spending, recheck it on your own account.
   to clear old instructions and drafts. Reset long-lived bridge/bot sessions
   after an update.
 - **`SKILL.md` size budget (fact about this repo, 2026-12-24).** The file is
-  337 lines and the body 18,286 chars: 4,738 `cl100k_base` / 4,671 `o200k_base`
+  338 lines and the body 18,369 chars: 4,755 `cl100k_base` / 4,688 `o200k_base`
   tokens measured with `tiktoken`, under the 500-line guard and the
   5,000-token limit checked by `validate_skill.py --tokens` in CI. Detail
   stays in `references/`; the body keeps always-needed rules early for hosts

@@ -247,7 +247,7 @@ after your explicit yes.
 
 Send the link, not a zip:
 
-> I am testing Taktwerk, an open Agent Skill for German and English lyrics and
+> I am testing Taktwerk, an open Agent Skill for German rap lyrics and
 > Suno prompts. You install it with `npx skills add mettbrot0815/taktwerk
 > --agent opencode --global` and run a 15-minute session. The guide is in
 > `TESTING.md`: <https://github.com/mettbrot0815/taktwerk>

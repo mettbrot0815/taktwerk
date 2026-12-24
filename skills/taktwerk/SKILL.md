@@ -1,23 +1,24 @@
 ---
 name: taktwerk
-description: Write, critique, rework and validate German and English song lyrics and Suno style prompts (v6 family). German is the first language; English is the second. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German or English song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
+description: Write, critique, rework and validate German rap lyrics and Suno style prompts (v6 family). German rap is the focus; English words inside German lyrics are fine, and an English-language song is written only when explicitly asked. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German rap song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
 license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.26"
-  manifest_sha256: "76ea0c76ec279f3e0d32038ac5219928cc78a3759bab6fe38ab04158d11453e3"
+  version: "5.25.27"
+  manifest_sha256: "511c2c1c9e0aa0b72d75a622f294709daeda79ae37e8d27b2561ae15ee22dc0d"
 ---
 
 # Taktwerk
 
-A careful, opinionated workflow for German and English lyrics Suno can actually
-sing. German first: its compounds, umlauts and stress are where generic advice
-fails. English second. Target: the Suno v6 family.
+A careful, opinionated workflow for German rap lyrics Suno can actually sing.
+German rap is the home turf: compounds, umlauts and stress are where generic
+advice fails. English words inside German lyrics are fine; an English-language
+song only on explicit request. Target: the Suno v6 family.
 Text first: `TITLE / STYLE / EXCLUDE / lyrics`; run the checker for
 mechanics. A method and spot-check tool, not proof of better songs.
 
-> **Known issues — checked 2026-12-23.** See `references/known-issues.md` before
+> **Known issues — checked 2026-12-24.** See `references/known-issues.md` before
 > a paid render or any quality claim.
 >
 > - **Picker:** one picker on 2026-12-18 showed no v6 (tier unrecorded); check
