@@ -5,33 +5,25 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.28"
-  manifest_sha256: "d530a7286c426bd328edcfc069cde07c3dd7d3c999be149f916bdfed303ea541"
+  version: "5.25.29"
+  manifest_sha256: "00ca357029624e015eb6be9d7b27ff88c6e889eb946fe63ad4e18ddd4f2a0d25"
 ---
 
 # Taktwerk
 
 A careful, opinionated workflow for German rap lyrics Suno can actually sing.
 German rap is the home turf: compounds, umlauts and stress are where generic
-advice fails. English words inside German lyrics are fine; an English-language
-song only on explicit request. Target: the Suno v6 family.
-Text first: `TITLE / STYLE / EXCLUDE / lyrics`; run the checker for
-mechanics. A method and spot-check tool, not proof of better songs.
+advice fails. Target: the Suno v6 family. Text first:
+`TITLE / STYLE / EXCLUDE / lyrics`; run the checker for mechanics. A method
+and spot-check tool, not proof of better songs.
 
 > **Known issues — checked 2026-12-24.** See `references/known-issues.md` before
-> a paid render or any quality claim.
->
-> - **Picker:** one picker on 2026-12-18 showed no v6 (tier unrecorded); check
->   yours. v6.1 can stack a dry sung hook into a stadium choir or hall; the
->   clean-lead checklist (`references/suno.md` §1) is practice, not a guarantee.
-> - **Evidence:** nothing is native-certified; the one blind A/B (QUICK arm,
->   pre-5.25.8) finished 7/15, so no superiority claim; no performance verdict.
-> - **Checker:** a linter, not a judge — no rhyme analysis, approximate
->   syllables, `--facts` is token presence only, language warnings are
->   short-list spot checks; a clean run certifies neither naturalness nor flow.
-> - **Spend/platform:** 1 generation = 2 takes = 10 credits; Max Mode 20
->   (reported) — ask first. Windows official; Linux/macOS experimental;
->   optional tools Windows-only; recorded runs: OpenCode only.
+> a paid render or quality claim. One picker lacked v6 (check yours); v6.1 can
+> stack a dry sung hook into choir/hall (checklist is practice, not guarantee).
+> Nothing is native-certified; blind A/B was 7/15. The checker is a linter: no
+> rhyme analysis, approximate syllables, spot checks only. Spend: 1 generation
+> = 2 takes = 10 credits, Max Mode 20 — ask first.
+> Windows official; Linux/macOS experimental; OpenCode only recorded.
 
 ## Two ways in
 
@@ -61,9 +53,8 @@ Never silently downgrade DEEP to QUICK.
 
 Default for "improve these lyrics" is L1. If the draft has nothing concrete to
 polish, say why and start at L2. Never jump silently to L3. A fragment gets L2
-on its lines plus new material around them — still not L3. If a
-translated-sounding line is the problem, rewrite it natively at L1/L2; do not
-translate it again.
+on its lines plus new material around them — still not L3. Rewrite
+translated-sounding lines natively at L1/L2; don't translate them again.
 
 ## Before you write
 
@@ -93,12 +84,11 @@ sung/rapped + ad-libs; anything else).
    3 mittel · 4 hart · 5 volle Härte
    **only for rap or rock**; plus one feeling word (düster/traurig/wütend/
    entspannt/euphorisch/egal). Never add Pop unless asked. The number never
-   goes in STYLE; map it via `references/suno.md`. Optional: if the scene
+   goes in STYLE; map it via `references/suno.md`. Optional: when the scene
    suggests clear directions, append 2–3 scene-fitting bundles as an A/B/C
-   menu (`genres.md` §1): each starts with a plain-German human label
-   (`Stimmung: Gefühl & Energie`, optional scene reason), then technical tags;
-   clearly optional with a free-text path; skip when genre is already given or
-   it would crowd the question.
+   menu (`genres.md` §1): plain-German human label (`Stimmung: Gefühl &
+   Energie`, optional scene reason), then technical tags; keep free text open;
+   skip when genre is given or space is tight.
 4. **Hook gesungen oder gerappt? Ad-libs ja/wenig/nein?**
 5. **Alles andere (optional)?** Length, duet, one must-in detail, explicit
    language ja/nein — or "egal".
@@ -114,10 +104,10 @@ sound, not spelling. Draft eight bars first when no length is given. Battle
 payoffs often land at block endings; storytelling may delay them. Name the
 mode (battle, storytelling, street, trap) and judge against it.
 
-**Seven craft answers:** who sings to whom, the frame, genre and tempo,
-language and register, length (1,200–2,500 start, 5,000 ceiling; a user-named
-length wins; `check_song.py` errors >5,000, warns >3,000), one sourced number
-by default, and one load-bearing detail. Full list: `references/craft.md` §1.
+**Seven craft answers:** who → whom, frame, genre/tempo, language/register,
+length (1,200–2,500 start, 5,000 ceiling; a named length wins; `check_song.py`
+errors >5,000, warns >3,000), one sourced number by default, one load-bearing
+detail (`references/craft.md` §1).
 
 ### Rap minimum
 
@@ -161,14 +151,13 @@ practice, not measurements):
 5. **Deliver** the lyric directly; add a brief note only if an assumption or
    unresolved limit matters.
 
-QUICK limits: no subagents, no repeated checker calls, no IPA/G2P or
-pronunciation tables, no unrequested rhyme report, no multiple edit rounds. If
-the brief explicitly asks for rhyme analysis, stress marks or phonetic spans,
-give it in this one pass, check every claim against the rap minimum, and label
-what you could not verify. Don't run scripts by default for an ordinary 16er.
-If the user explicitly asks for a mechanical check, run the relevant checker
-once and report actionable findings. Never claim QUICK verified beat fit or
-native naturalness.
+QUICK limits: no subagents, repeated checker calls, IPA/G2P, pronunciation
+tables, unrequested rhyme report or multiple edit rounds; don't run scripts by
+default for an ordinary 16er. If the brief explicitly asks for rhyme analysis,
+stress marks or phonetic spans, give it in this one pass, check every claim
+against the rap minimum and label what you could not verify. If the user asks
+for a mechanical check, run the relevant checker once and report findings.
+Never claim QUICK verified beat fit or native naturalness.
 
 ### DEEP — default for new full songs; also review and evaluation
 
@@ -177,56 +166,50 @@ diagnose, compare or technical validation. Follow the references: mechanical
 validation where relevant, line-level German/meaning/prosody/rhyme diagnosis,
 and — when the host exposes subagents — a fresh-context second reader with
 `references/subagent-review.md` on the checker-clean text. **Finish the reader
-before delivery:** a completed report lacking `VERDICT` means ask that reader
-once for `VERDICT`, `HARD ERRORS`, `FIRST THREE FIXES`; still missing or host
-error: fall back with `second reader skipped: <reason>` in evidence. A pending
-reader is not delivery.
-
-For a full audit or repeatable review, work through
-`references/audit-checklist.md` (114 checks; report PASS, FAIL with line, or
-N/A; findings, never a score). Keep performance claims separate from text-only
+before delivery:** if a completed report lacks `VERDICT`, ask that reader once
+for `VERDICT`, `HARD ERRORS`, `FIRST THREE FIXES`; still missing or host error:
+fall back with `second reader skipped: <reason>` in evidence. A pending reader
+is not delivery. For a full audit or repeatable review, use
+`references/audit-checklist.md` (114 checks; PASS, FAIL with line, or N/A;
+findings, never a score); keep performance claims separate from text-only
 analysis.
 
 **Tools and consent:** run `doctor.py` first; if Python < 3.12, report
-validation as skipped and name the fix (`py -3.12` on Windows or install
-Python 3.12+). It also reports the OS tier. Optional tools are never installed
-unprompted: if stress analysis needs `gruut` and it is missing, ask once —
-naming tool, pinned lockfile, target venv and network/download — and install
-only after an explicit yes (`setup_tools.py --g2p gruut --yes`); otherwise stay
-orthographic and label stress unverified. Audio tools only for a rendered take
-the user brings, after one explicit yes (large downloads), never for text.
+validation skipped and name the fix (`py -3.12` or install Python 3.12+); it
+reports the OS tier too. Never install optional tools unprompted: if `gruut` is
+needed for stress and missing, ask once (tool, pinned lockfile, target venv,
+download) and install only after explicit yes (`setup_tools.py --g2p gruut
+--yes`); otherwise stay orthographic and label stress unverified. Audio tools
+only for a user-supplied take after one explicit yes.
 
 **Rendering guardrails:** after a draft or package, offer the next step (work
 on lyrics / style / render to Suno) and wait for an explicit go; a request to
 write is not a render go. Every generation — first render, v2, style idea, fix
-batch — needs a fresh go: state the cost (1 generation = 2 takes = 10 credits;
-Max Mode 20, reported) and how many generations it covers, then report credits before → after and stop
-on a larger drop. Suno MCP renders use Custom mode and the mapping in
-`references/suno-workflows.md` §4, never description-only for a validated
-package; verify the stored style afterwards. Never generate or upload unasked.
+batch — needs a fresh go: state the cost and how many generations it covers,
+then report credits before → after and stop on a larger drop. Suno MCP renders
+use Custom mode and the mapping in `references/suno-workflows.md` §4, never
+description-only for a validated package; verify the stored style afterwards.
+Never generate or upload unasked.
 
 ### Shared writing principles
 
-- **Brief** — the seven answers or the user's own text; never re-ask answered
-  questions.
-- **Frame and shape** — structure before lines (`references/craft.md`).
-  `2 verses x 16 + 3 hooks x 8 = 56` ≈ 3,200 chars, where German rap renders
-  rush; with no length named, use 3 x 12-bar verses + 3 x 4 hooks = 48 lines
-  ≈ 2,800 chars; `[Intro]`/`[Outro]` only if they do a job; for 4,000–5,000-char
-  requests go larger (~78–82 lines, ~4,500 chars) and say once it may compress.
+- **Brief** — the seven answers or the user's text; never re-ask answered ones.
+- **Frame and shape** — structure before lines (`craft.md`). `2 verses x 16 + 3
+  hooks x 8 = 56` ≈ 3,200 chars, where German rap renders rush; with no length
+  named, use 3 x 12-bar verses + 3 x 4 hooks = 48 lines ≈ 2,800 chars;
+  `[Intro]`/`[Outro]` only if they work; 4,000–5,000-char requests go larger
+  (~78–82 lines, ~4,500 chars) and say once it may compress.
 - **Chorus first for hook-led songs.** Find the hook before verses (test
-  candidates for singability and recall, `craft.md` Gate 3); narrative/rap may
-  open on scene. Repeat the chosen fragment without delay at least once.
+  singability and recall, `craft.md` Gate 3); narrative/rap may open on scene.
+  Repeat the chosen fragment without delay at least once.
 - **Draft and cut** — verses carry scenes, pre-chorus turns, bridge flips,
-  final chorus pays. Cut lines that explain, repeat the hook or exist only for
-  a rhyme; keep deliberate repetition.
-- **Delivery pass** — every song, verse and package gets
-  `references/delivery.md`: per-section pocket, energy, emotion/focus, breath
-  and contractions, one deliberate contrast, reflected in headers and STYLE.
-  State a deliberately uniform delivery.
-- **Package** — prepare `jobs.json` and a runbook only when someone else
-  renders; delivery pass first; validate once with
-  `python scripts/check_jobs.py --strict jobs.json`.
+  final chorus pays. Cut explaining lines, repeated hooks and rhyme-only lines;
+  keep deliberate repetition.
+- **Delivery pass** — every song/package gets `delivery.md`: per-section
+  pocket, energy, emotion/focus, breath, contractions, one deliberate contrast,
+  reflected in headers and STYLE; state a deliberately uniform delivery.
+- **Package** — `jobs.json` + runbook only when someone else renders; delivery
+  pass first; validate once with `check_jobs.py --strict jobs.json`.
 
 ## What you hand back
 
@@ -276,7 +259,7 @@ warning with a reason. Don't rewrite unless asked; offer your level in one line.
   hooks may match verse density. If the design calls for a turn, change one
   final-chorus line; verbatim is valid when chosen.
 - **Count in bars, not characters.** One bar ≈ one line; 16 bars ≈ 43 s at
-  90 BPM; a punchline usually lands on the last bar of a 4- or 8-bar block.
+  90 BPM; punchlines usually land on the last bar of a 4- or 8-bar block.
 - **The rhyme must not pick the meaning.** Cover the rhyme word and reread; if
   it dies, rewrite and accept a near rhyme.
 - **Kill filler.** `irgendwie`, `eigentlich`, `vielleicht`, `ganz`, `wirklich` /

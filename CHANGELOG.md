@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.25.29 - 2026-12-24
+
+- Trim `SKILL.md` headroom from 4,755 to 4,499 `cl100k_base` tokens (321
+  lines, 17,402 body chars; 4,435 `o200k_base`) by tightening prose and
+  removing duplicated wording; validator warning gone. No rule removed: scope,
+  wizard, edit levels, checks, delivery, evidence, references and scripts are
+  all intact. Refreshed the size fact in `known-issues.md`. Version 5.25.29,
+  manifest refreshed.
+- No checker or evidence-claim changes.
+
 ## 5.25.28 - 2026-12-24
 
 - `check_song.py` warns when two verse sections carry identical lyrics (word
