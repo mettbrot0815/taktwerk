@@ -185,13 +185,25 @@ spending, recheck it on your own account.
   OpenCode only: the other Agent Skills hosts listed in the install docs use
   the same format, but two-host loading is not yet verified and no claim should
   imply otherwise.
-- **`SKILL.md` size budget (fact about this repo, 2026-12-23).** The body is
-  19,058 chars and the file 353 lines total: 4,993 `cl100k_base` / 4,931
-  `o200k_base` tokens measured with `tiktoken` (chars/4 estimate 4,764), under
-  the 500-line guard and the 5,000-token limit checked by
-  `validate_skill.py --tokens` in CI. Detail stays in `references/`; the body
-  keeps always-needed rules early for hosts that truncate after the first
-  5,000 tokens.
+- **Updating a skill inside a running session (OpenCode V2, checked 2026-12-24;
+  fact about the host).** OpenCode lists skills at each model step by ID, name
+  and description only; calling the `skill` tool loads the body from the
+  current definition for that ID. `/reload` (TUI) or `opencode reload` forces a
+  configuration/skill reload without a full restart, and running sessions
+  continue with fresh services at the next step boundary. Supporting files in
+  `references/` are read on demand from disk, so an updated reference applies
+  the next time the agent reads it. Caveat: skill text and conversation history
+  already loaded in an existing session do not change. To signal an update in
+  a session, state the installed `metadata.version` + `manifest_sha256`,
+  reload the host, and load `@taktwerk` again - or better, start a new session
+  to clear old instructions and drafts. Reset long-lived bridge/bot sessions
+  after an update.
+- **`SKILL.md` size budget (fact about this repo, 2026-12-24).** The file is
+  328 lines and the body 17,719 chars: 4,605 `cl100k_base` / 4,542 `o200k_base`
+  tokens measured with `tiktoken`, under the 500-line guard and the
+  5,000-token limit checked by `validate_skill.py --tokens` in CI. Detail
+  stays in `references/`; the body keeps always-needed rules early for hosts
+  that truncate after the first 5,000 tokens.
 - **Running inside another project follows the host's call (fact).** The skill
   cannot grant itself shell access. If the host blocks Python or file reads,
   validation is skipped and must be reported as skipped, not faked. Project

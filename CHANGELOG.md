@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.25.20 - 2026-12-24
+
+- Documented skill updates inside running OpenCode V2 sessions: skills are
+  listed at each model step and loaded from the current definition; `/reload`
+  or `opencode reload` refreshes config without a full restart while running
+  sessions continue with fresh services at the next step boundary; supporting
+  references are read on demand from disk, but already-loaded skill text and
+  conversation history stay. Guidance added to `known-issues.md` §4,
+  `TESTING.md` (install + "After an update: sessions and reload"),
+  `PACKAGE-README.md` and `sources.md`; best practice: state installed
+  version + manifest, reload host, load `@taktwerk` or start a new session;
+  reset long-lived bridge sessions. Refreshed the stale `SKILL.md` size fact
+  in `known-issues.md` (328 lines, 17,719 chars, 4,605/4,542 tokens).
+- Version 5.25.20, manifest refreshed. No checker or evidence claim changes.
+
 ## 5.25.19 - 2026-12-24
 
 - Expanded `suno.md` §8 Exclude beyond the official minimum: added what the
