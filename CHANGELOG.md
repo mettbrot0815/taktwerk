@@ -11,6 +11,12 @@
 - Docs updated in `scripts.md`, `suno.md`, `genres.md`; research session
   summary in owner-side research notes. Version 5.25.24, manifest refreshed.
   Warning-only; no errors and no evidence-claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.24` install: 1 skill, 43 files, version 5.25.24, no forbidden
+  files. CI-built zip SHA-256
+  `e5b1bebc2d0dfd8c28051a6cfbfbc63c54272dbbb3a9b360107d8425c4b250fa`
+  (378,898 bytes).
 
 ## 5.25.23 - 2026-12-24
 
