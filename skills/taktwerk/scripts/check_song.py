@@ -1175,6 +1175,18 @@ def check(
     secs = sections(lyrics)
     warnings.extend(stacking_warnings(style, secs))
     warnings.extend(style_tag_warnings(style, lyrics))
+    empty_lyric_kinds = {
+        "verse",
+        "chorus",
+        "final chorus",
+        "hook",
+        "pre-chorus",
+        "post-chorus",
+        "bridge",
+    }
+    for name, lines in secs:
+        if section_kind(name) in empty_lyric_kinds and not any(line.strip() for line in lines):
+            warnings.append(f"empty section [{name}]; add lyrics or remove the header")
     raw_names = [base_section(n) for n, _ in secs]
     names = [en_section(n) for n, _ in secs]
     header_text: dict[str, str] = {}
@@ -1234,7 +1246,7 @@ def check(
     if not chorus_sections and not verse_only and not (lyrics_only and bare_draft):
         missing.append("no [Chorus] section")
     elif len(chorus_sections) < 2 and not verse_only and not (lyrics_only and bare_draft):
-        warnings.append("only one [Chorus]; a song usually needs a repeat")
+        warnings.append("only one [Chorus]/[Hook]; a song usually needs a repeat")
     if (
         not verse_only
         and any(n.startswith("verse") for n in names)
@@ -1725,6 +1737,10 @@ def self_test() -> int:
             good.replace("EXCLUDE: pop, autotune, ballad", "EXCLUDE: no vocals", 1)
         )
         assert not any("placeholder" in w or "bracket token" in w for w in neg_exclude), neg_exclude
+        empty_verse = warns_for(
+            good.replace("[Verse 2]\nThe kettle", "[Verse 2]\n[Break]\nThe kettle", 1)
+        )
+        assert any("empty section [Verse 2]" in w for w in empty_verse), empty_verse
         stacked = good.replace(
             "gang vocals, raw live mix",
             "doubled vocal, gang vocals, cathedral reverb, raw live mix",
