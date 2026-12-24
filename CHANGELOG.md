@@ -10,6 +10,12 @@
   skill are practice/community choices, not official. `suno.md` §8 and the
   field table updated; `sources.md` row expanded with official quotes.
 - Version 5.25.18, manifest refreshed. No checker or evidence claim changes.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.18` install: 1 skill, 43 files, version 5.25.18, no forbidden
+  files. CI-built zip SHA-256
+  `36471194e584fd7d822e17c70f0b11264d5b6c3bb3f1ee858a124fa0951f9bfa`
+  (374,237 bytes).
 
 ## 5.25.17 - 2026-12-24
 
