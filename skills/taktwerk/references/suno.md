@@ -243,7 +243,7 @@ maxlength 1000 (no visible counter), matching the table **(reported; observed
 |---|---|---|
 | Title | 80 characters is safe; the form may allow 100 | The song's name, not a description |
 | Style | 1,000 characters | Sound only: genre, tempo, instruments, voice, production, mood |
-| Exclude | 1,000 characters | Elements to avoid: genres, instruments, vocal treatments |
+| Exclude | 1,000 characters | Elements to avoid as free text: genres, instruments, vocal treatments; no official term list |
 | Lyrics | 5,000 characters | Words plus `[bracketed]` section headers and cues |
 
 - **Style prose can bleed into the vocal** if it reads like a lyric. Keep it
@@ -513,8 +513,17 @@ Community-reported behaviour:
 
 ## 8. Exclude
 
+- **No official term list.** Suno does not publish a controlled vocabulary or
+  list of valid Exclude terms (checked 2026-12-24). Official help says only to
+  enter unwanted elements (instruments, etc.) under Advanced Options; the
+  2024-09-19 release note says to try "specific instruments, specific styles, or
+  even specific vocal-styles" and gives one example: `[female vocals]` in Lyrics
+  plus `male vocals` in Exclude. Concrete terms in this file (`pop`, `autotune`,
+  `ballad`, `clean vocals`, `choir`, `backing vocals`, `reverb`, ...) are
+  practice/community choices, not an official list; do not present them as
+  official or spend credits testing guesses.
 - Put unwanted elements in **Exclude**, never as negations inside Style.
-- **Two to four concrete drifts**, in the model's vocabulary: `pop, autotune,
+- **Two to four concrete drifts**, in plain descriptors: `pop, autotune,
   ballad, clean vocals`.
 - **For an instrumental:** `instrumental` in Style, `vocals, singing` in Exclude.
 - **For a spoken or rapped hook:** `sung chorus` is the first exclusion. If the
