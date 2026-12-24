@@ -39,6 +39,9 @@ optional style bundles as a one-line A/B/C menu:
 
 `A — Stimmung: [Gefühl] & [Energie] ([kurzer Szenen-Grund]) · [subgenre] at [BPM] · [3-5 instruments] · [vocal/delivery] · [production]`
 
+Fill every bracket with real words from the scene; never output the bracket
+template itself or meta labels like `[subgenre]` or `[mood]`.
+
 The Stimmung is a human-facing label made of two plain German words - one
 feeling and one energy word - placed first so the user can recognise the vibe
 at a glance; no number, no slider, no bare `[mood]` placeholder at the end and

@@ -15,11 +15,13 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.22, released on `main` (2026-12-24: optional scene-fitting
-  style bundles in wizard Q3 with plain-German `Stimmung: Gefühl & Energie`
-  label, no bare `[mood]` placeholder/meter; annotated tag `v5.25.22`; asset
-  `taktwerk-5.25.22.zip`, 377,506 bytes, SHA-256
-  `3b6d9832e20afbf0296d7edf82a5d4ca47b2c3a4a8658754586552bfab156fbf`,
+- Version: 5.25.23, release candidate on `main` (2026-12-24: E2E follow-up -
+  positive vocal descriptor, concrete EXCLUDE terms, fill menu brackets,
+  style-reference rap QA targets; previous 5.25.22 released 2026-12-24:
+  optional scene-fitting style bundles in wizard Q3 with plain-German
+  `Stimmung: Gefühl & Energie` label, no bare `[mood]` placeholder/meter;
+  annotated tag `v5.25.22`; asset `taktwerk-5.25.22.zip`, 377,506 bytes,
+  SHA-256 `3b6d9832e20afbf0296d7edf82a5d4ca47b2c3a4a8658754586552bfab156fbf`,
   `SHA256SUMS` + build attestation; post-publish `npx skills add` isolated
   install: 1 skill, 43 files, version 5.25.22, no forbidden files. Previous
   5.25.21 released 2026-12-24: no-default tuning-claim rule, historical-filler
@@ -80,6 +82,11 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-24)
 
+- **E2E follow-up (5.25.23, release candidate).** Positive vocal descriptor
+  required for vocal songs (never `no vocals` in STYLE), EXCLUDE concrete terms
+  or omitted, menu brackets must be filled with real scene words, and
+  style-reference rap QA targets (syllables/bar, >=2 end-rhyme pairs) as
+  editorial checks only.
 - **Wizard scene-fitting style menu (5.25.22, released).** Q3 may
   offer 2-3 optional A/B/C bundles matching the scene, each starting with a
   plain-German human label `Stimmung: Gefühl & Energie` (optional scene

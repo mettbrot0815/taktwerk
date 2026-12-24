@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.25.23 - 2026-12-24
+
+- E2E follow-up after the 5.25.22 wizard test: `suno.md` now requires a
+  positive vocal descriptor for vocal songs (derive from brief; never `no
+  vocals`/`without vocals` in STYLE) and says EXCLUDE is a concrete term list
+  or omitted (never meta labels like `freitext`). `genres.md` menu says fill
+  every bracket with real scene words and never output the template itself.
+  `style-reference.md` adds rap task-QA targets (syllables per bar, at least
+  two end-rhyme pairs, pocket/energy) as editorial checks, not checker rules.
+- Version 5.25.23, manifest refreshed. No checker or evidence claim changes.
+
 ## 5.25.22 - 2026-12-24
 
 - Wizard Q3 option: when the scene is concrete and genre/hardness/feeling are
