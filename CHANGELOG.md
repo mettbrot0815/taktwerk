@@ -16,6 +16,12 @@
   never choose silently. Added to `SKILL.md` wizard step 3 and `genres.md`
   style formula.
 - Version 5.25.22, manifest refreshed; refreshed SKILL.md size fact.
+- Release verification 2026-12-24: release workflow passed; downloaded assets
+  verified with SHA256SUMS and `gh attestation verify`; isolated `npx skills
+  add ...@v5.25.22` install: 1 skill, 43 files, version 5.25.22, no forbidden
+  files. CI-built zip SHA-256
+  `3b6d9832e20afbf0296d7edf82a5d4ca47b2c3a4a8658754586552bfab156fbf`
+  (377,506 bytes).
 
 ## 5.25.21 - 2026-12-24
 
