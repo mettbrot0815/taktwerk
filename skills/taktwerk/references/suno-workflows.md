@@ -165,8 +165,8 @@ swapped STYLE line.
   captures the style and vocal essence of one of your songs and repopulates
   Style for new songs. Public by default; make it private if that matters.
 - **Voice** uses your own voice. Upload or record 15 s–4 min, keep the best two,
-  then read a verification phrase. Location-gated, 18+, and tied to the Voice
-  model in the selector — check the UI before promising it on v6.
+   then read a verification phrase. Location-gated, 18+, and tied to the Voice
+   model in the selector — check the UI before promising it on the chosen model.
 - **Studio** is a DAW-like environment for Premier and up: stems, take lanes,
   effects, automation, MIDI. Studio downloads are exempt from the download
   allowance. It is not needed to write or validate a lyric.
@@ -295,6 +295,8 @@ have two pronunciations. If the wrong one is sung, respell that word only:
 | Symptom | First fix |
 |---|---|
 | Genre drifts to pop | Lead with the genre, add `pop` to Exclude, raise Style Influence |
+| Hard/street German rap comes out polished, pop-rap or singer-led | Drop the second genre label and polish/singer cues; name one hard identity, a male rap vocal in German, raw delivery and concrete drums/bass (`genres.md` Deutschrap hard-street lane). Keep Exclude 3–5 terms; re-check by ear |
+| Rap turns melodic/autotuned by verse 2 | Positive dry/raw/hard-spoken cues and short consonant endings; `sung chorus` in Exclude; repair that section or expect retries. Do not write "no autotune" in Style (`genres.md` hard-street lane) |
 | Style ignored | Shorten it, raise Style Influence, remove contradictions |
 | Tags ignored | Shorten the header, keep two cues, repeat the key cue in Style |
 | Tag words are sung | Move the direction into a bracket header; never use parentheses |
@@ -303,7 +305,7 @@ have two pronunciations. If the wrong one is sung, respell that word only:
 | Song fades or adds a chorus | Add `[End]`; extend with a clean new ending |
 | Vocal too clean or sterile | Add delivery energy and texture to the vocal cues and arrangement, try Max Mode; add room or ambience words only when you are not on the clean-solo-lead protocol (on v6.1 they can invite hall/choir stacks) |
 | Takes too similar | Raise Weirdness or Variety one step, or switch to v6.1-wild (v6-wild if offered) |
-| Takes too chaotic | Lower Weirdness, raise Style Influence, return to v6 only if your picker offers it |
+| Takes too chaotic | Lower Weirdness, raise Style Influence, change one control or prompt clause at a time; model stays v6.1 unless the user explicitly requests another available model (`suno.md` §1) |
 | Mix muddy | Remove instruments, drop "wall of sound", simplify the low end |
 | Weak hook | Rewrite the chorus; no slider fixes a weak line |
 | Lyrics ignored | Check for stray capitals or lyric-like text in Style |
@@ -328,7 +330,7 @@ never audio you expect them to fetch.
     "negative_style": "trap, drill, autotune, sung chorus",
     "lyrics": "[Verse 1]\n...",
     "source": "lyrics/song-slug.txt",
-    "model": "v6",
+    "model": "v6.1",
     "settings": {
       "variety": 0,
       "weirdness": 50,
@@ -341,10 +343,14 @@ never audio you expect them to fetch.
 ```
 
 - `id` is stable and unique; reuse it in the idempotency key.
+- `model` is the user's account default: **v6.1 on paid plans**. Change it only
+  when the user explicitly requests another model and the picker lists it;
+  never copy an old `v6` job just because the template once showed it.
 - On Free plans, the advanced package (`negative_style`, sliders, forced vocal
   gender) can return `feature_not_on_plan` (403). Retry plain — title, style,
-  lyrics, model — and treat the render as a sketch; v6 plus Exclude is the
-  finished test.
+  lyrics, model — and treat the render as a sketch; on paid plans v6.1 with
+  the clean-lead protocol and retries budgeted is the real test, not a
+  guaranteed clean take.
 - Keep optional work (alternate genres, experiments) in separate job files so a
   tired agent cannot burn the budget on comparisons.
 
@@ -394,8 +400,9 @@ material and not part of the shipped skill.
    occasional trials for newer accounts). Ask the owner before confirming.
 5. Save `out/<order>_<id>_take<A|B>.wav` and write ids, chosen take, model and
    settings to `out/manifest.json`.
-6. Never re-render released songs; never publish; do not switch model, enable
-   Max Mode or spend download credits without the owner.
+6. Never re-render released songs; never publish. **v6.1 is the default model;
+   do not substitute v6 or another model without the user's explicit request.**
+   Do not enable Max Mode or spend download credits without the owner.
 7. Report back: songs done, credits left, downloads used, failures.
 
 ## 8. Plans, downloads, rights

@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.31"
-  manifest_sha256: "ca0d82b96f3d22a62911cf45d7bd1367ad2590a3d8efd69c339e853f40bee16d"
+  version: "5.25.32"
+  manifest_sha256: "6b252cd178075d62715de8fc61c832f4524c2d9903c85e64aa3d64799ebb5110"
 ---
 
 # Taktwerk
@@ -17,9 +17,10 @@ advice fails. Target: the Suno v6 family. Text first:
 `TITLE / STYLE / EXCLUDE / lyrics`; run the checker for mechanics. A method
 and spot-check tool, not proof of better songs.
 
-> **Known issues — checked 2026-12-24.** See `references/known-issues.md` before
-> a paid render or quality claim. One picker lacked v6 (check yours); v6.1 can
-> stack a dry sung hook into choir/hall (checklist is practice, not guarantee).
+> **Known issues — checked 2026-12-25.** See `references/known-issues.md` before
+> a paid render or quality claim. **Default model: v6.1; change only on user
+> request.** v6.1 can stack a dry sung hook into choir/hall (checklist is
+> practice, not guarantee).
 > Nothing is native-certified; blind A/B was 7/15. The checker is a linter: no
 > rhyme analysis, approximate syllables, spot checks only. Spend: 1 generation
 > = 2 takes = 10 credits, Max Mode 20 — ask first.
@@ -189,6 +190,8 @@ batch — needs a fresh go: state the cost and how many generations it covers,
 then report credits before → after and stop on a larger drop. Suno MCP renders
 use Custom mode and the mapping in `references/suno-workflows.md` §4, never
 description-only for a validated package; verify the stored style afterwards.
+Never change the account default model: v6.1 by default, another only on the
+user's explicit request.
 Never generate or upload unasked.
 
 ### Shared writing principles
