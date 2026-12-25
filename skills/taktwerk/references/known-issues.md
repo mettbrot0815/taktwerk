@@ -42,6 +42,36 @@ spending, recheck it on your own account.
   setting, not a rule: the 2026-12-18 controlled run still gave 0/6 clean with
   it and human-heard crowd in the first 12 takes. See `suno.md` and
   `suno-workflows.md`.
+- **v6.1 hard-rap field note (own runs, 2026-12-25; low confidence, one
+  listener, no independent review).** Three paid v6.1 standard batches on two
+  German gangster-rap songs (6 takes, 3 jobs) separated vocal steering from beat
+  palette. A dark boom-bap prompt with hard drums, dusty clipped snare, minor
+  sampled piano, upright bass, a close dry male rap vocal and snarling delivery
+  produced **two takes the listener accepted**; he named one his favourite. A
+  140 BPM trap prompt with distorted 808, distorted trap drums and a bell melody
+  was rejected as **"too electro"**. When those cues were replaced at 94 BPM
+  with dusty break, upright bass, organ and muted guitar, the listener heard
+  **not electro**, with rap that was **good and still gangster**; but the beat
+  was **"less gangster"**, organ-heavy and **"funny"**, so neither take was
+  accepted. Two cautions follow. First, vivid instrument nouns can dominate a
+  mix far beyond their place in the list; for hard rap choose a dark rhythm
+  core (drums, bass, one low melodic voice) and keep novelty timbres out of
+  Style. Second, `audio-listen` called both takes of the organic batch
+  "trap/digital" with hi-hat rolls, 808-like bass and a bell/piano motif, while
+  `audio-analysis` stayed neutral (`hip_hop .96`, no trap/808/synth terms) and
+  the human listener said **not electro** — he objected to the organ-heavy
+  comic beat instead. Automated listen/tag reports can identify a wrong vibe
+  yet misname its cause; never use them as the verdict or as proof a timbre is
+  present. A later return to **dark 2000s German gangster rap at 94 BPM with
+  heavy dusty boom-bap drums, fat gritty bass, low ominous strings and no
+  organ** kept the rap delivery the listener liked and **ear-approved the sound
+  direction** (organ gone, beat gangster enough). The final clean pair was
+  rendered only after an exact-copy gate: canonical package checked against its
+  SHA-256, read-back compared with title, STYLE, EXCLUDE and lyrics showing
+  **zero deviations**. **The listener accepted both clean takes as gangster
+  rap that sound good.** This is still one listener, one account, no
+  independent review and no guaranteed recipe. See `genres.md` → Deutschrap →
+  hard street lane and `docs/field-notes-v6.1.md`.
 
 ## 2. What the evidence does not show
 
