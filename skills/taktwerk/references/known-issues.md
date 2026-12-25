@@ -1,21 +1,28 @@
 # Known issues and evidence limits
 
-Last checked: 2026-12-24. This is the dated register behind the warning block
+Last checked: 2026-12-25. This is the dated register behind the warning block
 in `SKILL.md`. Facts trace to a row in `sources.md` or to the repository's own
 records; practice is labelled practice; judgement is opinion. Suno changes
 models, the picker and prices faster than a text file. If anything here decides
 spending, recheck it on your own account.
 
-## 1. Model picker and v6.1 vocal stacking
+## 1. Model default, picker and v6.1 vocal stacking
 
+- **Use v6.1 by default; change the model only on the user's explicit request
+  (product rule).** Paid plans start on v6.1, the current precision model.
+  v6.1-wild/v6-wild are exploration choices and also need the user's request.
+  Earlier own runs made v6 the cleaner control for a dry single lead, but that
+  performance tradeoff is evidence to discuss, not permission to override the
+  account default or silently downgrade. On Free, v6-mini is the only model.
 - **Check your picker; do not trust a fixed model list (fact, official and
-  observed).** Suno's v6.1 FAQ (checked 2026-12-22) says v6 models remain in
-  the model picker, and the pricing page (checked 2026-12-22) lists v6, v6.1,
-  v6-wild and v6.1-wild for Pro, Premier and Platinum. One live picker on
-  2026-12-18 showed no v6, but its account tier was not recorded. The picker
-  you see wins; see `sources.md`.
-- **v6.1 can stack a dry sung hook into a stadium choir or hall (reported;
-  low-medium confidence, single-tester runs, 2026-12-17).** `ad-libs`,
+  observed).** Suno's v6.1 FAQ (checked 2026-12-25) explicitly says v6 remains
+  available in the model picker, and the pricing page (checked 2026-12-22)
+  lists v6, v6.1, v6-wild and v6.1-wild for Pro, Premier and Platinum. One live
+  picker on 2026-12-18 showed no v6, but its account tier was not recorded.
+  The picker you see wins; if the user explicitly requests a model the picker
+  lacks, report it instead of substituting. See `sources.md`.
+- **v6.1 (the default) can stack a dry sung hook into a stadium choir or hall
+  (reported; low-medium confidence, single-tester runs, 2026-12-17).** `ad-libs`,
   `doubled`, `double-tracked`, `harmony stack`, `layered harmonies`,
   `wide`/`cathedral`/`hall` reverb in Style or hook cues produced stacked
   takes on v6.1. In one combined-package run, removing them and widening
@@ -200,8 +207,8 @@ spending, recheck it on your own account.
   reload the host, and load `@taktwerk` again - or better, start a new session
   to clear old instructions and drafts. Reset long-lived bridge/bot sessions
   after an update.
-- **`SKILL.md` size budget (fact about this repo, 2026-12-24).** The file is
-  321 lines and the body 17,402 chars: 4,499 `cl100k_base` / 4,435 `o200k_base`
+- **`SKILL.md` size budget (fact about this repo, 2026-12-25).** The file is
+  324 lines and the body 17,522 chars: 4,531 `cl100k_base` / 4,467 `o200k_base`
   tokens measured with `tiktoken`, under the 500-line guard and the
   5,000-token limit checked by `validate_skill.py --tokens` in CI (and below
   the 4,700 warning line). Detail stays in `references/`; the body keeps

@@ -1,5 +1,30 @@
 # Changelog
 
+## 5.25.32 - 2026-12-25
+
+- **Model policy clarified: v6.1 is the default; change the model only on the
+  user's explicit request.** Updated `SKILL.md` warning block and rendering
+  guardrail, `references/suno.md` §1/§9, `references/known-issues.md` §1,
+  `references/suno-workflows.md` render example/runbook rules, and the render
+  troubleshooting row. `v6` is now labelled a legacy control available only
+  on explicit request and when listed; its earlier clean-lead advantage is
+  recorded as an engineering tradeoff, not permission to override the default.
+  Official v6.1 FAQ rechecked 2026-12-25: v6 remains available in the picker.
+- **Hard street / gangster-rap prompt guidance added** to `references/genres.md`
+  under Deutschrap: boom-bap and trap starting points built around one
+  identity, one male rap vocal in German, concrete raw drums/bass/melody and
+  positive hard/dry delivery; cautions against stacking `Deutschrap` and
+  `Gangster-Rap`, singer-coded `one solo male lead`, and polish words
+  (`punchy`, `crisp`, `polished`, `clean pop`). Includes reported melodic/
+  autotuned delivery drift, Exclude cautions, and the explicit evidence
+  boundary (practice/reports, no controlled v6.1 German gangster-rap test).
+  `references/suno.md` §9 and `references/suno-workflows.md` troubleshooting
+  point to the lane. `references/sources.md` adds labelled rows for the
+  community guidance, delivery-drift reports and first-week v6.1 reports.
+- No checker logic changes; no new render or quality claim. Version 5.25.32,
+  manifest refreshed. `SKILL.md` is 324 lines / 17,522 body chars / 4,531
+  cl100k / 4,467 o200k tokens.
+
 ## 5.25.31 - 2026-12-24
 
 - `check_song.py`: added the scenario-observed transliterated umlaut stems

@@ -75,7 +75,7 @@ then replace the whole `taktwerk` folder. Do not merge old and new files.
 **With the Skills CLI.**
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.31 --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.32 --agent opencode --global
 ```
 
 A release tag is reproducible; omit the tag only if you intend to track `main`.

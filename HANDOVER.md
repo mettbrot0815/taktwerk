@@ -15,7 +15,10 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.31, released on `main` (2026-12-24: transliterated umlaut
+- Version: 5.25.32, release candidate 2026-12-25 (verification recorded after
+  the release workflow): model default policy v6.1 unless the user explicitly
+  requests another model, plus hard street / gangster-rap prompt guidance.
+- Previous: 5.25.31, released on `main` (2026-12-24: transliterated umlaut
   stems from scenario findings + install-tag docs refresh; annotated tag
   `v5.25.31`; asset `taktwerk-5.25.31.zip`, 379,592 bytes, SHA-256
   `c3818fab5d2b88af8854bd945d36fe290cf2b66e7b86f0550af7a578550e6238`,
@@ -107,8 +110,16 @@ design. It is not a feature of any band, album, game or agency project.
   358,739 bytes).
 - License: text CC BY 4.0, code MIT.
 
-## Current state (2026-12-24)
+## Current state (2026-12-25)
 
+- **Model default and hard-rap guidance (5.25.32).** v6.1 is the default on
+  paid plans; change only on the user's explicit request. `suno.md`,
+  `known-issues.md`, `suno-workflows.md` and `SKILL.md` updated; `v6` is a
+  legacy control only when explicitly requested and listed. `genres.md`
+  Deutschrap gains boom-bap/trap hard street / gangster-rap starting points
+  and cautions on label stacking, polish/singer cues, and melodic delivery
+  drift; `sources.md` records the community evidence boundaries. No checker
+  logic changes.
 - **Transliterated-umlaut stems (5.25.31, released).**
   `check_song.py` now catches `Buendel`, `haette`, `wuenschte`, `koennte`,
   `muesste`; install-tag examples point at `v5.25.31`.
