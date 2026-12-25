@@ -34,6 +34,18 @@
   `docs/assets/checker-output.png`, visual-first README, refreshed repository
   description/topics). No shipped skill file was affected by that rework
   beyond the field-note guidance above.
+- Release verification (2026-12-25): PR #269 required checks passed (`checks`
+  Windows, `optional-tools`, `portability` Ubuntu, `secret-scan`); merged as
+  `352d165`; annotated tag `v5.25.33`; release workflow `51860390742` passed.
+  Downloaded assets: `taktwerk-5.25.33.zip` 383,919 bytes, SHA-256
+  `bcae4c2f982bf7dde24b625487d2b90e669e0a9b0c89f5fa58d80db1c52b91e1`, matched
+  `SHA256SUMS`; `gh attestation verify` passed. Isolated pinned `npx skills add
+  mettbrot0815/taktwerk@v5.25.33 --agent opencode --global -y`: 1 skill, 43
+  files, version 5.25.33, no maintainer/eval files. Registry audits checked on
+  skills.sh: Agent Trust Hub pass, Socket pass; Snyk warn `W012` for the
+  documented install/read-only update locator (generic unverifiable external
+  dependency, not a malicious finding). No native-listener or performance
+  certification is claimed.
 
 ## 5.25.32 - 2026-12-25
 
