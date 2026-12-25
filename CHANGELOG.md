@@ -1,14 +1,39 @@
 # Changelog
 
-## Unreleased
+## 5.25.33 - 2026-12-25
 
-- GitHub presence rework (root README and brand/documentation assets only;
-  no shipped skill files or package contents changed): refreshed the banner
-  and added a four-step pipeline graphic plus a real checker-output terminal
-  card; restructured README around a clear value proposition, scannable
-  capability table, quick start, honest limits, and collapsed install/checker
-  details. Repository description and topics refreshed to match the German-rap
-  focus. No method, checker or evidence claim changed; limits remain explicit.
+- **Hard-rap palette guidance from paid v6.1 renders (practice; low-confidence
+  field evidence, one listener, no controlled comparison).**
+  - `references/genres.md`: added **"Pick a palette, not a costume box"** to the
+    style-prompt formula. Instrument nouns arrive literally and up front; in
+    hard rap, name a small dark rhythm-section core instead of stacking novelty
+    timbres. "Organic" is not a tone. Updated the hard street / gangster-rap
+    lane's evidence boundary with the actual v6.1 field record: one ear-approved
+    boom-bap job (two takes accepted); a trap palette rejected as too
+    electronic; an organ/guitar "organic" variant heard as not electronic, with
+    good gangster rap, but a less gangster, organ-heavy "funny" beat; and a
+    darker boom-bap + low-strings direction that ear-approved the sound; the
+    clean canonical pair was then accepted by the listener ("both pass as
+    gangster rap; they sound good").
+  - `references/known-issues.md`: added the dated field note with the exact
+    caveats. `audio-listen` called the organ-led takes trap/digital while the
+    human listener said they were not electronic and objected to the
+    organ-heavy comic beat; `audio-analysis` stayed neutral. Automated listen
+    or tag reports can sense a wrong vibe yet misname the cause; they are never
+    the verdict. Also records that a clean mechanics check did not stop
+    hand-transcription errors from entering paid takes, so the delivery
+    workflow needs an exact-copy gate; the checker is not a proofreader.
+  - New `docs/field-notes-v6.1.md`: public, anonymous field notes with wins,
+    misses, the palette lesson, the exact-text gate and explicit limits.
+  - `README.md`: clearer status badge, Field notes section and link, and
+    early-stage wording retained in honest limits. No better-songs, guaranteed
+    hit or independent-review claim.
+- **No checker or script logic changed.** Version 5.25.33, manifest refreshed.
+- Also included from the unreleased docs work: GitHub presence rework
+  (`docs/brand/banner.png`, `docs/assets/pipeline.png`,
+  `docs/assets/checker-output.png`, visual-first README, refreshed repository
+  description/topics). No shipped skill file was affected by that rework
+  beyond the field-note guidance above.
 
 ## 5.25.32 - 2026-12-25
 
