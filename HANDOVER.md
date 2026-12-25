@@ -15,7 +15,10 @@ design. It is not a feature of any band, album, game or agency project.
   (`SKILL.md`, `references/`, shipped `scripts/`, `tools/`, `TESTING.md`, license).
   Maintainer scripts (`scripts/`), `examples/`, `.github/`, `docs/`, this file
   and `archive/` stay at the repository root and are not installed.
-- Version: 5.25.32, released on `main` 2026-12-25 (commit `6f14afb`, annotated
+- Version: 5.25.33, 2026-12-25: hard-rap palette field notes and exact-text
+  delivery lessons from paid v6.1 standard renders, plus the field-tested
+  README/Field notes update. No checker or script logic changed; details below.
+- Previous: 5.25.32, released on `main` 2026-12-25 (commit `6f14afb`, annotated
   tag `v5.25.32`; release workflow passed; asset 382,245 bytes, SHA-256
   `3e9317a143b6c052bb50a91b053862b6d640c876ff61a5777a12b98b01e77d6e`;
   `SHA256SUMS` + attestation verified; isolated pinned `npx skills add`:
@@ -116,7 +119,22 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-25)
 
-- **GitHub presence rework (docs-only, unreleased; 2026-12-25).** Refreshed
+- **Hard-rap palette field notes (5.25.33, current).** Paid v6.1 standard
+  renders produced one ear-approved dark boom-bap song (two takes accepted) and
+  exposed two production-palette failures: a trap/808/bell prompt rejected as
+  too electronic; an organ-heavy "organic" retry heard as not electronic, with
+  good gangster rap but a less gangster, "funny" beat. A darker boom-bap +
+  low-strings direction without organ then ear-approved the sound. `genres.md`
+  gains **"Pick a palette, not a costume box"** and replaces the stale "no
+  controlled v6.1 gangster-rap test" boundary with this low-confidence field
+  record (one listener, one account, no A/B). `known-issues.md` records the
+  `audio-listen` / human disagreement and the exact-text delivery lesson: a
+  clean mechanics check does not catch transcription typos, so a byte-level
+  copy check is required before paid calls. New anonymous `docs/field-notes-v6.1.md`;
+  README gains a Status field-tested badge, a Field notes section and link.
+  No checker/script logic changed. **This is field practice, not proof of
+  better songs, a guaranteed hit, or native-reviewer certification.**
+- **GitHub presence rework (docs-only; included in 5.25.33).** Refreshed
   `docs/brand/banner.png` (same brand palette, updated German-rap focus);
   added `docs/assets/pipeline.png` (brief → write → check → package) and
   `docs/assets/checker-output.png` (actual `example-de.txt` checker output).
@@ -124,7 +142,7 @@ design. It is not a feature of any band, album, game or agency project.
   callout, quick start, collapsed install/checker/tools/modes/repo-map
   details, release verification and feedback. Repository description and
   topics refreshed. Root docs/assets only: no shipped skill file, checker,
-  evidence claim or package content changed; `## Unreleased` records it.
+  evidence claim or package content changed; the 5.25.33 changelog records it.
 - **Model default and hard-rap guidance (5.25.32, released).** v6.1 is the default on
   paid plans; change only on the user's explicit request. `suno.md`,
   `known-issues.md`, `suno-workflows.md` and `SKILL.md` updated; `v6` is a
@@ -234,6 +252,7 @@ design. It is not a feature of any band, album, game or agency project.
 | Claim | Status | Gate / next evidence |
 |---|---|---|
 | Positioning: "a careful, opinionated workflow" | Adopted; honest current position | Keep unless listener evidence; no outcome claim implied |
+| Hard-rap palette field notes (5.25.33) | Low-confidence own-run practice: one listener approved both takes of one boom-bap song; trap/bell rejected as too electronic; organ-heavy beat heard as "funny"/less gangster despite good rap; no-organ boom-bap + low strings ear-approved; `audio-listen` misnamed the organ beat as trap/digital | Independent listener replication on fresh songs before any "validated recipe" or outcome claim; keep practice label and one-listener caveat |
 | "Better songs" / superiority over a baseline | Not shown: blind A/B round 1 7/15 (QUICK arm, pre-5.25.8), inside the pre-registered 0–8 stop-claim band; round 2 not run | R2 pre-registration: 5 briefs × 3 listeners = 15 judgments, pooled secondary n=30; complete and publish regardless. A larger 30–40-brief cluster-aware trial needs separate pre-registration; drop "better songs" if null |
 | Clean lead on v6.1 / stacking protocol | Not guaranteed: 4/10 clean vs v6 10/10 by `audio-listen` is a lead, not a result (earlier v6 takes not human-checked; later human pass heard crowd in 12/12 takes `audio-listen` passed); follow-up 1/14 clean (70 credits, 14 takes); stripped diagnostic 1/2 | Pre-registered human-listened render study: 3–4 packages × 2–3 generations; report all takes; separate lyric-caused from model-added defects; disclose stacking limitation; clean-rate gate before "clean lead on v6.1"; design and gate fixed in `.github/eval/RENDER-STUDY-PREREG-2026-12.md` |
 | Native naturalness / German quality | Not certified: owner read-aloud/rap evidence (not independent) plus independent page/unspecified-read records T66, r369 and R-2026-12-20 (free-text, AI-assisted write-up of own verdicts; role/region/read mode missing) on unshipped fixtures; six items at 3 of 3 independent records with open concerns, Kaliber/Zeugenzeile at 2 full + T66 partial; no independent read-aloud/rap pass yet; owner reports no further independent reviewers available (2026-12-23), so the fixture packet is at its ceiling; TTS/LLM/owner re-reads cannot substitute | 3 independent non-owner native German speakers on 10–12 fixed real current-skill outputs; minimum lower tier 2 independent natives, never owner + one; read-aloud/rap primary, page-only labelled separately; stop counting fixture reviews; needs new human reviewers |
@@ -243,7 +262,7 @@ design. It is not a feature of any band, album, game or agency project.
 | Privacy and consent | Current tracked files genericized; 2026-12-22 history rewrites removed personal author/committer emails on all refs (latest cleanup `84af316`/`01936e4`/`5bbdc67`); public feedback template warns | Consent before naming anyone; no further history rewrite without separate approval; explicit yes before every optional install including DEEP gruut; GitHub Support purge ticket status with the owner; enable GitHub private-email setting before web merges |
 | Install path (`npx skills add`) | `skills/taktwerk/` layout verified: Skills CLI 1.12.1 installs 1 skill (43 files, no `.github`, handover, examples or maintainer scripts) | Keep the layout and validator checks; post-publish check after each release |
 | Release package | 5.25.32 latest release (`v5.25.32`, package zip 382,245 bytes, SHA-256 `3e9317a143b6c052bb50a91b053862b6d640c876ff61a5777a12b98b01e77d6e`, `SHA256SUMS` + build attestation verified, release workflow passed, isolated pinned `npx skills add` installed 1 skill / 43 files / v5.25.32); prior `v5.25.31` (379,592 bytes, SHA-256 `c3818fab5d2b88af8854bd945d36fe290cf2b66e7b86f0550af7a578550e6238`, verified); prior `v5.25.30` (379,536 bytes, SHA-256 `7aea6352bfd0a40ebf1b05f9c952332601d55c9e52ef354a284aeeab37ad845a`), `v5.25.29` (379,102 bytes, SHA-256 `50386a1b84fa2aaba79a353e5d797d1a13475984ad5e935a82128110b2fa5f78`), `v5.25.28` (379,450 bytes, SHA-256 `4bf96a5fbf436b5ec2951950c794817f08d7dea81c33fb0455bb5b467fb9a308`), `v5.25.27` (379,223 bytes, SHA-256 `17b20cd0fd48b4d926a2536993b6299dd49f63936cbd5f3f3e5fbc436ef94024`), `v5.25.26` (379,217 bytes, SHA-256 `01119e2ced327ac2f1296a315b735bb1958fa42514ddca64f2ac816c307ff3df`), `v5.25.25` (379,150 bytes, SHA-256 `f13c5b9826e7097165ee63b55d61acdd98e009df2a946dd017b079bf14a41b44`), `v5.25.24` (378,898 bytes, SHA-256 `e5b1bebc2d0dfd8c28051a6cfbfbc63c54272dbbb3a9b360107d8425c4b250fa`), `v5.25.23` (377,865 bytes, SHA-256 `eab94099f045366cb67467a3ea08cead0370000fb3e35b181ed377f608db745e`), `v5.25.22` (377,506 bytes, SHA-256 `3b6d9832e20afbf0296d7edf82a5d4ca47b2c3a4a8658754586552bfab156fbf`), `v5.25.21` (376,232 bytes, SHA-256 `f06411f99506ee2e773661d9b18c4e14c6154272246649d0fec95e7a478a8a76`), `v5.25.20` (376,035 bytes, SHA-256 `8316df61781c4a65516fc4115a0d3b965fb592824435b86b9bd4d7fb12092f78`), `v5.25.19` (374,927 bytes, SHA-256 `0ccc967777f934c9982f537801c9675edab0731b5159a260b7c5c6e8ae44c149`), `v5.25.18` (374,237 bytes, SHA-256 `36471194e584fd7d822e17c70f0b11264d5b6c3bb3f1ee858a124fa0951f9bfa`), `v5.25.17` (373,839 bytes, SHA-256 `b3affba3820c458e4863d9c7a8f141d37591dc671c496ab9538b3c1d2c319717`), `v5.25.13` (370,611 bytes, SHA-256 `8c1ccf81653d859423b9127ce1a9370961c5f0d6cc62cf732b653c1f1bed24e7`), `v5.25.12` (370,389 bytes, SHA-256 `2fad4f89d0db272fe9ed9a5ede0bb52619c238e74ea63fcefab5d1d22aa4b3e6`), `v5.25.11` (369,631 bytes, SHA-256 `92858dc4d4e8dc2e41862975396b18f244198ab771449ee854ec5545f35a87a2`), `v5.25.10` (367,037 bytes, SHA-256 `690a2d927c21a72b47027fde852da3b400d112129b28ee385f74fe075a020004`), `v5.25.9` (366,899 bytes), `v5.25.8` (364,490 bytes), `v5.25.7` (363,696 bytes), `v5.25.6` (363,667 bytes), `v5.25.5` (361,764 bytes) and `v5.25.4` (361,328 bytes) | Signed tags only when a key exists; record each asset's SHA-256 and verify the attestation |
-| Public-release readiness | Not ready; the project is unfinished | All audit P0 items, measured load rate and completed blind round first; with no new human reviewers/listeners the native/performance evidence gates stay open and no quality claim is added |
+| Public-release readiness | Early-access workflow, not a certified hit engine | Can be offered as a careful method + mechanics checker + field notes with explicit limits; "better songs", guaranteed results, native certification and measured checker precision remain gated; no unresolved release blockers for this patch release |
 
 ## Master-audit follow-up (2026-12-23)
 

@@ -8,13 +8,14 @@
   <img alt="Agent Skill format" src="https://img.shields.io/badge/format-Agent%20Skill-ff4d1a?style=flat-square&amp;labelColor=11131a">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-11131a?style=flat-square">
   <img alt="License: CC BY 4.0 text, MIT code" src="https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20MIT-11131a?style=flat-square">
-  <img alt="Status: unfinished public project" src="https://img.shields.io/badge/status-unfinished%20public%20project-11131a?style=flat-square">
+  <img alt="Status: field-tested v6.1 workflow, early access" src="https://img.shields.io/badge/status-field--tested%20v6.1%20workflow%20%C2%B7%20early%20access-11131a?style=flat-square">
 </p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
   <a href="#what-you-get"><strong>What you get</strong></a> &nbsp;·&nbsp;
   <a href="#the-loop"><strong>The loop</strong></a> &nbsp;·&nbsp;
+  <a href="#field-notes"><strong>Field notes</strong></a> &nbsp;·&nbsp;
   <a href="#honest-limits"><strong>Honest limits</strong></a> &nbsp;·&nbsp;
   <a href="#install-and-updates"><strong>Install</strong></a> &nbsp;·&nbsp;
   <a href="#releases-and-verification"><strong>Releases</strong></a>
@@ -51,12 +52,23 @@ It is a method and a linter, not a hit generator. The core stays local and offli
 
 <p align="center"><sub>Actual output for <a href="examples/example-de.txt"><code>examples/example-de.txt</code></a>. <code>clean</code> means the mechanical checks passed. It does not mean the lyric is a hit, native-perfect, or proven better.</sub></p>
 
+## Field notes from v6.1
+
+We spent our own credits on the default model and wrote down both the hit and the misses.
+
+- **Landed:** a dark 1990s boom-bap brief at 88 BPM — dusty hard drums, sparse minor-key sampled piano, cold upright bass, close dry snarling male rap, rapped hook — produced **two v6.1 takes the listener accepted**; he named one his favourite.
+- **Rejected as too electronic:** a trap version at 140 BPM with distorted 808 and a bell melody.
+- **Rejected as less gangster:** an “organic” retry at 94 BPM with dusty break, upright bass, organ and muted guitar was heard as **not electronic** with rap that was “good and still gangster” — but the beat was organ-heavy, “funny”, and lost its menace.
+- **What changed the result:** a darker boom-bap bed with hard dusty drums, fat gritty bass, low ominous strings and no organ, keeping the same dry aggressive rap delivery. The clean pair was re-rendered from byte-verified canonical lyrics with zero metadata deviations; the listener accepted **both takes** as gangster rap that sound good.
+
+One listener, one account, a handful of takes: low-confidence field evidence, not a controlled trial. The prompt lessons are in the skill; the dated story and limits are in [the field notes](docs/field-notes-v6.1.md).
+
 ## Quick start
 
 **1. Install the skill** with the [Skills CLI](https://github.com/vercel-labs/skills), pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.32 --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.33 --agent opencode --global
 ```
 
 The installer detects supported agents; swap `--agent opencode` or see [install paths and updates](#install-and-updates). Python 3.12+ is needed only for the checkers.
@@ -80,7 +92,7 @@ Tighten these lyrics without changing the story:
 ## Honest limits
 
 > [!IMPORTANT]
-> **Taktwerk is unfinished and does not claim better songs.** Read the dated [known issues and evidence limits](skills/taktwerk/references/known-issues.md) before a paid render.
+> **Taktwerk is an early-stage workflow and does not claim better songs.** Read the dated [known issues and evidence limits](skills/taktwerk/references/known-issues.md) before a paid render.
 
 - **A linter, not a judge.** `check_song.py` and `flow_check.py` flag mechanical issues and outliers. Syllable counts are approximate; warnings are judgement calls. It cannot hear stress, pocket, rhyme quality or whether a line sounds native — your ear decides.
 - **Not a proven win.** The only blind listener A/B (QUICK arm, pre-5.25.8, one model, page-only) finished 7/15, inside its pre-registered stop-claim band. Claims of superiority wait for a positive listener result.
@@ -98,7 +110,7 @@ Taktwerk follows the open Agent Skills format. **OpenCode is the only host with 
 
 ```sh
 # pinned release (recommended)
-npx skills add mettbrot0815/taktwerk@v5.25.32 --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.33 --agent opencode --global
 
 # omit the tag to follow main; use --project for project scope
 npx skills add mettbrot0815/taktwerk --agent opencode
@@ -230,11 +242,11 @@ Full method and evidence policy live in [`AGENTS.md`](AGENTS.md) and [`RELEASE.m
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.25.32`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.25.32).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.25.33`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.25.33).**
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.25.32.zip --repo mettbrot0815/taktwerk
+gh attestation verify taktwerk-5.25.33.zip --repo mettbrot0815/taktwerk
 ```
 
 The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).
