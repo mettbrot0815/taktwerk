@@ -1,12 +1,13 @@
 # Suno: models, fields, tags, settings
 
 Load this before writing a style prompt, formatting lyrics for Suno, or choosing
-a model and sliders. The model family, plan list and pricing rows were
-rechecked against Suno's help centre and pricing page on 2026-12-22; download
-and rights rows were last checked on 2026-12-11; the v6.1 notes were checked
-against Suno's v6.1 announcement on 2026-12-14 and FAQ on 2026-12-22. Anything
-marked **(reported)** comes from independent tests and is listed with its
-confidence in `sources.md`.
+a model and sliders. The model family and plan rows were rechecked against
+Suno's help centre and pricing page on 2026-12-22, and the v6.1/v6 availability
+statement was confirmed in Suno's v6.1 FAQ on 2026-12-25; download and rights
+rows were last checked on 2026-12-11. The v6.1 notes were checked against
+Suno's v6.1 announcement on 2026-12-14 and FAQ on 2026-12-22. Anything marked
+**(reported)** comes from independent tests and is listed with its confidence
+in `sources.md`.
 
 ## Contents
 
@@ -18,24 +19,29 @@ typography · Exclude · Pre-flight checklist
 
 | Model | Who has it | Use |
 |---|---|---|
-| `v6` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); the v6.1 FAQ still says v6 remains in the picker (checked 2026-12-22). One live picker on 2026-12-18 showed no v6 (tier unrecorded); a Premier picker on 2026-12-22 included it | Cleanest control for a dry single lead **if your picker lists it**; check your own picker before planning |
-| `v6.1` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced rolling out to subscribers from 2026-12-14 | Cleaner vocals, better bracket-cue adherence, longer prompts followed better **(reported)**, but own runs show stadium-choir/hall stacking on hooks; when v6 is absent, use the clean-lead protocol below **(reported)** |
-| `v6-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22) | Exploration, genre switches, texture, less predictable |
-| `v6.1-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced with v6.1 | v6.1 improvements plus wider melodic variety per take **(reported)** |
+| `v6.1` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced rolling out to subscribers from 2026-12-14 | **Default on paid plans.** Precision model: cleaner vocals, better bracket-cue adherence, longer detailed prompts followed better **(reported)**, with own-run stadium-choir/hall stacking risk on hooks; use the clean-lead checklist below. Change model only on the user's explicit request |
+| `v6` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); Suno's v6.1 FAQ explicitly says v6 remains in the picker (checked 2026-12-25). One live picker on 2026-12-18 showed no v6 (tier unrecorded); a Premier picker on 2026-12-22 included it | Legacy control. Use **only when the user explicitly requests v6** and the picker lists it. Earlier own runs made it the cleanest control for a dry single lead; that engineering tradeoff is not permission to override the default |
+| `v6-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22) | Exploration, genre switches, texture, less predictable; only on explicit user request |
+| `v6.1-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced with v6.1 | v6.1 improvements plus wider melodic variety per take **(reported)**; only when the user asks for exploration, not for a fixed brief |
 | `v6-mini` | All plans (v6 FAQ); pricing page lists it as Free's model | Fast and free; sketches and lyric tests |
 
 - **v6 replaced every older model for new generations.** Old songs stay
   playable, shareable, remixable and coverable, but new output uses the current v6 family.
+- **Default policy: use v6.1; change the model only on the user's explicit
+  request.** The account default is not a suggestion to optimize away. A newer
+  model or the dry-lead tradeoff noted below never authorizes
+  silently selecting v6, v6-wild, v6.1-wild or any other model. On Free, the
+  only available model is v6-mini; that is the picker default, not an override.
 - **Check the picker; do not assume either way.** Suno's v6.1 FAQ (checked
-  2026-12-22) says v6 models remain in the model picker, and the pricing page
-  (checked 2026-12-22) lists v6, v6.1, v6-wild and v6.1-wild for Pro, Premier
-  and Platinum. One live picker on 2026-12-18 showed no v6 (tier unrecorded),
-  but a Premier account's picker and `allowed_models` on 2026-12-22 included
-  v6, v6-mini, v6-wild, v6.1 and v6.1-wild. The picker you see wins: if v6 is
-  there and the hook must stay a dry single lead, use it; if not, use the v6.1
-  clean-lead protocol below and expect retries.
-- **One generation = 2 takes = 10 credits.** v6 costs the same as previous
-  models did. Max Mode's info label says "Costs 2x credits per song" (Premier
+  2026-12-25) explicitly says v6 is still available in the model picker, and the
+  pricing page (checked 2026-12-22) lists v6, v6.1, v6-wild and v6.1-wild for
+  Pro, Premier and Platinum. One live picker on 2026-12-18 showed no v6 (tier
+  unrecorded), but a Premier account's picker and `allowed_models` on
+  2026-12-22 included v6, v6-mini, v6-wild, v6.1 and v6.1-wild. If the user
+  explicitly requests a model the picker lacks, stop and report it; do not
+  substitute another model on your own.
+- **One generation = 2 takes = 10 credits.** The v6 family (including v6.1)
+  costs the same as previous models did. Max Mode's info label says "Costs 2x credits per song" (Premier
   UI check 2026-12-22; the Create button showed no price before submit), so 20
   credits per generation; check the charge the app shows. Many image/video
   references cost more. Edit Lyrics returns two new songs; official help does
@@ -63,16 +69,16 @@ typography · Exclude · Pre-flight checklist
   gender) with `feature_not_on_plan`; retry plain (title, style, lyrics, model)
   and treat the result as a sketch. **(reported; our Free render, 2026-12-10)**
 
-Pick the model before writing the prompt: v6 rewards precision, v6-wild wants a
-shorter prompt and supplies the surprise, v6-mini is for testing whether a lyric
-sings before spending Pro credits. For a dry single-lead vocal, use **v6 only
-if your picker lists it**. One early combined-package run (2026-12-17) reported
-10/10 clean on v6 against 4/10 on v6.1, but the earlier v6 takes were not
-human-checked for crowd, and a later human pass heard crowd in 12/12 takes that
-Suno's `audio-listen` passed as crowd-free; treat the gap as a lead, not a
-result. If v6 is absent, run the **v6.1 clean-lead protocol** below; do not
-promise a clean take, budget for 2–4 takes and use the repair path when only
-one section drifts.
+Default to **v6.1, not wild**, for a fixed brief and check its clean-lead
+protocol below; v6-wild and v6.1-wild supply surprise and exploration only when
+the user asks for that. v6-mini is the Free model and a sketch tool. One early
+combined-package run (2026-12-17) reported 10/10 clean on v6 against 4/10 on
+v6.1, but the earlier v6 takes were not human-checked for crowd, and a later
+human pass heard crowd in 12/12 takes that Suno's `audio-listen` passed as
+crowd-free; treat the gap as a lead, not a result. If the user explicitly
+requests v6 and the picker lists it, use it with this caveat stated; otherwise
+stay on v6.1. Do not promise a clean take on either model, budget for retries
+and use the repair path when only one section drifts.
 
 ### v6.1 notes (reported, checked 2026-12-14)
 
@@ -111,17 +117,17 @@ one section drifts.
   corroboration **(reported, 2026-12-16)**: a v6.1-vs-v6 review found v6.1
   still doubled single-singer lines and added an unprompted crowd sound near
   the end of a duet with no crowd in the prompt. Suno has rolled v6.1 out to
-  subscribers, so check the model selector before rendering. Suno's FAQ says
-  v6 remains in the picker, but a live picker on 2026-12-18 had no v6; if yours
-  is the same, use the v6.1 clean-lead checklist below and expect retries.
-  There is no prompt trick that guarantees a clean v6.1 take when it adds
-  unprompted voices.
+  subscribers; v6.1 is now the default. Suno's FAQ says v6 remains in the
+  picker, but a live picker on 2026-12-18 had no v6. On v6.1 use the clean-lead
+  checklist below and expect retries. There is no prompt trick that guarantees
+  a clean v6.1 take when it adds unprompted voices.
 
-### Clean single-lead checklist when v6 is gone (v6.1, practice; unvalidated)
+### Clean single-lead checklist on v6.1 (default; practice; unvalidated)
 
-Use this only when the picker has no v6 and the song needs one dry lead singer.
-The evidence is R1/R2/R4: the combined package change (removing ad-libs/stack
-words and widening Exclude) moved v6.1 from 0/10 to only 4/10 clean in one run
+Use this on the default v6.1 whenever the song needs one dry lead vocal (and
+always when the picker has no v6). The evidence is R1/R2/R4: the combined
+package change (removing ad-libs/stack words and widening Exclude) moved v6.1
+from 0/10 to only 4/10 clean in one run
 — a combined-package result, not a per-step measurement, and none of it is a
 lock (`known-issues.md` §1 has the human-listen caveat). R1/R4 requested the
 stack words they test, and a later human pass heard crowd in 12/12 takes the
@@ -299,7 +305,7 @@ characters, 6-12 descriptors). Suno-specific rules:
   and keep the lift in instruments. Never
   write `ad-libs` in Style: opt in per section (`[Ad-lib]`, sparse parentheses)
   or leave the track dry. Use a genre card's multiplicity word only when the
-  arrangement wants those voices. On v6.1 when v6 is gone, run the clean-lead
+  arrangement wants those voices. On the default v6.1, run the clean-lead
   protocol above.
 - **Model adjustments:** v6 takes a detailed prompt; v6.1 follows a detailed
   prompt and part-specific direction or bracket cues better; v6-wild works
@@ -570,9 +576,10 @@ Community-reported behaviour:
 
 ## 9. Pre-flight checklist
 
-- **Model:** v6 only if your picker still lists it and the hook must stay a dry
-  single lead; otherwise v6.1 with the clean-lead checklist in §1 and retries
-  budgeted; v6.1-wild/v6-wild for exploration; v6-mini for tests.
+- **Model:** v6.1 by default, with the clean-lead checklist in §1 and retries
+  budgeted. Change only on the user's explicit request: v6 when requested and
+  listed (dry single-lead control tradeoff above); v6.1-wild/v6-wild for
+  exploration; v6-mini on Free or for approved sketches.
 - **Mode:** Custom for exact words; Simple only for a vibe or reference.
 - **Style:** one lead genre, tempo, 3–5 instruments, voice, production, mood;
   120–300 characters is a lean default (v6.1 tolerates longer detailed prompts

@@ -318,6 +318,33 @@ the card, never the default string.
   - Use it when the subject is grim. `warm`, `clear` and `punchy` pull the same
     lyric toward pop.
   - Exclude: `trap, drill, autotune, sung chorus`
+- **Hard street / gangster-rap lane (reported practice, not a validated
+  recipe):** two starting points that keep one identity and describe raw
+  musical behavior. Boom-bap: `dark 1990s underground German gangster rap at 88
+  BPM, hard boom-bap drums, dusty clipped snare, eerie minor-key sampled piano,
+  cold upright bass, sparse arrangement, close dry male rap vocal, snarling
+  delivery, claustrophobic mix` — Exclude `trap, drill, autotune, pop, sung
+  chorus`. Trap: `dark 2010s German gangster rap at 140 BPM half-time, heavy
+  distorted 808 bass, hard clipped trap drums, dark minor bell melody,
+  aggressive male rap vocal, hard clipped delivery, dry close-mic, rapped hook,
+  menacing` — Exclude `autotune, pop, sung chorus, melodic rap, boom-bap`.
+  - **One identity, one male rap vocal.** Do not list `Deutschrap` and
+    `Gangster-Rap` as two genre labels or write `one solo male lead`; `lead`,
+    `punchy`, `crisp`, `polished` and `clean pop` pull toward polished or
+    singer-led pop-rap. German-language practice also uses `German street rap`
+    and `aggressive male rap vocal in German`. Say `rapped hook` rather than a
+    sung or merely spoken hook.
+  - **Delivery drift is the named risk.** Community reports (2025–2026) say
+    rap takes can turn melodic/autotuned, especially by verse 2, even with
+    aggressive tags. Positive dry, raw, hard-spoken and percussive delivery
+    cues plus concrete drum/bass behavior help more than negative adjectives;
+    `no autotune` in Style can make it worse. Keep `sung chorus` in Exclude
+    for a rapped hook; Exclude steers, it does not filter.
+  - **Evidence boundary:** these strings are a direction, not proof. No
+    controlled v6.1 German gangster-rap test exists; one ear-approved take is
+    a lead, not a working-tag claim. On the default v6.1, still run the
+    clean-lead checklist in `suno.md` §1 even though these examples avoid
+    stack words.
 
 ### Piano ballad
 `piano ballad at 72 BPM, felt piano, soft string swell, intimate close-mic vocal, drums enter only at the final chorus, restrained production, aching`
