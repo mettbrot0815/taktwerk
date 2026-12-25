@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- GitHub presence rework (root README and brand/documentation assets only;
+  no shipped skill files or package contents changed): refreshed the banner
+  and added a four-step pipeline graphic plus a real checker-output terminal
+  card; restructured README around a clear value proposition, scannable
+  capability table, quick start, honest limits, and collapsed install/checker
+  details. Repository description and topics refreshed to match the German-rap
+  focus. No method, checker or evidence claim changed; limits remain explicit.
+
 ## 5.25.32 - 2026-12-25
 
 - **Model policy clarified: v6.1 is the default; change the model only on the

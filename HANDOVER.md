@@ -116,6 +116,15 @@ design. It is not a feature of any band, album, game or agency project.
 
 ## Current state (2026-12-25)
 
+- **GitHub presence rework (docs-only, unreleased; 2026-12-25).** Refreshed
+  `docs/brand/banner.png` (same brand palette, updated German-rap focus);
+  added `docs/assets/pipeline.png` (brief → write → check → package) and
+  `docs/assets/checker-output.png` (actual `example-de.txt` checker output).
+  Restructured `README.md`: visual hero, capability table, honest-limits
+  callout, quick start, collapsed install/checker/tools/modes/repo-map
+  details, release verification and feedback. Repository description and
+  topics refreshed. Root docs/assets only: no shipped skill file, checker,
+  evidence claim or package content changed; `## Unreleased` records it.
 - **Model default and hard-rap guidance (5.25.32, released).** v6.1 is the default on
   paid plans; change only on the user's explicit request. `suno.md`,
   `known-issues.md`, `suno-workflows.md` and `SKILL.md` updated; `v6` is a
@@ -247,17 +256,6 @@ render/checker studies remain unrun (require new independent humans and
 explicit credit approval). Claims freeze unchanged.
 
 ## Open work and owner actions
-
-- **GitHub presence rework (owner request, 2026-12-25; next session, not
-  started).** The owner is strongly dissatisfied with the public repository's
-  presentation: it reads like a pile of text and looks poor as a GitHub
-  presence. Rework the landing experience: concise, visual README with a clear
-  problem/benefit statement above the fold, screenshots or diagrams of the
-  workflow, a short quick-start and concrete example before deep disclosure,
-  scannable section hierarchy, navigation/collapsed detail, release and
-  installation clarity, and a consistent visual identity. Keep honesty labels
-  and the evidence boundaries; do not hide limits to make it prettier. Coordinate
-  any claims/description change with the release protocol and owner approval.
 
 1. **Releases 5.25.4 through 5.25.10 done (2026-12-22/23):** annotated tags
    and GitHub Releases with package zips (asset SHA-256 matches); post-publish
