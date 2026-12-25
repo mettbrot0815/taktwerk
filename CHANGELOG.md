@@ -24,6 +24,17 @@
 - No checker logic changes; no new render or quality claim. Version 5.25.32,
   manifest refreshed. `SKILL.md` is 324 lines / 17,522 body chars / 4,531
   cl100k / 4,467 o200k tokens.
+- Release verification 2026-12-25: PR #266 CI passed (`checks` Windows,
+  `optional-tools`, `portability` Ubuntu, `secret-scan`); annotated tag
+  `v5.25.32` on `6f14afb`; release workflow passed. Published assets
+  `taktwerk-5.25.32.zip` (382,245 bytes, SHA-256
+  `3e9317a143b6c052bb50a91b053862b6d640c876ff61a5777a12b98b01e77d6e`) and
+  `SHA256SUMS` downloaded and checksum-matched; `gh attestation verify`
+  passed. Isolated pinned `npx skills add mettbrot0815/taktwerk@v5.25.32
+  --agent opencode --global`: 1 skill, 43 files, version 5.25.32, no
+  forbidden files. Post-merge `main` validate: Windows, Ubuntu, optional-tools
+  and secret-scan success; macOS best-effort portability still queued when
+  recorded. No native-listener or performance certification is claimed.
 
 ## 5.25.31 - 2026-12-24
 
