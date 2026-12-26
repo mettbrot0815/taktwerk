@@ -1,23 +1,32 @@
 # Independent repeatability pre-registration (2026-12-26)
 
-**Status: PRE-REGISTERED, NOT STARTED — blocked on two owner-side inputs.**
-As of 2026-12-26 no eligible independent listener has been named for this test,
-no fresh budget has been approved for it, no audio has been generated and no
-listener has heard any take. The two inputs are:
+**Status: READY — owner-confirmed inputs; NOT STARTED (no audio generated, no
+listener session, no credits spent).**
+
+On 2026-12-26 at ~01:58 local (00:58 UTC) the owner confirmed the inputs below:
+an eligible independent listener (identity and contact stay owner-side and are
+not named in this repository), a fresh budget cap of at most **20 credits**
+with one controlled v6.1 standard job = 2 takes = 10 credits first, and the
+frozen owner-side package recorded in the outcome log. No `audio-create`,
+title edit or listener session has happened for this test yet; it is targeted
+at the 2026-12-26 evening local. The confirmation authorizes only this test,
+within that cap.
+
+The two inputs confirmed before any generation:
 
 1. **An eligible independent listener** — a German-speaking adult who was not
    part of the 2026-12-25 build, has not heard its two finished songs and has
    not followed the prompt discussion. Identity and contact stay owner-side and
    are never committed to this repository or included in public field notes.
-2. **A fresh explicit owner budget** — suggested cap at most **20 credits**: one
-   controlled v6.1 standard job = 2 takes = 10 credits first; at most a second
+2. **A fresh explicit owner budget** — confirmed cap at most **20 credits**:
+   one controlled v6.1 standard job = 2 takes = 10 credits first; at most a second
    job only under the one-axis stop rule below. No Max Mode, retry or download.
    Old accounting stays closed and is not reopened. Read the fresh balance
-   before any call. This document authorizes no spend.
+   before any call.
 
-If either input is missing, the status stays NOT STARTED and no render, title
-edit or listener session happens. Older songs and the existing one-listener
-field notes are prior evidence and are not part of this test.
+If either input were missing, the status would stay NOT STARTED and no render,
+title edit or listener session would happen. Older songs and the existing
+one-listener field notes are prior evidence and are not part of this test.
 
 ## Question
 
@@ -172,12 +181,12 @@ say "this is supposed to be great". They may add free comments.
 
 | Field | Value |
 |---|---|
-| Status | NOT STARTED — awaiting independent listener + fresh explicit budget |
-| Listener eligible / confirmed (owner-side; no identity here) | |
-| Budget cap approved (credits, time) | |
-| Brief version frozen (time) | |
-| Package file SHA-256 / length | |
-| Fresh idempotency key | |
+| Status | READY — owner-confirmed inputs; NOT STARTED (no audio, no listener session, no credits spent) |
+| Listener eligible / confirmed (owner-side; no identity here) | Yes — owner-confirmed 2026-12-26 ~01:58 local (00:58 UTC); identity/contact owner-side |
+| Budget cap approved (credits, time) | 20 credits max; first controlled job 10 credits; owner-confirmed 2026-12-26 ~01:58 local (00:58 UTC) |
+| Brief version frozen (time) | "Hinterhof" v2; owner-approved and frozen 2026-12-26 ~01:58 local (00:58 UTC) |
+| Package file SHA-256 / length | `87ba5372c3f3f777dc12902adff0045a799564e38ed2e2d7ed1fa0aac84dbbe4` / 1,928 UTF-8 bytes (1,876 chars) |
+| Fresh idempotency key | `hinterhof-v61-20261226-01-standard` (reserved; not yet used) |
 | Job(s): time, key, model, settings, credits before→after | |
 | Clips: titles after recorded edits; metadata deviations | |
 | Listener answers Q1–Q6 | |

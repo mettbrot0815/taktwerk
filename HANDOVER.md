@@ -173,11 +173,12 @@ owner-approved on 2026-12-26.
   [`.github/eval/INDEPENDENT-REPEATABILITY-PREREG-2026-12.md`](.github/eval/INDEPENDENT-REPEATABILITY-PREREG-2026-12.md)
   against released 5.25.34: fresh "Hinterhof" brief, fixed listener questions
   and scoring, exact-text gate, one standard v6.1 job first (10 credits), at
-  most two jobs / 20 credits, publish regardless. Status **NOT STARTED /
-  blocked** on an eligible independent German-speaking listener (not involved
-  in the build) and fresh explicit owner budget approval. Owner-side lyric
-  drafting exists; no audio generated, no listener session and no credits
-  authorized. The existing listener is the own-run field record, not independent.
+  most two jobs / 20 credits, publish regardless. **Owner confirmed the inputs
+  on 2026-12-26** (eligible independent listener, identity owner-side; budget
+  cap 10 credits first / 20 total; owner-side candidate v2 frozen at SHA-256
+  `87ba5372…be4`). Status **READY, NOT STARTED**: no audio generated, no
+  listener session, no credits spent; target session 2026-12-26 evening local.
+  The existing listener is the own-run field record, not independent.
 - **2026-12-25 songs:** both delivered with approved v6.1 takes; no more renders
   needed; no audio download requested or authorized; accounting closed by the
   owner — do not reopen.
@@ -188,11 +189,11 @@ owner-approved on 2026-12-26.
 
 ## 8. Owner actions requiring explicit approval
 
-1. **Paid renders / credits:** none authorized for new renders. The
-   pre-registered independent test needs the owner to confirm an eligible
-   listener and a fresh budget cap (one standard job = 10 credits first; max
-   20) before any call. Any other job, optional audio download, Max Mode or
-   retry needs a fresh explicit owner go, budget and listener.
+1. **Paid renders / credits:** the pre-registered independent test is
+   owner-approved up to 10 credits for the first controlled job and 20 credits
+   total; a second job only under the pre-registered one-axis rule with explicit
+   approval before the call. No other renders, optional audio downloads, Max
+   Mode or retries are authorized.
 2. **Independent humans — blocked/unavailable:** owner reports no further
    independent native reviewers (2026-12-23). Still needed: an independent
    replication listener, independent native German speakers, native labellers and
