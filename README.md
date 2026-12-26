@@ -68,7 +68,7 @@ One listener, one account, six paid v6.1 jobs (12 takes): low-confidence field e
 **1. Install the skill** with the [Skills CLI](https://github.com/vercel-labs/skills), pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.33 --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.34 --agent opencode --global
 ```
 
 The installer detects supported agents; swap `--agent opencode` or see [install paths and updates](#install-and-updates). Python 3.12+ is needed only for the checkers.
@@ -110,7 +110,7 @@ Taktwerk follows the open Agent Skills format. **OpenCode is the only host with 
 
 ```sh
 # pinned release (recommended)
-npx skills add mettbrot0815/taktwerk@v5.25.33 --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.34 --agent opencode --global
 
 # omit the tag to follow main; use --project for project scope
 npx skills add mettbrot0815/taktwerk --agent opencode
@@ -242,11 +242,11 @@ Full method and evidence policy live in [`AGENTS.md`](AGENTS.md) and [`RELEASE.m
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.25.33`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.25.33).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.25.34`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.25.34).**
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.25.33.zip --repo mettbrot0815/taktwerk
+gh attestation verify taktwerk-5.25.34.zip --repo mettbrot0815/taktwerk
 ```
 
 The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).
