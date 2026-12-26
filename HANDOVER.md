@@ -136,16 +136,21 @@ Package, `take_check` loop, metrics dashboard) stay deferred; original wording i
 **What the record shows for 5.25.33.** It shipped field-derived methodology
 guidance (hard-rap palette rule, dated field note, `docs/field-notes-v6.1.md`)
 drafted from already-paid v6.1 renders; no new credits or evaluation study were
-involved. PR #269 was merged and the annotated tag pushed under the owner GitHub
-account. No repo or private record reviewed in this pass states an explicit
-written freeze exception or a new methodology cycle: it was owner-approved in
-effect through the merge and release, but not documented as an exception then.
+involved. The owner reports that the field-note addition was approved around
+the 2026-12-25 release in the owner-side Discord channel. That chat record is
+the approval authority and stays owner-side: do not copy channel content,
+handles or links into this public repo. PR #269 was merged and the annotated
+tag pushed under the owner GitHub account, so the public repo shows the release
+effect; the written HANDOVER rule was not updated with the exception at the
+time. This section records the decision now (owner report, 2026-12-26).
 
-**Reconciliation (recorded 2026-12-26).** The 5.25.33 field-note guidance is a
-one-time, narrow exception: field notes from already-paid renders with
-low-confidence caveats. It is not a new methodology cycle and not precedent; it
-does not relax the freeze. Any future exception needs explicit owner approval
-recorded in this file before work starts.
+**Reconciliation (recorded 2026-12-26).** The 5.25.33 field-note guidance was
+an explicitly owner-approved, one-time narrow exception: field notes from
+already-paid renders, with low-confidence caveats. It is not a new methodology
+cycle and not precedent; it does not relax the freeze. Keep the Discord decision
+message pinned/bookmarked or exported owner-side; this file carries only the
+decision, not the transcript. Any future exception needs explicit owner
+approval recorded in this file before work starts.
 
 **This post-release pass (5.25.34)** is maintenance only: documentation and
 consistency, the exact-text delivery-integrity procedure, the owner-directed
