@@ -84,17 +84,17 @@ Rules that hold in Suno:
   prompt was 9 descriptors / ~185 characters; high-traction tracks were shorter
   than low-traction ones. 120–300 characters, 6–12 descriptors, is the working
   range. Fill to 400 only when each descriptor genuinely constrains something.
-- **Pick a palette, not a costume box.** A concrete instrument noun tends to
-  arrive literally and up front, not as one quiet colour. In hard rap, name the
-  small rhythm-section core that carries the weight (drums, bass, one dark
-  melodic voice); do not stack several colourful instruments and hope they
-  balance. Own v6.1 hard-rap field runs (2026-12-25, one listener) heard an
-  organ/guitar/bass prompt as organ-heavy and "funny", with the beat losing its
-  gangster weight even while the rap vocal stayed strong. Another palette was
-  rejected as too electronic. This is practice from one account, not a
-  per-word ban: if a timbre would sound out of place in the target scene, leave
-  it out of Style. "Organic" is not a tone; name the dark, hard instruments
-  that create menace. Details: `known-issues.md` §2.
+- **Pick a palette, not a costume box (practice; own-run field note).** In our
+  v6.1 hard-rap runs, concrete instrument nouns arrived literally and could
+  dominate the mix: an organ/guitar/bass prompt was heard as organ-heavy and
+  "funny", with the beat losing its gangster weight even while the rap vocal
+  stayed strong; another palette was rejected as too electronic. In hard rap,
+  name the small rhythm-section core that carries the weight (drums, bass, one
+  dark melodic voice) and leave out any timbre that would sound out of place in
+  the target scene; do not stack colourful instruments and hope they balance.
+  This is practice from one listener on one account, not a per-word ban or a
+  rule that every noun overpowers. "Organic" is not a tone; name the dark,
+  hard instruments that create menace. Details: `known-issues.md` §1.
 - **Repeat the section cue** you care about most in both the style prompt and the
   section header. Two signals land; one is a suggestion.
 - **One hook voice unless the wall is the point.** The stacking words (`gang
@@ -352,18 +352,25 @@ the card, never the default string.
     `no autotune` in Style can make it worse. Keep `sung chorus` in Exclude
     for a rapped hook; Exclude steers, it does not filter.
   - **Field evidence on v6.1 (own runs, 2026-12-25; low confidence, one
-    listener, not a controlled A/B).** Three paid v6.1 standard batches (6
-    takes, two songs): the boom-bap starting point above, with a close dry male
-    rap vocal and snarling delivery, produced two takes the listener accepted
-    and one he named his favourite. A trap-palette prompt at 140 BPM was
-    rejected as "too electro". A 94 BPM "organic" variant, replacing trap/808/
-    bell with dusty break, upright bass, organ and muted guitar, was heard as
-    *not* electro with rap that was "good and still gangster", but its beat was
-    "less gangster", organ-heavy and "funny" — not accepted. Vocal cues look
-    promising; the beat palette carries its own menace and needs a human ear.
-    One listener's verdict on one account is a field report, not proof or a
-    working-tag claim. On default v6.1, still run the clean-lead checklist in
-    `suno.md` §1 even though these examples avoid stack words.
+    listener, not a controlled A/B).** Six paid v6.1 standard jobs (12 takes,
+    two songs). The boom-bap starting point above, with a close dry male rap
+    vocal and snarling delivery, produced two takes the listener accepted and
+    one he named his favourite. A trap-palette prompt at 140 BPM was rejected
+    as "too electro". A 94 BPM "organic" variant, replacing trap/808/bell with
+    dusty break, upright bass, organ and muted guitar, was heard as *not*
+    electro with rap that was "good and still gangster", but its beat was "less
+    gangster", organ-heavy and "funny" — not accepted. A later dark 2000s
+    boom-bap direction at 94 BPM without organ kept the rap delivery the
+    listener liked and was ear-approved for sound. The first paid batch in
+    that direction was generated from hand-transcribed text with errors and is
+    not accepted as a master; the clean rerender (one job, two takes) then went
+    through the exact-text gate and matched the canonical package on
+    field-by-field read-back (title, STYLE, EXCLUDE, lyrics) with zero
+    deviations and had both takes accepted. Vocal cues look promising; the
+    beat palette carries its own menace and needs a human ear. One listener's
+    verdict on one account is a field report, not proof or a working-tag
+    claim. On default v6.1, still run the clean-lead checklist in `suno.md` §1
+    even though these examples avoid stack words.
 
 ### Piano ballad
 `piano ballad at 72 BPM, felt piano, soft string swell, intimate close-mic vocal, drums enter only at the final chorus, restrained production, aching`
