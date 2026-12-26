@@ -63,6 +63,21 @@
   collection, methodology cycle, quality claim or better-songs claim. Version
   5.25.34 (`SKILL.md`, `pyproject.toml`, `PACKAGE-README.md` pin for the next
   release); manifest refreshed.
+- Release verification (2026-12-26): PR #271 final head `069fc2e` required checks
+  passed (`checks` Windows, `optional-tools`, `portability` Ubuntu,
+  `secret-scan`; validate run `51871795955`); merged to `main` as `44443c0`
+  (2026-12-26T00:37:55Z); annotated tag `v5.25.34` (tag object `74d2e38` →
+  `44443c0`); release workflow `51871991022` passed and published the release at
+  2026-12-26T00:38:22Z. Post-merge `main` `validate` run `51871971358` on
+  `44443c0` passed all jobs. Downloaded `taktwerk-5.25.34.zip`, 390,379 bytes,
+  SHA-256 `4d679a7199505f8281ab9d3a54e9e7e14303de3fb5d0cd5bb5896405358f8608`,
+  matched `SHA256SUMS`; `gh attestation verify` passed. Extracted package: 44
+  files, 0 forbidden, validator valid and all shipped core self-tests passed.
+  Isolated pinned `npx skills add mettbrot0815/taktwerk@v5.25.34 --agent
+  opencode --global -y` in a throwaway profile: 1 skill, 43 files, version
+  5.25.34, manifest `fcedb64e79ff14b09d8842f8fca4c66b929945dc24be616fd416e94e07ebaf8f`,
+  no maintainer/eval files. Release notes updated with the changelog, asset hash
+  and limits. No native-listener or performance certification is claimed.
 
 ## 5.25.33 - 2026-12-25
 
