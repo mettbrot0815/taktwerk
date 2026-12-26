@@ -151,19 +151,20 @@ def install_espeak_portable() -> None:
     print(f"  eSpeak portable: {target}")
 
 
-def platform_commands(binary: str) -> list[str]:
-    if sys.platform == "win32":
+def platform_commands(binary: str, platform_name: str | None = None) -> list[str]:
+    name = sys.platform if platform_name is None else platform_name
+    if name == "win32":
         return {
             "ffmpeg": ["winget install --id=Gyan.FFmpeg -e"],
             "espeak-ng": ["winget install --id=eSpeak-NG.eSpeak-NG -e"],
         }[binary]
-    if sys.platform == "darwin":
-        return [f"brew install {binary}"]
-    return [
-        f"sudo apt install {binary}",
-        f"sudo dnf install {binary}",
-        f"sudo pacman -S {binary}",
-    ]
+    if name == "linux":
+        return [
+            f"sudo apt install {binary}",
+            f"sudo dnf install {binary}",
+            f"sudo pacman -S {binary}",
+        ]
+    return []
 
 
 def lock_path(group: str) -> Path:
@@ -228,6 +229,9 @@ def self_test() -> int:
     else:
         assert python.name == "python" and "bin" in python.parts
     assert platform_commands("ffmpeg")
+    assert platform_commands("ffmpeg", "win32")[0].startswith("winget install")
+    assert platform_commands("ffmpeg", "linux")
+    assert platform_commands("ffmpeg", "darwin") == []
     assert PACKAGES["gruut"] and PACKAGES["audio"] and PACKAGES["transcribe"]
     for group in LOCKS:
         lock = lock_path(group)
@@ -302,6 +306,13 @@ def main(argv: list[str]) -> int:
 
     if args.self_test:
         return self_test()
+    if sys.platform == "darwin":
+        print(
+            "macOS is not supported: Taktwerk core targets Windows (official) "
+            "and Linux (best effort, experimental); optional tools are Windows-only.",
+            file=sys.stderr,
+        )
+        return 2
     if args.all and args.g2p not in ("none", "gruut"):
         parser.error("--all installs gruut; pass --g2p without --all for another backend")
     if args.espeak_portable and not args.all and args.g2p == "none":

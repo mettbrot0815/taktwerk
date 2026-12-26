@@ -7,18 +7,19 @@ current model and download facts were rechecked on 2026-12-11; other changing fe
 ## Contents
 
 Pick the path before generating · Generate and judge · Fix without rerolling · Voices,
-Personas, Studio, MCP · Pronunciation and performance copy · Troubleshooting · Render
-packages for someone else's account · Plans, downloads, rights · Free-plan realities
+Personas, Studio, MCP · Render gate and exact-text delivery · Pronunciation and
+performance copy · Troubleshooting · Render packages for someone else's
+account · Plans, downloads, rights · Free-plan realities
 
 ## 1. Pick the path before generating
 
 | Situation | Path |
 |---|---|
-| New song, exact words | Custom (Advanced) mode, Style + Lyrics, v6 |
+| New song, exact words | Custom (Advanced) mode, Style + Lyrics, v6.1 |
 | Vibe or reference, no words yet | Simple mode, then move to Custom (Advanced) |
 | Only the words need to change | Edit Lyrics (web); Replace Section if a 10–30 s phrase still misses |
 | An existing Suno song to keep | Extend, Replace Section, Remaster, Cover |
-| The agent has Suno MCP (beta) | Create from chat, cover/extend; keep the validated text as the source of truth |
+| The agent has Suno MCP (beta) | Create from chat, cover/extend; for a validated package use Custom mode and the exact-text delivery gate (§4) |
 | A melody or voice memo to keep | Upload audio (pricing/plan page: free up to 8 min, paid up to 30 min; an older help article says 60 s free / 8 min paid — check your upload dialog), then Cover |
 | Same voice across songs | Voices menu (Style Persona) or Voice (your voice) |
 | Production, stems, MIDI, mixing | Studio (Premier and up) |
@@ -191,11 +192,15 @@ swapped STYLE line.
   variety as-is (0–4); `controls.weirdness`/`style_influence` are 0–1
   fractions in MCP (divide `jobs.json` 0–100 values by 100) and likewise
   need the grant — send variety only unless the grant is confirmed.
-  Use an idempotency key (§7). After generation, read the clip back and
-  verify the stored style matches what was sent (on the web page it appears
-  in the Styles panel with Exclude terms appended as minus entries); a
-  missing/empty style means the call went out styles-less — report that as
-  a failed render, not as the validated package arriving.
+  Use an idempotency key (§7). Send the validated values unchanged and read
+  the stored clip back field by field before calling it a clean master —
+  title, style, negative_style and lyrics, plus model and controls where
+  your interface exposes them. The exact-text delivery gate below has the
+  mapping, the comparison and the failure rules; matching style alone
+  verifies nothing else. On the web page the stored style appears in the
+  Styles panel with Exclude terms appended as minus entries; a missing/empty
+  style means the call went out styles-less — report that as a failed render,
+  not as the validated package arriving.
   **Generating is its own explicit user decision, never part of drafting:**
   deliver the text/package first, then ask whether to work on the lyrics,
   work on the style, or render to Suno — and only generate after an explicit
@@ -230,6 +235,196 @@ Edit Lyrics or Replace Section:
    parallel session), stop and report the mismatch before spending again.
 5. **Report in the reply:** takes received, the credit line, and any failed
    call that may still have charged.
+6. **Send and verify the exact text.** Once the go is confirmed, the call
+   itself goes through the exact-text delivery gate below: arguments from the
+   canonical package only, then a field-by-field read-back before anyone
+   calls the takes clean masters or offers them for listening. A go for a
+   render is not a go for a retry: a deviation stops delivery, and another
+   generation needs a fresh explicit yes and a stated price.
+
+### The exact-text delivery gate
+
+The validated package is the single source of truth for the render. The
+mapping and read-back below are what our own paid v6.1 standard runs observed
+on 2026-12-25 through Suno's MCP on the rendering account. They are
+observations from one account, not a vendor contract, and the interface can
+change.
+
+**What our runs showed the interface exposed.** `audio-create` returned two
+takes per call. `audio-wait` returned a metadata echo: our notes record it
+matching `style`, `negative_style` and `lyrics` word for word for the first two
+jobs, and `title`, `style`, `negative_style`, `controls` and `lyrics`
+byte-for-byte in the v6.1 control round. Read-only account-side checks on
+stored clips exposed the same stored `title`, `style`, `negative_style`,
+`lyrics`, `model` and `controls`; the clean rerender's read-back covered
+title, STYLE, EXCLUDE, lyrics, model and controls with zero deviations.
+`audio-edit` changed clip titles for free and the new titles were read back;
+it edits display metadata only and does not re-sing audio. The tools available
+across our runs included `audio-create`, `audio-wait`, `audio-retrieve`,
+`audio-edit`, `audio-listen`, `audio-analysis`,
+`audio-lyrics-alignment`, `audio-download` (available, never called),
+covers/extensions, stems, MIDI and read-only account/library calls. Our notes
+name `audio-wait` for the metadata echo but do not record which of
+`audio-wait`/`audio-retrieve` returned each later read-only field;
+`audio-lyrics-alignment` was listed but not used, so what it returns is
+unverified. `audio-listen` and `audio-analysis` are model estimates, not
+metadata or proofreading: `audio-listen` reported no defects on takes whose
+submitted lyric text was corrupted, and `audio-analysis` stayed neutral on a
+beat the listener rejected.
+
+#### One canonical source, one exact mapping
+
+One validated package — `TITLE`, `STYLE`, `EXCLUDE`, lyric body, model and
+settings — is the only source for the render. Never retype, reconstruct from
+memory, paraphrase, reformat or "fix" a field on the way to `audio-create`.
+If a field should change, change the canonical package first, re-validate it
+and treat the result as a new package and a new render.
+
+This mapping is for Custom mode only. Simple mode takes `description` alone
+and has no caller-supplied TITLE, STYLE, EXCLUDE or lyric fields to map; it is
+never used for a validated package.
+
+| Canonical field | `audio-create` argument | Rule |
+|---|---|---|
+| `TITLE` | `title` | the exact title line |
+| `STYLE` | `style` | the exact style text; never `description` (Simple mode) |
+| `EXCLUDE` | `negative_style` | the exact exclude list; only alongside caller-supplied `style`; needs the advanced-controls grant |
+| lyric body | `lyrics` | body only, never the `TITLE:`/`STYLE:`/`EXCLUDE:` lines; section headers, cues, spelling, umlauts and ß, punctuation, capitals and line breaks unchanged |
+| validated model | `model` | the validated label; `v6.1` by default |
+| `settings.variety` | `controls.variety` | as-is, 0–4 |
+| `settings.weirdness`, `settings.style_influence` | `controls.weirdness`, `controls.style_influence` | 0–1 fractions in MCP: divide the `jobs.json` 0–100 values by 100; need the grant |
+| `settings.max_mode` | `max_mode` | `false` for standard; one generation = 2 takes = 10 credits, 20 with Max Mode |
+| runbook key (project + job `id`) | `idempotency_key` | one key bound to this exact approved payload |
+
+On a 403 (`feature_not_on_plan`) or without the advanced-controls grant,
+retry plain — title, style, lyrics, model — and never drop style or lyrics
+instead. A field that was not sent was not delivered: mark `negative_style`
+and any unsent sliders `not sent / Unverified`, and treat the take as a
+sketch, not as exact delivery of the validated package. On Free the only
+model is `v6-mini` (`suno.md` §1, §9). `check_jobs.py --strict` checks the
+package against its `source` file and the mechanics; it is a precondition,
+not delivery evidence, and it neither hashes the file nor reads anything
+back from Suno.
+
+#### Before the call: freeze the file, or copy the text exactly
+
+**File-backed package.**
+
+1. Freeze the exact canonical file that was validated. Do not edit it after
+   hashing; any change means re-validate, re-hash and a new package version.
+2. Record the file's SHA-256 and its length (UTF-8 bytes and characters), and
+   keep the field values you will compare after rendering. PowerShell:
+   `Get-FileHash -Algorithm SHA256 <file>`; POSIX: `sha256sum <file>`.
+3. Build the `audio-create` arguments from the file programmatically. Never
+   retype, hand-copy or let a client improvise the fields.
+4. **Handoff / independent renderer (another account or another agent):**
+   hand over the canonical file or its exact text with the recorded SHA-256
+   and length. The renderer hashes and measures what it received and checks
+   both against the record **before** calling `audio-create`. On a mismatch
+   or a missing record: stop, report back, do not call. A corrected payload
+   is a new package version (with a new file hash when file-backed) and a
+   new key; never reuse a consumed idempotency key or resend a stale draft.
+5. **Ordinary text-only songwriting with no package file:** do not create an
+   extra file and do not invent a hash. The validated in-conversation package
+   is canonical; copy each field programmatically from that exact text into
+   the tool argument (no retyping, reflowing or reconstructing) and report
+   `hash: none (no package file)`. A hash only exists when there is a file
+   to hash; read-back is then the check on what Suno stored.
+
+**What the hash proves, and what it does not.** SHA-256 over the file fixes
+the canonical bytes: it detects any later edit or transfer corruption, and
+it lets the renderer show that it received the same package the sender
+froze. It does **not** prove that `audio-create` received those bytes, that
+the arguments were taken from the file rather than retyped, or that Suno
+stored or sang them. No remote hash of stored fields exists in our evidence.
+The post-render check compares read-back field values with the canonical
+source; it is not a hash check of the remote object. A matching hash and a
+matching STYLE still say nothing about title, EXCLUDE, lyrics, model or
+controls.
+
+#### After the call: read back every readable field
+
+Wait for both clips, then read the stored clip back through the path your
+host exposes (in our runs the `audio-wait` completion metadata and read-only
+account-side retrieval) and compare each readable field with the canonical
+source. Report per field; never summarise the package as "verified" from one
+matching field.
+
+| Field | Stored value to read | Compare with canonical | Verified when | Unverified when |
+|---|---|---|---|---|
+| Title | `title` | `TITLE` | stored title equals the canonical title (or the recorded post-render edit below) | no title returned |
+| Style | `style` | `STYLE` | equal; missing or empty is never verified | no style returned |
+| Exclude | `negative_style` | `EXCLUDE` | equal, when it was sent | not returned, or not sent on a plain 403 retry |
+| Lyrics | `lyrics` | lyric body only | equal character for character: spelling, umlauts and ß, punctuation, capitals, section brackets and line breaks | no lyrics returned |
+| Model | `model` | validated model label | equal | not returned |
+| Controls | `variety`, `weirdness`, `style_influence`; `max_mode` where returned | validated settings | each equal, in the interface's units | any control not returned |
+
+A field is **Deviation** when it was read back and differs from canonical.
+Matching STYLE verifies nothing else: title, EXCLUDE, lyrics, model and
+controls each need their own comparison. Call a clip or package
+"exact-verified" only when every transmitted text field is Verified — title,
+style, lyrics, and `negative_style` where it was sent — and model and
+controls too where the interface exposes them. If any transmitted field
+stays Unverified, name it and report the result as partially verified, not
+exact-verified. If your host cannot read back, hand the comparison to
+whoever has account access (the renderer or account owner) or mark the
+fields Unverified; never fill them in from what you sent. A missing or empty
+stored style means the call went out styles-less: a failed render, not the
+validated package arriving.
+
+**Deliberate title edits.** A recorded post-render title change — for example
+adding take numbers with the free `audio-edit` — is metadata only: in our
+runs it created no new takes and did not re-sing audio. Record the intended
+edited title and read it back; compare the stored title against that
+recorded value. A title edit never excuses a style, EXCLUDE or lyric
+deviation and cannot repair a lyric that was sung wrong.
+
+**What read-back proves, and what it does not.** It shows what Suno stored as
+the clip's metadata and text — the fields that condition the generation and
+appear on the song page. It does not verify the sung audio, vocal
+pronunciation, timing, mix or whether every line was sung as written. Those
+need a human ear. `audio-listen` and `audio-analysis` are model estimates and
+are not exact-text proofreaders; in our runs `audio-listen` missed corrupted
+lyric text. Read-back catches what reached the model, not what the model did
+with it.
+
+#### If a readable field differs: stop, name it, do not deliver as clean
+
+A deviation means the take is **not exact delivery**. Do not call it a clean
+master, do not send it for listening as one, and do not report the package
+as delivered. Name the specific field and the concrete difference (for
+example "stored lyrics: a hook word is misspelled where canonical has …"),
+then:
+
+- **Preserve the canonical source.** Never edit the canonical package to
+  match a defective clip, and never silently rewrite the lyric to match what
+  was sung. If the canonical text itself is wrong, that is a new validated
+  package version, not a quiet fix.
+- **Keep the clip out of accepted masters.** Mark it defective/rejected; do
+  not download it, publish it or deliver it as a master.
+- **Title only — metadata correction.** Where a free `audio-edit` title
+  change is available, set the recorded intended title, read it back and log
+  the edit. No new generation is needed for a title-only mismatch.
+- **Lyrics, STYLE, EXCLUDE, model or controls — generation defect.** These
+  shaped the generation (model and controls) or were stored as the
+  conditioning text, and `audio-edit` does not re-sing audio. A display-only
+  lyric or title edit is cosmetic: it cannot make a take generated from
+  corrupted text a clean master. In our incident the approved sound
+  direction arrived with hand-transcription typos in the lyrics; the
+  accepted remedy was a clean rerender from the frozen canonical package,
+  not a display edit.
+- **Model differs.** The take ran on the wrong model; earlier v6 takes made
+  this way are historical only. No metadata edit fixes it.
+- **Never start another paid generation without fresh explicit consent.**
+  Report the defect and the proposed remedy first, state the cost (one
+  standard generation = 2 takes = 10 credits; 20 with Max Mode; check the
+  app's charge) and how many generations you ask for. Feedback on a
+  defective clip, or the go that produced it, is not consent to re-render. A
+  new attempt is a new package version or corrected payload with its own
+  idempotency key.
+- **Unverified is not a deviation, and not a pass.** If a field is only
+  unreadable, do not re-render for that alone and do not call it verified;
+  get read-back through whoever has account access or report it Unverified.
 
 ## 5. Pronunciation and performance copy
 
@@ -316,7 +511,11 @@ have two pronunciations. If the wrong one is sung, respell that word only:
 
 Downloads belong to the account that generated the song. A friend renders on
 their own account and the files stay there, so hand over **text plus a runbook**,
-never audio you expect them to fetch.
+never audio you expect them to fetch. Hand over the canonical package unchanged:
+when a file exists, that file with its recorded SHA-256 and length; when none
+exists, the exact validated text. The exact-text delivery gate (§4) governs the
+handoff: the renderer checks what it received before calling and returns a
+field-by-field read-back.
 
 ### `jobs.json`
 
@@ -384,26 +583,47 @@ material and not part of the shipped skill.
 - The lyric is checked with the same rules as `check_song.py`; a package that
   fails that check is not ready to render.
 
+`check_jobs.py` is a precondition, not delivery evidence. When the canonical
+package is file-backed, hash that exact file (SHA-256) before handing it over
+and send the recorded digest and length with it; the renderer verifies the
+received payload against them before calling `audio-create` (§4). `jobs.json`
+must point at the same canonical `source`.
+
 ### Runbook rules
 
 1. Check the credit balance first; one job = 2 takes = 10 credits (20 with
    Max Mode, reported). The render gate (§4) applies to every job: explicit
    go, one go = one job, report the credit delta.
-2. `idempotency_key: "<project>-<id>-v1"`. Reuse it on timeout; a new key means a
-   real new attempt.
-3. Create → wait for all clip ids → judge → download only the chosen take.
-4. Downloads consume the paid-plan allowance (Pro 20/month, Premier 60/month,
+2. Handoff payload: the canonical package unchanged — the file with its
+   recorded SHA-256 and length when file-backed, or the exact validated text
+   when there is no file — plus `jobs.json` and these rules. The renderer
+   never works from a retyped, stale or "cleaned-up" draft.
+3. `idempotency_key: "<project>-<id>-v1"`. One approved payload = one key;
+   reuse it on timeout only; a new key means a real new attempt. Before the
+   first call the renderer checks the received payload's length and SHA-256
+   against the record; on any mismatch, stop and report — do not call.
+4. One `audio-create` → wait for both clip ids → read back and compare each
+   readable field (title, style, negative_style, lyrics; model and controls
+   where exposed) with the canonical source (§4) → report the per-field
+   states to the sender/owner. Only then judge and download the chosen take;
+   a deviation stops delivery and an unreadable field stays Unverified.
+5. Downloads consume the paid-plan allowance (Pro 20/month, Premier 60/month,
    Platinum 120/month). Multiple formats and stems for one song count as one
    download. Free has no monthly download credits; help pages conflict on
    trial downloads (up to seven one-time lifetime trial downloads for personal,
    non-commercial use, or only for accounts created before 2026-09-03 with
    occasional trials for newer accounts). Ask the owner before confirming.
-5. Save `out/<order>_<id>_take<A|B>.wav` and write ids, chosen take, model and
-   settings to `out/manifest.json`.
-6. Never re-render released songs; never publish. **v6.1 is the default model;
+6. Save `out/<order>_<id>_take<A|B>.wav` and write ids, chosen take, model,
+   settings, the recorded canonical hash and length when file-backed and the
+   per-field read-back states to `out/manifest.json`.
+7. Never re-render released songs; never publish. **v6.1 is the default model;
    do not substitute v6 or another model without the user's explicit request.**
    Do not enable Max Mode or spend download credits without the owner.
-7. Report back: songs done, credits left, downloads used, failures.
+8. Report back: songs done, credits left, downloads used, failures, and the
+   per-field read-back states (Verified / Deviation / Unverified) plus any
+   title edits read back. A field the renderer could not read is reported
+   Unverified, not assumed from the request; if the renderer has no read-back
+   access, it says so and the comparison goes to the sender or account owner.
 
 ## 8. Plans, downloads, rights
 

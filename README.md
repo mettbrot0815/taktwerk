@@ -8,14 +8,14 @@
   <img alt="Agent Skill format" src="https://img.shields.io/badge/format-Agent%20Skill-ff4d1a?style=flat-square&amp;labelColor=11131a">
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-11131a?style=flat-square">
   <img alt="License: CC BY 4.0 text, MIT code" src="https://img.shields.io/badge/license-CC%20BY%204.0%20%2F%20MIT-11131a?style=flat-square">
-  <img alt="Status: field-tested v6.1 workflow, early access" src="https://img.shields.io/badge/status-field--tested%20v6.1%20workflow%20%C2%B7%20early%20access-11131a?style=flat-square">
+  <img alt="Status: early access, v6.1 field notes" src="https://img.shields.io/badge/status-early%20access%20%C2%B7%20v6.1%20field%20notes-11131a?style=flat-square">
 </p>
 
 <p align="center">
   <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
   <a href="#what-you-get"><strong>What you get</strong></a> &nbsp;·&nbsp;
   <a href="#the-loop"><strong>The loop</strong></a> &nbsp;·&nbsp;
-  <a href="#field-notes"><strong>Field notes</strong></a> &nbsp;·&nbsp;
+  <a href="#field-notes-from-v61"><strong>Field notes</strong></a> &nbsp;·&nbsp;
   <a href="#honest-limits"><strong>Honest limits</strong></a> &nbsp;·&nbsp;
   <a href="#install-and-updates"><strong>Install</strong></a> &nbsp;·&nbsp;
   <a href="#releases-and-verification"><strong>Releases</strong></a>
@@ -54,14 +54,14 @@ It is a method and a linter, not a hit generator. The core stays local and offli
 
 ## Field notes from v6.1
 
-We spent our own credits on the default model and wrote down both the hit and the misses.
+We spent paid credits on the default model and wrote down what landed and what missed.
 
 - **Landed:** a dark 1990s boom-bap brief at 88 BPM — dusty hard drums, sparse minor-key sampled piano, cold upright bass, close dry snarling male rap, rapped hook — produced **two v6.1 takes the listener accepted**; he named one his favourite.
 - **Rejected as too electronic:** a trap version at 140 BPM with distorted 808 and a bell melody.
 - **Rejected as less gangster:** an “organic” retry at 94 BPM with dusty break, upright bass, organ and muted guitar was heard as **not electronic** with rap that was “good and still gangster” — but the beat was organ-heavy, “funny”, and lost its menace.
-- **What changed the result:** a darker boom-bap bed with hard dusty drums, fat gritty bass, low ominous strings and no organ, keeping the same dry aggressive rap delivery. The clean pair was re-rendered from byte-verified canonical lyrics with zero metadata deviations; the listener accepted **both takes** as gangster rap that sound good.
+- **What the listener approved next:** a darker boom-bap bed with hard dusty drums, fat gritty bass, low ominous strings and no organ, keeping the same dry aggressive rap delivery. An earlier batch with that sound reached Suno with transcription errors and was not accepted as a master. The clean pair came from the hash-checked canonical package and matched on read-back (title, STYLE, EXCLUDE, lyrics) with zero deviations; the listener accepted **both takes** as gangster rap that sound good.
 
-One listener, one account, a handful of takes: low-confidence field evidence, not a controlled trial. The prompt lessons are in the skill; the dated story and limits are in [the field notes](docs/field-notes-v6.1.md).
+One listener, one account, six paid v6.1 jobs (12 takes): low-confidence field evidence, not a controlled trial. The prompt lessons are in the skill; the dated story and limits are in [the field notes](docs/field-notes-v6.1.md).
 
 ## Quick start
 
@@ -106,7 +106,7 @@ Tighten these lyrics without changing the story:
 <details>
 <summary><strong>Supported agents, pinning, manual install and updates</strong></summary>
 
-Taktwerk follows the open Agent Skills format. **OpenCode is the only host with recorded load and behaviour runs so far**; other format-compatible hosts are untested here. Requirements: an Agent Skills-compatible client, and Python 3.12+ for the checkers. **Windows is the official platform; Linux and macOS core checks are best effort (experimental).** Optional G2P/audio tools are supported on Windows only. The core is offline and stdlib-only except for the opt-in `check_update.py` GET.
+Taktwerk follows the open Agent Skills format. **OpenCode is the only host with recorded load and behaviour runs so far**; other format-compatible hosts are untested here. Requirements: an Agent Skills-compatible client, and Python 3.12+ for the checkers. **Windows is the official platform; Linux core checks are best effort (experimental); macOS is not supported.** Optional G2P/audio tools are supported on Windows only. The core is offline and stdlib-only except for the opt-in `check_update.py` GET.
 
 ```sh
 # pinned release (recommended)

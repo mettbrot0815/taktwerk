@@ -70,8 +70,9 @@ affected version/tag, a minimal reproduction, and the impact you observed.
 - **`check_update.py` is advisory.** It authenticates transport (HTTPS-only
   redirects) but compares against a fetched branch/tag; install a pinned,
   verified release instead of treating "update available" as a trusted update.
-- **Windows is the official platform; Linux/macOS core is best-effort.**
-  Optional G2P/audio tools are Windows-only. The default `gruut` backend is
+-- **Windows is the official platform; Linux core is best effort / experimental;**
+  **macOS is not supported.** Optional G2P/audio tools are Windows-only. The
+  default `gruut` backend is
   archived upstream (2025-10-06); stress/IPA output is a candidate hint, not a
   verdict.
 
