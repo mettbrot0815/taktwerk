@@ -176,9 +176,14 @@ owner-approved on 2026-12-26.
   most two jobs / 20 credits, publish regardless. **Owner confirmed the inputs
   on 2026-12-26** (eligible independent listener, identity owner-side; budget
   cap 10 credits first / 20 total; owner-side candidate v2 frozen at SHA-256
-  `87ba5372…be4`). Status **READY, NOT STARTED**: no audio generated, no
-  listener session, no credits spent; target session 2026-12-26 evening local.
-  The existing listener is the own-run field record, not independent.
+  `87ba5372…be4`). **Job 1/1 ran 2026-12-26 ~01:06–01:07 UTC:** one Custom v6.1
+  standard `audio-create`, 10 credits spent, no retry/Max/download/second job;
+  package verified pre-call (transport hash `4258f673…` after Discord stripped
+  the final newline), read-back 0 deviations before title edits, titles
+  `Hinterhof Clip 1`/`Clip 2` read back. Both links and fixed questions went
+  to the owner-side listener connection at 01:08:44 UTC. **Verdict pending; no
+  PASS/BORDERLINE/FAIL label yet.** The existing listener is the own-run field
+  record, not independent.
 - **2026-12-25 songs:** both delivered with approved v6.1 takes; no more renders
   needed; no audio download requested or authorized; accounting closed by the
   owner — do not reopen.
@@ -189,9 +194,9 @@ owner-approved on 2026-12-26.
 
 ## 8. Owner actions requiring explicit approval
 
-1. **Paid renders / credits:** the pre-registered independent test is
-   owner-approved up to 10 credits for the first controlled job and 20 credits
-   total; a second job only under the pre-registered one-axis rule with explicit
+1. **Paid renders / credits:** first independent-test job approved and used
+   (10 credits); at most 10 credits remain under the approved cap, and a second
+   job may run only under the pre-registered one-axis rule with explicit owner
    approval before the call. No other renders, optional audio downloads, Max
    Mode or retries are authorized.
 2. **Independent humans — blocked/unavailable:** owner reports no further

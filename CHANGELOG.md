@@ -14,6 +14,13 @@
   total, and the owner-side candidate v2 frozen at SHA-256 `87ba5372…be4`.
   Registration status updated to READY, NOT STARTED; no audio generated, no
   listener session and no credits spent.
+- Independent repeatability job 1/1 ran on 2026-12-26 ~01:06–01:07 UTC under the
+  pre-registration: one Custom v6.1 standard `audio-create`, 10 credits spent,
+  no retry/Max/download/second job; transport field hashes matched, read-back
+  0 deviations before title edits, both takes complete, title edits
+  `Hinterhof Clip 1`/`Clip 2` read back. Both links and fixed questions were
+  handed to the owner-side independent listener at 01:08:44 UTC; **verdict
+  pending, no label yet**. Docs/eval-only; no skill or package change.
 
 ## 5.25.34 - 2026-12-26
 
