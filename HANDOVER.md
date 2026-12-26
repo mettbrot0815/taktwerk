@@ -22,24 +22,26 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-26)
 
-- **Working version:** Version: 5.25.34, unreleased on branch
-  `docs/post-v52533-consistency` (from `main` `882e1b3`); in review, not merged,
-  no tag or release. It ships the exact-text delivery gate, the owner-directed
-  macOS removal, README/field-note/handover consistency and version/manifest/
-  package-text refresh. No checker, scoring or evaluation logic changed.
-- **Latest published release: `v5.25.33`** (2026-12-25; annotated tag on
-  `352d165`; release workflow `51860390742` passed). Asset
-  `taktwerk-5.25.33.zip` is 383,919 bytes, SHA-256
-  `bcae4c2f982bf7dde24b625487d2b90e669e0a9b0c89f5fa58d80db1c52b91e1`; checksum
-  and attestation verified; isolated pinned `npx skills add` installed 1 skill /
-  43 files / v5.25.33 with no maintainer/eval files. Shipped: hard-rap palette
-  guidance, dated field note, `docs/field-notes-v6.1.md`, README field notes and
-  the GitHub-presence rework.
-- **`main`:** `882e1b3` (PR #270 release evidence); no open PRs or issues at
-  check time. Its `validate` run is red only because the experimental
-  `portability (macos-latest)` job was cancelled after queueing; all four
-  required checks and `optional-tools` passed. Removing macOS from `validate.yml`
-  on this branch should restore a green `main` after merge.
+- **Current version:** Version: 5.25.34, merged on `main` 2026-12-26 as
+  `44443c0` (PR #271; validated head `069fc2e`); annotated tag `v5.25.34`
+  (tag object `74d2e38` → `44443c0`); release workflow `51871991022` passed. It
+  ships the exact-text delivery gate, the owner-directed macOS removal,
+  README/field-note/handover consistency and version/manifest/package-text
+  refresh. No checker, scoring or evaluation logic changed.
+- **Latest published release: `v5.25.34`** (published 2026-12-26T00:38:22Z).
+  Asset `taktwerk-5.25.34.zip` is 390,379 bytes, SHA-256
+  `4d679a7199505f8281ab9d3a54e9e7e14303de3fb5d0cd5bb5896405358f8608`
+  (`SHA256SUMS` matched; `gh attestation verify` passed); isolated pinned
+  `npx skills add mettbrot0815/taktwerk@v5.25.34 --agent opencode --global -y`
+  in a throwaway profile installed 1 skill / 43 files / v5.25.34 with manifest
+  `fcedb64e…af8f` and no maintainer/eval files. Release notes carry the
+  changelog, asset hash and limits.
+- **Release commit:** `44443c0` on `main` (PR #271 merge; tag target; tree
+  equals validated `069fc2e`). CI on the validated head passed
+  `checks (windows-latest)`, `optional-tools`, `portability (ubuntu-latest)`
+  and `secret-scan` (run `51871795955`); the post-merge `main` `validate` run
+  `51871971358` on `44443c0` also passed all jobs, with no cancelled macOS job.
+  No open issues at check time; this evidence update is docs-only.
 
 ## 3. Repository layout
 
@@ -162,7 +164,8 @@ analysis; documentation/consistency maintenance; recording evidence and release
 verification. **Still frozen:** new methodology or craft-rule collections,
 features, scorers, dashboards, eval tooling beyond that allowance, and large
 audits. Tags/releases, history rewrites, credit spend and recruitment need
-explicit owner approval; no tag or release for 5.25.34 without the owner's go.
+explicit owner approval. The 5.25.34 merge and release were explicitly
+owner-approved on 2026-12-26.
 
 ## 7. Open work and evidence gaps
 
@@ -180,35 +183,32 @@ explicit owner approval; no tag or release for 5.25.34 without the owner's go.
 
 ## 8. Owner actions requiring explicit approval
 
-1. **Release/tag 5.25.34:** in review; do not tag, publish or move `v5.25.33`
-   until the owner approves after CI and review. Then verify workflow, asset,
-   `SHA256SUMS`, attestation and isolated pinned install; record the hash here.
-2. **Paid renders / credits:** none authorized for new renders. Any repeatability
+1. **Paid renders / credits:** none authorized for new renders. Any repeatability
    or other job, optional audio download, Max Mode or retry needs a fresh
    explicit owner go, budget and listener.
-3. **Independent humans — blocked/unavailable:** owner reports no further
+2. **Independent humans — blocked/unavailable:** owner reports no further
    independent native reviewers (2026-12-23). Still needed: an independent
    replication listener, independent native German speakers, native labellers and
    a second named host with its CLI. Owner decision/recruitment required.
-4. **GitHub Support purge:** owner checks the portal/email, records the ticket id
+3. **GitHub Support purge:** owner checks the portal/email, records the ticket id
    locally (never in this repo) and updates the request with latest refs; old
    cached objects remain until it completes.
-5. **Privacy setting:** enable GitHub's "Keep my email addresses private" before
+4. **Privacy setting:** enable GitHub's "Keep my email addresses private" before
    web/API merges; local commits use no-reply. Further history rewrites need
    separate explicit owner approval.
-6. **Registry follow-ups (low priority):** skills.sh shows Agent Trust Hub pass,
+5. **Registry follow-ups (low priority):** skills.sh shows Agent Trust Hub pass,
    Socket pass, and a generic Snyk `W012` external-dependency warning for the
    documented install/update locator. Answer at product level if it recurs; never
    claim "all scanners pass" or suppress it.
-7. **Ruleset `Protect main`:** unchanged for the macOS removal; it already
+6. **Ruleset `Protect main`:** unchanged for the macOS removal; it already
    requires `checks (windows-latest)`, `optional-tools`, `portability
    (ubuntu-latest)` and `secret-scan`. Other edits are an owner action outside
    this repo.
 
-**Closed:** releases 5.25.4–5.25.33 are tagged and verified; the 2026-12-25
+**Closed:** releases 5.25.4–5.25.34 are tagged and verified; the 2026-12-25
 two-song delivery and accounting, status-doc collapse, manifest hash, Linux
-required check, eval-records archive and GitHub-presence rework are done; the
-macOS removal is in unreleased 5.25.34.
+required check, eval-records archive, GitHub-presence rework and the macOS
+removal (shipped in 5.25.34) are done.
 
 ## 9. Commands and authoritative documents
 
