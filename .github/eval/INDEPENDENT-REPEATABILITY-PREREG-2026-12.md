@@ -1,6 +1,6 @@
 # Independent repeatability pre-registration (2026-12-26)
 
-**Status: JOB COMPLETE — awaiting independent listener verdict.**
+**Status: COMPLETE — BORDERLINE (preferred Take 1).**
 
 On 2026-12-26 at ~01:58 local (00:58 UTC) the owner confirmed the inputs below:
 an eligible independent listener (identity and contact stay owner-side and are
@@ -15,8 +15,14 @@ lyrics, model and controls matched the canonical fields with **0 deviations**
 before title edits, and the title edits (`Hinterhof Clip 1` / `Hinterhof Clip 2`)
 were read back. Both links and the fixed questions were handed to the
 owner-side listener connection at 01:08:44 UTC with no preference disclosed.
-**No listener answers or verdict exist yet.** The confirmation authorizes only
-this pre-registered test, within that cap.
+The independent listener returned: Q1 ja, Q2 ja, Q3 vielleicht, preferred
+**Take 1**, a positive overall impression and two lines flagged as
+linguistically unusual. Under the fixed scoring no take was reported as a
+full PASS; preferred Take 1 meets Q1 ja + Q2 ja + Q3 vielleicht, so the song
+is **BORDERLINE**. Q1–Q3 were returned as one set and recorded against
+preferred Take 1; Take 2 was not separately rated (recorded as a measurement
+limitation). No second job was run; 10 credits were spent within the
+20-credit cap. The confirmation authorizes only this pre-registered test.
 
 The two inputs confirmed before any generation:
 
@@ -183,11 +189,11 @@ say "this is supposed to be great". They may add free comments.
     The public badge stays "early access · v6.1 field notes" unless the owner
     explicitly approves a change after reviewing the recorded result.
 
-## Outcome log (to fill; public aggregate only)
+## Outcome log (public aggregate only)
 
 | Field | Value |
 |---|---|
-| Status | JOB COMPLETE — awaiting independent listener verdict (one job, 10 credits spent; no listener answers yet) |
+| Status | COMPLETE — BORDERLINE (preferred Take 1); one job, 10 credits spent within the 20-credit cap; no second job |
 | Listener eligible / confirmed (owner-side; no identity here) | Yes — owner-confirmed 2026-12-26 ~01:58 local (00:58 UTC); identity/contact owner-side |
 | Budget cap approved (credits, time) | 20 credits max; first controlled job 10 credits; owner-confirmed 2026-12-26 ~01:58 local (00:58 UTC) |
 | Brief version frozen (time) | "Hinterhof" v2; owner-approved and frozen 2026-12-26 ~01:58 local (00:58 UTC) |
@@ -195,11 +201,11 @@ say "this is supposed to be great". They may add free comments.
 | Fresh idempotency key | `hinterhof-v61-20261226-01-standard` — used exactly once |
 | Job(s): time, key, model, settings, credits before→after | 2026-12-26 ~01:06–01:07 UTC; one Custom `audio-create`; model `v6.1` standard; max_mode off; variety 0 / weirdness 0.2 / style_influence 0.85; 10 credits spent; no retry, Max Mode, download or second job |
 | Clips: titles after recorded edits; metadata deviations | Two takes complete; title edits `Hinterhof Clip 1` / `Hinterhof Clip 2` read back; title, STYLE, EXCLUDE, lyrics, model and controls matched canonical with 0 deviations before title edits (details owner-side) |
-| Listener answers Q1–Q6 | Pending — handoff posted 2026-12-26 01:08:44 UTC; listener answers not yet received |
-| Pre-registered label (PASS / BORDERLINE / FAIL) | Pending listener answers |
-| Preferred take | Pending listener answers |
-| Jobs used / credits spent / elapsed | 1 job / 10 credits spent (within 20-credit cap) / job ~1 minute; listener session pending |
-| Deviations and incidents | The chat transport strips the message's final newline: canonical file `87ba5372…be4` (1,876 chars / 1,928 bytes) vs routed payload `4258f673…d4cb1a` (1,875 chars / 1,927 bytes); all four field hashes matched and no field differed. The earlier unrouted raw copy (01:04:32 UTC) was transport-only and not used. No other deviations; read-back 0. |
+| Listener answers Q1–Q6 | Q1 ja; Q2 ja; Q3 vielleicht; Q4 Take 1 preferred; Q5 positive overall (strong, cool street atmosphere, tension, imagery — like a short menacing film scene); Q6 two lines flagged as linguistically unusual (details owner-side). Returned as one Q1–Q3 set, recorded against preferred Take 1; Take 2 not separately rated. |
+| Pre-registered label (PASS / BORDERLINE / FAIL) | **BORDERLINE** — no full PASS reported; Q1 ja + Q2 ja + Q3 maybe on preferred Take 1 meets the pre-registered BORDERLINE condition; not PASS, not FAIL |
+| Preferred take | Take 1 |
+| Jobs used / credits spent / elapsed | 1 job / 10 credits spent (within 20-credit cap) / job ~1 minute; listener answers received 2026-12-26 ~09:35 local (08:35 UTC) |
+| Deviations and incidents | The chat transport strips the message's final newline: canonical file `87ba5372…be4` (1,876 chars / 1,928 bytes) vs routed payload `4258f673…d4cb1a` (1,875 chars / 1,927 bytes); all four field hashes matched and no field differed. The earlier unrouted raw copy (01:04:32 UTC) was transport-only and not used. Q1–Q3 returned as one set, not per take; conservatively scored against preferred Take 1 with Take 2 not separately rated; no PASS reported. No other deviations; read-back 0. |
 
 ## Related records
 

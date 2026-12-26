@@ -71,6 +71,16 @@ v6.1 field notes" (not "field-tested"). Full dated register:
   STYLE, EXCLUDE, lyrics) with zero deviations. Low-confidence own-run practice,
   not independent replication. No more renders are needed for those songs; no
   credits authorized for new ones; the owner closed that accounting.
+- **Independent repeatability check (pre-registered 2026-12-26): BORDERLINE.**
+  One independent German-speaking listener (identity owner-side), one new
+  "Hinterhof" song, one controlled v6.1 standard job (10 credits, one of at
+  most two), exact-text read-back 0 deviations. Listener: Q1 ja, Q2 ja, Q3
+  maybe; preferred Take 1; positive overall atmosphere; two lines flagged as
+  linguistically unusual. Fixed scoring -> **BORDERLINE** (no PASS reported;
+  Q1+Q2 ja, Q3 maybe). One Q1–Q3 set was returned and scored against preferred
+  Take 1; Take 2 was not separately rated. Single listener, one song, one
+  session: no native certification, no better-songs claim, no badge upgrade.
+  Result: [`.github/eval/RESULTS.md`](.github/eval/RESULTS.md).
 - **No better-songs claim:** blind A/B round 1 was 7/15 (QUICK arm, pre-5.25.8,
   one model, three listeners, page-only), inside the pre-registered 0–8
   stop-claim band. Round 2 is pre-registered, not run.
@@ -180,10 +190,13 @@ owner-approved on 2026-12-26.
   standard `audio-create`, 10 credits spent, no retry/Max/download/second job;
   package verified pre-call (transport hash `4258f673…` after Discord stripped
   the final newline), read-back 0 deviations before title edits, titles
-  `Hinterhof Clip 1`/`Clip 2` read back. Both links and fixed questions went
-  to the owner-side listener connection at 01:08:44 UTC. **Verdict pending; no
-  PASS/BORDERLINE/FAIL label yet.** The existing listener is the own-run field
-  record, not independent.
+  `Hinterhof Clip 1`/`Clip 2` read back. Listener answers received 2026-12-26
+  ~09:35 local (08:35 UTC): Q1 ja, Q2 ja, Q3 maybe; preferred Take 1; positive
+  overall; two lines flagged as linguistically unusual. Fixed label:
+  **BORDERLINE** (no PASS reported; Q1–Q3 one set scored against preferred
+  Take 1, Take 2 not separately rated). No second job; 10 credits spent of the
+  20 cap. The existing listener is the own-run field record, not independent;
+  further independent replication on fresh briefs remains open.
 - **2026-12-25 songs:** both delivered with approved v6.1 takes; no more renders
   needed; no audio download requested or authorized; accounting closed by the
   owner — do not reopen.
@@ -194,11 +207,12 @@ owner-approved on 2026-12-26.
 
 ## 8. Owner actions requiring explicit approval
 
-1. **Paid renders / credits:** first independent-test job approved and used
-   (10 credits); at most 10 credits remain under the approved cap, and a second
-   job may run only under the pre-registered one-axis rule with explicit owner
-   approval before the call. No other renders, optional audio downloads, Max
-   Mode or retries are authorized.
+1. **Paid renders / credits:** independent-test job 1/1 approved and used
+   (10 credits); result BORDERLINE, no second job requested or run. Up to 10
+   credits remain under the cap, but a second job may run only under the
+   pre-registered one-axis rule with explicit owner approval before the call.
+   No other renders, optional audio downloads, Max Mode or retries are
+   authorized.
 2. **Independent humans — blocked/unavailable:** owner reports no further
    independent native reviewers (2026-12-23). Still needed: an independent
    replication listener, independent native German speakers, native labellers and

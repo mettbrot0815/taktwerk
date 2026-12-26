@@ -21,6 +21,14 @@
   `Hinterhof Clip 1`/`Clip 2` read back. Both links and fixed questions were
   handed to the owner-side independent listener at 01:08:44 UTC; **verdict
   pending, no label yet**. Docs/eval-only; no skill or package change.
+- **Independent repeatability check completed: BORDERLINE, preferred Take 1.**
+  One independent listener, one "Hinterhof" song, one controlled v6.1 job
+  (10 credits, read-back 0 deviations): Q1 ja, Q2 ja, Q3 maybe, preferred Take
+  1, positive overall atmosphere, two lines flagged as linguistically unusual.
+  No PASS reported; Q1–Q3 returned as one set and scored against preferred
+  Take 1 (Take 2 not separately rated) -> pre-registered **BORDERLINE**. No
+  second job, no badge or claim upgrade. Result in `.github/eval/RESULTS.md`;
+  docs/eval-only, no skill/package change.
 
 ## 5.25.34 - 2026-12-26
 

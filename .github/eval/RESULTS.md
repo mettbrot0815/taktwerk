@@ -43,6 +43,41 @@ One conversation per case, archived.
 > withdrawn wording only and do not validate the current last couplet. Verdicts
 > and notes below stay as returned.
 
+## 2026-12-26 - Independent single-song repeatability check (pre-registered; BORDERLINE)
+
+Pre-registration: `.github/eval/INDEPENDENT-REPEATABILITY-PREREG-2026-12.md`.
+One eligible independent German-speaking listener (not part of the 2026-12-25
+build; identity/contact owner-side and never committed) heard both takes of one
+new song from the fresh brief "Hinterhof", produced with released v5.25.34
+under its pre-registered procedure. One controlled v6.1 standard generation ran
+on 2026-12-26 (2 takes, 10 credits, no retry/Max Mode/download/second job).
+Exact-text gate: the chat transport stripped only the final newline; all field
+hashes matched; stored title, STYLE, EXCLUDE, lyrics, model and controls read
+back with **0 deviations** before title edits; titles `Hinterhof Clip 1` /
+`Hinterhof Clip 2` read back.
+
+Listener answers (returned as one Q1-Q3 set, recorded against preferred Take 1;
+Take 2 not separately rated; Q5/Q6 verbatim but anonymised):
+
+- Q1 voice clearly rap in German: **ja**
+- Q2 beat fits hard German street/gangster rap: **ja**
+- Q3 would listen to this take: **vielleicht**
+- Q4 preferred take: **Take 1**
+- Q5: "Starke, kühle Straßen-Atmosphäre mit klarer Spannung und guter
+  Bildsprache – wirkt wie eine kurze, bedrohliche Filmszene."
+- Q6: two lines flagged as linguistically unusual - a hand/plaster image
+  (unclear whether wet plaster/mortar or a wet wall) and a collar "hanging in
+  tatters" as exaggerated for a jacket collar (full wording owner-side).
+
+Pre-registered scoring: no take was reported as a full PASS; preferred Take 1
+has Q1 ja + Q2 ja + Q3 maybe, so the song is **BORDERLINE** (not PASS, not FAIL);
+preferred take recorded separately as Take 1.
+
+Limits: one listener, one song, one account, one session; Q1-Q3 returned once,
+not per take; no blind A/B, no independent native review or performance
+certification and no "better songs" claim. The badge stays "early access ·
+v6.1 field notes". No second job; cost 10 credits, within the 20-credit cap.
+
 ## 2026-12-23 - Native German review, r369 (silent page-only; gate still open)
 
 Reviewer code r369 (role: Hörer; region/variety: Frankfurt; review dated
