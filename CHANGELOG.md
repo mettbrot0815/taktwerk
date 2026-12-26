@@ -9,6 +9,11 @@
   20 credits, publish regardless. Status NOT STARTED: blocked on an eligible
   independent listener and fresh explicit owner budget; no audio generated and
   no credits authorized. Docs/eval-only; no skill or package change.
+- Owner confirmed the inputs on 2026-12-26 (~01:58 local / 00:58 UTC): eligible
+  independent listener (identity owner-side), budget cap 10 credits first / 20
+  total, and the owner-side candidate v2 frozen at SHA-256 `87ba5372…be4`.
+  Registration status updated to READY, NOT STARTED; no audio generated, no
+  listener session and no credits spent.
 
 ## 5.25.34 - 2026-12-26
 
