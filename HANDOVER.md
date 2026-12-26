@@ -169,10 +169,15 @@ owner-approved on 2026-12-26.
 
 ## 7. Open work and evidence gaps
 
-- **Independent replication:** not started. Needs an eligible independent
-  German-speaking listener not involved in the build and fresh explicit owner
-  budget approval; no song written and no credits authorized. The existing
-  listener is the own-run field record, not independent for this test.
+- **Independent replication:** pre-registered on 2026-12-26 in
+  [`.github/eval/INDEPENDENT-REPEATABILITY-PREREG-2026-12.md`](.github/eval/INDEPENDENT-REPEATABILITY-PREREG-2026-12.md)
+  against released 5.25.34: fresh "Hinterhof" brief, fixed listener questions
+  and scoring, exact-text gate, one standard v6.1 job first (10 credits), at
+  most two jobs / 20 credits, publish regardless. Status **NOT STARTED /
+  blocked** on an eligible independent German-speaking listener (not involved
+  in the build) and fresh explicit owner budget approval. Owner-side lyric
+  drafting exists; no audio generated, no listener session and no credits
+  authorized. The existing listener is the own-run field record, not independent.
 - **2026-12-25 songs:** both delivered with approved v6.1 takes; no more renders
   needed; no audio download requested or authorized; accounting closed by the
   owner — do not reopen.
@@ -183,9 +188,11 @@ owner-approved on 2026-12-26.
 
 ## 8. Owner actions requiring explicit approval
 
-1. **Paid renders / credits:** none authorized for new renders. Any repeatability
-   or other job, optional audio download, Max Mode or retry needs a fresh
-   explicit owner go, budget and listener.
+1. **Paid renders / credits:** none authorized for new renders. The
+   pre-registered independent test needs the owner to confirm an eligible
+   listener and a fresh budget cap (one standard job = 10 credits first; max
+   20) before any call. Any other job, optional audio download, Max Mode or
+   retry needs a fresh explicit owner go, budget and listener.
 2. **Independent humans — blocked/unavailable:** owner reports no further
    independent native reviewers (2026-12-23). Still needed: an independent
    replication listener, independent native German speakers, native labellers and
