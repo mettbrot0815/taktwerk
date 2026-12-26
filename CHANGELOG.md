@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Pre-registered the independent single-song repeatability check in
+  `.github/eval/INDEPENDENT-REPEATABILITY-PREREG-2026-12.md` against released
+  5.25.34: fresh "Hinterhof" brief, fixed listener questions and scoring,
+  exact-text gate, one standard v6.1 job first (10 credits), at most two jobs /
+  20 credits, publish regardless. Status NOT STARTED: blocked on an eligible
+  independent listener and fresh explicit owner budget; no audio generated and
+  no credits authorized. Docs/eval-only; no skill or package change.
+
 ## 5.25.34 - 2026-12-26
 
 - **Exact-text delivery gate added to the render workflow (practice; docs and
