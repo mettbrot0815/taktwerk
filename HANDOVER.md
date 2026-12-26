@@ -86,9 +86,10 @@ v6.1 field notes" (not "field-tested"). Full dated register:
   stop-claim band. Round 2 is pre-registered, not run.
 - **No native certification:** owner read-aloud evidence is not independent;
   independent records cover unshipped fixtures only and are at their ceiling.
-  The owner reports no further independent reviewers available (2026-12-23).
-  Needed: independent non-owner native German speakers (minimum two; never owner
-  plus one).
+  The owner reported no further independent reviewers available (2026-12-23);
+  on 2026-12-26 the owner states all blockers and holds are cleared. No new
+  independent reviewer is recorded yet. Needed: independent non-owner native
+  German speakers (minimum two; never owner plus one).
 - **v6.1 clean lead / stacking not guaranteed:** `audio-listen` clean-rate leads
   (4/10 vs v6 10/10; follow-up 1/14; stripped diagnostic 1/2) are confounded; a
   human pass heard crowd in 12/12 takes `audio-listen` had passed. Clean-lead
@@ -98,8 +99,10 @@ v6.1 field notes" (not "field-tested"). Full dated register:
   approximate syllables, short-list spot checks; never a proofreader. Checker
   study pre-registered, not run. The exact-text gate is a workflow control, not a
   checker guarantee.
-- **Hosts:** only OpenCode has recorded load runs; the second-host packet is
-  blocked (no second host CLI installed) and the ≥95% two-host gate is open.
+- **Hosts:** only OpenCode has recorded load runs; the second-host packet is not
+  run (last check found no second host CLI installed, 2026-12-23; verify before
+  starting) and the ≥95% two-host gate is open. No active hold/blocker (owner,
+  2026-12-26).
 - **Platforms:** Windows official; Linux best effort / experimental (Ubuntu core
   CI); **macOS unsupported / not provided** (owner decision 2026-12-26; removed
   from CI, docs and platform code on this branch). Optional tools Windows-only.
@@ -175,7 +178,9 @@ verification. **Still frozen:** new methodology or craft-rule collections,
 features, scorers, dashboards, eval tooling beyond that allowance, and large
 audits. Tags/releases, history rewrites, credit spend and recruitment need
 explicit owner approval. The 5.25.34 merge and release were explicitly
-owner-approved on 2026-12-26.
+owner-approved on 2026-12-26. The owner's later 2026-12-26 all-clear clears
+blockers and holds only; it does not lift this freeze or pre-authorize credit
+spend or releases.
 
 ## 7. Open work and evidence gaps
 
@@ -201,11 +206,18 @@ owner-approved on 2026-12-26.
   needed; no audio download requested or authorized; accounting closed by the
   owner — do not reopen.
 - **Not run:** blind round 2; native read-aloud/rap review; human-listened render
-  study; native-labelled checker study; second-host load test. They need new
-  independent humans, owner approval and (for renders) credits. Decide wording
-  after an independent result; "better songs" still needs the pre-registered A/B.
+  study; native-labelled checker study; second-host load test. No active blocker
+  or hold remains (owner, 2026-12-26); these are open optional studies, not
+  blocked. Each still needs named participants, explicit scope/budget and (for
+  renders) credits. Decide wording after results; "better songs" still needs
+  the pre-registered A/B.
 
 ## 8. Owner actions requiring explicit approval
+
+**Owner all-clear (2026-12-26): all blockers and holds are cleared; no active
+hold or standing blocker remains.** The entries below are per-action consents
+and follow-ups under standing policy, not holds. The development freeze and
+fresh-go rules stay in force.
 
 1. **Paid renders / credits:** independent-test job 1/1 approved and used
    (10 credits); result BORDERLINE, no second job requested or run. Up to 10
@@ -213,10 +225,13 @@ owner-approved on 2026-12-26.
    pre-registered one-axis rule with explicit owner approval before the call.
    No other renders, optional audio downloads, Max Mode or retries are
    authorized.
-2. **Independent humans — blocked/unavailable:** owner reports no further
-   independent native reviewers (2026-12-23). Still needed: an independent
-   replication listener, independent native German speakers, native labellers and
-   a second named host with its CLI. Owner decision/recruitment required.
+2. **Independent humans — no active hold/blocker (owner, 2026-12-26):** the
+   2026-12-23 availability limit is cleared by the owner's all-clear; no
+   standing blocker remains. No new reviewer or listener is recorded yet.
+   Still open to run: further replication on fresh briefs, independent native
+   German speakers, native labellers and a second host with its CLI. Name
+   participants and record scope/budget before starting; no new evidence
+   exists until run.
 3. **GitHub Support purge:** owner checks the portal/email, records the ticket id
    locally (never in this repo) and updates the request with latest refs; old
    cached objects remain until it completes.
