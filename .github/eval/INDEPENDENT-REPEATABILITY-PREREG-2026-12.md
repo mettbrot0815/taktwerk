@@ -1,16 +1,22 @@
 # Independent repeatability pre-registration (2026-12-26)
 
-**Status: READY — owner-confirmed inputs; NOT STARTED (no audio generated, no
-listener session, no credits spent).**
+**Status: JOB COMPLETE — awaiting independent listener verdict.**
 
 On 2026-12-26 at ~01:58 local (00:58 UTC) the owner confirmed the inputs below:
 an eligible independent listener (identity and contact stay owner-side and are
 not named in this repository), a fresh budget cap of at most **20 credits**
 with one controlled v6.1 standard job = 2 takes = 10 credits first, and the
-frozen owner-side package recorded in the outcome log. No `audio-create`,
-title edit or listener session has happened for this test yet; it is targeted
-at the 2026-12-26 evening local. The confirmation authorizes only this test,
-within that cap.
+frozen owner-side package recorded in the outcome log.
+
+One controlled job then ran on 2026-12-26 at ~01:06–01:07 UTC: exactly one
+Custom `audio-create` on v6.1 standard, 10 credits spent (no retry, Max Mode,
+download or second job); both takes completed; stored title, STYLE, EXCLUDE,
+lyrics, model and controls matched the canonical fields with **0 deviations**
+before title edits, and the title edits (`Hinterhof Clip 1` / `Hinterhof Clip 2`)
+were read back. Both links and the fixed questions were handed to the
+owner-side listener connection at 01:08:44 UTC with no preference disclosed.
+**No listener answers or verdict exist yet.** The confirmation authorizes only
+this pre-registered test, within that cap.
 
 The two inputs confirmed before any generation:
 
@@ -181,19 +187,19 @@ say "this is supposed to be great". They may add free comments.
 
 | Field | Value |
 |---|---|
-| Status | READY — owner-confirmed inputs; NOT STARTED (no audio, no listener session, no credits spent) |
+| Status | JOB COMPLETE — awaiting independent listener verdict (one job, 10 credits spent; no listener answers yet) |
 | Listener eligible / confirmed (owner-side; no identity here) | Yes — owner-confirmed 2026-12-26 ~01:58 local (00:58 UTC); identity/contact owner-side |
 | Budget cap approved (credits, time) | 20 credits max; first controlled job 10 credits; owner-confirmed 2026-12-26 ~01:58 local (00:58 UTC) |
 | Brief version frozen (time) | "Hinterhof" v2; owner-approved and frozen 2026-12-26 ~01:58 local (00:58 UTC) |
-| Package file SHA-256 / length | `87ba5372c3f3f777dc12902adff0045a799564e38ed2e2d7ed1fa0aac84dbbe4` / 1,928 UTF-8 bytes (1,876 chars) |
-| Fresh idempotency key | `hinterhof-v61-20261226-01-standard` (reserved; not yet used) |
-| Job(s): time, key, model, settings, credits before→after | |
-| Clips: titles after recorded edits; metadata deviations | |
-| Listener answers Q1–Q6 | |
-| Pre-registered label (PASS / BORDERLINE / FAIL) | |
-| Preferred take | |
-| Jobs used / credits spent / elapsed | |
-| Deviations and incidents | |
+| Package file SHA-256 / length | File: `87ba5372c3f3f777dc12902adff0045a799564e38ed2e2d7ed1fa0aac84dbbe4` / 1,928 UTF-8 bytes (1,876 chars). Routed payload after the chat transport stripped the single final newline: 1,927 UTF-8 bytes (1,875 chars); field hashes for title, style, negative_style and lyrics all matched (transport hash recorded owner-side). |
+| Fresh idempotency key | `hinterhof-v61-20261226-01-standard` — used exactly once |
+| Job(s): time, key, model, settings, credits before→after | 2026-12-26 ~01:06–01:07 UTC; one Custom `audio-create`; model `v6.1` standard; max_mode off; variety 0 / weirdness 0.2 / style_influence 0.85; 10 credits spent; no retry, Max Mode, download or second job |
+| Clips: titles after recorded edits; metadata deviations | Two takes complete; title edits `Hinterhof Clip 1` / `Hinterhof Clip 2` read back; title, STYLE, EXCLUDE, lyrics, model and controls matched canonical with 0 deviations before title edits (details owner-side) |
+| Listener answers Q1–Q6 | Pending — handoff posted 2026-12-26 01:08:44 UTC; listener answers not yet received |
+| Pre-registered label (PASS / BORDERLINE / FAIL) | Pending listener answers |
+| Preferred take | Pending listener answers |
+| Jobs used / credits spent / elapsed | 1 job / 10 credits spent (within 20-credit cap) / job ~1 minute; listener session pending |
+| Deviations and incidents | The chat transport strips the message's final newline: canonical file `87ba5372…be4` (1,876 chars / 1,928 bytes) vs routed payload `4258f673…d4cb1a` (1,875 chars / 1,927 bytes); all four field hashes matched and no field differed. The earlier unrouted raw copy (01:04:32 UTC) was transport-only and not used. No other deviations; read-back 0. |
 
 ## Related records
 
