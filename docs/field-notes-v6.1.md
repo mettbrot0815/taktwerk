@@ -6,6 +6,15 @@ street / gangster-rap lane in [`genres.md`](../skills/taktwerk/references/genres
 and the palette controls in the README. One listener on one account judged the
 takes by ear; the songs, titles and account details stay private.
 
+**Scope:** six paid v6.1 standard jobs, twelve takes, on two German
+gangster-rap songs. The first three jobs (six takes) were experimental: a
+boom-bap job, a trap job and an organ-led "organic" job. A defective two-job
+batch (four takes) then repeated the approved direction, and one clean rerender
+(one job, two takes) followed. Four takes were accepted — two from the first
+boom-bap job and the two from the clean rerender. The other eight were rejected
+or not accepted as masters. Earlier v6 renders were made on the wrong model and
+are not counted as v6.1 evidence.
+
 ## What landed
 
 A dark 1990s boom-bap brief at 88 BPM — hard boom-bap drums, dusty clipped
@@ -41,9 +50,35 @@ approved this direction: **gangster enough, organ gone, rap good, hook clear**
 return to a hard rhythm core and dark, low melodic weight; do not chase
 "organic" with novelty instruments.
 
-After the exact-text gate was added, the clean pair came back with zero
-metadata deviations and the listener accepted **both takes**: "both pass as
-gangster rap; they sound good." Both songs now have ear-approved v6.1 takes.
+That approved direction first went out in a defective batch. Two jobs (four
+takes) were generated; one of them was an unauthorized duplicate. The listener
+approved the sound, but the earlier batch with that sound reached Suno with
+transcription errors and was not accepted as a master. The lyrics had been
+hand-transcribed with typos: a hook word was misspelled, and another word was
+misspelled every time it recurred. The stored lyric text showed the deviations
+against the canonical package. None of the four clips is an accepted master.
+Display-only text or title edits would have been cosmetic: they do not re-sing
+sung audio. `audio-listen` had reported no defects on the authorized takes and
+named the correct word — it missed the corrupted text, another reason automated
+listen reports are not proofreaders.
+
+The clean rerender came from the hash-checked canonical package through an
+exact-text gate: the package file's SHA-256 was checked before the single
+`audio-create` call. After rendering, the stored fields were read back and
+compared with the canonical source: title, STYLE, EXCLUDE and lyrics matched
+with **zero deviations**, and model v6.1 and controls matched too. This is a
+comparison of stored metadata and text against the canonical package; there is
+no remote hash to compare, and the pre-call file hash does not prove what Suno
+received. The take titles were then changed with the free `audio-edit` and read
+back. The listener accepted **both takes**: "both pass as gangster rap; they
+sound good." Both are the approved co-masters. Both songs now have ear-approved
+v6.1 takes.
+
+The zero-deviation read-back applies to this clean final pair, not to the
+earlier defective batch. It verifies what Suno stored as metadata and text, not
+the sung audio or vocal pronunciation; `audio-listen` and `audio-analysis` are
+not exact-text proofreaders. The delivery procedure is in
+[`suno-workflows.md`](../skills/taktwerk/references/suno-workflows.md) §4.
 
 ## What follows for prompts
 
@@ -64,19 +99,30 @@ gangster rap; they sound good." Both songs now have ear-approved v6.1 takes.
    the direction is wrong; feedback on an old take is not consent to re-render.
 5. **Verify the exact text that goes into the render.** A clean mechanics check
    on the canonical file did not stop transcription errors from entering paid
-   takes (misspellings that a mechanics checker does not catch). The final clean
-   render was sent only after the exact package was hash-checked and compared
-   byte-for-byte after rendering; both clips then showed **zero deviations**.
-   The checker is not a proofreader; an exact-copy gate belongs in the delivery
-   workflow.
+   takes (misspellings that a mechanics checker does not catch). Use one
+   canonical validated package as the only source for the render: pass its
+   fields unchanged to the render tool — never a retyped or reconstructed copy.
+   For a file-backed package, record the file's SHA-256 before the call and have
+   any independent renderer verify the received payload's length and hash
+   before calling `audio-create`; the hash fixes the source, it does not prove
+   what Suno received. After rendering, read back each readable field — title,
+   STYLE, EXCLUDE, lyrics, plus model and controls where the interface exposes
+   them — and compare it with the canonical source. In our clean rerender that
+   read-back showed zero deviations for the final pair and both takes were
+   accepted; the earlier defective batch is not part of that result. If any
+   readable field differs, the take is not exact delivery and not a clean
+   master: name the field and difference, keep the canonical source unchanged,
+   keep the clip out of accepted masters, and do not start another paid
+   generation without fresh explicit consent. The checker is not a proofreader;
+   an exact-text gate belongs in the delivery workflow.
 
 ## Limits
 
-- Small, early evidence: one account, one human listener, same model family;
-  no blind A/B, no repeat listeners, no independent native-reviewer
-  certification and no controlled comparison against other prompts. The
-  prompt-and-text evidence comes from our own renders and may not transfer to
-  another account, lyric or listening room.
+- Small, early evidence: one account, one human listener, same model family,
+  six paid v6.1 jobs (twelve takes) on 2026-12-25; no blind A/B, no repeat
+  listeners, no independent native-reviewer certification and no controlled
+  comparison against other prompts. The prompt-and-text evidence comes from our
+  own renders and may not transfer to another account, lyric or listening room.
 - The accepted boom-bap song is one song, not proof Taktwerk always produces a
   hit. The failed palettes are lessons about this listener's brief, not a
   universal ban on trap or organ.

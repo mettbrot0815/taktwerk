@@ -24,8 +24,9 @@ the single source - do not copy it here, where it would drift.
 - Keep `SKILL.md` under 500 lines and under 5,000 cl100k_base body tokens
   (CI runs `validate_skill.py . --project --tokens`); detail goes into
   `references/`.
-- Core scripts are stdlib-only and run on Windows (official) and Linux/macOS
-  (best effort). Optional tool installs require explicit user consent.
+-- Core scripts are stdlib-only and run on Windows (official) and Linux (best
+  effort / experimental); macOS is not supported. Optional tool installs
+  require explicit user consent.
 - CI verifies example structure, not native German or artistic quality. See
   `examples/README.md`; do not call a lyric a gold standard without independent
   native rap review.

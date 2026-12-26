@@ -48,8 +48,9 @@ INSTALL = """TAKTWERK - INSTALL
 5. To update: replace the whole folder with a newer package. Check first with
    python scripts/check_update.py.
 
-Supported platforms: Windows is official; Linux and macOS are best effort
-(experimental). Python 3.12+ is needed for the checkers. The core needs no
+Supported platforms: Windows is official; Linux is best effort (experimental)
+for the core checkers; macOS is not supported. Python 3.12+ is needed for the
+checkers. The core needs no
 packages and is offline except the opt-in update check.
 Optional G2P/audio: python scripts/setup_tools.py --all --dry-run to preview;
 installs use the network and need your explicit yes.
@@ -182,7 +183,8 @@ def self_test() -> int:
         install = (package / "INSTALL.txt").read_text(encoding="utf-8")
         assert "Python 3.12" in install
         assert "Windows is official" in install
-        assert "Linux and macOS are best effort" in install
+        assert "Linux is best effort (experimental)" in install
+        assert "macOS is not supported" in install
         assert "Windows only" not in install
         assert "explicit yes" in install
         assert "ranking" not in install.lower()

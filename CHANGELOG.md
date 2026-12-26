@@ -1,5 +1,69 @@
 # Changelog
 
+## 5.25.34 - 2026-12-26
+
+- **Exact-text delivery gate added to the render workflow (practice; docs and
+  guardrails only, no checker or script logic changed for this item).** A clean
+  mechanics check does not prove the validated package reached Suno. The new
+  procedure in `references/suno-workflows.md` §4 makes the validated package
+  the single source, maps it field for field in Custom mode (`TITLE` ->
+  `title`, `STYLE` -> `style`, `EXCLUDE` -> `negative_style`, lyric body ->
+  `lyrics`, plus model, controls and idempotency key), and separates four
+  things: the canonical validated source, the outgoing render payload, the
+  stored Suno result and what read-back actually verified. When a canonical
+  package file exists, its SHA-256 and length are recorded before the call;
+  arguments come from the file (or the exact in-conversation text), never a
+  retyped copy; a handoff renderer verifies the received payload before
+  calling. No extra file or hash is created for ordinary text-only songwriting.
+  After generation, every readable stored field is compared with the canonical
+  source and reported as Verified, Deviation or Unverified: title, STYLE,
+  EXCLUDE, lyrics, plus model and controls where the interface exposes them.
+  Matching STYLE alone verifies nothing else; the read-back covers stored
+  metadata and text, not sung audio or pronunciation, and `audio-listen` /
+  `audio-analysis` are not proofreaders. On any deviation: do not call the take
+  an exact delivery or clean master, name the field and difference, preserve
+  the canonical source, keep the clip out of accepted masters, and do not start
+  another paid generation without fresh explicit consent and a stated price.
+  `references/suno.md`, `references/known-issues.md`, `references/genres.md`,
+  `references/sources.md`, `docs/field-notes-v6.1.md` and the `SKILL.md` render
+  guardrail point to the gate. Evidence counts and scope are reconciled: six
+  paid v6.1 standard jobs (12 takes, two songs); the first three exploratory
+  jobs (6 takes) produced the palette findings; an earlier batch with the
+  approved darker sound reached Suno with hand-transcription errors and is not
+  accepted as a master; the clean rerender (1 job, 2 takes) was hash-checked
+  before the call, read back with zero deviations on title, STYLE, EXCLUDE and
+  lyrics, and both takes were accepted.
+- **macOS support dropped (owner decision, 2026-12-26).** Windows remains the
+  official tested platform; Linux stays best effort / experimental. macOS is
+  now unsupported and not provided: removed the macOS job from
+  `.github/workflows/validate.yml` (`portability` is Ubuntu-only, still named
+  `portability (ubuntu-latest)` for the required check); `doctor.py` reports
+  `darwin` as unsupported and exits 1 on unsupported platforms;
+  `setup_tools.py` refuses macOS and no longer offers Homebrew commands;
+  `scripts/package.py` INSTALL text, `SKILL.md`, `PACKAGE-README.md`,
+  `TESTING.md`, `README.md`, `AGENTS.md`, `RELEASE.md`, `SECURITY.md`,
+  `CONTRIBUTING.md` and `known-issues.md` state the tier; self-tests updated.
+  This removes the cancelled best-effort macOS job that made `main` `validate`
+  red after docs-only merges while every required check passed.
+- **README and handover consistency pass.** Fixed the README `Field notes`
+  navigation anchor. Replaced the `field-tested v6.1 workflow` badge with
+  `early access · v6.1 field notes` so a one-listener, one-account, six-job
+  own-run record is not presented as broader field validation; the field-note
+  summary now states the transcription-error batch, the read-back scope and
+  the evidence base, and keeps the accepted boom-bap result as one song's
+  practice rather than a formula. `genres.md` labels the palette guidance as
+  practice, keeps trap/organ out of the universal-ban trap and ties the
+  evidence to the six-job record. Refactored `HANDOVER.md` to a short
+  current-state page; the previous release history, evidence ledger and closed
+  owner actions are frozen unchanged in `archive/HANDOVER-2026-12-25.md`, and
+  the development freeze is explicitly reconciled (5.25.33 field-note guidance
+  recorded as a one-time owner-approved narrow exception from already-paid
+  renders, not precedent; freeze remains in force; this pass is maintenance).
+- No checker, scoring or evaluation logic changed; no new genre rule
+  collection, methodology cycle, quality claim or better-songs claim. Version
+  5.25.34 (`SKILL.md`, `pyproject.toml`, `PACKAGE-README.md` pin for the next
+  release); manifest refreshed.
+
 ## 5.25.33 - 2026-12-25
 
 - **Hard-rap palette guidance from paid v6.1 renders (practice; low-confidence

@@ -110,11 +110,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macOS hosted runners often queue; keep macOS on main pushes and manual
-        # runs, Ubuntu on every PR. macOS core stays best effort / experimental.
-        os: >-
-          ${{ fromJSON(github.event_name == 'pull_request' &&
-          '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest"]') }}
+        # Linux is the only best-effort core target. macOS is not supported
+        # and does not run in CI. Keep the matrix so the required check name
+        # stays `portability (ubuntu-latest)`.
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

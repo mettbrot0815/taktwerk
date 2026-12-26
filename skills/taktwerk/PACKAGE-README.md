@@ -40,9 +40,9 @@ in `~/.codex/config.toml` if it does not auto-trigger. Only OpenCode has
 recorded load and behaviour runs so far; the other hosts are format-compatible
 but untested here (see `references/known-issues.md` §4).
 
-Platform support: Windows is official; Linux and macOS are best effort
-(experimental) for the core checkers, and optional tools are supported on
-Windows only. Python 3.12+ is needed only for the checker. The core needs no
+Platform support: Windows is official; Linux is best effort (experimental)
+for the core checkers; macOS is not supported. Optional tools are supported
+on Windows only. Python 3.12+ is needed only for the checker. The core needs no
 packages. Optional G2P and audio tools install into `tools/.venv` on Windows
 after an explicit yes (the install uses the network):
 
@@ -75,7 +75,7 @@ then replace the whole `taktwerk` folder. Do not merge old and new files.
 **With the Skills CLI.**
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.33 --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.34 --agent opencode --global
 ```
 
 A release tag is reproducible; omit the tag only if you intend to track `main`.
