@@ -29,6 +29,10 @@
   Take 1 (Take 2 not separately rated) -> pre-registered **BORDERLINE**. No
   second job, no badge or claim upgrade. Result in `.github/eval/RESULTS.md`;
   docs/eval-only, no skill/package change.
+- Owner all-clear (2026-12-26): all blockers and holds are cleared; no active
+  hold or standing blocker remains. `HANDOVER.md` stale blocked/unavailable
+  labels removed (reviewer availability, second-host packet), with the freeze
+  and per-action consents unchanged; no new study, render or approval implied.
 
 ## 5.25.34 - 2026-12-26
 
