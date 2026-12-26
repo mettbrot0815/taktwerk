@@ -62,8 +62,7 @@
 - No checker, scoring or evaluation logic changed; no new genre rule
   collection, methodology cycle, quality claim or better-songs claim. Version
   5.25.34 (`SKILL.md`, `pyproject.toml`, `PACKAGE-README.md` pin for the next
-  release); manifest refreshed. Not released yet: tag and release require
-  owner approval after merge.
+  release); manifest refreshed.
 
 ## 5.25.33 - 2026-12-25
 
