@@ -16,9 +16,9 @@ The promise being tested: **German that sounds German.**
 - An agent that reads Agent Skills: OpenCode, Claude Code, Codex, Gemini CLI,
   Cursor, GitHub Copilot, Cline, Windsurf or any other client that reads the
   [Agent Skills](https://agentskills.io) format.
-- Windows is the official supported platform. Linux and macOS are best effort
+-- Windows is the official supported platform. Linux is best effort
   (experimental): core checks run there in CI, optional tools are supported on
-  Windows only.
+  Windows only. macOS is not supported.
 - Python 3.12+ if you want the validator. The core is stdlib only; no packages
   to install. Run `python scripts/doctor.py` to check first (Windows:
   `py -3.12 scripts/doctor.py` if plain `python` resolves older). It reports

@@ -62,9 +62,9 @@ is issue-only: never push work to its `main`.
 - **Suno only, German first.** English is the second language; no third language
   without a native tester. No other engines or cross-engine portability claims;
   no generic "AI music" wording. Core scripts: Windows is the official tested
-  platform; Linux and macOS are best effort / experimental, covered by core
-  CI and reported as such by `doctor.py`. This is an operating-system support
-  claim, not engine portability.
+  platform; Linux is best effort / experimental, covered by core CI and
+  reported as such by `doctor.py`; macOS is not supported. This is an
+  operating-system support claim, not engine portability.
 - **No unprompted downloads.** Every optional install — gruut in DEEP, G2P
   backends, audio tools, models — needs an explicit user yes after naming the
   tool, its pinned lockfile, the target venv and the network/download it
@@ -131,14 +131,13 @@ is issue-only: never push work to its `main`.
   self-tests (including `doctor.py --self-test`), the package self-test,
   annotated rap-example validation and every example file on Windows
   (official); a separate `portability` job runs the same stdlib core checks on
-  Ubuntu on every PR and on macOS on `main` pushes/manual runs, as best effort
-  (experimental). A second Windows `optional-tools` job installs
-  gruut/librosa/faster-whisper (pip wheels cached by lock hash) and runs the G2P
-  and audio smoke tests. Secret
+  Ubuntu on every PR, `main` push and manual run, as best effort
+  (experimental). macOS is not supported and does not run in CI. A second
+  Windows `optional-tools` job installs gruut/librosa/faster-whisper (pip
+  wheels cached by lock hash) and runs the G2P and audio smoke tests. Secret
   scanning runs in pre-commit and in the dedicated CI `secret-scan` job. No
   skipped steps. `portability (ubuntu-latest)`, `optional-tools` and
-  `secret-scan` are required checks alongside the Windows core job; macOS
-  stays best effort (experimental) on `main` pushes/manual runs. Changing
+  `secret-scan` are required checks alongside the Windows core job. Changing
   branch protection is an owner action recorded in `RELEASE.md`.
 
 ## Update protocol

@@ -124,7 +124,7 @@ allowlisted. CI also runs a dedicated secret-scan job.
       using section 3.
 - [ ] Confirm `INSTALL.txt` and the packaged `README.md` name the supported
       agents, the Python requirement and the support tier (Windows official;
-      Linux and macOS best effort / experimental).
+      Linux best effort / experimental; macOS not supported).
 - [ ] Package contents match the manifest test (`package.py --self-test`):
       skill core, references, scripts, tools and docs needed by the skill only;
       no `examples/`, `.github/`, `CHANGELOG.md`, `HANDOVER.md` or caches.
@@ -138,9 +138,9 @@ allowlisted. CI also runs a dedicated secret-scan job.
 ## 5. CI
 
 - [ ] Every job on the release commit finished `success`: `checks` (Windows
-      core, official), `portability` (Ubuntu on PRs and main; macOS on main
-      pushes/manual runs; best effort / experimental), `optional-tools`
-      (Windows) and `secret-scan`. The ruleset `Protect main` should require
+      core, official), `portability` (Ubuntu only; best effort / experimental),
+      `optional-tools` (Windows) and `secret-scan`. macOS is not supported and
+      does not run in CI. The ruleset `Protect main` should require
       `checks (windows-latest)`, `optional-tools`, `portability (ubuntu-latest)`
       and `secret-scan`; changing the ruleset is an owner action outside this
       repository.

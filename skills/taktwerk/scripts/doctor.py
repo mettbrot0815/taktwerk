@@ -12,12 +12,13 @@ the system binaries ffmpeg and eSpeak NG. It installs nothing and uses no
 network. The host decides whether the agent may run shell commands at all;
 this script only reports what is present.
 
-Support tier: Windows is official. Linux and macOS are best effort
-(experimental): core CI runs there; optional tool installation is supported on
-Windows only. Other platforms are unsupported.
+Support tier: Windows is official. Linux is best effort (experimental): core
+CI runs there; optional tool installation is supported on Windows only. macOS
+and other platforms are unsupported.
 
-Exit 0 = core ready for this platform (best effort outside Windows), 1 = Python
-too old or core files missing, 2 = bad usage.
+Exit 0 = core ready on a supported platform (Windows official, Linux best
+effort), 1 = Python too old, core files missing or platform unsupported,
+2 = bad usage.
 """
 
 from __future__ import annotations
@@ -209,9 +210,9 @@ def python_ok(info: tuple[int, ...] = sys.version_info) -> bool:
 def support_tier(platform_name: str = sys.platform) -> tuple[str, str]:
     """Return (tier, note) for a sys.platform value.
 
-    Windows is the official tested platform. Linux and macOS run the stdlib
-    core in CI as best effort/experimental and are labelled as such; optional
-    tool installation is only supported on Windows. Anything else is untested.
+    Windows is the official tested platform. Linux runs the stdlib core in CI
+    as best effort/experimental. macOS and anything else are unsupported;
+    optional tool installation is only supported on Windows.
     """
     name = platform_name.lower()
     if name.startswith("win"):
@@ -224,9 +225,8 @@ def support_tier(platform_name: str = sys.platform) -> tuple[str, str]:
         )
     if name == "darwin":
         return (
-            "best effort (experimental)",
-            "macOS runs the stdlib core in CI as best effort; optional tools "
-            "are supported on Windows only.",
+            "unsupported",
+            "macOS is not supported. Use Windows (official) or Linux (best effort, experimental).",
         )
     return ("unsupported", f"{platform_name} is not tested; treat results as unsupported.")
 
@@ -294,7 +294,8 @@ def self_test() -> int:
     assert python_ok((3, 13, 1)) is True
     assert support_tier("win32")[0] == "official"
     assert support_tier("linux")[0] == "best effort (experimental)"
-    assert support_tier("darwin")[0] == "best effort (experimental)"
+    assert support_tier("darwin")[0] == "unsupported"
+    assert "not supported" in support_tier("darwin")[1]
     assert support_tier("plan9")[0] == "unsupported"
     assert isinstance(data["core_missing"], list)
     assert data["platform"] == sys.platform
@@ -344,7 +345,7 @@ def print_human(data: dict) -> None:
     )
     print(f"  system: {system}")
     if not data["optional_tools_supported"]:
-        print("  optional tools: supported on Windows only; treat experimental here")
+        print("  optional tools: supported on Windows only")
     venv = data["venv"]
     if not venv["exists"]:
         if data["optional_tools_supported"]:
@@ -380,7 +381,9 @@ def main(argv: list[str]) -> int:
         print(json.dumps(data, ensure_ascii=False))
     else:
         print_human(data)
-    return 0 if data["python_ok"] and data["core_ok"] else 1
+    return (
+        0 if data["python_ok"] and data["core_ok"] and data["support_tier"] != "unsupported" else 1
+    )
 
 
 if __name__ == "__main__":

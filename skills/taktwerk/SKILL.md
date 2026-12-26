@@ -2,11 +2,11 @@
 name: taktwerk
 description: Write, critique, rework and validate German rap lyrics and Suno style prompts (v6 family). German rap is the focus; English words inside German lyrics are fine, and an English-language song is written only when explicitly asked. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German rap song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
 license: CC-BY-4.0 for text, MIT for code
-compatibility: "Python 3.12+. Core scripts: Windows official; Linux and macOS best effort (experimental). Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
+compatibility: "Python 3.12+. Core scripts: Windows official; Linux best effort (experimental); macOS not supported. Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.33"
-  manifest_sha256: "7dbb327f19507eff5a37f73a0efc80b0a1f235173aaa4eab51b01713e76d1f34"
+  version: "5.25.34"
+  manifest_sha256: "fcedb64e79ff14b09d8842f8fca4c66b929945dc24be616fd416e94e07ebaf8f"
 ---
 
 # Taktwerk
@@ -17,14 +17,14 @@ advice fails. Target: the Suno v6 family. Text first:
 `TITLE / STYLE / EXCLUDE / lyrics`; run the checker for mechanics. A method
 and spot-check tool, not proof of better songs.
 
-> **Known issues — checked 2026-12-25.** See `references/known-issues.md` before
+> **Known issues — checked 2026-12-26.** See `references/known-issues.md` before
 > a paid render or quality claim. **Default model: v6.1; change only on user
 > request.** v6.1 can stack a dry sung hook into choir/hall (checklist is
 > practice, not guarantee).
 > Nothing is native-certified; blind A/B was 7/15. The checker is a linter: no
 > rhyme analysis, approximate syllables, spot checks only. Spend: 1 generation
 > = 2 takes = 10 credits, Max Mode 20 — ask first.
-> Windows official; Linux/macOS experimental; OpenCode only recorded.
+> Windows official; Linux experimental; macOS unsupported; OpenCode only recorded.
 
 ## Two ways in
 
@@ -188,10 +188,16 @@ on lyrics / style / render to Suno) and wait for an explicit go; a request to
 write is not a render go. Every generation — first render, v2, style idea, fix
 batch — needs a fresh go: state the cost and how many generations it covers,
 then report credits before → after and stop on a larger drop. Suno MCP renders
-use Custom mode and the mapping in `references/suno-workflows.md` §4, never
-description-only for a validated package; verify the stored style afterwards.
-Never change the account default model: v6.1 by default, another only on the
-user's explicit request.
+use Custom mode and the exact-text delivery gate in
+`references/suno-workflows.md` §4, never description-only for a validated
+package: send the canonical fields unchanged (never retyped or reconstructed),
+then read back title, style, EXCLUDE and lyrics (plus model/controls where
+exposed) field by field before calling takes clean. A matching style alone
+verifies nothing; name any Unverified field, stop and report any deviation
+without delivering it as a clean master, and never start another paid
+generation without fresh explicit consent and a stated price. Never change the
+account default model: v6.1 by default, another only on the user's explicit
+request.
 Never generate or upload unasked.
 
 ### Shared writing principles

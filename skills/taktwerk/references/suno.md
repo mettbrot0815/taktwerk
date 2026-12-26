@@ -212,7 +212,9 @@ reference and no finished words: "a song that feels like midnight on a rooftop".
 **Custom mode** is the two-field form this skill writes for: Style, Lyrics,
 model, sliders, Exclude. It is the only mode where you control lines, tags,
 pronunciation and takes. Do not send a finished lyric to Simple mode and expect
-line-level control.
+line-level control. The validated package goes into Custom unchanged; the exact
+mapping and the read-back gate are in `suno-workflows.md` §4 (exact-text
+delivery gate).
 
 Decision rule: lyrics that must be sung exactly → Custom. A reference, a mood,
 or "make something like this" → Simple first, then Custom once the direction is
@@ -252,6 +254,10 @@ maxlength 1000 (no visible counter), matching the table **(reported; observed
 | Exclude | 1,000 characters | Elements to avoid as free text: genres, instruments, vocal treatments; no official term list |
 | Lyrics | 5,000 characters | Words plus `[bracketed]` section headers and cues |
 
+These four fields map to Suno MCP as `title`, `style`, `negative_style`
+(EXCLUDE) and `lyrics`; `suno-workflows.md` §4 gives the exact-text delivery
+gate and what read-back can and cannot verify.
+
 - **Style prose can bleed into the vocal** if it reads like a lyric. Keep it
   dense and technical, and always put the words in the lyrics box. **(reported)**
 - **1,200–2,500 characters of lyrics sings best.** Over ~3,000 the model starts
@@ -262,7 +268,10 @@ maxlength 1000 (no visible counter), matching the table **(reported; observed
   counts characters, so German compounds spend the budget faster. Measured on
   the four example lyrics at 4.9–6.0 characters per word, spaces included.
 - **The Title field is metadata.** A title that never appears in the lyric is
-  allowed, but then the hook has to carry the song on its own.
+  allowed, but then the hook has to carry the song on its own. A title-only
+  mismatch in read-back can be corrected with a free `audio-edit` title change
+  where available; that is metadata only and never repairs lyric, style or
+  EXCLUDE deviations (`suno-workflows.md` §4).
 
 ## 4. Style prompt
 
@@ -581,6 +590,12 @@ Community-reported behaviour:
   listed (dry single-lead control tradeoff above); v6.1-wild/v6-wild for
   exploration; v6-mini on Free or for approved sketches.
 - **Mode:** Custom for exact words; Simple only for a vibe or reference.
+- **Exact text:** render from the validated package unchanged — canonical file
+  or exact in-conversation text, never a retyped copy. After the call, read
+  back title, style, negative_style and lyrics (plus model and controls where
+  exposed) and report each as Verified, Deviation or Unverified; matching STYLE
+  alone verifies nothing else. Read-back covers stored metadata/text, not the
+  sung audio or pronunciation. Procedure: `suno-workflows.md` §4.
 - **Style:** one lead genre, tempo, 3–5 instruments, voice, production, mood;
   120–300 characters is a lean default (v6.1 tolerates longer detailed prompts
   when each clause constrains something); prefer concrete traits over artist

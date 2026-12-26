@@ -1,6 +1,6 @@
 # Known issues and evidence limits
 
-Last checked: 2026-12-25. This is the dated register behind the warning block
+Last checked: 2026-12-26. This is the dated register behind the warning block
 in `SKILL.md`. Facts trace to a row in `sources.md` or to the repository's own
 records; practice is labelled practice; judgement is opinion. Suno changes
 models, the picker and prices faster than a text file. If anything here decides
@@ -43,35 +43,48 @@ spending, recheck it on your own account.
   it and human-heard crowd in the first 12 takes. See `suno.md` and
   `suno-workflows.md`.
 - **v6.1 hard-rap field note (own runs, 2026-12-25; low confidence, one
-  listener, no independent review).** Three paid v6.1 standard batches on two
-  German gangster-rap songs (6 takes, 3 jobs) separated vocal steering from beat
-  palette. A dark boom-bap prompt with hard drums, dusty clipped snare, minor
-  sampled piano, upright bass, a close dry male rap vocal and snarling delivery
-  produced **two takes the listener accepted**; he named one his favourite. A
-  140 BPM trap prompt with distorted 808, distorted trap drums and a bell melody
-  was rejected as **"too electro"**. When those cues were replaced at 94 BPM
-  with dusty break, upright bass, organ and muted guitar, the listener heard
-  **not electro**, with rap that was **good and still gangster**; but the beat
-  was **"less gangster"**, organ-heavy and **"funny"**, so neither take was
-  accepted. Two cautions follow. First, vivid instrument nouns can dominate a
-  mix far beyond their place in the list; for hard rap choose a dark rhythm
-  core (drums, bass, one low melodic voice) and keep novelty timbres out of
-  Style. Second, `audio-listen` called both takes of the organic batch
-  "trap/digital" with hi-hat rolls, 808-like bass and a bell/piano motif, while
+  listener, one account, no independent review; 6 paid v6.1 standard jobs, 12
+  takes in total on two German gangster-rap songs).** The first three jobs (6
+  takes) were experimental and separated vocal steering from beat palette. A
+  dark 1990s boom-bap prompt at 88 BPM with hard drums, dusty clipped snare,
+  minor sampled piano, upright bass, a close dry male rap vocal and snarling
+  delivery produced **two takes the listener accepted**; he named one his
+  favourite. A 140 BPM trap prompt with distorted 808, distorted trap drums
+  and a bell melody was rejected as **"too electro"**. When those cues were
+  replaced at 94 BPM with dusty break, upright bass, organ and muted guitar,
+  the listener heard **not electro**, with rap that was **good and still
+  gangster**; but the beat was **"less gangster"**, organ-heavy and
+  **"funny"**, so neither take was accepted. Two cautions follow. First, in
+  these runs vivid instrument nouns arrived literally and could dominate a mix
+  far beyond their place in the list; for hard rap choose a dark rhythm core
+  (drums, bass, one low melodic voice) and keep novelty timbres out of Style.
+  Second, `audio-listen` called both takes of the organic batch "trap/digital"
+  with hi-hat rolls, 808-like bass and a bell/piano motif, while
   `audio-analysis` stayed neutral (`hip_hop .96`, no trap/808/synth terms) and
   the human listener said **not electro** — he objected to the organ-heavy
-  comic beat instead. Automated listen/tag reports can identify a wrong vibe
-  yet misname its cause; never use them as the verdict or as proof a timbre is
-  present. A later return to **dark 2000s German gangster rap at 94 BPM with
-  heavy dusty boom-bap drums, fat gritty bass, low ominous strings and no
-  organ** kept the rap delivery the listener liked and **ear-approved the sound
-  direction** (organ gone, beat gangster enough). The final clean pair was
-  rendered only after an exact-copy gate: canonical package checked against its
-  SHA-256, read-back compared with title, STYLE, EXCLUDE and lyrics showing
-  **zero deviations**. **The listener accepted both clean takes as gangster
-  rap that sound good.** This is still one listener, one account, no
-  independent review and no guaranteed recipe. See `genres.md` → Deutschrap →
-  hard street lane and `docs/field-notes-v6.1.md`.
+  comic beat instead. In these runs automated listen/tag reports noticed a
+  wrong vibe yet misnamed its cause; never use them as the verdict or as proof
+  a timbre is present. A return to **dark 2000s German gangster rap at 94 BPM
+  with heavy dusty boom-bap drums, fat gritty bass, low ominous strings and no
+  organ** kept the rap delivery the listener liked and was **ear-approved for
+  its sound direction** (organ gone, beat gangster enough). That approved
+  direction first ran as a defective batch (2 jobs, 4 takes; one job an
+  unauthorized duplicate): the lyrics reached Suno through hand transcription
+  with typos (a misspelled hook word and a repeatedly misspelled word), so none
+  of the four clips is an **accepted master**; `audio-listen` had reported no
+  defects on the authorized batch and named the correct word, so it is no
+  proofreader. A clean rerender (1 job, 2 takes) then went out through an
+  exact-text gate: the canonical package file's SHA-256 was checked before the
+  single call, and the stored title, STYLE, EXCLUDE and lyrics of both clips
+  were read back and compared with the canonical source, showing **zero
+  deviations**; model v6.1 and controls matched, and the take titles were
+  changed by free `audio-edit` and read back. **The listener accepted both
+  clean takes as gangster rap that sound good.** Zero deviations applies to
+  this clean final pair, not to the earlier defective batch; read-back verifies
+  stored metadata and text, not the sung audio or pronunciation. This is still
+  one listener, one account, no independent review and no guaranteed recipe.
+  The procedure is in `suno-workflows.md` §4 (exact-text delivery gate). See
+  `genres.md` → Deutschrap → hard street lane and `docs/field-notes-v6.1.md`.
 
 ## 2. What the evidence does not show
 
@@ -187,7 +200,9 @@ spending, recheck it on your own account.
   checklist, and `take_check.py` beat and
   transcript output is an estimate. `check_jobs.py` checks package consistency
   and lyric mechanics, not whether claims are true or the style renders as
-  written. `rhyme_lab.py` and `flow_check.py` reject unknown options such as
+  written, what Suno stored, or whether a transfer was exact; it does not hash
+  files. Exact-text delivery is a separate read-back step (`suno-workflows.md`
+  §4). `rhyme_lab.py` and `flow_check.py` reject unknown options such as
   `--rap` with exit 2; only `check_song.py` takes `--rap`.
 - **The only blind outcome study is a pilot (fact about this repo).** It used
   the QUICK arm, one model, three listeners, page-only, on a pre-5.25.8 commit;
@@ -214,16 +229,17 @@ spending, recheck it on your own account.
   fails, and prefer section repair when only one part drifts. Free plan: 50
   credits/day, personal non-commercial use; paid plans and download allowances
   have plan-specific limits (see `sources.md`).
-- **Windows official; Linux and macOS best effort; OpenCode is the only
-  host with recorded load runs (fact about this repo).** Core scripts are
-  stdlib-only. Windows is the official tested platform; Linux and macOS are
-  experimental/best effort, run by core CI and labelled as such by `doctor.py`.
-  Optional G2P and audio tools install into `tools/.venv` only after an explicit
-  yes and may download packages or models; the core's only network call is the
-  opt-in read-only update check. Load and behaviour runs are recorded on
-  OpenCode only: the other Agent Skills hosts listed in the install docs use
-  the same format, but two-host loading is not yet verified and no claim should
-  imply otherwise.
+- **Windows official; Linux best effort/experimental; macOS not supported;
+  OpenCode is the only host with recorded load runs (fact about this repo).**
+  Core scripts are stdlib-only. Windows is the official tested platform; Linux
+  is best effort/experimental, covered by core CI and labelled as such by
+  `doctor.py`; macOS is not supported and does not run in CI. Optional G2P and
+  audio tools are Windows-only and install into `tools/.venv` only after an
+  explicit yes and may download packages or models; the core's only network
+  call is the opt-in read-only update check. Load and behaviour runs are
+  recorded on OpenCode only: the other Agent Skills hosts listed in the install
+  docs use the same format, but two-host loading is not yet verified and no
+  claim should imply otherwise.
 - **Updating a skill inside a running session (OpenCode V2, checked 2026-12-24;
   fact about the host).** OpenCode lists skills at each model step by ID, name
   and description only; calling the `skill` tool loads the body from the
