@@ -22,11 +22,11 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.27.1, prepared on branch
-  `fix/cuda-index-epitran-5271` 2026-12-28; not merged, tagged or released.
-  Fixes issue #291 (CUDA `--extra-index-url` for `demucs.lock`) and documents
-  the issue #292 Epitran/MSVC requirement with a preflight note. No GPU
-  compute was run.
+- **Current version:** Version: 5.27.1, merged on `main` 2026-12-28 as
+  `a00c72d` (PR #294); annotated tag `v5.27.1` (tag object `338b47bd` →
+  `a00c72d`); release workflow `52404688220` passed. Fixes issue #291 (CUDA
+  `--extra-index-url` for `demucs.lock`) and documents the issue #292
+  Epitran/MSVC requirement with a preflight note. No GPU compute was run.
 - **Previous version:** 5.27.0, merged on `main` 2026-12-28 as
   `4e385f4` (PR #287); annotated tag `v5.27.0` (tag object `0219dae4` →
   `4e385f4`); release workflow `52350474083` passed. Restores
@@ -37,16 +37,15 @@ first; not part of any band, album, game or agency project.
   default when NVIDIA is detected, else CPU-only torch 2.16.0 (`--gpu` /
   `--cpu-only` override). CPU fallback and selection logic are tested; GPU
   execution proof is pending a GPU-free window (none run while owner used GPU).
-- **Latest published release: `v5.27.0`** (published 2026-12-28T17:44:32Z).
-  Asset `taktwerk-5.27.0.zip` is 411,337 bytes, SHA-256
-  `1fb4727f9cf3ff82600e09ed53fc57af75b4e463c0086baec2fc27b25ec62535`
-  (`SHA256SUMS` matched; `gh attestation verify` passed); extracted 44 entries
-  / 43 shipped files, validator and shipped core self-tests passed; manifest
-  `ea62aff6…9a402`. Package adds `demucs-cpu.lock`; GPU execution remains
+- **Latest published release: `v5.27.1`** (published 2026-12-28T23:03:50Z).
+  Asset `taktwerk-5.27.1.zip` is 412,304 bytes, SHA-256
+  `ae402e977ea6d527430aa8bef4e87f740a316d0f6264aecfa9a01447251d7b8d`
+  (`SHA256SUMS` matched; `gh attestation verify` passed); extracted validator
+  and setup self-test passed; manifest `9a2bc44d…d8fe`. GPU execution remains
   unproven. Release notes carry the changelog, asset hash and limits.
-- **Release commit:** `4e385f4` on `main` (PR #287 merge; tag target). CI on
-  validated head `9cf17f0` passed all four required checks (run
-  `52350176641`); post-merge `validate` run `52350464926` on `4e385f4` passed
+- **Release commit:** `a00c72d` on `main` (PR #294 merge; tag target). CI on
+  validated head `54091d6` passed all four required checks (run
+  `52404431140`); post-merge `validate` run `52404679097` on `a00c72d` passed
   all jobs.
 - **Previous version:** 5.26.0, merged on `main` 2026-12-28 as `dd5676b`
   (PR #283); annotated tag `v5.26.0` (tag object `54b6d30a` → `dd5676b`);
