@@ -2,7 +2,7 @@
 
 ## 5.25.36 - 2026-12-28
 
-- **Optional-tools maintenance (not yet released).** `setup_tools.py --dry-run`
+- **Optional-tools maintenance (2026-12-28).** `setup_tools.py --dry-run`
   no longer prints a `create:` line twice or announces `tools/.venv` for
   `--separate` alone, and now previews the portable eSpeak download. Its
   self-test covers the preview and checks each direct pin against its lock.
@@ -19,6 +19,23 @@
   `doctor.py` drops the `whisper` probe; `faster-whisper` is the only
   documented and installed transcription path. No new runtime proof or
   optional download is claimed.
+- Release verification (2026-12-28): PR #281 final head `aa8a5d6` required
+  checks passed (`validate` run `52328337528`: checks Windows, `optional-tools`,
+  `portability` Ubuntu, `secret-scan`); merged to `main` as `106efa5`
+  (2026-12-28T15:44:55Z); annotated tag `v5.25.36` (tag object `cf63c5a7` →
+  `106efa5`); post-merge `main` `validate` run `52329104540` on `106efa5`
+  passed all jobs. Release workflow `52329366488` passed and published the
+  release at 2026-12-28T15:46:35Z. Downloaded `taktwerk-5.25.36.zip`, 392,508
+  bytes, SHA-256
+  `40b296810f957891dfe0ad94d3987b9cc4462cf29cdff97be86fa2f1b6afc86f`,
+  matched `SHA256SUMS`; `gh attestation verify` passed. Extracted package: 44
+  entries, validator valid and shipped core self-tests passed. Isolated pinned
+  `npx skills add mettbrot0815/taktwerk@v5.25.36 --agent <client> --copy
+  --global -y` for `claude-code`, `codex` and `opencode`: each 1 skill / 43
+  files / v5.25.36 / manifest `6593768…64909`, no maintainer/eval files.
+  Unpinned `npx skills add mettbrot0815/taktwerk` checked with `claude-code`:
+  43 files, v5.25.36. No optional package, model or MSI was installed or
+  downloaded; no new runtime proof is claimed.
 
 ## 5.25.35 - 2026-12-28
 
