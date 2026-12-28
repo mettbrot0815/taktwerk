@@ -68,10 +68,10 @@ One listener, one account, six paid v6.1 jobs (12 takes): low-confidence field e
 **1. Install the skill** with the [Skills CLI](https://github.com/vercel-labs/skills), pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.34 --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.35 --global
 ```
 
-The installer detects supported agents; swap `--agent opencode` or see [install paths and updates](#install-and-updates). Python 3.12+ is needed only for the checkers.
+The installer detects supported clients and prompts for the target; add `--agent <client>` (or `--agent '*'` for every supported client) for a non-interactive install, or see [install paths and updates](#install-and-updates). OpenCode is one supported option among several, not a requirement. Python 3.12+ is needed only for the checkers.
 
 **2. Ask your agent for a song:**
 
@@ -106,17 +106,21 @@ Tighten these lyrics without changing the story:
 <details>
 <summary><strong>Supported agents, pinning, manual install and updates</strong></summary>
 
-Taktwerk follows the open Agent Skills format. **OpenCode is the only host with recorded load and behaviour runs so far**; other format-compatible hosts are untested here. Requirements: an Agent Skills-compatible client, and Python 3.12+ for the checkers. **Windows is the official platform; Linux core checks are best effort (experimental); macOS is not supported.** Optional G2P/audio tools are supported on Windows only. The core is offline and stdlib-only except for the opt-in `check_update.py` GET.
+Taktwerk follows the open Agent Skills format. **Any client that reads Agent Skills can use it; no particular host is required, and OpenCode is one supported install option among several.** Host load and behaviour vary by client and model; no host certification or two-host claim is made, and earlier loading records were gathered on OpenCode only. Requirements: an Agent Skills-compatible client, and Python 3.12+ for the checkers. **Windows is the official platform; Linux core checks are best effort (experimental); macOS is not supported.** Optional G2P/audio tools are supported on Windows only. The core is offline and stdlib-only except for the opt-in `check_update.py` GET.
 
 ```sh
-# pinned release (recommended)
-npx skills add mettbrot0815/taktwerk@v5.25.34 --agent opencode --global
+# pinned release (recommended): installer detects clients and prompts
+npx skills add mettbrot0815/taktwerk@v5.25.35 --global
 
-# omit the tag to follow main; use --project for project scope
-npx skills add mettbrot0815/taktwerk --agent opencode
+# non-interactive: choose one client, or '*' for every supported client
+npx skills add mettbrot0815/taktwerk@v5.25.35 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v5.25.35 --agent '*' --global -y
+
+# optional: follow main instead of the pinned release
+npx skills add mettbrot0815/taktwerk --agent <client> --global
 ```
 
-The skill lives in its own folder, `skills/taktwerk/`; the installer does not copy `.github/`, handovers, maintainer scripts or fixtures. Skip prompts with `--agent opencode --global` (or `hermes-agent`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `cline`, `windsurf`).
+`<client>` is any client id the Skills CLI supports — for example `opencode`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `cline`, `windsurf` or `hermes-agent`. The skill lives in its own folder, `skills/taktwerk/`; the installer does not copy `.github/`, handovers, maintainer scripts or fixtures. The CLI owns the client list and install paths; the table below lists common locations for reference.
 
 | Agent | Project | Global |
 |---|---|---|
@@ -130,16 +134,22 @@ The skill lives in its own folder, `skills/taktwerk/`; the installer does not co
 | Cline | `.cline/skills/taktwerk` | `~/.cline/skills/taktwerk` |
 | Windsurf / Devin Desktop | `.devin/skills/taktwerk` (`.agents/skills/` and legacy `.windsurf/skills/` also read) | `~/.config/devin/skills/taktwerk` (`~/.agents/skills/` also read) |
 
-**Manual install:** clone the public repo and copy or link only `skills/taktwerk/` into your agent's skills directory. Never copy the repository root as the skill folder.
+The Skills CLI may install into a shared compatibility directory instead of the
+native path shown (for example, it installs OpenCode under
+`~/.agents/skills/taktwerk`, which OpenCode reads). Trust the path the installer
+reports; the table is for manual installs and native locations — check your
+client's docs if unsure.
+
+**Manual install:** clone the public repo and copy or link only `skills/taktwerk/` into the skills directory your client reads. Never copy the repository root as the skill folder. Use the global path from the table above, or your client's documented location.
 
 ```sh
 git clone https://github.com/mettbrot0815/taktwerk.git ~/taktwerk
-cp -r ~/taktwerk/skills/taktwerk ~/.config/opencode/skills/taktwerk
+cp -r ~/taktwerk/skills/taktwerk <your-client-skills-dir>/taktwerk
 ```
 
-On Windows: `mklink /J "%USERPROFILE%\.config\opencode\skills\taktwerk" "%USERPROFILE%\taktwerk\skills\taktwerk"`.
+On Windows: `mklink /J "<your-client-skills-dir>\taktwerk" "%USERPROFILE%\taktwerk\skills\taktwerk"`.
 
-Notes: **Codex CLI 0.176.0+ omits skill descriptions from its initial list by default** — invoke `$taktwerk` or set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` if it does not auto-trigger. Reload your client (on OpenCode V2: `/reload` or `opencode reload`) or start a new session; ask `Which skill did you use?` if unsure. If your client does not auto-load skills, tell it to read `skills/taktwerk/SKILL.md` first.
+Notes: **Codex CLI 0.176.0+ omits skill descriptions from its initial list by default** — invoke `$taktwerk` or set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` if it does not auto-trigger. Client-specific extras like that one are optional hints, not requirements. Reload your client (for example `/reload` or `opencode reload` in OpenCode V2, or any reload command your client offers) or restart it; start a new session and ask `Which skill did you use?` if unsure. If your client does not auto-load skills, tell it to read `skills/taktwerk/SKILL.md` first.
 
 **Keep it current:**
 
@@ -229,9 +239,9 @@ skills/taktwerk/             # installable skill (this folder only goes into you
 # repository only (not installed by the Skills CLI, not in the package zip)
 scripts/                     # maintainer tools: package, ranking_form, check_rap_examples
 examples/                    # original regression fixtures; not gold standards
-.github/                     # CI, eval harness and results summaries
+.github/                     # CI, pre-registrations and eval result summaries
 docs/                        # brand assets and maintainer research notes
-archive/                     # frozen historical handovers, backlogs and superseded reports
+archive/                     # frozen history: handovers, backlogs, superseded reports, retired eval harnesses
 README.md, AGENTS.md, CLAUDE.md, HANDOVER.md, RELEASE.md, CONTRIBUTING.md,
 SECURITY.md, CHANGELOG.md, pyproject.toml
 ```

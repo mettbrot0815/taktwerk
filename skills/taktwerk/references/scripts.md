@@ -6,10 +6,10 @@ the host blocks Python, validation is skipped and must be reported as skipped,
 never faked. `doctor.py` reports the Python version, OS support tier and
 optional packages; run it before relying on a script. Each script's `--help` is
 its full reference. Run commands from inside the skill folder; if the host runs
-shell commands in the project/workspace cwd (Claude Code documents this),
-prefix the path with the skill's base directory — Claude Code substitutes
-`${CLAUDE_SKILL_DIR}/scripts/check_song.py`; elsewhere resolve the skill folder
-first. Never run a workspace `scripts/...` file by accident.
+shell commands in the project/workspace cwd, prefix the path with the skill's
+absolute base directory (or the skill-base variable your host provides), for
+example `<skill-dir>/scripts/check_song.py`. Never run a workspace `scripts/...`
+file by accident.
 
 ## check_song.py
 

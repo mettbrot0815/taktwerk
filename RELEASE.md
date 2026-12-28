@@ -83,16 +83,6 @@ python .github/eval/human/make_session_page.py --check
 node .github/eval/human/smoke_session_page.mjs
 python .github/eval/human/make_native_review.py --self-test
 python .github/eval/human/make_native_review.py --check
-python .github/eval/pilot/make_ab_packs.py --self-test
-python .github/eval/pilot/merge_meta.py --self-test
-python .github/eval/pilot/run_pilot.py --self-test
-python .github/eval/suite/run_suite.py --self-test
-python .github/eval/pilot/make_blind.py --self-test
-python .github/eval/pilot/r2/extract.py --self-test
-python .github/eval/pilot/r2/decode.py --self-test
-python .github/eval/pilot/r2/make_packs.py --self-test
-python .github/eval/pilot/r2/make_listener_page.py --self-test
-python .github/eval/pilot/r2/merge.py --self-test
 # Optional tools job (Windows; install from skills/taktwerk/tools/locks/*.lock):
 python skills/taktwerk/scripts/rhyme_lab.py --g2p gruut examples/example-de.txt
 python -c "import av, faster_whisper; print(av.__version__, faster_whisper.__version__)"
@@ -182,11 +172,14 @@ Blockers for option 3, until explicitly closed:
 
 ## 8. After publishing
 
-- [ ] Verify `npx skills add mettbrot0815/taktwerk@v<version> --agent opencode --global`
-      installs only `skills/taktwerk/` from a clean copy (no `.github/`,
-      `HANDOVER.md`, `AGENTS.md`, examples or maintainer scripts), or state
-      that it was not re-verified. Also record whether the unpinned command was
-      checked.
+- [ ] Verify `npx skills add mettbrot0815/taktwerk@v<version> --agent <client> --global -y`
+      in a clean throwaway profile installs only `skills/taktwerk/` (no
+      `.github/`, `HANDOVER.md`, `AGENTS.md`, examples or maintainer scripts).
+      Record the client(s) tested; test at least one non-OpenCode client so a
+      host-neutral claim is not backed by OpenCode alone. OpenCode remains one
+      supported option, not the default or a requirement. State any client not
+      tested, or that the install was not re-verified. Also record whether the
+      unpinned command was checked.
 - [ ] Confirm the release notes and `SKILL.md` version agree, and that the
       release has the zip, `SHA256SUMS` and a verifying attestation.
 - [ ] Update `HANDOVER.md` with what shipped and what is still evidence, not

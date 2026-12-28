@@ -14,31 +14,46 @@ Repository: <https://github.com/mettbrot0815/taktwerk>
 
 ## Install
 
-From the public repo, one command:
+From the public repo, with the [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add mettbrot0815/taktwerk --agent opencode --global
+npx skills add mettbrot0815/taktwerk --global
 ```
+
+The installer detects supported clients and prompts for the target; pass
+`--agent <client>` (or `--agent '*'` for every supported client) for a
+non-interactive install. OpenCode is one supported option among several, not a
+requirement.
 
 Or unzip this package. You get one folder named `taktwerk`.
 
-1. Move it into the skills directory your agent reads:
+1. Move it into the skills directory your client reads. Common locations
+   (examples; the client's own docs are authoritative):
    OpenCode:    `~/.config/opencode/skills/taktwerk`
    Claude Code: `~/.claude/skills/taktwerk`
    Codex:       `~/.agents/skills/taktwerk`
    Cursor:      `~/.cursor/skills/taktwerk`
    Gemini CLI:  `~/.gemini/skills/taktwerk`
-2. If the skill does not appear, reload the host (`/reload` or
-   `opencode reload` in OpenCode V2) or restart it; start a new session for the
-   first task. Ask: `Which skill did you use?` If the answer is `none`, the
-   folder is in the wrong place.
+   Other clients that read the Agent Skills format work too; use the directory
+   they scan for skills.
+2. If the skill does not appear, reload your client (for example `/reload` or
+   `opencode reload` in OpenCode V2, or any reload command your client offers)
+   or restart it; start a new session for the first task. Ask: `Which skill did
+   you use?` If the answer is `none`, the folder is in the wrong place.
 3. Read `TESTING.md` for the 15-minute session and the report form.
+
+The Skills CLI may install into a shared compatibility directory instead of a
+client's native path; trust the path it reports. The list above is for manual
+installs; a client's own docs are authoritative.
 
 Codex CLI 0.176.0+ omits skill descriptions from the initial list by default:
 invoke `$taktwerk` or set `omit_skill_descriptions = false` under `[features]`
-in `~/.codex/config.toml` if it does not auto-trigger. Only OpenCode has
-recorded load and behaviour runs so far; the other hosts are format-compatible
-but untested here (see `references/known-issues.md` §4).
+in `~/.codex/config.toml` if it does not auto-trigger. Client-specific extras
+like that one are optional hints. Taktwerk requires no particular host: any
+client that reads Agent Skills can load it, and OpenCode is one supported
+option. Load and behaviour vary by client and model; no host certification or
+two-host claim is made, and earlier loading records were gathered on OpenCode
+only (see `references/known-issues.md`).
 
 Platform support: Windows is official; Linux is best effort (experimental)
 for the core checkers; macOS is not supported. Optional tools are supported
@@ -75,10 +90,11 @@ then replace the whole `taktwerk` folder. Do not merge old and new files.
 **With the Skills CLI.**
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.34 --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.35 --global
 ```
 
 A release tag is reproducible; omit the tag only if you intend to track `main`.
+Add `--agent <client>` to choose a client without the interactive prompt.
 
 **From a git clone.** The repository keeps the skill in `skills/taktwerk/`;
 pull the repository, then refresh your copy or link to that folder:

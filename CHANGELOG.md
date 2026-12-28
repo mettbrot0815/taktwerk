@@ -1,6 +1,30 @@
 # Changelog
 
-## Unreleased
+## 5.25.35 - 2026-12-28
+
+- **Taktwerk is host-neutral; OpenCode is an install option, not a requirement
+  (owner direction, 2026-12-28; maintenance only, no checker or scoring logic
+  changed).** Active README, TESTING, package README, generated INSTALL text
+  and the release checklist now lead with the host-neutral Skills CLI command
+  (`npx skills add mettbrot0815/taktwerk@v5.25.35 --global`) and explicit
+  `--agent <client>` / `--agent '*'` options instead of defaulting to
+  `--agent opencode`. Manual-install examples use a client-neutral placeholder;
+  the install table and client list keep OpenCode and other clients as
+  supported options. `SKILL.md`, `references/known-issues.md` and
+  `references/scripts.md` no longer treat one client as the default or
+  prerequisite; subagent guidance is capability-based; `SECURITY.md` AST10 is
+  updated. The package self-test guards the host-neutral primary install
+  command and rejects "only OpenCode" wording in packaged install docs.
+  `references/sources.md`: removed the OpenCode-only host row because no active
+  claim depends on it.
+- **Single-client eval harnesses retired.** `.github/eval/pilot/` and
+  `.github/eval/suite/` (which launched the OpenCode CLI, archived its sessions
+  and pinned its provider models) moved frozen to
+  `archive/eval-harness-2026-12/`; their self-tests were removed from
+  `.github/workflows/validate.yml` and `RELEASE.md`; `.github/eval/README.md`,
+  the human runbook path and `SECOND-HOST-LOADING-PREREG-2026-12.md` are marked
+  historical/superseded. Historical eval results, pre-registrations, audits and
+  archive records are unchanged; no eval tooling was added.
 
 - Pre-registered the independent single-song repeatability check in
   `.github/eval/INDEPENDENT-REPEATABILITY-PREREG-2026-12.md` against released
