@@ -139,7 +139,11 @@ when the input has no lyric lines.
   field is stale.
 - `setup_tools.py --all|--g2p <backend>|--audio|--transcribe` — installs
   optional tools (`gruut`, `librosa` + `soundfile`, `faster-whisper`) into
-  `tools/.venv` from the hashed lockfiles in `tools/locks/`. Every optional
+  `tools/.venv` from the hashed lockfiles in `tools/locks/`. Other flags:
+  `--separate` (Demucs, into `tools/.venv-separate`; not in `--all`),
+  `--espeak-portable` (eSpeak NG without admin; adds `phonemizer`),
+  `--venv <path>`, `--upgrade` and `--yes` (skips the prompt; pass it only after
+  the user's explicit yes). Every optional
   install — including gruut in DEEP — needs an explicit yes after naming the
   tool, its pinned lockfile, the target venv and the network/download it
   needs. Preview with `--dry-run`; system binaries are never installed

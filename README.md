@@ -68,7 +68,7 @@ One listener, one account, six paid v6.1 jobs (12 takes): low-confidence field e
 **1. Install the skill** with the [Skills CLI](https://github.com/vercel-labs/skills), pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.35 --global
+npx skills add mettbrot0815/taktwerk@v5.25.36 --global
 ```
 
 The installer detects supported clients and prompts for the target; add `--agent <client>` (or `--agent '*'` for every supported client) for a non-interactive install, or see [install paths and updates](#install-and-updates). OpenCode is one supported option among several, not a requirement. Python 3.12+ is needed only for the checkers.
@@ -110,11 +110,11 @@ Taktwerk follows the open Agent Skills format. **Any client that reads Agent Ski
 
 ```sh
 # pinned release (recommended): installer detects clients and prompts
-npx skills add mettbrot0815/taktwerk@v5.25.35 --global
+npx skills add mettbrot0815/taktwerk@v5.25.36 --global
 
 # non-interactive: choose one client, or '*' for every supported client
-npx skills add mettbrot0815/taktwerk@v5.25.35 --agent <client> --global -y
-npx skills add mettbrot0815/taktwerk@v5.25.35 --agent '*' --global -y
+npx skills add mettbrot0815/taktwerk@v5.25.36 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v5.25.36 --agent '*' --global -y
 
 # optional: follow main instead of the pinned release
 npx skills add mettbrot0815/taktwerk --agent <client> --global
@@ -125,6 +125,7 @@ npx skills add mettbrot0815/taktwerk --agent <client> --global
 | Agent | Project | Global |
 |---|---|---|
 | OpenCode | `.agents/skills/taktwerk` | `~/.config/opencode/skills/taktwerk` |
+| oh-my-pi | not checked | `~/.omp/agent/skills/taktwerk` (seen on omp 19.8.14, 2026-12-28) |
 | Hermes Agent | `.hermes/skills/taktwerk` | `~/.hermes/skills/taktwerk` |
 | Codex | `.agents/skills/taktwerk` | `~/.agents/skills/taktwerk` |
 | Claude Code | `.claude/skills/taktwerk` | `~/.claude/skills/taktwerk` |
@@ -252,11 +253,11 @@ Full method and evidence policy live in [`AGENTS.md`](AGENTS.md) and [`RELEASE.m
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.25.35`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.25.35).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.25.36`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.25.36).**
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.25.35.zip --repo mettbrot0815/taktwerk
+gh attestation verify taktwerk-5.25.36.zip --repo mettbrot0815/taktwerk
 ```
 
 The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).

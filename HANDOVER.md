@@ -22,7 +22,12 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.25.35, merged on `main` 2026-12-28 as
+- **Current version:** Version: 5.25.36, prepared on branch
+  `chore/optional-tools-52536` 2026-12-28; not merged, tagged or released.
+  Optional-tools preview, doctor, docs, Linux-refusal and fallback-removal
+  fixes; tag `v5.25.36` right after merge, since install commands already name
+  it.
+- **Previous version:** 5.25.35, merged on `main` 2026-12-28 as
   `c271597` (PR #279 release prep; the host-neutral work merged earlier as
   `43427c6`, PR #278); annotated tag `v5.25.35` (tag object `69545819` →
   `c271597`); release workflow `52324332877` passed. It makes the active skill,
