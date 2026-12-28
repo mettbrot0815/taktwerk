@@ -22,14 +22,13 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.26.0, merged on `main` 2026-12-28 as
-  `dd5676b` (PR #283); annotated tag `v5.26.0` (tag object `54b6d30a` →
-  `dd5676b`); release workflow `52343600887` passed. Replaces
-  archived gruut with the maintained phonemizer 3.6.0 + eSpeak NG 1.52.0
-  default, raises optional tools to Python 3.13+ (core stays 3.12+), refreshes
-  locks to librosa 1.1.0, CPU-only torch 2.16.0, numpy 2.5.5 and current
-  transitive pins, upgrades lint/CI tooling, and adds real wizard/MP3 CI proof
-  plus a manual heavy proof workflow.
+- **Current version:** Version: 5.26.1, prepared on branch
+  `fix/venv-python-floor-5261` 2026-12-28; not merged, tagged or released.
+  Fixes the review-found upgrade bug by replacing wizard-managed Python 3.12
+  optional venvs with Python 3.13 (and refusing incompatible custom `--venv`
+  paths early), narrows the optional support claim to Python 3.13 exactly,
+  and updates active eval references from removed gruut to phonemizer.
+  Tag `v5.26.1` after merge and verification.
 - **Latest published release: `v5.26.0`** (published 2026-12-28T17:05:49Z).
   Asset `taktwerk-5.26.0.zip` is 385,517 bytes, SHA-256
   `67c7c942e1ea3f248c31fe7a0964e92f7fdd00de08258c0366a060520431d8a5`
@@ -213,7 +212,7 @@ optional download. Released and verified on 2026-12-28.
 **This pass (5.26.0, 2026-12-28)** is optional-toolchain maintenance and
 proof only: owner approved "go with your recommendation" after the live
 tool-landscape research. Removes archived gruut, makes phonemizer + eSpeak NG
-the default, raises optional tools to Python 3.13+, refreshes hash-locked
+the default, raises optional tools to Python 3.13, refreshes hash-locked
 dependencies and dev/CI tools, and adds runtime proof for the real wizard,
 phonemizer/eSpeak, MP3, transcription and Demucs paths. No new methodology,
 craft rule, scorer, checker logic or eval tooling; no Suno render, credits or
@@ -267,7 +266,7 @@ spend or releases.
   `torch.cuda.is_available()` was false, no GPU work was run. No Suno render
   or credits were used; model/MSI downloads happen only in explicit proof
   runs/installs. Archived gruut was removed; optional tools now require
-  Windows and Python 3.13+. Owner-side proof TODO statuses are updated in
+  Windows and Python 3.13. Owner-side proof TODO statuses are updated in
   `OPTIONAL-TOOLS-PROOF-TODO-2026-12-28.md`; remaining open runtime targets
   are the full model-revision/hash ledger (OT-12/OT-13), independent repeat
   evidence and the optional `beat_this` benchmark, which was not added in

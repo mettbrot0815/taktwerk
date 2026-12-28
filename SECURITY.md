@@ -72,7 +72,7 @@ affected version/tag, a minimal reproduction, and the impact you observed.
   verified release instead of treating "update available" as a trusted update.
 - **Windows is the official platform; Linux core is best effort / experimental;**
   **macOS is not supported.** Optional G2P/audio tools are Windows-only and
-  require Python 3.13+. The default G2P path is `phonemizer` 3.6.0 with eSpeak
+  require Python 3.13. The default G2P path is `phonemizer` 3.6.0 with eSpeak
   NG 1.52.0 (the archived `gruut` backend was removed in 5.26.0); stress/IPA
   output is a candidate hint, not a verdict.
 

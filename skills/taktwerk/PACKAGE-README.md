@@ -58,7 +58,7 @@ only (see `references/known-issues.md`).
 
 Platform support: Windows is official; Linux is best effort (experimental)
 for the core checkers; macOS is not supported. Optional tools are supported
-on Windows only and require Python 3.13+. Python 3.12+ is needed for the core
+on Windows only and require Python 3.13. Python 3.12+ is needed for the core
 checkers. The core needs no packages. Optional G2P, audio and transcription
 tools install into `tools/.venv` on Windows after an explicit yes (the install
 uses the network; `--all` also extracts the pinned portable eSpeak NG MSI when
@@ -93,7 +93,7 @@ then replace the whole `taktwerk` folder. Do not merge old and new files.
 **With the Skills CLI.**
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.26.0 --global
+npx skills add mettbrot0815/taktwerk@v5.26.1 --global
 ```
 
 A release tag is reproducible; omit the tag only if you intend to track `main`.

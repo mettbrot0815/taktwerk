@@ -34,7 +34,7 @@ tools/.venv/Scripts/python.exe -m pip install -r tools/audio/requirements.txt
 tools/.venv/Scripts/python.exe -m pip install -r tools/audio/requirements-transcribe.txt
 ```
 
-Windows is the only supported platform and optional tools require Python 3.13+
+Windows is the only supported platform and optional tools require Python 3.13
 (the core stays Python 3.12+); Linux and macOS are not supported. `--all`
 installs the audio and transcription stacks together with phonemizer. Demucs
 4.1.0 is installed only with `--separate`, into `tools/.venv-separate`, with

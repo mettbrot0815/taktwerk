@@ -24,7 +24,7 @@ The promise being tested: **German that sounds German.**
   to install. Run `python scripts/doctor.py` to check first (Windows:
   `py -3.12 scripts/doctor.py` if plain `python` resolves older). It reports
   the OS support tier and whether the Python is new enough for optional tools.
-- Optional, Windows-supported and Python 3.13+: `python scripts/setup_tools.py
+- Optional, Windows-supported and Python 3.13: `python scripts/setup_tools.py
   --all --dry-run` previews what `--all` would install into `tools/.venv`:
   German IPA (`phonemizer` + eSpeak NG), audio take analysis (`librosa`) and
   transcription (`faster-whisper`). `--all` extracts the pinned portable eSpeak
@@ -40,7 +40,7 @@ Use the public repo: <https://github.com/mettbrot0815/taktwerk>
 With the Skills CLI, pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.26.0 --global
+npx skills add mettbrot0815/taktwerk@v5.26.1 --global
 ```
 
 The installer detects supported clients and prompts for the target; pass
@@ -81,7 +81,7 @@ python scripts/setup_tools.py --all
 The preview lists the pinned packages and paths. The install uses the network,
 creates `tools/.venv` and asks for an explicit yes before downloading; it never
 touches your system Python. Optional tools are supported on Windows only and
-require Python 3.13+. On Windows use `tools/.venv/Scripts/python.exe` for
+require Python 3.13. On Windows use `tools/.venv/Scripts/python.exe` for
 `rhyme_lab.py --g2p phonemizer` and `tools/audio/take_check.py`.
 
 ## Keeping it current

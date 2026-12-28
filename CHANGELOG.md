@@ -1,5 +1,26 @@
 # Changelog
 
+## 5.26.1 - 2026-12-28
+
+- **Fix upgrade path for existing Python 3.12 optional venvs (review
+  finding).** `setup_tools.py` now reads each existing target venv's
+  `pyvenv.cfg`. Wizard-managed `tools/.venv` / `tools/.venv-separate` created
+  by v5.25.x on Python 3.12 are shown in the preview as `replace:` and are
+  recreated with Python 3.13 after consent, instead of being reused and
+  failing inside pip on `librosa==1.1.0`. A custom `--venv` whose Python is not
+  3.13 is refused before any download with a clear remove-or-fresh-path
+  message. Self-tests cover `pyvenv.cfg` parsing, outdated-venv detection,
+  managed vs custom paths and the preview `replace:` line.
+- **Optional Python support claim narrowed to Python 3.13.** The predicate,
+  messages and docs now say Python 3.13 (not 3.13+): `editdistance` in the
+  epitran lock has no cp314 Windows wheel and `onnxruntime` has no cp315
+  wheel; 3.14/3.15 are not claimed until per-minor locks and proofs exist.
+  The core still supports Python 3.12+.
+- **Active eval references fixed.** Manual case R1 now uses
+  `rhyme_lab.py --g2p phonemizer`, and `score_rhyme_tool.py` no longer accepts
+  the removed `gruut` backend. `G2P-BASELINE.md`, `TOOL-MAPPING.md` and
+  `RESULTS.md` remain frozen history.
+
 ## 5.26.0 - 2026-12-28
 
 - **Optional tools modernized; archived gruut removed.** The default G2P is
@@ -10,7 +31,7 @@
   and `--espeak-portable` forces it. `--g2p gruut`, its lock and its docs are
   removed (`rhasspy/gruut` archived, last push 2024-11-15, latest 2.4.0 from
   2024-07-03, 29 open issues). `epitran` 1.36.0 stays an optional alternative.
-  Optional tools now require Windows and Python 3.13+ (core stays Python
+  Optional tools now require Windows and Python 3.13 (core stays Python
   3.12+); `setup_tools.py` refuses installs below 3.13 and `doctor.py` reports
   the optional-Python status.
 - **Refreshed locks and toolchain.** All optional locks are now
