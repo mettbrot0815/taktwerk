@@ -51,7 +51,7 @@ jobs:
           with zipfile.ZipFile(path) as archive:
               assert archive.testzip() is None, "corrupt zip"
               names = archive.namelist()
-              assert len(names) == 43, f"expected 43 entries, got {len(names)}"
+              assert len(names) == 44, f"expected 44 entries, got {len(names)}"
               assert "taktwerk/INSTALL.txt" in names and "taktwerk/SKILL.md" in names
           print(f"package ok: {path} ({len(names)} entries)")
           PY
