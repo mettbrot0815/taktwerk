@@ -1,6 +1,6 @@
 # Known issues and evidence limits
 
-Last checked: 2026-12-26. This is the dated register behind the warning block
+Last checked: 2026-12-28. This is the dated register behind the warning block
 in `SKILL.md`. Facts trace to a row in `sources.md` or to the repository's own
 records; practice is labelled practice; judgement is opinion. Suno changes
 models, the picker and prices faster than a text file. If anything here decides
