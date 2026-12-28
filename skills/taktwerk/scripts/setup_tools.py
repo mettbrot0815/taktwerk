@@ -23,7 +23,7 @@ faster-whisper 1.2.1 still passes `metadata_errors`, which PyAV 19 removed.
 Every install goes through the hashed lockfiles in tools/locks/, generated
 from the exact direct pins in tools/requirements-g2p.txt and
 tools/audio/requirements*.txt with:
-  uv pip compile --python-version 3.13 --generate-hashes \
+  uv pip compile --python-version 3.13 --upgrade --generate-hashes \
       --output-file tools/locks/<group>.lock <direct requirements>
 These are Windows-targeted locks for the optional stack. Bump a direct pin,
 regenerate that group's lock, and re-run --self-test. Confirmation is asked
@@ -50,7 +50,7 @@ from pathlib import Path
 # Direct dependencies are pinned exactly in tools/requirements-g2p.txt and
 # tools/audio/requirements*.txt (the single source). Full transitive closures
 # with hashes live in tools/locks/<group>.lock, generated from those files:
-#   uv pip compile --python-version 3.13 --generate-hashes ...
+#   uv pip compile --python-version 3.13 --upgrade --generate-hashes ...
 # installs always use --require-hashes against these locks.
 LOCKS = {
     "phonemizer": "phonemizer.lock",
