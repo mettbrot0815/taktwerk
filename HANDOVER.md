@@ -22,44 +22,40 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.25.36, merged on `main` 2026-12-28 as
-  `106efa5` (PR #281); annotated tag `v5.25.36` (tag object `cf63c5a7` →
-  `106efa5`); release workflow `52329366488` passed. It fixes optional-tools
-  dry-run previews, self-test pin checks, `doctor.py` reporting (including
-  `.venv-separate` and hash-verified portable eSpeak), Linux refusal in the
+- **Current version:** Version: 5.26.0, prepared on branch
+  `chore/tools-5.26.0` 2026-12-28; not merged, tagged or released. Replaces
+  archived gruut with the maintained phonemizer 3.6.0 + eSpeak NG 1.52.0
+  default, raises optional tools to Python 3.13+ (core stays 3.12+), refreshes
+  locks to librosa 1.1.0, torch 2.16.0, numpy 2.5.5 and current transitive
+  pins, upgrades lint/CI tooling, and adds real wizard/MP3 CI proof plus a
+  manual heavy proof workflow. Tag `v5.26.0` after proofs and merge.
+- **Previous version:** 5.25.36, merged on `main` 2026-12-28 as `106efa5`
+  (PR #281); annotated tag `v5.25.36` (tag object `cf63c5a7` → `106efa5`);
+  release workflow `52329366488` passed. It fixed optional-tools dry-run
+  previews, self-test pin checks, `doctor.py` reporting, Linux refusal in the
   wizard, removal of the undocumented `openai-whisper` fallback, and docs.
-  No checker, scoring or runtime optional-tools proof changed; no optional
-  package, model or MSI was installed or downloaded for this release.
 - **Latest published release: `v5.25.36`** (published 2026-12-28T15:46:35Z).
   Asset `taktwerk-5.25.36.zip` is 392,508 bytes, SHA-256
   `40b296810f957891dfe0ad94d3987b9cc4462cf29cdff97be86fa2f1b6afc86f`
   (`SHA256SUMS` matched; `gh attestation verify` passed); isolated pinned
-  Skills CLI installs in throwaway profiles for `claude-code`, `codex` and
-  `opencode` each installed 1 skill / 43 files / v5.25.36 with manifest
-  `6593768…64909` and no maintainer/eval files; unpinned install also checked.
-  Release notes carry the changelog, asset hash and limits.
+  Skills CLI installs for `claude-code`, `codex` and `opencode` each
+  installed 1 skill / 43 files / v5.25.36 with manifest `6593768…64909` and no
+  maintainer/eval files. Release notes carry the changelog, asset hash and
+  limits.
 - **Release commit:** `106efa5` on `main` (PR #281 merge; tag target). CI on
-  validated head `aa8a5d6` passed `checks (windows-latest)`, `optional-tools`,
-  `portability (ubuntu-latest)` and `secret-scan` (run `52328337528`); the
-  post-merge `main` `validate` run `52329104540` on `106efa5` passed all jobs.
-  No open issues at check time; this evidence update is docs-only.
-- **Previous version:** 5.25.35, merged on `main` 2026-12-28 as `c271597`
-  (PR #279 release prep; host-neutral work `43427c6`, PR #278); annotated tag
-  `v5.25.35` (tag object `69545819` → `c271597`); release workflow
-  `52324332877` passed. It made the active skill, package and install/update
-  docs host-neutral: any Agent Skills client works, OpenCode remains one
-  supported install option among several, and the single-client eval harnesses
-  are retired to `archive/eval-harness-2026-12/`. Asset `taktwerk-5.25.35.zip`:
-  391,073 bytes, SHA-256
-  `4b1fb5a8a54acb8e4ccc53248e9b80eacf580c5ae5b4d7cb077d9181d82d999a`;
-  checksum and attestation verified.
+  validated head `aa8a5d6` passed all four required checks (run
+  `52328337528`); post-merge `validate` run `52329104540` on `106efa5` passed.
+- **Previous-previous version:** 5.25.35, annotated tag on `c271597` (release
+  workflow `52324332877`); made the active skill, package and install/update
+  docs host-neutral, with OpenCode retained as one supported install option
+  and single-client eval harnesses retired to `archive/eval-harness-2026-12/`.
 
 ## 3. Repository layout
 
-- **Shipped (`skills/taktwerk/`, 43 files):** `SKILL.md`, `references/`,
+- **Shipped (`skills/taktwerk/`, 42 files):** `SKILL.md`, `references/`,
   stdlib-only `scripts/`, optional `tools/`, `TESTING.md`, `PACKAGE-README.md`,
   `THIRD-PARTY.md`, `LICENSE`. `scripts/package.py` builds
-  `dist/taktwerk-<version>.zip` (44 entries: adds `INSTALL.txt`, renames
+  `dist/taktwerk-<version>.zip` (43 entries: adds `INSTALL.txt`, renames
   `PACKAGE-README.md` to `README.md`).
 - **Repository-only:** `scripts/` (maintainer tools), `examples/` (original
   fixtures/teaching drafts, not gold standards), `.github/` (CI,
@@ -209,6 +205,15 @@ wizard, removal of the undocumented `openai-whisper` fallback, and docs. No
 new methodology, evidence claim, scorer, checker logic, runtime proof or
 optional download. Released and verified on 2026-12-28.
 
+**This pass (5.26.0, 2026-12-28)** is optional-toolchain maintenance and
+proof only: owner approved "go with your recommendation" after the live
+tool-landscape research. Removes archived gruut, makes phonemizer + eSpeak NG
+the default, raises optional tools to Python 3.13+, refreshes hash-locked
+dependencies and dev/CI tools, and adds runtime proof for the real wizard,
+phonemizer/eSpeak, MP3, transcription and Demucs paths. No new methodology,
+craft rule, scorer, checker logic or eval tooling; no Suno render, credits or
+audio upload.
+
 **Allowed:** bug fixes with regression tests; pre-registrations; minimal round-2
 analysis; documentation/consistency maintenance; recording evidence and release
 verification. **Still frozen:** new methodology or craft-rule collections,
@@ -242,14 +247,25 @@ spend or releases.
 - **2026-12-25 songs:** both delivered with approved v6.1 takes; no more renders
   needed; no audio download requested or authorized; accounting closed by the
   owner — do not reopen.
-- **Optional tools (owner-side review, 2026-12-28):** only gruut and the
-  librosa synthetic self-test have pinned-environment runtime proof in the
-  optional-tools CI job. `phonemizer` + eSpeak NG, `epitran`, Demucs, portable
-  eSpeak extraction, the `setup_tools.py` wizard install path and ASR/model
-  gates are not yet proven end-to-end. 5.25.36 fixes previews, doctor reporting
-  and docs only; owner-side review and proof TODO target a follow-up patch
-  (5.25.37 or later). No optional package, model or MSI download was made for
-  this release.
+- **Optional tools (owner-side review, 2026-12-28; 5.26.0):** proven on head
+  `3a5c0e1` by PR CI run `52342628245` (all four jobs; optional-tools on
+  Python 3.13.17 through the real wizard `--all --yes`, portable eSpeak MSI,
+  phonemizer stress regression, WAV+MP3 self-test, transcription import) and
+  manual `optional-tools-proof.yml` run `52342653213`: phonemizer stress marks,
+  epitran 1.36.0 transliteration, `torch 2.16.0`/`numpy 2.5.5` in the separate
+  venv, tiny model gate failed closed with fresh cache, faster-whisper `base`
+  transcript, `large-v3-turbo` alignment 17/18 tokens (share 0.944), and
+  Demucs `--separate` producing vocals (active share 1.0) with a 2-segment
+  transcript. The same stack was reproduced locally in isolated TESTENV on
+  Python 3.13.15. Demucs uses CPU-only torch and `--device cpu`;
+  `torch.cuda.is_available()` was false, no GPU work was run. No Suno render
+  or credits were used; model/MSI downloads happen only in explicit proof
+  runs/installs. Archived gruut was removed; optional tools now require
+  Windows and Python 3.13+. Owner-side proof TODO statuses are updated in
+  `OPTIONAL-TOOLS-PROOF-TODO-2026-12-28.md`; remaining open runtime targets
+  are the full model-revision/hash ledger (OT-12/OT-13), independent repeat
+  evidence and the optional `beat_this` benchmark, which was not added in
+  5.26.0.
 - **Not run:** blind round 2; native read-aloud/rap review; human-listened render
   study; native-labelled checker study. No active blocker or hold remains
   (owner, 2026-12-26); these are open optional studies, not blocked. Each still

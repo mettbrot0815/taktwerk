@@ -454,11 +454,12 @@ def separate_vocals(path: Path) -> Path:
 
     Returns the vocals.wav path. The temp folder is left for the caller to
     inspect or delete; separation on CPU takes roughly 1.5x track length.
+    Always passes `--device cpu`: Taktwerk must not occupy the user's GPU.
     """
     import subprocess
 
-    # Demucs lives in its own venv (torch 2.2.2 + NumPy 1.x); prefer it over
-    # the interpreter running this script, which may have neither installed.
+    # Demucs lives in its own venv to isolate torch-scale dependencies; prefer
+    # it over the interpreter running this script, which may not have Demucs.
     demucs_python = _demucs_python()
     out_dir = Path(tempfile.mkdtemp(prefix="taktwerk-stems-"))
     try:
@@ -467,6 +468,8 @@ def separate_vocals(path: Path) -> Path:
                 str(demucs_python),
                 "-m",
                 "demucs",
+                "--device",
+                "cpu",
                 "--two-stems",
                 "vocals",
                 "-o",
@@ -878,6 +881,37 @@ def self_test(lite: bool = False) -> int:
                 assert _same_interpreter(shared_scripts / "python.exe")
         finally:
             sys.executable = original_exe
+    # Vocal separation must stay on CPU even when a CUDA GPU is present: this
+    # tool runs locally beside the user's own GPU work and must never claim it.
+    import subprocess as _subprocess
+
+    captured: list[list[str]] = []
+    created_dirs: list[Path] = []
+
+    def fake_demucs_run(command, **kwargs):
+        captured.append([str(part) for part in command])
+        out_dir = Path(command[command.index("-o") + 1])
+        vocal = out_dir / "htdemucs" / "speech" / "vocals.wav"
+        vocal.parent.mkdir(parents=True, exist_ok=True)
+        vocal.write_bytes(b"")
+        created_dirs.append(out_dir)
+        return _subprocess.CompletedProcess(command, 0)
+
+    try:
+        with (
+            mock.patch.object(
+                sys.modules[__name__], "_demucs_python", return_value=Path("sep-python")
+            ),
+            mock.patch.object(_subprocess, "run", side_effect=fake_demucs_run),
+        ):
+            produced = separate_vocals(Path("fake.wav"))
+        assert produced.is_file(), produced
+        command = captured[0]
+        assert "--device" in command, command
+        assert command[command.index("--device") + 1] == "cpu", command
+    finally:
+        for directory in created_dirs:
+            shutil.rmtree(directory, ignore_errors=True)
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0
@@ -897,6 +931,20 @@ def self_test(lite: bool = False) -> int:
         assert abs(data["tempo"] - 90) <= 8 or abs(data["tempo"] - 180) <= 8, data["tempo"]
         assert data["beats"] >= 8, data
         assert data["first_beat"] is not None
+        # MP3 round-trip: the pinned audio stack must decode an MP3 take without
+        # a system ffmpeg. Write the same click track as MP3 via libsndfile.
+        import soundfile as sf
+
+        samples, sample_rate = sf.read(str(click), dtype="float32")
+        mp3 = Path(tmp) / "click.mp3"
+        sf.write(str(mp3), samples, sample_rate, format="MP3")
+        mp3_data = analyze(mp3, bpm=90, meter=(4, 4))
+        assert 7.5 <= mp3_data["duration"] <= 8.5, mp3_data
+        assert abs(mp3_data["tempo"] - 90) <= 8 or abs(mp3_data["tempo"] - 180) <= 8, mp3_data[
+            "tempo"
+        ]
+        assert mp3_data["beats"] >= 8, mp3_data
+        assert mp3_data["first_beat"] is not None
         tone = Path(tmp) / "tone.wav"
         silence = Path(tmp) / "silence.wav"
         for target, amplitude in ((tone, 16000), (silence, 0)):

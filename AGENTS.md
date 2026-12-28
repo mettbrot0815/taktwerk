@@ -65,8 +65,8 @@ is issue-only: never push work to its `main`.
   platform; Linux is best effort / experimental, covered by core CI and
   reported as such by `doctor.py`; macOS is not supported. This is an
   operating-system support claim, not engine portability.
-- **No unprompted downloads.** Every optional install — gruut in DEEP, G2P
-  backends, audio tools, models — needs an explicit user yes after naming the
+- **No unprompted downloads.** Every optional install — phonemizer + eSpeak NG
+  in DEEP, G2P backends, audio tools, models — needs an explicit user yes after naming the
   tool, its pinned lockfile, the target venv and the network/download it
   needs. A lyric request is not consent to install software.
 - **Know which claim you are making.**
@@ -133,8 +133,12 @@ is issue-only: never push work to its `main`.
   (official); a separate `portability` job runs the same stdlib core checks on
   Ubuntu on every PR, `main` push and manual run, as best effort
   (experimental). macOS is not supported and does not run in CI. A second
-  Windows `optional-tools` job installs gruut/librosa/faster-whisper (pip
-  wheels cached by lock hash) and runs the G2P and audio smoke tests. Secret
+  Windows `optional-tools` job (Python 3.13) installs through
+  `setup_tools.py --all --yes` (phonemizer + portable eSpeak NG, audio and
+  faster-whisper from hashed locks; pip wheels cached by lock hash) and runs
+  the G2P, audio/MP3 and transcription-import smoke tests. A manual
+  `optional-tools-proof.yml` dispatch covers epitran, faster-whisper model
+  downloads/alignment and Demucs `--separate` on generated speech. Secret
   scanning runs in pre-commit and in the dedicated CI `secret-scan` job. No
   skipped steps. `portability (ubuntu-latest)`, `optional-tools` and
   `secret-scan` are required checks alongside the Windows core job. Changing
@@ -197,8 +201,8 @@ is issue-only: never push work to its `main`.
 - [ ] Do `check_jobs`, `check_update`, `rhyme_lab`, `flow_check`,
       `pronunciation_sheet`, `setup_tools` and `package` still pass
       `--self-test`?
-- [ ] Does the optional CI job still pass `rhyme_lab --g2p gruut` and the audio
-      self-test?
+- [ ] Does the optional CI job still pass the wizard install,
+      `rhyme_lab --g2p phonemizer` stress checks and the audio/MP3 self-test?
 - [ ] If a second reader was run, did it get the brief, text and checker output,
       and did the answer report what was rejected?
 - [ ] Does `package.py` produce a zip with no caches or git data?

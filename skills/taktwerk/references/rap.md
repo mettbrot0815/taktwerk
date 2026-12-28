@@ -560,10 +560,10 @@ renamed. Rhyme is an ear task, and in rap it is the main one.
 
 `rhyme_lab.py` is a candidate finder, not a verdict. The default groups by
 written vowel and quantity; lexical stress is unknown in that mode. With
-`--g2p gruut`, `--g2p phonemizer`, or `--g2p epitran` (no stress marks), it
-anchors the candidate at the last
-stress-marked IPA vowel when the backend supplies stress. If stress is absent,
-it falls back to the last vowel and labels the result unknown. Shared stems,
+`--g2p phonemizer` (maintained default) or `--g2p epitran` (no stress marks),
+it anchors the candidate at the last stress-marked IPA vowel when the backend
+supplies stress. If stress is absent, it falls back to the last vowel and
+labels the result unknown. Shared stems,
 productive suffixes and compound elements are labelled as echo hints (`stem`,
 `suffix`, `element`), not `exact` rhymes. It still cannot hear final
 devoicing, a performer's vowel collapse, accent, cadence or whether the word
