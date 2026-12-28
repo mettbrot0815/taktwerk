@@ -14,7 +14,7 @@ The promise being tested: **German that sounds German.**
 ## What you need
 
 - Any Agent Skills-compatible client: OpenCode, Claude Code, Codex, Gemini CLI,
-  Cursor, GitHub Copilot, Cline, Windsurf or any other client that reads the
+  Cursor, GitHub Copilot, Cline, Windsurf, oh-my-pi or any other client that reads the
   [Agent Skills](https://agentskills.io) format. No particular client is
   required; OpenCode is one supported install option among several.
 - Windows is the official supported platform. Linux is best effort
@@ -39,7 +39,7 @@ Use the public repo: <https://github.com/mettbrot0815/taktwerk>
 With the Skills CLI, pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.35 --global
+npx skills add mettbrot0815/taktwerk@v5.25.36 --global
 ```
 
 The installer detects supported clients and prompts for the target; pass

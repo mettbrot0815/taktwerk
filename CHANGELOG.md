@@ -1,5 +1,25 @@
 # Changelog
 
+## 5.25.36 - 2026-12-28
+
+- **Optional-tools maintenance (not yet released).** `setup_tools.py --dry-run`
+  no longer prints a `create:` line twice or announces `tools/.venv` for
+  `--separate` alone, and now previews the portable eSpeak download. Its
+  self-test covers the preview and checks each direct pin against its lock.
+  `doctor.py` also reports `av`, `demucs`, `torch` and `tools/.venv-separate`,
+  and counts a portable eSpeak DLL only when it matches the pinned hash. Docs:
+  Demucs row, `--separate` install steps, missing wizard flags, the phonemizer
+  venv claim, and the oh-my-pi global skill path. No optional package or model
+  was installed or run; no new runtime proof is claimed.
+- **Linux refused by the wizard; `openai-whisper` fallback removed.**
+  `setup_tools.py` now exits with a clear Windows-only message for Linux as
+  well as macOS on install and dry-run paths; `--help` and `--self-test` stay
+  platform-neutral so Ubuntu `portability` CI still exercises the self-test.
+  `take_check.py` drops the undocumented `openai-whisper` fallback, and
+  `doctor.py` drops the `whisper` probe; `faster-whisper` is the only
+  documented and installed transcription path. No new runtime proof or
+  optional download is claimed.
+
 ## 5.25.35 - 2026-12-28
 
 - **Taktwerk is host-neutral; OpenCode is an install option, not a requirement
