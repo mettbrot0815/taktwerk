@@ -55,8 +55,10 @@ Supported platforms: Windows is official; Linux is best effort (experimental)
 for the core checkers; macOS is not supported. Python 3.12+ is needed for the
 checkers. The core needs no
 packages and is offline except the opt-in update check.
-Optional G2P/audio: python scripts/setup_tools.py --all --dry-run to preview;
-installs use the network and need your explicit yes.
+Optional G2P/audio/transcription tools need Windows and Python 3.13+:
+python scripts/setup_tools.py --all --dry-run to preview; installs use hash-locked
+pip packages plus the SHA-256-pinned portable eSpeak NG MSI when needed, and
+need your explicit yes.
 Update check (read-only, one GET): python scripts/check_update.py
 """
 
@@ -73,7 +75,6 @@ FILES = (
     ("tools/audio/requirements.txt", "tools/audio/requirements.txt"),
     ("tools/audio/requirements-transcribe.txt", "tools/audio/requirements-transcribe.txt"),
     ("tools/requirements-g2p.txt", "tools/requirements-g2p.txt"),
-    ("tools/locks/gruut.lock", "tools/locks/gruut.lock"),
     ("tools/locks/phonemizer.lock", "tools/locks/phonemizer.lock"),
     ("tools/locks/epitran.lock", "tools/locks/epitran.lock"),
     ("tools/locks/audio.lock", "tools/locks/audio.lock"),
@@ -159,7 +160,7 @@ def self_test() -> int:
             assert "taktwerk/TESTING.md" in names
             assert "taktwerk/scripts/check_song.py" in names
             assert "taktwerk/scripts/check_update.py" in names
-            assert "taktwerk/tools/locks/gruut.lock" in names
+            assert "taktwerk/tools/locks/phonemizer.lock" in names
             assert "taktwerk/tools/requirements-g2p.txt" in names
             assert "taktwerk/scripts/validate_skill.py" in names
             assert not any(name.startswith("taktwerk/examples/") for name in names)

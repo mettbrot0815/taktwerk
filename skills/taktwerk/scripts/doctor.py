@@ -31,7 +31,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from setup_tools import espeak_portable_present, venv_python
+from setup_tools import espeak_portable_present, optional_python_supported, venv_python
 
 CORE = (
     "SKILL.md",
@@ -46,7 +46,7 @@ CORE = (
     "scripts/validate_skill.py",
 )
 OPTIONAL = {
-    "g2p": ("gruut", "gruut_lang_de", "phonemizer", "epitran"),
+    "g2p": ("phonemizer", "epitran"),
     "audio": ("librosa", "soundfile", "numpy", "av", "faster_whisper"),
     "separation": ("demucs", "torch"),
 }
@@ -257,6 +257,7 @@ def report() -> dict:
         "version": skill_version(),
         "python": sys.version.split()[0],
         "python_ok": python_ok(),
+        "optional_python_ok": optional_python_supported(),
         "platform": sys.platform,
         "support_tier": tier,
         "support_note": note,
@@ -289,6 +290,7 @@ def self_test() -> int:
     assert data["skill"] == "taktwerk"
     assert isinstance(data["version"], str) and data["version"]
     assert isinstance(data["python_ok"], bool)
+    assert isinstance(data["optional_python_ok"], bool)
     assert python_ok((3, 11, 9)) is False
     assert python_ok((3, 12, 0)) is True
     assert python_ok((3, 13, 1)) is True
@@ -331,6 +333,11 @@ def self_test() -> int:
 def print_human(data: dict) -> None:
     print(f"{data['skill']} {data['version']}")
     print(f"  python {data['python']}  {'OK' if data['python_ok'] else 'needs 3.12+'}")
+    if data["optional_tools_supported"]:
+        print(
+            "  optional tools python: "
+            + ("OK (3.13+)" if data["optional_python_ok"] else "needs Python 3.13+")
+        )
     print(f"  platform {data['platform']}  support: {data['support_tier']}")
     print(f"  {data['support_note']}")
     print(

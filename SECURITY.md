@@ -70,11 +70,11 @@ affected version/tag, a minimal reproduction, and the impact you observed.
 - **`check_update.py` is advisory.** It authenticates transport (HTTPS-only
   redirects) but compares against a fetched branch/tag; install a pinned,
   verified release instead of treating "update available" as a trusted update.
--- **Windows is the official platform; Linux core is best effort / experimental;**
-  **macOS is not supported.** Optional G2P/audio tools are Windows-only. The
-  default `gruut` backend is
-  archived upstream (2025-10-06); stress/IPA output is a candidate hint, not a
-  verdict.
+- **Windows is the official platform; Linux core is best effort / experimental;**
+  **macOS is not supported.** Optional G2P/audio tools are Windows-only and
+  require Python 3.13+. The default G2P path is `phonemizer` 3.6.0 with eSpeak
+  NG 1.52.0 (the archived `gruut` backend was removed in 5.26.0); stress/IPA
+  output is a candidate hint, not a verdict.
 
 ## OWASP Agentic Skills Top 10 (AST10) self-check
 

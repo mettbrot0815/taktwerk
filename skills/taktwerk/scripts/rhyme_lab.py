@@ -5,7 +5,7 @@ Usage:
   python rhyme_lab.py song.txt
   python rhyme_lab.py --internal song.txt
   python rhyme_lab.py --index study/
-  python rhyme_lab.py --g2p gruut song.txt
+  python rhyme_lab.py --g2p phonemizer song.txt
   python rhyme_lab.py --json song.txt
   python rhyme_lab.py --self-test
 
@@ -15,9 +15,8 @@ provides stress marks. An unmarked transcription falls back to its last vowel
 and is labelled unknown. Neither path decides whether a rhyme works in a
 performance. Read it aloud.
 
-Optional: gruut + gruut-lang-de (Python phoneme data, requested with eSpeak
-phonemes), phonemizer + eSpeak NG, or epitran. Stdlib only for the core;
-Python 3.12+.
+Optional: phonemizer + eSpeak NG (maintained default) or epitran. Stdlib only
+for the core; Python 3.12+. The archived gruut backend was removed in 5.26.0.
 """
 
 import contextlib
@@ -479,20 +478,6 @@ def backend(name: str):
     if name in ("", "none"):
         return None
     try:
-        if name == "gruut":
-            from gruut import sentences
-
-            def gruut_backend(word: str) -> str:
-                parts = []
-                # Gruut's default German lexicon often omits stress marks.
-                # Its eSpeak phoneme mode supplies suprasegmentals where available.
-                for sentence in sentences(word, lang="de-de", espeak=True):
-                    for item in sentence:
-                        if item.phonemes:
-                            parts.extend(item.phonemes)
-                return "".join(parts)
-
-            return gruut_backend
         if name == "phonemizer":
             from phonemizer import phonemize
             from phonemizer.backend.espeak.wrapper import EspeakWrapper
@@ -513,10 +498,16 @@ def backend(name: str):
         if name == "epitran":
             import epitran
 
-            return epitran.Epitran("deu-Latn").transliterate
+            try:
+                return epitran.Epitran("deu-Latn").transliterate
+            except UnicodeDecodeError as exc:
+                raise SystemExit(
+                    "epitran could not read its German data under the current Windows code page; "
+                    "set PYTHONUTF8=1 and retry (or use --g2p phonemizer)"
+                ) from exc
     except ImportError as exc:
         raise SystemExit(f"--g2p {name} is not installed: {exc}") from exc
-    raise SystemExit(f"unknown --g2p backend {name!r}; use gruut, phonemizer or epitran")
+    raise SystemExit(f"unknown --g2p backend {name!r}; use phonemizer or epitran")
 
 
 def self_test() -> int:
@@ -624,6 +615,27 @@ def self_test() -> int:
         assert "limit" in str(exc), exc
     else:
         raise AssertionError("string echo limit was accepted")
+    # Epitran's panphon data load can fail under a Windows cp1252 code page;
+    # the backend must name the UTF-8-mode workaround instead of a raw traceback.
+    original_epitran = sys.modules.get("epitran")
+
+    class BrokenEpitran:
+        def __init__(self, *args, **kwargs):
+            raise UnicodeDecodeError("charmap", b"\x90", 0, 1, "invalid byte")
+
+    sys.modules["epitran"] = type("BrokenEpitranModule", (), {"Epitran": BrokenEpitran})
+    try:
+        try:
+            backend("epitran")
+        except SystemExit as exc:
+            assert "PYTHONUTF8=1" in str(exc), str(exc)
+        else:
+            raise AssertionError("broken epitran did not explain the UTF-8 workaround")
+    finally:
+        if original_epitran is None:
+            sys.modules.pop("epitran", None)
+        else:
+            sys.modules["epitran"] = original_epitran
     # Unknown options are rejected instead of silently accepted as no-ops.
     with tempfile.TemporaryDirectory() as td:
         path = Path(td) / "song.txt"

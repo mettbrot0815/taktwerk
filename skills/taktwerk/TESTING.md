@@ -23,12 +23,13 @@ The promise being tested: **German that sounds German.**
 - Python 3.12+ if you want the validator. The core is stdlib only; no packages
   to install. Run `python scripts/doctor.py` to check first (Windows:
   `py -3.12 scripts/doctor.py` if plain `python` resolves older). It reports
-  the OS support tier.
-- Optional, Windows-supported: `python scripts/setup_tools.py --all --dry-run`
-  previews what `--all` would install into `tools/.venv`: German IPA (`gruut`),
-  audio take analysis (`librosa`) and transcription (`faster-whisper`). The
-  install uses the network and asks for your explicit yes; skip it and the
-  core still works.
+  the OS support tier and whether the Python is new enough for optional tools.
+- Optional, Windows-supported and Python 3.13+: `python scripts/setup_tools.py
+  --all --dry-run` previews what `--all` would install into `tools/.venv`:
+  German IPA (`phonemizer` + eSpeak NG), audio take analysis (`librosa`) and
+  transcription (`faster-whisper`). `--all` extracts the pinned portable eSpeak
+  MSI if no system eSpeak is found. The install uses the network and asks for
+  your explicit yes; skip it and the core still works.
 - A Suno account only if you want to render. The skill writes text; it never
   calls the API.
 
@@ -39,7 +40,7 @@ Use the public repo: <https://github.com/mettbrot0815/taktwerk>
 With the Skills CLI, pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.36 --global
+npx skills add mettbrot0815/taktwerk@v5.26.0 --global
 ```
 
 The installer detects supported clients and prompts for the target; pass
@@ -79,9 +80,9 @@ python scripts/setup_tools.py --all
 
 The preview lists the pinned packages and paths. The install uses the network,
 creates `tools/.venv` and asks for an explicit yes before downloading; it never
-touches your system Python. Optional tools are supported on Windows only. On
-Windows use `tools/.venv/Scripts/python.exe` for `rhyme_lab.py --g2p gruut` and
-`tools/audio/take_check.py`.
+touches your system Python. Optional tools are supported on Windows only and
+require Python 3.13+. On Windows use `tools/.venv/Scripts/python.exe` for
+`rhyme_lab.py --g2p phonemizer` and `tools/audio/take_check.py`.
 
 ## Keeping it current
 
@@ -194,8 +195,8 @@ Tell us if the skill pretends otherwise.
   a short spelling list for hiatus and loanwords. It does not analyse rhyme or
   hear stress. Warnings are judgement calls.
 - **The main checker does not analyse or score rhyme.** `rhyme_lab.py` finds
-  candidates: orthographic mode uses spelling; `--g2p gruut`/`--g2p phonemizer`/
-  `--g2p epitran` use IPA and anchor at a marked stress nucleus when the
+candidates: orthographic mode uses spelling; `--g2p phonemizer`/`--g2p epitran`
+use IPA and anchor at a marked stress nucleus when the
   backend supplies one. An unmarked stress is reported as unknown. It can
   inspect a pronunciation model's stress marks, but cannot hear how a rapper
   performs the word, final devoicing, accent, cadence or whether the rhyme

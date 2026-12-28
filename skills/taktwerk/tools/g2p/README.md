@@ -2,63 +2,41 @@
 
 `scripts/rhyme_lab.py` is orthographic by default. With `--g2p`, it uses IPA:
 the vowel group and coda come from a pronunciation model instead of spelling.
-The Gruut backend requests its eSpeak phoneme mode so stress marks are included
-where the installed language data provides them.
 When the backend emits a primary or secondary stress mark, the tool anchors the
 candidate at the last marked stressed vowel. A backend without stress marks
 falls back to the last vowel and labels the stress unknown.
 
 ```sh
-python scripts/rhyme_lab.py song.txt
-python scripts/rhyme_lab.py --g2p gruut song.txt
+python scripts/rhyme_lab.py --g2p phonemizer song.txt
+python scripts/rhyme_lab.py --json song.txt
 ```
 
-## Default (legacy): gruut (upstream archived 2025-10-06)
+Optional G2P tools require Windows and Python 3.13+; the core stays stdlib-only
+on Python 3.12+.
 
-`gruut` + `gruut-lang-de` is the current default backend on Windows (kept for
-compatibility; upstream was archived on 2025-10-06 and `phonemizer` + eSpeak NG
-is the maintained alternative): a German
-lexicon and G2P model, no system binary; it pulls Python dependencies
-(`python-crfsuite`/NumPy). The upstream GitHub repository is archived and gets
-no fixes, so treat the default as legacy and evaluate the maintained
-alternatives below.
+## Default: phonemizer + eSpeak NG
 
-```sh
-python scripts/setup_tools.py --g2p gruut
-# or, into the venv:
-tools/.venv/Scripts/python.exe -m pip install gruut gruut-lang-de
-tools/.venv/Scripts/python.exe scripts/rhyme_lab.py --g2p gruut song.txt
-```
-
-## Alternative: phonemizer + eSpeak NG
-
-**eSpeak NG is a system speech synthesizer**, not a Python package.
-`phonemizer` uses it as a G2P backend. It is only needed for this alternative;
-`gruut` does not use it.
-
-Windows is the only supported platform; Linux and macOS are not supported.
+`phonemizer` 3.6.0 with eSpeak NG is the maintained default G2P path. eSpeak NG
+1.52.0 is the newest release (2024-12-12; upstream repo remains active); the
+official MSI is SHA-256-verified and the extracted DLL hash is checked. eSpeak
+NG is GPL-3.0+, `phonemizer` is GPL-3.0+.
 
 ```sh
-winget install --id=eSpeak-NG.eSpeak-NG -e
-python scripts/setup_tools.py --g2p phonemizer
-```
-
-The wizard prints the system command but does not run it: the MSI needs an
-interactive elevation prompt, and a silent install fails with exit 1602 when
-Windows cannot show it.
-
-### Portable eSpeak on Windows (no admin)
-
-```sh
+# system eSpeak via winget, or let the wizard extract the pinned portable MSI:
+python scripts/setup_tools.py --g2p phonemizer --yes
+# explicit portable extraction (already automatic with phonemizer when needed):
 python scripts/setup_tools.py --g2p phonemizer --espeak-portable
+tools/.venv/Scripts/python.exe scripts/rhyme_lab.py --g2p phonemizer song.txt
 ```
 
-This downloads the official eSpeak NG 1.52.0 MSI, verifies its SHA-256, and
-extracts it to `tools/espeak/` with `msiexec /a`; no installer and no elevation.
-`rhyme_lab.py` auto-detects `tools/espeak/eSpeak NG/libespeak-ng.dll` and sets
-both the library and the data path. The extracted `espeak-ng.exe` is not used and
-may exit with an access violation in this layout; the phonemizer DLL path is
-tested.
+`--all` also installs phonemizer and plans the portable MSI extraction when no
+system eSpeak NG is available. The wizard's `--dry-run` lists the download and
+extraction before anything happens; `--yes` skips the confirmation prompt.
+
+`rhyme_lab.py` sets the eSpeak library and data path to
+`tools/espeak/eSpeak NG/` when that portable copy is present. The extracted
+`espeak-ng.exe` is not used and may exit with an access violation in this
+layout; the phonemizer DLL path is tested.
 
 ## Alternative: epitran
 
@@ -67,8 +45,21 @@ python scripts/setup_tools.py --g2p epitran
 tools/.venv/Scripts/python.exe scripts/rhyme_lab.py --g2p epitran song.txt
 ```
 
-Epitran's German model is `deu-Latn`; some languages need Flite, but the wizard
-installs the Python package only. If the model is missing, the script says so.
+Epitran 1.36.0 is active and MIT-licensed; its German model `deu-Latn` does not
+mark stress, so stress anchors are always unknown. It is a lower-confidence
+alternative, not the default.
+
+On Windows with a legacy (non-UTF-8) console code page, Epitran's panphon data
+load needs Python's UTF-8 mode. Set `PYTHONUTF8=1` before running (PowerShell:
+`$env:PYTHONUTF8='1'`); otherwise `rhyme_lab.py` stops with a clear hint naming
+that variable. `phonemizer` has no such requirement.
+
+## Removed: gruut (archived)
+
+`gruut` 2.4.0 / `gruut-lang-de` 2.0.1 was removed as a backend and lock in
+5.26.0. `rhasspy/gruut` is archived (last push 2024-11-15; PyPI 2.4.0 from
+2024-07-03 remains latest, rechecked 2026-12-28). Do not re-add it as a default;
+use `phonemizer` + eSpeak NG.
 
 ## What it improves
 
@@ -90,5 +81,6 @@ installs the Python package only. If the model is missing, the script says so.
 - It does not decide whether a rhyme works; it groups candidates.
 - It does not replace the native ear. Read the line aloud.
 
-Sources: gruut README and `gruut-lang-de` on PyPI; phonemizer installation docs;
-epitran README. All optional and outside the core.
+Sources: phonemizer installation docs (https://bootphon.github.io/phonemizer/),
+eSpeak NG releases (https://github.com/espeak-ng/espeak-ng/releases), epitran
+README, gruut archival status checked 2026-12-28.
