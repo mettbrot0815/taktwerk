@@ -1,5 +1,45 @@
 # Changelog
 
+## 5.26.0 - 2026-12-28
+
+- **Optional tools modernized; archived gruut removed.** The default G2P is
+  now `phonemizer` 3.6.0 + eSpeak NG 1.52.0, a maintained stack. `--all`
+  installs phonemizer, audio and transcription and plans the SHA-256-pinned
+  portable eSpeak MSI when no system eSpeak is available; `--g2p
+  phonemizer` plans the same extraction, `--dry-run` lists it before consent,
+  and `--espeak-portable` forces it. `--g2p gruut`, its lock and its docs are
+  removed (`rhasspy/gruut` archived, last push 2024-11-15, latest 2.4.0 from
+  2024-07-03, 29 open issues). `epitran` 1.36.0 stays an optional alternative.
+  Optional tools now require Windows and Python 3.13+ (core stays Python
+  3.12+); `setup_tools.py` refuses installs below 3.13 and `doctor.py` reports
+  the optional-Python status.
+- **Refreshed locks and toolchain.** All optional locks are now
+  Windows-targeted for Python 3.13 (uv `--python-version 3.13 --upgrade
+  --generate-hashes`): librosa 1.1.0, soundfile 0.14.0, numpy 2.5.5,
+  faster-whisper 1.2.1 + av 18.1.1 (latest published pair; PyAV-19 fix
+  unreleased), ctranslate2 4.9.5, onnxruntime 1.32.0, huggingface-hub 2.8.0,
+  tqdm 4.70.2, demucs 4.1.0 with torch 2.16.0 + numpy 2.5.5. The old
+  torch 2.2.2 / numpy 1.26.4 workaround is gone; OSV reported 24 advisories
+  against torch 2.2.2 and zero against torch 2.16.0. CI/dev bumps: ruff
+  0.17.8, tiktoken 0.14.0, pre-commit-hooks v6.0.0, ruff-pre-commit v0.17.8,
+  gitleaks-action v3.0.0 (Node 24; inputs unchanged).
+- **CI proves the real paths.** The Windows `optional-tools` job now runs on
+  Python 3.13, installs through `setup_tools.py --all --yes` and executes
+  every check with the wizard-created venv (phonemizer + portable eSpeak,
+  audio/MP3 self-test, transcription import). `take_check.py --self-test`
+  round-trips a generated MP3 through libsndfile (`soundfile` 0.14) and
+  `analyze()`; it passed without ffmpeg on PATH, so docs now call ffmpeg
+  optional for M4A/other formats rather than required for MP3. A new
+  `optional-tools-proof.yml` manual dispatch proves epitran,
+  faster-whisper base/large-v3-turbo (incl. the model-download gate) and
+  Demucs `--separate` on generated speech; it is not part of per-PR CI.
+- **Docs/sources aligned:** READMEs, `tools/README.md`, G2P/audio docs,
+  `references/scripts.md`, `rap.md`, `sources.md`, `SKILL.md`, `SECURITY.md`,
+  `RELEASE.md`, `AGENTS.md` and Dependabot notes now describe the maintained
+  default and Python 3.13 optional path. No Suno render, model download or
+  audio upload was made for this change; verification used only the isolated
+  `TESTENV` clone and hash-locked installs.
+
 ## 5.25.36 - 2026-12-28
 
 - **Optional-tools maintenance (2026-12-28).** `setup_tools.py --dry-run`

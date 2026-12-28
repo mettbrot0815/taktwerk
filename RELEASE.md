@@ -84,7 +84,7 @@ node .github/eval/human/smoke_session_page.mjs
 python .github/eval/human/make_native_review.py --self-test
 python .github/eval/human/make_native_review.py --check
 # Optional tools job (Windows; install from skills/taktwerk/tools/locks/*.lock):
-python skills/taktwerk/scripts/rhyme_lab.py --g2p gruut examples/example-de.txt
+python skills/taktwerk/scripts/rhyme_lab.py --g2p phonemizer examples/example-de.txt
 python -c "import av, faster_whisper; print(av.__version__, faster_whisper.__version__)"
 python skills/taktwerk/tools/audio/take_check.py --self-test
 python skills/taktwerk/tools/audio/take_check.py --self-test-align
@@ -93,7 +93,7 @@ python skills/taktwerk/tools/audio/take_check.py --self-test-align
 This is the canonical list. `AGENTS.md`, `CONTRIBUTING.md`, and `HANDOVER.md`
 link here instead of repeating it. `validate_skill.py --tokens` is the only line
 that needs `tiktoken`; CI installs the pins in `.github/ci-requirements.txt`
-(`ruff==0.15.20`, `tiktoken==0.12.0`) in the Windows `checks` job with a pip
+(`ruff==0.17.8`, `tiktoken==0.14.0`) in the Windows `checks` job with a pip
 cache keyed on that file. A bare machine without it reports the format check
 passed and token check unavailable (exit 2), never a pass.
 
