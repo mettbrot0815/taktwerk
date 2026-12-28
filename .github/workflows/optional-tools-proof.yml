@@ -74,6 +74,7 @@ jobs:
           if ($LASTEXITCODE -eq 0) { throw 'tiny model unexpectedly available without --allow-model-download' }
           if (($output -join "`n") -notmatch 'not cached locally') { throw "missing model-gate message: $output" }
           Write-Output 'model gate OK: tiny was not cached and the run failed closed'
+          exit 0
       - name: Prove faster-whisper base transcription
         shell: pwsh
         run: |
