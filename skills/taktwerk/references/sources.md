@@ -147,6 +147,7 @@ it as proof.
 | faster-whisper output is model text, not a native ear | faster-whisper README, https://github.com/SYSTRAN/faster-whisper | Tooling note |
 | Demucs 4.1.0 uses the CUDA lock (`torch 2.16.0+cu132`, numpy 2.5.5) by default when an NVIDIA GPU is detected, else the CPU-only lock (`torch 2.16.0`); `take_check.py --device auto` prefers CUDA when the separate venv's torch reports it usable, `--device cpu|cuda` forces one; `--gpu`/`--cpu-only` choose the install lock | PyTorch cu132 wheel index; local Windows/Python 3.13 TESTENV run 2026-12-28 | CPU-only fallback path verified (previous policy); **CUDA Demucs path not yet executed** because the owner's GPU was in use — proof pending |
 | Epitran 1.36.0 needs Python UTF-8 mode (`PYTHONUTF8=1`) on Windows with a non-UTF-8 (cp1252) code page because panphon loads its data through pandas without an explicit encoding | local Windows/Python 3.13 TESTENV run 2026-12-28 | Verified 2026-12-28: raw load fails under cp1252; succeeds with `PYTHONUTF8=1`; `rhyme_lab.py` now emits a clear hint |
+| Epitran 1.36.0 on Windows + Python 3.13 requires Microsoft C++ Build Tools: `editdistance==0.8.1` (via `panphon==0.22.2`) has Windows wheels only up to cp312 and no cp313 wheel | https://pypi.org/project/editdistance/0.8.1/ ; pip `--only-binary=:all:` cp313 check 2026-12-28; issue #292 | Verified 2026-12-28: cp313 win_amd64 wheel lookup finds none; pip must build the sdist; no shim shipped |
 
 ## Craft — songwriting and language
 

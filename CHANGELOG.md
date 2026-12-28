@@ -1,5 +1,24 @@
 # Changelog
 
+## 5.27.1 - 2026-12-28
+
+- **Fix NVIDIA `--separate` install (issue #291).** `pip_install_command()` now
+  passes `--extra-index-url https://download.pytorch.org/whl/cu132` when the
+  CUDA `demucs.lock` is selected, so `torch==2.16.0+cu132` is resolvable; the
+  dry-run preview shows the same command. CPU and all other locks stay on PyPI
+  alone. Hash pinning still applies. Unit tests cover GPU vs CPU/other
+  commands. No GPU compute was run for this release; the reporter's manual
+  install confirmed the `+cu132` wheel resolves with that index.
+- **Epitran install caveat (issue #292).** `editdistance==0.8.1` has no cp313
+  Windows wheel; on Windows + Python 3.13, `setup_tools.py --g2p epitran`
+  requires Microsoft C++ Build Tools to build the sdist (or skip Epitran;
+  phonemizer remains the default). The wizard now prints this before install
+  and adds a hint if pip fails; docs say so plainly. No hand-written
+  editdistance shim is shipped and Epitran is not silently installed.
+- **Open items still under review:** PR #290 (voices/vocabulary/lean-STYLE)
+  awaits provenance/consent and doc/native review; PR #293 (research pack)
+  awaits its placeholder auth example fix and review. Neither is merged here.
+
 ## 5.27.0 - 2026-12-28
 
 - **GPU is the preferred default; CPU is the fallback.** `take_check.py`
