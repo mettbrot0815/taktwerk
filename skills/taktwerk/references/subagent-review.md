@@ -169,10 +169,12 @@ the report compact; never omit `VERDICT`, `HARD ERRORS` or `FIRST THREE FIXES`.
 
 ## Hosts
 
-- OpenCode: the `subagent` tool, with a fresh child session.
-- Claude Code: the Task tool.
-- Codex, Cursor, Gemini CLI and others: use a fresh-context reviewer if the host
-  has one.
+- If your client provides a subagent or task tool with a fresh child context,
+  use it with the prompt above. Common examples are OpenCode's `subagent` tool
+  and Claude Code's Task tool; other clients may name it differently.
+- If it does not, run the same prompt in a separate conversation. The reviewer
+  must be fresh: a reused session that already saw the draft or your reasoning
+  is not a second reader.
 - No subagent, provider error, or still no verdict after the one partial-reply
   resend: run the same prompt in a separate conversation, or use the diagnosis
   order in `review.md` §2 and the keep-list in §5, and say which one you did.

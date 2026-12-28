@@ -58,10 +58,10 @@ affected version/tag, a minimal reproduction, and the impact you observed.
   generation. The skill repeats this rule, but hosts that run tools without
   per-call approval remain the enforcement point.
 - **Relative script paths need the skill's base directory.** On hosts that run
-  shell commands in the session/project cwd (Claude Code documents this), use
-  the base-dir-qualified form (Claude Code substitutes
-  `${CLAUDE_SKILL_DIR}/scripts/...`; elsewhere resolve the skill folder first).
-  Do not run a workspace `scripts/...` file by accident.
+  shell commands in the session/project cwd, use the skill folder's absolute
+  path (or the skill-base variable the host provides) for
+  `<skill-dir>/scripts/...`; elsewhere resolve the skill folder first. Do not
+  run a workspace `scripts/...` file by accident.
 - **`--yes` is a convenience for non-interactive agents.** Only pass it after a
   human explicitly approved the install, lockfile, target venv and network use.
 - **Optional model downloads are not content-addressed by default.** Prefer
@@ -89,6 +89,6 @@ affected version/tag, a minimal reproduction, and the impact you observed.
 | AST07 Update drift | `check_update.py --ref` and manifest hash; release workflow tag check; advisory only, verify releases. |
 | AST08 Poor scanning | CI gitleaks, ruff, validator, self-tests; no dedicated third-party skill scanner in CI (manual review recommended). |
 | AST09 No governance | Single maintainer; freeze/claims ledger/changelog/release checklist; bus-factor risk acknowledged in audit. |
-| AST10 Cross-platform reuse | Documented host paths and caveats; only OpenCode recorded; second-host test blocked (see `.github/eval/SECOND-HOST-LOADING-PREREG-2026-12.md`). |
+| AST10 Cross-platform reuse | Host-neutral active docs and single-folder layout; any Agent Skills client works, with OpenCode one supported install option among several. Earlier single-client load records are historical; no host certification is claimed. OpenCode-only maintainer eval harnesses were retired to `archive/eval-harness-2026-12/`. |
 
-Last reviewed: 2026-12-23 (master-audit Week 3).
+Last reviewed: 2026-12-23 (master-audit Week 3); host-neutral pass 2026-12-28.

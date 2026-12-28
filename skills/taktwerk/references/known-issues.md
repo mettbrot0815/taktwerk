@@ -229,32 +229,33 @@ spending, recheck it on your own account.
   fails, and prefer section repair when only one part drifts. Free plan: 50
   credits/day, personal non-commercial use; paid plans and download allowances
   have plan-specific limits (see `sources.md`).
-- **Windows official; Linux best effort/experimental; macOS not supported;
-  OpenCode is the only host with recorded load runs (fact about this repo).**
-  Core scripts are stdlib-only. Windows is the official tested platform; Linux
-  is best effort/experimental, covered by core CI and labelled as such by
-  `doctor.py`; macOS is not supported and does not run in CI. Optional G2P and
-  audio tools are Windows-only and install into `tools/.venv` only after an
-  explicit yes and may download packages or models; the core's only network
-  call is the opt-in read-only update check. Load and behaviour runs are
-  recorded on OpenCode only: the other Agent Skills hosts listed in the install
-  docs use the same format, but two-host loading is not yet verified and no
-  claim should imply otherwise.
-- **Updating a skill inside a running session (OpenCode V2, checked 2026-12-24;
-  fact about the host).** OpenCode lists skills at each model step by ID, name
-  and description only; calling the `skill` tool loads the body from the
-  current definition for that ID. `/reload` (TUI) or `opencode reload` forces a
-  configuration/skill reload without a full restart, and running sessions
-  continue with fresh services at the next step boundary. Supporting files in
-  `references/` are read on demand from disk, so an updated reference applies
-  the next time the agent reads it. Caveat: skill text and conversation history
-  already loaded in an existing session do not change. To signal an update in
-  a session, state the installed `metadata.version` + `manifest_sha256`,
-  reload the host, and load `@taktwerk` again - or better, start a new session
-  to clear old instructions and drafts. Reset long-lived bridge/bot sessions
-  after an update.
-- **`SKILL.md` size budget (fact about this repo, 2026-12-25).** The file is
-  324 lines and the body 17,522 chars: 4,531 `cl100k_base` / 4,467 `o200k_base`
+- **Windows official; Linux best effort/experimental; macOS not supported
+  (fact about this repo).** Core scripts are stdlib-only. Windows is the
+  official tested platform; Linux is best effort/experimental, covered by core
+  CI and labelled as such by `doctor.py`; macOS is not supported and does not
+  run in CI. Optional G2P and audio tools are Windows-only and install into
+  `tools/.venv` only after an explicit yes and may download packages or models;
+  the core's only network call is the opt-in read-only update check.
+- **Any Agent Skills client works; no particular host is required (fact about
+  this repo, checked 2026-12-28).** Taktwerk follows the open Agent Skills
+  format. OpenCode is one supported install option among several, not a
+  dependency or default. Load and behaviour vary by client and model; earlier
+  loading records were gathered on OpenCode only. Those are historical
+  single-client evidence, not a requirement, a two-host claim or a certification
+  of any client.
+- **Updating a skill inside a running session (client-dependent; practice,
+  checked 2026-12-28).** Clients differ in when they pick up an updated skill:
+  some list and reload it at each model step, while others cache it at startup.
+  Supporting files in `references/` are read on demand from disk, so an updated
+  reference applies the next time the agent reads it. Caveat: skill text and
+  conversation history already loaded in an existing session do not change. To
+  pick up an update, use your client's reload command if it has one (OpenCode
+  V2, for example, offers `/reload` or `opencode reload`) or restart it, then
+  start a new session to clear old instructions and drafts. When signalling an
+  update inside a session, state the installed `metadata.version` +
+  `manifest_sha256`. Reset long-lived bridge/bot sessions after an update.
+- **`SKILL.md` size budget (fact about this repo, 2026-12-28).** The file is
+  331 lines and the body 17,969 chars: 4,618 `cl100k_base` / 4,555 `o200k_base`
   tokens measured with `tiktoken`, under the 500-line guard and the
   5,000-token limit checked by `validate_skill.py --tokens` in CI (and below
   the 4,700 warning line). Detail stays in `references/`; the body keeps

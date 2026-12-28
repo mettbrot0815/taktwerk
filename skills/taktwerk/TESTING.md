@@ -13,10 +13,11 @@ The promise being tested: **German that sounds German.**
 
 ## What you need
 
-- An agent that reads Agent Skills: OpenCode, Claude Code, Codex, Gemini CLI,
+- Any Agent Skills-compatible client: OpenCode, Claude Code, Codex, Gemini CLI,
   Cursor, GitHub Copilot, Cline, Windsurf or any other client that reads the
-  [Agent Skills](https://agentskills.io) format.
--- Windows is the official supported platform. Linux is best effort
+  [Agent Skills](https://agentskills.io) format. No particular client is
+  required; OpenCode is one supported install option among several.
+- Windows is the official supported platform. Linux is best effort
   (experimental): core checks run there in CI, optional tools are supported on
   Windows only. macOS is not supported.
 - Python 3.12+ if you want the validator. The core is stdlib only; no packages
@@ -35,33 +36,39 @@ The promise being tested: **German that sounds German.**
 
 Use the public repo: <https://github.com/mettbrot0815/taktwerk>
 
-OpenCode, one command:
+With the Skills CLI, pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk --agent opencode --global
+npx skills add mettbrot0815/taktwerk@v5.25.35 --global
 ```
 
+The installer detects supported clients and prompts for the target; pass
+`--agent <client>` (or `--agent '*'` for every supported client) and `-y` for a
+non-interactive install. `--agent opencode` is one option, not a requirement.
+
 Or clone the repository and copy only its `skills/taktwerk/` folder into the
-skills directory:
+skills directory your client reads:
 
 ```sh
 git clone https://github.com/mettbrot0815/taktwerk.git ~/taktwerk
-cp -r ~/taktwerk/skills/taktwerk ~/.config/opencode/skills/taktwerk
+cp -r ~/taktwerk/skills/taktwerk <your-client-skills-dir>/taktwerk
 ```
 
 On Windows, copy the folder or create a junction with `mklink /J`. Do not use
 the repository root as the skill folder: it contains maintainer and eval files.
 
-Other hosts: use whatever directory that host scans for skills, and keep the
-folder name. If you already have an older copy, replace it; do not merge. Only
-OpenCode has recorded load and behaviour runs so far; the other hosts read the
-same format but are untested here.
+If your client is not on the Skills CLI list, use whatever directory it scans
+for skills and keep the folder name. If you already have an older copy, replace
+it; do not merge. Taktwerk follows the open Agent Skills format and requires no
+particular host. Load and behaviour vary by client and model; earlier loading
+records were gathered on OpenCode only, and no host certification or two-host
+claim is made.
 
-OpenCode V2 picks up skill changes without a full restart; `/reload` in the TUI
-or `opencode reload` from a shell forces a full configuration/skill reload.
 Start a new session for the first task so no older loaded skill text lingers.
 Then ask your agent `Which skill did you use?` after the first task. If the
-answer is `none`, the folder is in the wrong place.
+answer is `none`, the folder is in the wrong place. To pick up a changed skill,
+use your client's reload command if it has one (OpenCode V2, for example,
+offers `/reload` or `opencode reload`) or restart it.
 
 Optional, from inside the folder:
 
@@ -102,19 +109,19 @@ or shipped files still count as an update.
 
 ### After an update: sessions and reload
 
-OpenCode V2 lists skills at each model step (ID, name and description only) and
-loads the body from the current definition when the `skill` tool runs. Updated
-`references/*.md` files are read from disk on demand, so they take effect the
-next time the agent reads them. Skill text and conversation history already
-loaded in an existing session do not change - start a fresh session for a clean
-run.
+Clients differ in when they pick up an updated skill: some list and reload it at
+each model step, while others cache it at startup. Updated `references/*.md`
+files are read from disk on demand, so they take effect the next time the agent
+reads them. Skill text and conversation history already loaded in an existing
+session do not change - start a fresh session for a clean run.
 
-To force a reload without a full restart, run `/reload` in the TUI or
-`opencode reload` from a shell; running sessions continue with fresh services
-at the next step boundary.
+To pick up an update, use your client's reload command if it has one (OpenCode
+V2, for example, offers `/reload` or `opencode reload`) or restart the client.
+Running sessions may keep old services until the next step boundary, so a new
+session is the reliable choice.
 
 To signal an update inside a session: state the installed `metadata.version`
-and `manifest_sha256`, reload the host, then load `@taktwerk` again (or better,
+and `manifest_sha256`, reload the client, then load the skill again (or better,
 start a new session). Long-lived bridge/bot sessions should be reset after an
 update.
 
@@ -248,9 +255,10 @@ after your explicit yes.
 Send the link, not a zip:
 
 > I am testing Taktwerk, an open Agent Skill for German rap lyrics and
-> Suno prompts. You install it with `npx skills add mettbrot0815/taktwerk
-> --agent opencode --global` and run a 15-minute session. The guide is in
-> `TESTING.md`: <https://github.com/mettbrot0815/taktwerk>
+> Suno prompts. Install it with `npx skills add mettbrot0815/taktwerk
+> --global` (pick your client; OpenCode is one option, not a requirement) and
+> run a 15-minute session. The guide is in `TESTING.md`:
+> <https://github.com/mettbrot0815/taktwerk>
 
 Testers with a different host than yours are the most useful ones: triggering
 and review behaviour are host- and model-dependent.
