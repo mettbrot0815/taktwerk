@@ -20,7 +20,12 @@
   unreleased), ctranslate2 4.9.5, onnxruntime 1.32.0, huggingface-hub 2.8.0,
   tqdm 4.70.2, demucs 4.1.0 with torch 2.16.0 + numpy 2.5.5. The old
   torch 2.2.2 / numpy 1.26.4 workaround is gone; OSV reported 24 advisories
-  against torch 2.2.2 and zero against torch 2.16.0. CI/dev bumps: ruff
+  against torch 2.2.2 and zero against torch 2.16.0. The Demucs venv uses the
+  CPU-only torch wheel and `take_check.py --separate` now passes `--device cpu`
+  explicitly, so separation never takes the user's GPU (regression-tested).
+  Epitran 1.36.0 works on a non-UTF-8 Windows code page only under
+  `PYTHONUTF8=1`; `rhyme_lab.py` catches that data-load failure with a clear
+  hint, and the proof workflow sets the variable for its epitran step. CI/dev bumps: ruff
   0.17.8, tiktoken 0.14.0, pre-commit-hooks v6.0.0, ruff-pre-commit v0.17.8,
   gitleaks-action v3.0.0 (Node 24; inputs unchanged).
 - **CI proves the real paths.** The Windows `optional-tools` job now runs on

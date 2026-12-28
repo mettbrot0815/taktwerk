@@ -49,6 +49,11 @@ Epitran 1.36.0 is active and MIT-licensed; its German model `deu-Latn` does not
 mark stress, so stress anchors are always unknown. It is a lower-confidence
 alternative, not the default.
 
+On Windows with a legacy (non-UTF-8) console code page, Epitran's panphon data
+load needs Python's UTF-8 mode. Set `PYTHONUTF8=1` before running (PowerShell:
+`$env:PYTHONUTF8='1'`); otherwise `rhyme_lab.py` stops with a clear hint naming
+that variable. `phonemizer` has no such requirement.
+
 ## Removed: gruut (archived)
 
 `gruut` 2.4.0 / `gruut-lang-de` 2.0.1 was removed as a backend and lock in

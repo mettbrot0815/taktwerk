@@ -34,7 +34,7 @@ when needed; `--g2p epitran` is a separate backend. Interpreter:
 | G2P (alternative) | `epitran` | German `deu-Latn`; MIT-style; no stress marks |
 | Audio | `librosa`, `soundfile`, `numpy` | `librosa` 1.1.0, `soundfile` 0.14.0, `numpy` 2.5.5. WAV and MP3 work through libsndfile without system ffmpeg (MP3 covered by the pinned audio self-test); ffmpeg optional for other formats such as M4A |
 | Transcription | `faster-whisper`, `av` | `faster-whisper` 1.2.1 (latest published), `av` 18.1.1. CPU int8; model downloads only with `--allow-model-download`; `--model-revision` pins a faster-whisper commit (no built-in model hash) |
-| Vocal separation | `demucs` | `demucs` 4.1.0 with torch 2.16.0 / NumPy 2.5.5 in its own `tools/.venv-separate`; `--separate` only, **not** part of `--all`; downloads its model on first use |
+| Vocal separation | `demucs` | `demucs` 4.1.0 with CPU-only torch 2.16.0 / NumPy 2.5.5 in its own `tools/.venv-separate`; `--separate` only, **not** part of `--all`; runs with `--device cpu` and downloads its model on first use |
 
 Locks are Windows-targeted for Python 3.13, regenerated with
 `uv pip compile --python-version 3.13 --upgrade --generate-hashes` from the

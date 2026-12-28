@@ -145,6 +145,8 @@ it as proof.
 | faster-whisper 1.2.1 is still the latest PyPI release (2025-10-31) and passes `metadata_errors` to `av.open`; PyAV 19 removed it; the fix is merged upstream (PR #1495, 2026-09-30) but unreleased; pin `av==18.1.1` | SYSTRAN/faster-whisper issue #1589/#1738 and PR #1495, https://github.com/SYSTRAN/faster-whisper/issues/1738 ; PyPI checked 2026-12-28 | Tested: av 18.1.1 transcribes, av 19.0.2 fails; recheck on every faster-whisper release |
 | librosa beat tracking is an estimate, not a tempo measurement | librosa docs; local 90 BPM click-track test | Tooling note; not a songwriting claim |
 | faster-whisper output is model text, not a native ear | faster-whisper README, https://github.com/SYSTRAN/faster-whisper | Tooling note |
+| Demucs 4.1.0 separation runs on CPU only: the separate lock pins CPU-only torch 2.16.0 and numpy 2.5.5, and `take_check.py --separate` passes `--device cpu`; it must never occupy the user's GPU | PyPI demucs 4.1.0 metadata; local Windows/Python 3.13 TESTENV run 2026-12-28 | Verified runtime 2026-12-28: `torch 2.16.0+cpu`, `cuda_available False`, `--separate` completed and produced vocals + transcript |
+| Epitran 1.36.0 needs Python UTF-8 mode (`PYTHONUTF8=1`) on Windows with a non-UTF-8 (cp1252) code page because panphon loads its data through pandas without an explicit encoding | local Windows/Python 3.13 TESTENV run 2026-12-28 | Verified 2026-12-28: raw load fails under cp1252; succeeds with `PYTHONUTF8=1`; `rhyme_lab.py` now emits a clear hint |
 
 ## Craft — songwriting and language
 
