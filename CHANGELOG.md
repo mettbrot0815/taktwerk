@@ -13,6 +13,32 @@
   return path (JSON still available). Header/pack links, `NATIVE-REVIEW.md`,
   invitation and owner-side tracker updated; no reviewer evidence added.
 
+## 5.28.0 - 2026-12-29
+
+- **Voices reference (`references/stimmen.md`).** Adds natural German rap voice
+  directions as technique cues (register, timbre, articulation, flow), a wide
+  cliché EXCLUDE, placement rules, and the own-run test finding (2026-12-25)
+  that six text-only directions on v6.1 all returned the same base voice
+  family while an individual timbre needed a voice reference (`voice_id` from
+  Voices). Labelled practice, one account, unblinded; no controlled test.
+- **Vocabulary reference (`references/wortschatz.md`).** Adds the plain-base /
+  one-lift diction rule, a false-shine watchlist, Fremdwort rhyme families
+  with German pronunciation traps, native words and verbs with rhyme anchors,
+  and the pre-delivery pass. Labelled craft/practice; glosses and
+  pronunciation notes are not dictionary-certified.
+- **Lean-STYLE practice in `suno.md` §4/§8/§9 and `known-issues.md`.** Records
+  the own-run practice (2026-12-24/25, one account, unblinded) of a lean STYLE
+  with detail in lyric bracket cues and a wide concrete EXCLUDE, with its
+  tension to the short-list/dilution reports and the 2026-12-18 controlled
+  crowd-voice run kept visible; proposes a logged A/B before quoting an
+  effect. `SKILL.md` package line and one craft bullet updated; reference
+  index gains the two new files. Version 5.28.0; manifest refreshed.
+- **Release verification:** contributor confirmed authorship and CC BY 4.0 /
+  MIT publication consent; privacy pass completed; updated branch rebased onto
+  latest `main`; CI on final PR head must pass before merge; release evidence
+  follow-up records tag/assets. Native pronunciation notes remain explicitly
+  not dictionary-certified; no tag or release before merge.
+
 ## 5.27.1 - 2026-12-28
 
 - **Fix NVIDIA `--separate` install (issue #291).** `pip_install_command()` now
