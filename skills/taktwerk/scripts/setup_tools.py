@@ -58,6 +58,7 @@ LOCKS = {
     "audio": "audio.lock",
     "transcribe": "transcribe.lock",
     "demucs": "demucs.lock",
+    "demucs-cpu": "demucs-cpu.lock",
 }
 # Kept for callers/tests that inspected the old spec table.
 PACKAGES = LOCKS
@@ -256,7 +257,13 @@ def selected(args) -> list[str]:
     if args.all:
         groups = ["phonemizer", "audio", "transcribe"]
         if getattr(args, "separate", False):
-            groups.append("demucs")
+            groups.append(
+                choose_demucs_group(
+                    getattr(args, "cpu_only", False),
+                    getattr(args, "gpu", False),
+                    shutil.which("nvidia-smi") is not None,
+                )
+            )
     else:
         groups = []
         if args.g2p and args.g2p != "none":
@@ -266,8 +273,23 @@ def selected(args) -> list[str]:
         if args.transcribe:
             groups.append("transcribe")
         if getattr(args, "separate", False):
-            groups.append("demucs")
+            groups.append(
+                choose_demucs_group(
+                    getattr(args, "cpu_only", False),
+                    getattr(args, "gpu", False),
+                    shutil.which("nvidia-smi") is not None,
+                )
+            )
     return list(dict.fromkeys(str(lock_path(group)) for group in groups))
+
+
+def choose_demucs_group(cpu_only: bool, force_gpu: bool, nvidia_present: bool) -> str:
+    """Default to the CUDA build when an NVIDIA GPU is present; else CPU build."""
+    if cpu_only:
+        return "demucs-cpu"
+    if force_gpu or nvidia_present:
+        return "demucs"
+    return "demucs-cpu"
 
 
 def separate_venv_for(venv: Path) -> Path:
@@ -281,14 +303,15 @@ def separate_venv_for(venv: Path) -> Path:
 
 def install_jobs(args, packages: list[str]) -> list[tuple[Path, list[str]]]:
     """(venv, lock paths) pairs: demucs alone in its venv, the rest together."""
-    demucs_lock = str(lock_path("demucs"))
+    demucs_locks = {str(lock_path("demucs")), str(lock_path("demucs-cpu"))}
     jobs: list[tuple[Path, list[str]]] = []
-    main_locks = [p for p in packages if p != demucs_lock]
+    main_locks = [p for p in packages if p not in demucs_locks]
+    selected_demucs = [p for p in packages if p in demucs_locks]
     main_venv = Path(args.venv).resolve()
     if main_locks:
         jobs.append((main_venv, main_locks))
-    if demucs_lock in packages:
-        jobs.append((separate_venv_for(main_venv), [demucs_lock]))
+    if selected_demucs:
+        jobs.append((separate_venv_for(main_venv), selected_demucs))
     return jobs
 
 
@@ -346,7 +369,7 @@ DIRECT_PINS = {
     },
     "tools/audio/requirements.txt": "audio",
     "tools/audio/requirements-transcribe.txt": "transcribe",
-    "tools/requirements-separate.txt": "demucs",
+    "tools/requirements-separate.txt": ("demucs", "demucs-cpu"),
 }
 
 
@@ -360,11 +383,17 @@ def check_direct_pins() -> None:
         pins = direct_pins((root() / relative).read_text(encoding="utf-8"))
         assert pins, relative
         for name, version in pins:
-            group = groups if isinstance(groups, str) else groups[name]
-            locked = direct_pins(lock_path(group).read_text(encoding="utf-8"))
-            assert (name.lower(), version) in [(n.lower(), v) for n, v in locked], (
-                f"{relative}: {name}=={version} not in {LOCKS[group]}"
-            )
+            if isinstance(groups, str):
+                group_list = (groups,)
+            elif isinstance(groups, dict):
+                group_list = (groups[name],)
+            else:
+                group_list = tuple(groups)
+            for group in group_list:
+                locked = direct_pins(lock_path(group).read_text(encoding="utf-8"))
+                assert (name.lower(), version) in [(n.lower(), v) for n, v in locked], (
+                    f"{relative}: {name}=={version} not in {LOCKS[group]}"
+                )
 
 
 def self_test() -> int:
@@ -485,7 +514,22 @@ def self_test() -> int:
     separate_args = argparse.Namespace(
         all=True, g2p="none", audio=False, transcribe=False, separate=True
     )
-    assert any(path.endswith("demucs.lock") for path in selected(separate_args))
+    separate_selected = selected(separate_args)
+    assert any(
+        Path(path).name in ("demucs.lock", "demucs-cpu.lock") for path in separate_selected
+    ), separate_selected
+    assert choose_demucs_group(False, False, True) == "demucs"
+    assert choose_demucs_group(False, False, False) == "demucs-cpu"
+    assert choose_demucs_group(True, False, True) == "demucs-cpu"
+    assert choose_demucs_group(False, True, False) == "demucs"
+    cpu_args = argparse.Namespace(
+        all=False, g2p="none", audio=False, transcribe=False, separate=True, cpu_only=True
+    )
+    assert any(path.endswith("demucs-cpu.lock") for path in selected(cpu_args))
+    gpu_args = argparse.Namespace(
+        all=False, g2p="none", audio=False, transcribe=False, separate=True, gpu=True
+    )
+    assert any(path.endswith("demucs.lock") for path in selected(gpu_args))
     venv = Path("tools") / ".venv"
     python = venv_python(venv)
     if sys.platform == "win32":
@@ -560,7 +604,18 @@ def main(argv: list[str]) -> int:
     parser.add_argument(
         "--separate",
         action="store_true",
-        help="Demucs vocal separation for take_check.py --separate (torch-scale; not in --all)",
+        help="Demucs vocal separation for take_check.py --separate (torch-scale; not in --all); "
+        "defaults to CUDA torch when NVIDIA is present, CPU build otherwise",
+    )
+    parser.add_argument(
+        "--cpu-only",
+        action="store_true",
+        help="with --separate: install the CPU-only Demucs/torch lock instead of CUDA",
+    )
+    parser.add_argument(
+        "--gpu",
+        action="store_true",
+        help="with --separate: force the CUDA Demucs/torch lock even if nvidia-smi is absent",
     )
     parser.add_argument("--venv", default=str(root() / "tools" / ".venv"))
     parser.add_argument("--dry-run", action="store_true", help="print the commands only")
@@ -594,6 +649,8 @@ def main(argv: list[str]) -> int:
         return 2
     if args.all and args.g2p not in ("none", "phonemizer"):
         parser.error("--all installs phonemizer; pass --g2p without --all for another backend")
+    if args.cpu_only and args.gpu:
+        parser.error("--cpu-only and --gpu are mutually exclusive")
     if args.espeak_portable and not args.all and args.g2p == "none":
         args.g2p = "phonemizer"
 

@@ -22,14 +22,15 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.26.1, merged on `main` 2026-12-28 as
-  `a80d111` (PR #285); annotated tag `v5.26.1` (tag object `c42a736b` →
-  `a80d111`); release workflow `52348500943` passed. Fixes the review-found
-  upgrade bug: wizard-managed Python 3.12 optional venvs are previewed as
-  `replace:` and recreated with Python 3.13; custom incompatible `--venv`
-  paths are refused early. Narrows the optional support claim to Python 3.13
-  exactly (core stays 3.12+) and updates active eval references from gruut to
-  phonemizer.
+- **Current version:** Version: 5.27.0, prepared on branch
+  `feat/gpu-default-5270` 2026-12-28; not merged, tagged or released. Restores
+  **GPU as the preferred default** with CPU fallback: `take_check.py --device
+  auto` (default) prefers CUDA when usable; faster-whisper uses CUDA float16
+  when CTranslate2 reports CUDA devices; Demucs selects cuda/cpu from the
+  separate venv's torch. `--separate` installs CUDA torch 2.16.0+cu132 by
+  default when NVIDIA is detected, else CPU-only torch 2.16.0 (`--gpu` /
+  `--cpu-only` override). CPU fallback and selection logic are tested; GPU
+  execution proof is pending a GPU-free window (none run while owner used GPU).
 - **Latest published release: `v5.26.1`** (published 2026-12-28T17:33:09Z).
   Asset `taktwerk-5.26.1.zip` is 386,705 bytes, SHA-256
   `9836707e29421095d58e064b10eb632cfaf12a8aa07505e64d066427efd1a869`

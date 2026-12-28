@@ -14,6 +14,10 @@ Install the optional audio tools first:
   python scripts/setup_tools.py --audio
   python scripts/setup_tools.py --transcribe
 
+Device policy: `--device auto` (default) prefers a CUDA GPU when available and
+falls back to CPU; `--device cpu` or `--device cuda` forces one. No GPU work is
+started unless the selected backend can use it.
+
 This is a measurement, not a verdict. Beat tracking is an estimate; the
 transcript is a model output, not a native ear. Use it to find a take worth
 listening to, then judge by ear. The default model is `base`; `tiny` is not
@@ -141,12 +145,63 @@ def analyze(
     return data
 
 
+def whisper_device_settings(requested: str, cuda_count: int) -> tuple[str, str]:
+    """Return (device, compute_type); auto prefers CUDA, CPU int8 fallback."""
+    if requested == "cpu":
+        return "cpu", "int8"
+    if requested == "cuda":
+        return "cuda", "float16"
+    return ("cuda", "float16") if cuda_count > 0 else ("cpu", "int8")
+
+
+def _whisper_runtime(requested: str) -> tuple[str, str]:
+    if requested in ("cpu", "cuda"):
+        return whisper_device_settings(requested, 0)
+    cuda_count = 0
+    try:
+        import ctranslate2
+
+        cuda_count = int(ctranslate2.get_cuda_device_count())
+    except Exception:
+        cuda_count = 0
+    return whisper_device_settings("auto", cuda_count)
+
+
+def select_demucs_device(requested: str, cuda_available: bool) -> str:
+    """auto -> cuda when available else cpu; explicit values always win."""
+    if requested in ("cpu", "cuda"):
+        return requested
+    return "cuda" if cuda_available else "cpu"
+
+
+def _torch_cuda_available(python: Path) -> bool:
+    """Ask the separate venv's torch read-only whether CUDA is usable."""
+    import subprocess
+
+    try:
+        probe = subprocess.run(
+            [
+                str(python),
+                "-c",
+                "import torch; print('1' if torch.cuda.is_available() else '0')",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return probe.returncode == 0 and probe.stdout.strip().endswith("1")
+
+
 def transcribe(
     path: Path,
     model: str,
     language: str,
     allow_download: bool = False,
     revision: str | None = None,
+    device: str = "auto",
 ) -> list[dict]:
     try:
         from faster_whisper import WhisperModel
@@ -154,11 +209,12 @@ def transcribe(
         raise SystemExit(
             "transcription needs faster-whisper; run python scripts/setup_tools.py --transcribe"
         ) from exc
+    device_name, compute_type = _whisper_runtime(device)
     try:
         engine = WhisperModel(
             model,
-            device="cpu",
-            compute_type="int8",
+            device=device_name,
+            compute_type=compute_type,
             local_files_only=not allow_download,
             revision=revision,
         )
@@ -449,18 +505,24 @@ def _demucs_python() -> Path:
     return existing[0]
 
 
-def separate_vocals(path: Path) -> Path:
+def separate_vocals(path: Path, device: str = "auto") -> Path:
     """Isolate vocals with Demucs (--two-stems vocals) into a temp folder.
 
     Returns the vocals.wav path. The temp folder is left for the caller to
     inspect or delete; separation on CPU takes roughly 1.5x track length.
-    Always passes `--device cpu`: Taktwerk must not occupy the user's GPU.
+    `--device auto` (default) selects CUDA when the separate venv's torch
+    reports it usable, otherwise CPU; `cpu`/`cuda` force one.
     """
     import subprocess
 
     # Demucs lives in its own venv to isolate torch-scale dependencies; prefer
     # it over the interpreter running this script, which may not have Demucs.
     demucs_python = _demucs_python()
+    resolved_device = (
+        device
+        if device in ("cpu", "cuda")
+        else select_demucs_device(device, _torch_cuda_available(demucs_python))
+    )
     out_dir = Path(tempfile.mkdtemp(prefix="taktwerk-stems-"))
     try:
         subprocess.run(
@@ -469,7 +531,7 @@ def separate_vocals(path: Path) -> Path:
                 "-m",
                 "demucs",
                 "--device",
-                "cpu",
+                resolved_device,
                 "--two-stems",
                 "vocals",
                 "-o",
@@ -525,6 +587,7 @@ def transcribe_words(
     language: str,
     allow_download: bool = False,
     revision: str | None = None,
+    device: str = "auto",
 ) -> list[dict]:
     """Word-timestamped transcript via faster-whisper."""
     try:
@@ -533,11 +596,12 @@ def transcribe_words(
         raise SystemExit(
             "alignment needs faster-whisper; run python scripts/setup_tools.py --transcribe"
         ) from exc
+    device_name, compute_type = _whisper_runtime(device)
     try:
         engine = WhisperModel(
             model,
-            device="cpu",
-            compute_type="int8",
+            device=device_name,
+            compute_type=compute_type,
             local_files_only=not allow_download,
             revision=revision,
         )
@@ -904,14 +968,22 @@ def self_test(lite: bool = False) -> int:
             ),
             mock.patch.object(_subprocess, "run", side_effect=fake_demucs_run),
         ):
-            produced = separate_vocals(Path("fake.wav"))
+            produced = separate_vocals(Path("fake.wav"), device="cuda")
         assert produced.is_file(), produced
         command = captured[0]
         assert "--device" in command, command
-        assert command[command.index("--device") + 1] == "cpu", command
+        assert command[command.index("--device") + 1] == "cuda", command
     finally:
         for directory in created_dirs:
             shutil.rmtree(directory, ignore_errors=True)
+    assert whisper_device_settings("auto", 0) == ("cpu", "int8")
+    assert whisper_device_settings("auto", 1) == ("cuda", "float16")
+    assert whisper_device_settings("cpu", 1) == ("cpu", "int8")
+    assert whisper_device_settings("cuda", 0) == ("cuda", "float16")
+    assert select_demucs_device("auto", True) == "cuda"
+    assert select_demucs_device("auto", False) == "cpu"
+    assert select_demucs_device("cpu", True) == "cpu"
+    assert select_demucs_device("cuda", False) == "cuda"
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0
@@ -1009,6 +1081,12 @@ def main(argv: list[str]) -> int:
         default=None,
         help="pin the faster-whisper model revision (commit hash) for reproducibility",
     )
+    parser.add_argument(
+        "--device",
+        choices=("auto", "cpu", "cuda"),
+        default="auto",
+        help="compute device: auto prefers CUDA when available, CPU fallback (default: auto)",
+    )
     parser.add_argument("--language", default="de")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--self-test", action="store_true")
@@ -1063,7 +1141,7 @@ def main(argv: list[str]) -> int:
     heard_path = path
     if args.separate:
         try:
-            heard_path = separate_vocals(path)
+            heard_path = separate_vocals(path, device=args.device)
             data["separated_vocals"] = str(heard_path)
             data["vocal_active_share"] = vocal_active_share(heard_path)
         except RuntimeError as exc:
@@ -1077,6 +1155,7 @@ def main(argv: list[str]) -> int:
                 args.language,
                 args.allow_model_download,
                 args.model_revision,
+                args.device,
             )
         except SystemExit:
             raise
@@ -1091,6 +1170,7 @@ def main(argv: list[str]) -> int:
                 args.language,
                 args.allow_model_download,
                 args.model_revision,
+                args.device,
             )
             lyric_text, lyric_note = check_song.read_text(Path(args.lyric))
             if lyric_text is None:
