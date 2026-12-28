@@ -330,6 +330,51 @@ characters, 6-12 descriptors). Suno-specific rules:
 - **Expect iteration:** avant-garde/noise, non-Western traditional forms, pure
   sound design. Training data skews Western; treat these as approximations.
 
+### Lean STYLE, detail in lyric cues, wide EXCLUDE (practice, own-run 2026-12-24/25)
+
+Own-run practice on v6.1, one account, not a controlled test. In a series of
+about 20 pairs (variety 0, weirdness 0.66, no Exclude) STYLE ranged from 5 to
+105 characters down to an empty field, while the sound floor (genre, beat,
+instruments) sat as a bracketed cue on the first lyric line and section cues
+carried pocket, energy and entry. The listener's unblinded verdict (2026-12-25):
+the genre bracket in the lyrics made Suno render the intended result without a
+Style prompt, and fewer STYLE words rendered better. The wide-Exclude half has
+no matching series of its own yet and stands in tension with §8 and the
+2026-12-18 controlled crowd-voice run (`known-issues.md` §1); treat both halves
+as practice until a logged A/B exists.
+
+How to apply it (practice default; keep the evidence label):
+
+- **STYLE stays lean.** Either put the sound floor (genre, tempo, instruments)
+  as a silent bracketed cue on the first line of the lyrics (allowed by
+  `delivery.md` §6) or keep a lean 60-120-character STYLE core of genre +
+  tempo, 2-4 instruments, one lead vocal character, mood. All §4 slot rules
+  stay (no negations, no stacking words unless intended, tuning keywords only
+  on request). Short taste words in STYLE are an option, not a requirement and
+  not a tuning control.
+- **Detail moves into the bracket cues.** Per section: pocket, energy, vocal
+  mode, one entry lift - e.g. `[Verse 1: laid-back, sparse hats, dry
+  close-mic]`, `[Bridge: half-spoken, drums drop out]` (`delivery.md` §6).
+  Cues stay under ~12 words and consistent on repeated sections; a cue that
+  matters most may repeat in STYLE as one or two words.
+- **EXCLUDE is wide, concrete and consistent.** List every concrete
+  sound/style/vocal element the genre's usual drift adds (the genre card's
+  drift words in `genres.md`, common sub-genres, vocal techniques,
+  production and room words). Exclude only what is unwanted - never what
+  STYLE or a cue asks for - and grow the list from the drifts the take
+  actually showed. The 2026-12-24 series itself ran with an empty Exclude and
+  shows only the lean-STYLE half; the wide-Exclude half comes from a wider
+  own-run sitting and is not a controlled measurement.
+- **Tension to keep in view.** §8's field practice and the 2026-12-18
+  controlled run found that a long stacked-vocal exclusion list did not fix
+  crowd voices on v6.1, and community practice says a long list dilutes. The
+  own-run practice says wide Exclude helps when STYLE is lean at the same
+  time. Treat both as practice: no guarantee, and Exclude never replaces
+  removing the attraction from STYLE.
+- **What would test it:** same lyrics and cues, lean STYLE with wide EXCLUDE
+  against detailed STYLE with a short list, same model, two takes each, blind
+  check on voice liveliness and drift.
+
 ## 5. Sliders and settings
 
 | Control | What it does | Use |
@@ -578,6 +623,20 @@ Community-reported behaviour:
   only the drifts the take actually shows. A long stacked-vocal exclusion list
   did not prevent human-heard crowd voices in the controlled v6.1 run
   (`known-issues.md` §1) and is not a default.
+- **Wide list when STYLE is lean (practice, own-run).** Under the lean-STYLE
+  practice (§4) the own runs found that excluding as much as possible of the
+  unwanted helped strongly - name every concrete element the genre's usual
+  drift adds: unwanted sub-genres, instruments, vocal techniques, room/reverb
+  and mood words, in plain comma-separated terms, never negations or story
+  content, never contradicting STYLE or a cue. Grow the list from what a take
+  actually drifted into; drop entries that never recur (one account, not a
+  controlled test).
+- **Short list vs long list is practice against practice.** Field logs and
+  the 2026-12-18 run (`known-issues.md` §1) say a long list dilutes and did
+  not stop v6.1 crowd voices; the lean-STYLE practice says wide Exclude helps.
+  Until a logged A/B exists, pair a lean STYLE with a concrete wide list, keep
+  only entries that name a real drift risk of this genre, and never let the
+  list contradict a positive Style word.
 - **Do not list everything you dislike.** A short list steers; a long one
   dilutes.
 - Exclude is a steer, not a guarantee. If the same element keeps returning,
@@ -596,12 +655,13 @@ Community-reported behaviour:
   exposed) and report each as Verified, Deviation or Unverified; matching STYLE
   alone verifies nothing else. Read-back covers stored metadata/text, not the
   sung audio or pronunciation. Procedure: `suno-workflows.md` §4.
-- **Style:** one lead genre, tempo, 3–5 instruments, voice, production, mood;
-  120–300 characters is a lean default (v6.1 tolerates longer detailed prompts
-  when each clause constrains something); prefer concrete traits over artist
-  names (moderation risk), no negations or section directions. One positive solo
-  vocal target, lift in instruments; treat big-energy/group/room words as
-  cautions, not bans (§1/§4).
+- **Style:** one lead genre, tempo, 2-4 instruments, one lead vocal character,
+  mood in a lean 60-120-character core (practice default after the 2026-12-24
+  own-run series; 120-300 characters remains the detailed form for v6.1 when
+  each clause constrains something); detail in the bracket cues; prefer
+  concrete traits over artist names (moderation risk), no negations or section
+  directions. One positive solo vocal target, lift in instruments; treat
+  big-energy/group/room words as cautions, not bans (§1/§4).
 - **Vocal stack:** the hook is one dry lead or a stated choice; no stacking,
   big-energy or room words in Style unless intended; no `ad-libs` in Style; no
   stack/hall/`ad-libs` cue on a chorus header unless intended; no parentheses
@@ -612,7 +672,8 @@ Community-reported behaviour:
   Each section carries the delivery/arrangement change from `delivery.md`; a
   full song with only bare headers gets a checker warning (fix it or state the
   deliberate uniform choice).
-- **Exclude:** two to four elements, no essays; exclude only the drifts the
-  song actually shows (§8).
+- **Exclude:** concrete terms only; wide when STYLE is lean (the genre's drift
+  words, instruments, vocal styles, production), otherwise the drifts the
+  song actually shows (§8); never contradicting STYLE or a cue.
 - **Length:** 1,200–2,500 characters of lyrics.
 - **Facts:** number claims need a supplied source; one number is a default, not a cap. More are fine when each carries a necessary, sourced detail.

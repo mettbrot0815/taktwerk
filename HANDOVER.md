@@ -20,14 +20,24 @@ first; not part of any band, album, game or agency project.
 - Repo: https://github.com/mettbrot0815/taktwerk (`main` protected; work via
   branches/PRs). Text CC BY 4.0, code MIT.
 
-## 2. Version, release and branch (checked 2026-12-28)
+## 2. Version, release and branch (checked 2026-12-29)
 
-- **Current version:** Version: 5.27.1, merged on `main` 2026-12-28 as
+- **Current version:** Version: 5.28.0, PR branch
+  `feat/voices-vocabulary-lean-style` rebased onto current `main` 2026-12-29
+  (not merged, tagged or released yet). Adds `references/stimmen.md` (German
+  rap voice directions, text cues vs. `voice_id`) and
+  `references/wortschatz.md` (rare words, lifted diction, Fremdwort rhymes)
+  plus the lean-STYLE/wide-EXCLUDE practice block in `suno.md` §4/§8/§9 and
+  `known-issues.md`; own-run practice, not controlled tests. Contributor
+  authorship and CC BY 4.0/MIT publication consent confirmed owner-side;
+  privacy pass completed; native pronunciation review and CI pending. See
+  `CHANGELOG.md`.
+- **Previous version:** 5.27.1, merged on `main` 2026-12-28 as
   `a00c72d` (PR #294); annotated tag `v5.27.1` (tag object `338b47bd` →
   `a00c72d`); release workflow `52404688220` passed. Fixes issue #291 (CUDA
   `--extra-index-url` for `demucs.lock`) and documents the issue #292
   Epitran/MSVC requirement with a preflight note. No GPU compute was run.
-- **Previous version:** 5.27.0, merged on `main` 2026-12-28 as
+- **Earlier version:** 5.27.0, merged on `main` 2026-12-28 as
   `4e385f4` (PR #287); annotated tag `v5.27.0` (tag object `0219dae4` →
   `4e385f4`); release workflow `52350474083` passed. Restores
   **GPU as the preferred default** with CPU fallback: `take_check.py --device
@@ -47,7 +57,7 @@ first; not part of any band, album, game or agency project.
   validated head `54091d6` passed all four required checks (run
   `52404431140`); post-merge `validate` run `52404679097` on `a00c72d` passed
   all jobs.
-- **Previous version:** 5.26.0, merged on `main` 2026-12-28 as `dd5676b`
+- **Earlier version:** 5.26.0, merged on `main` 2026-12-28 as `dd5676b`
   (PR #283); annotated tag `v5.26.0` (tag object `54b6d30a` → `dd5676b`);
   release workflow `52343600887` passed; published 2026-12-28T17:05:49Z.
   Replaced archived gruut with phonemizer 3.6.0 + eSpeak NG 1.52.0, raised
@@ -55,22 +65,22 @@ first; not part of any band, album, game or agency project.
   1.1.0, CPU-only torch 2.16.0, numpy 2.5.5 and current transitive pins,
   upgraded lint/CI tooling, and added real wizard/MP3 CI proof plus a manual
   heavy proof workflow.
-- **Previous version:** 5.25.36, merged on `main` 2026-12-28 as `106efa5`
+- **Earlier version:** 5.25.36, merged on `main` 2026-12-28 as `106efa5`
   (PR #281); annotated tag `v5.25.36` (tag object `cf63c5a7` → `106efa5`);
   release workflow `52329366488` passed. It fixed optional-tools dry-run
   previews, self-test pin checks, `doctor.py` reporting, Linux refusal in the
   wizard, removal of the undocumented `openai-whisper` fallback, and docs.
-- **Previous-previous version:** 5.25.35, annotated tag on `c271597` (release
+- **Earlier version:** 5.25.35, annotated tag on `c271597` (release
   workflow `52324332877`); made the active skill, package and install/update
   docs host-neutral, with OpenCode retained as one supported install option
   and single-client eval harnesses retired to `archive/eval-harness-2026-12/`.
 
 ## 3. Repository layout
 
-- **Shipped (`skills/taktwerk/`, 42 files):** `SKILL.md`, `references/`,
+- **Shipped (`skills/taktwerk/`, 45 files):** `SKILL.md`, `references/`,
   stdlib-only `scripts/`, optional `tools/`, `TESTING.md`, `PACKAGE-README.md`,
   `THIRD-PARTY.md`, `LICENSE`. `scripts/package.py` builds
-  `dist/taktwerk-<version>.zip` (43 entries: adds `INSTALL.txt`, renames
+  `dist/taktwerk-<version>.zip` (46 entries: adds `INSTALL.txt`, renames
   `PACKAGE-README.md` to `README.md`).
 - **Repository-only:** `scripts/` (maintainer tools), `examples/` (original
   fixtures/teaching drafts, not gold standards), `.github/` (CI,

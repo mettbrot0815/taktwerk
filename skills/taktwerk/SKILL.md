@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experimental), macOS not supported. Optional tools: Windows only, Python 3.13, can download packages, the pinned eSpeak MSI and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.27.1"
-  manifest_sha256: "9a2bc44dea6c6ed1ccae758191ad4c2cc0c7bad9f2ae2dc9c79e4d3f66b6d8fe"
+  version: "5.28.0"
+  manifest_sha256: "b4edb3ca4485663dfee12c4e44840227ed46f3ecd25eb9e6fae995f4a63dc939"
 ---
 
 # Taktwerk
@@ -229,11 +229,14 @@ Match the format to the ask. A draft, verse or revision returns as text; the
 full `TITLE / STYLE / EXCLUDE / lyrics` package is for a song prepared for
 Suno. Don't wrap an 8-bar draft in a render package.
 
-For Suno: `TITLE:` one line; `STYLE:` one sound-only paragraph; `EXCLUDE:` a
-short list; lyrics in Suno format with headers, cues and `[End]`, no
-commentary inside; assumptions only where you decided for the user; and a
-shape/size line (mark as estimate when no checker ran; never invent a count);
-`jobs.json` only if someone else renders.
+For Suno: `TITLE:` one line; `STYLE:` one sound-only paragraph, lean by
+default (genre, tempo, 2–4 instruments, one lead vocal character, mood; fine
+tint in one or two words) with further detail in the bracket cues; `EXCLUDE:`
+a concrete list of unwanted elements, wide when the genre drifts (lean-STYLE
+practice, `suno.md` §4/§8); lyrics in Suno format with headers, cues and
+`[End]`, no commentary inside; assumptions only where you decided for the
+user; and a shape/size line (mark as estimate when no checker ran; never
+invent a count); `jobs.json` only if someone else renders.
 
 **DEEP evidence — one line each; `skipped: <reason>` is acceptable,
 silence is not:**
@@ -274,6 +277,10 @@ warning with a reason. Don't rewrite unless asked; offer your level in one line.
   90 BPM; punchlines usually land on the last bar of a 4- or 8-bar block.
 - **The rhyme must not pick the meaning.** Cover the rhyme word and reread; if
   it dies, rewrite and accept a near rhyme.
+- **Plain words first; one lifted word per verse.** A rare or literary word
+  must be the exact word at the image centre, never decoration and never a
+  rhyme stopgap; a loanword rhyme lands only with a plain German partner and
+  the loanword's meaning intact (`wortschatz.md`).
 - **Kill filler.** `irgendwie`, `eigentlich`, `vielleicht`, `ganz`, `wirklich` /
   `just`, `really`, `somehow`, `very` are almost always removable.
 - **No stat recitals; facts from a source.** One sourced number usually lands
@@ -297,6 +304,8 @@ warning with a reason. Don't rewrite unless asked; offer your level in one line.
 - `anti-slop.md` — six tests, AI-sounding German, repairs.
 - `style-reference.md` — named artist/song/text to a technique profile, no copying.
 - `rap.md` — bars, rhyme ladder, phonetics, flow, QA, modes.
+- `wortschatz.md` — rare words, lifted diction, Fremdwort rhyme families, kitsch watchlist.
+- `stimmen.md` — natural German rap voice directions, voice cues, cliché Exclude; text cues vs. voice_id.
 - `delivery.md` — pocket/energy, emotion, breath, contractions, cues.
 - `german-rap-quality.md` — mouth test, review order, diagnostics.
 - `audit-checklist.md` — 114 DEEP checks; findings, no score.
