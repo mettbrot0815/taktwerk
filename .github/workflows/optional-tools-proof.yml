@@ -15,7 +15,7 @@ jobs:
     env:
       # Fresh model cache: the gate step must fail closed, and every download
       # in this run is explicit to the proof.
-      HF_HOME: ${{ runner.temp }}/hf-home
+      HF_HOME: ${{ github.workspace }}/.hf-home
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
