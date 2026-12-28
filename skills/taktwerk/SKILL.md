@@ -6,7 +6,7 @@ compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experim
 metadata:
   author: mettbrot0815
   version: "5.26.1"
-  manifest_sha256: "266ebf49e5175a6fca4493688c9bde346d67960bb6f2d223fdd01d83a37ec8c4"
+  manifest_sha256: "268f7ced5ae223972dc2fb5b00a55fb57a8cb1a0b80487cb40320864c1f8b6cc"
 ---
 
 # Taktwerk

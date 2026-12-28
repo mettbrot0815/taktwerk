@@ -444,21 +444,19 @@ def self_test() -> int:
     # target. Old 3.12 venvs from v5.25.x would otherwise reach pip and fail.
     with tempfile.TemporaryDirectory() as pyvenv_tmp:
         fake_old = Path(pyvenv_tmp) / "old-venv"
-        (fake_old / "Scripts").mkdir(parents=True)
-        (fake_old / "Scripts" / "python.exe").write_bytes(b"")
-        (fake_old / "pyvenv.cfg").write_text("version = 3.12.10\n", encoding="utf-8")
         fake_current = Path(pyvenv_tmp) / "current-venv"
-        (fake_current / "Scripts").mkdir(parents=True)
-        (fake_current / "Scripts" / "python.exe").write_bytes(b"")
+        fake_newer = Path(pyvenv_tmp) / "newer-venv"
+        for fake_venv in (fake_old, fake_current, fake_newer):
+            fake_python = venv_python(fake_venv)
+            fake_python.parent.mkdir(parents=True)
+            fake_python.write_bytes(b"")
+        (fake_old / "pyvenv.cfg").write_text("version = 3.12.10\n", encoding="utf-8")
         (fake_current / "pyvenv.cfg").write_text(
             "version_info = 3.13.15.final.0\n", encoding="utf-8"
         )
-        fake_newer = Path(pyvenv_tmp) / "newer-venv"
-        (fake_newer / "Scripts").mkdir(parents=True)
-        (fake_newer / "Scripts" / "python.exe").write_bytes(b"")
         (fake_newer / "pyvenv.cfg").write_text("version = 3.14.0\n", encoding="utf-8")
-        assert venv_python_version(fake_old / "Scripts" / "python.exe") == (3, 12)
-        assert venv_python_version(fake_current / "Scripts" / "python.exe") == (3, 13)
+        assert venv_python_version(venv_python(fake_old)) == (3, 12)
+        assert venv_python_version(venv_python(fake_current)) == (3, 13)
         assert outdated_venvs([(fake_old, ["a.lock"])]) == [(fake_old, (3, 12))]
         assert outdated_venvs([(fake_current, ["a.lock"])]) == []
         assert outdated_venvs([(fake_newer, ["a.lock"])]) == [(fake_newer, (3, 14))]
