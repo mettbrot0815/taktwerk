@@ -1,5 +1,11 @@
 # Second-host loading pre-registration (2026-12-23)
 
+**Status: SUPERSEDED — 2026-12-28.** Owner direction: Taktwerk is host-neutral.
+No particular client is required and no host-specific loading gate is active;
+OpenCode remains one supported install option among several. This file is kept
+as a historical pre-registration and must not be run as a gate. The original
+blocked status describes the 2026-12-23 state only.
+
 **Status: BLOCKED — no second host CLI is installed on the maintainer machine
 as of 2026-12-23 (OpenCode present; Claude Code, Codex, Cursor, Gemini CLI,
 GitHub Copilot, Cline, Windsurf and Hermes absent).** Do not install a host just

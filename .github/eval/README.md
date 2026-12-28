@@ -16,6 +16,18 @@ Bulk frozen run outputs moved to
 folder and `SHA256SUMS.txt` lists every file). Harness scripts, fixtures,
 templates, the pre-registrations and `RESULTS.md` stay here.
 
+## Retired harnesses (2026-12-28)
+
+The matched pilot (`pilot/`) and registered craft-suite (`suite/`) runners were
+bound to one host client's CLI and provider models. They are retired from
+active use and frozen under
+[`archive/eval-harness-2026-12/`](../../archive/eval-harness-2026-12/README.md);
+they are no longer in CI or the required release checks. The skill requires no
+particular host client; OpenCode remains one supported install option among
+several. The pre-registrations and results below remain historical records; any
+path they give under `.github/eval/pilot/` or `.github/eval/suite/` now resolves
+under `archive/eval-harness-2026-12/`.
+
 ## Setup
 
 1. Install this folder where the agent discovers skills.
@@ -147,22 +159,10 @@ A clean tool result is not proof of native pronunciation or a performed rhyme.
 Ask a native listener to read the pair and, for rendered tests, listen to more
 than one take under matched conditions.
 
-## Matched pilot harness
+## Archived harnesses
 
-`pilot/` holds the runner, the blind-pack builder and the judge brief for a
-Taktwerk-vs-neutral-baseline comparison on the registered W01/W02 prompts. It is
-maintainer tooling, not part of the skill and not a release gate. Start with
-`pilot/README.md`; results belong in `RESULTS.md`, never in this file.
-
-Two limits are built in and must be repeated wherever a score is quoted: the
-judge is a language model, not a native speaker, and a page read is not a
-performance test.
-
-## Registered craft-suite runner
-
-`suite/run_suite.py` runs the fixed W01-W14 prompts in `GERMAN-RAP-QUALITY.md`
-and records fresh isolated generations/reviews; `--package-zip` installs only
-the packaged skill copy in an isolated config home so repo-only eval files
-cannot be reached. Start with `suite/README.md`.
-Results belong in `RESULTS.md`; samples are not native review or performance
-evidence.
+The retired pilot and suite runners, their READMEs and the matching helpers
+live in
+[`archive/eval-harness-2026-12/`](../../archive/eval-harness-2026-12/README.md).
+Their historical results belong to `RESULTS.md`; they are not release gates and
+must not be read as native review or performance evidence.

@@ -32,18 +32,21 @@ INSTALL = """TAKTWERK - INSTALL
 
 1. Unzip. You get one folder named taktwerk.
 2. Move the folder into the skills directory your agent reads.
+   Common locations (examples; your client's own docs are authoritative):
    OpenCode:    ~/.config/opencode/skills/taktwerk
    Claude Code: ~/.claude/skills/taktwerk
    Codex:       ~/.agents/skills/taktwerk
    Cursor:      ~/.cursor/skills/taktwerk
    Gemini CLI:  ~/.gemini/skills/taktwerk
-3. Restart the agent and ask: Which skill did you use?
+   Other Agent Skills clients work too; use the directory they scan.
+3. Restart or reload the client and ask: Which skill did you use?
    If the answer is none, the folder is in the wrong place.
    Codex CLI 0.176.0+ omits skill descriptions from the initial list by
    default: invoke $taktwerk or set omit_skill_descriptions = false under
-   [features] in ~/.codex/config.toml if it does not auto-trigger. Only
-   OpenCode has recorded load/behaviour runs; other hosts are format-compatible
-   but untested (see references/known-issues.md section 4).
+   [features] in ~/.codex/config.toml if it does not auto-trigger.
+   Taktwerk requires no particular host; OpenCode is one supported install
+   option among several. No host certification is claimed (see
+   references/known-issues.md).
 4. Read README.md, then TESTING.md for the 15-minute session and the report form.
 5. To update: replace the whole folder with a newer package. Check first with
    python scripts/check_update.py.
@@ -181,6 +184,9 @@ def self_test() -> int:
         errors, _ = validate_skill.check_skill(package)
         assert not errors, errors
         install = (package / "INSTALL.txt").read_text(encoding="utf-8")
+        readme = (package / "README.md").read_text(encoding="utf-8")
+        testing = (package / "TESTING.md").read_text(encoding="utf-8")
+        ver = version(SKILL_DIR)
         assert "Python 3.12" in install
         assert "Windows is official" in install
         assert "Linux is best effort (experimental)" in install
@@ -188,7 +194,16 @@ def self_test() -> int:
         assert "Windows only" not in install
         assert "explicit yes" in install
         assert "ranking" not in install.lower()
-        assert (package / "README.md").read_text(encoding="utf-8").startswith("# Taktwerk")
+        assert readme.startswith("# Taktwerk")
+        # Host-neutral install: the primary command must not hardcode one client,
+        # while OpenCode stays available as one option among several.
+        assert "npx skills add mettbrot0815/taktwerk --global" in readme
+        assert f"npx skills add mettbrot0815/taktwerk@v{ver} --global" in readme
+        assert f"npx skills add mettbrot0815/taktwerk@v{ver} --global" in testing
+        assert "OpenCode:    ~/.config/opencode/skills/taktwerk" in install
+        assert "Claude Code: ~/.claude/skills/taktwerk" in install
+        for name, text in (("INSTALL.txt", install), ("README", readme), ("TESTING", testing)):
+            assert "only opencode" not in text.lower(), name
     print("self-test ok")
     return 0
 
