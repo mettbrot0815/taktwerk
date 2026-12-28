@@ -26,8 +26,8 @@ project: bands and projects consume it, they do not own it.
   `archive/` instead of growing it. Keep third-party names, handles, emails and
   private repository names out of every tracked file unless the person has
   agreed to be named.
-- `archive/` — historical handover, backlogs and superseded reports; frozen
-  records, not live status.
+- `archive/` — historical handover, backlogs, superseded reports and retired
+  eval harnesses; frozen records, not live status.
 - `study/` — private, gitignored corpus; never commit it.
 
 ## Agent mailbox (owner agents only)

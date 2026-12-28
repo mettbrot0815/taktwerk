@@ -1,7 +1,7 @@
 # Handover
 
 Current state, decisions and next steps; read this first. Last rewritten
-2026-12-26. `CHANGELOG.md` is authoritative release history, `RELEASE.md` the
+2026-12-28. `CHANGELOG.md` is authoritative release history, `RELEASE.md` the
 checklist and `AGENTS.md` the maintenance rules. Prior handovers and closed
 backlogs are frozen in [`archive/`](archive/) (latest:
 [`HANDOVER-2026-12-25.md`](archive/HANDOVER-2026-12-25.md)).
@@ -20,22 +20,22 @@ first; not part of any band, album, game or agency project.
 - Repo: https://github.com/mettbrot0815/taktwerk (`main` protected; work via
   branches/PRs). Text CC BY 4.0, code MIT.
 
-## 2. Version, release and branch (checked 2026-12-26)
+## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.25.34, merged on `main` 2026-12-26 as
-  `44443c0` (PR #271; validated head `069fc2e`); annotated tag `v5.25.34`
-  (tag object `74d2e38` → `44443c0`); release workflow `51871991022` passed. It
-  ships the exact-text delivery gate, the owner-directed macOS removal,
-  README/field-note/handover consistency and version/manifest/package-text
-  refresh. No checker, scoring or evaluation logic changed.
+- **Working version:** Version: 5.25.35, prepared on branch
+  `chore/host-neutral-skill` from `main` `cb6895f`; in review, not merged, no tag
+  or release. It makes the active skill, package and install/update docs
+  host-neutral: any Agent Skills client works, OpenCode remains one supported
+  install option among several, and the single-client eval harnesses are
+  retired to `archive/eval-harness-2026-12/`. Docs, package text, CI/check list
+  and manifest only; no checker, scoring or evaluation logic changed.
 - **Latest published release: `v5.25.34`** (published 2026-12-26T00:38:22Z).
   Asset `taktwerk-5.25.34.zip` is 390,379 bytes, SHA-256
   `4d679a7199505f8281ab9d3a54e9e7e14303de3fb5d0cd5bb5896405358f8608`
-  (`SHA256SUMS` matched; `gh attestation verify` passed); isolated pinned
-  `npx skills add mettbrot0815/taktwerk@v5.25.34 --agent opencode --global -y`
-  in a throwaway profile installed 1 skill / 43 files / v5.25.34 with manifest
-  `fcedb64e…af8f` and no maintainer/eval files. Release notes carry the
-  changelog, asset hash and limits.
+  (`SHA256SUMS` matched; `gh attestation verify` passed); an isolated pinned
+  Skills CLI install in a throwaway profile installed 1 skill / 43 files /
+  v5.25.34 with manifest `fcedb64e…af8f` and no maintainer/eval files. Release
+  notes carry the changelog, asset hash and limits.
 - **Release commit:** `44443c0` on `main` (PR #271 merge; tag target; tree
   equals validated `069fc2e`). CI on the validated head passed
   `checks (windows-latest)`, `optional-tools`, `portability (ubuntu-latest)`
@@ -51,9 +51,11 @@ first; not part of any band, album, game or agency project.
   `dist/taktwerk-<version>.zip` (44 entries: adds `INSTALL.txt`, renames
   `PACKAGE-README.md` to `README.md`).
 - **Repository-only:** `scripts/` (maintainer tools), `examples/` (original
-  fixtures/teaching drafts, not gold standards), `.github/` (CI, eval harness,
-  pre-registrations, results), `docs/` (field notes, brand assets), `archive/`
-  (frozen history), root docs and rules. `study/` is gitignored; never commit it.
+  fixtures/teaching drafts, not gold standards), `.github/` (CI,
+  pre-registrations, eval results and remaining eval tools), `docs/` (field
+  notes, brand assets), `archive/` (frozen history, including the retired eval
+  harnesses in `archive/eval-harness-2026-12/`), root docs and rules. `study/`
+  is gitignored; never commit it.
 
 ## 4. Product status and evidence limits (2026-12-26)
 
@@ -99,10 +101,15 @@ v6.1 field notes" (not "field-tested"). Full dated register:
   approximate syllables, short-list spot checks; never a proofreader. Checker
   study pre-registered, not run. The exact-text gate is a workflow control, not a
   checker guarantee.
-- **Hosts:** only OpenCode has recorded load runs; the second-host packet is not
-  run (last check found no second host CLI installed, 2026-12-23; verify before
-  starting) and the ≥95% two-host gate is open. No active hold/blocker (owner,
-  2026-12-26).
+- **Hosts:** Taktwerk is host-neutral. Any client that reads the open Agent
+  Skills format can install and use it; no particular client is required,
+  defaulted or privileged, and OpenCode remains one supported install option
+  among several. Load and behaviour vary by client and model; no host
+  certification or two-host claim is made. Earlier loading records were
+  gathered on OpenCode only and are historical single-client evidence. The
+  single-client pilot/suite runners are retired under
+  `archive/eval-harness-2026-12/` (owner direction, 2026-12-28). No active
+  hold/blocker (owner, 2026-12-26).
 - **Platforms:** Windows official; Linux best effort / experimental (Ubuntu core
   CI); **macOS unsupported / not provided** (owner decision 2026-12-26; removed
   from CI, docs and platform code on this branch). Optional tools Windows-only.
@@ -120,6 +127,12 @@ v6.1 field notes" (not "field-tested"). Full dated register:
 - **Stdlib-only core, Python 3.12+.** Optional tools live under `tools/`, are
   never required and are Windows-only. The core is offline except the opt-in
   read-only `check_update.py` GET.
+- **Host-neutral by default (owner direction, 2026-12-28).** No particular
+  client is required, defaulted or privileged; OpenCode remains one supported
+  install option among several. Active skill, package and install docs must not
+  hardcode one client as the primary install, and no host certification or
+  two-host claim is made. OpenCode-only maintainer eval harnesses are retired
+  and must not run in CI or required checks.
 - **No unprompted downloads or spend.** Optional installs need an explicit yes
   after naming tool, lockfile, target venv and download. Every render needs a
   fresh explicit go after the price is stated; feedback is not consent; the
@@ -172,6 +185,12 @@ consistency, the exact-text delivery-integrity procedure, the owner-directed
 macOS removal, and version/package integrity. No new methodology, evidence
 claims, scorers or evaluation tooling.
 
+**This pass (5.25.35, 2026-12-28)** is maintenance only: host-neutral active
+docs, package text, install/release instructions and CI/check list, plus
+retirement of the single-client eval harnesses. Owner approved the cleanup and
+PR on 2026-12-28; the tag and release remain subject to explicit approval. No
+new methodology, evidence claim, scorer, checker logic or eval tooling is added.
+
 **Allowed:** bug fixes with regression tests; pre-registrations; minimal round-2
 analysis; documentation/consistency maintenance; recording evidence and release
 verification. **Still frozen:** new methodology or craft-rule collections,
@@ -206,11 +225,13 @@ spend or releases.
   needed; no audio download requested or authorized; accounting closed by the
   owner — do not reopen.
 - **Not run:** blind round 2; native read-aloud/rap review; human-listened render
-  study; native-labelled checker study; second-host load test. No active blocker
-  or hold remains (owner, 2026-12-26); these are open optional studies, not
-  blocked. Each still needs named participants, explicit scope/budget and (for
-  renders) credits. Decide wording after results; "better songs" still needs
-  the pre-registered A/B.
+  study; native-labelled checker study. No active blocker or hold remains
+  (owner, 2026-12-26); these are open optional studies, not blocked. Each still
+  needs named participants, explicit scope/budget and (for renders) credits.
+  Decide wording after results; "better songs" still needs the pre-registered
+  A/B. Host-specific load certification is no longer an active goal: the skill
+  is host-neutral and claims no host certification (owner direction,
+  2026-12-28).
 
 ## 8. Owner actions requiring explicit approval
 
@@ -229,9 +250,8 @@ fresh-go rules stay in force.
    2026-12-23 availability limit is cleared by the owner's all-clear; no
    standing blocker remains. No new reviewer or listener is recorded yet.
    Still open to run: further replication on fresh briefs, independent native
-   German speakers, native labellers and a second host with its CLI. Name
-   participants and record scope/budget before starting; no new evidence
-   exists until run.
+   German speakers and native labellers. Name participants and record
+   scope/budget before starting; no new evidence exists until run.
 3. **GitHub Support purge:** owner checks the portal/email, records the ticket id
    locally (never in this repo) and updates the request with latest refs; old
    cached objects remain until it completes.
@@ -280,6 +300,9 @@ python scripts/package.py
   [`HANDOVER-2026-12-25.md`](archive/HANDOVER-2026-12-25.md) — full previous
   handover (release history, old evidence ledger, closed actions, superseded
   macOS wording); older backlogs and reports are the dated files in `archive/`.
+  [`archive/eval-harness-2026-12/`](archive/eval-harness-2026-12/README.md) —
+  retired single-client pilot and craft-suite eval harnesses, frozen and not
+  run in CI or required checks.
 
 Live status is this file. Everything under `archive/` is frozen history and must
 not be edited; add a new dated archive file instead.

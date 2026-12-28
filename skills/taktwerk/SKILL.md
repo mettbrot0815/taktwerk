@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Python 3.12+. Core scripts: Windows official; Linux best effort (experimental); macOS not supported. Optional tools can download packages and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.25.34"
-  manifest_sha256: "fcedb64e79ff14b09d8842f8fca4c66b929945dc24be616fd416e94e07ebaf8f"
+  version: "5.25.35"
+  manifest_sha256: "54774cc4a35387c0982bc72676c62966e503d6c44f09ef365d304eeb4e2f9b17"
 ---
 
 # Taktwerk
@@ -17,14 +17,14 @@ advice fails. Target: the Suno v6 family. Text first:
 `TITLE / STYLE / EXCLUDE / lyrics`; run the checker for mechanics. A method
 and spot-check tool, not proof of better songs.
 
-> **Known issues — checked 2026-12-26.** See `references/known-issues.md` before
+> **Known issues — checked 2026-12-28.** See `references/known-issues.md` before
 > a paid render or quality claim. **Default model: v6.1; change only on user
 > request.** v6.1 can stack a dry sung hook into choir/hall (checklist is
 > practice, not guarantee).
 > Nothing is native-certified; blind A/B was 7/15. The checker is a linter: no
 > rhyme analysis, approximate syllables, spot checks only. Spend: 1 generation
 > = 2 takes = 10 credits, Max Mode 20 — ask first.
-> Windows official; Linux experimental; macOS unsupported; OpenCode only recorded.
+> Windows official; Linux experimental; macOS unsupported; any Agent Skills client.
 
 ## Two ways in
 
@@ -312,8 +312,9 @@ not shipped, not teaching models, never normative; a DEEP audit uses
 ## Scripts
 
 Core scripts are stdlib-only (Python 3.12+); resolve `scripts/` under this
-skill folder (Claude Code: `${CLAUDE_SKILL_DIR}/scripts/`), never a workspace
-copy. If Python is blocked, report validation skipped. Run `doctor.py` first;
+skill folder (use its absolute path or the skill-base directory your host
+provides), never a workspace copy. If Python is blocked, report validation
+skipped. Run `doctor.py` first;
 `--help` is each script's reference; contracts/flags/exit codes:
 `references/scripts.md`. Entry points: `check_song.py song.txt` (mechanics/spot
 checks; no rhyme analysis; `--rap`, `--verse-only`, `--lyrics-only`),

@@ -17,7 +17,7 @@ optional form endpoint (see the hosting note below session.html).
 collapsed setup). Participants do not need that page. For round 2 each
 listener gets a personal self-contained page — `T04.html`, `T05.html` or
 `T06.html` — built locally from their own pack with
-`python .github/eval/pilot/r2/make_listener_page.py --send-dir out/blind-test-r2/send`
+`python archive/eval-harness-2026-12/pilot/r2/make_listener_page.py --send-dir out/blind-test-r2/send`
 and sent privately like the pack: confirm the eligibility line, tap A or B
 for the five tasks, save `T04.md`, send it back. The page fills only the
 answer block of that same pack (stimuli unchanged), so `decode.py` is
