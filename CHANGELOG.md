@@ -23,6 +23,16 @@
 - **Proof descoping:** prior v5.26.0/v5.26.1 CPU-only torch pins and “no GPU”
   docs are superseded. No GPU benchmark, quality or CUDA-compatibility claim
   is made until GPU execution is actually run.
+- Release verification (2026-12-28): PR #287 final head `9cf17f0` passed all
+  four required checks (run `52350176641`); merged to `main` as `4e385f4`
+  (2026-12-28T17:44:10Z); annotated tag `v5.27.0` (tag object `0219dae4` →
+  `4e385f4`); post-merge `validate` run `52350464926` on `4e385f4` passed all
+  jobs. Release workflow `52350474083` passed; published
+  2026-12-28T17:44:32Z. `taktwerk-5.27.0.zip`: 411,337 bytes, SHA-256
+  `1fb4727f9cf3ff82600e09ed53fc57af75b4e463c0086baec2fc27b25ec62535`;
+  `SHA256SUMS` matched; attestation passed; extracted 44 entries / 43 shipped
+  files, validator and shipped core self-tests passed. No GPU compute was run;
+  CUDA execution remains unproven until a GPU-free proof run.
 
 ## 5.26.1 - 2026-12-28
 
