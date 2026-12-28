@@ -22,29 +22,34 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.26.0, prepared on branch
-  `chore/tools-5.26.0` 2026-12-28; not merged, tagged or released. Replaces
+- **Current version:** Version: 5.26.0, merged on `main` 2026-12-28 as
+  `dd5676b` (PR #283); annotated tag `v5.26.0` (tag object `54b6d30a` →
+  `dd5676b`); release workflow `52343600887` passed. Replaces
   archived gruut with the maintained phonemizer 3.6.0 + eSpeak NG 1.52.0
   default, raises optional tools to Python 3.13+ (core stays 3.12+), refreshes
-  locks to librosa 1.1.0, torch 2.16.0, numpy 2.5.5 and current transitive
-  pins, upgrades lint/CI tooling, and adds real wizard/MP3 CI proof plus a
-  manual heavy proof workflow. Tag `v5.26.0` after proofs and merge.
+  locks to librosa 1.1.0, CPU-only torch 2.16.0, numpy 2.5.5 and current
+  transitive pins, upgrades lint/CI tooling, and adds real wizard/MP3 CI proof
+  plus a manual heavy proof workflow.
+- **Latest published release: `v5.26.0`** (published 2026-12-28T17:05:49Z).
+  Asset `taktwerk-5.26.0.zip` is 385,517 bytes, SHA-256
+  `67c7c942e1ea3f248c31fe7a0964e92f7fdd00de08258c0366a060520431d8a5`
+  (`SHA256SUMS` matched; `gh attestation verify` passed); isolated pinned
+  Skills CLI installs for `claude-code`, `codex` and `opencode` each
+  installed 1 skill / 42 files / v5.26.0 with manifest `6a06a287…4113a` and
+  no maintainer/eval files; unpinned install also checked (42 files).
+  Extracted 43 entries; validator and shipped core self-tests passed. Release
+  notes carry the changelog, proof results, asset hash and limits.
+- **Release commit:** `dd5676b` on `main` (PR #283 merge; tag target). CI on
+  validated head `25fd28e` passed all four required checks (run
+  `52343356859`); post-merge `validate` run `52343576203` on `dd5676b` passed
+  all jobs. Manual `optional-tools-proof.yml` run `52343858686` on main
+  `dd5676b` passed every proof step; the same shipped tree passed on head
+  `3a5c0e1` in run `52342653213`.
 - **Previous version:** 5.25.36, merged on `main` 2026-12-28 as `106efa5`
   (PR #281); annotated tag `v5.25.36` (tag object `cf63c5a7` → `106efa5`);
   release workflow `52329366488` passed. It fixed optional-tools dry-run
   previews, self-test pin checks, `doctor.py` reporting, Linux refusal in the
   wizard, removal of the undocumented `openai-whisper` fallback, and docs.
-- **Latest published release: `v5.25.36`** (published 2026-12-28T15:46:35Z).
-  Asset `taktwerk-5.25.36.zip` is 392,508 bytes, SHA-256
-  `40b296810f957891dfe0ad94d3987b9cc4462cf29cdff97be86fa2f1b6afc86f`
-  (`SHA256SUMS` matched; `gh attestation verify` passed); isolated pinned
-  Skills CLI installs for `claude-code`, `codex` and `opencode` each
-  installed 1 skill / 43 files / v5.25.36 with manifest `6593768…64909` and no
-  maintainer/eval files. Release notes carry the changelog, asset hash and
-  limits.
-- **Release commit:** `106efa5` on `main` (PR #281 merge; tag target). CI on
-  validated head `aa8a5d6` passed all four required checks (run
-  `52328337528`); post-merge `validate` run `52329104540` on `106efa5` passed.
 - **Previous-previous version:** 5.25.35, annotated tag on `c271597` (release
   workflow `52324332877`); made the active skill, package and install/update
   docs host-neutral, with OpenCode retained as one supported install option
@@ -251,11 +256,12 @@ spend or releases.
   `3a5c0e1` by PR CI run `52342628245` (all four jobs; optional-tools on
   Python 3.13.17 through the real wizard `--all --yes`, portable eSpeak MSI,
   phonemizer stress regression, WAV+MP3 self-test, transcription import) and
-  manual `optional-tools-proof.yml` run `52342653213`: phonemizer stress marks,
-  epitran 1.36.0 transliteration, `torch 2.16.0`/`numpy 2.5.5` in the separate
-  venv, tiny model gate failed closed with fresh cache, faster-whisper `base`
-  transcript, `large-v3-turbo` alignment 17/18 tokens (share 0.944), and
-  Demucs `--separate` producing vocals (active share 1.0) with a 2-segment
+  manual `optional-tools-proof.yml` runs `52342653213` (head `3a5c0e1`) and
+  `52343858686` (main `dd5676b`): phonemizer stress marks, epitran 1.36.0
+  transliteration, `torch 2.16.0`/`numpy 2.5.5` in the separate venv, tiny
+  model gate failed closed with fresh cache, faster-whisper `base` transcript,
+  `large-v3-turbo` alignment 17/18 tokens (share 0.944), and Demucs
+  `--separate` producing vocals (active share 1.0) with a 2-segment
   transcript. The same stack was reproduced locally in isolated TESTENV on
   Python 3.13.15. Demucs uses CPU-only torch and `--device cpu`;
   `torch.cuda.is_available()` was false, no GPU work was run. No Suno render
@@ -309,11 +315,12 @@ fresh-go rules stay in force.
    (ubuntu-latest)` and `secret-scan`. Other edits are an owner action outside
    this repo.
 
-**Closed:** releases 5.25.4–5.25.36 are tagged and verified; the 2026-12-25
+**Closed:** releases 5.25.4–5.26.0 are tagged and verified; the 2026-12-25
 two-song delivery and accounting, status-doc collapse, manifest hash, Linux
 required check, eval-records archive, GitHub-presence rework and the macOS
 removal (shipped in 5.25.34) and the host-neutral cleanup (shipped in 5.25.35)
-and the optional-tools maintenance pass (shipped in 5.25.36) are done.
+and the optional-tools maintenance pass (shipped in 5.25.36) and the
+optional-tools modernization/proof pass (shipped in 5.26.0) are done.
 
 ## 9. Commands and authoritative documents
 
