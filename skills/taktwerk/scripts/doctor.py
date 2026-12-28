@@ -336,7 +336,7 @@ def print_human(data: dict) -> None:
     if data["optional_tools_supported"]:
         print(
             "  optional tools python: "
-            + ("OK (3.13+)" if data["optional_python_ok"] else "needs Python 3.13+")
+            + ("OK (3.13)" if data["optional_python_ok"] else "needs Python 3.13")
         )
     print(f"  platform {data['platform']}  support: {data['support_tier']}")
     print(f"  {data['support_note']}")

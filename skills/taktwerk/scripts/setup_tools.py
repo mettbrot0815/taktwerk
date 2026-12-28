@@ -30,7 +30,7 @@ regenerate that group's lock, and re-run --self-test. Confirmation is asked
 before anything is downloaded.
 
 Stdlib only. Core runs on Python 3.12+; optional tools require Windows and
-Python 3.13+. Exit 0 = ready, 1 = install failed, 2 = bad usage.
+Python 3.13. Exit 0 = ready, 1 = install failed, 2 = bad usage.
 """
 
 from __future__ import annotations
@@ -101,9 +101,60 @@ def espeak_available() -> bool:
 
 
 def optional_python_supported(version_info: tuple[int, ...] | None = None) -> bool:
-    """Optional tools use the Python 3.13+ wheel set; core stays 3.12+."""
+    """Optional tools use the Python 3.13 wheel set; core stays 3.12+.
+
+    Newer minors are not claimed until every locked group is proven there
+    (e.g. editdistance has no cp314 wheel, onnxruntime no cp315 wheel).
+    """
     current = sys.version_info if version_info is None else version_info
-    return tuple(current[:2]) >= MIN_OPTIONAL_PYTHON
+    return tuple(current[:2]) == MIN_OPTIONAL_PYTHON
+
+
+def version_label(version: tuple[int, int] | None) -> str:
+    return f"{version[0]}.{version[1]}" if version else "unknown"
+
+
+def venv_python_version(python: Path) -> tuple[int, int] | None:
+    """Read the interpreter version declared by the venv's pyvenv.cfg."""
+    cfg = python.parent.parent / "pyvenv.cfg"
+    try:
+        text = cfg.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    for line in text.splitlines():
+        key, sep, value = line.partition("=")
+        if not sep or key.strip() not in ("version", "version_info"):
+            continue
+        match = re.match(r"\s*(\d+)\.(\d+)", value)
+        if match:
+            return int(match.group(1)), int(match.group(2))
+    return None
+
+
+def outdated_venvs(
+    jobs: list[tuple[Path, list[str]]],
+) -> list[tuple[Path, tuple[int, int] | None]]:
+    """Existing target venvs whose own Python is not the locked 3.13 target."""
+    outdated: list[tuple[Path, tuple[int, int] | None]] = []
+    seen: set[str] = set()
+    for job_venv, _locks in jobs:
+        key = str(job_venv)
+        if key in seen:
+            continue
+        seen.add(key)
+        if not venv_python(job_venv).exists():
+            continue
+        found = venv_python_version(venv_python(job_venv))
+        if found != MIN_OPTIONAL_PYTHON:
+            outdated.append((job_venv, found))
+    return outdated
+
+
+def managed_venv(venv: Path) -> bool:
+    """True only for the wizard-owned default venv paths under tools/."""
+    tools_dir = (root() / "tools").resolve()
+    resolved = venv.resolve()
+    return resolved.parent == tools_dir and resolved.name in (".venv", ".venv-separate")
 
 
 def wants_portable_espeak(
@@ -265,7 +316,10 @@ def pip_install_command(venv: Path, locks: list[str], upgrade: bool) -> list[str
 
 
 def preview_lines(
-    jobs: list[tuple[Path, list[str]]], upgrade: bool, espeak_download: bool
+    jobs: list[tuple[Path, list[str]]],
+    upgrade: bool,
+    espeak_download: bool,
+    recreate: dict[Path, tuple[int, int] | None] | None = None,
 ) -> list[str]:
     """What an install would do, in execution order."""
     lines = []
@@ -273,7 +327,12 @@ def preview_lines(
         lines.append(f"  download: {ESPEAK_URL}")
         lines.append(f"  extract: msiexec /a (no admin) -> {portable_espeak()}")
     for job_venv, job_locks in jobs:
-        if not job_venv.exists():
+        if job_venv in (recreate or {}):
+            lines.append(
+                f"  replace: {job_venv} (old Python {version_label(recreate[job_venv])} "
+                f"-> {sys.executable} -m venv {job_venv})"
+            )
+        elif not job_venv.exists():
             lines.append(f"  create: {sys.executable} -m venv {job_venv}")
         lines.append("+ " + " ".join(pip_install_command(job_venv, job_locks, upgrade)))
     return lines
@@ -312,7 +371,8 @@ def self_test() -> int:
     check_direct_pins()
     assert optional_python_supported((3, 12, 10)) is False
     assert optional_python_supported((3, 13, 0)) is True
-    assert optional_python_supported((3, 14, 0)) is True
+    assert optional_python_supported((3, 14, 0)) is False
+    assert optional_python_supported((3, 15, 0)) is False
     assert install_platform_supported("win32")
     assert not install_platform_supported("linux")
     assert not install_platform_supported("darwin")
@@ -380,6 +440,41 @@ def self_test() -> int:
         portable_present=False,
         platform_name="win32",
     )
+    # An existing venv is reused only when its own Python matches the lock
+    # target. Old 3.12 venvs from v5.25.x would otherwise reach pip and fail.
+    with tempfile.TemporaryDirectory() as pyvenv_tmp:
+        fake_old = Path(pyvenv_tmp) / "old-venv"
+        (fake_old / "Scripts").mkdir(parents=True)
+        (fake_old / "Scripts" / "python.exe").write_bytes(b"")
+        (fake_old / "pyvenv.cfg").write_text("version = 3.12.10\n", encoding="utf-8")
+        fake_current = Path(pyvenv_tmp) / "current-venv"
+        (fake_current / "Scripts").mkdir(parents=True)
+        (fake_current / "Scripts" / "python.exe").write_bytes(b"")
+        (fake_current / "pyvenv.cfg").write_text(
+            "version_info = 3.13.15.final.0\n", encoding="utf-8"
+        )
+        fake_newer = Path(pyvenv_tmp) / "newer-venv"
+        (fake_newer / "Scripts").mkdir(parents=True)
+        (fake_newer / "Scripts" / "python.exe").write_bytes(b"")
+        (fake_newer / "pyvenv.cfg").write_text("version = 3.14.0\n", encoding="utf-8")
+        assert venv_python_version(fake_old / "Scripts" / "python.exe") == (3, 12)
+        assert venv_python_version(fake_current / "Scripts" / "python.exe") == (3, 13)
+        assert outdated_venvs([(fake_old, ["a.lock"])]) == [(fake_old, (3, 12))]
+        assert outdated_venvs([(fake_current, ["a.lock"])]) == []
+        assert outdated_venvs([(fake_newer, ["a.lock"])]) == [(fake_newer, (3, 14))]
+        assert managed_venv(fake_old) is False
+        assert managed_venv(root() / "tools" / ".venv") is True
+        assert managed_venv(root() / "tools" / ".venv-separate") is True
+        recreate = dict(outdated_venvs([(fake_old, ["a.lock"])]))
+        replaced = preview_lines(
+            [(fake_old, ["a.lock"]), (fake_current, ["b.lock"])],
+            False,
+            False,
+            recreate,
+        )
+        assert sum(line.startswith("  replace:") for line in replaced) == 1, replaced
+        assert not any(line.startswith("  create:") for line in replaced), replaced
+        assert "Python 3.12" in " ".join(replaced), replaced
     all_args = argparse.Namespace(
         all=True, g2p="none", audio=False, transcribe=False, separate=False
     )
@@ -405,6 +500,7 @@ def self_test() -> int:
     assert platform_commands("ffmpeg", "darwin") == []
     assert "gruut" not in PACKAGES
     assert PACKAGES["phonemizer"] and PACKAGES["audio"] and PACKAGES["transcribe"]
+    assert MIN_OPTIONAL_PYTHON == (3, 13)
     for group in LOCKS:
         lock = lock_path(group)
         assert lock.is_file(), lock
@@ -493,7 +589,7 @@ def main(argv: list[str]) -> int:
         return 2
     if not optional_python_supported():
         print(
-            f"Optional tools require Python 3.13+ (found {sys.version.split()[0]}); "
+            f"Optional tools require Python 3.13 (found {sys.version.split()[0]}); "
             "Taktwerk core still runs on Python 3.12+.",
             file=sys.stderr,
         )
@@ -513,6 +609,16 @@ def main(argv: list[str]) -> int:
     venv = Path(args.venv).resolve()
     python = venv_python(venv)
     jobs = install_jobs(args, packages)
+    outdated = outdated_venvs(jobs)
+    for old_venv, found in outdated:
+        if not managed_venv(old_venv):
+            print(
+                f"Existing venv {old_venv} uses Python {version_label(found)}; "
+                "optional tools require Python 3.13. Remove that venv or pass a fresh --venv.",
+                file=sys.stderr,
+            )
+            return 2
+    recreate = dict(outdated)
     g2p = "phonemizer" if args.all else args.g2p
     espeak_download = wants_portable_espeak(
         explicit=args.espeak_portable,
@@ -553,7 +659,7 @@ def main(argv: list[str]) -> int:
             "  transcription: the first run needs --allow-model-download to fetch a model; "
             "base is the default, tiny loops on sung German"
         )
-    for line in preview_lines(jobs, args.upgrade, espeak_download):
+    for line in preview_lines(jobs, args.upgrade, espeak_download, recreate):
         print(line)
     if args.dry_run:
         print("  dry run: nothing installed")
@@ -571,7 +677,14 @@ def main(argv: list[str]) -> int:
             print("  cancelled")
             return 2
 
-    # Download/extract only after consent (dry-run returned above).
+    # Download/replace/extract only after consent (dry-run returned above).
+    for old_venv, found in outdated:
+        print(f"  replacing old Python {version_label(found)} venv: {old_venv}")
+        try:
+            shutil.rmtree(old_venv)
+        except OSError as exc:
+            print(f"could not remove old venv {old_venv}: {exc}", file=sys.stderr)
+            return 1
     if espeak_download:
         try:
             install_espeak_portable()

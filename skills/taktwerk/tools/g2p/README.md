@@ -11,7 +11,7 @@ python scripts/rhyme_lab.py --g2p phonemizer song.txt
 python scripts/rhyme_lab.py --json song.txt
 ```
 
-Optional G2P tools require Windows and Python 3.13+; the core stays stdlib-only
+Optional G2P tools require Windows and Python 3.13; the core stays stdlib-only
 on Python 3.12+.
 
 ## Default: phonemizer + eSpeak NG

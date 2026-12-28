@@ -3,7 +3,7 @@
 
 Usage:
   python score_rhyme_tool.py
-  python score_rhyme_tool.py --g2p gruut
+  python score_rhyme_tool.py --g2p phonemizer
   python score_rhyme_tool.py --pairs pairs.csv --adjudication adjudication.csv
   python score_rhyme_tool.py --self-test
 
@@ -749,7 +749,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--adjudication", type=Path, default=None)
     parser.add_argument(
         "--g2p",
-        choices=("gruut", "phonemizer", "epitran"),
+        choices=("phonemizer", "epitran"),
         help="IPA backend; default is the orthographic fallback",
     )
     parser.add_argument("--self-test", action="store_true")

@@ -5,7 +5,7 @@ install. The optional G2P and audio tools are the best path when you want IPA
 and take analysis; the wizard puts them in `tools/.venv` so the host Python
 stays clean.
 
-Supported platform: Windows only. Optional tools require **Python 3.13+**
+Supported platform: Windows only. Optional tools require **Python 3.13**
 (the core stays Python 3.12+). Linux and macOS are not supported.
 
 ## Setup

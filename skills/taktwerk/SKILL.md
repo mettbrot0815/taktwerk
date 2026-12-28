@@ -2,11 +2,11 @@
 name: taktwerk
 description: Write, critique, rework and validate German rap lyrics and Suno style prompts (v6 family). German rap is the focus; English words inside German lyrics are fine, and an English-language song is written only when explicitly asked. Covers imagery, prosody, rhyme, structure, anti-slop rewriting, genre style recipes, Suno metatags and section cues, Simple vs Custom mode, sliders, character limits, Exclude, and packaging render jobs for someone else's account. Use when asked to write a German rap song or Songtext, improve or rewrite a Liedtext, build a chorus or Refrain, design or fix a Suno style prompt, adapt a song to another genre, format a lyric for Suno, review a translation, or check lyrics before spending generation credits.
 license: CC-BY-4.0 for text, MIT for code
-compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experimental), macOS not supported. Optional tools: Windows only, Python 3.13+, can download packages, the pinned eSpeak MSI and models, but only after an explicit yes. The core is offline except for the opt-in update check."
+compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experimental), macOS not supported. Optional tools: Windows only, Python 3.13, can download packages, the pinned eSpeak MSI and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.26.0"
-  manifest_sha256: "6a06a28780209edc8414445d53656ea5edf46efd27a97ac9bfca2cc8de64113a"
+  version: "5.26.1"
+  manifest_sha256: "266ebf49e5175a6fca4493688c9bde346d67960bb6f2d223fdd01d83a37ec8c4"
 ---
 
 # Taktwerk
@@ -177,7 +177,7 @@ analysis.
 
 **Tools and consent:** run `doctor.py` first; if Python < 3.12, report
 validation skipped and name the fix (`py -3.12` or install Python 3.12+); it
-reports the OS tier too. Optional tools need Windows and Python 3.13+. Never
+reports the OS tier too. Optional tools need Windows and Python 3.13. Never
 install optional tools unprompted: if stress-bearing German IPA is needed and
 `phonemizer` is missing, ask once (tool, pinned lockfile, target venv,
 downloads including the portable eSpeak MSI when needed) and install only after
