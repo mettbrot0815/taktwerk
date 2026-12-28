@@ -25,6 +25,10 @@
   the human runbook path and `SECOND-HOST-LOADING-PREREG-2026-12.md` are marked
   historical/superseded. Historical eval results, pre-registrations, audits and
   archive records are unchanged; no eval tooling was added.
+- **Release prep consistency.** `references/known-issues.md` now reports
+  `Last checked: 2026-12-28`, matching the `SKILL.md` warning date; README
+  release links and the attestation example point at `v5.25.35`; manifest
+  refreshed after the register-date edit.
 
 - Pre-registered the independent single-song repeatability check in
   `.github/eval/INDEPENDENT-REPEATABILITY-PREREG-2026-12.md` against released
