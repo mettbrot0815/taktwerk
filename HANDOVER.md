@@ -22,28 +22,33 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.26.1, prepared on branch
-  `fix/venv-python-floor-5261` 2026-12-28; not merged, tagged or released.
-  Fixes the review-found upgrade bug by replacing wizard-managed Python 3.12
-  optional venvs with Python 3.13 (and refusing incompatible custom `--venv`
-  paths early), narrows the optional support claim to Python 3.13 exactly,
-  and updates active eval references from removed gruut to phonemizer.
-  Tag `v5.26.1` after merge and verification.
-- **Latest published release: `v5.26.0`** (published 2026-12-28T17:05:49Z).
-  Asset `taktwerk-5.26.0.zip` is 385,517 bytes, SHA-256
-  `67c7c942e1ea3f248c31fe7a0964e92f7fdd00de08258c0366a060520431d8a5`
-  (`SHA256SUMS` matched; `gh attestation verify` passed); isolated pinned
-  Skills CLI installs for `claude-code`, `codex` and `opencode` each
-  installed 1 skill / 42 files / v5.26.0 with manifest `6a06a287…4113a` and
-  no maintainer/eval files; unpinned install also checked (42 files).
-  Extracted 43 entries; validator and shipped core self-tests passed. Release
-  notes carry the changelog, proof results, asset hash and limits.
-- **Release commit:** `dd5676b` on `main` (PR #283 merge; tag target). CI on
-  validated head `25fd28e` passed all four required checks (run
-  `52343356859`); post-merge `validate` run `52343576203` on `dd5676b` passed
-  all jobs. Manual `optional-tools-proof.yml` run `52343858686` on main
-  `dd5676b` passed every proof step; the same shipped tree passed on head
-  `3a5c0e1` in run `52342653213`.
+- **Current version:** Version: 5.26.1, merged on `main` 2026-12-28 as
+  `a80d111` (PR #285); annotated tag `v5.26.1` (tag object `c42a736b` →
+  `a80d111`); release workflow `52348500943` passed. Fixes the review-found
+  upgrade bug: wizard-managed Python 3.12 optional venvs are previewed as
+  `replace:` and recreated with Python 3.13; custom incompatible `--venv`
+  paths are refused early. Narrows the optional support claim to Python 3.13
+  exactly (core stays 3.12+) and updates active eval references from gruut to
+  phonemizer.
+- **Latest published release: `v5.26.1`** (published 2026-12-28T17:33:09Z).
+  Asset `taktwerk-5.26.1.zip` is 386,705 bytes, SHA-256
+  `9836707e29421095d58e064b10eb632cfaf12a8aa07505e64d066427efd1a869`
+  (`SHA256SUMS` matched; `gh attestation verify` passed); extracted validator
+  and shipped core self-tests passed; pinned install 42 files / v5.26.1 /
+  manifest `268f7ced…8b6cc`. Release notes carry the changelog, asset hash and
+  limits.
+- **Release commit:** `a80d111` on `main` (PR #285 merge; tag target). CI on
+  validated head `7e64677` passed all four required checks (run
+  `52348222576`); post-merge `validate` run `52348491200` on `a80d111` passed
+  all jobs.
+- **Previous version:** 5.26.0, merged on `main` 2026-12-28 as `dd5676b`
+  (PR #283); annotated tag `v5.26.0` (tag object `54b6d30a` → `dd5676b`);
+  release workflow `52343600887` passed; published 2026-12-28T17:05:49Z.
+  Replaced archived gruut with phonemizer 3.6.0 + eSpeak NG 1.52.0, raised
+  optional tools to Python 3.13 (core 3.12+), refreshed locks to librosa
+  1.1.0, CPU-only torch 2.16.0, numpy 2.5.5 and current transitive pins,
+  upgraded lint/CI tooling, and added real wizard/MP3 CI proof plus a manual
+  heavy proof workflow.
 - **Previous version:** 5.25.36, merged on `main` 2026-12-28 as `106efa5`
   (PR #281); annotated tag `v5.25.36` (tag object `cf63c5a7` → `106efa5`);
   release workflow `52329366488` passed. It fixed optional-tools dry-run
@@ -218,6 +223,13 @@ phonemizer/eSpeak, MP3, transcription and Demucs paths. No new methodology,
 craft rule, scorer, checker logic or eval tooling; no Suno render, credits or
 audio upload.
 
+**This pass (5.26.1, 2026-12-28)** is a review-driven bug fix: existing
+wizard-managed Python 3.12 optional venvs are replaced with Python 3.13
+instead of being reused into a pip failure; custom incompatible `--venv`
+paths are refused early; the optional Python claim is narrowed to 3.13
+exactly; active eval references stop naming removed gruut. No checker,
+methodology, scorer or new feature; no render, credits or GPU work.
+
 **Allowed:** bug fixes with regression tests; pre-registrations; minimal round-2
 analysis; documentation/consistency maintenance; recording evidence and release
 verification. **Still frozen:** new methodology or craft-rule collections,
@@ -314,12 +326,13 @@ fresh-go rules stay in force.
    (ubuntu-latest)` and `secret-scan`. Other edits are an owner action outside
    this repo.
 
-**Closed:** releases 5.25.4–5.26.0 are tagged and verified; the 2026-12-25
+**Closed:** releases 5.25.4–5.26.1 are tagged and verified; the 2026-12-25
 two-song delivery and accounting, status-doc collapse, manifest hash, Linux
 required check, eval-records archive, GitHub-presence rework and the macOS
 removal (shipped in 5.25.34) and the host-neutral cleanup (shipped in 5.25.35)
-and the optional-tools maintenance pass (shipped in 5.25.36) and the
-optional-tools modernization/proof pass (shipped in 5.26.0) are done.
+and the optional-tools maintenance pass (shipped in 5.25.36), the
+optional-tools modernization/proof pass (shipped in 5.26.0) and its
+venv-upgrade review fix (shipped in 5.26.1) are done.
 
 ## 9. Commands and authoritative documents
 

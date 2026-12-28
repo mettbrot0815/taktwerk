@@ -20,6 +20,18 @@
   `rhyme_lab.py --g2p phonemizer`, and `score_rhyme_tool.py` no longer accepts
   the removed `gruut` backend. `G2P-BASELINE.md`, `TOOL-MAPPING.md` and
   `RESULTS.md` remain frozen history.
+- Release verification (2026-12-28): PR #285 final head `7e64677` passed all
+  four required checks (run `52348222576`); merged to `main` as `a80d111`
+  (2026-12-28T17:32:50Z); annotated tag `v5.26.1` (tag object `c42a736b` →
+  `a80d111`); post-merge `validate` run `52348491200` on `a80d111` passed all
+  jobs. Release workflow `52348500943` passed; published
+  2026-12-28T17:33:09Z. `taktwerk-5.26.1.zip`: 386,705 bytes, SHA-256
+  `9836707e29421095d58e064b10eb632cfaf12a8aa07505e64d066427efd1a869`;
+  `SHA256SUMS` matched; attestation passed; extracted validator and shipped
+  core self-tests passed; pinned install 42 files / v5.26.1 / manifest
+  `268f7ced…8b6cc`. Upgrade proof: legacy Python 3.12 default venv was
+  previewed as `replace:` and recreated as Python 3.13.15 in isolated
+  TESTENV; custom old venv refused with exit 2 and left untouched.
 
 ## 5.26.0 - 2026-12-28
 
