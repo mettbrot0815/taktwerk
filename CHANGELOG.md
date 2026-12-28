@@ -18,6 +18,17 @@
 - **Open items still under review:** PR #290 (voices/vocabulary/lean-STYLE)
   awaits provenance/consent and doc/native review; PR #293 (research pack)
   awaits its placeholder auth example fix and review. Neither is merged here.
+- Release verification (2026-12-28): PR #294 final head `54091d6` passed all
+  four required checks (run `52404431140`); merged to `main` as `a00c72d`
+  (2026-12-28T23:03:32Z); annotated tag `v5.27.1` (tag object `338b47bd` →
+  `a00c72d`); post-merge `validate` run `52404679097` passed all jobs. Release
+  workflow `52404688220` passed; published 2026-12-28T23:03:50Z.
+  `taktwerk-5.27.1.zip`: 412,304 bytes, SHA-256
+  `ae402e977ea6d527430aa8bef4e87f740a316d0f6264aecfa9a01447251d7b8d`;
+  `SHA256SUMS` matched; attestation passed; extracted validator and setup
+  self-test passed. PR #293's placeholder auth literal was replaced with an env
+  var and its history squashed so secret-scan passes; left open for review. No
+  GPU compute was run.
 
 ## 5.27.0 - 2026-12-28
 
