@@ -22,8 +22,9 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.27.0, prepared on branch
-  `feat/gpu-default-5270` 2026-12-28; not merged, tagged or released. Restores
+- **Current version:** Version: 5.27.0, merged on `main` 2026-12-28 as
+  `4e385f4` (PR #287); annotated tag `v5.27.0` (tag object `0219dae4` →
+  `4e385f4`); release workflow `52350474083` passed. Restores
   **GPU as the preferred default** with CPU fallback: `take_check.py --device
   auto` (default) prefers CUDA when usable; faster-whisper uses CUDA float16
   when CTranslate2 reports CUDA devices; Demucs selects cuda/cpu from the
@@ -31,16 +32,16 @@ first; not part of any band, album, game or agency project.
   default when NVIDIA is detected, else CPU-only torch 2.16.0 (`--gpu` /
   `--cpu-only` override). CPU fallback and selection logic are tested; GPU
   execution proof is pending a GPU-free window (none run while owner used GPU).
-- **Latest published release: `v5.26.1`** (published 2026-12-28T17:33:09Z).
-  Asset `taktwerk-5.26.1.zip` is 386,705 bytes, SHA-256
-  `9836707e29421095d58e064b10eb632cfaf12a8aa07505e64d066427efd1a869`
-  (`SHA256SUMS` matched; `gh attestation verify` passed); extracted validator
-  and shipped core self-tests passed; pinned install 42 files / v5.26.1 /
-  manifest `268f7ced…8b6cc`. Release notes carry the changelog, asset hash and
-  limits.
-- **Release commit:** `a80d111` on `main` (PR #285 merge; tag target). CI on
-  validated head `7e64677` passed all four required checks (run
-  `52348222576`); post-merge `validate` run `52348491200` on `a80d111` passed
+- **Latest published release: `v5.27.0`** (published 2026-12-28T17:44:32Z).
+  Asset `taktwerk-5.27.0.zip` is 411,337 bytes, SHA-256
+  `1fb4727f9cf3ff82600e09ed53fc57af75b4e463c0086baec2fc27b25ec62535`
+  (`SHA256SUMS` matched; `gh attestation verify` passed); extracted 44 entries
+  / 43 shipped files, validator and shipped core self-tests passed; manifest
+  `ea62aff6…9a402`. Package adds `demucs-cpu.lock`; GPU execution remains
+  unproven. Release notes carry the changelog, asset hash and limits.
+- **Release commit:** `4e385f4` on `main` (PR #287 merge; tag target). CI on
+  validated head `9cf17f0` passed all four required checks (run
+  `52350176641`); post-merge `validate` run `52350464926` on `4e385f4` passed
   all jobs.
 - **Previous version:** 5.26.0, merged on `main` 2026-12-28 as `dd5676b`
   (PR #283); annotated tag `v5.26.0` (tag object `54b6d30a` → `dd5676b`);
