@@ -1,5 +1,29 @@
 # Changelog
 
+## 5.27.0 - 2026-12-28
+
+- **GPU is the preferred default; CPU is the fallback.** `take_check.py`
+  gains `--device auto|cpu|cuda` (default `auto`). `auto` prefers CUDA when the
+  relevant runtime reports a usable GPU and falls back to CPU; `--device cpu`
+  or `--device cuda` forces one. faster-whisper now uses CUDA `float16` when
+  CTranslate2 reports CUDA devices and CPU `int8` otherwise (was hardcoded CPU).
+  Demucs resolves CUDA from the separate venv's torch and passes
+  `--device cuda` or `--device cpu` (no longer hardcodes CPU). The CPU fallback
+  is unit-tested and the previous CPU-only policy is reversed. **GPU runtime
+  execution is not proven in this release:** no GPU work was run while the
+  owner was using the GPU; CUDA transcription/separation proofs remain
+  pending until a GPU-free window.
+- **GPU Demucs install by default when NVIDIA is present.** `--separate`
+  selects `demucs.lock` (CUDA `torch 2.16.0+cu132`, `numpy 2.5.5`, hash-pinned
+  from the PyTorch cu132 index) when `nvidia-smi` is found, otherwise
+  `demucs-cpu.lock` (CPU `torch 2.16.0`, `numpy 2.5.5`). `--gpu` forces the CUDA
+  lock; `--cpu-only` forces the CPU lock; both are mutually exclusive. Both
+  locks are checked against the direct pins. Package now ships 43 files / 44
+  zip entries (adds `demucs-cpu.lock`); release assertion updated.
+- **Proof descoping:** prior v5.26.0/v5.26.1 CPU-only torch pins and “no GPU”
+  docs are superseded. No GPU benchmark, quality or CUDA-compatibility claim
+  is made until GPU execution is actually run.
+
 ## 5.26.1 - 2026-12-28
 
 - **Fix upgrade path for existing Python 3.12 optional venvs (review

@@ -146,8 +146,10 @@ when the input has no lyric lines.
   Python 3.13; the core stays Python 3.12+. `--all` installs phonemizer,
   audio and transcription and plans the pinned portable eSpeak NG MSI
   extraction when no system eSpeak is available; `--dry-run` lists that plan.
-  Other flags: `--separate` (Demucs 4.1.0 + torch 2.16.0 / NumPy 2.5.5 into
-  `tools/.venv-separate`; not in `--all`), `--espeak-portable` (force the
+  Other flags: `--separate` (Demucs 4.1.0 into `tools/.venv-separate`; CUDA
+  torch 2.16.0+cu132 by default when NVIDIA is detected, CPU-only torch
+  2.16.0 fallback; `--gpu`/`--cpu-only` force it; not in `--all`),
+  `--espeak-portable` (force the
   pinned portable MSI without admin), `--venv <path>`, `--upgrade` and
   `--yes` (skips the prompt; pass it only after the user's explicit yes).
   Every optional install — including phonemizer in DEEP — needs an explicit
@@ -156,5 +158,6 @@ when the input has no lyric lines.
   Windows use `tools/.venv/Scripts/python.exe` for optional tools. Epitran on a
   non-UTF-8 Windows code page needs `PYTHONUTF8=1` for its panphon data load.
   `tools/audio/take_check.py` reads a rendered take against the written grid
-  (`--transcribe` for a transcript, `--align` for word alignment) and is an
-  estimate, not a native ear.
+  (`--transcribe` for a transcript, `--align` for word alignment, `--device
+  auto|cpu|cuda` with auto preferring GPU; `--separate` follows the same
+  policy) and is an estimate, not a native ear.
