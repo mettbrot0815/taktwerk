@@ -252,11 +252,11 @@ Full method and evidence policy live in [`AGENTS.md`](AGENTS.md) and [`RELEASE.m
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.25.34`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.25.34).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.25.35`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.25.35).**
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.25.34.zip --repo mettbrot0815/taktwerk
+gh attestation verify taktwerk-5.25.35.zip --repo mettbrot0815/taktwerk
 ```
 
 The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).
