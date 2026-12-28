@@ -143,7 +143,7 @@ when the input has no lyric lines.
   optional tools (`phonemizer` + eSpeak NG, `epitran`, `librosa` +
   `soundfile` + `numpy`, `faster-whisper` + `av`) into `tools/.venv` from the
   hashed lockfiles in `tools/locks/`. Optional tools require Windows and
-  Python 3.13+; the core stays Python 3.12+. `--all` installs phonemizer,
+  Python 3.13; the core stays Python 3.12+. `--all` installs phonemizer,
   audio and transcription and plans the pinned portable eSpeak NG MSI
   extraction when no system eSpeak is available; `--dry-run` lists that plan.
   Other flags: `--separate` (Demucs 4.1.0 + torch 2.16.0 / NumPy 2.5.5 into
