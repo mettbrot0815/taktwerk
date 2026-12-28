@@ -22,33 +22,37 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.25.36, prepared on branch
-  `chore/optional-tools-52536` 2026-12-28; not merged, tagged or released.
-  Optional-tools preview, doctor, docs, Linux-refusal and fallback-removal
-  fixes; tag `v5.25.36` right after merge, since install commands already name
-  it.
-- **Previous version:** 5.25.35, merged on `main` 2026-12-28 as
-  `c271597` (PR #279 release prep; the host-neutral work merged earlier as
-  `43427c6`, PR #278); annotated tag `v5.25.35` (tag object `69545819` →
-  `c271597`); release workflow `52324332877` passed. It makes the active skill,
-  package and install/update docs host-neutral: any Agent Skills client works,
-  OpenCode remains one supported install option among several, and the
-  single-client eval harnesses are retired to `archive/eval-harness-2026-12/`.
-  Docs, package text, CI/check list and manifest only; no checker, scoring or
-  evaluation logic changed.
-- **Latest published release: `v5.25.35`** (published 2026-12-28T15:18:45Z).
-  Asset `taktwerk-5.25.35.zip` is 391,073 bytes, SHA-256
-  `4b1fb5a8a54acb8e4ccc53248e9b80eacf580c5ae5b4d7cb077d9181d82d999a`
+- **Current version:** Version: 5.25.36, merged on `main` 2026-12-28 as
+  `106efa5` (PR #281); annotated tag `v5.25.36` (tag object `cf63c5a7` →
+  `106efa5`); release workflow `52329366488` passed. It fixes optional-tools
+  dry-run previews, self-test pin checks, `doctor.py` reporting (including
+  `.venv-separate` and hash-verified portable eSpeak), Linux refusal in the
+  wizard, removal of the undocumented `openai-whisper` fallback, and docs.
+  No checker, scoring or runtime optional-tools proof changed; no optional
+  package, model or MSI was installed or downloaded for this release.
+- **Latest published release: `v5.25.36`** (published 2026-12-28T15:46:35Z).
+  Asset `taktwerk-5.25.36.zip` is 392,508 bytes, SHA-256
+  `40b296810f957891dfe0ad94d3987b9cc4462cf29cdff97be86fa2f1b6afc86f`
   (`SHA256SUMS` matched; `gh attestation verify` passed); isolated pinned
   Skills CLI installs in throwaway profiles for `claude-code`, `codex` and
-  `opencode` each installed 1 skill / 43 files / v5.25.35 with manifest
-  `ed1cb99b…878d52` and no maintainer/eval files; unpinned install also
-  checked. Release notes carry the changelog, asset hash and limits.
-- **Release commit:** `c271597` on `main` (PR #279 merge; tag target). CI on
-  validated head `cef246d` passed `checks (windows-latest)`, `optional-tools`,
-  `portability (ubuntu-latest)` and `secret-scan` (run `52323684105`); the
-  post-merge `main` `validate` run `52324015334` on `c271597` passed all jobs.
+  `opencode` each installed 1 skill / 43 files / v5.25.36 with manifest
+  `6593768…64909` and no maintainer/eval files; unpinned install also checked.
+  Release notes carry the changelog, asset hash and limits.
+- **Release commit:** `106efa5` on `main` (PR #281 merge; tag target). CI on
+  validated head `aa8a5d6` passed `checks (windows-latest)`, `optional-tools`,
+  `portability (ubuntu-latest)` and `secret-scan` (run `52328337528`); the
+  post-merge `main` `validate` run `52329104540` on `106efa5` passed all jobs.
   No open issues at check time; this evidence update is docs-only.
+- **Previous version:** 5.25.35, merged on `main` 2026-12-28 as `c271597`
+  (PR #279 release prep; host-neutral work `43427c6`, PR #278); annotated tag
+  `v5.25.35` (tag object `69545819` → `c271597`); release workflow
+  `52324332877` passed. It made the active skill, package and install/update
+  docs host-neutral: any Agent Skills client works, OpenCode remains one
+  supported install option among several, and the single-client eval harnesses
+  are retired to `archive/eval-harness-2026-12/`. Asset `taktwerk-5.25.35.zip`:
+  391,073 bytes, SHA-256
+  `4b1fb5a8a54acb8e4ccc53248e9b80eacf580c5ae5b4d7cb077d9181d82d999a`;
+  checksum and attestation verified.
 
 ## 3. Repository layout
 
@@ -199,6 +203,12 @@ PR, and then the v5.25.35 tag, release and Discord announcement, on
 2026-12-28. No new methodology, evidence claim, scorer, checker logic or eval
 tooling is added.
 
+**This pass (5.25.36, 2026-12-28)** is maintenance only: optional-tools
+dry-run previews, self-test pin checks, doctor reporting, Linux refusal in the
+wizard, removal of the undocumented `openai-whisper` fallback, and docs. No
+new methodology, evidence claim, scorer, checker logic, runtime proof or
+optional download. Released and verified on 2026-12-28.
+
 **Allowed:** bug fixes with regression tests; pre-registrations; minimal round-2
 analysis; documentation/consistency maintenance; recording evidence and release
 verification. **Still frozen:** new methodology or craft-rule collections,
@@ -236,9 +246,10 @@ spend or releases.
   librosa synthetic self-test have pinned-environment runtime proof in the
   optional-tools CI job. `phonemizer` + eSpeak NG, `epitran`, Demucs, portable
   eSpeak extraction, the `setup_tools.py` wizard install path and ASR/model
-  gates are not yet proven end-to-end; owner-side review and proof TODO target
-  the next patch (5.25.36). No optional package, model or MSI download was made
-  for this release.
+  gates are not yet proven end-to-end. 5.25.36 fixes previews, doctor reporting
+  and docs only; owner-side review and proof TODO target a follow-up patch
+  (5.25.37 or later). No optional package, model or MSI download was made for
+  this release.
 - **Not run:** blind round 2; native read-aloud/rap review; human-listened render
   study; native-labelled checker study. No active blocker or hold remains
   (owner, 2026-12-26); these are open optional studies, not blocked. Each still
@@ -282,11 +293,11 @@ fresh-go rules stay in force.
    (ubuntu-latest)` and `secret-scan`. Other edits are an owner action outside
    this repo.
 
-**Closed:** releases 5.25.4–5.25.35 are tagged and verified; the 2026-12-25
+**Closed:** releases 5.25.4–5.25.36 are tagged and verified; the 2026-12-25
 two-song delivery and accounting, status-doc collapse, manifest hash, Linux
 required check, eval-records archive, GitHub-presence rework and the macOS
 removal (shipped in 5.25.34) and the host-neutral cleanup (shipped in 5.25.35)
-are done.
+and the optional-tools maintenance pass (shipped in 5.25.36) are done.
 
 ## 9. Commands and authoritative documents
 
