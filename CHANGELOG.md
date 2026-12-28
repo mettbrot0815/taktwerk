@@ -51,6 +51,22 @@
   default and Python 3.13 optional path. No Suno render, model download or
   audio upload was made for this change; verification used only the isolated
   `TESTENV` clone and hash-locked installs.
+- Release verification (2026-12-28): PR #283 final head `25fd28e` passed all
+  four required checks (run `52343356859`), merged to `main` as `dd5676b`
+  (2026-12-28T17:05:26Z); annotated tag `v5.26.0` (tag object `54b6d30a` →
+  `dd5676b`); post-merge `validate` run `52343576203` on `dd5676b` passed all
+  jobs. Release workflow `52343600887` passed and published the release at
+  2026-12-28T17:05:49Z. Downloaded `taktwerk-5.26.0.zip`, 385,517 bytes,
+  SHA-256
+  `67c7c942e1ea3f248c31fe7a0964e92f7fdd00de08258c0366a060520431d8a5`,
+  matched `SHA256SUMS`; `gh attestation verify` passed. Extracted package: 43
+  entries / 42 shipped skill files; validator and shipped core self-tests
+  passed. Isolated pinned Skills CLI installs for `claude-code`, `codex` and
+  `opencode`: each 42 files / v5.26.0 / manifest `6a06a287…4113a`, zero
+  maintainer/eval files; unpinned install checked (42 files). Manual
+  `optional-tools-proof.yml` runs `52342653213` (head `3a5c0e1`) and
+  `52343858686` (main `dd5676b`) passed all heavy proof steps. No Suno render,
+  credit spend, audio upload or GPU work was used during verification.
 
 ## 5.25.36 - 2026-12-28
 
