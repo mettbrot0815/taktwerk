@@ -38,6 +38,13 @@
   `optional-tools-proof.yml` manual dispatch proves epitran,
   faster-whisper base/large-v3-turbo (incl. the model-download gate) and
   Demucs `--separate` on generated speech; it is not part of per-PR CI.
+  Verified on head `3a5c0e1`: PR CI run `52342628245` green (optional-tools on
+  Python 3.13.17); manual proof run `52342653213` green — phonemizer stress
+  marks, epitran transliteration, `torch 2.16.0+cpu`/`numpy 2.5.5`, tiny-model
+  gate failed closed on a fresh cache, base transcript, large-v3-turbo
+  alignment 17/18 tokens (share 0.944), Demucs vocals `share 1.0` plus
+  transcript. Local isolated TESTENV run reproduced the stack on Python
+  3.13.15; `torch.cuda.is_available()` was false and no GPU work was run.
 - **Docs/sources aligned:** READMEs, `tools/README.md`, G2P/audio docs,
   `references/scripts.md`, `rap.md`, `sources.md`, `SKILL.md`, `SECURITY.md`,
   `RELEASE.md`, `AGENTS.md` and Dependabot notes now describe the maintained

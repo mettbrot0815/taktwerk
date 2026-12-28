@@ -247,14 +247,25 @@ spend or releases.
 - **2026-12-25 songs:** both delivered with approved v6.1 takes; no more renders
   needed; no audio download requested or authorized; accounting closed by the
   owner — do not reopen.
-- **Optional tools (owner-side review, 2026-12-28; 5.26.0):** the wizard
-  install path, phonemizer + portable eSpeak stress marks, WAV/MP3 audio
-  self-test, faster-whisper base/large-v3-turbo and Demucs `--separate` are
-  proven by the 5.26.0 evidence run; detailed run IDs/results are recorded in
-  the release evidence. The archived gruut backend was removed; optional
-  tools require Windows and Python 3.13+. Owner-side proof TODO items OT-08
-  to OT-15 are updated there. No Suno render or credits were used; model/MSI
-  downloads happen only in the explicit proof runs/installs described there.
+- **Optional tools (owner-side review, 2026-12-28; 5.26.0):** proven on head
+  `3a5c0e1` by PR CI run `52342628245` (all four jobs; optional-tools on
+  Python 3.13.17 through the real wizard `--all --yes`, portable eSpeak MSI,
+  phonemizer stress regression, WAV+MP3 self-test, transcription import) and
+  manual `optional-tools-proof.yml` run `52342653213`: phonemizer stress marks,
+  epitran 1.36.0 transliteration, `torch 2.16.0`/`numpy 2.5.5` in the separate
+  venv, tiny model gate failed closed with fresh cache, faster-whisper `base`
+  transcript, `large-v3-turbo` alignment 17/18 tokens (share 0.944), and
+  Demucs `--separate` producing vocals (active share 1.0) with a 2-segment
+  transcript. The same stack was reproduced locally in isolated TESTENV on
+  Python 3.13.15. Demucs uses CPU-only torch and `--device cpu`;
+  `torch.cuda.is_available()` was false, no GPU work was run. No Suno render
+  or credits were used; model/MSI downloads happen only in explicit proof
+  runs/installs. Archived gruut was removed; optional tools now require
+  Windows and Python 3.13+. Owner-side proof TODO statuses are updated in
+  `OPTIONAL-TOOLS-PROOF-TODO-2026-12-28.md`; remaining open runtime targets
+  are the full model-revision/hash ledger (OT-12/OT-13), independent repeat
+  evidence and the optional `beat_this` benchmark, which was not added in
+  5.26.0.
 - **Not run:** blind round 2; native read-aloud/rap review; human-listened render
   study; native-labelled checker study. No active blocker or hold remains
   (owner, 2026-12-26); these are open optional studies, not blocked. Each still
