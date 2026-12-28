@@ -1,0 +1,95 @@
+name: Optional tools proof
+
+# Manual proof for the heavy optional-tools paths (model/MSI downloads).
+# Not run on pull_request/push: only a maintainer starts this dispatch run.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    timeout-minutes: 90
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            skills/taktwerk/tools/locks/phonemizer.lock
+            skills/taktwerk/tools/locks/epitran.lock
+            skills/taktwerk/tools/locks/audio.lock
+            skills/taktwerk/tools/locks/transcribe.lock
+            skills/taktwerk/tools/locks/demucs.lock
+      - name: Generate speech fixture (Windows SAPI, local only)
+        shell: powershell
+        run: |
+          $dir = Join-Path $env:GITHUB_WORKSPACE 'proof-fixture'
+          New-Item -ItemType Directory -Path $dir -Force | Out-Null
+          Add-Type -AssemblyName System.Speech
+          $synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
+          $synth.SetOutputToWaveFile((Join-Path $dir 'speech.wav'))
+          $text = 'The quick brown fox jumps over the lazy dog. This is a test of the Taktwerk transcription pipeline.'
+          $synth.Speak($text)
+          $synth.Dispose()
+          [System.IO.File]::WriteAllText((Join-Path $dir 'speech.txt'), $text, (New-Object System.Text.UTF8Encoding($false)))
+          if (-not (Test-Path (Join-Path $dir 'speech.wav'))) { throw 'SAPI did not create speech.wav' }
+      - name: Install all optional tools plus separate Demucs venv
+        run: python skills/taktwerk/scripts/setup_tools.py --all --separate --yes
+      - name: Prove phonemizer stress marks and epitran alternative
+        shell: pwsh
+        run: |
+          $py = 'skills/taktwerk/tools/.venv/Scripts/python.exe'
+          & $py skills/taktwerk/scripts/rhyme_lab.py --g2p phonemizer examples/example-de.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $py -c "import sys; sys.path.insert(0, 'skills/taktwerk/scripts'); import rhyme_lab; g = rhyme_lab.backend('phonemizer'); rows = {w: rhyme_lab.ipa_signature(w, g) for w in ('Morgen', 'gesehen', 'Straßenbahn')}; assert all(row and row['stress'] != 'unknown' for row in rows.values()), rows; print('phonemizer stress OK', list(rows))"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python skills/taktwerk/scripts/setup_tools.py --g2p epitran --yes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $py skills/taktwerk/scripts/rhyme_lab.py --g2p epitran examples/example-de.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $py -c "from epitran import Epitran; out = Epitran('deu-Latn').transliterate('Straße'); assert out.strip(), out; print('epitran smoke OK:', out)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prove the separation venv is the refreshed torch/NumPy stack
+        shell: pwsh
+        run: |
+          $sep = 'skills/taktwerk/tools/.venv-separate/Scripts/python.exe'
+          & $sep -c "import torch, numpy, demucs; tv = torch.__version__.split('+')[0]; assert tv == '2.16.0', tv; assert numpy.__version__ == '2.5.5', numpy.__version__; print('separation stack OK: torch', tv, 'numpy', numpy.__version__)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Model download gate fails closed
+        shell: pwsh
+        run: |
+          $py = 'skills/taktwerk/tools/.venv/Scripts/python.exe'
+          $output = & $py skills/taktwerk/tools/audio/take_check.py proof-fixture/speech.wav --transcribe --model tiny --language en 2>&1
+          if ($LASTEXITCODE -eq 0) { throw 'tiny model unexpectedly available without --allow-model-download' }
+          if (($output -join "`n") -notmatch 'not cached locally') { throw "missing model-gate message: $output" }
+          Write-Output 'model gate OK: tiny was not cached and the run failed closed'
+      - name: Prove faster-whisper base transcription
+        shell: pwsh
+        run: |
+          $py = 'skills/taktwerk/tools/.venv/Scripts/python.exe'
+          & $py skills/taktwerk/tools/audio/take_check.py proof-fixture/speech.wav --transcribe --model base --language en --allow-model-download --json | Set-Content -Path proof-fixture/transcribe-base.json -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $py -c "import json; d = json.load(open('proof-fixture/transcribe-base.json', encoding='utf-8-sig')); text = ' '.join(s['text'] for s in d['transcript']).lower(); print('base transcript:', text); assert 'fox' in text or 'pipeline' in text or 'taktwerk' in text, text"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prove large-v3-turbo word alignment
+        shell: pwsh
+        run: |
+          $py = 'skills/taktwerk/tools/.venv/Scripts/python.exe'
+          & $py skills/taktwerk/tools/audio/take_check.py proof-fixture/speech.wav --align --model large-v3-turbo --lyric proof-fixture/speech.txt --language en --allow-model-download --json | Set-Content -Path proof-fixture/align.json -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $py -c "import json; d = json.load(open('proof-fixture/align.json', encoding='utf-8-sig')); a = d['alignment']; print('alignment:', a['matched'], '/', a['lyric_tokens'], 'tokens, share', a['share']); assert a['lyric_tokens'] > 0 and a['share'] >= 0.5, a"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prove Demucs separation plus cached base transcription
+        shell: pwsh
+        run: |
+          $py = 'skills/taktwerk/tools/.venv/Scripts/python.exe'
+          & $py skills/taktwerk/tools/audio/take_check.py proof-fixture/speech.wav --separate --transcribe --model base --language en --json | Set-Content -Path proof-fixture/separate.json -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $py -c "import json, pathlib; d = json.load(open('proof-fixture/separate.json', encoding='utf-8-sig')); a = d['analysis']; p = pathlib.Path(a['separated_vocals']); assert p.is_file(), p; assert d['transcript'], d; share = a['vocal_active_share']; print('Demucs vocals:', p, 'share', share, 'transcript segments', len(d['transcript'])); assert 0.05 < share <= 1.0, share; assert 'fox' in ' '.join(s['text'] for s in d['transcript']).lower() or 'pipeline' in ' '.join(s['text'] for s in d['transcript']).lower(), d['transcript']"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
