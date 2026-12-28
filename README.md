@@ -253,6 +253,84 @@ Full method and evidence policy live in [`AGENTS.md`](AGENTS.md) and [`RELEASE.m
 
 </details>
 
+## Update and get all features
+
+**1. Update the skill** from a pinned, verified release (recommended):
+
+```sh
+npx skills add mettbrot0815/taktwerk@v5.27.0 --global
+```
+
+Choose the client(s) to update and replace the old `taktwerk` folder when
+prompted. For a non-interactive update: add `--agent <client> --global -y`
+(or `--agent '*' --global -y` for every supported client). With a manual
+zip/folder install, replace the **whole** old `taktwerk` folder with the new
+one — do not merge folders. Start a new agent session afterwards so the new
+skill text is loaded. Verify the installed `SKILL.md` says
+`version: "5.27.0"` and `python scripts/doctor.py` reports core files OK.
+
+**2. Install the optional feature stack** (Windows + Python 3.13; core alone
+still runs on Python 3.12+). Run these from the installed skill folder
+(the one containing `SKILL.md`):
+
+```sh
+# Preview exactly what will be installed/downloaded:
+python scripts/setup_tools.py --all --dry-run
+
+# G2P (phonemizer + portable eSpeak NG), audio analysis, faster-whisper:
+python scripts/setup_tools.py --all --yes
+
+# Optional vocal separation (Demucs): GPU CUDA build by default on NVIDIA;
+# CPU-only fallback when no NVIDIA GPU is detected:
+python scripts/setup_tools.py --separate --yes
+# Force a build:  --separate --gpu --yes   or   --separate --cpu-only --yes
+
+# Optional alternative G2P (no stress marks):
+python scripts/setup_tools.py --g2p epitran --yes
+```
+
+`--all --yes` installs from hash-locked files and extracts the SHA-256-pinned
+portable eSpeak NG MSI when system eSpeak is absent. `--separate` installs
+`demucs.lock` (CUDA torch 2.16.0+cu132) when `nvidia-smi` is found, otherwise
+`demucs-cpu.lock` (CPU torch 2.16.0). A legacy `tools/.venv` from an older
+Python is detected and replaced with Python 3.13 automatically. Nothing is
+silently installed system-wide; run `python scripts/doctor.py` to see what is
+present.
+
+**3. Use every feature** with the wizard's interpreter
+(`tools/.venv/Scripts/python.exe`; shown as `$py` below in PowerShell):
+
+```powershell
+$py = "tools/.venv/Scripts/python.exe"
+
+# Stress-aware IPA + rhyme candidates:
+& $py scripts/rhyme_lab.py --g2p phonemizer song.txt
+
+# Take check: duration, tempo, beat grid vs written bars:
+& $py tools/audio/take_check.py take.wav --bpm 90 --lyric song.txt
+
+# Transcript (first use needs --allow-model-download; then cached):
+& $py tools/audio/take_check.py take.wav --transcribe --model base --allow-model-download
+
+# Word-level alignment against the lyric (downloads large-v3-turbo on first use):
+& $py tools/audio/take_check.py take.wav --lyric song.txt --align --allow-model-download
+
+# Vocal separation + transcript: GPU is preferred automatically, CPU fallback;
+# add --device cpu or --device cuda to force a device:
+& $py tools/audio/take_check.py take.wav --separate --transcribe --model base --allow-model-download
+
+# Epitran alternative on legacy Windows code pages needs UTF-8 mode:
+$env:PYTHONUTF8 = "1"; & $py scripts/rhyme_lab.py --g2p epitran song.txt
+```
+
+`--device auto` (default for `take_check.py`) prefers CUDA when the relevant
+runtime reports a usable GPU and falls back to CPU; `--separate` follows the
+same rule. Model weights are not bundled: Whisper downloads only with
+`--allow-model-download`, Demucs on first `--separate`, and the eSpeak MSI
+only during the optional install. GPU execution is not yet runtime-proven in
+the 5.27.0 release notes; if `--device cuda` fails, use `--device cpu` and
+report the error. Nothing here renders to Suno or spends credits.
+
 ## Releases and verification
 
 Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.27.0`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.27.0).**
