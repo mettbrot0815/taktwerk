@@ -498,7 +498,13 @@ def backend(name: str):
         if name == "epitran":
             import epitran
 
-            return epitran.Epitran("deu-Latn").transliterate
+            try:
+                return epitran.Epitran("deu-Latn").transliterate
+            except UnicodeDecodeError as exc:
+                raise SystemExit(
+                    "epitran could not read its German data under the current Windows code page; "
+                    "set PYTHONUTF8=1 and retry (or use --g2p phonemizer)"
+                ) from exc
     except ImportError as exc:
         raise SystemExit(f"--g2p {name} is not installed: {exc}") from exc
     raise SystemExit(f"unknown --g2p backend {name!r}; use phonemizer or epitran")
@@ -609,6 +615,27 @@ def self_test() -> int:
         assert "limit" in str(exc), exc
     else:
         raise AssertionError("string echo limit was accepted")
+    # Epitran's panphon data load can fail under a Windows cp1252 code page;
+    # the backend must name the UTF-8-mode workaround instead of a raw traceback.
+    original_epitran = sys.modules.get("epitran")
+
+    class BrokenEpitran:
+        def __init__(self, *args, **kwargs):
+            raise UnicodeDecodeError("charmap", b"\x90", 0, 1, "invalid byte")
+
+    sys.modules["epitran"] = type("BrokenEpitranModule", (), {"Epitran": BrokenEpitran})
+    try:
+        try:
+            backend("epitran")
+        except SystemExit as exc:
+            assert "PYTHONUTF8=1" in str(exc), str(exc)
+        else:
+            raise AssertionError("broken epitran did not explain the UTF-8 workaround")
+    finally:
+        if original_epitran is None:
+            sys.modules.pop("epitran", None)
+        else:
+            sys.modules["epitran"] = original_epitran
     # Unknown options are rejected instead of silently accepted as no-ops.
     with tempfile.TemporaryDirectory() as td:
         path = Path(td) / "song.txt"

@@ -12,6 +12,10 @@ jobs:
   proof:
     timeout-minutes: 90
     runs-on: windows-latest
+    env:
+      # Fresh model cache: the gate step must fail closed, and every download
+      # in this run is explicit to the proof.
+      HF_HOME: ${{ runner.temp }}/hf-home
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,13 +51,14 @@ jobs:
           $py = 'skills/taktwerk/tools/.venv/Scripts/python.exe'
           & $py skills/taktwerk/scripts/rhyme_lab.py --g2p phonemizer examples/example-de.txt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $py -c "import sys; sys.path.insert(0, 'skills/taktwerk/scripts'); import rhyme_lab; g = rhyme_lab.backend('phonemizer'); rows = {w: rhyme_lab.ipa_signature(w, g) for w in ('Morgen', 'gesehen', 'Straßenbahn')}; assert all(row and row['stress'] != 'unknown' for row in rows.values()), rows; print('phonemizer stress OK', list(rows))"
+          & $py -c "import sys; sys.path.insert(0, 'skills/taktwerk/scripts'); import rhyme_lab; g = rhyme_lab.backend('phonemizer'); rows = {w: rhyme_lab.ipa_signature(w, g) for w in ('Morgen', 'gesehen', 'Stra\u00dfenbahn')}; assert all(row and row['stress'] != 'unknown' for row in rows.values()), rows; print('phonemizer stress OK', list(rows))"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python skills/taktwerk/scripts/setup_tools.py --g2p epitran --yes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:PYTHONUTF8 = '1'
           & $py skills/taktwerk/scripts/rhyme_lab.py --g2p epitran examples/example-de.txt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $py -c "from epitran import Epitran; out = Epitran('deu-Latn').transliterate('Straße'); assert out.strip(), out; print('epitran smoke OK:', out)"
+          & $py -c "from epitran import Epitran; out = Epitran('deu-Latn').transliterate('Stra\u00dfe'); assert out.strip(), out; print('epitran smoke OK:', out.encode('unicode_escape').decode())"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Prove the separation venv is the refreshed torch/NumPy stack
         shell: pwsh

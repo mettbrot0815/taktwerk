@@ -1,4 +1,7 @@
 demucs==4.1.0
 # Installed into tools/.venv-separate to isolate torch-scale dependencies from
 # the lightweight audio/transcription stack. The Windows/Python 3.13 lock
-# resolves current torch + NumPy 2; do not install it into the main venv.
+# resolves current torch + NumPy 2; pin NumPy explicitly because demucs 4.1.0
+# only declares the old NumPy constraint for Intel macOS. Do not install this
+# lock into the main venv.
+numpy==2.5.5

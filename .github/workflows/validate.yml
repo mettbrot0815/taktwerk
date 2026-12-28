@@ -179,7 +179,7 @@ jobs:
         shell: pwsh
         run: |
           $py = 'skills/taktwerk/tools/.venv/Scripts/python.exe'
-          & $py -c "import sys; sys.path.insert(0, 'skills/taktwerk/scripts'); import rhyme_lab; g = rhyme_lab.backend('phonemizer'); words = ('Morgen', 'gesehen', 'Straßenbahn'); rows = [rhyme_lab.ipa_signature(w, g) for w in words]; assert all(row and row['stress'] != 'unknown' for row in rows), rows"
+          & $py -c "import sys; sys.path.insert(0, 'skills/taktwerk/scripts'); import rhyme_lab; g = rhyme_lab.backend('phonemizer'); words = ('Morgen', 'gesehen', 'Stra\u00dfenbahn'); rows = [rhyme_lab.ipa_signature(w, g) for w in words]; assert all(row and row['stress'] != 'unknown' for row in rows), rows"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Audio and MP3 self-test (wizard venv)
         shell: pwsh

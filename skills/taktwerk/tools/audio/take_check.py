@@ -454,6 +454,7 @@ def separate_vocals(path: Path) -> Path:
 
     Returns the vocals.wav path. The temp folder is left for the caller to
     inspect or delete; separation on CPU takes roughly 1.5x track length.
+    Always passes `--device cpu`: Taktwerk must not occupy the user's GPU.
     """
     import subprocess
 
@@ -467,6 +468,8 @@ def separate_vocals(path: Path) -> Path:
                 str(demucs_python),
                 "-m",
                 "demucs",
+                "--device",
+                "cpu",
                 "--two-stems",
                 "vocals",
                 "-o",
@@ -878,6 +881,37 @@ def self_test(lite: bool = False) -> int:
                 assert _same_interpreter(shared_scripts / "python.exe")
         finally:
             sys.executable = original_exe
+    # Vocal separation must stay on CPU even when a CUDA GPU is present: this
+    # tool runs locally beside the user's own GPU work and must never claim it.
+    import subprocess as _subprocess
+
+    captured: list[list[str]] = []
+    created_dirs: list[Path] = []
+
+    def fake_demucs_run(command, **kwargs):
+        captured.append([str(part) for part in command])
+        out_dir = Path(command[command.index("-o") + 1])
+        vocal = out_dir / "htdemucs" / "speech" / "vocals.wav"
+        vocal.parent.mkdir(parents=True, exist_ok=True)
+        vocal.write_bytes(b"")
+        created_dirs.append(out_dir)
+        return _subprocess.CompletedProcess(command, 0)
+
+    try:
+        with (
+            mock.patch.object(
+                sys.modules[__name__], "_demucs_python", return_value=Path("sep-python")
+            ),
+            mock.patch.object(_subprocess, "run", side_effect=fake_demucs_run),
+        ):
+            produced = separate_vocals(Path("fake.wav"))
+        assert produced.is_file(), produced
+        command = captured[0]
+        assert "--device" in command, command
+        assert command[command.index("--device") + 1] == "cpu", command
+    finally:
+        for directory in created_dirs:
+            shutil.rmtree(directory, ignore_errors=True)
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0
