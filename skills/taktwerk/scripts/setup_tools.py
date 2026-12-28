@@ -71,6 +71,7 @@ ESPEAK_SHA256 = "7f673c709ea5dd579d3b5ebb98688cc575328a6ab7438d2bc405b88cedaeafb
 # SHA-256 of libespeak-ng.dll extracted from that MSI (1.52.0). A pre-existing
 # extraction is only trusted when it matches; otherwise it is re-extracted.
 ESPEAK_DLL_SHA256 = "e737572df0a35a32b7bd444537c661c1c916b13b0b91351030c7f1d531307beb"
+PYTORCH_CU132_INDEX = "https://download.pytorch.org/whl/cu132"
 
 
 def root() -> Path:
@@ -333,9 +334,28 @@ def pip_install_command(venv: Path, locks: list[str], upgrade: bool) -> list[str
     command = [str(venv_python(venv)), "-m", "pip", "install", "--require-hashes"]
     if upgrade:
         command.append("--upgrade")
+    # The CUDA lock pins +cu132, which exists only on PyTorch's index; the
+    # CPU lock and every other group must keep using PyPI alone.
+    if any(Path(lock).name == "demucs.lock" for lock in locks):
+        command += ["--extra-index-url", PYTORCH_CU132_INDEX]
     for lock in locks:
         command += ["-r", lock]
     return command
+
+
+def epitran_build_note(
+    platform_name: str | None = None, version_info: tuple[int, ...] | None = None
+) -> str | None:
+    """Warn before Epitran on Windows/Python 3.13: editdistance has no wheel."""
+    platform = sys.platform if platform_name is None else platform_name
+    version = tuple((sys.version_info if version_info is None else version_info)[:2])
+    if platform == "win32" and version == (3, 13):
+        return (
+            "epitran on Windows/Python 3.13 needs Microsoft C++ Build Tools: "
+            "editdistance==0.8.1 has no cp313 wheel and pip must build its sdist. "
+            "Install Build Tools, or skip epitran; phonemizer is the default G2P."
+        )
+    return None
 
 
 def preview_lines(
@@ -543,6 +563,16 @@ def self_test() -> int:
     assert "gruut" not in PACKAGES
     assert PACKAGES["phonemizer"] and PACKAGES["audio"] and PACKAGES["transcribe"]
     assert MIN_OPTIONAL_PYTHON == (3, 13)
+    gpu_cmd = pip_install_command(Path("v"), [str(lock_path("demucs"))], False)
+    assert "--extra-index-url" in gpu_cmd and PYTORCH_CU132_INDEX in gpu_cmd, gpu_cmd
+    cpu_cmd = pip_install_command(Path("v"), [str(lock_path("demucs-cpu"))], False)
+    assert "--extra-index-url" not in cpu_cmd, cpu_cmd
+    audio_cmd = pip_install_command(Path("v"), [str(lock_path("audio"))], False)
+    assert "--extra-index-url" not in audio_cmd, audio_cmd
+    note = epitran_build_note("win32", (3, 13, 0))
+    assert note and "Build Tools" in note and "editdistance" in note, note
+    assert epitran_build_note("win32", (3, 12, 0)) is None
+    assert epitran_build_note("linux", (3, 13, 0)) is None
     for group in LOCKS:
         lock = lock_path(group)
         assert lock.is_file(), lock
@@ -686,6 +716,10 @@ def main(argv: list[str]) -> int:
     for job_venv, job_locks in jobs:
         print(f"  venv: {job_venv}")
         print(f"  install: {', '.join(job_locks)} (hash-verified locks)")
+    if str(lock_path("epitran")) in packages:
+        note = epitran_build_note()
+        if note:
+            print(f"  note: {note}")
     checks = system_checks(
         g2p,
         args.audio or args.all,
@@ -755,6 +789,12 @@ def main(argv: list[str]) -> int:
             run(pip_install_command(job_venv, job_locks, args.upgrade))
     except subprocess.CalledProcessError as exc:
         print(f"install failed: {exc}", file=sys.stderr)
+        if str(lock_path("epitran")) in packages:
+            print(
+                "  hint: Epitran on Windows/Python 3.13 needs Microsoft C++ "
+                "Build Tools (editdistance 0.8.1 has no cp313 wheel).",
+                file=sys.stderr,
+            )
         return 1
 
     print("  installed")

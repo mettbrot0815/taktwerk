@@ -22,7 +22,12 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-28)
 
-- **Current version:** Version: 5.27.0, merged on `main` 2026-12-28 as
+- **Current version:** Version: 5.27.1, prepared on branch
+  `fix/cuda-index-epitran-5271` 2026-12-28; not merged, tagged or released.
+  Fixes issue #291 (CUDA `--extra-index-url` for `demucs.lock`) and documents
+  the issue #292 Epitran/MSVC requirement with a preflight note. No GPU
+  compute was run.
+- **Previous version:** 5.27.0, merged on `main` 2026-12-28 as
   `4e385f4` (PR #287); annotated tag `v5.27.0` (tag object `0219dae4` →
   `4e385f4`); release workflow `52350474083` passed. Restores
   **GPU as the preferred default** with CPU fallback: `take_check.py --device
