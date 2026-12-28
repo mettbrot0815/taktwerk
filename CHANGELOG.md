@@ -61,6 +61,23 @@
   hold or standing blocker remains. `HANDOVER.md` stale blocked/unavailable
   labels removed (reviewer availability, second-host packet), with the freeze
   and per-action consents unchanged; no new study, render or approval implied.
+- Release verification (2026-12-28): PR #279 final head `cef246d` required
+  checks passed (`validate` run `52323684105`: checks Windows, `optional-tools`,
+  `portability` Ubuntu, `secret-scan`); merged to `main` as `c271597`
+  (2026-12-28T15:16:42Z); annotated tag `v5.25.35` (tag object `69545819` →
+  `c271597`); post-merge `main` `validate` run `52324015334` on `c271597`
+  passed all jobs. Release workflow `52324332877` passed and published the
+  release at 2026-12-28T15:18:45Z. Downloaded `taktwerk-5.25.35.zip`, 391,073
+  bytes, SHA-256
+  `4b1fb5a8a54acb8e4ccc53248e9b80eacf580c5ae5b4d7cb077d9181d82d999a`,
+  matched `SHA256SUMS`; `gh attestation verify` passed. Extracted package: 44
+  entries, validator valid and shipped core self-tests passed. Isolated pinned
+  `npx skills add mettbrot0815/taktwerk@v5.25.35 --agent <client> --copy
+  --global -y` for `claude-code`, `codex` and `opencode`: each 1 skill / 43
+  files / v5.25.35 / manifest `ed1cb99b…878d52`, no maintainer/eval files.
+  Unpinned `npx skills add mettbrot0815/taktwerk` checked with `claude-code`:
+  43 files, v5.25.35. No native-listener or performance certification is
+  claimed.
 
 ## 5.25.34 - 2026-12-26
 
