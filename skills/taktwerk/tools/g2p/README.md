@@ -54,6 +54,12 @@ load needs Python's UTF-8 mode. Set `PYTHONUTF8=1` before running (PowerShell:
 `$env:PYTHONUTF8='1'`); otherwise `rhyme_lab.py` stops with a clear hint naming
 that variable. `phonemizer` has no such requirement.
 
+On Windows + Python 3.13, Epitran also needs **Microsoft C++ Build Tools**
+installed: its dependency `editdistance==0.8.1` has no cp313 Windows wheel, so
+`pip` builds the sdist (C++ extension). The wizard prints this requirement
+before installing and hints at it if pip fails. If you lack Build Tools, skip
+Epitran (`--all` does not install it) and use the default `phonemizer`.
+
 ## Removed: gruut (archived)
 
 `gruut` 2.4.0 / `gruut-lang-de` 2.0.1 was removed as a backend and lock in

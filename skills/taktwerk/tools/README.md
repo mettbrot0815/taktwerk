@@ -31,7 +31,7 @@ when needed; `--g2p epitran` is a separate backend. Interpreter:
 | Need | Packages | Notes |
 |---|---|---|
 | G2P (default) | `phonemizer` + eSpeak NG | Maintained default. `phonemizer` 3.6.0; needs the eSpeak NG binary: system install or the pinned portable MSI extracted by the wizard. GPL-3.0+; installs into `tools/.venv`. The archived `gruut` backend was removed in 5.26.0 |
-| G2P (alternative) | `epitran` | German `deu-Latn`; MIT-style; no stress marks |
+| G2P (alternative) | `epitran` | German `deu-Latn`; MIT-style; no stress marks. On Windows + Python 3.13 requires Microsoft C++ Build Tools: `editdistance==0.8.1` has no cp313 wheel, so pip builds the sdist; the wizard prints a preflight note. Skip Epitran if Build Tools are missing; phonemizer is the default |
 | Audio | `librosa`, `soundfile`, `numpy` | `librosa` 1.1.0, `soundfile` 0.14.0, `numpy` 2.5.5. WAV and MP3 work through libsndfile without system ffmpeg (MP3 covered by the pinned audio self-test); ffmpeg optional for other formats such as M4A |
 | Transcription | `faster-whisper`, `av` | `faster-whisper` 1.2.1 (latest published), `av` 18.1.1. CPU int8; model downloads only with `--allow-model-download`; `--model-revision` pins a faster-whisper commit (no built-in model hash) |
 | Vocal separation | `demucs` | `demucs` 4.1.0 in its own `tools/.venv-separate`; `--separate` only, **not** part of `--all`. Defaults to the CUDA lock (`torch 2.16.0+cu132`, `numpy 2.5.5`) when an NVIDIA GPU is detected, CPU-only lock (`torch 2.16.0`, `numpy 2.5.5`) otherwise; `--gpu`/`--cpu-only` force the choice. `take_check.py --device auto` prefers CUDA when usable, CPU fallback. Downloads its model on first use |
