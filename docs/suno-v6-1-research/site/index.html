@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Suno v6.1, decoded — Field Notes</title>
+  <meta name="description" content="An interactive research brief on Suno v6.1 and v6.1-wild: what changed, what testers heard, how the pipeline works, and what the APIs actually expose.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="grain"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#s1" aria-label="Back to cover">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 18v-4M9 23V9M14 27V5M19 22V10M24 25V7M29 17v-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span>v6.1 <em>field notes</em></span>
+    </a>
+    <div class="topbar-mid" aria-hidden="true">
+      <span class="pulse-dot"></span>
+      <span id="topSection">Cover</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="counter" id="slideCounter">01 / 11</span>
+      <button class="ghost-btn" id="overviewBtn" type="button" title="Slide overview (O)">
+        <span class="ghost-icon" aria-hidden="true">▦</span> Overview <kbd>O</kbd>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  </header>
+
+  <nav class="dots" id="dots" aria-label="Slide navigation"></nav>
+
+  <main id="deck">
+
+    <!-- 01 · COVER -->
+    <section class="slide hero" id="s1" data-title="Cover" data-sub="Suno v6.1, decoded">
+      <canvas id="waveCanvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="eyebrow reveal">Research brief · 28 December 2026 · 116 cited sources</div>
+        <h1 class="hero-title reveal">Suno <em>v6.1</em>,<br>decoded.</h1>
+        <p class="hero-sub reveal">Clearer vocals. Cleaner stems. Still no benchmarks. What actually changed on <strong>December 14</strong> — and how the whole idea-to-export pipeline fits together.</p>
+        <div class="hero-stats reveal">
+          <div class="hero-stat"><strong>10</strong><span>credits · 2 takes</span></div>
+          <div class="hero-stat"><strong>2×</strong><span>Max Mode</span></div>
+          <div class="hero-stat"><strong>8 min</strong><span>single generation</span></div>
+          <div class="hero-stat"><strong>0</strong><span>published benchmarks</span></div>
+        </div>
+        <div class="hero-actions reveal">
+          <a class="btn primary" href="#s2">Start the brief <span aria-hidden="true">↓</span></a>
+          <button class="btn ghost" type="button" data-jump="s4">Skip to claims vs. ears</button>
+        </div>
+      </div>
+      <div class="hero-meta">Independent research · not affiliated with Suno, Inc. · research only, no songs generated</div>
+      <div class="scroll-hint" aria-hidden="true"><span></span> scroll or press <kbd>→</kbd></div>
+    </section>
+
+    <!-- 02 · VERDICT -->
+    <section class="slide" id="s2" data-title="Verdict" data-sub="A precision pass, not a new generation">
+      <div class="section-head reveal">
+        <div class="eyebrow">01 · The 30-second verdict</div>
+        <h2>A precision pass, <em>not</em> a new generation.</h2>
+        <p class="lead">Suno calls v6.1 an improvement on v6, tuned from community feedback. The interesting part is where the upgrade is real — and where it quietly isn't.</p>
+      </div>
+
+      <div class="bento reveal">
+        <article class="card bento-main">
+          <div class="card-kicker">What it is</div>
+          <blockquote class="big-quote">“The .1 means it is an improvement on v6, not an entirely new generation.”</blockquote>
+          <p class="muted">A fine-tune of v6 targeting muffled audio, late-song decay, stem bleed, long-prompt/MIDI following and duets. <strong>v6 stays selectable.</strong></p>
+          <div class="tag-row">
+            <span class="tag coral">v6.1 = precision</span>
+            <span class="tag cyan">v6.1-wild = range</span>
+            <span class="tag">No v6.1-mini</span>
+          </div>
+        </article>
+
+        <article class="stat-card coral">
+          <span class="stat-num">10</span>
+          <span class="stat-label">credits for 2 songs</span>
+          <span class="stat-note">unchanged from v6</span>
+        </article>
+        <article class="stat-card cyan">
+          <span class="stat-num">2×</span>
+          <span class="stat-label">Max Mode cost</span>
+          <span class="stat-note">≈ 20 credits for consistency</span>
+        </article>
+        <article class="stat-card gold">
+          <span class="stat-num">8<span class="unit">min</span></span>
+          <span class="stat-label">max single generation</span>
+          <span class="stat-note">Extend or Studio for longer</span>
+        </article>
+        <article class="stat-card lime">
+          <span class="stat-num">0</span>
+          <span class="stat-label">benchmarks published</span>
+          <span class="stat-note">all quality claims are vendor-stated</span>
+        </article>
+
+        <article class="card bento-plans">
+          <div class="card-kicker">Who gets it</div>
+          <div class="plan-row">
+            <div class="plan-chip off"><span>Free</span><small>v6-mini only</small></div>
+            <div class="plan-chip on"><span>Pro</span><small>v6.1 · v6.1-wild</small></div>
+            <div class="plan-chip on"><span>Premier</span><small>+ Studio · Advanced Split</small></div>
+            <div class="plan-chip on"><span>Platinum</span><small>+ Visual credits</small></div>
+          </div>
+          <p class="fine">v6 and v6-wild remain in the picker. Every pre-v6 model was retired on 2026-09-09.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 · LINEUP -->
+    <section class="slide" id="s3" data-title="Lineup" data-sub="Five models, one decision">
+      <div class="section-head reveal">
+        <div class="eyebrow">02 · The lineup</div>
+        <h2>Five models. <em>One decision.</em></h2>
+        <p class="lead">Precision or range? Everything else is budget. Pick the job, not the hype.</p>
+      </div>
+
+      <div class="lineup-grid reveal">
+        <div class="model-list" aria-label="Model lineup">
+          <article class="model-row featured">
+            <div class="model-id"><span class="model-name">v6.1</span><span class="pill coral">Current · Precision</span></div>
+            <p>Follows detailed prompts, MIDI, bracketed cues and duets; cleaner sound and stems.</p>
+            <span class="model-access">Pro · Premier · Platinum</span>
+          </article>
+          <article class="model-row">
+            <div class="model-id"><span class="model-name">v6.1-wild</span><span class="pill cyan">Current · Range</span></div>
+            <p>Same improvements, but trades predictability for wider melodic variation and fringe genres.</p>
+            <span class="model-access">Pro · Premier · Platinum</span>
+          </article>
+          <article class="model-row">
+            <div class="model-id"><span class="model-name">v6</span><span class="pill">Still selectable</span></div>
+            <p>Original flagship. Keep it for A/B comparisons or a v6 sound you already love.</p>
+            <span class="model-access">Paid plans</span>
+          </article>
+          <article class="model-row">
+            <div class="model-id"><span class="model-name">v6-wild</span><span class="pill">Still selectable</span></div>
+            <p>Original exploratory model: less predictable, more surprising.</p>
+            <span class="model-access">Paid plans</span>
+          </article>
+          <article class="model-row">
+            <div class="model-id"><span class="model-name">v6-mini</span><span class="pill lime">Free</span></div>
+            <p>Fast, efficient, available to everyone — the only model on Free.</p>
+            <span class="model-access">All plans</span>
+          </article>
+        </div>
+
+        <aside class="card chooser">
+          <div class="card-kicker">Pick your job</div>
+          <h3 class="chooser-title">What are you making?</h3>
+          <div class="chips" id="chooserChips">
+            <button class="chip active" type="button" data-choice="single">Releasable single</button>
+            <button class="chip" type="button" data-choice="explore">Hunt a melody</button>
+            <button class="chip" type="button" data-choice="duet">Duet</button>
+            <button class="chip" type="button" data-choice="midi">MIDI-led</button>
+            <button class="chip" type="button" data-choice="fringe">Fringe genre</button>
+            <button class="chip" type="button" data-choice="free">Free sketch</button>
+          </div>
+          <div class="rec-card" id="recCard">
+            <span class="rec-badge" id="recBadge">Precision</span>
+            <h4 id="recModel">v6.1</h4>
+            <p id="recWhy">Stay close to a detailed brief, get clean vocal/drum stems, and keep cue/duet handoffs predictable. Set Variety to 0.</p>
+            <div class="rec-settings" id="recSettings">
+              <span>Variety 0</span><span>Max Mode off for drafts</span><span>Check last 30 s</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 04 · EVIDENCE -->
+    <section class="slide" id="s4" data-title="Claims vs ears" data-sub="What testers actually heard">
+      <div class="section-head reveal">
+        <div class="eyebrow">03 · Claims vs. ears</div>
+        <h2>Suno says it fixed everything.<br>Testers heard something <em>narrower.</em></h2>
+        <p class="lead">No benchmarks were published. Independent tests and first-week users paint a consistent but partial picture.</p>
+      </div>
+
+      <div class="claims-grid reveal">
+        <div class="claim-list">
+          <article class="claim-card tone-supported">
+            <div class="claim-top"><h3>Vocals &amp; clarity</h3><span class="verdict">Supported</span></div>
+            <p>“Crisper” held up in a same-song test — clearest on the isolated vocal stem. Some listeners heard brighter or harsher vocals than asked for.</p>
+            <div class="meter" aria-label="Evidence strength: 4 of 5"><i></i><i></i><i></i><i></i><i class="empty"></i></div>
+          </article>
+          <article class="claim-card tone-mixed">
+            <div class="claim-top"><h3>Late-song endings</h3><span class="verdict">Mixed</span></div>
+            <p>Better for many; still the top complaint cluster. End-of-song static or crackle was reported by 23 users in week one — most often on Covers.</p>
+            <div class="meter" aria-label="Evidence strength: 2 of 5"><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+          </article>
+          <article class="claim-card tone-partial">
+            <div class="claim-top"><h3>Stem bleed</h3><span class="verdict">Partial</span></div>
+            <p>Vocal and drum stems improved; the drum stem had no audible bleed in one test. Bass still wobbled, guitar still sounded weak solo.</p>
+            <div class="meter" aria-label="Evidence strength: 3 of 5"><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></div>
+          </article>
+          <article class="claim-card tone-promising">
+            <div class="claim-top"><h3>Cues &amp; duets</h3><span class="verdict">Promising</span></div>
+            <p>17 users said directions/cues improved vs. 6 who disagreed. Duet handoffs got closer — but no official cue syntax or controlled test exists.</p>
+            <div class="meter" aria-label="Evidence strength: 3 of 5"><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></div>
+          </article>
+          <article class="claim-card tone-mixed">
+            <div class="claim-top"><h3>Dynamics &amp; mix</h3><span class="verdict">Mixed</span></div>
+            <p>Clearer sources can still feel squashed or flat. Several producers reported over-compression and harshness on dense rock/metal mixes.</p>
+            <div class="meter" aria-label="Evidence strength: 2 of 5"><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+          </article>
+          <article class="claim-card tone-unproven">
+            <div class="claim-top"><h3>MIDI conditioning</h3><span class="verdict">Unproven</span></div>
+            <p>Native MIDI support on both v6.1 models is confirmed in API docs. Note-level accuracy? No published data, and community results range widely.</p>
+            <div class="meter" aria-label="Evidence strength: 1 of 5"><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div>
+          </article>
+        </div>
+
+        <aside class="card sentiment-card">
+          <div class="card-kicker">First week on r/SunoAI</div>
+          <h3>120 threads, <span class="muted">self-selected</span></h3>
+          <div class="sentiment-bar" role="img" aria-label="About 87 users liked v6.1, 50 disliked it, 28 were mixed">
+            <span class="seg like" style="--w:53%"></span>
+            <span class="seg dislike" style="--w:30%"></span>
+            <span class="seg mixed" style="--w:17%"></span>
+          </div>
+          <div class="sentiment-legend">
+            <span><i class="dot like"></i><strong>87</strong> like</span>
+            <span><i class="dot dislike"></i><strong>50</strong> dislike</span>
+            <span><i class="dot mixed"></i><strong>28</strong> mixed</span>
+          </div>
+          <div class="mini-stats">
+            <div><strong>23</strong><span>users heard end-of-song static/crackle</span></div>
+            <div><strong>18 <em>vs</em> 12</strong><span>say late-song quality holds vs. still falls apart</span></div>
+            <div><strong>5 <em>vs</em> 7</strong><span>for vs. against v6.1-wild</span></div>
+          </div>
+          <p class="fine">Community synthesis of Dec 15–22 posts. Complaint bias noted; not a controlled survey.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 05 · PIPELINE -->
+    <section class="slide" id="s5" data-title="Pipeline" data-sub="Idea to finished track">
+      <div class="section-head reveal">
+        <div class="eyebrow">04 · The pipeline</div>
+        <h2>Idea → two takes → <em>finished track.</em></h2>
+        <p class="lead">Click through the seven stages. The interesting parts are the gates: Variety before generation, Max Mode for keepers, and stems before the DAW.</p>
+      </div>
+      <div class="steps reveal" id="stepButtons" role="tablist" aria-label="Pipeline stages"></div>
+      <div class="card pipeline-detail reveal" id="stepDetail" aria-live="polite"></div>
+    </section>
+
+    <!-- 06 · PROMPT LAB -->
+    <section class="slide" id="s6" data-title="Prompt lab" data-sub="Production cues that land">
+      <div class="section-head reveal">
+        <div class="eyebrow">05 · Prompt lab</div>
+        <h2>Production cues that <em>land.</em></h2>
+        <p class="lead">v6.1 follows bracketed “production cues” more closely. Put whole-song direction in Style, and moment-specific changes in short brackets next to the section.</p>
+      </div>
+
+      <div class="lab-grid reveal">
+        <div class="preset-list" id="presetList" role="tablist" aria-label="Prompt presets"></div>
+
+        <div class="code-card">
+          <div class="code-head">
+            <div>
+              <div class="code-title" id="presetTitle">Precision pop</div>
+              <div class="preset-meta" id="presetMeta"></div>
+            </div>
+            <button class="copy-btn" id="copyPrompt" type="button">Copy prompt <span aria-hidden="true">⧉</span></button>
+          </div>
+          <pre class="code-body" id="promptCode" tabindex="0"></pre>
+          <div class="code-foot">
+            <span class="why-label">Why it works</span>
+            <span id="presetWhy">Front-loaded style; verse → pre → chorus energy mirrored by matching cues; [End] stops rambling outros.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rules-row reveal">
+        <div class="rule-chip"><strong>01</strong><span>One job per bracket. Concrete, not “more emotional”.</span></div>
+        <div class="rule-chip"><strong>02</strong><span>Keep cues consistent with Style — don’t switch genre mid-bracket.</span></div>
+        <div class="rule-chip"><strong>03</strong><span>If Suno sings the cue, shorten it to 2–4 words.</span></div>
+      </div>
+    </section>
+
+    <!-- 07 · STEMS & STUDIO -->
+    <section class="slide" id="s7" data-title="Polish" data-sub="Stems & Studio 2.1">
+      <div class="section-head reveal">
+        <div class="eyebrow">06 · Polish &amp; stems</div>
+        <h2>Cleaner parts — <em>not finished parts.</em></h2>
+        <p class="lead">v6.1’s cleaner separation is real for vocals and drums. Bass and guitar still want a human. Then Studio 2.1 takes it further on desktop.</p>
+      </div>
+
+      <div class="polish-grid reveal">
+        <article class="card stem-card">
+          <div class="card-kicker">Stem check · one-song test</div>
+          <h3>What’s worth keeping?</h3>
+          <div class="stem-list">
+            <div class="stem-row keep">
+              <div class="stem-name">Lead vocal</div>
+              <div class="stem-note">Crisper; biggest step in the test</div>
+              <div class="stem-status">Keep</div>
+            </div>
+            <div class="stem-row keep">
+              <div class="stem-name">Drums</div>
+              <div class="stem-note">No audible bleed; better than v6</div>
+              <div class="stem-status">Keep</div>
+            </div>
+            <div class="stem-row rebuild">
+              <div class="stem-name">Bass</div>
+              <div class="stem-note">Cleanly separated, still wobbly</div>
+              <div class="stem-status">Sketch</div>
+            </div>
+            <div class="stem-row rebuild">
+              <div class="stem-name">Guitar</div>
+              <div class="stem-note">Separated, still weak on its own</div>
+              <div class="stem-status">Rebuild</div>
+            </div>
+          </div>
+          <div class="cost-row">
+            <span><strong>50 cr</strong> Auto · 12 stems</span>
+            <span><strong>20 cr</strong> Split from Mix</span>
+            <span><strong>Premier</strong> Advanced Split · ~100 instruments</span>
+          </div>
+          <p class="fine">Suno published no separation metrics. “One-song test” = AI Musicpreneur’s v6 vs. v6.1 Auto Split, not a benchmark.</p>
+        </article>
+
+        <article class="card studio-card">
+          <div class="card-kicker">Suno Studio 2.1 · Premier &amp; Platinum</div>
+          <h3>The browser DAW grew teeth.</h3>
+          <div class="studio-grid">
+            <div class="studio-tile"><span class="tile-icon">♯</span><strong>Vocal Tune</strong><small>Live/Quality pitch correction</small></div>
+            <div class="studio-tile"><span class="tile-icon">⚡</span><strong>Actions</strong><small>One-click stems, MIDI, cover audio</small></div>
+            <div class="studio-tile"><span class="tile-icon">▣</span><strong>Video Tracks</strong><small>Score to picture; export MP4</small></div>
+            <div class="studio-tile"><span class="tile-icon">⌘</span><strong>MIDI + synth</strong><small>Piano roll, Wavetable, Web MIDI</small></div>
+            <div class="studio-tile"><span class="tile-icon">✺</span><strong>Chat + effects</strong><small>Build plugins; automation</small></div>
+            <div class="studio-tile"><span class="tile-icon">⇩</span><strong>Export</strong><small>32-bit / 48 kHz WAV · MP3 · MIDI</small></div>
+          </div>
+          <div class="spec-strip">
+            <span>MP3: all plans</span>
+            <span>WAV: paid · web</span>
+            <span>Studio exports: exempt from download limits</span>
+            <span>Not supported: mobile · VST/AU</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 08 · API REALITY -->
+    <section class="slide" id="s8" data-title="API reality" data-sub="No public self-serve Suno API">
+      <div class="section-head reveal">
+        <div class="eyebrow">07 · The API situation</div>
+        <h2>There is <em>no</em> public self-serve Suno API.</h2>
+        <p class="lead">Official MCP exists for AI assistants. The developer portal is partner-beta. Everything else is an independent wrapper — with model-name chaos.</p>
+      </div>
+
+      <div class="routes reveal">
+        <article class="route-card live">
+          <span class="route-state">Live · Official</span>
+          <h3>Suno MCP</h3>
+          <p>Connect Claude, ChatGPT, Gemini, Cursor or Claude Code to <code>api.suno.com/mcp</code>. OAuth sign-in, no API key. Uses your plan credits; songs save to your Library.</p>
+        </article>
+        <article class="route-card beta">
+          <span class="route-state">Beta · Partner-gated</span>
+          <h3>Developer API</h3>
+          <p><code>platform.suno.com</code> shows a sign-in portal for an API account. No public key generation, docs, or published per-song pricing. Access is curated.</p>
+        </article>
+        <article class="route-card warn">
+          <span class="route-state">Unofficial · No SLA</span>
+          <h3>Third-party wrappers</h3>
+          <p>8+ providers proxy v6.1 with their own keys, credits, and parameter names. Fast to start; ToS, privacy, commercial-rights and uptime risk.</p>
+        </article>
+      </div>
+
+      <div class="api-lab reveal">
+        <div class="provider-tabs" id="providerTabs" role="tablist" aria-label="Third-party API providers"></div>
+        <div class="provider-panel">
+          <div class="provider-info" id="providerDetail"></div>
+          <div class="code-card compact">
+            <div class="code-head">
+              <div class="code-title">Request shape</div>
+              <button class="copy-btn" id="copyProvider" type="button">Copy <span aria-hidden="true">⧉</span></button>
+            </div>
+            <pre class="code-body" id="providerCode" tabindex="0"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · CREDITS -->
+    <section class="slide" id="s9" data-title="Credits" data-sub="Count Creates, not songs">
+      <div class="section-head reveal">
+        <div class="eyebrow">08 · The credit economy</div>
+        <h2>Count <em>Creates</em>, not songs.</h2>
+        <p class="lead">Every standard Create costs 10 credits and returns two takes. Max Mode doubles it. Stems are where budgets quietly leak.</p>
+      </div>
+
+      <div class="credit-grid reveal">
+        <article class="card calculator">
+          <div class="calc-top">
+            <div>
+              <div class="card-kicker">Session budget builder</div>
+              <h3>Estimate a session</h3>
+            </div>
+            <div class="plan-pills" id="planPills" role="group" aria-label="Plan">
+              <button class="pill-btn active" type="button" data-plan="pro" data-credits="2500" data-downloads="20">Pro</button>
+              <button class="pill-btn" type="button" data-plan="premier" data-credits="10000" data-downloads="60">Premier</button>
+              <button class="pill-btn" type="button" data-plan="platinum" data-credits="15000" data-downloads="120">Platinum</button>
+            </div>
+          </div>
+
+          <div class="stepper-list">
+            <div class="stepper-row">
+              <div><span>Standard draft Creates</span><small>10 credits · 2 songs each</small></div>
+              <div class="stepper"><button type="button" data-step="draft" data-delta="-1" aria-label="One fewer draft Create">−</button><output id="calcDraft">4</output><button type="button" data-step="draft" data-delta="1" aria-label="One more draft Create">+</button></div>
+            </div>
+            <div class="stepper-row">
+              <div><span>Max Mode keeper Creates</span><small>20 credits · consistency pass</small></div>
+              <div class="stepper"><button type="button" data-step="max" data-delta="-1" aria-label="One fewer Max Mode Create">−</button><output id="calcMax">2</output><button type="button" data-step="max" data-delta="1" aria-label="One more Max Mode Create">+</button></div>
+            </div>
+            <div class="stepper-row">
+              <div><span>Auto Split stem sets</span><small>50 credits · up to 12 stems</small></div>
+              <div class="stepper"><button type="button" data-step="auto" data-delta="-1" aria-label="One fewer Auto Split">−</button><output id="calcAuto">1</output><button type="button" data-step="auto" data-delta="1" aria-label="One more Auto Split">+</button></div>
+            </div>
+            <div class="stepper-row">
+              <div><span>Split from Mix extractions</span><small>20 credits · instrument + complement</small></div>
+              <div class="stepper"><button type="button" data-step="mix" data-delta="-1" aria-label="One fewer Split from Mix">−</button><output id="calcMix">1</output><button type="button" data-step="mix" data-delta="1" aria-label="One more Split from Mix">+</button></div>
+            </div>
+          </div>
+
+          <div class="calc-total">
+            <div>
+              <span class="total-label">Estimated credits used</span>
+              <div class="total-line"><strong id="calcTotal">150</strong><span id="calcLeft">of 2,500 left · 2,350 remaining</span></div>
+            </div>
+            <div class="budget-bar" aria-hidden="true"><span id="calcBar"></span></div>
+            <p class="fine" id="calcNote">Rough planning estimate. Image/video references can add cost; top-up credits don’t expire.</p>
+          </div>
+        </article>
+
+        <aside class="card facts-card">
+          <div class="card-kicker">Plan math · 2026-12-28</div>
+          <table class="mini-table">
+            <thead><tr><th>Plan</th><th>Credits</th><th>Downloads</th><th>Studio</th></tr></thead>
+            <tbody>
+              <tr><td>Free</td><td>50/day</td><td>7 lifetime</td><td>—</td></tr>
+              <tr><td>Pro</td><td>2,500/mo</td><td>20/mo</td><td>—</td></tr>
+              <tr><td>Premier</td><td>10,000/mo</td><td>60/mo</td><td>✓</td></tr>
+              <tr><td>Platinum</td><td>15,000/mo</td><td>120/mo</td><td>✓</td></tr>
+            </tbody>
+          </table>
+          <ul class="fact-list">
+            <li><strong>1 song = 1 download</strong>, whatever the formats or stems.</li>
+            <li>Paid plans get <strong>50 bonus credits/day</strong> after monthly credits run out.</li>
+            <li>Monthly credits <strong>don’t roll over</strong>; purchased top-ups don’t expire.</li>
+            <li>Studio exports are <strong>exempt</strong> from download limits on Premier/Platinum.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 10 · RULES -->
+    <section class="slide" id="s10" data-title="Field rules" data-sub="Ten rules, zero wasted credits">
+      <div class="section-head reveal">
+        <div class="eyebrow">09 · Field rules</div>
+        <h2>Ten rules, <em>zero</em> wasted credits.</h2>
+        <p class="lead">The short version of the whole research brief. Steal these before your next session.</p>
+      </div>
+
+      <div class="rules-grid reveal">
+        <article class="rule-card"><span>01</span><p><strong>Variety 0</strong> before tuning style tags. Above off, Suno rewrites your prompt per take.</p></article>
+        <article class="rule-card"><span>02</span><p><strong>Draft standard, commit Max Mode.</strong> 2× credits is worth it for long keepers, covers, and vocal consistency.</p></article>
+        <article class="rule-card"><span>03</span><p><strong>Always check the last 30 seconds.</strong> End-of-song static and cover drift are the top remaining complaints.</p></article>
+        <article class="rule-card"><span>04</span><p><strong>One cue per section.</strong> Concrete instrument/vocal actions beat adjectives and never argue with Style.</p></article>
+        <article class="rule-card"><span>05</span><p><strong>Duets need ownership labels.</strong> Name two contrasting voices; label each section; leave Vocal Gender unset.</p></article>
+        <article class="rule-card"><span>06</span><p><strong>Keep vocal and drum stems.</strong> Plan to re-record or rebuild bass and guitar — cleaner separation ≠ finished tone.</p></article>
+        <article class="rule-card"><span>07</span><p><strong>Log model, prompt, settings, download date.</strong> Reproducibility and commercial-use evidence in one file.</p></article>
+        <article class="rule-card"><span>08</span><p><strong>Rights attach to a paid download</strong> — not to generating. Free outputs are non-commercial; copyright isn’t guaranteed.</p></article>
+        <article class="rule-card"><span>09</span><p><strong>Match loudness before A/B.</strong> Brighter or louder takes win naive tests; v6.1 still needs external mastering.</p></article>
+        <article class="rule-card"><span>10</span><p><strong>Log your own evidence.</strong> No public benchmarks exist; your ten scored generations beat a hundred untracked ones.</p></article>
+      </div>
+
+      <div class="closing-card reveal">
+        <div class="closing-mark" aria-hidden="true">“</div>
+        <p>v6.1 is the sharpest precision pass Suno has shipped — and still not a mastering engineer. Treat it as a better instrument, not a finished record.</p>
+        <span>The bottom line · 2026-12-28</span>
+      </div>
+    </section>
+
+    <!-- 11 · SOURCES -->
+    <section class="slide" id="s11" data-title="Receipts" data-sub="Sources & method">
+      <div class="section-head reveal">
+        <div class="eyebrow">10 · Receipts</div>
+        <h2>Show me the <em>sources.</em></h2>
+        <p class="lead">116 sources live in the full registry. These are the load-bearing ones. Official first; independent tests and community evidence clearly labelled.</p>
+      </div>
+
+      <div class="source-grid reveal">
+        <a class="source-card" href="https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration" target="_blank" rel="noopener">
+          <span class="source-meta"><i class="tag coral">Official</i> 2026-12-14</span>
+          <strong>v6.1 and v6.1-wild: crisper vocals and more control</strong>
+          <small>Suno launch blog · claims &amp; positioning</small>
+        </a>
+        <a class="source-card" href="https://help.suno.com/en/articles/15140993" target="_blank" rel="noopener">
+          <span class="source-meta"><i class="tag coral">Official</i> Edited 2026-12-14</span>
+          <strong>v6.1 and v6.1-wild FAQ: What’s New?</strong>
+          <small>Help Center · v6.1 vs. v6 / wild / v6 availability</small>
+        </a>
+        <a class="source-card" href="https://suno.com/pricing" target="_blank" rel="noopener">
+          <span class="source-meta"><i class="tag coral">Official</i> Accessed 2026-12-28</span>
+          <strong>Pricing &amp; plan comparison</strong>
+          <small>Credits, downloads, models, Studio, stems</small>
+        </a>
+        <a class="source-card" href="https://suno.com/terms" target="_blank" rel="noopener">
+          <span class="source-meta"><i class="tag coral">Official</i> Effective 2026-09-03</span>
+          <strong>Terms of Service</strong>
+          <small>Commercial use, permitted downloads, watermarks</small>
+        </a>
+        <a class="source-card" href="https://www.aimusicpreneur.com/ai-tools-news/suno-v6-1-vs-suno-v6-comparison/" target="_blank" rel="noopener">
+          <span class="source-meta"><i class="tag cyan">Independent test</i> 2026-12-14</span>
+          <strong>I tested Suno v6.1 vs. v6</strong>
+          <small>One song, four models, stems + audio examples</small>
+        </a>
+        <a class="source-card" href="https://thenextweb.com/news/suno-v6-1-ai-music-model-update" target="_blank" rel="noopener">
+          <span class="source-meta"><i class="tag cyan">Independent</i> 2026-12-14</span>
+          <strong>Suno says its v6.1 AI music model fixes v6’s muffled sound</strong>
+          <small>The Next Web · notes no published test results</small>
+        </a>
+        <a class="source-card" href="https://meloty.ai/es/resources/post/suno-v6-1-vs-v6" target="_blank" rel="noopener">
+          <span class="source-meta"><i class="tag cyan">Independent</i> 2026-12-19</span>
+          <strong>Suno v6.1 vs v6: What Improved and What Still Breaks</strong>
+          <small>First-week review roundup · endings, Covers, stems</small>
+        </a>
+        <a class="source-card" href="https://github.com/zarlor/suno-band-manager/blob/main/src/skills/suno-agent-band-manager/references/SUNO-REFERENCE.md" target="_blank" rel="noopener">
+          <span class="source-meta"><i class="tag gold">Community synthesis</i> 2026-12-22</span>
+          <strong>Suno Platform Reference (SUNO-REFERENCE.md)</strong>
+          <small>First-week r/SunoAI synthesis · one-account MCP notes</small>
+        </a>
+        <a class="source-card" href="https://help.suno.com/en/articles/14551361" target="_blank" rel="noopener">
+          <span class="source-meta"><i class="tag coral">Official</i> Accessed 2026-12-28</span>
+          <strong>What is Suno MCP?</strong>
+          <small>Official AI-assistant connector · OAuth, no key</small>
+        </a>
+        <a class="source-card" href="https://musicapi.ai/suno-v6-1-api" target="_blank" rel="noopener">
+          <span class="source-meta"><i class="tag lime">API docs</i> Accessed 2026-12-28</span>
+          <strong>MusicAPI · Suno v6.1 API</strong>
+          <small>Example provider · sonic-v6-1 parameter mapping</small>
+        </a>
+      </div>
+
+      <div class="footer-links reveal">
+        <a class="btn ghost" href="../docs/00-overview.md">Read the full overview</a>
+        <a class="btn ghost" href="../docs/sources.md">All 116 sources</a>
+        <a class="btn ghost" href="../docs/09-prompt-examples.md">All 12 prompt examples</a>
+        <a class="btn primary" href="#s1">Back to top ↑</a>
+      </div>
+
+      <footer class="site-footer reveal">
+        <span>Last researched 2026-12-28 · snapshot, not legal advice</span>
+        <span>Independent research · not affiliated with Suno, Inc. · docs in <code>/docs</code></span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="overview" id="overview" hidden>
+    <div class="overview-panel" role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
+      <div class="overview-head">
+        <div>
+          <div class="eyebrow">Jump anywhere</div>
+          <h2 id="overviewTitle">Slide overview</h2>
+        </div>
+        <button class="ghost-btn" id="overviewClose" type="button" aria-label="Close overview">Close <kbd>Esc</kbd></button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+      <div class="overview-hint">Keyboard: <kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>O</kbd> overview · <kbd>Esc</kbd> close</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
