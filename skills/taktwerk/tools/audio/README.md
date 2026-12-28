@@ -38,8 +38,11 @@ Windows is the only supported platform and optional tools require Python 3.13
 (the core stays Python 3.12+); Linux and macOS are not supported. `--all`
 installs the audio and transcription stacks together with phonemizer. Demucs
 4.1.0 is installed only with `--separate`, into `tools/.venv-separate`, with
-CPU-only torch 2.16.0 and numpy 2.5.5. Separation is pinned to `--device cpu`
-so Taktwerk never occupies the user's GPU. ffmpeg is optional: WAV and MP3 work through
+numpy 2.5.5 and either CUDA torch 2.16.0+cu132 (default when an NVIDIA GPU is
+present) or CPU-only torch 2.16.0 (fallback, or `--separate --cpu-only`).
+`take_check.py --device auto` (default) asks the relevant runtime whether CUDA
+is usable and prefers it, falling back to CPU; `--device cpu` or `--device cuda`
+forces one. Model downloads follow `--allow-model-download`. ffmpeg is optional: WAV and MP3 work through
 libsndfile in the pinned audio stack without it (the pinned optional-tools job
 runs an MP3 round-trip in
 `take_check.py --self-test`). `faster-whisper` bundles its own FFmpeg via PyAV,

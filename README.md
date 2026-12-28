@@ -68,7 +68,7 @@ One listener, one account, six paid v6.1 jobs (12 takes): low-confidence field e
 **1. Install the skill** with the [Skills CLI](https://github.com/vercel-labs/skills), pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.26.1 --global
+npx skills add mettbrot0815/taktwerk@v5.27.0 --global
 ```
 
 The installer detects supported clients and prompts for the target; add `--agent <client>` (or `--agent '*'` for every supported client) for a non-interactive install, or see [install paths and updates](#install-and-updates). OpenCode is one supported option among several, not a requirement. Python 3.12+ is needed only for the checkers; optional tools need Windows and Python 3.13.
@@ -110,11 +110,11 @@ Taktwerk follows the open Agent Skills format. **Any client that reads Agent Ski
 
 ```sh
 # pinned release (recommended): installer detects clients and prompts
-npx skills add mettbrot0815/taktwerk@v5.26.1 --global
+npx skills add mettbrot0815/taktwerk@v5.27.0 --global
 
 # non-interactive: choose one client, or '*' for every supported client
-npx skills add mettbrot0815/taktwerk@v5.26.1 --agent <client> --global -y
-npx skills add mettbrot0815/taktwerk@v5.26.1 --agent '*' --global -y
+npx skills add mettbrot0815/taktwerk@v5.27.0 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v5.27.0 --agent '*' --global -y
 
 # optional: follow main instead of the pinned release
 npx skills add mettbrot0815/taktwerk --agent <client> --global
@@ -207,11 +207,11 @@ python scripts/setup_tools.py --all
 python scripts/doctor.py
 ```
 
-- `phonemizer` + eSpeak NG — the maintained default G2P for `rhyme_lab.py --g2p phonemizer`; stress marks are used where supplied, otherwise stress is labelled unknown. `--all` installs `phonemizer` and, when no system eSpeak NG is found, extracts the SHA-256-pinned official 1.52.0 MSI into `tools/espeak/` without admin. The archived `gruut` backend was removed in 5.26.1.
+- `phonemizer` + eSpeak NG — the maintained default G2P for `rhyme_lab.py --g2p phonemizer`; stress marks are used where supplied, otherwise stress is labelled unknown. `--all` installs `phonemizer` and, when no system eSpeak NG is found, extracts the SHA-256-pinned official 1.52.0 MSI into `tools/espeak/` without admin. The archived `gruut` backend was removed in 5.27.0.
 - `epitran` — optional G2P alternative (`--g2p epitran`); its German model has no stress marks.
 - `librosa` + `soundfile` + `numpy` — `tools/audio/take_check.py` for duration, tempo and beat-grid outliers against written bars; WAV and MP3 work without system ffmpeg.
 - `faster-whisper` + `av` — optional timestamped transcript and word alignment of a supplied render; model downloads need `--allow-model-download`.
-- `demucs` — optional vocal separation for `take_check.py --separate`, installed into its own `tools/.venv-separate` (`--separate`, not part of `--all`); torch-scale and model download on first use.
+- `demucs` — optional vocal separation for `take_check.py --separate`, installed into its own `tools/.venv-separate` (`--separate`, not part of `--all`); CUDA torch is the default when an NVIDIA GPU is present, CPU-only is the fallback (`--cpu-only`/`--gpu` override); `--device auto` prefers GPU. Torch-scale; downloads its model on first use.
 
 See [`skills/taktwerk/tools/README.md`](skills/taktwerk/tools/README.md) and the G2P/audio READMEs.
 
@@ -255,11 +255,11 @@ Full method and evidence policy live in [`AGENTS.md`](AGENTS.md) and [`RELEASE.m
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.26.1`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.26.1).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.27.0`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.27.0).**
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.26.1.zip --repo mettbrot0815/taktwerk
+gh attestation verify taktwerk-5.27.0.zip --repo mettbrot0815/taktwerk
 ```
 
 The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).
