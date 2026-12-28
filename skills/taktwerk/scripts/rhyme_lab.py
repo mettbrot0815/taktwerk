@@ -5,7 +5,7 @@ Usage:
   python rhyme_lab.py song.txt
   python rhyme_lab.py --internal song.txt
   python rhyme_lab.py --index study/
-  python rhyme_lab.py --g2p gruut song.txt
+  python rhyme_lab.py --g2p phonemizer song.txt
   python rhyme_lab.py --json song.txt
   python rhyme_lab.py --self-test
 
@@ -15,9 +15,8 @@ provides stress marks. An unmarked transcription falls back to its last vowel
 and is labelled unknown. Neither path decides whether a rhyme works in a
 performance. Read it aloud.
 
-Optional: gruut + gruut-lang-de (Python phoneme data, requested with eSpeak
-phonemes), phonemizer + eSpeak NG, or epitran. Stdlib only for the core;
-Python 3.12+.
+Optional: phonemizer + eSpeak NG (maintained default) or epitran. Stdlib only
+for the core; Python 3.12+. The archived gruut backend was removed in 5.26.0.
 """
 
 import contextlib
@@ -479,20 +478,6 @@ def backend(name: str):
     if name in ("", "none"):
         return None
     try:
-        if name == "gruut":
-            from gruut import sentences
-
-            def gruut_backend(word: str) -> str:
-                parts = []
-                # Gruut's default German lexicon often omits stress marks.
-                # Its eSpeak phoneme mode supplies suprasegmentals where available.
-                for sentence in sentences(word, lang="de-de", espeak=True):
-                    for item in sentence:
-                        if item.phonemes:
-                            parts.extend(item.phonemes)
-                return "".join(parts)
-
-            return gruut_backend
         if name == "phonemizer":
             from phonemizer import phonemize
             from phonemizer.backend.espeak.wrapper import EspeakWrapper
@@ -516,7 +501,7 @@ def backend(name: str):
             return epitran.Epitran("deu-Latn").transliterate
     except ImportError as exc:
         raise SystemExit(f"--g2p {name} is not installed: {exc}") from exc
-    raise SystemExit(f"unknown --g2p backend {name!r}; use gruut, phonemizer or epitran")
+    raise SystemExit(f"unknown --g2p backend {name!r}; use phonemizer or epitran")
 
 
 def self_test() -> int:

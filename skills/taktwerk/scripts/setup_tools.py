@@ -3,7 +3,7 @@
 
 Usage:
   python scripts/setup_tools.py --all
-  python scripts/setup_tools.py --g2p gruut --audio
+  python scripts/setup_tools.py --g2p phonemizer --audio
   python scripts/setup_tools.py --transcribe
   python scripts/setup_tools.py --all --dry-run
   python scripts/setup_tools.py --self-test
@@ -14,9 +14,8 @@ platform command when one is missing, and installs the Python packages you
 selected. Use the venv's Python for the optional tools; the core checkers still
 run on the host Python.
 
-G2P choices: gruut (default on Windows, needs gruut-lang-de and Python deps;
-upstream archived 2024-11-15),
-phonemizer (needs the eSpeak NG system binary), epitran.
+G2P choices: phonemizer (default, with system or portable eSpeak NG), epitran.
+The archived gruut backend was removed in 5.26.0.
 Audio: librosa, soundfile, numpy. Transcription: faster-whisper (CPU int8 is
 fine; the first run downloads a model). PyAV is pinned below 19 because
 faster-whisper 1.2.1 still passes `metadata_errors`, which PyAV 19 removed.
@@ -24,12 +23,14 @@ faster-whisper 1.2.1 still passes `metadata_errors`, which PyAV 19 removed.
 Every install goes through the hashed lockfiles in tools/locks/, generated
 from the exact direct pins in tools/requirements-g2p.txt and
 tools/audio/requirements*.txt with:
-  uv pip compile --python-version 3.12 --universal --generate-hashes \
+  uv pip compile --python-version 3.13 --generate-hashes \
       --output-file tools/locks/<group>.lock <direct requirements>
-Bump a direct pin, regenerate that group's lock, and re-run --self-test.
-Confirmation is asked before anything is downloaded.
+These are Windows-targeted locks for the optional stack. Bump a direct pin,
+regenerate that group's lock, and re-run --self-test. Confirmation is asked
+before anything is downloaded.
 
-Stdlib only; Python 3.12+. Exit 0 = ready, 1 = install failed, 2 = bad usage.
+Stdlib only. Core runs on Python 3.12+; optional tools require Windows and
+Python 3.13+. Exit 0 = ready, 1 = install failed, 2 = bad usage.
 """
 
 from __future__ import annotations
@@ -49,10 +50,9 @@ from pathlib import Path
 # Direct dependencies are pinned exactly in tools/requirements-g2p.txt and
 # tools/audio/requirements*.txt (the single source). Full transitive closures
 # with hashes live in tools/locks/<group>.lock, generated from those files:
-#   uv pip compile --python-version 3.12 --universal --generate-hashes ...
+#   uv pip compile --python-version 3.13 --generate-hashes ...
 # installs always use --require-hashes against these locks.
 LOCKS = {
-    "gruut": "gruut.lock",
     "phonemizer": "phonemizer.lock",
     "epitran": "epitran.lock",
     "audio": "audio.lock",
@@ -61,6 +61,7 @@ LOCKS = {
 }
 # Kept for callers/tests that inspected the old spec table.
 PACKAGES = LOCKS
+MIN_OPTIONAL_PYTHON = (3, 13)
 ESPEAK_VERSION = "1.52.0"
 ESPEAK_URL = (
     f"https://github.com/espeak-ng/espeak-ng/releases/download/{ESPEAK_VERSION}/espeak-ng.msi"
@@ -97,6 +98,31 @@ def espeak_portable_present() -> bool:
 
 def espeak_available() -> bool:
     return shutil.which("espeak-ng") is not None or espeak_portable_present()
+
+
+def optional_python_supported(version_info: tuple[int, ...] | None = None) -> bool:
+    """Optional tools use the Python 3.13+ wheel set; core stays 3.12+."""
+    current = sys.version_info if version_info is None else version_info
+    return tuple(current[:2]) >= MIN_OPTIONAL_PYTHON
+
+
+def wants_portable_espeak(
+    explicit: bool,
+    phonemizer_selected: bool,
+    system_espeak: bool,
+    portable_present: bool,
+    platform_name: str | None = None,
+) -> bool:
+    """Whether to download/extract the pinned portable eSpeak MSI.
+
+    Explicit `--espeak-portable` forces it; otherwise selecting phonemizer
+    plans it only on Windows when neither system eSpeak nor a verified
+    portable copy is already available.
+    """
+    platform = sys.platform if platform_name is None else platform_name
+    if platform != "win32" or portable_present:
+        return False
+    return explicit or (phonemizer_selected and not system_espeak)
 
 
 class _HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
@@ -177,7 +203,7 @@ def lock_path(group: str) -> Path:
 def selected(args) -> list[str]:
     """Lock file paths for the requested groups, deduplicated."""
     if args.all:
-        groups = ["gruut", "audio", "transcribe"]
+        groups = ["phonemizer", "audio", "transcribe"]
         if getattr(args, "separate", False):
             groups.append("demucs")
     else:
@@ -194,8 +220,8 @@ def selected(args) -> list[str]:
 
 
 def separate_venv_for(venv: Path) -> Path:
-    """Demucs gets its own venv: torch 2.2.2 needs NumPy 1.x, the main venv
-    keeps NumPy 2.x for librosa. One venv cannot satisfy both locks."""
+    """Demucs gets its own venv to isolate torch-scale dependencies from the
+    lightweight audio/transcription stack."""
     default_main = (root() / "tools" / ".venv").resolve()
     if venv.resolve() == default_main:
         return root() / "tools" / ".venv-separate"
@@ -239,11 +265,11 @@ def pip_install_command(venv: Path, locks: list[str], upgrade: bool) -> list[str
 
 
 def preview_lines(
-    jobs: list[tuple[Path, list[str]]], upgrade: bool, espeak_portable: bool
+    jobs: list[tuple[Path, list[str]]], upgrade: bool, espeak_download: bool
 ) -> list[str]:
     """What an install would do, in execution order."""
     lines = []
-    if espeak_portable and sys.platform == "win32" and not espeak_portable_present():
+    if espeak_download and sys.platform == "win32" and not espeak_portable_present():
         lines.append(f"  download: {ESPEAK_URL}")
         lines.append(f"  extract: msiexec /a (no admin) -> {portable_espeak()}")
     for job_venv, job_locks in jobs:
@@ -256,8 +282,6 @@ def preview_lines(
 # Direct requirement file -> package name -> lock group that must carry the pin.
 DIRECT_PINS = {
     "tools/requirements-g2p.txt": {
-        "gruut": "gruut",
-        "gruut-lang-de": "gruut",
         "phonemizer": "phonemizer",
         "epitran": "epitran",
     },
@@ -286,6 +310,9 @@ def check_direct_pins() -> None:
 
 def self_test() -> int:
     check_direct_pins()
+    assert optional_python_supported((3, 12, 10)) is False
+    assert optional_python_supported((3, 13, 0)) is True
+    assert optional_python_supported((3, 14, 0)) is True
     assert install_platform_supported("win32")
     assert not install_platform_supported("linux")
     assert not install_platform_supported("darwin")
@@ -298,7 +325,7 @@ def self_test() -> int:
             sys.platform = fake_platform
             err = io.StringIO()
             with contextlib.redirect_stderr(err):
-                code = main(["--g2p", "gruut", "--dry-run"])
+                code = main(["--g2p", "phonemizer", "--dry-run"])
             assert code == 2 and "Windows only" in err.getvalue(), (
                 fake_platform,
                 code,
@@ -316,8 +343,56 @@ def self_test() -> int:
         assert str(main_venv) not in " ".join(only_side)
         assert "--upgrade" in only_side[-1]
         portable = preview_lines([], False, True)
-        wants_download = sys.platform == "win32" and not espeak_portable_present()
-        assert any(ESPEAK_URL in line for line in portable) is wants_download, portable
+        expected_download = sys.platform == "win32" and not espeak_portable_present()
+        assert any(ESPEAK_URL in line for line in portable) is expected_download, portable
+    assert wants_portable_espeak(
+        explicit=False,
+        phonemizer_selected=True,
+        system_espeak=False,
+        portable_present=False,
+        platform_name="win32",
+    )
+    assert not wants_portable_espeak(
+        explicit=False,
+        phonemizer_selected=True,
+        system_espeak=True,
+        portable_present=False,
+        platform_name="win32",
+    )
+    assert not wants_portable_espeak(
+        explicit=False,
+        phonemizer_selected=True,
+        system_espeak=False,
+        portable_present=True,
+        platform_name="win32",
+    )
+    assert not wants_portable_espeak(
+        explicit=True,
+        phonemizer_selected=True,
+        system_espeak=False,
+        portable_present=False,
+        platform_name="linux",
+    )
+    assert wants_portable_espeak(
+        explicit=True,
+        phonemizer_selected=False,
+        system_espeak=True,
+        portable_present=False,
+        platform_name="win32",
+    )
+    all_args = argparse.Namespace(
+        all=True, g2p="none", audio=False, transcribe=False, separate=False
+    )
+    all_packages = selected(all_args)
+    assert any(path.endswith("phonemizer.lock") for path in all_packages), all_packages
+    assert not any("gruut" in path for path in all_packages), all_packages
+    assert any(path.endswith("audio.lock") for path in all_packages), all_packages
+    assert any(path.endswith("transcribe.lock") for path in all_packages), all_packages
+    assert not any(path.endswith("demucs.lock") for path in all_packages), all_packages
+    separate_args = argparse.Namespace(
+        all=True, g2p="none", audio=False, transcribe=False, separate=True
+    )
+    assert any(path.endswith("demucs.lock") for path in selected(separate_args))
     venv = Path("tools") / ".venv"
     python = venv_python(venv)
     if sys.platform == "win32":
@@ -328,7 +403,8 @@ def self_test() -> int:
     assert platform_commands("ffmpeg", "win32")[0].startswith("winget install")
     assert platform_commands("ffmpeg", "linux")
     assert platform_commands("ffmpeg", "darwin") == []
-    assert PACKAGES["gruut"] and PACKAGES["audio"] and PACKAGES["transcribe"]
+    assert "gruut" not in PACKAGES
+    assert PACKAGES["phonemizer"] and PACKAGES["audio"] and PACKAGES["transcribe"]
     for group in LOCKS:
         lock = lock_path(group)
         assert lock.is_file(), lock
@@ -374,12 +450,16 @@ def main(argv: list[str]) -> int:
         description="Install optional Taktwerk tools into a local venv.",
         epilog="Recommended: python scripts/setup_tools.py --all",
     )
-    parser.add_argument("--all", action="store_true", help="gruut, audio and transcription")
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="phonemizer + eSpeak NG, audio and transcription",
+    )
     parser.add_argument(
         "--g2p",
-        choices=("gruut", "phonemizer", "epitran", "none"),
+        choices=("phonemizer", "epitran", "none"),
         default="none",
-        help="German G2P backend (gruut is the Windows-friendly default)",
+        help="German G2P backend (phonemizer + eSpeak NG is the maintained default)",
     )
     parser.add_argument("--audio", action="store_true", help="librosa, soundfile, numpy")
     parser.add_argument("--transcribe", action="store_true", help="faster-whisper")
@@ -395,7 +475,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument(
         "--espeak-portable",
         action="store_true",
-        help="extract eSpeak NG into tools/espeak/ (Windows, no admin)",
+        help="extract pinned eSpeak NG into tools/espeak/ (Windows, no admin); "
+        "automatic with phonemizer when no system eSpeak is found",
     )
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
@@ -410,8 +491,15 @@ def main(argv: list[str]) -> int:
             file=sys.stderr,
         )
         return 2
-    if args.all and args.g2p not in ("none", "gruut"):
-        parser.error("--all installs gruut; pass --g2p without --all for another backend")
+    if not optional_python_supported():
+        print(
+            f"Optional tools require Python 3.13+ (found {sys.version.split()[0]}); "
+            "Taktwerk core still runs on Python 3.12+.",
+            file=sys.stderr,
+        )
+        return 2
+    if args.all and args.g2p not in ("none", "phonemizer"):
+        parser.error("--all installs phonemizer; pass --g2p without --all for another backend")
     if args.espeak_portable and not args.all and args.g2p == "none":
         args.g2p = "phonemizer"
 
@@ -425,12 +513,20 @@ def main(argv: list[str]) -> int:
     venv = Path(args.venv).resolve()
     python = venv_python(venv)
     jobs = install_jobs(args, packages)
+    g2p = "phonemizer" if args.all else args.g2p
+    espeak_download = wants_portable_espeak(
+        explicit=args.espeak_portable,
+        phonemizer_selected=str(lock_path("phonemizer")) in packages,
+        system_espeak=shutil.which("espeak-ng") is not None,
+        portable_present=espeak_portable_present(),
+        platform_name=sys.platform,
+    )
     print("Taktwerk optional tools")
     for job_venv, job_locks in jobs:
         print(f"  venv: {job_venv}")
         print(f"  install: {', '.join(job_locks)} (hash-verified locks)")
     checks = system_checks(
-        args.g2p if not args.all else "gruut",
+        g2p,
         args.audio or args.all,
         args.transcribe or args.all,
     )
@@ -440,19 +536,24 @@ def main(argv: list[str]) -> int:
             if not found:
                 for command in commands:
                     print(f"    {command}")
-    espeak = espeak_available()
-    print(
-        f"  eSpeak NG: {'found' if espeak else 'not installed'} "
-        "(only for --g2p phonemizer; gruut does not use it)"
-    )
-    if sys.platform == "win32" and not espeak:
-        print("    add --espeak-portable to extract it without admin")
+    if g2p == "phonemizer" or args.espeak_portable:
+        if espeak_download:
+            print(
+                "  eSpeak NG: will extract the pinned portable MSI "
+                f"({ESPEAK_VERSION}, SHA-256 verified)"
+            )
+        elif espeak_available():
+            print("  eSpeak NG: found")
+        else:
+            print("  eSpeak NG: not installed (needed for --g2p phonemizer)")
+            if sys.platform == "win32":
+                print("    add --espeak-portable to extract it without admin")
     if args.transcribe or args.all:
         print(
             "  transcription: the first run needs --allow-model-download to fetch a model; "
             "base is the default, tiny loops on sung German"
         )
-    for line in preview_lines(jobs, args.upgrade, args.espeak_portable):
+    for line in preview_lines(jobs, args.upgrade, espeak_download):
         print(line)
     if args.dry_run:
         print("  dry run: nothing installed")
@@ -471,7 +572,7 @@ def main(argv: list[str]) -> int:
             return 2
 
     # Download/extract only after consent (dry-run returned above).
-    if args.espeak_portable:
+    if espeak_download:
         try:
             install_espeak_portable()
         except (OSError, subprocess.CalledProcessError, RuntimeError) as exc:
@@ -490,7 +591,6 @@ def main(argv: list[str]) -> int:
 
     print("  installed")
     print("  next:")
-    g2p = "gruut" if args.all else args.g2p
     if g2p and g2p != "none":
         print(f"    {python} scripts/rhyme_lab.py --g2p {g2p} song.txt")
     if args.audio or args.all or args.transcribe:

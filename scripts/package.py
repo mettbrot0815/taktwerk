@@ -73,7 +73,6 @@ FILES = (
     ("tools/audio/requirements.txt", "tools/audio/requirements.txt"),
     ("tools/audio/requirements-transcribe.txt", "tools/audio/requirements-transcribe.txt"),
     ("tools/requirements-g2p.txt", "tools/requirements-g2p.txt"),
-    ("tools/locks/gruut.lock", "tools/locks/gruut.lock"),
     ("tools/locks/phonemizer.lock", "tools/locks/phonemizer.lock"),
     ("tools/locks/epitran.lock", "tools/locks/epitran.lock"),
     ("tools/locks/audio.lock", "tools/locks/audio.lock"),
@@ -159,7 +158,7 @@ def self_test() -> int:
             assert "taktwerk/TESTING.md" in names
             assert "taktwerk/scripts/check_song.py" in names
             assert "taktwerk/scripts/check_update.py" in names
-            assert "taktwerk/tools/locks/gruut.lock" in names
+            assert "taktwerk/tools/locks/phonemizer.lock" in names
             assert "taktwerk/tools/requirements-g2p.txt" in names
             assert "taktwerk/scripts/validate_skill.py" in names
             assert not any(name.startswith("taktwerk/examples/") for name in names)
