@@ -1,10 +1,4 @@
-# gruut 2.4.0 depends on jsonlines~=1.2.0; 4.x cannot resolve (CI-verified
-# 2026-12-14, PR #51 reverted). Bump jsonlines only with a gruut release that
-# allows it, then regenerate tools/locks/gruut.lock.
-# gruut
-gruut==2.4.0
-gruut-lang-de==2.0.1
-# phonemizer
+# phonemizer (default G2P; pair with system or portable eSpeak NG)
 phonemizer==3.6.0
-# epitran
+# epitran (optional alternative; no stress marks)
 epitran==1.36.0

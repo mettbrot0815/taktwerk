@@ -457,8 +457,8 @@ def separate_vocals(path: Path) -> Path:
     """
     import subprocess
 
-    # Demucs lives in its own venv (torch 2.2.2 + NumPy 1.x); prefer it over
-    # the interpreter running this script, which may have neither installed.
+    # Demucs lives in its own venv to isolate torch-scale dependencies; prefer
+    # it over the interpreter running this script, which may not have Demucs.
     demucs_python = _demucs_python()
     out_dir = Path(tempfile.mkdtemp(prefix="taktwerk-stems-"))
     try:
@@ -897,6 +897,20 @@ def self_test(lite: bool = False) -> int:
         assert abs(data["tempo"] - 90) <= 8 or abs(data["tempo"] - 180) <= 8, data["tempo"]
         assert data["beats"] >= 8, data
         assert data["first_beat"] is not None
+        # MP3 round-trip: the pinned audio stack must decode an MP3 take without
+        # a system ffmpeg. Write the same click track as MP3 via libsndfile.
+        import soundfile as sf
+
+        samples, sample_rate = sf.read(str(click), dtype="float32")
+        mp3 = Path(tmp) / "click.mp3"
+        sf.write(str(mp3), samples, sample_rate, format="MP3")
+        mp3_data = analyze(mp3, bpm=90, meter=(4, 4))
+        assert 7.5 <= mp3_data["duration"] <= 8.5, mp3_data
+        assert abs(mp3_data["tempo"] - 90) <= 8 or abs(mp3_data["tempo"] - 180) <= 8, mp3_data[
+            "tempo"
+        ]
+        assert mp3_data["beats"] >= 8, mp3_data
+        assert mp3_data["first_beat"] is not None
         tone = Path(tmp) / "tone.wav"
         silence = Path(tmp) / "silence.wav"
         for target, amplitude in ((tone, 16000), (silence, 0)):
