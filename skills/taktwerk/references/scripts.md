@@ -79,18 +79,20 @@ Input over 5 MiB is rejected. Exit 0 = no errors (warnings allowed), 1 = errors,
 python scripts/rhyme_lab.py song.txt
 python scripts/rhyme_lab.py --internal song.txt
 python scripts/rhyme_lab.py --index study/
-python scripts/rhyme_lab.py --g2p gruut song.txt
+python scripts/rhyme_lab.py --g2p phonemizer song.txt
 python scripts/rhyme_lab.py --json song.txt
 python scripts/rhyme_lab.py --self-test
 ```
 
 Candidate finder, never a verdict. The default is orthographic: groups by
 written vowel, quantity and unknown stress. Optional G2P backends
-(`--g2p gruut|phonemizer|epitran`) use IPA and anchor at the last marked stress
-when the backend supplies it; epitran has no stress marks, so stress is reported
-unknown. Shared prefixes/stems, productive suffixes and compound elements are
-reported as echo hints (`stem`, `suffix`, `element`) instead of `exact`; the
-ear decides whether a rhyme works in performance. `--rap` is not accepted.
+(`--g2p phonemizer|epitran`) use IPA and anchor at the last marked stress when
+the backend supplies it; phonemizer + eSpeak NG is the maintained default, while
+epitran has no stress marks so stress is reported unknown. The archived gruut
+backend was removed in 5.26.0. Shared prefixes/stems, productive suffixes and
+compound elements are reported as echo hints (`stem`, `suffix`, `element`)
+instead of `exact`; the ear decides whether a rhyme works in performance.
+`--rap` is not accepted.
 
 ## flow_check.py
 
@@ -138,16 +140,20 @@ when the input has no lyric lines.
   network) after changing shipped files; `--self-test` fails if the `SKILL.md`
   field is stale.
 - `setup_tools.py --all|--g2p <backend>|--audio|--transcribe` — installs
-  optional tools (`gruut`, `librosa` + `soundfile`, `faster-whisper`) into
-  `tools/.venv` from the hashed lockfiles in `tools/locks/`. Other flags:
-  `--separate` (Demucs, into `tools/.venv-separate`; not in `--all`),
-  `--espeak-portable` (eSpeak NG without admin; adds `phonemizer`),
-  `--venv <path>`, `--upgrade` and `--yes` (skips the prompt; pass it only after
-  the user's explicit yes). Every optional
-  install — including gruut in DEEP — needs an explicit yes after naming the
-  tool, its pinned lockfile, the target venv and the network/download it
-  needs. Preview with `--dry-run`; system binaries are never installed
-  silently. Optional tools are supported on Windows only; on Windows use
-  `tools/.venv/Scripts/python.exe` for them. `tools/audio/take_check.py`
-  reads a rendered take against the written grid (`--transcribe` for a
-  transcript) and is an estimate, not a native ear.
+  optional tools (`phonemizer` + eSpeak NG, `epitran`, `librosa` +
+  `soundfile` + `numpy`, `faster-whisper` + `av`) into `tools/.venv` from the
+  hashed lockfiles in `tools/locks/`. Optional tools require Windows and
+  Python 3.13+; the core stays Python 3.12+. `--all` installs phonemizer,
+  audio and transcription and plans the pinned portable eSpeak NG MSI
+  extraction when no system eSpeak is available; `--dry-run` lists that plan.
+  Other flags: `--separate` (Demucs 4.1.0 + torch 2.16.0 / NumPy 2.5.5 into
+  `tools/.venv-separate`; not in `--all`), `--espeak-portable` (force the
+  pinned portable MSI without admin), `--venv <path>`, `--upgrade` and
+  `--yes` (skips the prompt; pass it only after the user's explicit yes).
+  Every optional install — including phonemizer in DEEP — needs an explicit
+  yes after naming the tool, its pinned lockfile, the target venv and the
+  network/download it needs. System binaries are never installed silently; on
+  Windows use `tools/.venv/Scripts/python.exe` for optional tools.
+  `tools/audio/take_check.py` reads a rendered take against the written grid
+  (`--transcribe` for a transcript, `--align` for word alignment) and is an
+  estimate, not a native ear.

@@ -5,34 +5,49 @@ install. The optional G2P and audio tools are the best path when you want IPA
 and take analysis; the wizard puts them in `tools/.venv` so the host Python
 stays clean.
 
+Supported platform: Windows only. Optional tools require **Python 3.13+**
+(the core stays Python 3.12+). Linux and macOS are not supported.
+
 ## Setup
 
 ```sh
 python scripts/setup_tools.py --all
 python scripts/setup_tools.py --dry-run --all
-python scripts/setup_tools.py --g2p gruut --audio
+python scripts/setup_tools.py --g2p phonemizer --audio
+python scripts/setup_tools.py --separate     # optional Demucs only
 python scripts/doctor.py
 ```
 
-Supported platform: Windows only. Linux and macOS are not supported.
-Interpreter: `tools/.venv/Scripts/python.exe`.
+`--all` installs phonemizer, the audio stack and transcription. If neither
+system eSpeak NG nor a verified portable copy is present, it also downloads the
+SHA-256-pinned official eSpeak NG 1.52.0 MSI and extracts it into
+`tools/espeak/` without admin; `--dry-run` lists that plan, and `--yes` skips
+the confirmation prompt. `--g2p phonemizer` plans the same portable extraction
+when needed; `--g2p epitran` is a separate backend. Interpreter:
+`tools/.venv/Scripts/python.exe`.
 
 ## What gets installed
 
 | Need | Packages | Notes |
 |---|---|---|
-| G2P (default, legacy) | `gruut`, `gruut-lang-de` | German lexicon and G2P model; no eSpeak binary; pulls Python deps (`python-crfsuite`/NumPy). Upstream GitHub repo archived 2025-10-06 (last push 2024-11-15); long-term default at risk; `phonemizer` + eSpeak NG is the maintained alternative |
-| G2P (alternative) | `phonemizer` | Needs the eSpeak NG system binary; GPL-3.0+; installs into `tools/.venv` |
+| G2P (default) | `phonemizer` + eSpeak NG | Maintained default. `phonemizer` 3.6.0; needs the eSpeak NG binary: system install or the pinned portable MSI extracted by the wizard. GPL-3.0+; installs into `tools/.venv`. The archived `gruut` backend was removed in 5.26.0 |
 | G2P (alternative) | `epitran` | German `deu-Latn`; MIT-style; no stress marks |
-| Audio | `librosa`, `soundfile`, `numpy` | WAV works; ffmpeg for MP3/M4A |
-| Transcription | `faster-whisper`, `av>=18,<19` | CPU int8; model downloads only with `--allow-model-download`; `--model-revision` pins a faster-whisper commit (no built-in model hash) |
-| Vocal separation | `demucs` | Torch-scale; `--separate` only, **not** part of `--all`; installs into its own `tools/.venv-separate`; downloads its model on first use |
+| Audio | `librosa`, `soundfile`, `numpy` | `librosa` 1.1.0, `soundfile` 0.14.0, `numpy` 2.5.5. WAV and MP3 work through libsndfile without system ffmpeg (MP3 covered by the pinned audio self-test); ffmpeg optional for other formats such as M4A |
+| Transcription | `faster-whisper`, `av` | `faster-whisper` 1.2.1 (latest published), `av` 18.1.1. CPU int8; model downloads only with `--allow-model-download`; `--model-revision` pins a faster-whisper commit (no built-in model hash) |
+| Vocal separation | `demucs` | `demucs` 4.1.0 with torch 2.16.0 / NumPy 2.5.5 in its own `tools/.venv-separate`; `--separate` only, **not** part of `--all`; downloads its model on first use |
+
+Locks are Windows-targeted for Python 3.13, regenerated with
+`uv pip compile --python-version 3.13 --upgrade --generate-hashes` from the
+direct pins in `tools/requirements-g2p.txt`, `tools/audio/requirements*.txt` and
+`tools/requirements-separate.txt`.
 
 ## eSpeak NG
 
 **eSpeak NG is a system speech synthesizer**, not a Python package.
-`phonemizer` uses it as a G2P backend. It is only needed for
-`--g2p phonemizer`; the default `gruut` path does not use it.
+`phonemizer` uses it as its eSpeak backend and is the default G2P path.
+`--all` and `--g2p phonemizer` use system eSpeak when available; otherwise the
+wizard extracts the pinned portable MSI automatically. `--espeak-portable`
+forces the portable extraction.
 
 | Platform | Command |
 |---|---|
@@ -41,16 +56,19 @@ Interpreter: `tools/.venv/Scripts/python.exe`.
 
 Other platforms are not supported.
 
-The wizard prints these commands but does not run them. The Windows MSI needs an
-interactive elevation prompt; a silent install returns exit 1602 when Windows
-cannot show it. The portable option downloads the official MSI, verifies its
-SHA-256, and extracts it with `msiexec /a` instead, so no admin is needed;
+The wizard prints the winget command but does not run it. The Windows MSI needs
+an interactive elevation prompt; a silent install returns exit 1602 when Windows
+cannot show it. The portable option downloads the official MSI (version 1.52.0,
+SHA-256 verified), extracts it with `msiexec /a`, so no admin is needed;
 `rhyme_lab.py` finds the DLL and data path automatically.
 
 ## ffmpeg
 
-Recommended for MP3/M4A. WAV works without it. `faster-whisper` bundles its own
-FFmpeg through PyAV, so transcription does not need a system ffmpeg.
+Optional. WAV and MP3 work through libsndfile in the pinned audio stack without
+a system ffmpeg; the pinned optional-tools job runs an MP3 round-trip in
+`take_check.py --self-test`. `faster-whisper` bundles its own FFmpeg through
+PyAV, so transcription does not need one either. Install ffmpeg only if you
+need formats libsndfile cannot decode, such as M4A.
 
 | Platform | Command |
 |---|---|
@@ -61,9 +79,10 @@ Other platforms are not supported.
 ## Dependency note
 
 faster-whisper 1.2.1 calls `av.open(..., metadata_errors="ignore")`. PyAV 19
-removed that keyword. Pin `av>=18,<19`; the wizard and
-`tools/audio/requirements-transcribe.txt` do. Upstream fix:
-SYSTRAN/faster-whisper#1495, issue #1589.
+removed that keyword. `av==18.1.1` is pinned in
+`tools/audio/requirements-transcribe.txt`; the PyAV-19 fix is merged upstream
+(PR #1495) but no PyPI release contains it yet (issue #1738). Do not unpin `av`
+until a newer faster-whisper release ships with that fix.
 
 ## Rules
 

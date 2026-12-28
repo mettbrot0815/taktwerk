@@ -55,8 +55,10 @@ Supported platforms: Windows is official; Linux is best effort (experimental)
 for the core checkers; macOS is not supported. Python 3.12+ is needed for the
 checkers. The core needs no
 packages and is offline except the opt-in update check.
-Optional G2P/audio: python scripts/setup_tools.py --all --dry-run to preview;
-installs use the network and need your explicit yes.
+Optional G2P/audio/transcription tools need Windows and Python 3.13+:
+python scripts/setup_tools.py --all --dry-run to preview; installs use hash-locked
+pip packages plus the SHA-256-pinned portable eSpeak NG MSI when needed, and
+need your explicit yes.
 Update check (read-only, one GET): python scripts/check_update.py
 """
 

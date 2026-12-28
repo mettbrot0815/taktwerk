@@ -13,6 +13,7 @@ updates:
   # skills/taktwerk/tools/audio/requirements*.txt and install from
   # hash-verified skills/taktwerk/tools/locks/*.lock. Dependabot only sees the
   # direct pins, so its pip PRs leave the locks behind and CI cannot test the
-  # bump (PR #51 jsonlines was reverted; PR #133 numpy was closed because
-  # demucs/torch need NumPy 1.x). Refresh tools deliberately: bump pins,
-  # regenerate the affected lock(s) with uv, then run optional-tools CI.
+  # bump (PR #51 jsonlines was reverted; PR #133 numpy was closed). Refresh
+  # tools deliberately: bump pins, regenerate the affected locks with
+  # `uv pip compile --python-version 3.13 --upgrade --generate-hashes`, then
+  # run optional-tools CI.

@@ -34,9 +34,16 @@ tools/.venv/Scripts/python.exe -m pip install -r tools/audio/requirements.txt
 tools/.venv/Scripts/python.exe -m pip install -r tools/audio/requirements-transcribe.txt
 ```
 
-Windows is the only supported platform; Linux and macOS are not supported.
-ffmpeg is recommended for MP3/M4A; WAV works without it. `faster-whisper`
-bundles its own FFmpeg via PyAV, so transcription does not need a system ffmpeg.
+Windows is the only supported platform and optional tools require Python 3.13+
+(the core stays Python 3.12+); Linux and macOS are not supported. `--all`
+installs the audio and transcription stacks together with phonemizer. Demucs
+4.1.0 is installed only with `--separate`, into `tools/.venv-separate`, with
+torch 2.16.0 and numpy 2.5.5. ffmpeg is optional: WAV and MP3 work through
+libsndfile in the pinned audio stack without it (the pinned optional-tools job
+runs an MP3 round-trip in
+`take_check.py --self-test`). `faster-whisper` bundles its own FFmpeg via PyAV,
+so transcription does not need a system ffmpeg either. Install ffmpeg if you
+need formats libsndfile cannot decode, such as M4A.
 
 ## Use
 
@@ -74,7 +81,9 @@ is loaded only from the local cache unless `--allow-model-download` is passed;
 
 ## Dependency note
 
-faster-whisper 1.2.1 calls `av.open(..., metadata_errors="ignore")`. PyAV 19
-removed that keyword. Pin `av>=18,<19` with faster-whisper 1.2.1; the wizard
-does. Upstream fix: SYSTRAN/faster-whisper#1495, issue #1589. When a fixed
-faster-whisper release ships, the pin can be relaxed.
+faster-whisper 1.2.1 is still the latest PyPI release (2025-10-31) and calls
+`av.open(..., metadata_errors="ignore")`. PyAV 19 removed that keyword. Pin
+`av==18.1.1` with faster-whisper 1.2.1; the lock does. Upstream fix:
+SYSTRAN/faster-whisper#1495 (merged 2026-09-30), issues #1589/#1738; no PyPI
+release contains it yet (rechecked 2026-12-28). When a fixed faster-whisper
+release ships, the pin can be relaxed.
