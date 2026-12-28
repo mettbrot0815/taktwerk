@@ -7,7 +7,7 @@ faster-whisper (CPU int8) to produce a timestamped transcript. With
 and sequence-aligns the heard words against the lyric: overall and per-line
 match shares, missing tokens, low-confidence (uncertain) tokens, and extra
 heard words. Add `--separate` to isolate vocals with Demucs first
-(`python scripts/setup_tools.py --separate`; torch-scale install, CPU render
+(`python scripts/setup_tools.py --transcribe --separate`; torch-scale install, CPU render
 takes roughly 1.5x track length).
 
 This is a measurement, not a verdict. Beat tracking is an estimate; the
@@ -21,7 +21,11 @@ The wizard creates `tools/.venv`:
 ```sh
 python scripts/setup_tools.py --audio
 python scripts/setup_tools.py --transcribe
+python scripts/setup_tools.py --transcribe --separate  # adds Demucs
 ```
+
+`--separate` on its own installs only Demucs, into `tools/.venv-separate`; pair
+it with `--audio` or `--transcribe` on a fresh setup.
 
 Or install manually into that venv:
 

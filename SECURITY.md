@@ -65,8 +65,8 @@ affected version/tag, a minimal reproduction, and the impact you observed.
 - **`--yes` is a convenience for non-interactive agents.** Only pass it after a
   human explicitly approved the install, lockfile, target venv and network use.
 - **Optional model downloads are not content-addressed by default.** Prefer
-  faster-whisper and pin a model revision where supported; the `openai-whisper`
-  `.pt` fallback is a pickle and should only be used with explicit trust.
+  faster-whisper (the only transcription path) and pin a model revision where
+  supported; allow model downloads only after explicit approval.
 - **`check_update.py` is advisory.** It authenticates transport (HTTPS-only
   redirects) but compares against a fetched branch/tag; install a pinned,
   verified release instead of treating "update available" as a trusted update.

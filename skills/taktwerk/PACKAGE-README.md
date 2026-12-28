@@ -30,6 +30,7 @@ Or unzip this package. You get one folder named `taktwerk`.
 1. Move it into the skills directory your client reads. Common locations
    (examples; the client's own docs are authoritative):
    OpenCode:    `~/.config/opencode/skills/taktwerk`
+   oh-my-pi:    `~/.omp/agent/skills/taktwerk` (seen on omp 19.8.14, 2026-12-28; project path not checked)
    Claude Code: `~/.claude/skills/taktwerk`
    Codex:       `~/.agents/skills/taktwerk`
    Cursor:      `~/.cursor/skills/taktwerk`
@@ -90,7 +91,7 @@ then replace the whole `taktwerk` folder. Do not merge old and new files.
 **With the Skills CLI.**
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.25.35 --global
+npx skills add mettbrot0815/taktwerk@v5.25.36 --global
 ```
 
 A release tag is reproducible; omit the tag only if you intend to track `main`.

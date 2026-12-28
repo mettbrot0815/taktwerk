@@ -32,9 +32,12 @@ Confirmation is asked before anything is downloaded.
 Stdlib only; Python 3.12+. Exit 0 = ready, 1 = install failed, 2 = bad usage.
 """
 
+from __future__ import annotations
+
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -221,7 +224,100 @@ def system_checks(g2p: str, audio: bool, transcribe: bool) -> list[tuple[str, bo
     return checks
 
 
+def install_platform_supported(platform_name: str | None = None) -> bool:
+    """Optional tools are installed on Windows only; docs and doctor agree."""
+    return (sys.platform if platform_name is None else platform_name) == "win32"
+
+
+def pip_install_command(venv: Path, locks: list[str], upgrade: bool) -> list[str]:
+    command = [str(venv_python(venv)), "-m", "pip", "install", "--require-hashes"]
+    if upgrade:
+        command.append("--upgrade")
+    for lock in locks:
+        command += ["-r", lock]
+    return command
+
+
+def preview_lines(
+    jobs: list[tuple[Path, list[str]]], upgrade: bool, espeak_portable: bool
+) -> list[str]:
+    """What an install would do, in execution order."""
+    lines = []
+    if espeak_portable and sys.platform == "win32" and not espeak_portable_present():
+        lines.append(f"  download: {ESPEAK_URL}")
+        lines.append(f"  extract: msiexec /a (no admin) -> {portable_espeak()}")
+    for job_venv, job_locks in jobs:
+        if not job_venv.exists():
+            lines.append(f"  create: {sys.executable} -m venv {job_venv}")
+        lines.append("+ " + " ".join(pip_install_command(job_venv, job_locks, upgrade)))
+    return lines
+
+
+# Direct requirement file -> package name -> lock group that must carry the pin.
+DIRECT_PINS = {
+    "tools/requirements-g2p.txt": {
+        "gruut": "gruut",
+        "gruut-lang-de": "gruut",
+        "phonemizer": "phonemizer",
+        "epitran": "epitran",
+    },
+    "tools/audio/requirements.txt": "audio",
+    "tools/audio/requirements-transcribe.txt": "transcribe",
+    "tools/requirements-separate.txt": "demucs",
+}
+
+
+def direct_pins(text: str) -> list[tuple[str, str]]:
+    return re.findall(r"^([A-Za-z0-9_.-]+)==([^\s;\\#]+)", text, re.MULTILINE)
+
+
+def check_direct_pins() -> None:
+    """Every exact direct pin must appear at the same version in its lock."""
+    for relative, groups in DIRECT_PINS.items():
+        pins = direct_pins((root() / relative).read_text(encoding="utf-8"))
+        assert pins, relative
+        for name, version in pins:
+            group = groups if isinstance(groups, str) else groups[name]
+            locked = direct_pins(lock_path(group).read_text(encoding="utf-8"))
+            assert (name.lower(), version) in [(n.lower(), v) for n, v in locked], (
+                f"{relative}: {name}=={version} not in {LOCKS[group]}"
+            )
+
+
 def self_test() -> int:
+    check_direct_pins()
+    assert install_platform_supported("win32")
+    assert not install_platform_supported("linux")
+    assert not install_platform_supported("darwin")
+    import contextlib
+    import io
+
+    original_platform = sys.platform
+    try:
+        for fake_platform in ("linux", "darwin"):
+            sys.platform = fake_platform
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                code = main(["--g2p", "gruut", "--dry-run"])
+            assert code == 2 and "Windows only" in err.getvalue(), (
+                fake_platform,
+                code,
+                err.getvalue(),
+            )
+    finally:
+        sys.platform = original_platform
+    with tempfile.TemporaryDirectory() as tmp:
+        main_venv = Path(tmp) / "main"
+        side_venv = Path(tmp) / "side"
+        both = preview_lines([(main_venv, ["a.lock"]), (side_venv, ["b.lock"])], False, False)
+        assert sum(line.startswith("  create:") for line in both) == 2, both
+        only_side = preview_lines([(side_venv, ["b.lock"])], True, False)
+        assert sum(line.startswith("  create:") for line in only_side) == 1, only_side
+        assert str(main_venv) not in " ".join(only_side)
+        assert "--upgrade" in only_side[-1]
+        portable = preview_lines([], False, True)
+        wants_download = sys.platform == "win32" and not espeak_portable_present()
+        assert any(ESPEAK_URL in line for line in portable) is wants_download, portable
     venv = Path("tools") / ".venv"
     python = venv_python(venv)
     if sys.platform == "win32":
@@ -306,10 +402,11 @@ def main(argv: list[str]) -> int:
 
     if args.self_test:
         return self_test()
-    if sys.platform == "darwin":
+    if not install_platform_supported():
         print(
-            "macOS is not supported: Taktwerk core targets Windows (official) "
-            "and Linux (best effort, experimental); optional tools are Windows-only.",
+            f"Optional tools are supported on Windows only; install requests on "
+            f"{sys.platform} are refused. Taktwerk core still runs on Windows "
+            "(official) and Linux (best effort, experimental).",
             file=sys.stderr,
         )
         return 2
@@ -355,17 +452,8 @@ def main(argv: list[str]) -> int:
             "  transcription: the first run needs --allow-model-download to fetch a model; "
             "base is the default, tiny loops on sung German"
         )
-    if not venv.exists():
-        print(f"  create: {sys.executable} -m venv {venv}")
-    for job_venv, job_locks in jobs:
-        if not job_venv.exists():
-            print(f"  create: {sys.executable} -m venv {job_venv}")
-        pip_command = [str(venv_python(job_venv)), "-m", "pip", "install", "--require-hashes"]
-        if args.upgrade:
-            pip_command.append("--upgrade")
-        for lock in job_locks:
-            pip_command += ["-r", lock]
-        print("+ " + " ".join(pip_command))
+    for line in preview_lines(jobs, args.upgrade, args.espeak_portable):
+        print(line)
     if args.dry_run:
         print("  dry run: nothing installed")
         return 0
@@ -395,12 +483,7 @@ def main(argv: list[str]) -> int:
             job_python = venv_python(job_venv)
             if not job_python.exists():
                 run([sys.executable, "-m", "venv", str(job_venv)])
-            command = [str(job_python), "-m", "pip", "install", "--require-hashes"]
-            if args.upgrade:
-                command.append("--upgrade")
-            for lock in job_locks:
-                command += ["-r", lock]
-            run(command)
+            run(pip_install_command(job_venv, job_locks, args.upgrade))
     except subprocess.CalledProcessError as exc:
         print(f"install failed: {exc}", file=sys.stderr)
         return 1

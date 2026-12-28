@@ -150,35 +150,10 @@ def transcribe(
 ) -> list[dict]:
     try:
         from faster_whisper import WhisperModel
-    except ImportError:
-        try:
-            import whisper
-        except ImportError as exc:
-            raise SystemExit(
-                "transcription needs faster-whisper or openai-whisper; "
-                "run python scripts/setup_tools.py --transcribe"
-            ) from exc
-        if revision:
-            raise SystemExit(
-                "--model-revision needs faster-whisper; openai-whisper cannot pin it"
-            ) from None
-        if not allow_download:
-            cache = Path.home() / ".cache" / "whisper" / f"{model}.pt"
-            if not cache.is_file():
-                raise SystemExit(
-                    f"Whisper model {model!r} is not cached at {cache}; "
-                    "pass --allow-model-download to fetch it"
-                ) from None
-        engine = whisper.load_model(model)
-        result = engine.transcribe(str(path), language=language, beam_size=5)
-        return [
-            {
-                "start": round(segment["start"], 2),
-                "end": round(segment["end"], 2),
-                "text": segment["text"].strip(),
-            }
-            for segment in result["segments"]
-        ]
+    except ImportError as exc:
+        raise SystemExit(
+            "transcription needs faster-whisper; run python scripts/setup_tools.py --transcribe"
+        ) from exc
     try:
         engine = WhisperModel(
             model,
@@ -548,35 +523,13 @@ def transcribe_words(
     allow_download: bool = False,
     revision: str | None = None,
 ) -> list[dict]:
-    """Word-timestamped transcript via faster-whisper (openai-whisper fallback)."""
+    """Word-timestamped transcript via faster-whisper."""
     try:
         from faster_whisper import WhisperModel
-    except ImportError:
-        try:
-            import whisper
-        except ImportError as exc:
-            raise SystemExit(
-                "alignment needs faster-whisper or openai-whisper; "
-                "run python scripts/setup_tools.py --transcribe"
-            ) from exc
-        if revision:
-            raise SystemExit(
-                "--model-revision needs faster-whisper; openai-whisper cannot pin it"
-            ) from None
-        if not allow_download:
-            cache = Path.home() / ".cache" / "whisper" / f"{model}.pt"
-            if not cache.is_file():
-                raise SystemExit(
-                    f"Whisper model {model!r} is not cached at {cache}; "
-                    "pass --allow-model-download to fetch it"
-                ) from None
-        engine = whisper.load_model(model)
-        result = engine.transcribe(str(path), language=language, beam_size=5, word_timestamps=True)
-        return [
-            {"word": w["word"].strip(), "start": round(w["start"], 2), "end": round(w["end"], 2)}
-            for segment in result["segments"]
-            for w in segment.get("words") or []
-        ]
+    except ImportError as exc:
+        raise SystemExit(
+            "alignment needs faster-whisper; run python scripts/setup_tools.py --transcribe"
+        ) from exc
     try:
         engine = WhisperModel(
             model,
@@ -765,6 +718,17 @@ def self_test(lite: bool = False) -> int:
     assert uncertain["lines"][0]["missing"] == [], uncertain
     # Demucs sibling-venv derivation mirrors setup_tools.separate_venv_for
     # (venv directory resolved, Scripts/bin matched case-insensitively).
+    import sys as _sys
+    from unittest import mock
+
+    for fn, label in ((transcribe, "transcription"), (transcribe_words, "alignment")):
+        with mock.patch.dict(_sys.modules, {"faster_whisper": None}):
+            try:
+                fn(Path("missing.wav"), "base", "de")
+            except SystemExit as exc:
+                assert label in str(exc) and "faster-whisper" in str(exc), str(exc)
+            else:
+                raise AssertionError("missing faster-whisper did not fail")
     assert (
         _sibling_separate_venv(Path("tools/.venv/Scripts/python.exe"))
         == Path("tools/.venv-separate").resolve()

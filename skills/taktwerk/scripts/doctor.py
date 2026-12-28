@@ -7,10 +7,10 @@ Usage:
   python doctor.py --self-test
 
 Checks Python 3.12+, the OS support tier, the core files, the shipped
-known-issues register, optional packages in the host and in tools/.venv, and
-the system binaries ffmpeg and eSpeak NG. It installs nothing and uses no
-network. The host decides whether the agent may run shell commands at all;
-this script only reports what is present.
+known-issues register, optional packages in the host, tools/.venv and
+tools/.venv-separate, and the system binaries ffmpeg and eSpeak NG. It installs
+nothing and uses no network. The host decides whether the agent may run shell
+commands at all; this script only reports what is present.
 
 Support tier: Windows is official. Linux is best effort (experimental): core
 CI runs there; optional tool installation is supported on Windows only. macOS
@@ -28,7 +28,10 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from pathlib import Path
+
+from setup_tools import espeak_portable_present, venv_python
 
 CORE = (
     "SKILL.md",
@@ -44,7 +47,8 @@ CORE = (
 )
 OPTIONAL = {
     "g2p": ("gruut", "gruut_lang_de", "phonemizer", "epitran"),
-    "audio": ("librosa", "soundfile", "numpy", "faster_whisper", "whisper"),
+    "audio": ("librosa", "soundfile", "numpy", "av", "faster_whisper"),
+    "separation": ("demucs", "torch"),
 }
 SYSTEM = ("ffmpeg", "espeak-ng", "espeak-portable")
 OPTIONAL_NAMES = tuple(name for group in OPTIONAL.values() for name in group)
@@ -139,28 +143,23 @@ def optional_tools() -> dict[str, dict[str, bool]]:
 
 
 def system_tools() -> dict[str, bool]:
-    portable = root() / "tools" / "espeak" / "eSpeak NG" / "libespeak-ng.dll"
     return {
         "ffmpeg": shutil.which("ffmpeg") is not None,
         "espeak-ng": shutil.which("espeak-ng") is not None,
-        "espeak-portable": portable.is_file(),
+        # Same pinned-hash rule as the wizard: an unknown DLL does not count.
+        "espeak-portable": espeak_portable_present(),
     }
 
 
-def venv_python(venv: Path) -> Path:
-    if sys.platform == "win32":
-        return venv / "Scripts" / "python.exe"
-    return venv / "bin" / "python"
-
-
-def venv_probe() -> dict:
+def venv_probe(venv: Path | None = None) -> dict:
     """Report venv packages from the filesystem only.
 
     Executing the venv interpreter to answer this would trust whatever
-    binary happens to sit in tools/.venv; presence of the package directory
+    binary happens to sit in the venv; presence of the package directory
     or dist-info in site-packages is enough for a report.
     """
-    venv = root() / "tools" / ".venv"
+    if venv is None:
+        venv = root() / "tools" / ".venv"
     python = venv_python(venv)
     if not venv.is_dir():
         return {"path": str(venv), "exists": False, "packages": {}, "error": ""}
@@ -268,6 +267,7 @@ def report() -> dict:
         "optional": optional_tools(),
         "system": system_tools(),
         "venv": venv_probe(),
+        "venv_separate": venv_probe(root() / "tools" / ".venv-separate"),
         "host_note": "The host agent decides whether shell commands may run; "
         "the skill only reports what is installed.",
         "commands": [command for _, command in help_commands(supported)],
@@ -312,8 +312,17 @@ def self_test() -> int:
     assert data["known_issues"]["present"] is True
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", data["known_issues"]["checked"]), data
     assert set(data["optional"]) == set(OPTIONAL)
+    assert "whisper" not in data["optional"]["audio"]
+    assert set(data["optional"]["separation"]) == {"demucs", "torch"}
     assert all(isinstance(value, bool) for value in data["system"].values())
     assert set(data["venv"]) >= {"path", "exists", "packages"}
+    assert set(data["venv_separate"]) >= {"path", "exists", "packages"}
+    with tempfile.TemporaryDirectory() as tmp:
+        fake = Path(tmp) / "venv"
+        (fake / "Lib" / "site-packages" / "demucs").mkdir(parents=True)
+        (fake / "Lib" / "site-packages" / "av-1.0.dist-info").mkdir()
+        probed = venv_probe(fake)["packages"]
+        assert probed["demucs"] and probed["av"] and not probed["torch"], probed
     assert json.dumps(data)
     print("self-test ok")
     return 0
@@ -361,6 +370,15 @@ def print_human(data: dict) -> None:
         print(f"    {packages}" if packages else "    no package probe")
         if venv["error"]:
             print(f"    probe error: {venv['error']}")
+    separate = data["venv_separate"]
+    if separate["exists"]:
+        found = ", ".join(
+            f"{name} {'yes' if separate['packages'][name] else 'no'}"
+            for name in OPTIONAL["separation"]
+        )
+        print(f"  separation venv: {separate['path']}  {found}")
+    else:
+        print(f"  separation venv: {separate['path']}  none")
     print(f"  {data['host_note']}")
     print("  next: " + (data["commands"][0] if data["commands"] else "none (core scripts missing)"))
 
