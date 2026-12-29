@@ -75,11 +75,13 @@ recorded before work begins and do not relax silently.**
   A10, A11 completed and verified; A6 narrowed as above; A8 closed on lead
   self-check only (no independent non-coder was available); A2-A4 human
   studies declined by the owner; A12 closed by this release/evidence pass.
-- **Privacy (still open):** 51 current commits (incl. HEAD `41d81d2` and the
-  tag target) carry a personal-domain address; the API release merge added
-  one record. New remediation commits/tag use no-reply. Owner must enable
-  GitHub private email, rewrite/purge with support, correct `SECURITY.md` and
-  this file, then verify the count is zero.
+- **Privacy (still open):** 52 commits reachable from `main` at `7ca12a1`
+  (43 author, 9 committer; incl. release merge `41d81d2` and rebase-merged
+  docs commit `7ca12a1`) carry a personal-domain address. Local remediation
+  commits and the tag use no-reply; GitHub merges add at least one record
+  each while private email is off, including this note's own merge. Owner
+  must enable GitHub private email, rewrite/purge with support, then verify
+  zero records.
 - **Declined / not run:** R2 collection, native read-aloud/rap, human render
   study and the native-labelled checker study were declined by the owner
   (2026-12-29); optional `beat_this` not added. No better-songs, native or
