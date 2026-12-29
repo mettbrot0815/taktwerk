@@ -42,6 +42,16 @@
   audio upload or transcription-quality claim; docs (`README`,
   `tools/README`, audio README, `references/scripts.md`, `sources.md`) and
   HANDOVER §7 state the split result.
+- Release verification (2026-12-29): PR #301 final head `469126a` passed all
+  four required checks (run `52439778503`), merged to `main` as `8cda3e2`
+  (2026-12-29T03:19:08Z); annotated tag `v5.28.2` (tag object `44ff14f` →
+  `8cda3e2`); release workflow `52439993384` passed; published
+  2026-12-29T03:19:27Z. `taktwerk-5.28.2.zip`: 428,547 bytes, SHA-256
+  `7f19f18ad8ca384d091c1729cdd6ce66cabcf68ad255a05700417c320b6afab5`;
+  `SHA256SUMS` matched; attestation passed; 46 entries; extracted validator,
+  validator self-test and check_update self-test passed; fixed
+  `take_check.py` present in the zip. No Suno render, credits or GPU compute
+  during release.
 
 ## 5.28.1 - 2026-12-29
 
