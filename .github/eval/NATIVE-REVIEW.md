@@ -127,7 +127,7 @@ reviewer fields, read-mode choice, four verdicts and optional note:
 
 Hosted URLs use the same base:
 `https://mettbrot0815.github.io/taktwerk/native-review-quick-a.html` (etc.).
-**Current priority (2026-12-29, repo v5.28.1): send pack G to a new independent
+**Current priority (2026-12-29, pack revision r4): send pack G to a new independent
 native reviewer.** One reviewer completing G supplies a full current-text
 record for both Kaliber and Zeugenzeile from a single export, closing both
 remaining gaps without opening D and E separately. The texts and questions are

@@ -19,15 +19,13 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
 ## 2. Version and release (2026-12-29)
 
-- **Current:** Version: 5.28.3, `main` `41d81d2` (PR #303), annotated tag `v5.28.3`
-  (`4d5a3a7`); release workflow `52478939315` passed; published
-  2026-12-29T08:09:49Z. Asset 434,742 B, SHA-256
-  `fea25689cf10cbd60fe753dc7dbf5f52d487dc31993e7b3917e63933c1579155`; 46
-  entries; SHA256SUMS, attestation, extracted self-tests and clean throwaway
-  install (45 files, 17 references) verified; validate `52478912856` and Pages
-  `52478910736` passed. No Suno render/credits/GPU compute. Changes and full
-  hashes: `CHANGELOG.md`.
-- **Previous:** `v5.28.2` (tag -> `8cda3e2`); verified; record in `CHANGELOG.md`.
+- **Current:** Version: 5.28.4, release candidate on `main`; tag, release
+  workflow and asset verification pending. Adds archived GPU proof,
+  unpublication of old research from Pages, release-pin checks and automatic
+  release notes, and bot auto-merge for owner PRs. No Suno render, credits or
+  GPU compute. See `CHANGELOG.md`; this line is updated after publication.
+- **Previous:** `v5.28.3` (tag -> `41d81d2`; release workflow `52478939315`);
+  verified; full record in `CHANGELOG.md`.
 
 ## 3. Evidence status and limits
 
@@ -53,10 +51,9 @@ minimal round-2 analysis; no new genre-rule collections, evaluation machinery
 or large audits. **Record gap:** earlier releases 5.26.0-5.28.2 shipped
 without section-6 entries; 5.27.0 (GPU default) and 5.28.0 (two references,
 lean STYLE) added scope, the rest were fixes/docs. That is a record gap, not
-retroactive approval; 5.28.3 is maintenance only. **A6** was narrowed by the
-owner's 2026-12-29 delegation: the mandatory-three-fixes contradiction and
-three internal rule/arithmetic conflicts are fixed; the broader
-reader/checklist/reference rewrite is declined. Future exceptions must be
+retroactive approval; 5.28.4 is maintenance/evidence only. **A6** narrow fixes
+shipped in 5.28.3; the owner reopened broader DEEP simplification on
+2026-12-29 (separate follow-up, not part of 5.28.4). Future exceptions must be
 recorded before work begins and do not relax silently.
 
 ## 5. Open work and evidence gaps
@@ -65,13 +62,15 @@ recorded before work begins and do not relax silently.
   A10, A11 completed and verified; A6 narrowed as above; A8 closed on lead
   self-check only (no independent non-coder was available); A2-A4 human
   studies declined by the owner; A12 closed by this release/evidence pass.
-- **Privacy (still open):** 52 commits reachable from `main` at `7ca12a1`
-  (43 author, 9 committer; incl. release merge `41d81d2` and rebase-merged
-  docs commit `7ca12a1`) carry a personal-domain address. Local remediation
-  commits and the tag use no-reply; GitHub merges add at least one record
-  each while private email is off, including this note's own merge. Owner
-  must enable GitHub private email, rewrite/purge with support, then verify
-  zero records.
+  A10 raw GPU logs are archived under `.github/eval/evidence/gpu-proof-2026-12-29/`
+  (redacted, own-run; faster-whisper CUDA remains unproven).
+- **Privacy (still open):** 54 commits reachable from `main` at `aba0759`
+  (45 author, 9 committer; incl. release merge `41d81d2` and docs merges
+  `7ca12a1`, `a16bfa7`, `591a601`) carry a personal-domain address. Local
+  commits/tags use no-reply; since PR #307 owner PRs auto-merge as
+  `github-actions[bot]`/noreply, so they no longer add records; manual web/API
+  merges still can while private email is off. Owner must enable private
+  email, rewrite/purge with support, then verify zero records.
 - **Declined / not run:** R2 collection, native read-aloud/rap, human render
   study and the native-labelled checker study were declined by the owner
   (2026-12-29); optional `beat_this` not added. No better-songs, native or
@@ -81,8 +80,8 @@ recorded before work begins and do not relax silently.
 
 1. **Privacy:** enable private email, rewrite/purge personal-domain history,
    verify zero records on all refs; see `SECURITY.md`.
-2. **Housekeeping:** optional audio/G2P upkeep and old research archiving; no
-   further release is required. Registry/branch-protection/purge unchanged.
+2. **Housekeeping:** optional audio/G2P upkeep remains; old research is now
+   archived and off Pages. Registry/branch-protection/purge unchanged.
 
 ## 7. Authoritative documents
 

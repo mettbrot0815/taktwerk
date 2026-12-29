@@ -1,7 +1,31 @@
 # Changelog
 
-## Unreleased
+## 5.28.4 - 2026-12-29
 
+- **GPU proof raw artifacts archived (2026-12-29; evidence only, no skill
+  change):** recovered the v5.28.2 RTX 3060 run logs, redacted personal paths
+  and archived them under `.github/eval/evidence/gpu-proof-2026-12-29/`
+  (`README.md`, install log, Demucs/transcription/alignment outputs, speech
+  fixture and `SHA256SUMS`). `sources.md` now points to the raw proof. Still
+  own-run, not independently reproduced; faster-whisper CUDA remains unproven.
+- **Research archive and Pages cleanup:** moved `docs/genre-expansion-research*.md`
+  and `docs/suno-v6-1-research/` to `archive/`, updated all active paths
+  (`README`, `THIRD-PARTY`, `sources.md`, `suno-workflows.md`, `RELEASE.md`,
+  CI/release checks), and removed the old research pages from the public
+  Pages deployment. No research content was deleted.
+- **Release consistency and automatic notes:** `validate_skill.py --project`
+  now rejects stale install pins in `README.md`, `PACKAGE-README.md` and
+  `TESTING.md`, plus README release-link/attestation-asset drift, against the
+  canonical `SKILL.md` version. `scripts/release_notes.py` extracts the
+  matching `CHANGELOG.md` section and the release workflow publishes it as the
+  GitHub Release notes; both self-tests run in CI and release. Removed the
+  stale `repo v5.28.1` label from `.github/eval/NATIVE-REVIEW.md`.
+- **Bot auto-merge and privacy record:** owner PRs now auto-merge after required
+  checks via `GITHUB_TOKEN` (`github-actions[bot]` / noreply committer; PR #307,
+  repo setting `allow_auto_merge` enabled). This stops owner PR merges adding
+  the personal-domain address: count stays 54 at `aba0759` (45 author,
+  9 committer). Manual web/API merges still add a record until private email is
+  enabled. `SECURITY.md` and `HANDOVER.md` updated accordingly.
 - **Native-review instrument/reviewer UX (eval tooling only; no skill change):**
   added quick **pack G — Kaliber + Zeugenzeile** (~7–8 min, one combined
   form/export) for the two items still needing one full independent

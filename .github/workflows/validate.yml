@@ -75,6 +75,8 @@ jobs:
         run: python scripts/check_rap_examples.py --self-test
       - name: Package self-test
         run: python scripts/package.py --self-test
+      - name: Release notes self-test
+        run: python scripts/release_notes.py --self-test
       - name: Eval tool self-tests
         run: |
           python .github/eval/ranking/make_pack.py --self-test
@@ -93,7 +95,7 @@ jobs:
       - name: Native review page copy matches
         run: python .github/eval/human/make_native_review.py --check
       - name: Research pack docs check
-        run: python docs/suno-v6-1-research/scripts/check_docs.py
+        run: python archive/suno-v6-1-research/scripts/check_docs.py
       - name: Take-check alignment self-test (model-free)
         run: python skills/taktwerk/tools/audio/take_check.py --self-test-align
 
@@ -131,6 +133,7 @@ jobs:
           python skills/taktwerk/scripts/pronunciation_sheet.py --self-test
           python skills/taktwerk/scripts/setup_tools.py --self-test
           python scripts/package.py --self-test
+          python scripts/release_notes.py --self-test
           python scripts/check_rap_examples.py --self-test
       - name: Core examples and package
         run: |
@@ -138,7 +141,7 @@ jobs:
           python skills/taktwerk/scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
           python skills/taktwerk/scripts/check_song.py --verse-only examples/example-de-rap-16.txt
           python scripts/check_rap_examples.py
-          python docs/suno-v6-1-research/scripts/check_docs.py
+          python archive/suno-v6-1-research/scripts/check_docs.py
 
   optional-tools:
     timeout-minutes: 30
