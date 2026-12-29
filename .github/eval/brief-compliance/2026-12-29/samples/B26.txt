@@ -1,0 +1,41 @@
+TITLE: Offene Tür
+STYLE: German-English code-switch rap, 100 BPM Boom-Bap, dusty drum break, warm upright bass, mellow guitar loop, close casual male vocal, dry mix
+EXCLUDE: trap, autotune, sung chorus, ad-libs, EDM
+
+[Verse 1]
+Die Tür steht offen, ein Windzug weht,
+der Sommer tritt ein, als wär er bestellt.
+Die Straße summt leise, das Licht bleibt lang,
+draußen wartet der Abend mit warmem Klang.
+Ich lass die Klinke los, sie fällt nicht zu,
+die Wohnung atmet auf, ich atme auch.
+Kein Grund zu eilen, die Nacht ist weit,
+eine offene Tür und ein bisschen Zeit.
+
+[Hook]
+Leave the door open, the night is warm,
+let the summer in before the rainstorm.
+Leave the door open, don't shut it tight,
+I'm staying right here with the summer tonight.
+
+[Verse 2]
+Der Kaffee auf der Schwelle wird langsam kalt,
+unten rollt ein Bus vorbei, der Sommer hält.
+Die Nachbarn lachen irgendwo im Hinterhof,
+ich hör die Stimmen leiser, als wär ich weit fort.
+Ein Luftzug trägt den Duft von Linden herein,
+und der Abend will heute nicht alleine sein.
+Ich lass die Tür offen, bis der Morgen graut,
+und der Sommer zieht leise durch die offene Tür.
+
+[Hook]
+Leave the door open, the night is warm,
+let the summer in before the rainstorm.
+Leave the door open, don't shut it tight,
+I'm staying right here with the summer tonight.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (Boom-Bap)
+- delivery: relaxed German verses, English hook explicitly allowed; Hook repeated verbatim; metamorphic swap of the open-window detail from B19
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored metamorphic fixture (not independent fresh-agent); second reader skipped

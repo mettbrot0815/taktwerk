@@ -1,0 +1,44 @@
+TITLE: Bleifrei
+
+STYLE: West Coast G-funk at 98 BPM, whiny analog synth lead, deep sub bass, swung boom-bap drums, dusty vinyl crackle, dry close-mic solo male German rap vocal, laid-back verses behind the beat, dry rapped hook, sparse mix
+
+EXCLUDE: ad-libs, sung chorus, gang vocals, trap, drill, autotune, EDM
+
+[Verse 1]
+Die Autobahn liegt leer, nur der Motor zieht schwer,
+die Scheinwerfer fressen die Straße vor mir her.
+Die Tanknadel taucht in den roten Bereich,
+ein Schild rauscht vorbei, eine Ausfahrt kommt gleich.
+Ich blinke rechts und nehm' die Ausfahrt in der Nacht,
+ein flackerndes Viereck hat mich hierher gebracht.
+Ich roll' an die Säule, im Blech knackt es kalt,
+die Tür fällt ins Schloss, und ich mache hier Halt.
+
+[Hook]
+Autobahn, Tankstelle, Tank voll, ich fahr',
+die Stadt im Rückspiegel wird klein, Stück für Stück.
+Autobahn, Tankstelle, das Neonlicht brummt kalt,
+ich tanke bleifrei und komm' nicht zurück.
+
+[Verse 2]
+Die Zapfpistole rastet, der Sprit läuft rein,
+die Anzeige klettert im Neonschein.
+Ich zahl' an der Kasse, der Kassierer nickt,
+der Kaffeeautomat röchelt und klickt.
+Mein Handy vibriert auf dem Beifahrersitz,
+ihr Name leuchtet auf, ein greller, weißer Blitz.
+Sie schreibt: „Komm zurück“, doch ich antworte nicht,
+der Kaffee schmeckt bitter, ich fahr' ohne Gewicht.
+
+[Hook]
+Autobahn, Tankstelle, Tank voll, ich fahr',
+die Stadt im Rückspiegel wird klein, Stück für Stück.
+Autobahn, Tankstelle, das Neonlicht brummt kalt,
+ich tanke bleifrei und komm' nicht zurück.
+
+DEEP evidence:
+- References: SKILL.md, craft.md, delivery.md, rap.md, genres.md (G-funk card).
+- Delivery map: V1 laid-back behind the beat, medium, dry/observational, light contractions; Hook on-beat dry solo, medium-high lift, flat claim, end-word contractions; V2 tighter at pump and till, medium, bitter resolve, light contractions; no ad-libs (brief).
+- Checker: check_song.py on the lyric body gives 0 errors and 2 warnings: bare section headers and no End tag, both required by the format contract (exact headers, no extra headers). On the full file the appended evidence block is parsed under the final Hook and adds only trailing-text warnings; hook blocks verified word-for-word identical.
+- Shape: 24 lyric lines (8/4/8/4), 1,187 lyric chars (checker figure, estimate).
+- Second reader skipped: optional; short, clear text, no risky claims, no paid render pending.

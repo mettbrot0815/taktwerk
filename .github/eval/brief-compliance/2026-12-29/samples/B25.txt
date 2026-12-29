@@ -1,0 +1,41 @@
+TITLE: Rastplatz im Nichts
+STYLE: West Coast G-funk, 98 BPM, whiny analog synth lead, deep sub bass, swung boom-bap drums, dusty vinyl crackle, dry close-mic solo male German rap vocal, laid-back verses behind the beat, dry rapped hook, sparse mix
+EXCLUDE: ad-libs, sung chorus, gang vocals, trap, drill, autotune, EDM
+
+[Verse 1]
+Die Landstraße liegt leer, nur der Motor zieht schwer,
+die Scheinwerfer malen die Kurven vor mir her.
+Die Tanknadel sinkt, die Nacht wird langsam kalt,
+das Radio rauscht leise durch den leeren Wald.
+Ich blinke rechts, wo die Bäume auseinandergehn,
+ein kaltes Neonlicht bleibt am Horizont stehn.
+Ich roll auf den Rastplatz, der Schotter knirscht im Licht,
+und die Welt draußen wartet, doch ich warte nicht.
+
+[Hook]
+Landstraße, Rastplatz, der Motor läuft warm,
+die Nacht liegt wie Öl über Feld und Farm.
+Landstraße, Rastplatz, das Neonlicht summt,
+ich tanke die Stille, bis der Morgen brummt.
+
+[Verse 2]
+Der Kaffeeautomat röchelt, das Licht ist grell,
+der Schotter glänzt nass und der Wind weht schnell.
+Ein Fernfahrer nickt mir aus dem Truck kurz zu,
+dann fährt er weiter in die Dunkelheit, wie du.
+Ich dreh ein letztes Lied auf dem alten Radio,
+und die Landstraße ruft mich sowieso.
+Ich steig wieder ein, der Sitz ist noch kalt,
+und ich nehme die Stille mit, wenn der Motor hallt.
+
+[Hook]
+Landstraße, Rastplatz, der Motor läuft warm,
+die Nacht liegt wie Öl über Feld und Farm.
+Landstraße, Rastplatz, das Neonlicht summt,
+ich tanke die Stille, bis der Morgen brummt.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (G-funk)
+- delivery: laid-back German verses behind the beat; Hook dry and even, repeated verbatim; no ad-libs; metamorphic swap of the night-stop detail from B16
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored metamorphic fixture (not independent fresh-agent); second reader skipped

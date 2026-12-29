@@ -1,0 +1,49 @@
+TITLE: Letzter Zug
+STYLE: German trap, 110 BPM, melancholic 808 bass, sparse hi-hats, distant synth pad, close-mic male vocal, dry mix, no ad-libs
+EXCLUDE: ad-libs, autotune, sung chorus, EDM, drill
+
+[Verse 1]
+Der Bahnsteig liegt leer, nur der Wind zieht durch die Halle,
+die Anzeigetafel flackert und die Zeilen sind alle.
+Die letzte Bahn ist weg, ich komm' zu spät,
+und die Uhr über der Treppe dreht sich weiter, als nichts geschieht.
+Zwei Gleise liegen still, ein Koffer steht allein,
+die Lautsprecher rauschen in den leeren Stein.
+Ich zähl' die Lichter, die am Ende des Tunnels stehn,
+und warte auf einen Zug, der nicht mehr fährt.
+Der Kaffeeautomat summt die letzte Stunde,
+die kalte Bank drückt, und die Nacht ist rund.
+Ich bleibe am Bahnsteig, bis der Himmel sich dreht,
+und die letzte Bahn nimmt mich mit, wenn der Tag aufgeht.
+
+[Hook]
+Letzte Bahn, leerer Bahnsteig, der Wind zieht durch die Halle,
+die Lichter gehen aus, und die Schatten fallen alle.
+Letzte Bahn, leerer Bahnsteig, ich warte ganz allein,
+die letzte Bahn fährt ohne mich in die Nacht hinein.
+
+[Verse 2]
+Die Anzeige springt um, doch die Zahl bleibt rot,
+und der Wind pfeift durch die Halle wie ein leises Gebot.
+Ein Schatten an der Treppe, ein Schritt im Gang,
+der Hall verliert sich, und die Nacht wird lang.
+Ich denke an die Uhrzeit, die wir beide verpasst,
+und an den letzten Zug, der uns nie erreicht hat.
+Die Schienen glänzen feucht im Neonlicht,
+und die leere Halle spiegelt mein Gesicht.
+Vielleicht kommt der Morgen mit dem nächsten Zug,
+vielleicht bleib ich sitzen, bis der Wind sich legt.
+Der Bahnsteig bleibt leer, und die Uhr tickt weiter,
+und die letzte Bahn nimmt mich mit, wenn der Tag beginnt.
+
+[Hook]
+Letzte Bahn, leerer Bahnsteig, der Wind zieht durch die Halle,
+die Lichter gehen aus, und die Schatten fallen alle.
+Letzte Bahn, leerer Bahnsteig, ich warte ganz allein,
+die letzte Bahn fährt ohne mich in die Nacht hinein.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (trap)
+- delivery: sparse melancholic verses; Hook dry and even, repeated verbatim; no ad-libs
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored structural fixture (not independent fresh-agent); second reader skipped

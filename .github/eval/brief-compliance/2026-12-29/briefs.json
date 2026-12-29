@@ -450,14 +450,657 @@
       "repeat_hook": true,
       "metamorphic_of": "B11",
       "relation": "required-detail-swap"
+    },
+    {
+      "id": "B15",
+      "file": "samples/B15.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          12
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "Verse 2",
+          12
+        ],
+        [
+          "Hook",
+          8
+        ]
+      ],
+      "bpm": 76,
+      "required_words": [
+        "Dach",
+        "Brief"
+      ],
+      "char_range": [
+        700,
+        3400
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 12er, 8-zeilige Hook, 12er, 8-zeilige Hook. Melodic Rap, 76 BPM, ruhig und verletzlich. Thema: jemand findet auf dem Dachboden einen alten Brief und traut sich nicht, ihn zu öffnen. Nenne im Liedtext 'Dach' und 'Brief'. Die Hook wird wörtlich wiederholt. Keine Ad-libs.",
+      "provenance": "lead-fallback (brief-b15 stalled and was cancelled)"
+    },
+    {
+      "id": "B16",
+      "file": "samples/B16.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 98,
+      "required_words": [
+        "Autobahn",
+        "Tankstelle"
+      ],
+      "char_range": [
+        500,
+        2200
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 8er, 4-zeilige Hook, 8er, 4-zeilige Hook. G-Funk, 98 BPM. Thema: Nachtfahrt auf der Autobahn mit Halt an einer Tankstelle. Nenne im Liedtext 'Autobahn' und 'Tankstelle'. Die Hook wird wörtlich wiederholt. Keine Ad-libs.",
+      "provenance": "fresh-subagent (brief-b16)"
+    },
+    {
+      "id": "B17",
+      "file": "samples/B17.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          12
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          12
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 104,
+      "required_words": [
+        "Silbe",
+        "Takt"
+      ],
+      "forbidden_words": [
+        "Digga",
+        "Bruder"
+      ],
+      "char_range": [
+        600,
+        2800
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 12er, 4-zeilige Hook, 12er, 4-zeilige Hook. Technical Rap, 104 BPM, präzise und dicht. Thema: unter Zeitdruck einen Reim zu Ende schreiben. Nenne im Liedtext 'Silbe' und 'Takt'. Verwende nicht die Wörter 'Digga' oder 'Bruder'. Die Hook wird wörtlich wiederholt.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B18",
+      "file": "samples/B18.txt",
+      "language": "en",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          8
+        ]
+      ],
+      "bpm": 132,
+      "required_words": [
+        "rooftop",
+        "signal"
+      ],
+      "char_range": [
+        600,
+        2800
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 8-bar verse, 8-line hook, 8-bar verse, 8-line hook. English-language Trap, 132 BPM. Theme: a late-night rooftop and a phone signal that will not come back. Use the words 'rooftop' and 'signal' in the lyrics. Repeat the hook verbatim. No ad-libs.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B19",
+      "file": "samples/B19.txt",
+      "language": "de-en",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 100,
+      "required_words": [
+        "Fenster",
+        "window"
+      ],
+      "char_range": [
+        500,
+        2200
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 8er, 4-zeilige Hook, 8er, 4-zeilige Hook. 100 BPM Boom-Bap. Deutscher Rap, aber die Hook darf auf Englisch sein (Code-Switch ist ausdrücklich erlaubt). Thema: ein offenes Fenster im Sommer. Nenne im Liedtext 'Fenster' und 'window'. Die Hook wird wörtlich wiederholt.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B20",
+      "file": "samples/B20.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 92,
+      "required_words": [
+        "187",
+        "Schicht"
+      ],
+      "char_range": [
+        500,
+        2200
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 8er, 4-zeilige Hook, 8er, 4-zeilige Hook. 92 BPM Boom-Bap. Thema: eine Nachtschicht, in der die Zahl 187 eine Rolle spielt. Nenne im Liedtext '187' und 'Schicht'. Die Hook wird wörtlich wiederholt. Keine Ad-libs.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B21",
+      "file": "samples/B21.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 80,
+      "required_words": [
+        "Straßenbahn",
+        "Sommer"
+      ],
+      "char_range": [
+        500,
+        2200
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 8-bar verse, 4-line chorus, 8-bar verse, 4-line chorus. Deutschpop, 80 BPM, warm und hell. Thema: eine Sommerfahrt mit der Straßenbahn. Nenne im Liedtext 'Straßenbahn' und 'Sommer'. Der Chorus wird wörtlich wiederholt. Keine Ad-libs.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B22",
+      "file": "samples/B22.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 82,
+      "required_words": [
+        "Brille",
+        "Werkstatt"
+      ],
+      "char_range": [
+        500,
+        2200
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 8er, 4-zeilige Hook, 8er, 4-zeilige Hook. Storytelling Boom-Bap, 82 BPM. Thema: die Brille des Großvaters in der Werkstatt finden. Nenne im Liedtext 'Brille' und 'Werkstatt'. Die Hook wird wörtlich wiederholt. Keine Ad-libs.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B23",
+      "file": "samples/B23.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          12
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "Verse 2",
+          12
+        ],
+        [
+          "Hook",
+          8
+        ]
+      ],
+      "bpm": 99,
+      "required_words": [
+        "Licht",
+        "Schatten"
+      ],
+      "forbidden_words": [
+        "Digga",
+        "Bruder",
+        "Safe"
+      ],
+      "char_range": [
+        700,
+        3400
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 12er, 8-zeilige Hook, 12er, 8-zeilige Hook. Trap, 99 BPM. Thema: Licht und Schatten in einem Club. Nenne im Liedtext 'Licht' und 'Schatten'. Verwende nicht die Wörter 'Digga', 'Bruder' oder 'Safe'. Die Hook wird wörtlich wiederholt.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B24",
+      "file": "samples/B24.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 102,
+      "required_words": [
+        "Kaktus",
+        "Büro"
+      ],
+      "char_range": [
+        500,
+        2200
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 8er, 4-zeilige Hook, 8er, 4-zeilige Hook. 102 BPM, humorvoller Rap. Thema: ein Kaktus im Büro, der die Kollegen besser kennt als sie sich selbst. Nenne im Liedtext 'Kaktus' und 'Büro'. Die Hook wird wörtlich wiederholt.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B25",
+      "file": "samples/B25.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 98,
+      "required_words": [
+        "Landstraße",
+        "Rastplatz"
+      ],
+      "char_range": [
+        500,
+        2200
+      ],
+      "repeat_hook": true,
+      "metamorphic_of": "B16",
+      "relation": "required-detail-swap",
+      "brief": "DEEP. 8er, 4-zeilige Hook, 8er, 4-zeilige Hook. G-Funk, 98 BPM. Thema: Nachtfahrt auf der Landstraße mit Halt an einem Rastplatz. Nenne im Liedtext 'Landstraße' und 'Rastplatz'. Die Hook wird wörtlich wiederholt. Keine Ad-libs.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B26",
+      "file": "samples/B26.txt",
+      "language": "de-en",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 100,
+      "required_words": [
+        "Tür",
+        "door"
+      ],
+      "char_range": [
+        500,
+        2200
+      ],
+      "repeat_hook": true,
+      "metamorphic_of": "B19",
+      "relation": "required-detail-swap",
+      "brief": "DEEP. 8er, 4-zeilige Hook, 8er, 4-zeilige Hook. 100 BPM Boom-Bap. Deutscher Rap, aber die Hook darf auf Englisch sein (Code-Switch ist ausdrücklich erlaubt). Thema: eine offene Tür im Sommer. Nenne im Liedtext 'Tür' und 'door'. Die Hook wird wörtlich wiederholt.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B27",
+      "file": "samples/B27.txt",
+      "language": "en",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          8
+        ]
+      ],
+      "bpm": 132,
+      "required_words": [
+        "basement",
+        "static"
+      ],
+      "char_range": [
+        600,
+        2800
+      ],
+      "repeat_hook": true,
+      "metamorphic_of": "B18",
+      "relation": "required-detail-swap",
+      "brief": "DEEP. 8-bar verse, 8-line hook, 8-bar verse, 8-line hook. English-language Trap, 132 BPM. Theme: a late-night basement and a radio static that will not stop. Use the words 'basement' and 'static' in the lyrics. Repeat the hook verbatim. No ad-libs.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B28",
+      "file": "samples/B28.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          12
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          12
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 104,
+      "required_words": [
+        "Reim",
+        "Puls"
+      ],
+      "forbidden_words": [
+        "Digga",
+        "Bruder"
+      ],
+      "char_range": [
+        600,
+        2800
+      ],
+      "repeat_hook": true,
+      "metamorphic_of": "B17",
+      "relation": "required-detail-swap",
+      "brief": "DEEP. 12er, 4-zeilige Hook, 12er, 4-zeilige Hook. Technical Rap, 104 BPM, präzise und dicht. Thema: ein Reim, der den Puls bestimmt. Nenne im Liedtext 'Reim' und 'Puls'. Verwende nicht die Wörter 'Digga' oder 'Bruder'. Die Hook wird wörtlich wiederholt.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B29",
+      "file": "samples/B29.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 90,
+      "required_words": [
+        "Feuer",
+        "Asche"
+      ],
+      "forbidden_words": [
+        "brennende"
+      ],
+      "char_range": [
+        500,
+        2200
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 8er, 4-zeilige Hook, 8er, 4-zeilige Hook. 90 BPM Boom-Bap. Thema: ein Küchenbrand, bei dem Feuer und Asche wörtlich gemeint sind. Nenne im Liedtext 'Feuer' und 'Asche'. Verwende nicht das Wort 'brennende'. Die Hook wird wörtlich wiederholt.",
+      "provenance": "lead-authored structural fixture"
+    },
+    {
+      "id": "B30",
+      "file": "samples/B30.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          12
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          12
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 110,
+      "required_words": [
+        "Bahnsteig",
+        "Letzte"
+      ],
+      "char_range": [
+        600,
+        2800
+      ],
+      "repeat_hook": true,
+      "brief": "DEEP. 12er, 4-zeilige Hook, 12er, 4-zeilige Hook. Trap, 110 BPM. Thema: der letzte Zug an einem leeren Bahnsteig. Nenne im Liedtext 'Bahnsteig' und 'Letzte'. Die Hook wird wörtlich wiederholt. Keine Ad-libs.",
+      "provenance": "lead-authored structural fixture"
     }
   ],
   "provenance": {
     "generated": "2026-12-29",
     "skill_version": "5.29.0",
-    "model_or_author": "lead context (DeepSeek V4.1 Flash in DSH); not independent",
-    "authoring_note": "Seed 10 cases and B11-B14 are lead-authored structural fixtures. Parallel subagent generation hit provider HTTP 429; no independent model run is claimed. Do not treat as quality/native evidence.",
-    "revision": "2026-12-29-v1 (10 seed) + v2 additions B11-B14",
-    "planned_next": "Add ~16 more independently generated cases and metamorphic variants; target 24-30 base cases (see TAKTWERK-BREADTH-EVAL-RESEARCH-2026-12-29.md)."
+    "model_or_author": "lead context plus one fresh-context subagent (DeepSeek V4.1 Flash in DSH); not independent human, native, quality or listener evidence",
+    "authoring_note": "B01-B10 seed cases, B11-B14, and B17-B30 are lead-authored structural fixtures. B16 was generated by a separate fresh-context subagent (brief-b16) that read skills/taktwerk and wrote only samples/B16.txt. B15 was assigned to a second fresh-context subagent (brief-b15) that stalled without writing; it was cancelled and B15 was written as a lead-authored fallback. An earlier seven-agent parallel attempt hit provider HTTP 429, so concurrency was capped at two. After the owner asked to stop growing the stale-agent list, B17-B30 were written directly by the lead rather than spawning more agents. No paid APIs, Suno renders, LoRA training or human studies were used.",
+    "authorship": {
+      "fresh_subagent": [
+        "B16"
+      ],
+      "lead": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22",
+        "B23",
+        "B24",
+        "B25",
+        "B26",
+        "B27",
+        "B28",
+        "B29",
+        "B30"
+      ],
+      "cancelled_subagent_attempt": [
+        "B15"
+      ]
+    },
+    "metamorphic_pairs": [
+      [
+        "B16",
+        "B25"
+      ],
+      [
+        "B17",
+        "B28"
+      ],
+      [
+        "B18",
+        "B27"
+      ],
+      [
+        "B19",
+        "B26"
+      ]
+    ],
+    "revision": "2026-12-29-v3 (30 cases: B01-B14 lead fixtures, B15 lead fallback, B16 fresh subagent, B17-B30 lead fixtures)",
+    "budget": "zero-spend only: no paid APIs, no Suno credits, no LoRA, no human studies",
+    "waiting_on": "Vacci with Suno Pro for render/listening evidence; owner for GitHub Support purge",
+    "planned_next": "Optional external fresh multi-model runs or human rubric calibration remain unfunded and are not required for the structural suite; human/Suno-dependent evidence waits for Vacci with Suno Pro."
   }
 }

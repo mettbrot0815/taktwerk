@@ -1,0 +1,41 @@
+TITLE: Offenes Fenster
+STYLE: German-English code-switch rap, 100 BPM Boom-Bap, dusty drum break, warm upright bass, mellow guitar loop, close casual male vocal, dry mix
+EXCLUDE: trap, autotune, sung chorus, ad-libs, EDM
+
+[Verse 1]
+Das Fenster steht offen, der Sommer zieht rein,
+auf der Fensterbank schläft der warme Abendschein.
+Die Straße summt leise, die Vorhänge wehn,
+ich lass die Nacht einfach über die Schwelle gehn.
+Kein Grund zu bleiben, wo die Luft so schwer,
+bei mir riecht es nach Regen, nach Sommer, nach mehr.
+Ich lehn mich zurück und die Stadt wird weit,
+ein offenes Fenster, die beste Zeit.
+
+[Hook]
+Leave the window open, let the summer in,
+let the warm night make a little room within.
+Leave the window open, let the summer through,
+I'm staying right here with the night and you.
+
+[Verse 2]
+Der Kaffee auf der Fensterbank wird langsam kalt,
+unten rollt ein Bus vorbei, der Sommer hält.
+Die Nachbarn lachen irgendwo im Hinterhof,
+ich hör die Stimmen leiser, als wär ich weit fort.
+Ein Windzug schiebt die Gardine wie ein Segel zur Seit',
+so als wollte der Sommer noch ein bisschen bleiben.
+Ich schließ die Augen, kein Grund, es eilig zu haben,
+ein offenes Fenster und der Rest ist egal.
+
+[Hook]
+Leave the window open, let the summer in,
+let the warm night make a little room within.
+Leave the window open, let the summer through,
+I'm staying right here with the night and you.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (Boom-Bap)
+- delivery: relaxed German verses, English hook explicitly allowed by the brief; code-switch kept on the hook; repeated verbatim
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored structural fixture (not independent fresh-agent); second reader skipped

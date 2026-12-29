@@ -1,0 +1,49 @@
+TITLE: Static Below
+STYLE: English trap, 132 BPM, heavy 808 bass, rapid hi-hat rolls, dusty radio crackle, cold minor keys, close-mic male rap vocal, dry hook, nocturnal mix
+EXCLUDE: ad-libs, autotune, sung chorus, drill, EDM
+
+[Verse 1]
+Down in the basement, the door is locked,
+the radio hisses and the clock has stopped.
+I turn the dial but the static stays,
+a low white noise that never fades.
+The pipes in the ceiling knock a slow beat,
+the air tastes rusty and the floor is concrete.
+I call up the stairs but the words fall flat,
+and the static answers back like that.
+
+[Hook]
+Static in the basement, humming through the floor,
+static on the line, knocking at my door.
+Static in the wires, static in my skull,
+the noise is getting louder and the room is getting dull.
+Static in the basement, I can't hear the rain,
+just a white-noise choir in the back of my brain.
+Static in the basement, static in my chest,
+I turn it up louder and I still can't rest.
+
+[Verse 2]
+The TV is dead and the lights are low,
+the antenna points where the cold winds blow.
+I used to hear your voice through the crackle and hum,
+now it's only white noise and it's making me numb.
+I trace a map of the static on the floor,
+it leads me to the wall and it leads me to the door.
+I climb the stairs just to breathe some air,
+but the static follows and it's everywhere.
+
+[Hook]
+Static in the basement, humming through the floor,
+static on the line, knocking at my door.
+Static in the wires, static in my skull,
+the noise is getting louder and the room is getting dull.
+Static in the basement, I can't hear the rain,
+just a white-noise choir in the back of my brain.
+Static in the basement, static in my chest,
+I turn it up louder and I still can't rest.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (trap)
+- delivery: clipped English trap verses; Hook dry and even, repeated verbatim; no ad-libs; metamorphic swap of the rooftop/signal detail from B18
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored metamorphic fixture (not independent fresh-agent); second reader skipped

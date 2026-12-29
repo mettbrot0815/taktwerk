@@ -1,0 +1,57 @@
+TITLE: Brief im Dachboden
+STYLE: German melodic rap, 76 BPM, warm fingerpicked guitar loop, soft piano chords, mellow sub bass, slow boom-bap drums with brushed snare, close-mic male vocal, quiet restrained delivery, no ad-libs
+EXCLUDE: ad-libs, autotune, trap, EDM, gang vocals
+
+[Verse 1]
+Auf dem Dachboden hängt der Staub in der Luft,
+zwischen Kisten und Decken ein alter Geruch.
+Ich zieh die Leiter hoch und die Luke fällt zu,
+hinter mir bleibt der Lärm der Straße im Nu.
+Unter einem Tuch liegt ein Karton aus Grau,
+und darin ein Brief, adressiert an mich genau.
+Die Handschrift kenn ich, sie zittert ein wenig,
+als hätte jemand beim Schreiben schon Abschied genommen.
+Ich halt ihn gegen das Licht, das durchs Fenster fällt,
+ein Brief, der seit Jahren hier oben verweilt.
+Meine Finger am Papier, doch ich öffne ihn nicht,
+das Dach über mir hält den Atem noch dicht.
+
+[Hook]
+Ich halt den Brief, ich trau mich nicht,
+das Dach ist still, das Licht bricht.
+Was drin steht, kann ich nicht mehr ändern,
+also lass ich ihn liegen, zwischen den Wänden.
+Ich halt den Brief, ich trau mich nicht,
+die Nacht ist lang, die Treppe knarrt.
+Vielleicht morgen, vielleicht nie,
+der Brief bleibt zu, und ich bleib hier.
+
+[Verse 2]
+Der Regen trommelt leise auf das Dach aus Ziegeln,
+ich sitz auf einer Kiste und hör die Balken knirschen.
+Unten klingelt das Telefon, ich lass es klingeln,
+denn hier oben will ich nur noch an den Brief denken.
+Vielleicht steht darin, warum er damals ging,
+vielleicht ein letztes Wort, ein Satz, der mich versteht.
+Vielleicht steht darin auch nur ein leerer Gruß,
+und ich hab Angst, dass ich mich dann umsonst erinner.
+Ich dreh ihn in den Händen, das Papier ist weich,
+als hätte es gewartet, nur auf mich, ganz allein.
+Ich steh auf, geh zur Luke, das Licht ist schon klein,
+und ich lass den Brief im Dunkeln auf dem Dachboden zurück.
+
+[Hook]
+Ich halt den Brief, ich trau mich nicht,
+das Dach ist still, das Licht bricht.
+Was drin steht, kann ich nicht mehr ändern,
+also lass ich ihn liegen, zwischen den Wänden.
+Ich halt den Brief, ich trau mich nicht,
+die Nacht ist lang, die Treppe knarrt.
+Vielleicht morgen, vielleicht nie,
+der Brief bleibt zu, und ich bleib hier.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (melodic rap)
+- delivery: quiet vulnerable verses; Hook restrained and repeated verbatim; required Dach/Brief present; no ad-libs
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored fallback structural fixture (brief-b15 subagent did not finish and was cancelled); not independent fresh-agent; second reader skipped

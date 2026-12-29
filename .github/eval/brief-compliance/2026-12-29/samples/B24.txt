@@ -1,0 +1,41 @@
+TITLE: Der Kaktus aus Büro 3
+STYLE: German humorous rap, 102 BPM, bouncy boom-bap drums, plucky bass, cheeky clavinet, dry close male vocal, conversational punchline delivery
+EXCLUDE: trap, autotune, ad-libs, EDM, sung chorus
+
+[Verse 1]
+Im Büro in der Ecke steht ein Kaktus im Topf,
+er hört jedes Telefon, jeden Streit, jeden Zoff.
+Er weiß, wer im Meeting heimlich am Handy scrollt,
+und wer den Kaffee auf die Akten rollt.
+Er weiß, wer die Deadline auf Freitag verschiebt,
+und wer im Pausenraum heimlich Briefe schreibt.
+Er hat keine Ohren, doch er kriegt alles mit,
+dieser Kaktus im Büro ist der bessere Chef.
+
+[Hook]
+Der Kaktus im Büro, er weiß es genau,
+wer schwindelt, wer träumt, wer zu spät kommt, und wie.
+Er sagt nichts, er sticht nur, doch er kennt jede Spur,
+der Kaktus im Büro, der kennt den ganzen Flur.
+
+[Verse 2]
+Die Kollegin am Drucker sagt: „Mir geht's gut, danke,“
+der Kaktus weiß, dass sie seit Wochen jeden Abend krank ist.
+Der Praktikant erzählt, er hat das Projekt im Griff,
+der Kaktus sieht die offene Datei und den Tippfehler darin.
+Der Abteilungsleiter lobt die neue Idee,
+der Kaktus erinnert sich, wer sie zuerst geschrieben.
+Am Freitag um vier, wenn niemand mehr fragt,
+ist der Kaktus der Einzige, der die Wahrheit noch sagt.
+
+[Hook]
+Der Kaktus im Büro, er weiß es genau,
+wer schwindelt, wer träumt, wer zu spät kommt, und wie.
+Er sagt nichts, er sticht nur, doch er kennt jede Spur,
+der Kaktus im Büro, der kennt den ganzen Flur.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (humorous rap)
+- delivery: conversational punchline verses; Hook bouncy and dry, repeated verbatim; no ad-libs
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored structural fixture (not independent fresh-agent); second reader skipped

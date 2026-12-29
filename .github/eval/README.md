@@ -40,17 +40,25 @@ under `archive/eval-harness-2026-12/`.
 
 ## Brief-compliance regression (recorded 2026-12-29)
 
-`brief-compliance/2026-12-29/` stores 14 recorded DEEP briefs (10 seed cases plus
-B11–B14 covering explicit forbidden words, character ranges, English request and
-a metamorphic detail swap) and a structural checker
-(`brief-compliance/check_samples.py`): package fields, section order and line
-counts, verbatim hook repetition, required/forbidden lyric words, character
-ranges, BPM in STYLE and the evidence block. `briefs.json` also carries
-provenance; the samples are lead-authored structural fixtures (parallel
-subagent generation hit provider 429s), not independent, quality or native
+`brief-compliance/2026-12-29/` stores **30 recorded DEEP briefs** (`B01`–`B30`)
+and a structural checker (`brief-compliance/check_samples.py`): package fields,
+section order and line counts, verbatim hook repetition, required/forbidden
+lyric words, character ranges, BPM in STYLE, the evidence block, and manifest
+integrity (sequential unique B01–B30 ids, every referenced file present, no
+unreferenced sample). `B11`–`B14` added forbidden words, character ranges,
+English and a detail swap; `B15`–`B30` add longer melodic/technical/Trap forms,
+English and German–English code-switch cases, explicit forbidden words
+(including literal `Feuer`/`Asche` with a forbidden inflection), and four
+metamorphic pairs (`B16`↔`B25`, `B17`↔`B28`, `B18`↔`B27`, `B19`↔`B26`).
+`briefs.json` carries provenance: `B16` was written by a fresh-context subagent
+(`brief-b16`); `B01`–`B15` and `B17`–`B30` are lead-authored structural fixtures
+(an earlier parallel attempt hit provider 429s; `B15`'s subagent stalled and was
+cancelled; the remaining samples were written directly by the lead to avoid
+spawning more agents). None of this is independent, quality, native or listener
 evidence. Run `python .github/eval/brief-compliance/check_samples.py` and
-`--self-test`; CI runs both. Target: grow to 24–30 cases with independently
-generated samples and more metamorphic variants.
+`--self-test`; CI runs both. No paid APIs, Suno renders, LoRA or human studies
+were used; fresh multi-model samples or human rubric calibration would need
+external access/budget and are not required for the structural suite.
 
 ## Anti-slop literal-use guard (recorded 2026-12-29)
 
