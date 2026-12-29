@@ -27,6 +27,9 @@ metaphor. The question is whether the line does its job, not who typed it.
 
 That is checkable without a lexicon. Six tests, in this order.
 
+For false-shine vocabulary and the one-lift discipline, see `wortschatz.md`;
+for voice directions that sound natural rather than generic, see `stimmen.md`.
+
 ## Contents
 
 The six tests · The mechanisms · The repair ladder · What is not slop · The usual

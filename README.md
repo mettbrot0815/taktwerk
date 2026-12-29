@@ -68,7 +68,7 @@ One listener, one account, six paid v6.1 jobs (12 takes): low-confidence field e
 **1. Install the skill** with the [Skills CLI](https://github.com/vercel-labs/skills), pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.28.0 --global
+npx skills add mettbrot0815/taktwerk@v5.28.1 --global
 ```
 
 The installer detects supported clients and prompts for the target; add `--agent <client>` (or `--agent '*'` for every supported client) for a non-interactive install, or see [install paths and updates](#install-and-updates). OpenCode is one supported option among several, not a requirement. Python 3.12+ is needed only for the checkers; optional tools need Windows and Python 3.13.
@@ -110,11 +110,11 @@ Taktwerk follows the open Agent Skills format. **Any client that reads Agent Ski
 
 ```sh
 # pinned release (recommended): installer detects clients and prompts
-npx skills add mettbrot0815/taktwerk@v5.28.0 --global
+npx skills add mettbrot0815/taktwerk@v5.28.1 --global
 
 # non-interactive: choose one client, or '*' for every supported client
-npx skills add mettbrot0815/taktwerk@v5.28.0 --agent <client> --global -y
-npx skills add mettbrot0815/taktwerk@v5.28.0 --agent '*' --global -y
+npx skills add mettbrot0815/taktwerk@v5.28.1 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v5.28.1 --agent '*' --global -y
 
 # optional: follow main instead of the pinned release
 npx skills add mettbrot0815/taktwerk --agent <client> --global
@@ -258,7 +258,7 @@ Full method and evidence policy live in [`AGENTS.md`](AGENTS.md) and [`RELEASE.m
 **1. Update the skill** from a pinned, verified release (recommended):
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.28.0 --global
+npx skills add mettbrot0815/taktwerk@v5.28.1 --global
 ```
 
 Choose the client(s) to update and replace the old `taktwerk` folder when
@@ -267,7 +267,7 @@ prompted. For a non-interactive update: add `--agent <client> --global -y`
 zip/folder install, replace the **whole** old `taktwerk` folder with the new
 one — do not merge folders. Start a new agent session afterwards so the new
 skill text is loaded. Verify the installed `SKILL.md` says
-`version: "5.28.0"` and `python scripts/doctor.py` reports core files OK.
+`version: "5.28.1"` and `python scripts/doctor.py` reports core files OK.
 
 **2. Install the optional feature stack** (Windows + Python 3.13; core alone
 still runs on Python 3.12+). Run these from the installed skill folder
@@ -337,11 +337,11 @@ renders to Suno or spends credits.
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.28.0`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.28.0).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.28.1`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.28.1).**
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.28.0.zip --repo mettbrot0815/taktwerk
+gh attestation verify taktwerk-5.28.1.zip --repo mettbrot0815/taktwerk
 ```
 
 The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).
