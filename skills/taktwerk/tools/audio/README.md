@@ -43,10 +43,14 @@ present) or CPU-only torch 2.16.0 (fallback, or `--separate --cpu-only`).
 `take_check.py --device auto` (default) tries CUDA first and falls back to CPU
 when that path is unusable. Demucs picks CUDA when the separate venv's torch
 reports it usable (RTX 3060 CUDA proof, 2026-12-29). faster-whisper tries CUDA
-float16 when CTranslate2 reports a CUDA device and retries CPU int8 if CUDA
-load/run fails, with a stderr note; on the 2026-12-29 proof CTranslate2 CUDA
-needed `cublas64_12.dll` (absent in the current torch cu132/CPU-only main
-venv), so auto transcription/alignment fell back to CPU and succeeded.
+float16 when CTranslate2 reports a CUDA device and retries CPU int8 only when
+the CUDA attempt fails with a recognised CUDA/library error (for example
+missing cuBLAS/cuDNN, a CUDA driver error or a CUDA decode assertion), with a
+stderr note. Missing/corrupt models, bad audio and unrelated errors surface
+immediately; if both attempts fail, the CPU error keeps the CUDA error as its
+cause. On the 2026-12-29 proof CTranslate2 CUDA needed `cublas64_12.dll`
+(absent in the current torch cu132/CPU-only main venv), so auto
+transcription/alignment fell back to CPU and succeeded.
 `--device cpu` or `--device cuda` forces one; explicit `cuda` surfaces the real
 error without fallback. Model downloads follow `--allow-model-download`. ffmpeg is optional: WAV and MP3 work through
 libsndfile in the pinned audio stack without it (the pinned optional-tools job

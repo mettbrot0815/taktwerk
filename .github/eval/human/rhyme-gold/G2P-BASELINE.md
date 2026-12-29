@@ -1,5 +1,13 @@
 # G2P baseline — 2026-12-14
 
+> **Frozen history — superseded as a baseline (2026-12-29).** This run used
+> **gruut 2.4.0**, removed from the shipped optional tools in 5.26.0. The label
+> sheets (`labels-A.csv`, `labels-B.csv`) are blank and `adjudication.csv` has
+> no labels; 38/50 is agreement with the pair author's `stratum`, **not**
+> human accuracy. Do not quote it as performance of the shipped phonemizer
+> backend. A new baseline needs human-labelled pairs, adjudication and a run
+> against the current backend; none exists in this repository.
+
 **Command:** `python .github/eval/human/rhyme-gold/score_rhyme_tool.py --g2p gruut`
 
 **Environment:** Python 3.12.10, gruut 2.4.0.

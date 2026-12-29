@@ -56,6 +56,15 @@
   The package README now names the Node requirement, pins v5.28.3, documents
   the non-interactive form and keeps the unpinned-main option. The old audit
   status is restated accurately as skill 5.23.0 rather than "pre-5.25.8".
+- **Audio fallback narrowed and covered (F-11).** `take_check.py --device auto`
+  now retries CPU/int8 only when the CUDA attempt fails with a recognised
+  CUDA/library error (for example cublas/cuDNN, a CUDA driver error or a
+  device-side assert), not on bad audio, a missing/corrupt model or an
+  unrelated fault. Both-fail keeps the CPU error and chains the CUDA error as
+  its cause; docs state the GPU proof is an own-run prose record with no
+  archived raw log. Model-free self-test adds decode-time, missing-model,
+  bad-audio and chained-cause cases; rhyme-gold's `G2P-BASELINE.md` and
+  `TOOL-MAPPING.md` are marked frozen history (gruut removed, labels blank).
 
 ## 5.28.2 - 2026-12-29
 

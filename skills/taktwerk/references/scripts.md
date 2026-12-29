@@ -161,6 +161,8 @@ when the input has no lyric lines.
   `tools/audio/take_check.py` reads a rendered take against the written grid
   (`--transcribe` for a transcript, `--align` for word alignment, `--device
   auto|cpu|cuda`; auto tries CUDA then falls back to CPU, with faster-whisper
-  retrying CPU int8 on CUDA load/run failure and Demucs choosing CUDA/cpu from
-  the separate venv's torch; explicit `cuda` never silently falls back;
+  retrying CPU int8 only on a recognised CUDA/library failure (missing
+  cuBLAS/cuDNN, CUDA driver or decode error; bad audio/missing model surfaces,
+  both-fail chains the CUDA cause) and Demucs choosing CUDA/cpu from the
+  separate venv's torch; explicit `cuda` never silently falls back;
   `--separate` follows the same policy) and is an estimate, not a native ear.
