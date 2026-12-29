@@ -19,13 +19,14 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
 ## 2. Version and release (2026-12-29)
 
-- **Current:** Version: 5.29.0, release candidate on `main`; tag, release
-  workflow and asset verification pending. Broad DEEP simplification: compact
-  default read set, on-demand lookup references, optional reader/checklist,
-  10-case brief-compliance regression. No Suno render/credits/GPU compute. See
-  `CHANGELOG.md`; this line is updated after publication.
-- **Previous:** `v5.28.4` (tag -> `3968c2e`; release workflow `52489655841`);
-  verified; archived GPU proof, Pages cleanup, release checks, bot merge. See `CHANGELOG.md`.
+- **Current:** Version: 5.29.0, `main` `d8942e1` (PR #310/#311, bot); tag
+  `v5.29.0` (`0727a69`); release workflow `52494534307` passed; published
+  2026-12-29T09:48:39Z. Asset 438,837 B, SHA-256 `929a7530…a590ba6`; 49 entries;
+  SHA256SUMS, attestation, extracted self-tests and clean throwaway install
+  (48 files, 20 references) verified; Pages `52494504256` passed. Broad DEEP
+  simplification; no Suno render/credits/GPU. Full record: `CHANGELOG.md`.
+- **Previous:** `v5.28.4` (tag -> `3968c2e`; workflow `52489655841`); verified;
+  archived GPU proof, Pages cleanup, release checks, bot merge.
 
 ## 3. Evidence status and limits
 
