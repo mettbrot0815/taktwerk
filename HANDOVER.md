@@ -19,11 +19,15 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
 ## 2. Version and release (2026-12-29)
 
-- **Current:** Version: 5.28.4, release candidate on `main`; tag, release
-  workflow and asset verification pending. Adds archived GPU proof,
-  unpublication of old research from Pages, release-pin checks and automatic
-  release notes, and bot auto-merge for owner PRs. No Suno render, credits or
-  GPU compute. See `CHANGELOG.md`; this line is updated after publication.
+- **Current:** Version: 5.28.4, merged on `main` `3968c2e` (PR #308 by
+  `github-actions[bot]`); annotated tag `v5.28.4` (tag object `f3fa033` ->
+  `3968c2e`); release workflow `52489655841` passed; published
+  2026-12-29T09:18:45Z. Asset 435,349 B, SHA-256
+  `15a2c7b106f7e236b3214875cd13fda4d6ef3795930c9395e5d0ed0d5a65e8f6`; SHA256SUMS,
+  attestation, extracted self-tests and clean throwaway install (45 files,
+  17 references) verified; Pages `52489610778` passed and old research URLs
+  return 404. Adds archived GPU proof, release checks/auto notes and bot
+  auto-merge. No Suno render/credits/GPU compute. Full record: `CHANGELOG.md`.
 - **Previous:** `v5.28.3` (tag -> `41d81d2`; release workflow `52478939315`);
   verified; full record in `CHANGELOG.md`.
 
@@ -64,9 +68,10 @@ recorded before work begins and do not relax silently.
   studies declined by the owner; A12 closed by this release/evidence pass.
   A10 raw GPU logs are archived under `.github/eval/evidence/gpu-proof-2026-12-29/`
   (redacted, own-run; faster-whisper CUDA remains unproven).
-- **Privacy (still open):** 54 commits reachable from `main` at `aba0759`
+- **Privacy (still open):** 54 commits reachable from `main` at `3968c2e`
   (45 author, 9 committer; incl. release merge `41d81d2` and docs merges
-  `7ca12a1`, `a16bfa7`, `591a601`) carry a personal-domain address. Local
+  `7ca12a1`, `a16bfa7`, `591a601`; later bot merges add none) carry a
+  personal-domain address. Local
   commits/tags use no-reply; since PR #307 owner PRs auto-merge as
   `github-actions[bot]`/noreply, so they no longer add records; manual web/API
   merges still can while private email is off. Owner must enable private
