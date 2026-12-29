@@ -18,18 +18,20 @@ decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
 ## 2. Version and release (2026-12-29)
 
-- **Current (unreleased):** Version: 5.28.3, branch
-  `fix/checker-audit-2026-12-29`, PR #303. Audit remediation only:
-  `check_song.py` fixes/regressions; Suno
-  default/pricing/source corrections; audience-first README/install; narrowed
-  audio CUDA fallback + tests; research-pack scope labels, licensing closure,
-  manifest allowlist and dead-code removal. Not tagged/released. After merge:
-  tag, release workflow, verify hash/attestation/clean install, record evidence
-  here, update release links.
-- **Latest published:** `v5.28.2` (2026-12-29; tag -> `8cda3e2`); hash/attestation/
-  extracted self-tests verified; full record in `CHANGELOG.md`.
-- No Suno render, credits, GPU compute or optional-stack download on the
-  remediation branch.
+- **Current:** Version: 5.28.3, merged on `main` 2026-12-29 as `41d81d2`
+  (PR #303); annotated tag `v5.28.3` (tag object `4d5a3a7` -> `41d81d2`);
+  release workflow `52478939315` passed; published 2026-12-29T08:09:49Z.
+  Audit remediation: checker fixes/regressions; Suno default/pricing/source
+  corrections; README/install; narrowed audio fallback; research-pack scope,
+  licensing and manifest allowlist; narrow DEEP reader-contradiction fix;
+  one-page handover and release validation. Asset 434,742 B, SHA-256
+  `fea25689cf10cbd60fe753dc7dbf5f52d487dc31993e7b3917e63933c1579155`; 46
+  entries; SHA256SUMS, attestation, extracted self-tests and clean throwaway
+  install (45 files, 17 references) verified; post-merge validate
+  `52478912856` passed; Pages `52478910736` succeeded. Release notes carry
+  changelog, hash and limits. No Suno render, credits or GPU compute.
+- **Previous:** `v5.28.2` (2026-12-29; tag -> `8cda3e2`); hashes/attestation
+  verified; full record in `CHANGELOG.md`.
 
 ## 3. Evidence status and limits
 
@@ -69,30 +71,28 @@ recorded before work begins and do not relax silently.**
 
 ## 5. Open work and evidence gaps
 
-- **Backlog:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). Done: A0, A5, A7, A10, A11;
-  PR #303 is open for review/merge. Open: A1 privacy (owner/Support); A2-A4
-  evidence/performance is declined by the owner (no human studies); A6 is
-  closed as the narrow fix above; A8 cold non-coder test unavailable; A9
-  tag/release; A12 re-audit/close.
-- **Privacy:** 50 current commits (incl. HEAD/tag target) carry a personal-domain
-  address. Owner must enable GitHub private email, rewrite/purge with Support,
-  correct `SECURITY.md`/this file, and verify the count is zero. Remediation
-  commits use the no-reply identity.
-- **Not run:** R2 collection, native read-aloud/rap, human render study,
-  native-labelled checker study, optional `beat_this` benchmark. No active
-  hold/blocker (owner, 2026-12-26); these are open studies needing named
-  participants, scope and (for renders) credits.
+- **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
+  A10, A11 completed and verified; A6 narrowed as above; A8 closed on lead
+  self-check only (no independent non-coder was available); A2-A4 human
+  studies declined by the owner; A12 closed by this release/evidence pass.
+- **Privacy (still open):** 51 current commits (incl. HEAD `41d81d2` and the
+  tag target) carry a personal-domain address; the API release merge added
+  one record. New remediation commits/tag use no-reply. Owner must enable
+  GitHub private email, rewrite/purge with support, correct `SECURITY.md` and
+  this file, then verify the count is zero.
+- **Declined / not run:** R2 collection, native read-aloud/rap, human render
+  study and the native-labelled checker study were declined by the owner
+  (2026-12-29); optional `beat_this` not added. No better-songs, native or
+  performance claim is made.
 
 ## 6. Owner actions requiring explicit approval
 
 1. **Privacy:** enable private email, rewrite/purge personal-domain history,
-   correct disclosure, verify zero records on all refs.
-2. **PR #303 / release:** review/merge after green CI; tag `v5.28.3`, publish,
-   verify checksum/attestation/clean install, record evidence here.
-3. **A6 exception:** allow or decline DEEP simplification; otherwise it stays frozen.
-4. **Human studies:** approve scope/budget for R2/C1 and read-aloud/rap (0 credits;
-   no paid render pre-authorised).
-5. **Registry/branch-protection/purge:** unchanged; see `SECURITY.md`, `RELEASE.md`.
+   correct disclosure, verify zero records on all refs. Use rebase merges or
+   the private-email setting so API merges do not add more records.
+2. **Non-blocking housekeeping:** decide optional audio/G2P upkeep and whether
+   to archive old genre-expansion research; no further release is required.
+3. **Registry/branch-protection/purge:** unchanged; see `SECURITY.md`, `RELEASE.md`.
 
 ## 7. Commands and authoritative documents
 

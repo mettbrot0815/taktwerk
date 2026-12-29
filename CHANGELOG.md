@@ -93,6 +93,20 @@
   not 53, characters per line). The broader DEEP rewrite (optional
   reader/checklist, reference trimming) is declined for now because the human
   evidence that could justify it was declined; the freeze otherwise stands.
+- Release verification (2026-12-29): PR #303 final head `bc71f2a` passed all
+  four required checks (run `52478629441`), merged to `main` as `41d81d2`
+  (2026-12-29T08:09:14Z); annotated tag `v5.28.3` (tag object `4d5a3a7` ->
+  `41d81d2`); release workflow `52478939315` passed (tokenizer pin, canonical
+  core/examples/docs/eval/node validation, tag/version, allowlist build,
+  checksums, attestation, upload); published 2026-12-29T08:09:49Z.
+  `taktwerk-5.28.3.zip`: 434,742 bytes, SHA-256
+  `fea25689cf10cbd60fe753dc7dbf5f52d487dc31993e7b3917e63933c1579155`;
+  `SHA256SUMS` matched; attestation passed; 46 entries; extracted validator,
+  update and check_song self-tests passed; clean install from the tag in a
+  throwaway profile: 45 files, 17 references, version 5.28.3, real home
+  untouched. Post-merge `validate` run `52478912856` passed; Pages run
+  `52478910736` succeeded. Release notes carry the changelog, asset hash and
+  limits. No Suno render, credits or GPU compute during release.
 
 ## 5.28.2 - 2026-12-29
 
