@@ -68,7 +68,7 @@ One listener, one account, six paid v6.1 jobs (12 takes): low-confidence field e
 **1. Install the skill** with the [Skills CLI](https://github.com/vercel-labs/skills), pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.28.1 --global
+npx skills add mettbrot0815/taktwerk@v5.28.2 --global
 ```
 
 The installer detects supported clients and prompts for the target; add `--agent <client>` (or `--agent '*'` for every supported client) for a non-interactive install, or see [install paths and updates](#install-and-updates). OpenCode is one supported option among several, not a requirement. Python 3.12+ is needed only for the checkers; optional tools need Windows and Python 3.13.
@@ -110,11 +110,11 @@ Taktwerk follows the open Agent Skills format. **Any client that reads Agent Ski
 
 ```sh
 # pinned release (recommended): installer detects clients and prompts
-npx skills add mettbrot0815/taktwerk@v5.28.1 --global
+npx skills add mettbrot0815/taktwerk@v5.28.2 --global
 
 # non-interactive: choose one client, or '*' for every supported client
-npx skills add mettbrot0815/taktwerk@v5.28.1 --agent <client> --global -y
-npx skills add mettbrot0815/taktwerk@v5.28.1 --agent '*' --global -y
+npx skills add mettbrot0815/taktwerk@v5.28.2 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v5.28.2 --agent '*' --global -y
 
 # optional: follow main instead of the pinned release
 npx skills add mettbrot0815/taktwerk --agent <client> --global
@@ -210,8 +210,8 @@ python scripts/doctor.py
 - `phonemizer` + eSpeak NG — the maintained default G2P for `rhyme_lab.py --g2p phonemizer`; stress marks are used where supplied, otherwise stress is labelled unknown. `--all` installs `phonemizer` and, when no system eSpeak NG is found, extracts the SHA-256-pinned official 1.52.0 MSI into `tools/espeak/` without admin. The archived `gruut` backend was removed in 5.26.0.
 - `epitran` — optional G2P alternative (`--g2p epitran`); its German model has no stress marks. On Windows + Python 3.13 it needs **Microsoft C++ Build Tools** (`editdistance==0.8.1` has no cp313 wheel; pip builds the sdist). Skip it if you lack Build Tools; phonemizer is the default.
 - `librosa` + `soundfile` + `numpy` — `tools/audio/take_check.py` for duration, tempo and beat-grid outliers against written bars; WAV and MP3 work without system ffmpeg.
-- `faster-whisper` + `av` — optional timestamped transcript and word alignment of a supplied render; model downloads need `--allow-model-download`.
-- `demucs` — optional vocal separation for `take_check.py --separate`, installed into its own `tools/.venv-separate` (`--separate`, not part of `--all`); CUDA torch is the default when an NVIDIA GPU is present, CPU-only is the fallback (`--cpu-only`/`--gpu` override); `--device auto` prefers GPU. Torch-scale; downloads its model on first use.
+- `faster-whisper` + `av` — optional timestamped transcript and word alignment of a supplied render; model downloads need `--allow-model-download`. `--device auto` tries CUDA float16 when CTranslate2 reports a CUDA device and retries CPU int8 if CUDA load/run fails; on the 2026-12-29 RTX 3060 proof the CTranslate2 CUDA path lacked `cublas64_12.dll`, so auto fell back to CPU. Explicit `--device cuda` does not fall back.
+- `demucs` — optional vocal separation for `take_check.py --separate`, installed into its own `tools/.venv-separate` (`--separate`, not part of `--all`); CUDA torch is the default when an NVIDIA GPU is present, CPU-only is the fallback (`--cpu-only`/`--gpu` override); `--device auto` prefers GPU. CUDA separation verified on Windows 11 + RTX 3060 (2026-12-29, `torch 2.16.0+cu132`). Torch-scale; downloads its model on first use.
 
 See [`skills/taktwerk/tools/README.md`](skills/taktwerk/tools/README.md) and the G2P/audio READMEs.
 
@@ -258,7 +258,7 @@ Full method and evidence policy live in [`AGENTS.md`](AGENTS.md) and [`RELEASE.m
 **1. Update the skill** from a pinned, verified release (recommended):
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.28.1 --global
+npx skills add mettbrot0815/taktwerk@v5.28.2 --global
 ```
 
 Choose the client(s) to update and replace the old `taktwerk` folder when
@@ -267,7 +267,7 @@ prompted. For a non-interactive update: add `--agent <client> --global -y`
 zip/folder install, replace the **whole** old `taktwerk` folder with the new
 one — do not merge folders. Start a new agent session afterwards so the new
 skill text is loaded. Verify the installed `SKILL.md` says
-`version: "5.28.1"` and `python scripts/doctor.py` reports core files OK.
+`version: "5.28.2"` and `python scripts/doctor.py` reports core files OK.
 
 **2. Install the optional feature stack** (Windows + Python 3.13; core alone
 still runs on Python 3.12+). Run these from the installed skill folder
@@ -327,21 +327,26 @@ $py = "tools/.venv/Scripts/python.exe"
 $env:PYTHONUTF8 = "1"; & $py scripts/rhyme_lab.py --g2p epitran song.txt
 ```
 
-`--device auto` (default for `take_check.py`) prefers CUDA when the relevant
-runtime reports a usable GPU and falls back to CPU; `--separate` follows the
-same rule. Model weights are not bundled: Whisper downloads only with
-`--allow-model-download`, Demucs on first `--separate`, and the eSpeak MSI
-only during the optional install. GPU execution is not yet runtime-proven; if
-`--device cuda` fails, use `--device cpu` and report the error. Nothing here
-renders to Suno or spends credits.
+`--device auto` (default for `take_check.py`) tries CUDA first and falls back
+to CPU when that path is unusable: Demucs selects CUDA when the separate
+venv's torch reports it available (verified 2026-12-29 on Windows 11 + RTX
+3060: CUDA separation succeeded); faster-whisper tries CUDA float16 when
+CTranslate2 reports a CUDA device and retries CPU int8 if CUDA load or
+decoding fails, with a note on stderr (on the same proof the CTranslate2 CUDA
+path lacked `cublas64_12.dll`, so auto transcription and alignment ran on CPU
+and succeeded). `--device cpu` or `--device cuda` forces one; explicit
+`--device cuda` surfaces the real error instead of falling back. Model weights
+are not bundled: Whisper downloads only with `--allow-model-download`, Demucs
+on first `--separate`, and the eSpeak MSI only during the optional install.
+Nothing here renders to Suno or spends credits.
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.28.1`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.28.1).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.28.2`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.28.2).**
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.28.1.zip --repo mettbrot0815/taktwerk
+gh attestation verify taktwerk-5.28.2.zip --repo mettbrot0815/taktwerk
 ```
 
 The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).
