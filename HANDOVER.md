@@ -22,20 +22,31 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-29)
 
-- **Current version:** Version: 5.28.0, PR branch
-  `feat/voices-vocabulary-lean-style` updated on current `main` 2026-12-29
-  (not merged, tagged or released yet). Adds `references/stimmen.md` (German
-  rap voice directions, text cues vs. voice references) and
-  `references/wortschatz.md` (rare words, lifted diction, Fremdwort rhymes);
-  `SKILL.md` only adds the two reference-index entries. The own-run
-  lean-STYLE/wide-EXCLUDE practice is included only as an **opt-in experiment**
-  (`suno.md` §4, `known-issues.md`);
-  normal §8/§9 defaults and the checker stay unchanged. Own-run practice, not
-  controlled tests. Contributor authorship and CC BY 4.0/MIT consent confirmed
-  owner-side; privacy pass completed; independent adversarial and
-  dictionary/Fremdwort audits' blocking findings addressed (default held
-  opt-in, cost/voice-tool claims corrected, four anchor/trap errors fixed);
-  contributor gave go-ahead; CI on final head pending. See `CHANGELOG.md`.
+- **Current version:** Version: 5.28.0, merged on `main` 2026-12-29 as
+  `332502c` (PR #290); annotated tag `v5.28.0` (tag object `4a6ef2e` →
+  `332502c`); release workflow `52434156400` passed. Adds
+  `references/stimmen.md` (German rap voice directions, text cues vs. voice
+  references) and `references/wortschatz.md` (rare words, lifted diction,
+  Fremdwort rhymes); `SKILL.md` only adds the two reference-index entries.
+  The own-run lean-STYLE/wide-EXCLUDE practice is included only as an
+  **opt-in experiment** (`suno.md` §4, `known-issues.md`); normal §8/§9
+  defaults and the checker stay unchanged. Own-run practice, not controlled
+  tests. Contributor authorship and CC BY 4.0/MIT consent confirmed owner-side;
+  privacy pass completed; independent adversarial and dictionary/Fremdwort
+  audit findings addressed (default held opt-in, cost/voice-tool claims
+  corrected, four anchor/trap errors plus native-word, register and
+  tail-rhyme fixes applied); approved after review. Dictionary-checked, not a
+  named human native-listener certification. See `CHANGELOG.md`.
+- **Latest published release: `v5.28.0`** (published 2026-12-29T02:35:00Z).
+  Asset `taktwerk-5.28.0.zip` is 425,793 bytes, SHA-256
+  `321451a81a507797434e065b0e3578d9c67bad3484d5576e1f5fb0fbec7996f9`
+  (`SHA256SUMS` matched; `gh attestation verify` passed); 46 entries;
+  extracted validator and check_update self-tests passed; manifest
+  `9ab43d69…a8d0`. Release notes carry the changelog, asset hash and limits.
+- **Release commit:** `332502c` on `main` (PR #290 merge; tag target). CI on
+  validated head `56a3b40` passed all four required checks (run
+  `52433920262`); post-merge `validate` run `52434149555` on `332502c` passed
+  all jobs; Pages deployment `52434147136` succeeded.
 - **Previous version:** 5.27.1, merged on `main` 2026-12-28 as
   `a00c72d` (PR #294); annotated tag `v5.27.1` (tag object `338b47bd` →
   `a00c72d`); release workflow `52404688220` passed. Fixes issue #291 (CUDA
@@ -51,16 +62,6 @@ first; not part of any band, album, game or agency project.
   default when NVIDIA is detected, else CPU-only torch 2.16.0 (`--gpu` /
   `--cpu-only` override). CPU fallback and selection logic are tested; GPU
   execution proof is pending a GPU-free window (none run while owner used GPU).
-- **Latest published release: `v5.27.1`** (published 2026-12-28T23:03:50Z).
-  Asset `taktwerk-5.27.1.zip` is 412,304 bytes, SHA-256
-  `ae402e977ea6d527430aa8bef4e87f740a316d0f6264aecfa9a01447251d7b8d`
-  (`SHA256SUMS` matched; `gh attestation verify` passed); extracted validator
-  and setup self-test passed; manifest `9a2bc44d…d8fe`. GPU execution remains
-  unproven. Release notes carry the changelog, asset hash and limits.
-- **Release commit:** `a00c72d` on `main` (PR #294 merge; tag target). CI on
-  validated head `54091d6` passed all four required checks (run
-  `52404431140`); post-merge `validate` run `52404679097` on `a00c72d` passed
-  all jobs.
 - **Earlier version:** 5.26.0, merged on `main` 2026-12-28 as `dd5676b`
   (PR #283); annotated tag `v5.26.0` (tag object `54b6d30a` → `dd5676b`);
   release workflow `52343600887` passed; published 2026-12-28T17:05:49Z.
