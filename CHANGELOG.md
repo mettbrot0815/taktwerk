@@ -5,13 +5,17 @@
 - **Native-review instrument/reviewer UX (eval tooling only; no skill change):**
   added quick **pack G — Kaliber + Zeugenzeile** (~7–8 min, one combined
   form/export) for the two items still needing one full independent
-  native-reviewer record each; pack revision `2026-12-29-r4` (no lyric or
-  question-text change; A–F links and old returns remain valid). Reviewer
+  native-reviewer record each; pack revision `2026-12-29-r4` + reviewer-UX
+  revision `2026-12-29-r5` (no lyric or question-text change; A–F links and
+  old returns remain valid). Reviewer
   page now pre-suggests a pack-specific code, offers role/region suggestions,
   marks an item done automatically once read mode + all four verdicts are
-  set (manual checkbox remains), and makes copying the text answer the primary
-  return path (JSON still available). Header/pack links, `NATIVE-REVIEW.md`,
-  invitation and owner-side tracker updated; no reviewer evidence added.
+  set (manual checkbox remains), and leads with an **"Antworten teilen /
+  senden"** button: it opens the device share sheet (Web Share API) where
+  available; cancelling sends nothing, and an unavailable/failed share falls
+  back to copying the text. Copy and JSON download remain; no server or upload
+  is added. Header/pack links, `NATIVE-REVIEW.md`, invitation and owner-side
+  tracker updated; no reviewer evidence added.
 
 ## 5.28.1 - 2026-12-29
 

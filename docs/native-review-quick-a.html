@@ -181,11 +181,13 @@
 
   <section class="card" id="export-card">
     <h2>3 · Fertig? Antworten zurückgeben</h2>
-    <p class="muted">Am einfachsten: „Antworten als Text kopieren“ und den Text
-    zurückschicken – oder die JSON-Datei herunterladen. Eine Sprachnachricht mit
-    deinen Antworten geht auch.</p>
+    <p class="muted">Am einfachsten: „Antworten teilen / senden“ antippen und in
+    deinem Mail-, Chat- oder Discord-Programm auswählen. Du kannst den Text auch
+    kopieren oder die JSON-Datei herunterladen. Eine Sprachnachricht mit deinen
+    Antworten geht auch.</p>
     <div class="row">
-      <button type="button" id="copy-text" class="primary">Antworten als Text kopieren (am einfachsten)</button>
+      <button type="button" id="share-text" class="primary">Antworten teilen / senden</button>
+      <button type="button" id="copy-text">Antworten als Text kopieren</button>
       <button type="button" id="export-json">Antworten herunterladen (JSON)</button>
       <button type="button" id="reset-all">Alles zurücksetzen</button>
     </div>
@@ -202,7 +204,7 @@
 </footer>
 
 <script type="application/json" id="native-review-data">[{"id": "laufzettel", "title": "Laufzettel", "subtitle": "Battle / Punchline · 8 Bars · 90 BPM", "text": "[Strophe 1]\nDu kommst mit deinem Lebenslauf, als wär er ein Beleg\nDoch jeder Satz darin ist alt, ich kenn den Wortlaut längst\nDu redest von den alten Siegen, als wär'n sie gestern passiert\nDoch wenn der Beat kurz aussetzt, weißt du nicht, wer du bist\nDu nennst es Haltung, wenn du starrst, bis einer wegsieht\nIch nenn es Angst, die sich verkleidet und im Türrahmen steht\nDu willst den Platz im Rampenlicht, doch wartest auf mein Stichwort\nDu kannst den Auftritt auswendig — nur dich selbst nicht\n\n[Ende]", "questions": ["Ist „Du kommst mit deinem Lebenslauf, als wär er ein Beleg“ ein Satz, den ein Rapper so sagen würde – oder klingt er geschrieben?", "Landet „wenn der Beat kurz aussetzt, weißt du nicht, wer du bist“ beim ersten Hören – oder braucht es die Erklärung?", "Ist „Angst, die sich verkleidet und im Türrahmen steht“ ein lebendiges Bild oder eine vertraute Personifikation?"], "annotations": ["„Beleg / längst“, „passiert / bist“, „wegsieht / steht“ und „Stichwort / nicht“ sind keine sauberen Reime. Stimmt das?"]}, {"id": "rueckgabe", "title": "Rückgabe", "subtitle": "Storytelling · 8 Bars · 90 BPM", "text": "[Strophe 1]\nIm Hausflur steht der Kinderwagen, halb verdeckt vom Müll\nAm Klingelschild klebt mein Name; ihrer fehlt seit April\nIch trag den Schlüssel in der Faust, das Metall wird warm\nIm dritten Stock geht Licht an; ich hör Schritte im Flur\nIch leg ihn auf die Fußmatte, daneben liegt ein Brief\nDie Schrift kenn ich von den Zetteln, die sie früher für mich schrieb\nDer Aufzug fährt nach oben; ich geh die Treppe hinab\nSie öffnet erst, als ich die Haustür hinter mir hab\n\n[Ende]", "questions": ["Ist die körperliche Abfolge (Klingelschild, Schlüssel, Schritte oben, Brief, Treppe) ohne Erklärung nachvollziehbar?", "Ist „Sie öffnet erst, als ich die Haustür hinter mir hab“ natürliches gesprochenes Deutsch – und trägt der Satz die Entscheidung?"], "annotations": ["„April / Müll“ und „warm / Flur“ = keine Reime; „Brief / schrieb“ = unreiner Reim / Assonanz; „hinab / hab“ = klarer Endreim. Stimmt das?"]}]</script>
-<script type="application/json" id="native-review-pack">{"id": "a", "revision": "2026-12-29-r4", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen A", "lede": "Päckchen A: zwei kurze Texte (je 8 Bars), etwa 3 Minuten. Lies beide Texte, tippe pro Text vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen A: Laufzettel + Rückgabe"}</script>
+<script type="application/json" id="native-review-pack">{"id": "a", "revision": "2026-12-29-r5", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen A", "lede": "Päckchen A: zwei kurze Texte (je 8 Bars), etwa 3 Minuten. Lies beide Texte, tippe pro Text vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen A: Laufzettel + Rückgabe"}</script>
 <script>
 "use strict";
 const PACK = (() => {
@@ -695,7 +697,7 @@ async function copyText() {
   try {
     await navigator.clipboard.writeText(text);
     setStatus("Antworten als Text kopiert — jetzt in Chat/E-Mail einfügen.", true);
-    return;
+    return true;
   } catch (e) { /* Fallback unten */ }
   const fallback = document.getElementById("copy-fallback");
   if (fallback) {
@@ -709,6 +711,39 @@ async function copyText() {
   setStatus(ok
     ? "Antworten als Text kopiert — jetzt in Chat/E-Mail einfügen."
     : "Kopieren hat nicht geklappt; der Text steht im Feld unten und kann von Hand kopiert werden.", ok);
+  return ok;
+}
+
+async function shareText() {
+  const gaps = collectGaps();
+  if (gaps.length) {
+    const ok = confirm(
+      "Einige Angaben fehlen oder sind unvollständig:\n\n- " + gaps.join("\n- ") +
+      "\n\nTrotzdem teilen? Fehlende Angaben bleiben im Text leer bzw. unmarkiert."
+    );
+    if (!ok) return;
+  }
+  const text = readableText();
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: PACK.title || "Taktwerk · Muttersprachliche Textprüfung",
+        text,
+      });
+      setStatus("Antworten zum Senden übergeben — danke!", true);
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") {
+        setStatus("Teilen abgebrochen — du kannst die Antworten auch kopieren.", false);
+        return;
+      }
+      // Andere Teilen-Fehler fallen auf das Kopieren zurück.
+    }
+  }
+  const copied = await copyText();
+  if (copied) {
+    setStatus("Teilen geht auf diesem Gerät nicht — die Antworten sind jetzt kopiert. Bitte in Chat/E-Mail einfügen und schicken.", true);
+  }
 }
 
 function resetAll() {
@@ -741,6 +776,7 @@ function init() {
   document.getElementById("prev-btn").addEventListener("click", () => selectItem(S.current - 1));
   document.getElementById("next-btn").addEventListener("click", () => selectItem(S.current + 1));
   document.getElementById("export-json").addEventListener("click", exportJson);
+  document.getElementById("share-text").addEventListener("click", shareText);
   document.getElementById("copy-text").addEventListener("click", copyText);
   document.getElementById("reset-all").addEventListener("click", resetAll);
   renderAll();
