@@ -280,7 +280,7 @@ The maintainer's historical Suno v6.1 research pack — including unofficial thi
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.29.0`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.29.0).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, publishes the GitHub Release, then re-downloads the published assets to verify checksum/attestation/self-tests/clean install and attaches `release-evidence.json` with a verification block in the release notes. **Current release: [`v5.29.0`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.29.0).**
 
 ```sh
 sha256sum -c SHA256SUMS

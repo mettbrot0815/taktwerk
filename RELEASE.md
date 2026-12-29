@@ -75,6 +75,7 @@ python scripts/package.py --self-test
 python scripts/release_notes.py --self-test
 python scripts/release_prep.py --self-test
 python scripts/release_prep.py --check
+python scripts/release_evidence.py --self-test
 python .github/eval/brief-compliance/check_samples.py --self-test
 python .github/eval/brief-compliance/check_samples.py
 python .github/eval/anti-slop-guard/check_anti_slop_guard.py --self-test
@@ -182,19 +183,25 @@ Blockers for option 3, until explicitly closed:
       check before upload, and checks required package entries via the package
       self-test instead of a hard-coded entry count. Release notes are extracted
       from the matching `CHANGELOG.md` section by `scripts/release_notes.py`;
-      the workflow creates/updates the release with those notes.
+      the workflow creates/updates the release with those notes. After upload
+      it re-downloads the published assets, verifies `SHA256SUMS` and the build
+      attestation, runs extracted validator/update/check_song self-tests, does
+      a clean Skills CLI install from the tag, writes `release-evidence.json`
+      via `scripts/release_evidence.py`, uploads that asset, and appends a
+      verification block (run link, package hash, install counts) to the
+      release notes and job summary.
       Wait for that workflow to pass; do not create a competing un-attested
       release asset by hand. If the notes need an edit, fix `CHANGELOG.md` and
       re-run the workflow or edit the release with the corrected text.
-- [ ] Verify the release: download the zip and `SHA256SUMS` in a clean temp
-      dir, run `sha256sum -c SHA256SUMS`, and run
-      `gh attestation verify taktwerk-<version>.zip --repo mettbrot0815/taktwerk`.
-      Or run the manual workflow `gh workflow run verify-release.yml -f tag=v<version>`:
+- [ ] The automatic verification in `release.yml` is the primary release
+      evidence (`release-evidence.json` plus the release-notes block). For an
+      independent re-check of an older release or a suspect asset, run the
+      manual workflow `gh workflow run verify-release.yml -f tag=v<version>`:
       it downloads the published assets, verifies `SHA256SUMS` and the build
       attestation, runs the extracted validator/update/check_song self-tests
       and performs a clean Skills CLI install from the tag in a throwaway
-      profile, writing a job summary. Record that run ID with the release
-      evidence.
+      profile, writing a job summary. Record that run ID if a manual re-check
+      was used.
 - [ ] Never move or re-create a published tag; ship a new patch version instead.
       **Recorded exception:** on 2026-12-29 an owner-authorized privacy rewrite
       moved 34 tags (including v5.28.3, v5.28.4 and v5.29.0) to rewritten
@@ -203,16 +210,18 @@ Blockers for option 3, until explicitly closed:
 
 ## 8. After publishing
 
-- [ ] Verify `npx skills add mettbrot0815/taktwerk@v<version> --agent <client> --global -y`
-      in a clean throwaway profile installs only `skills/taktwerk/` (no
-      `.github/`, `HANDOVER.md`, `AGENTS.md`, examples or maintainer scripts).
-      Record the client(s) tested; test at least one non-OpenCode client so a
-      host-neutral claim is not backed by OpenCode alone. OpenCode remains one
-      supported option, not the default or a requirement. State any client not
-      tested, or that the install was not re-verified. Also record whether the
-      unpinned command was checked.
+- [ ] The release workflow's clean-install check covers the `claude-code`
+      client with pinned `skills@1.12.2`; the evidence block records its file
+      and reference counts. If another client or the unpinned command is
+      tested, run `npx skills add mettbrot0815/taktwerk@v<version> --agent
+      <client> --global -y` in a clean throwaway profile, confirm only
+      `skills/taktwerk/` is installed (no `.github/`, `HANDOVER.md`,
+      `AGENTS.md`, examples or maintainer scripts), and record the client(s)
+      tested and whether the install was re-verified. State any client not
+      tested.
 - [ ] Confirm the release notes and `SKILL.md` version agree, and that the
-      release has the zip, `SHA256SUMS` and a verifying attestation.
+      release has the zip, `SHA256SUMS`, `release-evidence.json` and a
+      verifying attestation.
 - [ ] Update `HANDOVER.md` with what shipped and what is still evidence, not
       assumption; archive closed history instead of growing it.
 - [ ] If the description changed, run the trigger cases in `.github/eval/`

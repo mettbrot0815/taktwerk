@@ -81,6 +81,8 @@ jobs:
         run: |
           python scripts/release_prep.py --self-test
           python scripts/release_prep.py --check
+      - name: Release-evidence self-test
+        run: python scripts/release_evidence.py --self-test
       - name: Brief-compliance regression check
         run: |
           python .github/eval/brief-compliance/check_samples.py --self-test
@@ -148,6 +150,7 @@ jobs:
           python scripts/release_notes.py --self-test
           python scripts/release_prep.py --self-test
           python scripts/release_prep.py --check
+          python scripts/release_evidence.py --self-test
           python .github/eval/brief-compliance/check_samples.py --self-test
           python .github/eval/brief-compliance/check_samples.py
           python .github/eval/anti-slop-guard/check_anti_slop_guard.py --self-test
