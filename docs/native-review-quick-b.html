@@ -103,7 +103,8 @@
   <p class="lede" id="pack-lede" hidden>Acht kurze Deutschrap-Texte lesen, kurz einschätzen, fertig.
   Dauert ca. 15 Minuten. Alles bleibt in deinem Browser; am Ende Datei oder
   Text zurückschicken.</p>
-  <p class="muted" id="pack-links">Kurz auf Zeit? Sechs kleine Päckchen (ca. 3–5 Minuten):
+  <p class="muted" id="pack-links">Kurz auf Zeit? Sieben Päckchen:
+  <a href="native-review-quick-g.html"><strong>G – Kaliber + Zeugenzeile</strong> (ca. 7–8 Min., ein Formular)</a> ·
   <a href="native-review-quick-a.html">A</a> ·
   <a href="native-review-quick-b.html">B</a> ·
   <a href="native-review-quick-c.html">C</a> ·
@@ -130,9 +131,23 @@
       <div><label class="field-label" for="rev-date">Datum</label>
         <input type="date" id="rev-date"></div>
       <div><label class="field-label" for="rev-role">Rolle</label>
-        <input type="text" id="rev-role" maxlength="80" placeholder="z. B. Rapper / Liedtexter / Hörer"></div>
+        <input type="text" id="rev-role" list="role-options" maxlength="80" placeholder="z. B. Rapper / Liedtexter / Hörer">
+        <datalist id="role-options">
+          <option value="Hörer:in"></option>
+          <option value="Rapper:in"></option>
+          <option value="Liedtexter:in"></option>
+          <option value="Deutschlehrer:in"></option>
+          <option value="Journalist:in"></option>
+        </datalist></div>
       <div><label class="field-label" for="rev-region">Region / Varietät</label>
-        <input type="text" id="rev-region" maxlength="80" placeholder="z. B. Norddeutschland / Standarddeutsch"></div>
+        <input type="text" id="rev-region" list="region-options" maxlength="80" placeholder="z. B. Norddeutschland / Standarddeutsch">
+        <datalist id="region-options">
+          <option value="Norddeutschland / Standarddeutsch"></option>
+          <option value="Westdeutschland / Standarddeutsch"></option>
+          <option value="Süddeutschland / Standarddeutsch"></option>
+          <option value="Österreich / Standarddeutsch"></option>
+          <option value="Schweiz / Standarddeutsch"></option>
+        </datalist></div>
     </div>
     <div class="checkline">
       <input type="checkbox" id="rev-independent">
@@ -153,8 +168,9 @@
 
   <section class="card" id="review-card">
     <h2 id="review-heading" hidden>2 · Die acht Texte</h2>
-    <p class="muted">Text lesen, unten kurz einschätzen und abhaken. Der Fortschritt
-    bleibt gespeichert.</p>
+    <p class="muted">Text lesen, unten kurz einschätzen: Sobald „Wie gelesen?“ und alle
+    vier Einschätzungen gesetzt sind, gilt der Text automatisch als fertig. Der
+    Fortschritt bleibt gespeichert.</p>
     <nav class="item-nav" id="item-nav" aria-label="Texte auswählen"></nav>
     <div id="item-stage"></div>
     <div class="row">
@@ -165,11 +181,12 @@
 
   <section class="card" id="export-card">
     <h2>3 · Fertig? Antworten zurückgeben</h2>
-    <p class="muted">Datei herunterladen (JSON) oder Text kopieren und an die
-    Sitzungsleitung schicken. Eine Sprachnachricht mit deinen Antworten geht auch.</p>
+    <p class="muted">Am einfachsten: „Antworten als Text kopieren“ und den Text
+    zurückschicken – oder die JSON-Datei herunterladen. Eine Sprachnachricht mit
+    deinen Antworten geht auch.</p>
     <div class="row">
-      <button type="button" id="export-json" class="primary">Antworten herunterladen (JSON)</button>
-      <button type="button" id="copy-text">Antworten als Text kopieren</button>
+      <button type="button" id="copy-text" class="primary">Antworten als Text kopieren (am einfachsten)</button>
+      <button type="button" id="export-json">Antworten herunterladen (JSON)</button>
       <button type="button" id="reset-all">Alles zurücksetzen</button>
     </div>
     <p class="status" id="global-status" role="status" aria-live="polite"></p>
@@ -185,7 +202,7 @@
 </footer>
 
 <script type="application/json" id="native-review-data">[{"id": "nicht-rangehen", "title": "Nicht rangehen", "subtitle": "Trap / melodisch · 8 Bars · 140 BPM (halbes Tempo)", "text": "[Strophe 1]\nDrei Anrufe von dir — dein Name noch im Display\nIch kenn den Satz, bevor du sprichst; mir wird davon flau\nAuf dem Küchentisch liegt ungeöffnet der Brief von der Bank\nIch leg das Handy mit dem Display nach unten an den Rand\nNicht rangehen, nicht rangehen\nIch lass es klingeln, bis die Küche wieder still ist\nNicht rangehen, nicht rangehen\nMorgen erklär ich dir, warum ich heute nicht rangeh\n\n[Ende]", "questions": ["Baut die Wiederholung Druck auf – oder wirkt sie auf der Seite (ohne Beat) wie Füllsel?", "Würde diese Sprecherfigur 2026 „mir wird davon flau“ sagen – oder klingt das zu weich/gesetzt für das Trap-Register?", "Ist der ungeöffnete Bankbrief ein zweiter Druckpunkt oder ein unverbundenes Requisit?"], "annotations": ["„Display / flau“ und „Bank / Rand“ sind als keine sauberen Reime gekennzeichnet. Stimmt das?"]}, {"id": "spaetschicht", "title": "Spätschicht", "subtitle": "Street / Gesellschaftsporträt · 8 Bars · 90 BPM", "text": "[Strophe 1]\nDer Mann vom Kiosk zählt das Wechselgeld zum dritten Mal\nDie Frau vom Pflegedienst kauft Wasser, noch in Dienstkleidung\nEin Schüler schläft im Bus, sein Rucksack kippt bei jeder Kurve\nDer Fahrer bremst so sanft, dass der Junge weiterschläft\nAm Kioskfenster klebt ein Zettel: „Suche Nachmieter, ab sofort“\nDaneben hängt ein Kinderbild, die Sonne viel zu groß\nDer Bus fährt um die Ecke, im Kiosk gehn die Lichter aus\nÜber dem Kiosk brennt noch Licht, die Straße bleibt still\n\n[Ende]", "questions": ["Liest sich die Kamerafahrt (Kiosk → Bus → Kiosk) als eine Szene?", "Ist „Über dem Kiosk brennt noch Licht, die Straße bleibt still“ ein echter Schluss – oder zu leise/weich?", "Stimmt es, dass die letzten beiden Zeilenenden „aus“ / „still“ weder Reim noch Assonanz bilden?"], "annotations": ["Die ersten sechs Zeilenenden (Mal / Dienstkleidung / Kurve / weiterschläft / „ab sofort“ / groß) bilden kein Reimschema. Stimmt das?"]}]</script>
-<script type="application/json" id="native-review-pack">{"id": "b", "revision": "2026-12-23-r3", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen B", "lede": "Päckchen B: zwei kurze Texte (je 8 Bars), etwa 3 Minuten. Lies beide Texte, tippe pro Text vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen B: Nicht rangehen + Spätschicht"}</script>
+<script type="application/json" id="native-review-pack">{"id": "b", "revision": "2026-12-29-r4", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen B", "lede": "Päckchen B: zwei kurze Texte (je 8 Bars), etwa 3 Minuten. Lies beide Texte, tippe pro Text vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen B: Nicht rangehen + Spätschicht"}</script>
 <script>
 "use strict";
 const PACK = (() => {
@@ -194,6 +211,10 @@ const PACK = (() => {
 })();
 const STORE_KEY = "taktwerk-native-review-v2" + (PACK.id ? ":" + PACK.id : "");
 if (PACK.title) document.title = PACK.title;
+if (PACK.id) {
+  const codeNode = document.getElementById("rev-code");
+  if (codeNode) codeNode.placeholder = "z. B. " + PACK.id.toUpperCase() + "1";
+}
 if (PACK.lede) {
   const node = document.getElementById("pack-lede");
   if (node) { node.textContent = PACK.lede; node.hidden = false; }
@@ -444,12 +465,28 @@ function renderItem() {
   const updateReadWarn = () => {
     if (readWarn) readWarn.hidden = !(st.done && !st.readMode);
   };
+  let doneBox = null;
+  const updateDoneUi = () => {
+    chip.textContent = st.done ? "✓ fertig" : "offen";
+    chip.className = "chip " + (st.done ? "done" : "open");
+    if (doneBox) doneBox.checked = !!st.done;
+    renderNav();
+    updateProgress();
+  };
+  // Fewer clicks for the reviewer: all four verdicts + read mode means done.
+  const autoDone = () => {
+    if (st.done || !st.readMode || !VERDICT_KEYS.every((k) => st[k])) return;
+    st.done = true;
+    save();
+    updateDoneUi();
+    updateReadWarn();
+  };
   const readRow = el("div", "verdict-row");
   readRow.appendChild(el("div", "verdict-label", "Wie gelesen?"));
   readRow.appendChild(makeSeg(
     [["page", "still"], ["spoken", "laut"], ["rapped", "gerappt"]],
     st.readMode,
-    (v) => { st.readMode = v; save(); updateReadWarn(); },
+    (v) => { st.readMode = v; save(); updateReadWarn(); autoDone(); },
     "Wie gelesen?"
   ));
   stage.appendChild(readRow);
@@ -473,7 +510,7 @@ function renderItem() {
     row.appendChild(makeSeg(
       [["pass", "passt"], ["concern", "hakt"], ["fail", "falsch"], ["uncertain", "weiß nicht"]],
       st[key],
-      (v) => { st[key] = v; save(); },
+      (v) => { st[key] = v; save(); autoDone(); },
       label
     ));
     stage.appendChild(row);
@@ -511,17 +548,14 @@ function renderItem() {
   stage.appendChild(withLabel("Notiz (was fällt auf?)", note));
 
   const doneLabel = el("label", "done-toggle");
-  const doneBox = el("input");
+  doneBox = el("input");
   doneBox.type = "checkbox";
   doneBox.checked = !!st.done;
   doneBox.addEventListener("change", () => {
     st.done = doneBox.checked;
     save();
-    chip.textContent = st.done ? "✓ fertig" : "offen";
-    chip.className = "chip " + (st.done ? "done" : "open");
     updateReadWarn();
-    renderNav();
-    updateProgress();
+    updateDoneUi();
   });
   doneLabel.appendChild(doneBox);
   doneLabel.appendChild(document.createTextNode("Diesen Text fertig angesehen"));

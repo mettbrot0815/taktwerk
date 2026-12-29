@@ -103,7 +103,8 @@
   <p class="lede" id="pack-lede" hidden>Acht kurze Deutschrap-Texte lesen, kurz einschätzen, fertig.
   Dauert ca. 15 Minuten. Alles bleibt in deinem Browser; am Ende Datei oder
   Text zurückschicken.</p>
-  <p class="muted" id="pack-links">Kurz auf Zeit? Sechs kleine Päckchen (ca. 3–5 Minuten):
+  <p class="muted" id="pack-links">Kurz auf Zeit? Sieben Päckchen:
+  <a href="native-review-quick-g.html"><strong>G – Kaliber + Zeugenzeile</strong> (ca. 7–8 Min., ein Formular)</a> ·
   <a href="native-review-quick-a.html">A</a> ·
   <a href="native-review-quick-b.html">B</a> ·
   <a href="native-review-quick-c.html">C</a> ·
@@ -130,9 +131,23 @@
       <div><label class="field-label" for="rev-date">Datum</label>
         <input type="date" id="rev-date"></div>
       <div><label class="field-label" for="rev-role">Rolle</label>
-        <input type="text" id="rev-role" maxlength="80" placeholder="z. B. Rapper / Liedtexter / Hörer"></div>
+        <input type="text" id="rev-role" list="role-options" maxlength="80" placeholder="z. B. Rapper / Liedtexter / Hörer">
+        <datalist id="role-options">
+          <option value="Hörer:in"></option>
+          <option value="Rapper:in"></option>
+          <option value="Liedtexter:in"></option>
+          <option value="Deutschlehrer:in"></option>
+          <option value="Journalist:in"></option>
+        </datalist></div>
       <div><label class="field-label" for="rev-region">Region / Varietät</label>
-        <input type="text" id="rev-region" maxlength="80" placeholder="z. B. Norddeutschland / Standarddeutsch"></div>
+        <input type="text" id="rev-region" list="region-options" maxlength="80" placeholder="z. B. Norddeutschland / Standarddeutsch">
+        <datalist id="region-options">
+          <option value="Norddeutschland / Standarddeutsch"></option>
+          <option value="Westdeutschland / Standarddeutsch"></option>
+          <option value="Süddeutschland / Standarddeutsch"></option>
+          <option value="Österreich / Standarddeutsch"></option>
+          <option value="Schweiz / Standarddeutsch"></option>
+        </datalist></div>
     </div>
     <div class="checkline">
       <input type="checkbox" id="rev-independent">
@@ -153,8 +168,9 @@
 
   <section class="card" id="review-card">
     <h2 id="review-heading" hidden>2 · Die acht Texte</h2>
-    <p class="muted">Text lesen, unten kurz einschätzen und abhaken. Der Fortschritt
-    bleibt gespeichert.</p>
+    <p class="muted">Text lesen, unten kurz einschätzen: Sobald „Wie gelesen?“ und alle
+    vier Einschätzungen gesetzt sind, gilt der Text automatisch als fertig. Der
+    Fortschritt bleibt gespeichert.</p>
     <nav class="item-nav" id="item-nav" aria-label="Texte auswählen"></nav>
     <div id="item-stage"></div>
     <div class="row">
@@ -165,11 +181,12 @@
 
   <section class="card" id="export-card">
     <h2>3 · Fertig? Antworten zurückgeben</h2>
-    <p class="muted">Datei herunterladen (JSON) oder Text kopieren und an die
-    Sitzungsleitung schicken. Eine Sprachnachricht mit deinen Antworten geht auch.</p>
+    <p class="muted">Am einfachsten: „Antworten als Text kopieren“ und den Text
+    zurückschicken – oder die JSON-Datei herunterladen. Eine Sprachnachricht mit
+    deinen Antworten geht auch.</p>
     <div class="row">
-      <button type="button" id="export-json" class="primary">Antworten herunterladen (JSON)</button>
-      <button type="button" id="copy-text">Antworten als Text kopieren</button>
+      <button type="button" id="copy-text" class="primary">Antworten als Text kopieren (am einfachsten)</button>
+      <button type="button" id="export-json">Antworten herunterladen (JSON)</button>
       <button type="button" id="reset-all">Alles zurücksetzen</button>
     </div>
     <p class="status" id="global-status" role="status" aria-live="polite"></p>
@@ -194,6 +211,10 @@ const PACK = (() => {
 })();
 const STORE_KEY = "taktwerk-native-review-v2" + (PACK.id ? ":" + PACK.id : "");
 if (PACK.title) document.title = PACK.title;
+if (PACK.id) {
+  const codeNode = document.getElementById("rev-code");
+  if (codeNode) codeNode.placeholder = "z. B. " + PACK.id.toUpperCase() + "1";
+}
 if (PACK.lede) {
   const node = document.getElementById("pack-lede");
   if (node) { node.textContent = PACK.lede; node.hidden = false; }
@@ -444,12 +465,28 @@ function renderItem() {
   const updateReadWarn = () => {
     if (readWarn) readWarn.hidden = !(st.done && !st.readMode);
   };
+  let doneBox = null;
+  const updateDoneUi = () => {
+    chip.textContent = st.done ? "✓ fertig" : "offen";
+    chip.className = "chip " + (st.done ? "done" : "open");
+    if (doneBox) doneBox.checked = !!st.done;
+    renderNav();
+    updateProgress();
+  };
+  // Fewer clicks for the reviewer: all four verdicts + read mode means done.
+  const autoDone = () => {
+    if (st.done || !st.readMode || !VERDICT_KEYS.every((k) => st[k])) return;
+    st.done = true;
+    save();
+    updateDoneUi();
+    updateReadWarn();
+  };
   const readRow = el("div", "verdict-row");
   readRow.appendChild(el("div", "verdict-label", "Wie gelesen?"));
   readRow.appendChild(makeSeg(
     [["page", "still"], ["spoken", "laut"], ["rapped", "gerappt"]],
     st.readMode,
-    (v) => { st.readMode = v; save(); updateReadWarn(); },
+    (v) => { st.readMode = v; save(); updateReadWarn(); autoDone(); },
     "Wie gelesen?"
   ));
   stage.appendChild(readRow);
@@ -473,7 +510,7 @@ function renderItem() {
     row.appendChild(makeSeg(
       [["pass", "passt"], ["concern", "hakt"], ["fail", "falsch"], ["uncertain", "weiß nicht"]],
       st[key],
-      (v) => { st[key] = v; save(); },
+      (v) => { st[key] = v; save(); autoDone(); },
       label
     ));
     stage.appendChild(row);
@@ -511,17 +548,14 @@ function renderItem() {
   stage.appendChild(withLabel("Notiz (was fällt auf?)", note));
 
   const doneLabel = el("label", "done-toggle");
-  const doneBox = el("input");
+  doneBox = el("input");
   doneBox.type = "checkbox";
   doneBox.checked = !!st.done;
   doneBox.addEventListener("change", () => {
     st.done = doneBox.checked;
     save();
-    chip.textContent = st.done ? "✓ fertig" : "offen";
-    chip.className = "chip " + (st.done ? "done" : "open");
     updateReadWarn();
-    renderNav();
-    updateProgress();
+    updateDoneUi();
   });
   doneLabel.appendChild(doneBox);
   doneLabel.appendChild(document.createTextNode("Diesen Text fertig angesehen"));
