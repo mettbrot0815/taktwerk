@@ -1,0 +1,4 @@
+demucs_python <TESTENV>\skills\taktwerk\tools\.venv-separate\Scripts\python.exe
+torch_cuda_available True auto_choice cuda
+separated_vocals <USERPROFILE>\AppData\Local\Temp\taktwerk-stems-qjaoaykc\htdemucs\speech\vocals.wav
+exists True bytes 1260116 elapsed_s 5.72

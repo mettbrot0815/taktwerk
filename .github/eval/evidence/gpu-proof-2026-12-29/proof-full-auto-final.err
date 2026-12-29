@@ -1,0 +1,1 @@
+note: faster-whisper CUDA unavailable (Library cublas64_12.dll is not found or cannot be loaded); using CPU int8 fallback
