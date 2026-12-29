@@ -36,11 +36,12 @@ jobs:
           python skills/taktwerk/scripts/pronunciation_sheet.py --self-test
           python skills/taktwerk/scripts/setup_tools.py --self-test
           python scripts/package.py --self-test
+          python scripts/release_notes.py --self-test
           python skills/taktwerk/scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
           python skills/taktwerk/scripts/check_song.py --verse-only examples/example-de-rap-16.txt
           python skills/taktwerk/scripts/check_jobs.py --strict examples/jobs-example.json
           python scripts/check_rap_examples.py
-          python docs/suno-v6-1-research/scripts/check_docs.py
+          python archive/suno-v6-1-research/scripts/check_docs.py
           python .github/eval/ranking/make_pack.py --self-test
           python .github/eval/ranking/make_pairs_pack.py --self-test
           python .github/eval/ranking/score_rankings.py --self-test
@@ -97,6 +98,11 @@ jobs:
           sha256sum taktwerk-*.zip > SHA256SUMS
           cat SHA256SUMS
           sha256sum -c SHA256SUMS
+      - name: Prepare release notes from CHANGELOG
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          python scripts/release_notes.py "$version" > dist/release-notes.md
+          cat dist/release-notes.md
       - name: Attest build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
@@ -110,8 +116,9 @@ jobs:
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
               --title "Taktwerk ${version}" \
-              --notes "Release assets for ${tag}. Verify SHA256SUMS and the build attestation: gh attestation verify taktwerk-${version}.zip --repo ${GITHUB_REPOSITORY}"
+              --notes-file dist/release-notes.md
           fi
           gh release upload "$tag" --repo "$GITHUB_REPOSITORY" --clobber \
             "dist/taktwerk-${version}.zip" dist/SHA256SUMS
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes-file dist/release-notes.md
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size) \(.digest)"'

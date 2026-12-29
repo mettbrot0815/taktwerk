@@ -44,10 +44,10 @@ Serve it from the repository root so links to `docs/` work (no install needed):
 
 ```bash
 python -m http.server 8000
-# open http://localhost:8000/docs/suno-v6-1-research/site/
+# open http://localhost:8000/archive/suno-v6-1-research/site/
 ```
 
-Or open `docs/suno-v6-1-research/site/index.html` directly in a browser (all features work from `file://`; clipboard copy may require the local server in some browsers).
+Or open `archive/suno-v6-1-research/site/index.html` directly in a browser (all features work from `file://`; clipboard copy may require the local server in some browsers).
 
 ## Documentation map
 
@@ -139,7 +139,7 @@ Known conflicts and unverified items are recorded in [`docs/01-models-and-access
 The checker uses only the Python standard library (Python 3.12+). From the repository root:
 
 ```bash
-python docs/suno-v6-1-research/scripts/check_docs.py
+python archive/suno-v6-1-research/scripts/check_docs.py
 ```
 
 ### Documentation checker (`scripts/check_docs.py`)
@@ -152,7 +152,7 @@ Runs static self-review:
 
 Optional live URL check (can be slow; some sites block bots):
 ```bash
-python docs/suno-v6-1-research/scripts/check_docs.py --urls
+python archive/suno-v6-1-research/scripts/check_docs.py --urls
 ```
 
 ---
@@ -165,7 +165,7 @@ When Suno ships a new release or changes pricing/limits:
 2. Add a dated entry to `docs/changelog.md` (both the documentation changelog and the v6-family history if applicable).
 3. Update `Last researched:` at the top of every touched doc and in this README.
 4. If a headline finding changes, update the corresponding slide copy in `site/index.html` and data arrays in `site/app.js`.
-5. Re-run `python docs/suno-v6-1-research/scripts/check_docs.py` (and optionally `--urls`).
+5. Re-run `python archive/suno-v6-1-research/scripts/check_docs.py` (and optionally `--urls`).
 6. If a previously unverified claim becomes official, or a conflict resolves, update the conflict registry in `docs/01-models-and-access.md` and `docs/changelog.md`.
 
 ---

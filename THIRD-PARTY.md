@@ -8,7 +8,7 @@ Policy: at most two bars per work, with the source and a note on what the
 quotation demonstrates. A private study corpus belongs in `study/`, which is
 gitignored and never distributed.
 
-The research pack under `docs/suno-v6-1-research/` and the public reviewer
+The research pack under `archive/suno-v6-1-research/` and the public reviewer
 pages also quote short passages from official Suno pages, third-party guides,
 community posts and reviews for criticism and analysis. Those quotations
 remain with their authors and are outside the CC BY 4.0 grant; product names

@@ -284,6 +284,33 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
             elif version and current.group(1) != version:
                 errors.append(f"pyproject version {current.group(1)} != SKILL.md version {version}")
 
+        # Active install guides and README release pointers must follow the
+        # canonical skill version. Historical mentions in CHANGELOG/HANDOVER are
+        # deliberately not scanned.
+        active_refs = (
+            ("README.md", repo / "README.md"),
+            ("PACKAGE-README.md", skill / "PACKAGE-README.md"),
+            ("TESTING.md", skill / "TESTING.md"),
+        )
+        for label, path in active_refs:
+            if not version or not path.exists():
+                continue
+            text = path.read_text(encoding="utf-8")
+            for tag in sorted(set(re.findall(r"@v(\d+\.\d+\.\d+)", text))):
+                if tag != version:
+                    errors.append(f"{label}: install tag v{tag} != SKILL.md version {version}")
+            if label == "README.md":
+                for tag in sorted(set(re.findall(r"/releases/tag/v(\d+\.\d+\.\d+)", text))):
+                    if tag != version:
+                        errors.append(
+                            f"README.md: release link v{tag} != SKILL.md version {version}"
+                        )
+                for tag in sorted(set(re.findall(r"taktwerk-(\d+\.\d+\.\d+)\.zip", text))):
+                    if tag != version:
+                        errors.append(
+                            f"README.md: attestation asset {tag} != SKILL.md version {version}"
+                        )
+
         genres = skill / "references" / "genres.md"
         if genres.exists():
             cards = len(re.findall(r"^### ", genres.read_text(encoding="utf-8"), re.M))
@@ -505,6 +532,30 @@ def self_test() -> int:
             encoding="utf-8",
         )
         assert not check_skill(index_skill)[0], check_skill(index_skill)[0]
+        # Project mode: active install pins and README release refs must match
+        # the canonical SKILL.md version, so a stale release pin fails CI.
+        stale = make("staleskill", _skill_text(name="staleskill"))
+        for required in ("LICENSE", "AGENTS.md"):
+            (stale / required).write_text("", encoding="utf-8")
+        (stale / "README.md").write_text(
+            "npx skills add example/taktwerk@v0.9.9 --global\n"
+            "Current: [v0.9.8](https://github.com/example/taktwerk/releases/tag/v0.9.8)\n"
+            "gh attestation verify taktwerk-0.9.7.zip --repo example/taktwerk\n",
+            encoding="utf-8",
+        )
+        (stale / "CHANGELOG.md").write_text("## 1.0.0\n\n- first\n", encoding="utf-8")
+        (stale / "HANDOVER.md").write_text("Version: 1.0.0, test\n", encoding="utf-8")
+        (stale / "pyproject.toml").write_text(
+            '[project]\nname = "x"\nversion = "1.0.0"\n', encoding="utf-8"
+        )
+        (stale / "PACKAGE-README.md").write_text("npx skills add x@v0.9.6\n", encoding="utf-8")
+        (stale / "TESTING.md").write_text("npx skills add x@v0.9.5\n", encoding="utf-8")
+        stale_errors = check_skill(stale, project=True)[0]
+        assert any("README.md: install tag v0.9.9" in e for e in stale_errors), stale_errors
+        assert any("README.md: release link v0.9.8" in e for e in stale_errors), stale_errors
+        assert any("README.md: attestation asset 0.9.7" in e for e in stale_errors), stale_errors
+        assert any("PACKAGE-README.md: install tag v0.9.6" in e for e in stale_errors), stale_errors
+        assert any("TESTING.md: install tag v0.9.5" in e for e in stale_errors), stale_errors
     print("self-test ok")
     return 0
 

@@ -216,7 +216,7 @@ swapped STYLE line.
   cookies, and does not support unofficial third-party "Suno APIs". The
   official route is the host's Suno connector/MCP after OAuth sign-in, or
   pasting the text into Suno. The repository's
-  `docs/suno-v6-1-research/` pack (research including unofficial providers)
+  `archive/suno-v6-1-research/` pack (research including unofficial providers)
   is historical documentation, not product guidance; verify current official
   help before spending.
 
