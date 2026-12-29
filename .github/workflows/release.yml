@@ -39,6 +39,7 @@ jobs:
           python scripts/release_notes.py --self-test
           python scripts/release_prep.py --self-test
           python scripts/release_prep.py --check
+          python scripts/release_evidence.py --self-test
           python .github/eval/brief-compliance/check_samples.py --self-test
           python .github/eval/brief-compliance/check_samples.py
           python .github/eval/anti-slop-guard/check_anti_slop_guard.py --self-test
@@ -128,3 +129,92 @@ jobs:
             "dist/taktwerk-${version}.zip" dist/SHA256SUMS
           gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --notes-file dist/release-notes.md
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size) \(.digest)"'
+      - name: Re-download published release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf dist/published && mkdir -p dist/published
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir dist/published
+          ls -l dist/published
+      - name: Verify published checksums and build attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          cd dist/published
+          sha256sum -c SHA256SUMS
+          for attempt in 1 2 3; do
+            if gh attestation verify "taktwerk-${version}.zip" --repo "$GITHUB_REPOSITORY"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "attestation verification failed after 3 attempts" >&2
+              exit 1
+            fi
+            sleep 5
+          done
+      - name: Run extracted self-tests from the published package
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          rm -rf dist/extracted
+          unzip -q "dist/published/taktwerk-${version}.zip" -d dist/extracted
+          cd dist/extracted/taktwerk
+          python -B scripts/validate_skill.py --self-test
+          python -B scripts/check_update.py --self-test
+          python -B scripts/check_song.py --self-test
+      - name: Clean install from the tag in a throwaway profile
+        env:
+          SKILLS_CLI: "1.12.2"
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          scratch="$(mktemp -d)"
+          export HOME="$scratch/home" XDG_CONFIG_HOME="$scratch/home/.config" npm_config_cache="$scratch/npm"
+          mkdir -p "$HOME"
+          npx --yes "skills@${SKILLS_CLI}" add "$GITHUB_REPOSITORY@${GITHUB_REF_NAME}" --agent claude-code --global -y --no-telemetry
+          installed="$HOME/.claude/skills/taktwerk"
+          test -f "$installed/SKILL.md"
+          test -d "$installed/references"
+          grep -q "version: \"${version}\"" "$installed/SKILL.md"
+          test ! -e "$installed/.github"
+          test ! -e "$installed/HANDOVER.md"
+          files="$(find "$installed" -type f | wc -l | tr -d ' ')"
+          refs="$(find "$installed/references" -name '*.md' | wc -l | tr -d ' ')"
+          {
+            echo "installed_files=${files}"
+            echo "installed_references=${refs}"
+          } >> "$GITHUB_ENV"
+      - name: Generate release evidence and update release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SKILLS_CLI: "1.12.2"
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          python -B scripts/release_evidence.py \
+            --tag "$GITHUB_REF_NAME" \
+            --commit "$(git rev-parse HEAD)" \
+            --repository "$GITHUB_REPOSITORY" \
+            --run-id "$GITHUB_RUN_ID" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --generated-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --package "dist/published/taktwerk-${version}.zip" \
+            --checksums dist/published/SHA256SUMS \
+            --client claude-code \
+            --skills-cli "$SKILLS_CLI" \
+            --installed-files "${installed_files:?missing installed_files}" \
+            --installed-references "${installed_references:?missing installed_references}" \
+            --json-out dist/release-evidence.json \
+            --markdown-out dist/release-evidence.md
+          cat dist/release-evidence.md >> "$GITHUB_STEP_SUMMARY"
+          gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber dist/release-evidence.json
+          {
+            cat dist/release-notes.md
+            printf '\n'
+            cat dist/release-evidence.md
+          } > dist/release-notes-final.md
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --notes-file dist/release-notes-final.md
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size) \(.digest)"'

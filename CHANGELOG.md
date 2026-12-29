@@ -10,6 +10,17 @@
 
 ## Unreleased
 
+- **Automated release verification and evidence (2026-12-29):** `release.yml`
+  now re-downloads the published assets after upload, verifies `SHA256SUMS`
+  and the build attestation, runs extracted validator/update/check_song
+  self-tests, performs a clean Skills CLI install from the tag, and runs new
+  maintainer-only `scripts/release_evidence.py` (stdlib, TDD `--self-test`) to
+  re-verify zip integrity, allowlist layout and checksum, upload
+  `release-evidence.json`, and append a verification block with run link,
+  package hash and install counts to the release notes and job summary.
+  `verify-release.yml` remains the read-only manual re-check workflow.
+  Wired into `validate.yml`, `release.yml`, `RELEASE.md` and README. No
+  shipped skill change.
 - **Brief-compliance suite expanded to 30 cases (2026-12-29):** added
   `B15`–`B30` with 12/8/12/8, 8/8/8/8 and 8/4/8/4 forms, English and
   German–English code-switch briefs, explicit forbidden-word lists, literal
