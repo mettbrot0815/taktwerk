@@ -191,6 +191,10 @@ Blockers for option 3, until explicitly closed:
       profile, writing a job summary. Record that run ID with the release
       evidence.
 - [ ] Never move or re-create a published tag; ship a new patch version instead.
+      **Recorded exception:** on 2026-12-29 an owner-authorized privacy rewrite
+      moved 34 tags (including v5.28.3, v5.28.4 and v5.29.0) to rewritten
+      commits with identical trees/assets. Do not treat tag moves as routine;
+      record any future exception in `CHANGELOG.md` and `HANDOVER.md`.
 
 ## 8. After publishing
 

@@ -19,14 +19,15 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
 ## 2. Version and release (2026-12-29)
 
-- **Current:** Version: 5.29.0, `main` `d8942e1` (PR #310/#311, bot); tag
-  `v5.29.0` (`0727a69`); release workflow `52494534307` passed; published
+- **Current:** Version: 5.29.0, post-rewrite `main` `c73d547`; moved tag
+  `v5.29.0` (`7d7dc247` -> `9ebbca52`); release workflow `52494534307` ran
+  pre-rewrite on the identical tree (asset digest unchanged); published
   2026-12-29T09:48:39Z. Asset 438,837 B, SHA-256 `929a7530…a590ba6`; 49 entries;
-  SHA256SUMS, attestation, extracted self-tests and clean throwaway install
-  (48 files, 20 references) verified; Pages `52494504256` passed. Broad DEEP
-  simplification; no Suno render/credits/GPU. Full record: `CHANGELOG.md`.
-- **Previous:** `v5.28.4` (tag -> `3968c2e`; workflow `52489655841`); verified;
-  archived GPU proof, Pages cleanup, release checks, bot merge.
+  SHA256SUMS, attestation, extracted self-tests and clean install verified.
+  Tags v5.28.3/v5.28.4/v5.29.0 moved; SHAs from 2026-12-23 changed. No Suno/
+  credits/GPU. Full record: `CHANGELOG.md`.
+- **Previous:** `v5.28.4` (re-tagged -> `cb7e75cc`; workflow `52489655841`);
+  verified; archived GPU proof, Pages cleanup, release checks, bot merge.
 
 ## 3. Evidence status and limits
 
@@ -71,11 +72,13 @@ relax silently.
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10
   raw GPU logs: `.github/eval/evidence/gpu-proof-2026-12-29/` (redacted,
   own-run; faster-whisper CUDA unproven).
-- **Privacy (still open):** 54 commits reachable from `main` at `3968c2e`
-  (45 author, 9 committer; incl. `41d81d2`, `7ca12a1`, `a16bfa7`, `591a601`;
-  later bot merges add none) carry a personal-domain address. Local commits/tags
-  use no-reply; bot merges add none, manual merges until private email is on.
-  Owner must enable private email, rewrite/purge with support, then verify zero.
+- **Privacy (rewrite done; Support purge pending):** 2026-12-29 `git-filter-repo`
+  rewrote all 46 branches and 48 tags, replacing two personal email addresses
+  with noreply; `main` `c73d547` and all branches/tags contain **zero** such
+  records. An older webmail address remained in 190 historical PR refs; **292
+  PRs** remain until the owner files a GitHub Support sensitive-data purge
+  ticket (old PR refs/cached views, e.g. old `54462c0`). Bot merges add none;
+  enable private email for future manual merges. See `SECURITY.md`.
 - **Declined / not run:** R2 collection, native read-aloud/rap, human render
   study and the native-labelled checker study were declined by the owner
   (2026-12-29); optional `beat_this` not added. No better-songs, native or
@@ -83,8 +86,9 @@ relax silently.
 
 ## 6. Owner actions requiring explicit approval
 
-1. **Privacy:** enable private email, rewrite/purge personal-domain history,
-   verify zero records on all refs; see `SECURITY.md`.
+1. **Privacy (remaining):** file the GitHub Support sensitive-data removal
+   ticket for 292 affected PRs/old cached views; enable private-email setting.
+   No rewrite left; see `SECURITY.md` and the workspace Support-ticket note.
 2. **Housekeeping (decided 2026-12-29):** keep the current opt-in G2P/audio
    stack frozen at its hash-locked pins; add no new optional tools; refresh only
    an affected lock for a concrete bug/security/OS need via the documented
