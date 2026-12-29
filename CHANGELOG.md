@@ -30,12 +30,15 @@
   sample generation hit provider rate limits); this is a structural regression
   test, not independent/native/quality evidence. Checker and self-test run in
   CI and release.
-- **Fresh-reader check:** the clean `Hektor` text and the reader prompt were
-  submitted to fresh subagents on 2026-12-29, but the provider rate-limited or
-  stalled every new run, so no new verdict returned. The audit's earlier fresh
-  reader on the same text returned `SHIP`, `HARD ERRORS: NONE` and no genuine
-  fixes (on the old `FIRST THREE FIXES` label); a post-rewrite rerun under the
-  current label remains an open verification gap, not a failed verdict.
+- **Fresh-reader check (mixed).** A fresh-context subagent on the clean
+  `Hektor` text, with the reader prompt unchanged, returned **REVISE**,
+  `HARD ERRORS: NONE`, and three line-level findings (Z. 32 tense mix in
+  "Und ich war der, der sagt"; Z. 57 regional "sacht" at a rhyme; Z. 29
+  appended "dafür"). The findings are specific rather than padded to three,
+  but the literal acceptance criterion (`SHIP`/`NONE` on the good DEEP text) is
+  **not met** in this rerun; the earlier audit reader had returned `SHIP`/
+  `NONE`. Parallel sample-generation subagents hit provider rate limits; this
+  reader report was delivered on retry and is recorded as a mixed result.
 
 ## 5.28.4 - 2026-12-29
 
