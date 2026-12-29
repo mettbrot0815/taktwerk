@@ -143,6 +143,11 @@ allowlisted. CI also runs a dedicated secret-scan job.
 
 Choose one, and write down why:
 
+**Cadence:** batch fixes into a release when a user-visible set is complete.
+Do not cut a tag for every wording change; keep the release PR, tag and
+evidence update together. Keep `HANDOVER.md` to one page and move history to
+`CHANGELOG.md` or `archive/`.
+
 1. Continue public work-in-progress, no tag.
 2. Verified maintenance release: tag and GitHub Release as an ordinary release;
    the project stays unfinished.
@@ -163,6 +168,9 @@ Blockers for option 3, until explicitly closed:
       matches `metadata.version`, builds the allowlist zip, writes
       `SHA256SUMS`, attests build provenance (`actions/attest-build-provenance`),
       and creates/updates the GitHub Release with the zip and `SHA256SUMS`.
+      It also re-runs canonical core validation, the docs check and the token
+      check before upload, and checks required package entries via the package
+      self-test instead of a hard-coded entry count.
       Wait for that workflow to pass; do not create a competing un-attested
       release asset by hand. Add the `CHANGELOG.md` entry as release notes if
       the generated note is too short.

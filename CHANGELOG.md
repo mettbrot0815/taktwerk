@@ -75,6 +75,14 @@
   allowlist, so a user's own notes no longer trigger a false update (self-test
   added). Dead `_whisper_runtime` and a stale CPU-only separation comment are
   removed.
+- **Governance and release-process fixes (A9).** `HANDOVER.md` reduced to a
+  one-page current state (115 lines) with the full pre-remediation handover
+  frozen as `archive/HANDOVER-2026-12-29.md`; the freeze section records the
+  unrecorded 5.27.0/5.28.0/5.28.1 gap and requires an owner exception before
+  A6 DEEP simplification. `release.yml` now installs the tokenizer pin, runs
+  canonical core validation + docs check + token check before building,
+  verifies required package entries without a hard-coded entry count, and
+  keeps package self-test coverage. `RELEASE.md` documents the batch cadence.
 
 ## 5.28.2 - 2026-12-29
 
