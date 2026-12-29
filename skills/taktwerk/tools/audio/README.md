@@ -40,9 +40,15 @@ installs the audio and transcription stacks together with phonemizer. Demucs
 4.1.0 is installed only with `--separate`, into `tools/.venv-separate`, with
 numpy 2.5.5 and either CUDA torch 2.16.0+cu132 (default when an NVIDIA GPU is
 present) or CPU-only torch 2.16.0 (fallback, or `--separate --cpu-only`).
-`take_check.py --device auto` (default) asks the relevant runtime whether CUDA
-is usable and prefers it, falling back to CPU; `--device cpu` or `--device cuda`
-forces one. Model downloads follow `--allow-model-download`. ffmpeg is optional: WAV and MP3 work through
+`take_check.py --device auto` (default) tries CUDA first and falls back to CPU
+when that path is unusable. Demucs picks CUDA when the separate venv's torch
+reports it usable (RTX 3060 CUDA proof, 2026-12-29). faster-whisper tries CUDA
+float16 when CTranslate2 reports a CUDA device and retries CPU int8 if CUDA
+load/run fails, with a stderr note; on the 2026-12-29 proof CTranslate2 CUDA
+needed `cublas64_12.dll` (absent in the current torch cu132/CPU-only main
+venv), so auto transcription/alignment fell back to CPU and succeeded.
+`--device cpu` or `--device cuda` forces one; explicit `cuda` surfaces the real
+error without fallback. Model downloads follow `--allow-model-download`. ffmpeg is optional: WAV and MP3 work through
 libsndfile in the pinned audio stack without it (the pinned optional-tools job
 runs an MP3 round-trip in
 `take_check.py --self-test`). `faster-whisper` bundles its own FFmpeg via PyAV,
