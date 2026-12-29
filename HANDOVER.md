@@ -22,13 +22,14 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-29)
 
-- **Current version:** Version: 5.28.1, prepared on branch
-  `fix/validate-reference-index-5281` 2026-12-29 (not merged, tagged or
-  released yet). Adds a validator guard that every `references/*.md` is listed
-  in the `SKILL.md` reference index, discoverability cross-links from
-  `delivery.md`/`craft.md`/`anti-slop.md`/`suno.md`, the v6-mini credit
-  wording fix, and this §7 sync. No checker behavior change; lean-STYLE stays
-  opt-in. No Suno render, credits or GPU compute.
+- **Current version:** Version: 5.28.1, merged on `main` 2026-12-29 as
+  `adc1f36` (PR #298); annotated tag `v5.28.1` (tag object `02497435` →
+  `adc1f36`); release workflow `52435618196` passed. Adds a validator guard
+  that every `references/*.md` is listed in the `SKILL.md` reference index,
+  discoverability cross-links from `delivery.md`/`craft.md`/`anti-slop.md`/
+  `suno.md`, the v6-mini credit wording fix, and the §7 sync. No checker
+  behavior change; lean-STYLE stays opt-in. No Suno render, credits or GPU
+  compute.
 - **Previous version:** 5.28.0, merged on `main` 2026-12-29 as
   `332502c` (PR #290); annotated tag `v5.28.0` (tag object `4a6ef2e` →
   `332502c`); release workflow `52434156400` passed. Adds
@@ -44,16 +45,17 @@ first; not part of any band, album, game or agency project.
   corrected, four anchor/trap errors plus native-word, register and
   tail-rhyme fixes applied); approved after review. Dictionary-checked, not a
   named human native-listener certification. See `CHANGELOG.md`.
-- **Latest published release: `v5.28.0`** (published 2026-12-29T02:35:00Z).
-  Asset `taktwerk-5.28.0.zip` is 425,793 bytes, SHA-256
-  `321451a81a507797434e065b0e3578d9c67bad3484d5576e1f5fb0fbec7996f9`
+- **Latest published release: `v5.28.1`** (published 2026-12-29T02:46:11Z).
+  Asset `taktwerk-5.28.1.zip` is 426,519 bytes, SHA-256
+  `0a0f32645f0bbe8fc1e2bdde08ed34bc974128b40cb92acfd11fd096f0b6e930`
   (`SHA256SUMS` matched; `gh attestation verify` passed); 46 entries;
-  extracted validator and check_update self-tests passed; manifest
-  `9ab43d69…a8d0`. Release notes carry the changelog, asset hash and limits.
-- **Release commit:** `332502c` on `main` (PR #290 merge; tag target). CI on
-  validated head `56a3b40` passed all four required checks (run
-  `52433920262`); post-merge `validate` run `52434149555` on `332502c` passed
-  all jobs; Pages deployment `52434147136` succeeded.
+  extracted validator, validator self-test and check_update self-test passed;
+  manifest `be8aa232…5f05`. Release notes carry the changelog, asset hash and
+  limits.
+- **Release commit:** `adc1f36` on `main` (PR #298 merge; tag target). CI on
+  validated head `292a449` passed all four required checks (run
+  `52435388483`); post-merge `validate` run `52435611041` on `adc1f36` passed
+  all jobs; Pages deployment `52435608895` succeeded.
 - **Earlier version:** 5.27.1, merged on `main` 2026-12-28 as
   `a00c72d` (PR #294); annotated tag `v5.27.1` (tag object `338b47bd` →
   `a00c72d`); release workflow `52404688220` passed. Fixes issue #291 (CUDA
