@@ -32,6 +32,17 @@
   promoting it would require updating `check_song.py`/`check_jobs.py`, their
   self-tests and existing references after a logged A/B. No Suno render,
   credits or GPU compute.
+- Release verification (2026-12-29): PR #298 final head `292a449` passed all
+  four required checks (run `52435388483`), merged to `main` as `adc1f36`
+  (2026-12-29T02:45:54Z); annotated tag `v5.28.1` (tag object `02497435` →
+  `adc1f36`); post-merge `validate` run `52435611041` passed all jobs; Pages
+  deployment `52435608895` succeeded; release workflow `52435618196` passed;
+  published 2026-12-29T02:46:11Z. `taktwerk-5.28.1.zip`: 426,519 bytes,
+  SHA-256
+  `0a0f32645f0bbe8fc1e2bdde08ed34bc974128b40cb92acfd11fd096f0b6e930`;
+  `SHA256SUMS` matched; attestation passed; 46 entries; extracted validator,
+  validator self-test and check_update self-test passed. No render, credits or
+  GPU compute.
 
 ## 5.28.0 - 2026-12-29
 
