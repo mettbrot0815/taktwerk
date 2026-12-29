@@ -220,6 +220,15 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
             for ref in sorted(set(REF_RE.findall(ref_file.read_text(encoding="utf-8")))):
                 if not (skill / ref).exists() and not (repo / ref).exists():
                     errors.append(f"{ref_file.name}: referenced file missing: {ref}")
+    if references_dir.is_dir():
+        # A reference file that no SKILL.md index bullet names is invisible to
+        # the agent even though it ships. Require every top-level reference to
+        # appear in backticks on a bullet line of the loaded body.
+        index_lines = [line for line in body.splitlines() if line.startswith("- ")]
+        for ref_file in sorted(references_dir.glob("*.md")):
+            marker = f"`{ref_file.name}`"
+            if not any(marker in line for line in index_lines):
+                errors.append(f"reference not listed in SKILL.md index: references/{ref_file.name}")
 
     version = metadata_version(text) or ""
     if not version:
@@ -438,7 +447,10 @@ def self_test() -> int:
         big_errors, big_stats = check_skill(big_skill)
         assert big_stats["tokens_est"] > 8000, big_stats
         assert any("8,000" in e for e in big_errors), big_errors
-        ref_in_reference = make("refskill2", _skill_text(name="refskill2"))
+        ref_in_reference = make(
+            "refskill2",
+            _skill_text(name="refskill2", extra="\n- `guide.md` — guide."),
+        )
         refs = ref_in_reference / "references"
         refs.mkdir()
         (refs / "guide.md").write_text("See scripts/nope.py for details.\n", encoding="utf-8")
@@ -455,7 +467,10 @@ def self_test() -> int:
             for e in check_skill(ref_in_reference, project=True)[0]
         )
         # Project mode: genre count in README must match genres.md cards.
-        project = make("projskill", _skill_text(name="projskill"))
+        project = make(
+            "projskill",
+            _skill_text(name="projskill", extra="\n- `genres.md` — genres."),
+        )
         for required in ("README.md", "LICENSE", "CHANGELOG.md", "AGENTS.md", "HANDOVER.md"):
             (project / required).write_text("", encoding="utf-8")
         (project / "README.md").write_text("This pack has 2 genre cards.\n", encoding="utf-8")
@@ -468,6 +483,27 @@ def self_test() -> int:
         (refs / "genres.md").write_text("# Genres\n\n### One\n", encoding="utf-8")
         project_errors = check_skill(project, project=True)[0]
         assert any("genre cards" in e for e in project_errors), project_errors
+        # Every shipped reference must be listed in the SKILL.md index; a
+        # forgotten entry must fail validation instead of silently shipping.
+        index_skill = make(
+            "indexskill",
+            _skill_text(name="indexskill", extra="\n- `alpha.md` — indexed."),
+        )
+        index_refs = index_skill / "references"
+        index_refs.mkdir()
+        (index_refs / "alpha.md").write_text("indexed\n", encoding="utf-8")
+        (index_refs / "beta.md").write_text("forgotten\n", encoding="utf-8")
+        index_errors = check_skill(index_skill)[0]
+        assert any("beta.md" in e and "not listed" in e for e in index_errors), index_errors
+        assert not any("alpha.md" in e for e in index_errors), index_errors
+        (index_skill / "SKILL.md").write_text(
+            _skill_text(
+                name="indexskill",
+                extra="\n- `alpha.md` — indexed.\n- `beta.md` — indexed.",
+            ),
+            encoding="utf-8",
+        )
+        assert not check_skill(index_skill)[0], check_skill(index_skill)[0]
     print("self-test ok")
     return 0
 

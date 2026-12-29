@@ -11,6 +11,10 @@ Diagnostics
 
 ## 1. Voice
 
+This section is about who speaks. For the vocal sound itself — register,
+timbre, articulation, flow — and what text cues can and cannot steer, see
+`stimmen.md`; for rare or lifted wording, see `wortschatz.md`.
+
 Decide four things before the first line and never drift:
 
 - **Who speaks.** A band, a character, a narrator, a dead man. Not "the

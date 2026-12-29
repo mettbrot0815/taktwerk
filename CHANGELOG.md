@@ -13,6 +13,26 @@
   return path (JSON still available). Header/pack links, `NATIVE-REVIEW.md`,
   invitation and owner-side tracker updated; no reviewer evidence added.
 
+## 5.28.1 - 2026-12-29
+
+- **Validator guard for the reference index (`scripts/validate_skill.py`).**
+  When a `references/` folder exists, every `references/*.md` must be named in
+  backticks on a bullet line of `SKILL.md` (the reference index); a shipped but
+  unlisted file now fails validation. Self-test covers both an unindexed file
+  (error) and the indexed form (pass). All 17 current references pass.
+- **Discoverability cross-links:** `delivery.md` §3/§6, `craft.md` §1,
+  `anti-slop.md` and `suno.md` §4 now point to `stimmen.md` / `wortschatz.md`.
+  Wording only; no behavior or default change.
+- **v6-mini wording fix:** the `suno.md` model table no longer calls it
+  "free": it is the Free-plan model and still uses credits (2 takes = 10).
+- **HANDOVER §7 sync:** optional-tools paragraph now reflects the 5.27.0
+  GPU-preferred default, the 5.27.1 CUDA-index fix, the still-unproven GPU
+  runtime path (proof deferred), and the 2026-12-29 model hash ledger (OT-10
+  closed). No checker behavior changed: lean-STYLE/wide-EXCLUDE remains opt-in;
+  promoting it would require updating `check_song.py`/`check_jobs.py`, their
+  self-tests and existing references after a logged A/B. No Suno render,
+  credits or GPU compute.
+
 ## 5.28.0 - 2026-12-29
 
 - **Voices reference (`references/stimmen.md`).** Adds natural German rap voice

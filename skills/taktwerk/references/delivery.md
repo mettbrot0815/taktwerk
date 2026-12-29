@@ -106,7 +106,8 @@ thinking. *(Practice/judgement.)*
 Suno responds to concrete production directions better than abstract mood
 adjectives (practice; see the delivery-verb row in `sources.md`), and its
 bracket cues are requests. Put mood into Style and a short concrete cue, and
-put feeling into the words through focus and phrasing.
+put feeling into the words through focus and phrasing. For natural German rap
+voice directions and the limits of text cues, see `stimmen.md`.
 
 ### From feeling to a concrete direction
 
@@ -234,7 +235,8 @@ alone on a line is a silent section or style cue; parentheses are sung; a
 bracket inside a lyric line is not a reliable direction. CAPS reads louder,
 `...` reads as pause or trailing, a line break as a breath point. v6.1 follows
 bracket cues more reliably than v6, but cues are still requests and can be
-ignored or merged.
+ignored or merged. For voice-direction cues (register, timbre, articulation,
+flow) and their limits, see `stimmen.md`.
 
 Turn the delivery map into a small number of concrete signs:
 

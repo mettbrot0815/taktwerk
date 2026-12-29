@@ -23,7 +23,7 @@ typography · Exclude · Pre-flight checklist
 | `v6` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); Suno's v6.1 FAQ explicitly says v6 remains in the picker (checked 2026-12-25). One live picker on 2026-12-18 showed no v6 (tier unrecorded); a Premier picker on 2026-12-22 included it | Legacy control. Use **only when the user explicitly requests v6** and the picker lists it. Earlier own runs made it the cleanest control for a dry single lead; that engineering tradeoff is not permission to override the default |
 | `v6-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22) | Exploration, genre switches, texture, less predictable; only on explicit user request |
 | `v6.1-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced with v6.1 | v6.1 improvements plus wider melodic variety per take **(reported)**; only when the user asks for exploration, not for a fixed brief |
-| `v6-mini` | All plans (v6 FAQ); pricing page lists it as Free's model | Fast and free; sketches and lyric tests |
+| `v6-mini` | All plans (v6 FAQ); pricing page lists it as Free's model | Fast; Free-plan model (still uses credits: 2 takes = 10); sketches and lyric tests |
 
 - **v6 replaced every older model for new generations.** Old songs stay
   playable, shareable, remixable and coverable, but new output uses the current v6 family.
@@ -279,7 +279,8 @@ The six-slot formula — language and voice, genre and tempo, instruments, vocal
 character, production, mood — lives in `genres.md` §1, including its rules for
 one lead genre, concrete production language, artist touchstones as a moderation
 risk (prefer traits; see `genres.md`), and keeping the prompt tight (120-300
-characters, 6-12 descriptors). Suno-specific rules:
+characters, 6-12 descriptors). For natural German rap voice directions and the
+limits of text cues vs. voice references, see `stimmen.md`. Suno-specific rules:
 - **No negations in Style.** "No reverb" is unreliable and sometimes produces
   the opposite. Use Exclude.
 - **No section directions in Style.** A whispered bridge belongs in the bridge

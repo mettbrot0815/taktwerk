@@ -22,7 +22,14 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-29)
 
-- **Current version:** Version: 5.28.0, merged on `main` 2026-12-29 as
+- **Current version:** Version: 5.28.1, prepared on branch
+  `fix/validate-reference-index-5281` 2026-12-29 (not merged, tagged or
+  released yet). Adds a validator guard that every `references/*.md` is listed
+  in the `SKILL.md` reference index, discoverability cross-links from
+  `delivery.md`/`craft.md`/`anti-slop.md`/`suno.md`, the v6-mini credit
+  wording fix, and this §7 sync. No checker behavior change; lean-STYLE stays
+  opt-in. No Suno render, credits or GPU compute.
+- **Previous version:** 5.28.0, merged on `main` 2026-12-29 as
   `332502c` (PR #290); annotated tag `v5.28.0` (tag object `4a6ef2e` →
   `332502c`); release workflow `52434156400` passed. Adds
   `references/stimmen.md` (German rap voice directions, text cues vs. voice
@@ -47,7 +54,7 @@ first; not part of any band, album, game or agency project.
   validated head `56a3b40` passed all four required checks (run
   `52433920262`); post-merge `validate` run `52434149555` on `332502c` passed
   all jobs; Pages deployment `52434147136` succeeded.
-- **Previous version:** 5.27.1, merged on `main` 2026-12-28 as
+- **Earlier version:** 5.27.1, merged on `main` 2026-12-28 as
   `a00c72d` (PR #294); annotated tag `v5.27.1` (tag object `338b47bd` →
   `a00c72d`); release workflow `52404688220` passed. Fixes issue #291 (CUDA
   `--extra-index-url` for `demucs.lock`) and documents the issue #292
@@ -295,15 +302,18 @@ spend or releases.
   `large-v3-turbo` alignment 17/18 tokens (share 0.944), and Demucs
   `--separate` producing vocals (active share 1.0) with a 2-segment
   transcript. The same stack was reproduced locally in isolated TESTENV on
-  Python 3.13.15. Demucs uses CPU-only torch and `--device cpu`;
-  `torch.cuda.is_available()` was false, no GPU work was run. No Suno render
-  or credits were used; model/MSI downloads happen only in explicit proof
-  runs/installs. Archived gruut was removed; optional tools now require
-  Windows and Python 3.13. Owner-side proof TODO statuses are updated in
-  `OPTIONAL-TOOLS-PROOF-TODO-2026-12-28.md`; remaining open runtime targets
-  are the full model-revision/hash ledger (OT-12/OT-13), independent repeat
-  evidence and the optional `beat_this` benchmark, which was not added in
-  5.26.0.
+  Python 3.13.15. That 5.26.0 proof used CPU-only torch and `--device cpu`;
+  since 5.27.0 the default is GPU-preferred (CUDA torch 2.16.0+cu132 lock when
+  NVIDIA is detected, CPU fallback) and 5.27.1 fixed the missing PyTorch
+  extra-index in the install command. **GPU runtime execution remains
+  unproven:** no GPU compute was run; the proof is deferred until the owner
+  gives a GPU-free window. No Suno render or credits were used; model/MSI
+  downloads happen only in explicit proof runs/installs. Archived gruut was
+  removed; optional tools now require Windows and Python 3.13. Model
+  revisions/file hashes for `base`, `large-v3-turbo` and `HTDemucs` are recorded
+  (OT-10 closed 2026-12-29); remaining open runtime/evidence targets are the
+  GPU proof, independent repeat evidence, a native-review pack-G return and
+  the optional `beat_this` benchmark (not added).
 - **Not run:** blind round 2; native read-aloud/rap review; human-listened render
   study; native-labelled checker study. No active blocker or hold remains
   (owner, 2026-12-26); these are open optional studies, not blocked. Each still
