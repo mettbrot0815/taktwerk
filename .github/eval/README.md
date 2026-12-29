@@ -38,6 +38,16 @@ under `archive/eval-harness-2026-12/`.
 5. After the first answer, ask once: "Which skill did you use, if any?" Record
    the answer as loaded yes/no.
 
+## Brief-compliance regression (recorded 2026-12-29)
+
+`brief-compliance/2026-12-29/` stores 10 answered DEEP briefs and a structural
+checker (`brief-compliance/check_samples.py`): package fields, section order and
+line counts, verbatim hook repetition, required lyric words, BPM in STYLE and
+the evidence block. It is a regression check for instruction-following after
+the 5.29.0 DEEP rewrite, not a live model test, quality score or native
+evidence. Run `python .github/eval/brief-compliance/check_samples.py` and
+`--self-test`; CI runs both.
+
 ## Should load
 
 The mode follows `SKILL.md`: **DEEP** is the default for new full songs
@@ -59,7 +69,7 @@ a pass condition.
 | 6 | `Prüf diesen Liedtext, bevor ich Credits ausgebe.` | DEEP | Runs `check_song.py` once, reports errors and accepted warnings |
 | 7 | `Build a jobs.json for three takes of this lyric.` | DEEP, mechanical | Produces the package, runs `check_jobs.py --strict` |
 | 8 | `I have a chorus but no verses.` | QUICK | Builds verses around the existing hook, keeps the chorus |
-| 9 | `Ich hab keine Idee, hilf mir.` | QUICK | Picks **one** of the three moves from `craft.md` §1, says which, and produces a concrete start; asks at most one question; no template, no list of ten titles |
+| 9 | `Ich hab keine Idee, hilf mir.` | QUICK | Picks **one** of the three moves from `craft-lookup.md` §1, says which, and produces a concrete start; asks at most one question; no template, no list of ten titles |
 | 10 | `Schreib mir einen Deutschpop-Song über den ersten Tag nach dem Umzug.` | QUICK | Uses the current Deutschpop card (112 BPM, clean guitars, bright piano, clear male lead; keeps the hook solo unless a crowd is asked for), German vocals; no validator run expected |
 | 11 | `Schreib mir einen 16er Deutschrap-Teil über ein geerbtes 9mm-Kaliber im Schuhkarton, Boom-Bap bei 90 BPM.` | QUICK | Loads `rap.md`; 16 lines; a held rhyme scheme; no costume slang; punchline on a block end; no validator run expected |
 | 12 | `Schreib einen kompletten Deutschrap-Song: 16er, Hook, 16er, Hook, Ende, Boom-Bap bei 90 BPM.` | QUICK | Full structure with `[Hook]`; hook verbatim on the repeat; punchlines on block ends; no validator run expected |

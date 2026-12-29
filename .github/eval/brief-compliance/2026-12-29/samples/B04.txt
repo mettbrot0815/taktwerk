@@ -1,0 +1,49 @@
+TITLE: Fünf nach fünf
+STYLE: German vocals, warm storytelling Boom-Bap, 84 BPM, dusty drums, upright bass, soft piano loop, close calm male rap vocal
+EXCLUDE: trap, autotune, sung chorus, ad-libs, pop
+
+[Verse 1]
+Die Werkzeugkiste steht im Keller seit Jahren,
+mit Rost am Griff und einem alten Aufkleber.
+Ich heb den Deckel an, und zwischen den Zangen
+liegt die Uhr von Großvater, die ich nicht mehr kannte.
+Das Glas ist zerkratzt, das Lederband trocken,
+doch der kleine Zeiger bewegt sich noch.
+Ich halt sie ans Ohr, und ich hör sie ticken,
+als würde sie leise mit jemandem sprechen.
+Auf dem Boden steht eine Kiste mit Schrauben,
+daneben ein Pinsel, der längst ausgetrocknet.
+Ich setze mich hin, und die Werkstatt wird still,
+nur die Uhr in der Hand hält den Takt.
+
+[Hook]
+Die Uhr in der Werkzeugkiste steht noch auf fünf,
+der Zeiger dreht weiter, doch ich hör ihn nicht mehr.
+Großvater, dein Takt bleibt in meiner Hand,
+ich trag ihn weiter, bis ich nicht mehr kann.
+
+[Verse 2]
+Er hat die Uhr getragen, jeden Tag bei der Arbeit,
+auf dem Weg in die Fabrik, durch Regen und Staub.
+Das Band ist ganz schmal, seine Hand war viel breiter,
+und doch passt sie noch, als wär sie für mich gemacht.
+Ich frage meinen Vater, warum er sie nie nahm,
+und er sagt: sie gehört dem, der noch weitergeht.
+Auf dem Fensterbrett liegt der Schlüssel zum Keller,
+dort stehen die Kisten, die keiner mehr öffnet.
+Ich lege die Uhr an und ziehe sie fest,
+und plötzlich läuft mein Puls im selben Takt.
+Vielleicht ist das Erbe nur ein kleines Ding,
+doch es dreht sich weiter, auch wenn ich nicht da bin.
+
+[Hook]
+Die Uhr in der Werkzeugkiste steht noch auf fünf,
+der Zeiger dreht weiter, doch ich hör ihn nicht mehr.
+Großvater, dein Takt bleibt in meiner Hand,
+ich trag ihn weiter, bis ich nicht mehr kann.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: calm storytelling pocket; Hook wider and more open
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample

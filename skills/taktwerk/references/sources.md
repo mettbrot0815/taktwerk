@@ -367,10 +367,10 @@ it as proof.
 | Concreteness of popular lyrics fell from the mid-1960s to the 1990s and rose afterwards | Choi & Downie (2019), DLfM, https://doi.org/10.1145/3358664.3358673 | Peer-reviewed; English, trend not monotonic |
 | Songkorpus: more than 15,000 contemporary German pop lyrics, POS/lemma/NER annotated, public research portal and KorAP instance; copyright-protected, not redistributable | Schneider (2020), LREC, https://aclanthology.org/2020.lrec-1.105 ; https://songkorpus.de/ | Academic corpus; available for future calibration, not used in the skill |
 
-- Rap bar/flow/syllable ranges, the `-en` threshold, punchline distribution and
-  the slang ranking in `rap.md` are **editorial judgement**, not measured scene
+- Rap bar/flow/syllable ranges, the `-en` threshold (`rap-lookup.md` §5),
+  punchline distribution and the slang ranking in `rap.md` are **editorial judgement**, not measured scene
   standards. The file labels them; do not promote them to facts in `sources.md`.
-- The listening shelf in `rap.md` §14 spans 1980–2025 and several lineages; it
+- The listening shelf in `rap-lookup.md` §14 spans 1980–2025 and several lineages; it
   is an orientation, not a canon. A track's existence is not evidence that a
   named technique occurs in it, and no timestamps are invented. Individual dates
   follow the named artist's Wikipedia entry or the release listing; the overview

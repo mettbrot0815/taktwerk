@@ -1,0 +1,65 @@
+TITLE: Sonntag im Pott
+STYLE: German vocals, G-Funk, 94 BPM, warm synth lead, funky bass, relaxed drums, laid-back male rap vocal
+EXCLUDE: trap, autotune, sung chorus, ad-libs, pop
+
+[Verse 1]
+Der Motor läuft warm, wir fahren ohne Ziel,
+die Fenster sind unten, der Asphalt glänzt im Licht.
+Vorbei an den Zechen, vorbei an den Gärten,
+wo die Wäsche im Wind wie ein Segel hängt.
+Die Straße ist lang, und der Himmel ist weit,
+wir reden nicht viel, wir hören den Beat.
+Im Rückspiegel schrumpft die alte Fabrik,
+und ein Zug fährt vorbei, als wär es ein Gruß.
+Ich hab hier gelernt, was Geduld bedeutet,
+und dass ein Weg oft erst später beginnt.
+Die Sonne steht tief überm Schacht und dem Zaun,
+und die Schatten der Bäume liegen auf dem Asphalt.
+Wir halten an einer Bude am Rand,
+und trinken den Kaffee, als wär es ein Fest.
+Die Leute nicken, wir kennen uns nicht,
+doch wir teilen den Sonntag und das gleiche Licht.
+
+[Hook]
+Sonntag im Ruhrgebiet, die Straßen sind weit,
+wir fahren durch den Pott, die Sonne brennt heiß.
+Kein Plan für die Nacht, nur Tank und ein Lied,
+und der Himmel überm Schacht ist so weit.
+Sonntag im Ruhrgebiet, wir halten nicht an,
+die Stadt zieht vorbei wie ein alter Bekannter.
+Wir reden vom Glück und vom Zechenstahl,
+und der Tag ist ein Lied, das uns keiner nimmt.
+
+[Verse 2]
+Mein Großvater saß hier am selben Kanal,
+mit einer Thermoskanne und der Zeitung im Arm.
+Er sagt, das Glück ist kein ferner Ort,
+es liegt auf dem Beifahrersitz, wenn du fährst.
+Ich schau aus dem Fenster und seh die Häuser,
+die grauen Fassaden, die Wäsche im Hof.
+Hier wohnt die Erinnerung in jeder Straße,
+und der Wind trägt die Namen von früher davon.
+Wir biegen nach links, an der alten Tankstelle,
+wo der Preis noch mit Kreide geschrieben steht.
+Die Musik ist laut, aber niemand stört sich,
+weil der Sonntag uns allen gehört.
+Ein Hund bellt am Zaun, ein Fahrrad klingelt,
+und ein Kind malt ein Haus auf die Wand.
+Wir fahren weiter, ohne zu wissen wohin,
+weil das Ziel heute nicht so wichtig ist.
+
+[Hook]
+Sonntag im Ruhrgebiet, die Straßen sind weit,
+wir fahren durch den Pott, die Sonne brennt heiß.
+Kein Plan für die Nacht, nur Tank und ein Lied,
+und der Himmel überm Schacht ist so weit.
+Sonntag im Ruhrgebiet, wir halten nicht an,
+die Stadt zieht vorbei wie ein alter Bekannter.
+Wir reden vom Glück und vom Zechenstahl,
+und der Tag ist ein Lied, das uns keiner nimmt.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: laid-back Sunday cruise pocket; Hook relaxed
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample

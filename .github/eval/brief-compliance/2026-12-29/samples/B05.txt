@@ -1,0 +1,65 @@
+TITLE: Geprobte Entschuldigung
+STYLE: German vocals, storytelling Boom-Bap, 96 BPM, dry drums, warm bass, muted guitar, close calm male rap vocal
+EXCLUDE: trap, autotune, sung chorus, ad-libs, pop
+
+[Verse 1]
+Du stehst an der Tür mit einem Blumenstrauß,
+und dein Blick sagt, du hast alles geübt.
+Du nennst meinen Namen, als wär er ein Versprechen,
+doch ich kenn deine Pausen, bevor sie kommen.
+Du sagst, es tut dir leid, und du schaust auf den Boden,
+und wartest auf meine Antwort, wie ein Schauspieler aufs Zeichen.
+Ich seh die Worte, wie sie in deinem Kopf stehen,
+und weiß, dass du sie nicht zum ersten Mal sagst.
+Du hast sie vor dem Spiegel gesprochen, das spür ich,
+jede Betonung sitzt, jedes Zittern ist geplant.
+Du willst, dass ich glaube, es wäre das erste Mal,
+doch ich kenne deine Hände, wenn sie die Wahrheit verlassen.
+Vor drei Jahren hab ich noch an deine Lippen geglaubt,
+heute hör ich nur die Pause, die du dazwischen machst.
+Ich stell mir vor, du gehst nach Hause und übst weiter,
+bis die Entschuldigung so gut ist, dass sie keiner mehr braucht.
+
+[Hook]
+Deine Entschuldigung klingt wie ein fremdes Lied,
+du hast sie geprobt, bevor du sie mir gibst.
+Deine Lippen bewegen sich, doch ich hör nur den Wind,
+der sagt, dass wir längst nicht mehr dieselben sind.
+Deine Entschuldigung ist ein zauberschönes Wort,
+doch ich kenne den Regisseur und seinen Ort.
+Du spielst es gut, doch ich sitz nicht mehr im Saal,
+ich hab den Vorhang gesehn und kenne Schluss und Wahl.
+
+[Verse 2]
+Ich hab gewartet, dass du irgendwann ehrlich bist,
+und dass die Worte nicht aus deinem Kopf, sondern aus dir kommen.
+Doch jede Begegnung war eine kleine Bühne,
+und ich war der, der am Ende Applaus gibt.
+Du fragst, was ich noch will, ich will gar nicht viel,
+nur eine Pause, die nicht schon vorher geschrieben ist.
+Ich will nicht hören, wie gut du es meinst,
+ich will sehen, dass du bleibst, wenn niemand zuschaut.
+Aber du stehst schon wieder an der Tür und suchst den Ausgang,
+und hältst den Strauß wie eine Entschuldigung, die nicht herauskommt.
+Ich hab keine Wut mehr, ich hab nur noch mein Tempo,
+und mein Tempo ist langsam, und es gehört mir.
+Geh raus, mach dein Licht aus, ich bleib hier sitzen,
+bis der Regen die Straße wieder ehrlich macht.
+Und wenn du wieder klopfst, dann bring keine Worte mit,
+bring nichts, was du vorher schon geübt hast.
+
+[Hook]
+Deine Entschuldigung klingt wie ein fremdes Lied,
+du hast sie geprobt, bevor du sie mir gibst.
+Deine Lippen bewegen sich, doch ich hör nur den Wind,
+der sagt, dass wir längst nicht mehr dieselben sind.
+Deine Entschuldigung ist ein zauberschönes Wort,
+doch ich kenne den Regisseur und seinen Ort.
+Du spielst es gut, doch ich sitz nicht mehr im Saal,
+ich hab den Vorhang gesehn und kenne Schluss und Wahl.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: slow, level storytelling pocket; Hook dry and measured
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample

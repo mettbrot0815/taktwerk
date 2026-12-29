@@ -1,5 +1,42 @@
 # Changelog
 
+## 5.29.0 - 2026-12-29
+
+- **DEEP simplification (A6 broad, owner-approved 2026-12-29).** DEEP now has
+  a compact default read set: this file's `SKILL.md`, `craft.md`, `delivery.md`
+  and `rap.md` for rap. Detailed material moved without deletion into on-demand
+  lookup references: `craft-lookup.md` (idea starters, length math,
+  prosody/melody, German rhyme names, registers, anti-slop detail, diagnostics),
+  `rap-lookup.md` (rhyme tables, `-en`, cheap-rhyme diagnostics, Binnenreim,
+  scene, regional markers, listening, checker limits, Suno bridge) and
+  `delivery-lookup.md` (pocket vocabulary, contraction forms, checklist).
+  Default core load is **18,038 cl100k tokens** versus 33,700 before
+  (**-46.5%**); even including the optional reader and
+  quality guide the loaded set is 23,309 (**-30.8%**). `german-rap-quality.md`,
+  `anti-slop.md`, `audit-checklist.md` and `subagent-review.md` are on-demand.
+- **Optional reader and checklist.** A fresh-context second reader is optional
+  for good text (record `second reader skipped: <reason>`), uses a different
+  model family when the host offers a choice, and remains advisory; the
+  114-item checklist is an optional diagnostic, not a DEEP gate. `SKILL.md`,
+  `subagent-review.md`, `review.md`, `audit-checklist.md`, `README.md`,
+  `TESTING.md` and `PACKAGE-README.md` updated. `HIGHEST-IMPACT FIXES` remains
+  capped at three with `NONE` valid.
+- **10-case brief-compliance regression test.** Recorded 10 structural DEEP
+  sample responses for fixed briefs under
+  `.github/eval/brief-compliance/2026-12-29/` with a deterministic checker
+  (`check_samples.py`): package fields, section order/lengths, verbatim hook
+  repetition, required lyric words, BPM and the evidence block. The recorded
+  samples were authored in the lead context on 2026-12-29 (parallel independent
+  sample generation hit provider rate limits); this is a structural regression
+  test, not independent/native/quality evidence. Checker and self-test run in
+  CI and release.
+- **Fresh-reader check:** the clean `Hektor` text and the reader prompt were
+  submitted to fresh subagents on 2026-12-29, but the provider rate-limited or
+  stalled every new run, so no new verdict returned. The audit's earlier fresh
+  reader on the same text returned `SHIP`, `HARD ERRORS: NONE` and no genuine
+  fixes (on the old `FIRST THREE FIXES` label); a post-rewrite rerun under the
+  current label remains an open verification gap, not a failed verdict.
+
 ## 5.28.4 - 2026-12-29
 
 - **GPU proof raw artifacts archived (2026-12-29; evidence only, no skill

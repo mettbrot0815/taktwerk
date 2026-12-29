@@ -1,0 +1,65 @@
+TITLE: Verlorenes Ticket
+STYLE: German vocals, dark Trap, 100 BPM, deep 808 bass, tight hi-hats, sad piano loop, close male rap vocal, controlled energy
+EXCLUDE: autotune, sung chorus, ad-libs, pop
+
+[Verse 1]
+Ich such in der Jacke, in der Tasche, im Regal,
+das Ticket ist weg, und der Tag ist schon grau.
+Das Stadion liegt am anderen Ende der Stadt,
+und ich hör schon den Lärm, als wär ich dabei.
+Ich hab es im Bus verloren, glaub ich,
+zwischen Sitzreihe und einem Kaugummi.
+Vielleicht liegt es im Flur, wo die Schuhe stehen,
+vielleicht hat es der Wind in den Hof geweht.
+Ich ruf meine Freunde an, doch keiner geht ran,
+und ich stell mir vor, wie sie ohne mich feiern.
+Die Fahne im Fenster hängt schief und grau,
+und der Fernseher läuft, als wär es ein Trost.
+Ich hab das Ticket bezahlt, mit Geld, das ich nicht hatte,
+und jetzt sitz ich hier und schau auf die Wand.
+Im Radio sagen sie, das Spiel ist ausverkauft,
+und ich lach, weil ich genau weiß, wo ich wär.
+
+[Hook]
+Das Ticket ist weg, doch der Weg ist noch da,
+ich lauf durch die Straßen, als wär ich im Stadion.
+Das Stadion ruft, doch ich hab keinen Platz,
+und trotzdem hör ich, wie der Chor für mich singt.
+Verlorenes Ticket, verlorener Tag,
+ich bleib nicht sitzen, ich geh meinen Weg.
+Die Fahne hängt schief, doch der Himmel ist weit,
+und irgendwo da drüben beginnt das Spiel.
+
+[Verse 2]
+Ich komm an der Absperrung vorbei, wo die Ordner stehn,
+und einer schaut mich an, als kennt er mein Gesicht.
+Ich sag, ich hab kein Ticket, ich will nur kurz rein,
+und er lacht und sagt, das machen hier viele.
+Ich bleib am Zaun stehn und schau auf die Tribüne,
+wie die Lichter angehn und die Menge sich hebt.
+Ein Junge neben mir hat ein Trikot an,
+und er singt die Hymne lauter als ich.
+Ich stell mir vor, wie es wär, wenn ich drin wär,
+und merke, dass ich längst schon mitsinge.
+Die ersten Minuten sind vorbei, ich hör nur den Chor,
+und die Angriffe rollen wie ein dunkles Meer.
+Mein Handy vibriert, ein Freund schreibt: Wo bist du?
+Ich schreib: Vor der Tür, aber ich bin da.
+Ein Tor fällt, die Menge bebt, ich spür es im Boden,
+und für eine Sekunde gehört mir das Stadion.
+
+[Hook]
+Das Ticket ist weg, doch der Weg ist noch da,
+ich lauf durch die Straßen, als wär ich im Stadion.
+Das Stadion ruft, doch ich hab keinen Platz,
+und trotzdem hör ich, wie der Chor für mich singt.
+Verlorenes Ticket, verlorener Tag,
+ich bleib nicht sitzen, ich geh meinen Weg.
+Die Fahne hängt schief, doch der Himmel ist weit,
+und irgendwo da drüben beginnt das Spiel.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: restless Trap pocket; Hook wider and louder
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample
