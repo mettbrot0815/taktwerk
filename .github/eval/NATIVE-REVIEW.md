@@ -94,18 +94,19 @@ neutral instead of guessing. Passages show line numbers; "Reime &
 Annotationen" reads "Reimklang / -design (keine Annotation)" on items without
 formal rhyme annotations. The detailed questions and annotation checks sit in
 a collapsed help block; progress saving and JSON/text export stay local. The
-export JSON keeps the v2 schema and adds `pack` (`full` or `a`–`e`),
-`pageRevision` (`2026-12-23-r3` for the current revision; earlier revisions
-were `2026-12-23-r2` questionnaire and `2026-12-23` errata) and reviewer
+export JSON keeps the v2 schema and adds `pack` (`full` or `a`–`g`),
+`pageRevision` (`2026-12-29-r4` for the current revision; earlier revisions
+were `2026-12-23-r3` pack layout, `2026-12-23-r2` questionnaire and
+`2026-12-23` errata) and reviewer
 `writeUpHelp`; the
 export confirms missing metadata or a blank read mode before downloading and
 the filename includes the pack. CI checks the generated copy with `--check`
 and `--self-test`. Do not send `RESULTS.md` or the audit files before
 submission either.
 
-**Quick packs (2026-12-23, one text or two short texts each, ca. 3–5 minutes).**
+**Quick packs (A–F from 2026-12-23; G added 2026-12-29; ca. 3–8 minutes).**
 A reviewer does not have to read all eight items in one sitting. The same
-generator builds six standalone pages with the same v2 export schema,
+generator builds seven standalone pages with the same v2 export schema,
 reviewer fields, read-mode choice, four verdicts and optional note:
 
 | Pack | Page | Items | Approx. |
@@ -116,9 +117,19 @@ reviewer fields, read-mode choice, four verdicts and optional note:
 | D | `native-review-quick-d.html` | Kaliber | 4–5 min |
 | E | `native-review-quick-e.html` | Zeugenzeile | 3–4 min |
 | F | `native-review-quick-f.html` | Technik §6 | 3 min |
+| G | `native-review-quick-g.html` | Kaliber + Zeugenzeile (die zwei offenen Texte, ein Formular) | 7–8 min |
 
 Hosted URLs use the same base:
 `https://mettbrot0815.github.io/taktwerk/native-review-quick-a.html` (etc.).
+**Current priority (2026-12-29, repo v5.27.1): send pack G to a new independent
+native reviewer.** One reviewer completing G supplies a full current-text
+record for both Kaliber and Zeugenzeile from a single export, closing both
+remaining gaps without opening D and E separately. The texts and questions are
+unchanged from r3; this is a pack-layout + reviewer-UX revision only. Pack G
+also pre-suggests a reviewer code (e.g. `G1`), offers role/region suggestions,
+auto-marks an item done once "Wie gelesen?" plus all four verdicts are set, and
+makes "Antworten als Text kopieren" the primary return path; JSON stays
+available. Existing A–F links and old returns remain valid.
 Send one pack link per person; a pack export counts only for the items it
 contains. Every item still needs three independent reviewer records, and every
 return is labelled by read mode (`still` page / `laut` spoken / `gerappt`
@@ -331,6 +342,18 @@ a missing value: a blank stays "not answered".
   §1 + §2, ~3 min) and **F** (Technik §6, ~3 min), giving six quick packs
   A–F; header links and `NATIVE-REVIEW.md` §3 updated. The old two-item C
   page (6–8 min) is replaced; no quick-pack returns existed.
+- Pack layout + reviewer-UX revision `2026-12-29-r4` (no lyric or
+  question-text change; current repo state v5.27.1; page revision
+  `2026-12-29-r4`): added quick pack **G — Kaliber + Zeugenzeile** (the two
+  items that still need one full independent current-text record each) as a
+  single combined form/export (~7–8 min); header links, §3 table and the
+  owner-side invitation/tracker updated. Reviewer page ease-of-use changes:
+  pack-specific reviewer-code placeholder (e.g. `G1`), role/region suggestion
+  lists (free text still allowed), automatic "fertig" marking once read mode
+  and all four verdicts are set (the manual checkbox stays available), and the
+  copy-text return made primary with JSON remaining available. Existing
+  returns and A–F evidence are unchanged; this adds no reviewer record or
+  coverage claim.
 - Coverage wording guardrail: whenever the six items' count is quoted, keep
   the qualifiers - three independent reviewer records, one metadata-incomplete
   free-text record with AI-assisted write-up, page/unspecified-read only,
