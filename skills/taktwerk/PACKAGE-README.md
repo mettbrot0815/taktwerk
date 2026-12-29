@@ -128,13 +128,17 @@ taktwerk/
 
 ## What it does not do
 
-- No Suno API calls. It writes text; you paste it into Suno. The core's one
-  opt-in network call is `python scripts/check_update.py`, a read-only version,
-  text and shipped-files manifest check. Optional tool installs use the
-  network only after your explicit yes.
+- No Suno API client and no keys. It writes text; renders happen only through
+  your host's Suno tooling (for example Suno MCP) after an explicit go, or you
+  paste the text into Suno. The core's one opt-in network call is
+  `python scripts/check_update.py`, a read-only version, text and
+  shipped-files manifest check. Optional tool installs use the network only
+  after your explicit yes.
 - No hidden renders or charges. Every generation needs a fresh explicit go
   after the agent names the cost and count; the reply reports credits
   before → after and stops to ask when the drop is larger than expected.
+  These are workflow rules, not technical enforcement; the host's tool
+  approvals remain the enforcement layer.
 - It does not promise that a tag will be obeyed.
 - Syllable counts are approximate. `check_song.py` does not analyse rhyme and
   its language warnings are spot checks over short lists. `rhyme_lab.py` finds

@@ -1,6 +1,6 @@
 # Known issues and evidence limits
 
-Last checked: 2026-12-28. This is the dated register behind the warning block
+Last checked: 2026-12-29. This is the dated register behind the warning block
 in `SKILL.md`. Facts trace to a row in `sources.md` or to the repository's own
 records; practice is labelled practice; judgement is opinion. Suno changes
 models, the picker and prices faster than a text file. If anything here decides
@@ -9,11 +9,13 @@ spending, recheck it on your own account.
 ## 1. Model default, picker and v6.1 vocal stacking
 
 - **Use v6.1 by default; change the model only on the user's explicit request
-  (product rule).** Paid plans start on v6.1, the current precision model.
-  v6.1-wild/v6-wild are exploration choices and also need the user's request.
-  Earlier own runs made v6 the cleaner control for a dry single lead, but that
-  performance tradeoff is evidence to discuss, not permission to override the
-  account default or silently downgrade. On Free, v6-mini is the only model.
+  (Taktwerk policy).** Paid plans offer v6.1, the current precision model. Suno
+  publishes no account default, and model selection can persist from earlier
+  sessions: confirm the active model in the picker before sending. v6.1-wild/
+  v6-wild are exploration choices and also need the user's request. Earlier own
+  runs made v6 the cleaner control for a dry single lead, but that performance
+  tradeoff is evidence to discuss, not permission to override Taktwerk's
+  default or silently downgrade. On Free, v6-mini is the only model.
 - **Check your picker; do not trust a fixed model list (fact, official and
   observed).** Suno's v6.1 FAQ (checked 2026-12-25) explicitly says v6 remains
   available in the model picker, and the pricing page (checked 2026-12-22)
@@ -239,14 +241,16 @@ spending, recheck it on your own account.
 
 ## 4. Spending and platform
 
-- **Every generation costs credits (fact, official; Max Mode info label
-  observed).** One generation gives two takes and costs 10 credits; Max Mode
-  doubles the cost per generation (app info label "Costs 2x credits per song",
-  Premier UI check 2026-12-22; Create button shows no price before submit —
-  check the app's charge), and many image or video references cost more. Edit
-  Lyrics also generates two new songs, so it costs a generation (10 credits; 20
-  with Max Mode). Check the balance and get an explicit user go before
-  rendering; never render to test a lyric unasked.
+- **Every generation costs credits (fact, official; Max Mode 2x reported).**
+  One generation gives two takes and costs 10 credits. Official pages say Max
+  Mode costs "more credits" and publish no multiplier; the app info label says
+  "Costs 2x credits per song" (Premier UI check 2026-12-22; Create button shows
+  no price before submit), reported as 20 credits per generation. Check the
+  app's charge. Many image or video references cost more. Edit Lyrics also
+  generates two new songs, but official help publishes no per-action price:
+  expect about a generation, read the balance before and after, and do not
+  promise 10 or 20 credits. Check the balance and get an explicit user go
+  before rendering; never render to test a lyric unasked.
 - **Retries are the normal case on v6.1 (practice; own run record).** A
   controlled v6.1 clean-lead test (2026-12-18) spent 70 credits on 14 takes
   for 1/14 fully clean by Suno's `audio-listen`; a human listening pass heard
@@ -280,13 +284,14 @@ spending, recheck it on your own account.
   start a new session to clear old instructions and drafts. When signalling an
   update inside a session, state the installed `metadata.version` +
   `manifest_sha256`. Reset long-lived bridge/bot sessions after an update.
-- **`SKILL.md` size budget (fact about this repo, 2026-12-28).** The file is
-  331 lines and the body 17,969 chars: 4,618 `cl100k_base` / 4,555 `o200k_base`
-  tokens measured with `tiktoken`, under the 500-line guard and the
-  5,000-token limit checked by `validate_skill.py --tokens` in CI (and below
-  the 4,700 warning line). Detail stays in `references/`; the body keeps
-  always-needed rules early for hosts that truncate after the first 5,000
-  tokens.
+- **`SKILL.md` size budget (fact about this repo, 2026-12-29).** The file is
+  333 lines; the body is 4,674 `cl100k_base` / 4,613 `o200k_base` tokens as
+  reported by `validate_skill.py --tokens`, under the 500-line guard and the
+  4,700 warning line checked in CI. The whole rendered file measured about
+  4,990 `cl100k_base` / 4,930 `o200k_base` on 2026-12-29 after the manifest
+  update — the validator counts the body only, so only about ten tokens sit
+  below a 5,000-token compaction boundary. Trim before adding and re-measure
+  both; keep the script entry points and project boundary early.
 - **Running inside another project follows the host's call (fact).** The skill
   cannot grant itself shell access. If the host blocks Python or file reads,
   validation is skipped and must be reported as skipped, not faked. Project
