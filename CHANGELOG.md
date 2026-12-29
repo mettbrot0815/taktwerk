@@ -14,6 +14,12 @@
   criterion remains **not met**, while the reader did not invent padding to a
   fixed count. Details: `.github/eval/reader-check-2026-12-29.md`. No skill-code
   change; no quality/native claim.
+- **Manual release-verification workflow (2026-12-29):** added
+  `.github/workflows/verify-release.yml` (`workflow_dispatch` input `tag`). It
+  downloads the published zip/SHA256SUMS, checks the checksum and build
+  attestation, runs extracted validator/update/check_song self-tests and does a
+  clean Skills CLI install from the tag in a throwaway profile, reporting to the
+  job summary. `RELEASE.md` §7 documents it. No skill-code change.
 
 ## 5.29.0 - 2026-12-29
 

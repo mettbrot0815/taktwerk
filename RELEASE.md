@@ -182,6 +182,12 @@ Blockers for option 3, until explicitly closed:
 - [ ] Verify the release: download the zip and `SHA256SUMS` in a clean temp
       dir, run `sha256sum -c SHA256SUMS`, and run
       `gh attestation verify taktwerk-<version>.zip --repo mettbrot0815/taktwerk`.
+      Or run the manual workflow `gh workflow run verify-release.yml -f tag=v<version>`:
+      it downloads the published assets, verifies `SHA256SUMS` and the build
+      attestation, runs the extracted validator/update/check_song self-tests
+      and performs a clean Skills CLI install from the tag in a throwaway
+      profile, writing a job summary. Record that run ID with the release
+      evidence.
 - [ ] Never move or re-create a published tag; ship a new patch version instead.
 
 ## 8. After publishing
