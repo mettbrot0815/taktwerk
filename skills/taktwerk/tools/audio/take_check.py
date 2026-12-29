@@ -17,9 +17,13 @@ Install the optional audio tools first:
 Device policy: `--device auto` (default) tries CUDA first and falls back to CPU
 when the runtime does not provide a usable path. Demucs selects cuda/cpu from
 the separate venv's torch. faster-whisper tries CUDA/float16 when CTranslate2
-reports a CUDA device and retries CPU/int8 if CUDA load or decoding fails (for
-example missing cuBLAS/cuDNN libraries), printing a note on stderr. `--device
-cpu` or `--device cuda` forces one; explicit `cuda` never silently falls back.
+reports a CUDA device and retries CPU/int8 only when the CUDA attempt fails
+with a recognised CUDA/library error (for example missing cuBLAS/cuDNN
+libraries, a CUDA driver error or a CUDA decode assertion), printing a note on
+stderr. Missing/corrupt models, bad audio and unrelated errors surface
+immediately; if both CUDA and CPU fail, the CPU error is raised with the CUDA
+error chained as its cause. `--device cpu` or `--device cuda` forces one;
+explicit `cuda` never silently falls back.
 
 This is a measurement, not a verdict. Beat tracking is an estimate; the
 transcript is a model output, not a native ear. Use it to find a take worth
@@ -167,7 +171,7 @@ def _whisper_cuda_count() -> int:
 
 
 def whisper_attempts(requested: str, cuda_count: int) -> list[tuple[str, str]]:
-    """Attempts in order; auto retries CPU int8 if a CUDA attempt fails."""
+    """Possible attempts in order; auto may retry CPU on a CUDA failure."""
     first = whisper_device_settings(requested, cuda_count)
     attempts = [first]
     if requested == "auto" and first[0] == "cuda":
@@ -175,10 +179,19 @@ def whisper_attempts(requested: str, cuda_count: int) -> list[tuple[str, str]]:
     return attempts
 
 
-def _whisper_runtime(requested: str) -> tuple[str, str]:
-    if requested in ("cpu", "cuda"):
-        return whisper_device_settings(requested, 0)
-    return whisper_device_settings("auto", _whisper_cuda_count())
+# Only a CUDA/library-looking failure earns a CPU retry. Bad audio, a missing
+# or corrupt model, a permission problem or another unrelated error must keep
+# its own message instead of being retried on CPU and reported as a CPU error.
+_CUDA_FAILURE_RE = re.compile(
+    r"\b(?:cuda\w*|cublas\w*|cudnn\w*|cufft\w*|curand\w*|cusparse\w*|cudart\w*|"
+    r"nccl\w*|libcuda\w*|nvcuda\w*|gpu\w*|device[- ]side assert|no kernel image)\b",
+    re.I,
+)
+
+
+def cuda_fallback_allowed(exc: BaseException) -> bool:
+    """Whether an exception looks like a CUDA/library fault worth retrying."""
+    return bool(_CUDA_FAILURE_RE.search(str(exc)))
 
 
 def _whisper_segments(
@@ -193,10 +206,13 @@ def _whisper_segments(
 ):
     """Run faster-whisper and materialize segments.
 
-    `auto` tries CUDA first and retries CPU/int8 if CUDA load or decoding fails
-    (for example a missing cublas/cuDNN library). Explicit `cuda` never falls
-    back; it surfaces the real error. A note goes to stderr only when the CPU
-    fallback succeeds.
+    `auto` tries CUDA first and retries CPU/int8 only when the CUDA attempt
+    fails with a recognised CUDA/library error (for example a missing
+    cublas/cuDNN library, a CUDA driver error or a CUDA decode assertion).
+    Missing/corrupt models, bad audio and unrelated errors surface immediately.
+    Explicit `cuda` never falls back; it surfaces the real error. If both
+    attempts fail, the CPU error is raised with the CUDA error chained. A note
+    goes to stderr only when the CPU fallback succeeds.
     """
     if model_cls is None:
         from faster_whisper import WhisperModel
@@ -222,9 +238,11 @@ def _whisper_segments(
             )
             materialized = list(segments)
         except Exception as exc:
-            if index + 1 < len(attempts):
+            if index + 1 < len(attempts) and cuda_fallback_allowed(exc):
                 first_exc = exc
                 continue
+            if first_exc is not None:
+                raise exc from first_exc
             raise
         if index > 0 and first_exc is not None:
             print(
@@ -1015,8 +1033,8 @@ def self_test(lite: bool = False) -> int:
                 assert _same_interpreter(shared_scripts / "python.exe")
         finally:
             sys.executable = original_exe
-    # Vocal separation must stay on CPU even when a CUDA GPU is present: this
-    # tool runs locally beside the user's own GPU work and must never claim it.
+    # Demucs device selection is explicit: auto picks cuda/cpu, and an explicit
+    # --device cuda must be passed through to the Demucs subprocess, not rewritten.
     import subprocess as _subprocess
 
     captured: list[list[str]] = []
@@ -1111,6 +1129,124 @@ def self_test(lite: bool = False) -> int:
             Path("fake.wav"), "base", "en", False, None, "auto", model_cls=_FakeWhisper
         )
     assert [(call[1], call[2]) for call in calls] == [("cpu", "int8")], calls
+
+    # Audit 2026-12-29: only a CUDA/library-looking error earns a CPU retry;
+    # a missing model or bad audio surfaces immediately; both-fail keeps the
+    # CPU error and chains the original CUDA error as its cause.
+    assert cuda_fallback_allowed(
+        RuntimeError("Library cublas64_12.dll is not found or cannot be loaded")
+    )
+    assert cuda_fallback_allowed(RuntimeError("CUDA error: device-side assert triggered"))
+    assert not cuda_fallback_allowed(
+        RuntimeError("Unable to open file 'model.bin' in model directory")
+    )
+    assert not cuda_fallback_allowed(RuntimeError("InvalidDataError: Could not open audio file"))
+
+    def _fake_segment():
+        return SimpleNamespace(start=0.0, end=1.0, text=" ok ", words=[])
+
+    class _DecodeFailWhisper:
+        def __init__(self, model, device, compute_type, local_files_only, revision):
+            calls.append((model, device, compute_type, local_files_only, revision))
+            self.device = device
+
+        def transcribe(self, path, language, beam_size, vad_filter, word_timestamps=False):
+            if self.device == "cuda":
+
+                def fail():
+                    raise RuntimeError("CUDA error: device-side assert triggered")
+                    yield  # pragma: no cover
+
+                return fail(), None
+            return [_fake_segment()], None
+
+    calls.clear()
+    decode_err = StringIO()
+    with (
+        redirect_stderr(decode_err),
+        mock.patch.object(sys.modules[__name__], "_whisper_cuda_count", return_value=1),
+    ):
+        decoded = _whisper_segments(
+            Path("fake.wav"), "base", "en", False, None, "auto", model_cls=_DecodeFailWhisper
+        )
+    assert decoded and decoded[0].text == " ok "
+    assert "CUDA unavailable" in decode_err.getvalue(), decode_err.getvalue()
+    assert "device-side assert" in decode_err.getvalue(), decode_err.getvalue()
+    assert [(call[1], call[2]) for call in calls] == [
+        ("cuda", "float16"),
+        ("cpu", "int8"),
+    ], calls
+
+    class _MissingModelWhisper:
+        def __init__(self, model, device, compute_type, local_files_only, revision):
+            calls.append((model, device, compute_type, local_files_only, revision))
+            raise RuntimeError("Unable to open file 'model.bin' in model directory")
+
+    calls.clear()
+    try:
+        with mock.patch.object(sys.modules[__name__], "_whisper_cuda_count", return_value=1):
+            _whisper_segments(
+                Path("fake.wav"),
+                "base",
+                "en",
+                False,
+                None,
+                "auto",
+                model_cls=_MissingModelWhisper,
+            )
+    except RuntimeError as exc:
+        assert "Unable to open file" in str(exc), str(exc)
+    else:
+        raise AssertionError("missing model must surface, not fall back")
+    assert [(call[1], call[2]) for call in calls] == [("cuda", "float16")], calls
+
+    class _BadAudioWhisper:
+        def __init__(self, model, device, compute_type, local_files_only, revision):
+            calls.append((model, device, compute_type, local_files_only, revision))
+            self.device = device
+
+        def transcribe(self, path, language, beam_size, vad_filter, word_timestamps=False):
+            raise RuntimeError("InvalidDataError: Could not open audio file")
+
+    calls.clear()
+    try:
+        with mock.patch.object(sys.modules[__name__], "_whisper_cuda_count", return_value=1):
+            _whisper_segments(
+                Path("fake.wav"), "base", "en", False, None, "auto", model_cls=_BadAudioWhisper
+            )
+    except RuntimeError as exc:
+        assert "Could not open audio" in str(exc), str(exc)
+    else:
+        raise AssertionError("bad audio must surface, not fall back")
+    assert [(call[1], call[2]) for call in calls] == [("cuda", "float16")], calls
+
+    class _BothFailWhisper:
+        def __init__(self, model, device, compute_type, local_files_only, revision):
+            calls.append((model, device, compute_type, local_files_only, revision))
+            if device == "cuda":
+                raise RuntimeError("Library cublas64_12.dll is not found or cannot be loaded")
+            self.device = device
+
+        def transcribe(self, path, language, beam_size, vad_filter, word_timestamps=False):
+            raise RuntimeError("CPU decode failed")
+
+    calls.clear()
+    try:
+        with mock.patch.object(sys.modules[__name__], "_whisper_cuda_count", return_value=1):
+            _whisper_segments(
+                Path("fake.wav"), "base", "en", False, None, "auto", model_cls=_BothFailWhisper
+            )
+    except RuntimeError as exc:
+        assert "CPU decode failed" in str(exc), str(exc)
+        assert exc.__cause__ is not None and "cublas64_12" in str(exc.__cause__), repr(
+            exc.__cause__
+        )
+    else:
+        raise AssertionError("both-fail must raise")
+    assert [(call[1], call[2]) for call in calls] == [
+        ("cuda", "float16"),
+        ("cpu", "int8"),
+    ], calls
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0

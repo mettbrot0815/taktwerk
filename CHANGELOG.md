@@ -17,6 +17,83 @@
   is added. Header/pack links, `NATIVE-REVIEW.md`, invitation and owner-side
   tracker updated; no reviewer evidence added.
 
+## 5.28.3 - 2026-12-29
+
+- **Audit-driven checker correctness fixes (`check_song.py`).**
+  `[Chorus x2]` and other repeat-shorthand chorus/hook headers now count as
+  that section: repeat shorthand warns once instead of a false
+  `no [Chorus] section` error. Text after the first `[End]` is reported even
+  when another section header follows. One full English line in a German lyric
+  now warns, and an English-leaning lyric under `German vocals` (or German
+  lyrics under `English vocals`) is flagged in both directions. `du` plus
+  formal address is flagged only for `Ihnen` or `Ihr` before a lowercase finite
+  verb, so possessive `Ihr Lachen` no longer false-alarms. Input is
+  NFC-normalised so a decomposed title still matches its lyric. Four-digit
+  years are checked in the 1900-2099 range only, `not only` is no longer a
+  style negation, German `kein`/`ohne` are recognised, and ordinary `big
+  drums`/`dry room sound` are no longer v6.1 stacking cues. The repeated-line
+  statistic is labelled `hook` only when a majority of its occurrences sit
+  inside chorus/hook sections; otherwise it prints `most repeated line`.
+  README/`scripts.md` warning lists align with the code; the self-test adds
+  regressions for each fix and CLI exit codes.
+- **Suno claims and source corrections (docs only).** v6.1 is labelled the
+  Taktwerk default, not an official account default (Suno publishes none;
+  check the picker). Max Mode 2x/20 credits and Edit Lyrics 10 credits are
+  labelled reported/observed: official pages say only "more credits" and
+  publish no per-action price. Sources now cite the current plans article
+  (14617153), mark the older two-plan article stale (2417089), drop the dead
+  14878337 link, and record the public plan JSON `artist` key plus the
+  80/100/256 title-limit nuance. The SKILL tagline no longer promises
+  singability; `known-issues.md` default, spend and size facts are refreshed;
+  `PACKAGE-README.md` clarifies no API client/keys, the MCP render path and
+  policy-only spend rules. SKILL is trimmed to 333 lines, body 4,674 cl100k
+  and whole file about 4,990 cl100k.
+- **README and package install UX (docs).** README reordered around the reader:
+  what it is and who can use it today, a labelled before/after package excerpt,
+  honest limits, requirements (Node >=22.20 for the Skills CLI, Python 3.12+
+  for checkers, OS tiers), install (including the non-TTY `--agent ... -y`
+  form), modes, checker scope, optional stack, evidence, releases and security.
+  The package README now names the Node requirement, pins v5.28.3, documents
+  the non-interactive form and keeps the unpinned-main option. The old audit
+  status is restated accurately as skill 5.23.0 rather than "pre-5.25.8".
+- **Audio fallback narrowed and covered (F-11).** `take_check.py --device auto`
+  now retries CPU/int8 only when the CUDA attempt fails with a recognised
+  CUDA/library error (for example cublas/cuDNN, a CUDA driver error or a
+  device-side assert), not on bad audio, a missing/corrupt model or an
+  unrelated fault. Both-fail keeps the CPU error and chains the CUDA error as
+  its cause; docs state the GPU proof is an own-run prose record with no
+  archived raw log. Model-free self-test adds decode-time, missing-model,
+  bad-audio and chained-cause cases; rhyme-gold's `G2P-BASELINE.md` and
+  `TOOL-MAPPING.md` are marked frozen history (gruut removed, labels blank).
+- **Positioning, licensing and hygiene (A11).** The research pack and its
+  Pages site now carry a prominent historical-research/unofficial banner, the
+  README links the pack as non-product research, and `suno-workflows.md` adds
+  a no-API-client/no-keys scope paragraph. `check_docs.py` runs in CI and the
+  release checklist. LICENSE covers HTML, images, fixtures, lockfiles and
+  requirements; `.github/` is explicitly MIT-only and third-party research
+  quotations are noted. `check_update.py` hashes only a closed shipped-file
+  allowlist, so a user's own notes no longer trigger a false update (self-test
+  added). Dead `_whisper_runtime` and a stale CPU-only separation comment are
+  removed.
+- **Governance and release-process fixes (A9).** `HANDOVER.md` reduced to a
+  one-page current state (98 lines / 673 words) with the full pre-remediation
+  handover frozen as `archive/HANDOVER-2026-12-29.md`; the freeze section
+  records the post-freeze record gap (5.26.0–5.28.2 shipped without section-6
+  entries). `release.yml` now installs the tokenizer pin, runs
+  canonical core validation + docs check + token check before building,
+  verifies required package entries without a hard-coded entry count, and
+  keeps package self-test coverage. `RELEASE.md` documents the batch cadence.
+- **DEEP reader contradiction fixed; broader simplification declined (A6,
+  owner delegation 2026-12-29).** `subagent-review.md` replaces mandatory
+  `FIRST THREE FIXES` with `HIGHEST-IMPACT FIXES` (up to three; `NONE` is
+  valid; never invent a defect), and the SKILL fallback asks for the same
+  field. `rap.md` now says technical rhyme can lead a draft without licensing
+  a thin story and limits the bar-4 objective rule to battle/goal-driven
+  verses; `craft.md`'s character estimate matches its own table (about 57,
+  not 53, characters per line). The broader DEEP rewrite (optional
+  reader/checklist, reference trimming) is declined for now because the human
+  evidence that could justify it was declined; the freeze otherwise stands.
+
 ## 5.28.2 - 2026-12-29
 
 - **faster-whisper `--device auto` falls back safely (fix from GPU proof).**

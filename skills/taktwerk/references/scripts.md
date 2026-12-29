@@ -46,9 +46,10 @@ clean-lead risk words (explicit terms plus contextual production phrases such
 as `big room` or `wide chorus`; bare `big`/`room` in ordinary prose is not
 flagged), full songs whose headers carry no delivery/arrangement cue,
 breath-like unknown tags, transliterated umlauts at common stems, dropped
-umlauts on a short common-word list, English-leaning lines, a Style that never
-says `German vocals`, German section tags, `du` plus formal address (`Ihnen`,
-`Ihr…`), a few word-order
+umlauts on a short common-word list, English-leaning lines or a full English
+line, a Style that never says `German vocals` (and an English-leaning lyric
+under `German vocals`), German section tags, `du` plus clear formal address
+(`Ihnen`; `Ihr` before a lowercase finite verb), a few word-order
 calques, `weil` verb order, clichés and stock phrases at word boundaries,
 tuning claims in STYLE (frequency/concert-pitch words; prompt text is not a
 tuning control - exact A=432 Hz needs about -31.8 cents pitch shift in post),
@@ -129,9 +130,10 @@ when the input has no lyric lines.
   `check_song.py`. `--strict` makes warnings fail, for accepting a handoff.
 - `check_update.py [--ref TAG] [--json]` — the core's one opt-in network call:
   a single read-only GET comparing local `metadata.version`, `SKILL.md` and
-  `metadata.manifest_sha256` (SHA-256 over the other shipped files: paths plus
-  LF-normalised content; local venvs/caches and generated `INSTALL.txt`
-  ignored) with `main`, or with `--ref TAG` (a release tag). Exit 0 = current
+  `metadata.manifest_sha256` (SHA-256 over the other shipped files on a closed
+  allowlist: paths plus LF-normalised content; local venvs/caches, generated
+  `INSTALL.txt` and unknown user files ignored) with `main`, or with
+  `--ref TAG` (a release tag). Exit 0 = current
   (or ahead), 1 = update (including equal versions with different skill text
   or shipped files), 2 = could not check. Run only when the user asks whether
   the skill is current. The result is advisory: update from a pinned tag/zip
@@ -160,6 +162,8 @@ when the input has no lyric lines.
   `tools/audio/take_check.py` reads a rendered take against the written grid
   (`--transcribe` for a transcript, `--align` for word alignment, `--device
   auto|cpu|cuda`; auto tries CUDA then falls back to CPU, with faster-whisper
-  retrying CPU int8 on CUDA load/run failure and Demucs choosing CUDA/cpu from
-  the separate venv's torch; explicit `cuda` never silently falls back;
+  retrying CPU int8 only on a recognised CUDA/library failure (missing
+  cuBLAS/cuDNN, CUDA driver or decode error; bad audio/missing model surfaces,
+  both-fail chains the CUDA cause) and Demucs choosing CUDA/cpu from the
+  separate venv's torch; explicit `cuda` never silently falls back;
   `--separate` follows the same policy) and is an estimate, not a native ear.

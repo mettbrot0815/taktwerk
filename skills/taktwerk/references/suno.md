@@ -1,11 +1,11 @@
 # Suno: models, fields, tags, settings
 
 Load this before writing a style prompt, formatting lyrics for Suno, or choosing
-a model and sliders. The model family and plan rows were rechecked against
-Suno's help centre and pricing page on 2026-12-22, and the v6.1/v6 availability
-statement was confirmed in Suno's v6.1 FAQ on 2026-12-25; download and rights
-rows were last checked on 2026-12-11. The v6.1 notes were checked against
-Suno's v6.1 announcement on 2026-12-14 and FAQ on 2026-12-22. Anything marked
+a model and sliders. The model family, default, plan, price and limit rows
+were rechecked against Suno's help centre, public plan JSON, product pages and
+v6.1 FAQ on 2026-12-29; download and rights rows were last checked on
+2026-12-11. The v6.1 notes were checked against Suno's v6.1 announcement on
+2026-12-14 and FAQ on 2026-12-22. Anything marked
 **(reported)** comes from independent tests and is listed with its confidence
 in `sources.md`.
 
@@ -19,7 +19,7 @@ typography · Exclude · Pre-flight checklist
 
 | Model | Who has it | Use |
 |---|---|---|
-| `v6.1` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced rolling out to subscribers from 2026-12-14 | **Default on paid plans.** Precision model: cleaner vocals, better bracket-cue adherence, longer detailed prompts followed better **(reported)**, with own-run stadium-choir/hall stacking risk on hooks; use the clean-lead checklist below. Change model only on the user's explicit request |
+| `v6.1` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced rolling out to subscribers from 2026-12-14 | **Taktwerk default on paid plans; check the picker.** Precision model: cleaner vocals, better bracket-cue adherence, longer detailed prompts followed better **(reported)**, with own-run stadium-choir/hall stacking risk on hooks; use the clean-lead checklist below. Change model only on the user's explicit request |
 | `v6` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); Suno's v6.1 FAQ explicitly says v6 remains in the picker (checked 2026-12-25). One live picker on 2026-12-18 showed no v6 (tier unrecorded); a Premier picker on 2026-12-22 included it | Legacy control. Use **only when the user explicitly requests v6** and the picker lists it. Earlier own runs made it the cleanest control for a dry single lead; that engineering tradeoff is not permission to override the default |
 | `v6-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22) | Exploration, genre switches, texture, less predictable; only on explicit user request |
 | `v6.1-wild` | Pro, Premier and Platinum (pricing page, checked 2026-12-22); announced with v6.1 | v6.1 improvements plus wider melodic variety per take **(reported)**; only when the user asks for exploration, not for a fixed brief |
@@ -28,10 +28,12 @@ typography · Exclude · Pre-flight checklist
 - **v6 replaced every older model for new generations.** Old songs stay
   playable, shareable, remixable and coverable, but new output uses the current v6 family.
 - **Default policy: use v6.1; change the model only on the user's explicit
-  request.** The account default is not a suggestion to optimize away. A newer
-  model or the dry-lead tradeoff noted below never authorizes
-  silently selecting v6, v6-wild, v6.1-wild or any other model. On Free, the
-  only available model is v6-mini; that is the picker default, not an override.
+  request.** This is Taktwerk's conservative default, not a published Suno
+  account default: selection can persist from earlier sessions, so confirm the
+  active model in the picker (and, through MCP, `allowed_models`/account usage)
+  before sending. A newer model or the dry-lead tradeoff noted below never
+  authorizes silently selecting v6, v6-wild, v6.1-wild or any other model. On
+  Free, the only available model is v6-mini.
 - **Check the picker; do not assume either way.** Suno's v6.1 FAQ (checked
   2026-12-25) explicitly says v6 is still available in the model picker, and the
   pricing page (checked 2026-12-22) lists v6, v6.1, v6-wild and v6.1-wild for
@@ -41,9 +43,11 @@ typography · Exclude · Pre-flight checklist
   explicitly requests a model the picker lacks, stop and report it; do not
   substitute another model on your own.
 - **One generation = 2 takes = 10 credits.** The v6 family (including v6.1)
-  costs the same as previous models did. Max Mode's info label says "Costs 2x credits per song" (Premier
-  UI check 2026-12-22; the Create button showed no price before submit), so 20
-  credits per generation; check the charge the app shows. Many image/video
+  costs the same as previous models did. Official pages say Max Mode costs
+  "more credits" and publish no multiplier; the app info label says "Costs 2x
+  credits per song" (Premier UI check 2026-12-22; the Create button showed no
+  price before submit), reported as 20 credits per generation. Check the charge
+  the app shows. Many image/video
   references cost more. Edit Lyrics returns two new songs; official help does
   not publish per-action prices for Edit Lyrics, Replace Section, Cover, Extend
   or Remaster - read the credit balance before and after.
@@ -61,8 +65,9 @@ typography · Exclude · Pre-flight checklist
   free accounts created before 2026-09-03 and says newer accounts may
   occasionally receive trial downloads). Pro has 20/month, Premier 60 and
   Platinum 120. Studio workflows are not subject to those download limits.
-  The help-centre page that says there are only two paid plans is older than the
-  current pricing page and Platinum FAQ.
+  The current help-centre plans article (14617153, edited 17 Nov 2026) names
+  three paid plans; the older article that still says two is 2417089 (edited
+  19 Dec 2025) and is stale.
 - **Feature gates:** Studio is Premier and up. Replace Section is Pro and up.
   Voices is location-gated and not available to under-18 accounts. Free accounts
   can reject the advanced package (`negative_style`, sliders, forced vocal
@@ -135,11 +140,12 @@ automated listener called clean.
 The remaining steps below are community heuristics, not measured per-word
 triggers or a guarantee; treat them as starting points and keep what your own
 human-checked takes confirm. One batch = one generation = 2 takes = 10 credits
-(20 with Max Mode).
+(reported 20 with Max Mode; official pages say only "more credits" - verify the charge).
 
 1. **Model and sliders:** `v6.1` first, not wild, for a fixed brief; `Max Mode`
-   off on a short first test. Set `Variety` 0 (Suno's v6 FAQ names 0 as the
-   exact-style setting; it keeps Style word for word), `Vocal Gender` to the
+   off on a short first test. Set `Variety` 0 (Suno's v6 FAQ says reduce it to
+   0 to retain full control of style tags; reported/observed that 0 leaves the
+   style text unchanged), `Vocal Gender` to the
    lead's gender, and treat `Weirdness` 0–20 / `Style Influence` 75–100 as
    **unvalidated starting points** from general faithful-prompt practice, not
    measured stacking results: R1/R2 changed several prompt pieces at once and
@@ -185,7 +191,7 @@ human-checked takes confirm. One batch = one generation = 2 takes = 10 credits
    prevent human-heard crowd voices (0/6 clean). Exclude is a steer, not a
    guarantee.
 5. **Audition and stop rule:** generate 1–2 batches (2–4 takes; 10 credits
-   each, 20 with Max Mode); judge only whether the lead is alone and dry, with
+   each; reported 20 with Max Mode — verify the charge); judge only whether the lead is alone and dry, with
    human ears when it matters. If one take is clean, keep it. If the whole song
    keeps stacking after 2–4 batches total, stop rerolling: simplify Style
    further, remove any remaining risk word, lower Weirdness, and change one
@@ -249,7 +255,7 @@ maxlength 1000 (no visible counter), matching the table **(reported; observed
 
 | Field | Working limit | What belongs there |
 |---|---|---|
-| Title | 80 characters is safe; the form may allow 100 | The song's name, not a description |
+| Title | 80 is the common API/MCP cap and the checker's conservative portability limit; the live form may allow 100 and one MCP observation recorded 256 (unverified) | The song's name, not a description |
 | Style | 1,000 characters | Sound only: genre, tempo, instruments, voice, production, mood |
 | Exclude | 1,000 characters | Elements to avoid as free text: genres, instruments, vocal treatments; no official term list |
 | Lyrics | 5,000 characters | Words plus `[bracketed]` section headers and cues |
@@ -395,12 +401,12 @@ How to test it (opt-in; keep the evidence label):
 
 | Control | What it does | Use |
 |---|---|---|
-| Variety | Adjusts and updates your style prompt; 0 keeps it exactly as written | 0–4: Off, Normal, High, Extra, Max. Keep 0 for A/B tests and exact style text |
+| Variety | Adjusts the style prompt. Official FAQ: reduce to 0 to retain full control of style tags. Observed/third-party: five stops 0–4; 0 leaves the style text unchanged | 0–4: Off, Normal, High, Extra, Max. Keep 0 for A/B tests and exact style text |
 | Weirdness | Safe ↔ Chaos; 50 is "normal" | Lower for consistency, higher to explore. Raise it before writing a longer prompt |
 | Style Influence | Loose ↔ Strong | Raise it when the prompt is precise; leave it mid to let Suno interpret |
 | Audio Influence | Appears with an audio upload; higher stays closer to it | Covering a demo while keeping its feel |
 | Audio Strength | Add Vocals; how close the result stays to the uploaded instrumental | Adding vocals without losing the backing |
-| Max Mode | Spends more credits on one generation (app info label: "Costs 2x credits per song"; Create button showed no price before submit — Premier UI check 2026-12-22; check the app's charge) | Songs over two minutes, close covers, style transfer, voice consistency |
+| Max Mode | Official pages say it costs "more credits" without a multiplier; app info label: "Costs 2x credits per song" (reported 20 credits; Create button showed no price before submit — Premier UI check 2026-12-22; check the app's charge) | Songs over two minutes, close covers, style transfer, voice consistency |
 | Vocal Gender | Off / Male / Female | A nudge, not a guarantee; reinforce in Style |
 
 Variety is a five-stop control, not a percentage: 0 Off, 1 Normal, 2 High,

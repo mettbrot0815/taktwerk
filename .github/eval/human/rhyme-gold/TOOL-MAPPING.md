@@ -1,5 +1,10 @@
 # Rhyme tool category mapping
 
+> **Historical record — 2026-12-29.** This mapping was recorded for the removed
+> gruut backend; today's `score_rhyme_tool.py` accepts only phonemizer/epitran.
+> Labels remain blank and the mapping is not a validated category scheme; see
+> the frozen-history notice in `G2P-BASELINE.md`.
+
 Recorded 2026-12-14 before the first gruut run. This is the mapping the scorer
 uses; it is not a claim that the categories are correct.
 
