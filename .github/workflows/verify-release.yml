@@ -1,0 +1,68 @@
+name: Verify release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to verify (for example v5.29.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  attestations: read
+
+jobs:
+  verify:
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Verify published zip, checksum, attestation and package self-tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          rm -rf verify && mkdir -p verify && cd verify
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir .
+          sha256sum -c SHA256SUMS
+          gh attestation verify "taktwerk-${version}.zip" --repo "$GITHUB_REPOSITORY"
+          unzip -q "taktwerk-${version}.zip" -d extracted
+          entries="$(unzip -Z1 "taktwerk-${version}.zip" | grep -vc '/$')"
+          echo "package_files=${entries}" >> "$GITHUB_ENV"
+          cd extracted/taktwerk
+          python -B scripts/validate_skill.py --self-test
+          python -B scripts/check_update.py --self-test
+          python -B scripts/check_song.py --self-test
+      - name: Clean install from the tag in a throwaway profile
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          scratch="$(mktemp -d)"
+          export HOME="$scratch/home" XDG_CONFIG_HOME="$scratch/home/.config" npm_config_cache="$scratch/npm"
+          mkdir -p "$HOME"
+          npx --yes skills@1.12.2 add "$GITHUB_REPOSITORY@${TAG}" --agent claude-code --global -y --no-telemetry
+          installed="$HOME/.claude/skills/taktwerk"
+          test -f "$installed/SKILL.md"
+          test -d "$installed/references"
+          grep -q "version: \"${version}\"" "$installed/SKILL.md"
+          test ! -e "$installed/.github"
+          test ! -e "$installed/HANDOVER.md"
+          files="$(find "$installed" -type f | wc -l | tr -d ' ')"
+          refs="$(find "$installed/references" -name '*.md' | wc -l | tr -d ' ')"
+          {
+            echo "### Release verification passed"
+            echo ""
+            echo "- Tag: \`${TAG}\`"
+            echo "- \`taktwerk-${version}.zip\`: checksum and build attestation verified"
+            echo "- Package files: ${package_files:-?}; installed files: ${files}; references: ${refs}"
+          } >> "$GITHUB_STEP_SUMMARY"
