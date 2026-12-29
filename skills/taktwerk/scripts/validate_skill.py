@@ -411,7 +411,8 @@ def self_test() -> int:
         assert any("referenced file missing" in e for e in check_skill(missing_ref)[0])
         # A present shipped-files manifest must match the files in the folder.
         manifest_skill = make("manifest", _skill_text(name="manifest"))
-        (manifest_skill / "note.md").write_text("shipped\n", encoding="utf-8")
+        (manifest_skill / "scripts").mkdir()
+        (manifest_skill / "scripts" / "note.py").write_text("x = 1\n", encoding="utf-8")
         digest = manifest_sha256(manifest_skill)
         (manifest_skill / "SKILL.md").write_text(
             _skill_text(name="manifest").replace(
@@ -421,7 +422,7 @@ def self_test() -> int:
             encoding="utf-8",
         )
         assert not check_skill(manifest_skill)[0], check_skill(manifest_skill)[0]
-        (manifest_skill / "note.md").write_text("changed\n", encoding="utf-8")
+        (manifest_skill / "scripts" / "note.py").write_text("x = 2\n", encoding="utf-8")
         assert any("manifest_sha256" in e for e in check_skill(manifest_skill)[0]), check_skill(
             manifest_skill
         )[0]

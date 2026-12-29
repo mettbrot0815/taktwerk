@@ -1,5 +1,12 @@
 # Unofficial / Third-Party APIs & Tooling
 
+> **Scope and warning (added 2026-12-29).** Historical research only: Taktwerk
+> ships no API client and handles no keys or cookies; it does not endorse,
+> support or recommend the unofficial providers below. Their prices, model
+> names, endpoints and availability change, and using them may carry account,
+> terms-of-service or rights risk. Prefer the official Suno MCP/OAuth route or
+> pasting text into Suno; verify official Suno sources before spending.
+
 Last researched: 2026-12-28
 
 ## 1. Official status: no public self-serve REST API
