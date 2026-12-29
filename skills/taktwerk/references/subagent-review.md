@@ -1,19 +1,20 @@
 # Second reader
 
-A fresh-context subagent is a **DEEP tool**: the second-look step for a DEEP
-new song, review, audit or benchmark — the last text check before delivery,
-when the host has one. It is a second pair of eyes, not a judge and not a
-native ear.
+A fresh-context subagent is an **optional DEEP tool**: a second pair of eyes for
+a text that feels uncertain or risky, a review/audit, an explicit request, or a
+render about to be paid for. It is not a judge and not a native ear. A good,
+clear DEEP text may be delivered without one — say `second reader skipped:
+<reason>` in the evidence line instead of staying silent.
 
 QUICK runs no subagent. Do not start a reader for a normal verse, 16er, hook or
 straightforward rewrite, and do not turn a QUICK request into a DEEP workflow
-just to obtain one. In DEEP, run it on the checker-clean candidate text before
-delivery (new full song, review or audit), or when the user explicitly asks for
-a second opinion. If the host has no subagent, a run errors out, or a completed
-reply is truncated and lacks `VERDICT`, follow the partial-response rule below
-(one resend request to the same reader), then use the Hosts fallback and
-disclose it in the evidence line — "no reader available" or "second reader
-skipped: <reason>" is a stated skip, not a silent one.
+just to obtain one. When your host offers a choice of model, use a different
+model family for the reader. If you run one, do it on the checker-clean
+candidate text before delivery. If the host has no subagent, a run errors out,
+or a completed reply is truncated and lacks `VERDICT`, follow the
+partial-response rule below (one resend request to the same reader), then use
+the Hosts fallback and disclose it in the evidence line — a stated skip, not a
+silent one.
 
 ## Contents
 
@@ -29,12 +30,14 @@ be wrong. Treat its verdict as a diagnosis, not a score.
 
 ## When to run it
 
-- A DEEP new song (full package), on the checker-clean candidate, before delivery.
-- A DEEP review, audit or benchmark of a finished text, before the user spends
-  credits.
-- An explicit second opinion the user asked for.
-- An L2 or L3 rewrite, when the request is already DEEP or the user asked for a
-  check before the result is shown.
+- A DEEP new song whose text still feels risky, dense or uncertain — run on the
+  checker-clean candidate before delivery.
+- A DEEP review, audit or benchmark of a finished text, or a render the user is
+  about to pay for.
+- An explicit second opinion the user asked for, or an L2/L3 rewrite where the
+  request is already DEEP or the user asked for a check before the result.
+- **Not required** for every DEEP song. For a clear, good text, skip it, do the
+  checker and your own diagnosis, and record `second reader skipped: <reason>`.
 - Not for a QUICK draft (including a direct fragment request — hook, verse,
   16er, chorus — which goes QUICK without the mode line or wizard), a one-line
   question or a title list. For an eight-bar rap draft, use the five-pass
@@ -160,14 +163,15 @@ three (including zero) is valid. Keep the report compact; never omit
   intermediate draft you then substantially edit does not count as the DEEP
   second look. Use the prompt above, in full, on the checker-clean text — or
   disclose the deviation in the evidence line.
-- **No pending delivery.** Do not present a DEEP package as finished while the
-  reader is still running, and do not end the turn with "läuft noch"/"still
-  running" or promise a verdict later. Wait for the reader's result in the
-  task; if a complete-looking reply lacks `VERDICT`, use the partial-reply rule
-  above first; if no `VERDICT` arrives after that retry or the host cannot wait,
-  treat the second look as skipped, use the Hosts fallback below where it fits,
-  and write `second reader skipped: <reason>` in the evidence line. A late
-  verdict after delivery is a follow-up, not the pre-delivery read.
+- **If you run a reader, no pending delivery.** Do not present a DEEP package
+  as finished while the reader is still running, and do not end the turn with
+  "läuft noch"/"still running" or promise a verdict later. Wait for the
+  reader's result in the task; if a complete-looking reply lacks `VERDICT`, use
+  the partial-reply rule above first; if no `VERDICT` arrives after that retry
+  or the host cannot wait, treat the second look as skipped, use the Hosts
+  fallback below where it fits, and write `second reader skipped: <reason>` in
+  the evidence line. A late verdict after delivery is a follow-up, not the
+  pre-delivery read.
 
 ## Hosts
 

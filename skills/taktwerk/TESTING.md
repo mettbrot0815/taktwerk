@@ -40,7 +40,7 @@ Use the public repo: <https://github.com/mettbrot0815/taktwerk>
 With the Skills CLI, pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.28.4 --global
+npx skills add mettbrot0815/taktwerk@v5.29.0 --global
 ```
 
 The installer detects supported clients and prompts for the target; pass
@@ -139,8 +139,9 @@ update.
    and note the first line that sounds like paper rather than speech.
 2. **Your own text.** Paste four lines you wrote and say `prüf das` (or `check
    this`). That is a DEEP request: it should diagnose and run the checker, not
-   rewrite. If your agent supports subagents, it may also run a fresh-context
-   second reader; the reviewer gives a verdict and line numbers, not a rewrite.
+rewrite. If your agent supports subagents, it may also run an optional
+fresh-context second reader; the reviewer gives a verdict and line numbers, not
+a rewrite. A good, clear text may skip it and state why.
    If it rewrites, that is a bug worth reporting.
 3. **One unstated choice.** Ask for "a bigger chorus" without saying how. Note
    whether it asks or decides and tells you what it decided.

@@ -1,0 +1,61 @@
+TITLE: Karton im Winter
+STYLE: German vocals, melancholic Boom-Bap, 88 BPM, dusty drums, warm bass, soft piano, close calm male rap vocal
+EXCLUDE: trap, autotune, sung chorus, ad-libs, pop
+
+[Verse 1]
+Die Wohnung ist leer, nur die Wände sind sichtbar,
+und auf dem Boden die Markierungen vom Sofa.
+Ich hab die Bilder abgehängt, die Nägel bleiben,
+wie kleine Fragen an der Wand zurück.
+Der Karton ist schwer, ich weiß nicht, was drin ist,
+vielleicht die Bücher, die ich nie gelesen hab,
+vielleicht die Tassen, die wir von der Feier hatten,
+und der Pullover, den du nie zurückgegeben hast.
+Im Bad liegt noch ein Zettel mit deiner Schrift,
+und im Fenster spiegelt sich der leere Hof.
+Ich hab die Heizung abgedreht, es zieht durch die Ritzen,
+und der Boden knackt, als würde er sich wehren.
+Draußen fällt der Schnee auf die Autos,
+und ich zähle die Sekunden, die ich hier noch steh.
+Ich hab die Schlüssel abgegeben, der Hausmeister nickt,
+und ich geh die Treppe runter, ohne mich umzudrehn.
+
+[Hook]
+Im Karton liegt der Winter, im Fenster steht der Rauch,
+ich trag die letzte Kiste aus dem alten Haus.
+Draußen wird es dunkel, doch die Straße bleibt wach,
+ich zieh die Tür zu und nehm den Schlüssel mit.
+
+[Verse 2]
+Auf der Straße steht der Transporter, die Tür ist offen,
+und drinnen riecht es nach Karton und alter Wolle.
+Ein Nachbar schaut aus dem Fenster, dann zieht er den Vorhang,
+als wär ich schon Teil der Vergangenheit.
+Ich hab die WG nicht verlassen, weil ich euch nicht mag,
+ich hab sie verlassen, weil ich mich selbst nicht mehr fand.
+Zwischen den Kisten war ich immer nur der, der blieb,
+und der, der nie gesagt hat, dass er auch mal geht.
+Jetzt steht der Karton im Wagen und wackelt beim Fahren,
+und ich schau auf die Fenster, die langsam kleiner werden.
+Vielleicht komm ich im Frühling zurück in die Straße,
+und alles ist anders, und ich bin es auch.
+Der Winter war lang, doch ich hab ihn getragen,
+wie einen Karton, der leichter wird, wenn man ihn teilt.
+Und wenn der Schnee schmilzt, steht ein Fenster offen,
+und ich weiß endlich, wohin ich gehöre.
+
+[Hook]
+Im Karton liegt der Winter, im Fenster steht der Rauch,
+ich trag die letzte Kiste aus dem alten Haus.
+Draußen wird es dunkel, doch die Straße bleibt wach,
+ich zieh die Tür zu und nehm den Schlüssel mit.
+
+[Outro]
+Die Tür ist zu, der Karton steht im Flur,
+und morgen ist der erste Tag ohne euch.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: slow, even verse pocket; Hook opens slightly
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample

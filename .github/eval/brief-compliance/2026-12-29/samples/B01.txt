@@ -1,0 +1,59 @@
+TITLE: Alte Spule
+STYLE: German vocals, dark 1990s underground Deutschrap, Boom-Bap, 90 BPM, dusty drums, warm bass, sparse piano, close dry male rap vocal, quiet and melancholic
+EXCLUDE: trap, autotune, sung chorus, ad-libs, cheerful, pop
+
+[Verse 1]
+Die Wohnung riecht nach Kaffee und kaltem Tabak,
+ich schließe die Tür auf, mein Schlüssel passt noch.
+Der Flur ist so still, nur der Kühlschrank summt,
+und irgendwo draußen ein Nachbar sich räuspert.
+Im Regal stehen Gläser, die keiner mehr braucht,
+auf dem Herd steht ein Topf, in dem Wasser verdunstet.
+Ich öffne die Schublade, da liegt ein Brief,
+mit deiner Handschrift, die ich nicht mehr lese.
+Ich geh in die Küche, das Licht flackert kurz,
+und hinter der Dose, da steht er noch.
+Ein Cassettenrecorder, grau und verstaubt,
+mit einem Aufkleber: für später.
+Ich drücke auf Play, das Band läuft an,
+und plötzlich ist deine Stimme im Raum.
+Sie singt ein Lied, das ich lange nicht hört',
+und ich setze mich hin, als wärst du noch hier.
+
+[Hook]
+Cassettenrecorder läuft, die Küche ist leer,
+ich hör deine Stimme, sie kommt nicht mehr.
+Die Spule dreht weiter, die Zeit bleibt nicht stehn,
+ich will sie nicht löschen, ich will sie noch sehn.
+
+[Verse 2]
+Auf dem Tisch liegt ein Tuch, das du immer benutzt hast,
+daneben ein Becher mit getrocknetem Rand.
+Ich packe die Teller in einen Karton,
+und finde dein altes Rezept in der Schublade.
+Die Nachbarn sind weg, die Klingel ist still,
+nur der Aufzug hält auf jedem Stock.
+Ich stell die Kartons an die Wand im Flur,
+und zähle die Dinge, die ich nicht behalte.
+Ein Foto von dir am Fenster im Sommer,
+ein Schlüsselbund ohne Schloss, ein Ticket von damals.
+Ich lege den Recorder neben mich auf den Boden,
+und drücke noch einmal auf Start.
+Das Band läuft knisternd durch meine Hand,
+und die Küche wird wieder ein Zimmer mit dir.
+Ich schalte ihn aus, bevor ich weinen kann,
+und nehme ihn mit, wenn ich die Tür schließ.
+
+[Hook]
+Cassettenrecorder läuft, die Küche ist leer,
+ich hör deine Stimme, sie kommt nicht mehr.
+Die Spule dreht weiter, die Zeit bleibt nicht stehn,
+ich will sie nicht löschen, ich will sie noch sehn.
+
+[End]
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: quiet verse pocket, fuller Hook on the beat; sparse and close
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample

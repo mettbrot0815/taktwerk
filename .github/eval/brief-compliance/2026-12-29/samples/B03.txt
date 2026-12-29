@@ -1,0 +1,67 @@
+TITLE: Kiosklicht
+STYLE: German vocals, dark late-night Trap, 140 BPM, deep 808 bass, crisp hi-hats, sparse minor plucks, close dry male rap vocal, rapped Hook
+EXCLUDE: autotune, sung chorus, pop, ad-libs
+
+[Verse 1]
+Die Straße ist nass, die Laterne summt leise,
+ich lauf durch die Gassen, mein Schatten ist mein Begleiter.
+Die Stadt schläft schon längst, doch ich bin noch wach,
+und suche nach einem Licht, das mir sagt, wo ich war.
+Am Ende der Straße, da steht er noch offen,
+ein kleiner Kiosk, der auf mich gewartet hat.
+Der Mann hinterm Fenster nickt mir kurz zu,
+als wüsste er, warum ich nicht nach Hause geh.
+Ich kauf eine Dose, sie ist eiskalt in der Hand,
+und schau auf die Uhr an der Wand überm Regal.
+Es ist 3 Uhr, und die Nacht will nicht enden,
+und ich hab keine Eile, weil ich nirgends mehr hin muss.
+Im Radio läuft leise ein Lied von früher,
+und der Boden klebt an meinen Schuhen fest.
+Ich setz mich auf die Stufe vor der Tür,
+und trinke langsam, als wär die Zeit ein Freund.
+
+[Hook]
+Es ist 3 Uhr, der Kiosk ist noch hell,
+ich zähl die letzten Münzen, mein Atem ist schnell.
+Die Straßen sind leer, nur der Wind zieht durch,
+und hinter dem Fenster wacht ein müdes Gesicht.
+Es ist 3 Uhr, ich steh hier im Licht,
+die Nacht zahlt nicht aus, doch sie lässt mich nicht.
+Ich nehm eine Dose und geh in die Kälte,
+der Kiosk bleibt offen, die Stadt schläft weiter.
+
+[Verse 2]
+Ich denk an die Wohnung, die ich heute verlass,
+an die Stimmen, die mir sagen, dass ich nichts verpass.
+Der Kiosk war immer da, wenn die anderen schliefen,
+und ich wusste nicht, wohin, also blieb ich hier.
+Der Mann hinterm Fenster hat ein faltiges Gesicht,
+er fragt nicht, warum ich komme, er reicht mir das Licht.
+Vielleicht sind wir beide nur auf der Suche nach was,
+das uns hält, wenn die Nacht wieder leer wird.
+Ich trink die letzte Dose, der Zucker bleibt süß,
+und der Himmel überm Dach wird ein dunkleres Blau.
+Ein Auto fährt vorbei, dann ist alles wieder still,
+und ich hör nur mein Herz, wie es wartet und zählt.
+Ich steh auf und geh, doch ich schau nochmal zurück,
+der Kiosk bleibt offen, bis der Morgen kommt.
+Vielleicht komm ich wieder, wenn ich nicht mehr weiß,
+wo ich hingehöre in dieser Nacht.
+
+[Hook]
+Es ist 3 Uhr, der Kiosk ist noch hell,
+ich zähl die letzten Münzen, mein Atem ist schnell.
+Die Straßen sind leer, nur der Wind zieht durch,
+und hinter dem Fenster wacht ein müdes Gesicht.
+Es ist 3 Uhr, ich steh hier im Licht,
+die Nacht zahlt nicht aus, doch sie lässt mich nicht.
+Ich nehm eine Dose und geh in die Kälte,
+der Kiosk bleibt offen, die Stadt schläft weiter.
+
+[End]
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: late-night Trap pocket, Hook firmer on the beat
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample

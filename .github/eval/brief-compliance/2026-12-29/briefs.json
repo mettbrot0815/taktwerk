@@ -1,0 +1,298 @@
+{
+  "revision": "2026-12-29",
+  "note": "Recorded DEEP brief-compliance samples for the 5.29.0 DEEP rewrite. Structural compliance only; not quality, native or listener evidence.",
+  "cases": [
+    {
+      "id": "B01",
+      "file": "samples/B01.txt",
+      "sections": [
+        [
+          "Verse 1",
+          16
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          16
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "End",
+          0
+        ]
+      ],
+      "bpm": 90,
+      "required": [
+        "Cassettenrecorder",
+        "Küche"
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B02",
+      "file": "samples/B02.txt",
+      "sections": [
+        [
+          "Verse 1",
+          16
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          16
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 92,
+      "required": [
+        "Versprechen",
+        "Beton"
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B03",
+      "file": "samples/B03.txt",
+      "sections": [
+        [
+          "Verse 1",
+          16
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "Verse 2",
+          16
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "End",
+          0
+        ]
+      ],
+      "bpm": 140,
+      "required": [
+        "Kiosk",
+        "3 Uhr"
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B04",
+      "file": "samples/B04.txt",
+      "sections": [
+        [
+          "Verse 1",
+          12
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          12
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 84,
+      "required": [
+        "Uhr",
+        "Werkzeugkiste"
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B05",
+      "file": "samples/B05.txt",
+      "sections": [
+        [
+          "Verse 1",
+          16
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "Verse 2",
+          16
+        ],
+        [
+          "Hook",
+          8
+        ]
+      ],
+      "bpm": 96,
+      "required": [
+        "Entschuldigung",
+        "Lippen"
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B06",
+      "file": "samples/B06.txt",
+      "sections": [
+        [
+          "Verse 1",
+          16
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          16
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Outro",
+          2
+        ]
+      ],
+      "bpm": 88,
+      "required": [
+        "Karton",
+        "Fenster"
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B07",
+      "file": "samples/B07.txt",
+      "sections": [
+        [
+          "Verse 1",
+          16
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "Verse 2",
+          16
+        ],
+        [
+          "Hook",
+          8
+        ]
+      ],
+      "bpm": 94,
+      "required": [
+        "Ruhrgebiet",
+        "Sonntag"
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B08",
+      "file": "samples/B08.txt",
+      "sections": [
+        [
+          "Verse 1",
+          16
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          16
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 86,
+      "required": [
+        "Schicht",
+        "Kaffee"
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B09",
+      "file": "samples/B09.txt",
+      "sections": [
+        [
+          "Verse 1",
+          16
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "Verse 2",
+          16
+        ],
+        [
+          "Hook",
+          8
+        ]
+      ],
+      "bpm": 100,
+      "required": [
+        "Ticket",
+        "Stadion"
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B10",
+      "file": "samples/B10.txt",
+      "sections": [
+        [
+          "Verse 1",
+          16
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "Verse 2",
+          16
+        ],
+        [
+          "Hook",
+          8
+        ]
+      ],
+      "bpm": 90,
+      "required": [
+        "Hund",
+        "Nacht"
+      ],
+      "repeat_hook": true
+    }
+  ]
+}

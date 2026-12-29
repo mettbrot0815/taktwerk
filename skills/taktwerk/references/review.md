@@ -59,7 +59,7 @@ passes.
    (`delivery.md`).
 7. **Suno mechanics.** Tags, cues, parentheses, limits, `[End]`.
 
-`craft.md` §9–10 has the revision protocol and the symptom table. This file is
+`craft.md` §9 has the revision protocol; `craft-lookup.md` §10 has the symptom table. This file is
 the worked version.
 
 ## 3. Levels in practice
@@ -255,13 +255,14 @@ it.
 
 ## 9. Hand back
 
-On a DEEP task (a new full song or a review), hand off with a fresh-context
-second reader if the host supports one (`subagent-review.md`); wait for its
-verdict and line numbers, not a rewrite, before delivery. If no verdict
-arrives, work through the diagnosis order in §2 and the keep-list in §5
-yourself and disclose `second reader skipped: <reason>`. In a QUICK pass —
-and in DEEP without a subagent — do that diagnosis yourself, and say which
-one you did.
+On a DEEP task (a new full song or a review), an optional fresh-context second
+reader (`subagent-review.md`) can give line numbers and a verdict, never a
+rewrite. Run it when the text is uncertain or risky, when the user asks, or
+before a paid render; a good, clear text may skip it with `second reader
+skipped: <reason>`. If you run it, wait for its verdict before delivery; if no
+verdict arrives, work through the diagnosis order in §2 and the keep-list in §5
+yourself and disclose the skip. In a QUICK pass — and in DEEP without a reader —
+do that diagnosis yourself, and say which one you did.
 
 - Level and scope in one line.
 - The best line that survived.

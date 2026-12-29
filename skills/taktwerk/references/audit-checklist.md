@@ -4,9 +4,10 @@ A review instrument, not a verdict. It finds **locatable defects**; it cannot
 tell you whether a line is good, whether the hook lands, or whether the flow sits
 on the beat. Those need an ear.
 
-Use it in DEEP, or paste it into any model with one lyric. Every item has a
-concrete test, so the model does not invent its own standard. Report each item as
-`PASS`, `FAIL` (with bar and quoted words) or `N/A`; never a score.
+Use it as an **optional** diagnostic for a full audit or benchmark, or paste it
+into any model with one lyric. It is not required for a normal DEEP song. Every
+item has a concrete test, so the model does not invent its own standard. Report
+each item as `PASS`, `FAIL` (with bar and quoted words) or `N/A`; never a score.
 
 Three tiers:
 
