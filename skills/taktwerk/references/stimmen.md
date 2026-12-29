@@ -11,12 +11,16 @@ text, never an endorsement, and never a claim to sound like or copy the artist.
 
 Leaving STYLE free does not mean no voice. `German rap` alone reaches for the
 genre prior: deep booming bass/baritone, gravelly growl, heavy vibrato,
-autotune/melodic rap, posturing. *(Practice; own-run observation, 2026-12-25.)*
-Steer with positive mid-register/tenor words and put the clichés in EXCLUDE.
-Never name an artist in STYLE, lyrics or the song title (Suno moderation
-replaces artist names; see `style-reference.md`). Text cues steer register,
+autotune/melodic rap, posturing. *(Practice; writer's impression from other
+runs, 2026-12-25 - not a measured default. The six-direction test in §6
+started from an empty STYLE and its base was mid-register, dry and
+conversational; do not read the list above as that test's result.)*
+Steer with positive mid-register/tenor words and put the clichés in EXCLUDE if
+you hear the drift. Never name an artist in STYLE, lyrics or the song title
+(Suno moderation may block or replace artist names; see `style-reference.md`).
+Text cues steer register,
 delivery and rough timbre inside one voice family; they do not create an
-individual vocal colour - for that see §6 (`voice_id`).
+individual vocal colour - for that see §6 (voice references).
 
 ## 2. The axes
 
@@ -29,8 +33,15 @@ individual vocal colour - for that see §6 (`voice_id`).
 
 ## 3. Directions (paste-ready English cues)
 
-Put the voice core into the section header cue or the genre line; STYLE gets
-0-3 words if anything (`suno.md` §4 lean-STYLE default).
+Put the voice core into the section header cue or the genre line; STYLE
+follows the normal rules (`suno.md` §4/§9) and can carry a short voice phrase.
+Do not leave STYLE empty in a normal package; for the opt-in lean-STYLE
+experiment see `suno.md` §4.
+
+All six directions are **writer-side mnemonics and judgement, not verified
+artist profiles**; only the general finding in §6 was tested. If the user
+names an artist or asks to sound like one, route through `style-reference.md`
+first; never paste the name into a prompt.
 
 1. **Bright nasal tenor, battle** *(direction: Savas)* - bright, nasal, biting,
    forward.
@@ -49,7 +60,8 @@ Put the voice core into the section header cue or the genre line; STYLE gets
    `dry close-mic, calm dry slightly nasal mid-register voice, deadpan, laid-back behind the beat, soft Ruhr German`
    `[Verse: dry close-mic, calm nasal mid-register, deadpan, laid-back behind the beat]`
 5. **Dry scratchy mid-register, offbeat** *(direction: Herr Kuchen)* -
-   conversational, ironic, punchy (less verified; adjust on the user's ear).
+   conversational, ironic, punchy (least tested of the six; adjust on the
+   user's ear).
    `dry close-mic, dry slightly scratchy mid-register voice, casual ironic delivery, conversational punchy flow`
    `[Verse: dry close-mic, dry scratchy mid-register, conversational, punchy]`
 6. **Bright clear light tenor, friendly** *(direction: Umse)* - precise,
@@ -66,50 +78,64 @@ delivery`.
 `autotune, melodic rap, sung chorus, deep bass voice, gravelly growl, heavy vibrato, trap, drill, ad-libs, choir, crowd vocals, reverb`
 
 Use as the wide EXCLUDE for a voice test; drop terms the brief actually wants
-(a trap beat, a sung hook). Exclude is a steer, not a guarantee.
+(a trap beat, a sung hook). This is a test list, not the default EXCLUDE for a
+normal package (normal packages keep the short list, `suno.md` §8). Exclude is
+a steer, not a guarantee.
 
 ## 5. Placement rules
 
-- STYLE: empty or at most 1-3 words (`nasal tenor, dry close-mic`); the voice
-  core sits in the header cue or the genre bracket line.
+- STYLE: keep it non-empty under the normal rules (`suno.md` §4/§9); use at
+  most a short voice phrase there (`nasal tenor, dry close-mic`) and put the
+  detailed voice core in a section header cue, not a standalone bracket line.
+  Do not leave STYLE empty in a normal package; the opt-in lean-STYLE
+  experiment is described in `suno.md` §4.
 - Repeat identical voice cues on repeated sections; never two contradictory
   voice words in one header.
 - Solo lead guard: no `doubled`, `layered`, `harmony`, `choir`, `wide`,
   `ad-libs` in STYLE or header (`suno.md` §4).
 - A crew: give each section its own voice words, keep them identical on
   repeats.
+- **Header caveat:** `known-issues.md` records an unexpected duet when a
+  persona/direction section header was used on v6.1; if a render adds unasked
+  voices, test plain section headers before attributing it to the voice cue.
+  Header voice cues are practice, not a guarantee.
 
 ## 6. Field check and limits (own-run test, 2026-12-25)
 
-Test: all six directions as section-header cues on v6.1, the same neutral test
-lyric, empty STYLE, genre bracket, wide Exclude, variety 0, weirdness 0.66,
-vocal_gender male; 12 takes. Listener's verdict: R1 ok, R2 sounded like the
-"standard voice" heard often, R3 slightly off the default and good, R4-R6 ok
-too - **but every take shared the same base voice family**: register and
-delivery shifted a little (more nasal, more rumbling), never an extraordinary
-vocal colour. Suno's automated listener had flagged R4 and most A-takes as
-clean solo voices; the human ear still heard "same voice".
+Test: all six directions (in the order above) as section-header cues on v6.1,
+the same neutral test lyric, empty STYLE, genre bracket, wide Exclude, variety
+0, weirdness 0.66, vocal_gender male; 12 takes. Listener's verdict: direction
+1 ok, direction 2 sounded like the "standard voice" heard often, direction 3
+slightly off the default and good, directions 4-6 ok too - **but every take
+shared the same base voice family**: register and delivery shifted a little
+(more nasal, more rumbling), never an extraordinary vocal colour. Suno's
+automated listener had flagged direction 4 and several other takes as clean
+solo voices; the human ear still heard "same voice".
 
 **What text cues can and cannot do:** text words steer register, timbre
 adjectives, articulation and flow inside one model prior; they do not invent
 a new vocal identity. Expect the family resemblance, especially when all
 directions use `dry close-mic`, a male German rap lead and the same beat.
 
-**For a voice with its own colour, use a voice reference:** a `voice_id` from
-the Voices library (list them with the MCP `voices-list`; `audio-create`
-accepts `voice_id` - check the schema on the client in use) carries the
-timbre identity at once - own-run report: with a Voice selected, an individual
-colour comes in regardless of nasal, rumbling or other adjectives. Keep the
-text cues for delivery/register and the lean-STYLE rules; do not expect
-adjective stacking to replace the voice reference. Voice references come from
-the user's own library (recordings and generated-clip voices); list them with
-`voices-list` before choosing, and never put an artist name in the prompt.
+**For a voice with its own colour, try a voice reference from the user's own
+library.** In our one run, with a Voice selected, an individual colour came
+in regardless of nasal, rumbling or other adjectives; this is a single
+unblinded report, not a measured requirement. The exact tool/field names and
+the accepted source options (own recording, library song, generated clip,
+verification step) are client- and schema-dependent and were not recorded in
+this repo's own run; check the current client/MCP help and the user's library
+before naming or promising one. Keep the text cues for delivery/register and
+the normal STYLE/cue rules; do not expect adjective stacking to replace the
+voice reference. Never put an artist name in the prompt.
 
 **A lucky outlier is not a repeatable method:** one take of an earlier own-run
 series rendered an unusual, individual voice (probably a lucky model outlier
-among ~40 takes). Saving that clip as a Voice and reusing its `voice_id` is
-the reproducible path; repeating the text prompt is not.
+among ~40 takes). In our run, saving that clip as a Voice and reusing the
+reference was the more repeatable path; repeating the text prompt was not.
+Whether a client accepts a generated clip as a voice source is schema- and
+verification-dependent; check before promising it.
 
 Status: practice, one account, 2026-12-25; not a controlled test. Test a new
-direction with a short free `v6-mini` run before spending credits (the field
-check used v6.1).
+direction with a short `v6-mini` run first (Free-plan model, still uses
+credits: 2 takes = 10; Free may also reject `negative_style`, sliders and
+forced vocal gender); the field check used v6.1.

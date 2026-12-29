@@ -207,7 +207,7 @@ python scripts/setup_tools.py --all
 python scripts/doctor.py
 ```
 
-- `phonemizer` + eSpeak NG — the maintained default G2P for `rhyme_lab.py --g2p phonemizer`; stress marks are used where supplied, otherwise stress is labelled unknown. `--all` installs `phonemizer` and, when no system eSpeak NG is found, extracts the SHA-256-pinned official 1.52.0 MSI into `tools/espeak/` without admin. The archived `gruut` backend was removed in 5.27.0.
+- `phonemizer` + eSpeak NG — the maintained default G2P for `rhyme_lab.py --g2p phonemizer`; stress marks are used where supplied, otherwise stress is labelled unknown. `--all` installs `phonemizer` and, when no system eSpeak NG is found, extracts the SHA-256-pinned official 1.52.0 MSI into `tools/espeak/` without admin. The archived `gruut` backend was removed in 5.26.0.
 - `epitran` — optional G2P alternative (`--g2p epitran`); its German model has no stress marks. On Windows + Python 3.13 it needs **Microsoft C++ Build Tools** (`editdistance==0.8.1` has no cp313 wheel; pip builds the sdist). Skip it if you lack Build Tools; phonemizer is the default.
 - `librosa` + `soundfile` + `numpy` — `tools/audio/take_check.py` for duration, tempo and beat-grid outliers against written bars; WAV and MP3 work without system ffmpeg.
 - `faster-whisper` + `av` — optional timestamped transcript and word alignment of a supplied render; model downloads need `--allow-model-download`.
@@ -233,8 +233,8 @@ See [`skills/taktwerk/tools/README.md`](skills/taktwerk/tools/README.md) and the
 ```text
 skills/taktwerk/             # installable skill (this folder only goes into your agent)
 ├── SKILL.md                 # the method, loaded on use
-├── references/              # craft, delivery, anti-slop, rap, review, second reader, genres,
-│                            # Suno, workflows, scripts, sources, known issues
+├── references/              # craft, delivery, anti-slop, rap, voices, vocabulary, review,
+│                            # second reader, genres, Suno, workflows, scripts, sources, known issues
 ├── scripts/                 # check_song, check_jobs, rhyme_lab, flow_check, pronunciation_sheet,
 │                            # setup_tools, doctor, check_update, validate_skill
 ├── tools/                   # optional G2P and audio checks

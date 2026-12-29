@@ -118,7 +118,7 @@ taktwerk/
 ├── INSTALL.txt
 ├── SKILL.md              # the method, loaded on use
 ├── TESTING.md               # first session and report form
-├── references/           # craft, delivery, rap, anti-slop, review, second reader, genres, Suno, workflows, scripts, sources, known issues
+├── references/           # craft, delivery, rap, anti-slop, voices, vocabulary, review, second reader, genres, Suno, workflows, scripts, sources, known issues
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
 │                         # setup_tools, doctor, check_update, validate_skill
 ├── tools/                # optional G2P and audio; install into tools/.venv
