@@ -1,0 +1,41 @@
+TITLE: Balkon im Regen
+STYLE: German vocals, dusty Boom-Bap, 88 BPM, warm bass, sparse guitar, close calm male rap vocal
+EXCLUDE: trap, autotune, sung chorus, ad-libs, pop
+
+[Verse 1]
+Der Regen läuft die Scheibe runter, die Wohnung ist fast leer,
+auf dem Balkon steht ein Stuhl, den nimmt niemand mehr.
+Ich hab die Bücher in Kisten gepackt und die Lampe abgeschraubt,
+der Schlüssel liegt auf dem Tisch, als hätte er gewartet.
+Im Flur riecht es nach Farbe, die Wände sind kahl,
+und der Nachbar unten schaut kurz hoch, dann zieht er den Vorhang.
+Ich steh auf dem Balkon und seh die Straße im Regen,
+und für einen Moment will ich bleiben, doch ich geh.
+
+[Hook]
+Der Regen fällt auf den Balkon, die Kisten stehen im Flur,
+ich trag die letzte Tasche raus und schließ die Tür.
+Der Regen fällt auf den Balkon, die Stadt ist grau und still,
+ich geh die Treppe runter, weil ich hier nicht bleiben will.
+
+[Verse 2]
+Die letzte Fahrt im Aufzug dauert viel zu lang,
+ich zähle die Etagen, als wär es ein Takt.
+Unten wartet der Transporter, die Tür steht offen,
+und der Regen trommelt auf das Dach, als würde er rufen.
+Ich hab die Miete bezahlt bis zum Ende des Monats,
+und der Briefkasten ist leer, bis auf eine Rechnung.
+Vielleicht komm ich im Sommer noch mal an den Balkon,
+doch heute nehm ich die Kisten und den Regen mit.
+
+[Hook]
+Der Regen fällt auf den Balkon, die Kisten stehen im Flur,
+ich trag die letzte Tasche raus und schließ die Tür.
+Der Regen fällt auf den Balkon, die Stadt ist grau und still,
+ich geh die Treppe runter, weil ich hier nicht bleiben will.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: quiet moving-day pocket; Hook wider and steady
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample

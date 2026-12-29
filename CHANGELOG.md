@@ -20,6 +20,19 @@
   attestation, runs extracted validator/update/check_song self-tests and does a
   clean Skills CLI install from the tag in a throwaway profile, reporting to the
   job summary. `RELEASE.md` §7 documents it. No skill-code change.
+- **Breadth-eval and anti-slop guard (2026-12-29):** added
+  `.github/eval/anti-slop-guard/` — 8 literal-use fixtures (Feuer, Herz, Nacht,
+  Regen, Tränen, Zeit, Tod, Freiheit used concretely) that must produce no
+  slop/abstract warnings, 3 positive controls that must warn for stock phrases,
+  clichés and an abstraction stack, plus doc/static invariants asserting “examples,
+  not a ban” and that those topic words are not in the checker's slop/abstract
+  lists. Extended `.github/eval/brief-compliance/` to 14 cases: new
+  explicit-forbidden-word, character-range and English cases B11–B13 plus
+  metamorphic detail-swap B14; checker now supports `forbidden_words`,
+  `char_range`, configurable `evidence` and `required_words`; expanded mutation
+  self-tests; provenance recorded in `briefs.json`. Both run in CI and release
+  and are documented in `.github/eval/README.md` and `RELEASE.md` §3. Samples
+  remain lead-authored structural fixtures, not independent/native evidence.
 
 ## 5.29.0 - 2026-12-29
 
