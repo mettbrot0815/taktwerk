@@ -47,8 +47,12 @@ affected version/tag, a minimal reproduction, and the impact you observed.
   `out/`, `study/`, examples, handover or eval records.
 - **Privacy.** Tracked files are generic; private returns/corpus stay outside
   git. History metadata was rewritten to GitHub no-reply addresses on
-  2026-12-22 (old objects cached on GitHub until the owner's support purge
-  completes).
+  2026-12-22, but web/API merges after that (including release merge
+  `41d81d2` for v5.28.3 on 2026-12-29) again carry a personal-domain address:
+  51 reachable commits currently do. Remediation commits and tags use the
+  no-reply identity. Enabling the account's private-email setting, rewriting
+  history and completing a GitHub Support purge remain an owner action; old
+  objects may stay cached until that purge completes.
 
 ## Known residual risks and boundaries
 
