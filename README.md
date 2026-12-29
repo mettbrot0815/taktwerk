@@ -93,6 +93,12 @@ The full DEEP reply adds the remaining verses, a delivery map, checker results, 
 
 For a non-coder: hand this README and a brief to someone with a coding agent, or use an agent that can install it for you. Do not expect an unaided non-coder to install it from a terminal.
 
+**Copy-paste handoff (non-coder).** Send your coding agent this message:
+
+> Read https://github.com/mettbrot0815/taktwerk and install the pinned release using its README command for my client. Then ask me for the song brief one question at a time and write it in DEEP mode. Explain any file or command you need from me before running it.
+
+**Plain-language map.** `TITLE` / `STYLE` / `EXCLUDE` are the three labels you paste into Suno; **DEEP** is the full package with checks, **QUICK** is one fast draft; the **delivery map** says how each section should be performed; the **checker** is a mechanical lint, not a quality verdict. The **second reader** is an optional extra pair of eyes when your agent has subagents.
+
 ## Quick start
 
 **1. Install** the pinned release. In a normal terminal or an agent that supports prompts:
