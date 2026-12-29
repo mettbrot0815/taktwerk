@@ -240,7 +240,7 @@ edit"), convert it to bars before writing and count as you go. The
 `1,200–2,500 characters` in `SKILL.md` is that budget seen from the page side,
 not a second target.
 
-What the shape costs, measured on the examples at about 53 characters per German
+What the shape costs, measured on the examples at about 57 characters per German
 rap line:
 
 | Shape | Vocal bars | ≈ characters | In Suno |

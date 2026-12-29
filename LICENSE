@@ -4,14 +4,17 @@ This repository is dual-licensed by file type.
 
 ## Text and documentation — CC BY 4.0
 
-All Markdown files in this repository — including the root documentation
-(`README.md`, `AGENTS.md`, `CLAUDE.md`, `HANDOVER.md`, `CHANGELOG.md`,
-`RELEASE.md`, `THIRD-PARTY.md`), the skill text and documentation under
-`skills/taktwerk/` (`SKILL.md`, `references/`, `TESTING.md`,
+All material not listed under "Code — MIT" below is licensed under the Creative
+Commons Attribution 4.0 International License, except `LICENSE` files themselves
+and third-party quotations (see below). This includes Markdown, HTML, CSS,
+JavaScript, SVG and raster images, example lyrics and fixtures, the public
+reviewer pages and research site under `docs/`, and the lockfiles and
+requirement lists under `skills/taktwerk/tools/`. It covers the root
+documentation (`README.md`, `AGENTS.md`, `CLAUDE.md`, `HANDOVER.md`,
+`CHANGELOG.md`, `RELEASE.md`, `THIRD-PARTY.md`), the skill text and documentation
+under `skills/taktwerk/` (`SKILL.md`, `references/`, `TESTING.md`,
 `PACKAGE-README.md`, and the Markdown under `tools/`), and the documentation and
-eval Markdown under `.github/eval/`, `docs/` and `archive/` — are licensed under
-the Creative Commons Attribution 4.0 International License, except `LICENSE`
-itself and third-party quotations (see below).
+frozen history under `docs/` and `archive/`.
 
 You may share and adapt the material for any purpose, including commercially,
 provided you give appropriate credit and indicate whether changes were made.
@@ -33,6 +36,8 @@ Everything under `scripts/`, `.github/`, `skills/taktwerk/scripts/`, the Python
 files under `skills/taktwerk/tools/`, and the repository configuration files
 (`.editorconfig`, `.gitattributes`, `.gitignore`, `.gitleaks.toml`,
 `.pre-commit-config.yaml`, `pyproject.toml`) is licensed under the MIT License.
+The `.github/` directory, including its eval Markdown, HTML and data, is MIT
+rather than CC BY 4.0; the two lists do not overlap.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in

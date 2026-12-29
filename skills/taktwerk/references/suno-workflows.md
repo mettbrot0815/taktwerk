@@ -2,7 +2,8 @@
 
 Load this after the text is written and validated, when the job is to get a
 finished take without burning credits. Field mechanics live in `suno.md`;
-current model and download facts were rechecked on 2026-12-11; other changing feature details are labelled where they matter.
+model, pricing and MCP facts were rechecked on 2026-12-29; other changing
+feature details are labelled where they matter.
 
 ## Contents
 
@@ -88,9 +89,10 @@ if it is empty, the generation taught you nothing.
 **Edit Lyrics** (web, Dec 2026): the dedicated path for changing words. It
 reopens Create in Advanced with the original settings and lyrics, and is
 designed to keep melody, vocals and arrangement — other parts may still sound a
-little different. It generates two new songs, so it costs a generation (10
-credits). A 2026-12-22 UI check showed only the button label "Edit lyrics" (no
-"2 new versions / 10 credits" text visible).
+little different. It generates two new songs. Official help publishes no
+per-action price: expect about one generation's cost and read the balance
+before and after; do not promise 10 credits. A 2026-12-22 UI check showed only
+the button label "Edit lyrics" (no "2 new versions / 10 credits" text visible).
 
 **In-place edits** (v6, plain language): change one section or one lyric line
 without rebuilding the song. Say what to keep, not only what to change.
@@ -171,7 +173,8 @@ swapped STYLE line.
 - **Studio** is a DAW-like environment for Premier and up: stems, take lanes,
   effects, automation, MIDI. Studio downloads are exempt from the download
   allowance. It is not needed to write or validate a lyric.
-- **Suno MCP** (official beta, launched 2026-10-28) connects Suno to Claude,
+- **Suno MCP** (official; launched as beta 2026-10-28; current help/marketing
+  pages present it as available without the beta label) connects Suno to Claude,
   ChatGPT, Claude Code and other MCP clients at `https://api.suno.com/mcp`:
   sign in and authorise the account, no API key. It is available on all plans
   including Free (some features need a paid plan), created songs land in the
@@ -179,8 +182,9 @@ swapped STYLE line.
   can cover, extend, remix, edit sections, split stems, convert MIDI and make
   visuals. Keep the validated text as the source of truth and do not let the
   client improvise the fields.
-  **Rendering through MCP `audio-create` (official tool schema, checked
-  2026-12-15):** two modes, never mixed (mixing returns 400) — Simple is
+  **Rendering through MCP `audio-create` (connector schema observed
+  2026-12-15; not public and not archived in the repo):** two modes, never
+  mixed (mixing returns 400) — Simple is
   `description` alone (Suno writes lyrics and style itself); Custom is
   `lyrics` plus `style` and `title`. A validated package always goes out as
   Custom, mapped field for field: `lyrics` ← the lyrics body only (no
@@ -208,6 +212,14 @@ swapped STYLE line.
   or generate it; the MCP tool's own "the request is the go-ahead" wording
   does not override this.
 
+  **Scope:** Taktwerk ships no Suno API client, handles no API keys or session
+  cookies, and does not support unofficial third-party "Suno APIs". The
+  official route is the host's Suno connector/MCP after OAuth sign-in, or
+  pasting the text into Suno. The repository's
+  `docs/suno-v6-1-research/` pack (research including unofficial providers)
+  is historical documentation, not product guidance; verify current official
+  help before spending.
+
 ### The render gate (every generation)
 
 Drafting, feedback and style ideas are free; a generation is not. Before
@@ -221,9 +233,9 @@ Edit Lyrics or Replace Section:
 2. **State the price before the call:** a fresh Create generation = 2 takes =
    10 credits; with Max Mode on it is 20 credits (app label "Costs 2x credits
    per song", reported; check the app's charge), and some references cost more.
-   Edit Lyrics returns two new songs; Replace Section, Cover, Extend and
-   Remaster have no official published price: say "price not published - read
-   the balance before and after", do not promise −10/−20. Say how many
+   Edit Lyrics returns two new songs, and Suno publishes no per-action price for
+   Edit Lyrics, Replace Section, Cover, Extend or Remaster: say "price not
+   published - read the balance before and after", do not promise −10/−20. Say how many
    generations you will run and the expected total; default is one.
 3. **One go covers only the count you named.** A further generation — same
    prompt or not — needs a fresh go; deliver the takes first.
@@ -293,7 +305,7 @@ never used for a validated package.
 | validated model | `model` | the validated label; `v6.1` by default |
 | `settings.variety` | `controls.variety` | as-is, 0–4 |
 | `settings.weirdness`, `settings.style_influence` | `controls.weirdness`, `controls.style_influence` | 0–1 fractions in MCP: divide the `jobs.json` 0–100 values by 100; need the grant |
-| `settings.max_mode` | `max_mode` | `false` for standard; one generation = 2 takes = 10 credits, 20 with Max Mode |
+| `settings.max_mode` | `max_mode` | `false` for standard; one generation = 2 takes = 10 credits; Max Mode reported 20 (official says "more credits"; verify) |
 | runbook key (project + job `id`) | `idempotency_key` | one key bound to this exact approved payload |
 
 On a 403 (`feature_not_on_plan`) or without the advanced-controls grant,
@@ -417,7 +429,7 @@ then:
   this way are historical only. No metadata edit fixes it.
 - **Never start another paid generation without fresh explicit consent.**
   Report the defect and the proposed remedy first, state the cost (one
-  standard generation = 2 takes = 10 credits; 20 with Max Mode; check the
+standard generation = 2 takes = 10 credits; Max Mode reported 20 (official says "more credits"); check the
   app's charge) and how many generations you ask for. Feedback on a
   defective clip, or the go that produced it, is not consent to re-render. A
   new attempt is a new package version or corrected payload with its own
@@ -472,7 +484,9 @@ and register notes are in `delivery.md` §5.
 - **One spelling everywhere.** Respell a word the same way in every repeat, or
   the second chorus will sound different from the first.
 - **Fix the phrase, not the song.** If a phrase slips, Edit Lyrics re-sings it
-  as two new versions (10 credits; 20 with Max Mode); Replace Section needs a
+  as two new songs; official help publishes no per-action price for it
+  (expect about one generation; Max Mode costs more) - read the balance before
+  and after rather than promising 10/20 credits. Replace Section needs a
   10–30 s region.
   Changing the text shown on an existing song does not re-sing it.
 - **`english accent` in Exclude** is reported to help on German songs; treat it
@@ -542,7 +556,8 @@ field-by-field read-back.
 ```
 
 - `id` is stable and unique; reuse it in the idempotency key.
-- `model` is the user's account default: **v6.1 on paid plans**. Change it only
+- `model` is the **Taktwerk default: v6.1 on paid plans**. Suno publishes no
+  account default and selection can persist; confirm the picker. Change it only
   when the user explicitly requests another model and the picker lists it;
   never copy an old `v6` job just because the template once showed it.
 - On Free plans, the advanced package (`negative_style`, sliders, forced vocal

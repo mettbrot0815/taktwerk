@@ -11,67 +11,105 @@
   <img alt="Status: early access, v6.1 field notes" src="https://img.shields.io/badge/status-early%20access%20%C2%B7%20v6.1%20field%20notes-11131a?style=flat-square">
 </p>
 
-<p align="center">
-  <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
-  <a href="#what-you-get"><strong>What you get</strong></a> &nbsp;·&nbsp;
-  <a href="#the-loop"><strong>The loop</strong></a> &nbsp;·&nbsp;
-  <a href="#field-notes-from-v61"><strong>Field notes</strong></a> &nbsp;·&nbsp;
-  <a href="#honest-limits"><strong>Honest limits</strong></a> &nbsp;·&nbsp;
-  <a href="#install-and-updates"><strong>Install</strong></a> &nbsp;·&nbsp;
-  <a href="#releases-and-verification"><strong>Releases</strong></a>
-</p>
-
 # German rap craft for coding agents.
 
-**Taktwerk** is an open [Agent Skill](https://agentskills.io) that writes and reviews German rap for Suno's **v6.1** model. Give it a brief or your own draft and it returns a complete working package: **`TITLE` / `STYLE` / `EXCLUDE` / lyrics**, a per-section delivery map, and mechanical checks before you spend a credit.
+**Taktwerk** is an open [Agent Skill](https://agentskills.io) for writing, reviewing and checking **German rap for Suno's v6.1 model**. It turns a brief or your own draft into a `TITLE` / `STYLE` / `EXCLUDE` / lyrics package, with a per-section delivery map and local mechanics checks before you spend credits.
 
-It is a method and a linter, not a hit generator. The core stays local and offline; any Suno render happens only through your agent's Suno tooling after a fresh explicit go. Unofficial and not affiliated with Suno.
+It is an early-access workflow and a linter, not a hit generator. The core is local and offline; any Suno render happens only through your host's Suno tooling (for example Suno MCP) after a fresh explicit go — or you paste the text into Suno yourself. Unofficial; not affiliated with Suno.
 
-<p align="center">
-  <img src="docs/assets/pipeline.png" alt="The Taktwerk loop: brief, write, check, package. A linter, not a judge; your ear decides." width="100%">
-</p>
+## Who it is for today
+
+- **It fits you if** you work with an Agent Skills client that has shell and file tools (for example Claude Code, Codex, Cursor, OpenCode, Gemini CLI or Copilot), and you want a repeatable German-rap brief → package → check workflow.
+- **It can work for a non-coder** only with an assistant that installs and runs it; the install itself is still a coding-agent step. There is no point-and-click app.
+- **It is not for you if** you need guaranteed Suno results, native-speaker certification, a general grammar checker, English-first songwriting, another music engine, or a finished hit.
+
+## See what it does
+
+**Before — one brief.**
+
+```text
+Write a German rap song about clearing out my father's flat and finding something I can't keep:
+16er, hook, 16er, hook, end, boom-bap at 90 BPM.
+```
+
+**After — a package excerpt.** (From the audit's DEEP run; editorial illustration, not a controlled result or a gold standard.)
+
+```text
+TITLE: Hektor
+
+STYLE: German vocals, dark 1990s underground Deutschrap at 90 BPM, hard boom-bap drums, dusty clipped snare, eerie minor-key sampled piano, cold driving upright bass, sparse arrangement, close dry male rap vocal, measured verses, hard clipped projected rapped hook, claustrophobic mix, brooding
+
+EXCLUDE: trap, autotune, sung chorus, ad-libs, cheerful, pop
+
+[Verse 1: dry close-mic, laid-back behind the beat, sparse drums]
+Die Heizung läuft noch, doch die Wohnung ist kalt.
+Sein Zeug steht noch da, und ich werd' hier nicht alt.
+Seit März ist er im Heim, ein paar Straßen von hier.
+Jetzt räum' ich seine Wohnung aus, die Schlüssel sind bei mir.
+
+[Hook: dry solo male lead, hard clipped on-beat rapped, hard drums enter]
+Ich räum' die Wohnung aus, ich pack' in Kisten,
+was er hier gelassen hat – und du stehst mittendrin.
+Ich kann dich nicht behalten.
+Hektor, ich kann dich nicht behalten.
+```
+
+The full DEEP reply adds the remaining verses, a delivery map, checker results, references read and the second reader's verdict (or a stated reason it was skipped). `clean` means the mechanical checks passed — not that the lyric is good, native-perfect, or proven better. Audio was not rendered or heard for this example.
 
 ## What you get
 
 | | |
 |---|---|
-| **Write / rework** | German rap lyrics from a short brief, or your own draft reviewed at a stated edit level. Changes are shown before words are replaced; replacements are never silent. |
-| **Direct the delivery** | Pocket, energy, emotion, focus, breath and contractions for every section, carried consistently into `STYLE` and the lyric cues. |
-| **Steer Suno** | Concrete `STYLE` and `EXCLUDE` prompts, with **v6.1 as the default** and model changes only on your explicit request. Includes hard German street / gangster-rap guidance and clean-lead cautions. |
-| **Check the mechanics** | A local Python checker flags structure, length and density outliers, filler and stock phrasing, prompt-syntax traps and more. It reports mechanics, not quality. |
-| **Protect the budget** | Every generation needs a fresh explicit go. The agent names the price first, runs only the agreed count, and reports credits before → after. Feedback is never consent to render. |
-| **Pick your pace** | **DEEP** (default): full package, checks and a fresh-context second reader when your host supports subagents. **QUICK**: one fast draft, one focused self-check. |
+| **Write / rework** | German rap lyrics from a short brief, or your own draft at a stated edit level. Changes are shown before words are replaced; replacements are never silent. |
+| **Direct the delivery** | Pocket, energy, emotion, focus, breath and contractions for each section, carried into `STYLE` and lyric cues. |
+| **Steer Suno** | Concrete `STYLE` / `EXCLUDE` prompts with **v6.1 as the Taktwerk default**; Suno publishes no account default, so check the picker. Model changes only on your explicit request. |
+| **Check mechanics** | A local Python checker flags structure, length/density outliers, filler, prompt-syntax traps and more. It reports mechanics, not quality. |
+| **Protect the budget** | Policy: every generation needs a fresh explicit go after the price and count are stated. These are workflow rules, not technical enforcement; host approvals remain the enforcement layer. |
+| **Pick your pace** | **DEEP** (default): full package, checks, and a fresh-context second reader when the host supports subagents. **QUICK**: one fast draft and one focused self-check. |
 
-### The loop
+**The loop:** brief → write → check → package → explicit go → human ears. Taktwerk handles the first four; the last two stay with you. Taktwerk cannot hear stress, pocket, rhyme in performance or whether a line sounds native.
 
-**Brief → write → check → package → explicit go → human ears.** Taktwerk handles the first four steps. The last two stay with you.
+## Honest limits
 
-<p align="center">
-  <img src="docs/assets/checker-output.png" alt="Actual Taktwerk checker output for examples/example-de.txt: style 229, exclude 34, lyrics 2135, sections 5, lines 40; syllables approx avg 12.3 max 16; title mentions 2; hook x2; order Verse 1 > Hook > Verse 2 > Hook > End; clean. Mechanics only." width="100%">
-</p>
+> [!IMPORTANT]
+> **Taktwerk is an early-stage workflow and does not claim better songs.** Read the dated [known issues and evidence limits](skills/taktwerk/references/known-issues.md) before a paid render.
 
-<p align="center"><sub>Actual output for <a href="examples/example-de.txt"><code>examples/example-de.txt</code></a>. <code>clean</code> means the mechanical checks passed. It does not mean the lyric is a hit, native-perfect, or proven better.</sub></p>
+- **A linter, not a judge.** `check_song.py` and `flow_check.py` flag mechanics and outliers. Syllable counts are approximate; warnings are judgement calls. No rhyme analysis, no audio, no proofreading guarantee.
+- **Not a proven win.** The only blind listener A/B was on skill **5.23.0**, QUICK arm, one model, page-only, three listeners: **7/15**, inside its pre-registered stop-claim band. The current DEEP default has never been compared with a baseline; round 2 was generated but never collected. Claims of superiority wait for a positive listener result.
+- **Examples are fixtures, not gold standards.** The lyrics in `examples/`, the audit excerpt above and the four annotated 8-bar drafts are editorial candidates and regression material. They are not shipped in the package and have no independent native-rapper or performance certification.
+- **Suno is probabilistic.** A tag is a request, not a guarantee. Taktwerk defaults to v6.1; Suno publishes no account default and selection can persist, so check the picker. v6.1 has documented clean-lead/vocal-stacking cautions, and no prompt trick guarantees a clean take.
+- **No invented facts.** Number claims must trace to a source you supply. `--facts` checks whether detected number tokens appear there; it does not verify truth or attach a number to a claim.
+- **No lyrics from existing songs ship.** Repository fixtures are original. Quotations, where present, follow `AGENTS.md` and `THIRD-PARTY.md`.
 
-## Field notes from v6.1
+## Who can use it / requirements
 
-We spent paid credits on the default model and wrote down what landed and what missed.
+| Need | Requirement |
+|---|---|
+| Agent | Any Agent Skills client that can run shell/file tools (DEEP uses subagents when available; it records skipped work otherwise). Manual/other clients can load `SKILL.md`, but tools and second readers vary. |
+| Installer | **Node.js ≥22.20** for `npx skills` (Skills CLI 1.12.2) — or manual copy, which avoids Node. |
+| Checkers | **Python 3.12+**, stdlib only. If Python is blocked, validation is reported as skipped, not faked. |
+| OS | **Windows is official**; Linux core checks are best-effort/experimental; **macOS is unsupported**. |
+| Optional stack | G2P/audio/transcription: **Windows + Python 3.13 only**, network and model downloads, explicit yes first. Not needed for writing or mechanical checks. |
 
-- **Landed:** a dark 1990s boom-bap brief at 88 BPM — dusty hard drums, sparse minor-key sampled piano, cold upright bass, close dry snarling male rap, rapped hook — produced **two v6.1 takes the listener accepted**; he named one his favourite.
-- **Rejected as too electronic:** a trap version at 140 BPM with distorted 808 and a bell melody.
-- **Rejected as less gangster:** an “organic” retry at 94 BPM with dusty break, upright bass, organ and muted guitar was heard as **not electronic** with rap that was “good and still gangster” — but the beat was organ-heavy, “funny”, and lost its menace.
-- **What the listener approved next:** a darker boom-bap bed with hard dusty drums, fat gritty bass, low ominous strings and no organ, keeping the same dry aggressive rap delivery. An earlier batch with that sound reached Suno with transcription errors and was not accepted as a master. The clean pair came from the hash-checked canonical package and matched on read-back (title, STYLE, EXCLUDE, lyrics) with zero deviations; the listener accepted **both takes** as gangster rap that sound good.
-
-One listener, one account, six paid v6.1 jobs (12 takes): low-confidence field evidence, not a controlled trial. The prompt lessons are in the skill; the dated story and limits are in [the field notes](docs/field-notes-v6.1.md).
+For a non-coder: hand this README and a brief to someone with a coding agent, or use an agent that can install it for you. Do not expect an unaided non-coder to install it from a terminal.
 
 ## Quick start
 
-**1. Install the skill** with the [Skills CLI](https://github.com/vercel-labs/skills), pinned to a verified release:
+**1. Install** the pinned release. In a normal terminal or an agent that supports prompts:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.28.2 --global
+npx skills add mettbrot0815/taktwerk@v5.28.3 --global
 ```
 
-The installer detects supported clients and prompts for the target; add `--agent <client>` (or `--agent '*'` for every supported client) for a non-interactive install, or see [install paths and updates](#install-and-updates). OpenCode is one supported option among several, not a requirement. Python 3.12+ is needed only for the checkers; optional tools need Windows and Python 3.13.
+Non-interactive installs (agents, CI, no TTY) must choose a client:
+
+```sh
+npx skills add mettbrot0815/taktwerk@v5.28.3 --agent <client> --global -y
+# or every supported client:
+npx skills add mettbrot0815/taktwerk@v5.28.3 --agent '*' --global -y
+```
+
+Without `--agent`, the installer asks a question and fails in a non-TTY shell. `<client>` is any client id the Skills CLI supports — for example `opencode`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `cline`, `windsurf` or `hermes-agent`. Python is not needed to install the skill text; it is needed only for the checkers. See [Install and updates](#install-and-updates) for manual installs, other clients and upgrade commands.
 
 **2. Ask your agent for a song:**
 
@@ -80,47 +118,35 @@ Write a German rap song about clearing out my father's flat and finding somethin
 16er, hook, 16er, hook, end, boom-bap at 90 BPM.
 ```
 
-The agent asks one line — `DEEP` or `QUICK` — then at most four short content questions and works autonomously. For DEEP it returns the finished package, delivery map, checker results, and the second reader's verdict. To review your own text instead:
+The agent asks one line — `DEEP` or `QUICK` — then at most four short content questions and works autonomously. For DEEP it returns the finished package, delivery map, checker results, and the second-reader verdict when the host supports subagents (otherwise it records `second reader skipped: <reason>`). To review your own text instead:
 
 ```text
 Tighten these lyrics without changing the story:
 <paste your draft>
 ```
 
-**3. Listen before you spend.** Rendering is always a separate, explicit step. One generation is **2 takes = 10 credits**; Max Mode is **20 credits** (app label “Costs 2x credits per song”, observed 2026-12-22 — check the app's charge). A check request or feedback on an old take never counts as a render go.
-
-## Honest limits
-
-> [!IMPORTANT]
-> **Taktwerk is an early-stage workflow and does not claim better songs.** Read the dated [known issues and evidence limits](skills/taktwerk/references/known-issues.md) before a paid render.
-
-- **A linter, not a judge.** `check_song.py` and `flow_check.py` flag mechanical issues and outliers. Syllable counts are approximate; warnings are judgement calls. It cannot hear stress, pocket, rhyme quality or whether a line sounds native — your ear decides.
-- **Not a proven win.** The only blind listener A/B (QUICK arm, pre-5.25.8, one model, page-only) finished 7/15, inside its pre-registered stop-claim band. Claims of superiority wait for a positive listener result.
-- **Examples are fixtures, not gold standards.** The original lyrics in `examples/` and the four annotated 8-bar drafts are editorial candidates and regression material. They are not shipped in the package and have no independent native-rapper or performance certification.
-- **Suno is probabilistic.** A tag is a request, not a guarantee. Version **v6.1 is the default; the model changes only on your explicit request.** v6.1 has documented clean-lead / vocal-stacking cautions and no prompt trick guarantees a clean take.
-- **No invented facts.** Number claims must trace to a source you supply. `--facts` checks whether detected number tokens appear there; it does not verify truth or attach a number to a claim.
-- **No lyrics from existing songs ship.** Repository fixtures are original. Quotations, where present, follow `AGENTS.md` and `THIRD-PARTY.md`.
+**3. Listen before you spend.** Rendering is always a separate, explicit step. One generation is **2 takes = 10 credits**; Max Mode is reported at **20 credits** (app label “Costs 2x credits per song”, observed 2026-12-22; official pages say only “more credits” — check the app's charge). A check request or feedback on an old take never counts as a render go.
 
 ## Install and updates
 
 <details>
-<summary><strong>Supported agents, pinning, manual install and updates</strong></summary>
+<summary><strong>Supported agents, manual install, updates and no-Node checks</strong></summary>
 
-Taktwerk follows the open Agent Skills format. **Any client that reads Agent Skills can use it; no particular host is required, and OpenCode is one supported install option among several.** Host load and behaviour vary by client and model; no host certification or two-host claim is made, and earlier loading records were gathered on OpenCode only. Requirements: an Agent Skills-compatible client, and Python 3.12+ for the checkers. **Windows is the official platform; Linux core checks are best effort (experimental); macOS is not supported.** Optional G2P/audio tools are supported on Windows only and require Python 3.13. The core is offline and stdlib-only except for the opt-in `check_update.py` GET.
+Taktwerk follows the open Agent Skills format. **Any client that reads Agent Skills can use it; no particular host is required, and OpenCode is one supported option among several.** Host load and behaviour vary by client and model; no host certification or two-host claim is made, and earlier loading records were gathered on OpenCode only. The core is offline and stdlib-only except the opt-in `check_update.py` GET.
 
 ```sh
-# pinned release (recommended): installer detects clients and prompts
-npx skills add mettbrot0815/taktwerk@v5.28.2 --global
+# pinned release, interactive (needs a TTY):
+npx skills add mettbrot0815/taktwerk@v5.28.3 --global
 
 # non-interactive: choose one client, or '*' for every supported client
-npx skills add mettbrot0815/taktwerk@v5.28.2 --agent <client> --global -y
-npx skills add mettbrot0815/taktwerk@v5.28.2 --agent '*' --global -y
+npx skills add mettbrot0815/taktwerk@v5.28.3 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v5.28.3 --agent '*' --global -y
 
 # optional: follow main instead of the pinned release
 npx skills add mettbrot0815/taktwerk --agent <client> --global
 ```
 
-`<client>` is any client id the Skills CLI supports — for example `opencode`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `cline`, `windsurf` or `hermes-agent`. The skill lives in its own folder, `skills/taktwerk/`; the installer does not copy `.github/`, handovers, maintainer scripts or fixtures. The CLI owns the client list and install paths; the table below lists common locations for reference.
+The skill lives in its own folder, `skills/taktwerk/`; the installer does not copy `.github/`, handovers, maintainer scripts or fixtures. The CLI owns the client list and install paths; common locations:
 
 | Agent | Project | Global |
 |---|---|---|
@@ -130,18 +156,14 @@ npx skills add mettbrot0815/taktwerk --agent <client> --global
 | Codex | `.agents/skills/taktwerk` | `~/.agents/skills/taktwerk` |
 | Claude Code | `.claude/skills/taktwerk` | `~/.claude/skills/taktwerk` |
 | Cursor | `.agents/skills/taktwerk` | `~/.cursor/skills/taktwerk` |
-| Gemini CLI | `.agents/skills/taktwerk` | `~/.gemini/skills/taktwerk` |
+| Gemini CLI | `.gemini/skills/taktwerk` | `~/.gemini/skills/taktwerk` |
 | GitHub Copilot | `.agents/skills/taktwerk` (also `.github/skills/`, `.claude/skills/`) | `~/.copilot/skills/taktwerk` (also `~/.agents/skills/`) |
 | Cline | `.cline/skills/taktwerk` | `~/.cline/skills/taktwerk` |
 | Windsurf / Devin Desktop | `.devin/skills/taktwerk` (`.agents/skills/` and legacy `.windsurf/skills/` also read) | `~/.config/devin/skills/taktwerk` (`~/.agents/skills/` also read) |
 
-The Skills CLI may install into a shared compatibility directory instead of the
-native path shown (for example, it installs OpenCode under
-`~/.agents/skills/taktwerk`, which OpenCode reads). Trust the path the installer
-reports; the table is for manual installs and native locations — check your
-client's docs if unsure.
+The Skills CLI may install into a shared compatibility directory instead of the native path shown (for example, it installs OpenCode under `~/.agents/skills/taktwerk`, which OpenCode reads). Trust the path the installer reports; the table is for manual installs and native locations — check your client's docs if unsure.
 
-**Manual install:** clone the public repo and copy or link only `skills/taktwerk/` into the skills directory your client reads. Never copy the repository root as the skill folder. Use the global path from the table above, or your client's documented location.
+**Manual install (no Node):** clone the public repo and copy or link only `skills/taktwerk/` into the skills directory your client reads. Never copy the repository root as the skill folder.
 
 ```sh
 git clone https://github.com/mettbrot0815/taktwerk.git ~/taktwerk
@@ -150,7 +172,7 @@ cp -r ~/taktwerk/skills/taktwerk <your-client-skills-dir>/taktwerk
 
 On Windows: `mklink /J "<your-client-skills-dir>\taktwerk" "%USERPROFILE%\taktwerk\skills\taktwerk"`.
 
-Notes: **Codex CLI 0.176.0+ omits skill descriptions from its initial list by default** — invoke `$taktwerk` or set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` if it does not auto-trigger. Client-specific extras like that one are optional hints, not requirements. Reload your client (for example `/reload` or `opencode reload` in OpenCode V2, or any reload command your client offers) or restart it; start a new session and ask `Which skill did you use?` if unsure. If your client does not auto-load skills, tell it to read `skills/taktwerk/SKILL.md` first.
+Notes: **Codex CLI 0.176.0+ omits skill descriptions from its initial list by default** — invoke `$taktwerk` or set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` if it does not auto-trigger. Reload or restart your client; start a new session and ask `Which skill did you use?` if unsure. If your client does not auto-load skills, tell it to read `skills/taktwerk/SKILL.md` first.
 
 **Keep it current:**
 
@@ -163,10 +185,24 @@ For a manual clone or symlink/junction, run `git -C ~/taktwerk pull` instead. `n
 
 </details>
 
-<details>
-<summary><strong>What the checker looks for</strong></summary>
+## Modes and edit levels
 
-Run checks on request or during DEEP; QUICK does not call them.
+<details>
+<summary><strong>DEEP, QUICK, L0–L3 and new versions</strong></summary>
+
+- **DEEP** is the default for a new full song: brief/hook work, full lyric and delivery map, checks, and — when your agent supports subagents — a fresh-context second reader who diagnoses but never rewrites. Evidence lines state what was read, checked, rejected or skipped.
+- **QUICK** runs on explicit request or for a direct fragment (a hook, verse, 16er or chorus returns that text without the wizard): one draft, one focused self-check, no checker-script sweep or second reader. It never quietly downgrades a DEEP request.
+- **Your own text** is handled at a stated edit level: **L0** formatting only; **L1** line polish keeping story and most lines; **L2** rewrite of specified sections; **L3** new lyric from the same brief. The agent states the level and shows replacements before applying them.
+- **A new version is a full delivery again:** it re-fills brief, package and generation settings rather than swapping only `STYLE`, marks unchanged values, reports what changed, and needs fresh review evidence.
+
+</details>
+
+## What the checker looks for
+
+<details>
+<summary><strong>Mechanics and spot checks — not quality</strong></summary>
+
+Run checks on request or during DEEP; QUICK does not call them by default. Run from the installed skill folder (or use the absolute path to it):
 
 ```sh
 python scripts/check_song.py song.txt
@@ -178,17 +214,17 @@ python scripts/check_song.py --json song.txt
 python scripts/check_jobs.py --strict jobs.json
 ```
 
-`--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`; `--verse-only` accepts a bare verse; `--rap` forces the rap profile and acts as a bare-verse check on a package-less draft; `--facts` cross-checks number tokens against a supplied source; `--json` is for agents.
+`--lyrics-only` reviews a bare draft without `TITLE` / `STYLE` / `EXCLUDE`; `--verse-only` accepts a bare verse; `--rap` forces the rap profile and acts as a bare-verse check on a package-less draft; `--facts` cross-checks number tokens against a supplied source; `--json` is for agents. `clean` means no errors and no warnings — not that the lyric is good.
 
-The full checker reports the title, hook, chorus shape, section order, optional style/exclude and lyric sizes, approximate syllable average/max and number tokens. It warns on:
+The full checker reports title, hook/repeated line, chorus shape, section order, optional style/exclude and lyric sizes, approximate syllable average/max and number tokens. It warns on:
 
-- missing or odd structure, an unnumbered repeated verse, missing `[End]`, a chorus/hook that never repeats, or most repeated lines sitting outside the chorus;
+- missing or odd structure, a verse number used twice, missing `[End]`, text after `[End]`, a chorus/hook that never repeats, or most repeated lines sitting outside the chorus;
 - section headers with no delivery/arrangement cue, overlong cues, unknown tags, German section tags likely to be sung, breath-like tags such as `[breath]`;
 - suspected style tags or bracket directions inside the lyrics or `STYLE`, and `TITLE:` / `STYLE:` / `EXCLUDE:` lines leaking into the lyric body;
 - style negations, placeholder/template tokens, default tuning claims (`432 Hz`, `440 Hz`, `concert pitch` — style cues, not a tuning control), and suspected v6.1 clean-lead risk words or contextual phrases such as `big room` or `wide chorus`;
 - too-short or overlong `STYLE`, and `EXCLUDE` longer than some APIs' 200-character cap;
-- duplicate verses, strongly imbalanced verse line counts, a short or long line in the rap profile, filler, some clichés/stock phrases, abstract-noun stacking, number density and years written as digits;
-- short-list German-language spot checks: transliterated or dropped umlauts, `du` mixed with formal address, a few word-order calques, `weil` verb order, English-leaning lines, and a German lyric whose `STYLE` never names German vocals.
+- duplicate verses, strongly imbalanced verse line counts, a long line in the rap profile, filler, some clichés/stock phrases, abstract-noun stacking, number density and years written as digits;
+- short-list German-language spot checks: transliterated or dropped umlauts, `du` mixed with clear formal address, a few word-order calques, `weil` verb order, English-leaning lines or a full English line, and a German lyric whose `STYLE` never names German vocals (also the reverse mismatch).
 
 **That is a spot-check list, not complete language detection.** It is not a grammar checker, cannot reliably detect word-level code-switching or stress, and never certifies rhyme or quality. `rhyme_lab.py` returns candidate rhyme groups and stem/suffix/element echo hints — not exact-rhyme verdicts. `flow_check.py` is a tempo-aware density profile: `flow_check.py --bpm 90 --profile boom-bap-relaxed verse.txt` warns only on lines more than ±1.5 syllables/second from the chosen target; profiles are editorial starting points, not genre laws. Pass `--rap` only to `check_song.py`.
 
@@ -196,8 +232,10 @@ The package checker (`check_jobs.py`) also verifies `jobs.json` fields, unique i
 
 </details>
 
+## Optional G2P, rhyme and audio tools
+
 <details>
-<summary><strong>Optional G2P, rhyme and audio tools</strong></summary>
+<summary><strong>Windows + Python 3.13 only — not needed to write or check</strong></summary>
 
 The core is stdlib-only. Optional tools install into `tools/.venv` on Windows only, require Python 3.13 for the optional install, use the network and require your explicit yes. Preview with `--dry-run`:
 
@@ -210,22 +248,47 @@ python scripts/doctor.py
 - `phonemizer` + eSpeak NG — the maintained default G2P for `rhyme_lab.py --g2p phonemizer`; stress marks are used where supplied, otherwise stress is labelled unknown. `--all` installs `phonemizer` and, when no system eSpeak NG is found, extracts the SHA-256-pinned official 1.52.0 MSI into `tools/espeak/` without admin. The archived `gruut` backend was removed in 5.26.0.
 - `epitran` — optional G2P alternative (`--g2p epitran`); its German model has no stress marks. On Windows + Python 3.13 it needs **Microsoft C++ Build Tools** (`editdistance==0.8.1` has no cp313 wheel; pip builds the sdist). Skip it if you lack Build Tools; phonemizer is the default.
 - `librosa` + `soundfile` + `numpy` — `tools/audio/take_check.py` for duration, tempo and beat-grid outliers against written bars; WAV and MP3 work without system ffmpeg.
-- `faster-whisper` + `av` — optional timestamped transcript and word alignment of a supplied render; model downloads need `--allow-model-download`. `--device auto` tries CUDA float16 when CTranslate2 reports a CUDA device and retries CPU int8 if CUDA load/run fails; on the 2026-12-29 RTX 3060 proof the CTranslate2 CUDA path lacked `cublas64_12.dll`, so auto fell back to CPU. Explicit `--device cuda` does not fall back.
+- `faster-whisper` + `av` — optional timestamped transcript and word alignment of a supplied render; model downloads need `--allow-model-download`. `--device auto` tries CUDA float16 when CTranslate2 reports a CUDA device and retries CPU int8 only on a recognised CUDA/library failure (missing cuBLAS/cuDNN, CUDA driver/decode error); a missing/corrupt model or bad audio surfaces immediately, and if both attempts fail the CPU error keeps the CUDA error as its cause. On the 2026-12-29 RTX 3060 proof the CTranslate2 CUDA path lacked `cublas64_12.dll`, so auto fell back to CPU. Explicit `--device cuda` does not fall back.
 - `demucs` — optional vocal separation for `take_check.py --separate`, installed into its own `tools/.venv-separate` (`--separate`, not part of `--all`); CUDA torch is the default when an NVIDIA GPU is present, CPU-only is the fallback (`--cpu-only`/`--gpu` override); `--device auto` prefers GPU. CUDA separation verified on Windows 11 + RTX 3060 (2026-12-29, `torch 2.16.0+cu132`). Torch-scale; downloads its model on first use.
 
 See [`skills/taktwerk/tools/README.md`](skills/taktwerk/tools/README.md) and the G2P/audio READMEs.
 
 </details>
 
-<details>
-<summary><strong>Modes and edit levels</strong></summary>
+## Research note — not product guidance
 
-- **DEEP** is the default for a new full song: brief/hook work, full lyric and delivery map, checks, and — when your agent supports subagents — a fresh-context second reader who diagnoses but never rewrites. Evidence lines state what was read, checked, rejected or skipped.
-- **QUICK** runs on explicit request or for a direct fragment (a hook, verse, 16er or chorus returns that text without the wizard): one draft, one focused self-check, no checker-script sweep or second reader. It never quietly downgrades a DEEP request.
-- **Your own text** is handled at a stated edit level: **L0** formatting only; **L1** line polish keeping story and most lines; **L2** rewrite of specified sections; **L3** new lyric from the same brief. The agent states the level and shows replacements before applying them.
-- **A new version is a full delivery again:** it re-fills brief, package and generation settings rather than swapping only `STYLE`, marks unchanged values, reports what changed, and needs fresh review evidence.
+The maintainer's historical Suno v6.1 research pack — including unofficial third-party API providers and community claims — is at [`docs/suno-v6-1-research/README.md`](docs/suno-v6-1-research/README.md). It is **not shipped with the skill and is not supported product guidance**. Taktwerk ships no API client and handles no keys; the pack's provider information is research only and may be stale. Verify official Suno sources before spending.
+
+## Evidence so far
+
+<details>
+<summary><strong>What the v6.1 field notes and blind tests do and do not show</strong></summary>
+
+**v6.1 field notes.** Six paid v6.1 jobs (12 takes) on two songs, one listener, one account. Four takes were accepted: two from a dark 1990s boom-bap brief at 88 BPM, two from the clean rerender of a darker 94 BPM direction. A 140 BPM trap version was rejected as too electronic; an organ-led “organic” retry was heard as less gangster. The clean pair came from a hash-checked canonical package and matched on read-back with zero deviations. This is low-confidence own-run field evidence, not a controlled trial. The dated story and limits are in [the field notes](docs/field-notes-v6.1.md).
+
+**Blind A/B.** One pre-registered round, skill 5.23.0 QUICK, five briefs, three page-only listeners, one model: 7/15, inside the pre-registered 0–8 no-superiority band. Round 2 was generated but never collected. **No current-version outcome study exists; the DEEP default has never been compared with a baseline.** The 95% interval at n=15 is wide; this is “not shown”, not proof of no effect.
+
+**Native review.** Independent review exists only as silent page/unspecified page-only records on unshipped fixtures; no independent native read-aloud/rap or render-listening study has been completed. The checker's precision and recall are unmeasured.
 
 </details>
+
+## Releases and verification
+
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.28.3`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.28.3).**
+
+```sh
+sha256sum -c SHA256SUMS
+gh attestation verify taktwerk-5.28.3.zip --repo mettbrot0815/taktwerk
+```
+
+The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).
+
+## Security, feedback and license
+
+- **Security:** see [`SECURITY.md`](SECURITY.md) for the trust model, release verification and private vulnerability reporting. Never post tokens, private repository names, personal data or exploit details in a public issue.
+- **Feedback:** open an [issue](https://github.com/mettbrot0815/taktwerk/issues). Useful reports say which agent and model loaded the skill, the prompt, the output, and which rule or tag failed. Issues are public: share at most one line of your own lyric and a few style keywords — never a whole lyric, anyone else's lyrics, or account credentials.
+- **Contributing:** read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md); run the canonical checks in [`RELEASE.md`](RELEASE.md) §3 before a PR.
+- **License:** text and documentation **CC BY 4.0**; scripts and configuration **MIT**. Third-party quotations remain with their authors and are excluded from the CC BY grant. See [`LICENSE`](LICENSE) and [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
 <details>
 <summary><strong>Repository map</strong></summary>
@@ -252,108 +315,3 @@ SECURITY.md, CHANGELOG.md, pyproject.toml
 Full method and evidence policy live in [`AGENTS.md`](AGENTS.md) and [`RELEASE.md`](RELEASE.md); the 15-minute tester session is in [`skills/taktwerk/TESTING.md`](skills/taktwerk/TESTING.md).
 
 </details>
-
-## Update and get all features
-
-**1. Update the skill** from a pinned, verified release (recommended):
-
-```sh
-npx skills add mettbrot0815/taktwerk@v5.28.2 --global
-```
-
-Choose the client(s) to update and replace the old `taktwerk` folder when
-prompted. For a non-interactive update: add `--agent <client> --global -y`
-(or `--agent '*' --global -y` for every supported client). With a manual
-zip/folder install, replace the **whole** old `taktwerk` folder with the new
-one — do not merge folders. Start a new agent session afterwards so the new
-skill text is loaded. Verify the installed `SKILL.md` says
-`version: "5.28.2"` and `python scripts/doctor.py` reports core files OK.
-
-**2. Install the optional feature stack** (Windows + Python 3.13; core alone
-still runs on Python 3.12+). Run these from the installed skill folder
-(the one containing `SKILL.md`):
-
-```sh
-# Preview exactly what will be installed/downloaded:
-python scripts/setup_tools.py --all --dry-run
-
-# G2P (phonemizer + portable eSpeak NG), audio analysis, faster-whisper:
-python scripts/setup_tools.py --all --yes
-
-# Optional vocal separation (Demucs): GPU CUDA build by default on NVIDIA;
-# CPU-only fallback when no NVIDIA GPU is detected:
-python scripts/setup_tools.py --separate --yes
-# Force a build:  --separate --gpu --yes   or   --separate --cpu-only --yes
-
-# Optional alternative G2P (no stress marks):
-python scripts/setup_tools.py --g2p epitran --yes
-```
-
-`--all --yes` installs from hash-locked files and extracts the SHA-256-pinned
-portable eSpeak NG MSI when system eSpeak is absent. `--separate` installs
-`demucs.lock` (CUDA torch 2.16.0+cu132) when `nvidia-smi` is found, otherwise
-`demucs-cpu.lock` (CPU torch 2.16.0); the CUDA install passes PyTorch's
-`cu132` index (`--extra-index-url https://download.pytorch.org/whl/cu132`) to
-pip. Epitran is optional and, on Windows + Python 3.13, needs Microsoft C++
-Build Tools (the wizard prints a note; pip otherwise fails building
-`editdistance==0.8.1` from sdist; no shim is shipped). A legacy `tools/.venv` from an older
-Python is detected and replaced with Python 3.13 automatically. Nothing is
-silently installed system-wide; run `python scripts/doctor.py` to see what is
-present.
-
-**3. Use every feature** with the wizard's interpreter
-(`tools/.venv/Scripts/python.exe`; shown as `$py` below in PowerShell):
-
-```powershell
-$py = "tools/.venv/Scripts/python.exe"
-
-# Stress-aware IPA + rhyme candidates:
-& $py scripts/rhyme_lab.py --g2p phonemizer song.txt
-
-# Take check: duration, tempo, beat grid vs written bars:
-& $py tools/audio/take_check.py take.wav --bpm 90 --lyric song.txt
-
-# Transcript (first use needs --allow-model-download; then cached):
-& $py tools/audio/take_check.py take.wav --transcribe --model base --allow-model-download
-
-# Word-level alignment against the lyric (downloads large-v3-turbo on first use):
-& $py tools/audio/take_check.py take.wav --lyric song.txt --align --allow-model-download
-
-# Vocal separation + transcript: GPU is preferred automatically, CPU fallback;
-# add --device cpu or --device cuda to force a device:
-& $py tools/audio/take_check.py take.wav --separate --transcribe --model base --allow-model-download
-
-# Epitran alternative on legacy Windows code pages needs UTF-8 mode:
-$env:PYTHONUTF8 = "1"; & $py scripts/rhyme_lab.py --g2p epitran song.txt
-```
-
-`--device auto` (default for `take_check.py`) tries CUDA first and falls back
-to CPU when that path is unusable: Demucs selects CUDA when the separate
-venv's torch reports it available (verified 2026-12-29 on Windows 11 + RTX
-3060: CUDA separation succeeded); faster-whisper tries CUDA float16 when
-CTranslate2 reports a CUDA device and retries CPU int8 if CUDA load or
-decoding fails, with a note on stderr (on the same proof the CTranslate2 CUDA
-path lacked `cublas64_12.dll`, so auto transcription and alignment ran on CPU
-and succeeded). `--device cpu` or `--device cuda` forces one; explicit
-`--device cuda` surfaces the real error instead of falling back. Model weights
-are not bundled: Whisper downloads only with `--allow-model-download`, Demucs
-on first `--separate`, and the eSpeak MSI only during the optional install.
-Nothing here renders to Suno or spends credits.
-
-## Releases and verification
-
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.28.2`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.28.2).**
-
-```sh
-sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.28.2.zip --repo mettbrot0815/taktwerk
-```
-
-The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).
-
-## Security, feedback and license
-
-- **Security:** see [`SECURITY.md`](SECURITY.md) for the trust model, release verification and private vulnerability reporting. Never post tokens, private repository names, personal data or exploit details in a public issue.
-- **Feedback:** open an [issue](https://github.com/mettbrot0815/taktwerk/issues). Useful reports say which agent and model loaded the skill, the prompt, the output, and which rule or tag failed. Issues are public: share at most one line of your own lyric and a few style keywords — never a whole lyric, anyone else's lyrics, or account credentials.
-- **Contributing:** read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md); run the canonical checks in [`RELEASE.md`](RELEASE.md) §3 before a PR.
-- **License:** text and documentation **CC BY 4.0**; scripts and configuration **MIT**. Third-party quotations remain with their authors and are excluded from the CC BY grant. See [`LICENSE`](LICENSE) and [`THIRD-PARTY.md`](THIRD-PARTY.md).

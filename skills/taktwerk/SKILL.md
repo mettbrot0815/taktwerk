@@ -5,26 +5,25 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experimental), macOS not supported. Optional tools: Windows only, Python 3.13, can download packages, the pinned eSpeak MSI and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.28.2"
-  manifest_sha256: "66e7937c1e5470891edff14a90120bf62bbcdb6cfda15d11300f10744f57d130"
+  version: "5.28.3"
+  manifest_sha256: "f862ae195ee180a1ffd620ebaf9d00494a025623887e54672de9640d970887d3"
 ---
 
 # Taktwerk
 
-A careful, opinionated workflow for German rap lyrics Suno can actually sing.
+A careful workflow for German rap lyrics written for Suno.
 German rap is the home turf: compounds, umlauts and stress are where generic
 advice fails. Target: the Suno v6 family. Text first:
 `TITLE / STYLE / EXCLUDE / lyrics`; run the checker for mechanics. A method
-and spot-check tool, not proof of better songs.
+and spot-check, not proof of better songs.
 
-> **Known issues — checked 2026-12-28.** See `references/known-issues.md` before
-> a paid render or quality claim. **Default model: v6.1; change only on user
-> request.** v6.1 can stack a dry sung hook into choir/hall (checklist is
-> practice, not guarantee).
-> Nothing is native-certified; blind A/B was 7/15. The checker is a linter: no
-> rhyme analysis, approximate syllables, spot checks only. Spend: 1 generation
-> = 2 takes = 10 credits, Max Mode 20 — ask first.
-> Windows official; Linux experimental; macOS unsupported; any Agent Skills client.
+> **Known issues — checked 2026-12-29.** Read `references/known-issues.md` before
+> a paid render. **Default: v6.1; change only on request and check the picker
+> (Suno publishes no account default).** v6.1 can stack a dry hook into
+> choir/hall. Not native-certified; blind A/B 7/15. Linter only: no rhyme
+> analysis, approximate syllables, spot checks. Spend: 1 generation = 2 takes
+> = 10 credits; Max Mode reported 20 (official: "more credits") — verify, ask first.
+> Windows official; Linux experimental; macOS unsupported.
 
 ## Two ways in
 
@@ -168,7 +167,7 @@ validation where relevant, line-level German/meaning/prosody/rhyme diagnosis,
 and — when the host exposes subagents — a fresh-context second reader with
 `references/subagent-review.md` on the checker-clean text. **Finish the reader
 before delivery:** if a completed report lacks `VERDICT`, ask that reader once
-for `VERDICT`, `HARD ERRORS`, `FIRST THREE FIXES`; still missing or host error:
+for `VERDICT`, `HARD ERRORS`, `HIGHEST-IMPACT FIXES`; still missing or host error:
 fall back with `second reader skipped: <reason>` in evidence. A pending reader
 is not delivery. For a full audit or repeatable review, use
 `references/audit-checklist.md` (114 checks; PASS, FAIL with line, or N/A;
@@ -199,10 +198,8 @@ exposed) field by field before calling takes clean. A matching style alone
 verifies nothing; name any Unverified field, stop and report any deviation
 without delivering it as a clean master, and never start another paid
 generation without fresh explicit consent and a stated price. Never change the
-account default model: v6.1 by default, another only on the user's explicit
-request.
-Never generate or upload unasked.
-
+model silently: v6.1 is the Taktwerk default; another only on the user's
+explicit request and when the picker lists it.
 ### Shared writing principles
 
 - **Brief** — the seven answers or the user's text; never re-ask answered ones.

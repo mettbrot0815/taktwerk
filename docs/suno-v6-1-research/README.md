@@ -1,5 +1,14 @@
 # Suno v6.1 Song Creation Pipeline — Research Pack (2026-12-28)
 
+> **Historical research only — not the Taktwerk product and not supported
+> guidance (banner added 2026-12-29).** This pack documents unofficial
+> third-party "Suno APIs", wrappers and community claims for research; Taktwerk
+> ships **no API client and no keys**, does not endorse or support those
+> providers, and is not affiliated with Suno, Inc. Prices, models, endpoints and
+> provider availability change; verify official Suno sources before spending.
+> The pack is not shipped in the skill package; the shipped references remain
+> the product source.
+
 **Last researched:** 2026-12-28
 
 **Focus:** Suno v6.1 and v6.1-wild (released 2026-12-14), from idea → finished track → export, plus third-party APIs, independent tests, legal notes, and prompt examples.

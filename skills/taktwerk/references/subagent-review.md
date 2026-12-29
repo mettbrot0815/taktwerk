@@ -119,18 +119,20 @@ GERMAN IDIOM RISKS: line N — phrase; why it may sound unnatural / regional / d
 RHYME MAP: line pairs — audible pattern or UNKNOWN; do not certify from spelling
 FLOW / PERFORMANCE RISKS: line N — likely stress, breath, phrase or density issue; whole-section — monotone pocket, flat energy/emotion, absent or overdone contractions, contradictory cues if present
 HOOK & SHAPE: hook verdict (claim/image vs premise repetition); per-stanza change; unpaid props/details — or NONE
-FIRST THREE FIXES:
+HIGHEST-IMPACT FIXES (up to three; NONE if there are no genuine repairs):
 1. line N — highest-impact repair and reason
-2. line N — next repair and reason
-3. line N — next repair and reason
+2. line N — next repair and reason (only if real)
+3. line N — next repair and reason (only if real)
 ONE LINE THAT WORKS: line N — one sentence why
 NEEDS A SOURCE OR NATIVE EAR: facts, regional idiom, pronunciation, accent
 CANNOT JUDGE FROM TEXT: actual stress realisation, pocket, timing, breath, rhyme in the take
 
 If a section does not apply, write NONE. Do not invent a defect to fill a field.
 A deliberate deviation is not an error merely because it breaks a default.
-Do not rewrite a line or give a score. If it is good, say SHIP and stop. Keep
-the report compact; never omit `VERDICT`, `HARD ERRORS` or `FIRST THREE FIXES`.
+Do not rewrite a line or give a score. If it is good, say SHIP and stop. If
+there are no genuine repairs, write `HIGHEST-IMPACT FIXES: NONE` — fewer than
+three (including zero) is valid. Keep the report compact; never omit
+`VERDICT`, `HARD ERRORS` or `HIGHEST-IMPACT FIXES`.
 ```
 
 ## How to use the answer
@@ -139,14 +141,14 @@ the report compact; never omit `VERDICT`, `HARD ERRORS` or `FIRST THREE FIXES`.
   `VERDICT` (for example, only the last fields arrived because the host or
   provider truncated it) is **pending**, neither SHIP nor skipped. Ask the same
   subagent once to resend the report with every field, starting with
-  `VERDICT`, `HARD ERRORS`, `FIRST THREE FIXES`; do not deliver while waiting.
+  `VERDICT`, `HARD ERRORS`, `HIGHEST-IMPACT FIXES`; do not deliver while waiting.
   If the resend still lacks `VERDICT`, disclose
   `second reader skipped: truncated response` and use the Hosts fallback. A
   provider error with no reply (e.g. "Provider blocked the response") is a host
   failure, not a verdict; retry once in a fresh subagent if available, else use
   the fallback with the reason.
 - Fix the hard errors.
-- For each of the three failures, diagnose before editing. The reader may be
+- For each reported fix, diagnose before editing. The reader may be
   wrong; it has no beat and no native ear.
 - If it returns a full rewrite, discard it and ask for line numbers again. A
   rewrite hides the diagnosis and breaks the no-silent-rewrite promise.
