@@ -39,6 +39,8 @@ jobs:
           python scripts/release_notes.py --self-test
           python .github/eval/brief-compliance/check_samples.py --self-test
           python .github/eval/brief-compliance/check_samples.py
+          python .github/eval/anti-slop-guard/check_anti_slop_guard.py --self-test
+          python .github/eval/anti-slop-guard/check_anti_slop_guard.py
           python skills/taktwerk/scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
           python skills/taktwerk/scripts/check_song.py --verse-only examples/example-de-rap-16.txt
           python skills/taktwerk/scripts/check_jobs.py --strict examples/jobs-example.json

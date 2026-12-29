@@ -1,0 +1,51 @@
+{
+  "note": "Anti-slop guard: literal/concrete uses of listed words must not be penalised; phrase-level clichés and an abstraction stack must still trigger advisory warnings. These fixtures test the checker, not lyric quality.",
+  "literal": [
+    {
+      "file": "fixtures/literal-feuer.txt",
+      "word": "Feuer"
+    },
+    {
+      "file": "fixtures/literal-herz.txt",
+      "word": "Herz"
+    },
+    {
+      "file": "fixtures/literal-nacht.txt",
+      "word": "Nacht"
+    },
+    {
+      "file": "fixtures/literal-regen.txt",
+      "word": "Regen"
+    },
+    {
+      "file": "fixtures/literal-traenen.txt",
+      "word": "Tränen"
+    },
+    {
+      "file": "fixtures/literal-zeit.txt",
+      "word": "Zeit"
+    },
+    {
+      "file": "fixtures/literal-tod.txt",
+      "word": "Tod"
+    },
+    {
+      "file": "fixtures/literal-freiheit.txt",
+      "word": "Freiheit"
+    }
+  ],
+  "positive": [
+    {
+      "file": "fixtures/slop-stock.txt",
+      "expect": "possible stock phrase"
+    },
+    {
+      "file": "fixtures/slop-cliche.txt",
+      "expect": "possible cliché"
+    },
+    {
+      "file": "fixtures/slop-abstract.txt",
+      "expect": "abstract nouns"
+    }
+  ]
+}

@@ -80,14 +80,21 @@ def check_case(case: dict, text: str) -> list[str]:
     if case.get("bpm") and not re.search(rf"\b{int(case['bpm'])}\s*BPM\b", style, re.I):
         errors.append(f"STYLE missing {case['bpm']} BPM")
     lyrics = "\n".join(line for s in parsed["sections"] for line in s["lines"])
-    for word in case.get("required", []):
+    for word in case.get("required_words", case.get("required", [])):
         if word.casefold() not in lyrics.casefold():
             errors.append(f"missing required word in lyrics: {word}")
+    for word in case.get("forbidden_words", []):
+        if word.casefold() in lyrics.casefold():
+            errors.append(f"forbidden word in lyrics: {word}")
+    if "char_range" in case:
+        low, high = (int(v) for v in case["char_range"])
+        if not low <= len(lyrics) <= high:
+            errors.append(f"char range: lyrics {len(lyrics)} outside {low}-{high}")
     ev = " ".join(parsed["evidence"]).lower()
     if not parsed["evidence"]:
         errors.append("missing EVIDENCE block")
     else:
-        for key in ("references", "delivery", "checker"):
+        for key in case.get("evidence", ["references", "delivery", "checker"]):
             if key not in ev:
                 errors.append(f"evidence missing {key}")
     return errors
@@ -119,6 +126,15 @@ def self_test() -> int:
     assert any("missing required" in e.lower() for e in required_errors), "required word missed"
     line_errors = check_case(case, good.replace("Zeile 4 im Test\n", ""))
     assert any("line count" in e.lower() for e in line_errors), "line count missed"
+    forbidden_errors = check_case({**case, "forbidden_words": ["Zeile"]}, good)
+    assert any("forbidden" in e.lower() for e in forbidden_errors), forbidden_errors
+    assert check_case({**case, "forbidden_words": ["verboten"]}, good) == []
+    range_errors = check_case({**case, "char_range": [1, 20]}, good)
+    assert any("char range" in e.lower() for e in range_errors), range_errors
+    assert check_case({**case, "char_range": [1, 10000]}, good) == []
+    no_checker = good.replace("checker: passed\n", "")
+    assert any("evidence missing checker" in e for e in check_case(case, no_checker))
+    assert check_case({**case, "evidence": ["references", "delivery"]}, no_checker) == []
     print("self-test ok")
     return 0
 

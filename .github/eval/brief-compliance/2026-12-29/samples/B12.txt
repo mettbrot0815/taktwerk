@@ -1,0 +1,41 @@
+TITLE: Last Wash
+STYLE: English vocals, dusty Boom-Bap, 96 BPM, warm bass, sparse piano, close calm male rap vocal
+EXCLUDE: trap, autotune, sung chorus, ad-libs, pop
+
+[Verse 1]
+The laundromat is empty except for me and the hum,
+of the dryers in the back and the clock above the door.
+I carry in the basket with the shirt you left behind,
+and a quarter in my pocket that I keep for the last load.
+The window shows the streetlight and a bus that doesn't stop,
+and the soap smells like the kitchen of the flat we used to share.
+I sit on the plastic chair and watch the water turn,
+and the clock keeps moving slow, like it knows I'm not in a rush.
+
+[Hook]
+At the laundromat, the clock is running slow,
+I put another quarter in and watch the dryers glow.
+At the laundromat, the night is almost gone,
+I fold the shirt you left and try to move along.
+
+[Verse 2]
+The quarter drops and spins and the machine begins to shake,
+and I think about the words I never said out loud.
+The shirt comes out still warm, with a collar that's worn thin,
+and I fold it on the table like it's something I can keep.
+The window fogs with steam and the street disappears,
+and the only sound is the dryer turning over and over.
+I put the shirt in the basket and I walk out to the cold,
+and the quarter in my pocket is the only thing I own.
+
+[Hook]
+At the laundromat, the clock is running slow,
+I put another quarter in and watch the dryers glow.
+At the laundromat, the night is almost gone,
+I fold the shirt you left and try to move along.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: even late-night pocket; Hook steadier
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample
