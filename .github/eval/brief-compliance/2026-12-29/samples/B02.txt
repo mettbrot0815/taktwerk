@@ -1,0 +1,57 @@
+TITLE: Beton ohne Krone
+STYLE: German vocals, raw battle rap, hard Boom-Bap, 92 BPM, heavy kick, clipped snare, dark sampled strings, close aggressive male rap vocal
+EXCLUDE: trap, autotune, sung chorus, ad-libs, pop
+
+[Verse 1]
+Du kommst hier an mit einer großen Geste,
+erzählst von deinen Plänen, doch ich kenn die Reste.
+Jedes deiner Worte ist ein leerer Container,
+du nennst es Strategie, ich nenn es ein Theater.
+Die Straße kennt dich nicht, sie hat dich nie gesehn,
+du willst hier mitreden, doch du bleibst beim Gehn.
+Ich hab hier aufgebaut, Stein für Stein,
+und du willst mit dem Finger auf mein Haus zeigen.
+Dein Beton ist Risse, dein Versprechen ist Luft,
+du hast keine Ahnung, was hier wirklich ruft.
+Ich schreibe meine Zeilen auf den kalten Asphalt,
+du schreibst deine Namen auf ein leeres Blatt.
+Sechzehn Bars reichen, um die Wahrheit zu sagen,
+du kannst noch so laut sein, du wirst nicht gefragt.
+Ich bleib in meinem Block, bei den Leuten vom Hof,
+und du bleibst ein Gerücht, das sich selbst nicht glaubt.
+
+[Hook]
+Deine Versprechen sind Beton, der längst schon bricht,
+du redest von der Krone, doch du trägst sie nicht.
+Ich bleib auf meinem Block, wo der Asphalt spricht,
+und nehme deinen Namen mit, wenn das Licht erlischt.
+
+[Verse 2]
+Du willst der Lauteste sein, doch du bist nur leer,
+dein ganzer Stil ist ein Katalog, der nichts erklärt.
+Ich hab Geduld gelernt, du hast nur gelernt zu reden,
+und merkst nicht, dass die Leute längst schon weitergehen.
+Jeder Satz von dir klingt wie eine Kopie,
+und dein großes Versprechen ist nur eine Theorie.
+Ich brauch kein Feuerwerk, ich brauch nur einen Takt,
+und eine Stimme, die genau am Ende noch passt.
+Du fragst nach Respekt, doch Respekt muss man verdienen,
+nicht mit einer Pose vor ein paar Kameras dienen.
+Meine Hände sind rau, mein Hemd ist voller Staub,
+und du trägst deinen Mut nur in deinem Haut?
+Die Stadt schläft nie, und ich schlaf sowieso nicht,
+weil mein Kopf weiter schreibt, wenn das Mikrofon bricht.
+Ich lass die Zeile stehen, wo sie wirklich hingehört,
+und du bleibst der, der nur vom Boden redet.
+
+[Hook]
+Deine Versprechen sind Beton, der längst schon bricht,
+du redest von der Krone, doch du trägst sie nicht.
+Ich bleib auf meinem Block, wo der Asphalt spricht,
+und nehme deinen Namen mit, wenn das Licht erlischt.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: hard straight pocket, Hook pushed forward; no ad-libs
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample

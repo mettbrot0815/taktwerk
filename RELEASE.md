@@ -69,6 +69,9 @@ python scripts/check_rap_examples.py
 python skills/taktwerk/scripts/pronunciation_sheet.py --self-test
 python skills/taktwerk/scripts/setup_tools.py --self-test
 python scripts/package.py --self-test
+python scripts/release_notes.py --self-test
+python .github/eval/brief-compliance/check_samples.py --self-test
+python .github/eval/brief-compliance/check_samples.py
 python skills/taktwerk/scripts/check_song.py examples/example-de.txt examples/example-en.txt examples/example-de-pop.txt
 python skills/taktwerk/scripts/check_song.py --verse-only examples/example-de-rap-16.txt
 python skills/taktwerk/scripts/check_jobs.py --strict examples/jobs-example.json

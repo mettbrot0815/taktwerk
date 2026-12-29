@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experimental), macOS not supported. Optional tools: Windows only, Python 3.13, can download packages, the pinned eSpeak MSI and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.28.4"
-  manifest_sha256: "8d4db11fe6bf7b3a8e0978a4bba031b676462224b23c51dd953c4d56e3ed537c"
+  version: "5.29.0"
+  manifest_sha256: "487b804b5d22e442d5fa6ce27dc6cef2c27a99197292dc8d939853c298d1215d"
 ---
 
 # Taktwerk
@@ -18,12 +18,12 @@ advice fails. Target: the Suno v6 family. Text first:
 and spot-check, not proof of better songs.
 
 > **Known issues — checked 2026-12-29.** Read `references/known-issues.md` before
-> a paid render. **Default: v6.1; change only on request and check the picker
-> (Suno publishes no account default).** v6.1 can stack a dry hook into
-> choir/hall. Not native-certified; blind A/B 7/15. Linter only: no rhyme
-> analysis, approximate syllables, spot checks. Spend: 1 generation = 2 takes
-> = 10 credits; Max Mode reported 20 (official: "more credits") — verify, ask first.
-> Windows official; Linux experimental; macOS unsupported.
+> a paid render. Default: v6.1; change only on request and check the picker
+> (Suno publishes no account default); v6.1 can stack a dry hook into choir/hall.
+> Not native-certified; blind A/B 7/15. Linter only: no rhyme analysis,
+> approximate syllables, spot checks. 1 generation = 2 takes = 10 credits; Max
+> Mode reported 20 (official: "more credits") — verify and ask first. Windows
+> official; Linux experimental; macOS unsupported.
 
 ## Two ways in
 
@@ -75,7 +75,7 @@ each answer**, never together. For English briefs ask the same four in
 English (theme + who; genre + feeling, hardness only for rap/rock; hook
 sung/rapped + ad-libs; anything else).
 
-2. **Thema + Wer singt zu wem?** No idea? Run a `references/craft.md` §1 move
+2. **Thema + Wer singt zu wem?** No idea? Run a `references/craft-lookup.md` §1 move
    first, then ask Q2 with that start as the suggestion. Never choose topic or
    scene silently.
 3. **Genre + Härte + Feeling?** Take the subgenre from the request or
@@ -111,25 +111,21 @@ detail (`references/craft.md` §1).
 
 ### Rap minimum
 
-Floor for a rap request, whether or not `references/rap.md` was read (craft
-practice, not measurements):
+Floor for a rap request if `rap.md` cannot be read (craft practice, not measurements):
 
 - **Count bars, not lines.** A 16er is 16 bars; pickups, enjambment and
   multi-bar phrases are normal.
 - **Rhyme runs from the stressed vowel.** A full rhyme starts at the primary
-  lexical stress of both words. A secondary-stress match is weaker: name it,
-  never sell it as the required multi.
-- **Check what produces the rhyme.** A shared stem under a different prefix
-  (`Berechnung / Verrechnung`) or productive suffix
-  (`argumentieren / dokumentieren`) is a stem echo or `Suffixreim`; label it,
-  don't count it as the required multi.
+  lexical stress of both words; a secondary-stress match is weaker — name it.
+  A shared stem under a different prefix (`Berechnung / Verrechnung`) or
+  productive suffix (`argumentieren / dokumentieren`) is a stem echo or
+  `Suffixreim`, not the required multi.
 - **Delivery is part of the verse.** Give each section a pocket and energy
-  level (`low`/`medium`/`high`); vary at least one of pocket, density, emphasis
-  or space; mark breath and natural contractions (`geh'n`, `hab'`, `auf'm`)
-  where the character would (`references/delivery.md`).
-- **Label the type or drop the claim.** `Endreim`, `Binnenreim`, `Assonanz`,
-  `Suffixreim`, `kein Reim`, or "stem echo". Good: `verschwunden / gefunden`.
-  Weak: `Berechnung / Verrechnung`.
+  level (`low`/`medium`/`high`); vary pocket, density, emphasis or space; mark
+  breath and natural contractions (`geh'n`, `hab'`, `auf'm`) where the speaker
+  would (`references/delivery.md`).
+- **Label the type or drop the claim:** `Endreim`, `Binnenreim`, `Assonanz`,
+  `Suffixreim`, `kein Reim`, or "stem echo".
 
 ## Workflow
 
@@ -162,61 +158,62 @@ Never claim QUICK verified beat fit or native naturalness.
 ### DEEP — default for new full songs; also review and evaluation
 
 Use for new full songs after the wizard, and for check, audit, benchmark,
-diagnose, compare or technical validation. Follow the references: mechanical
-validation where relevant, line-level German/meaning/prosody/rhyme diagnosis,
-and — when the host exposes subagents — a fresh-context second reader with
-`references/subagent-review.md` on the checker-clean text. **Finish the reader
-before delivery:** if a completed report lacks `VERDICT`, ask that reader once
-for `VERDICT`, `HARD ERRORS`, `HIGHEST-IMPACT FIXES`; still missing or host error:
-fall back with `second reader skipped: <reason>` in evidence. A pending reader
-is not delivery. For a full audit or repeatable review, use
-`references/audit-checklist.md` (114 checks; PASS, FAIL with line, or N/A;
-findings, never a score); keep performance claims separate from text-only
-analysis.
+diagnose, compare or technical validation. **Default read set:** this file,
+`references/craft.md`, `references/delivery.md`, and `references/rap.md` for rap.
+Load the lookup and optional references only when the task needs them (see
+References below). Do mechanical validation where relevant and line-level
+German/meaning/prosody/rhyme diagnosis.
+
+A fresh-context second reader is **optional**. Run it when the text feels
+uncertain or risky, on a review/audit, when the user asks for a second opinion,
+or before spending credits on a render. For a good, clear text, deliver without
+one and record `second reader skipped: <reason>`. When your host offers a model
+choice, use a different model family for the reader. If you run one, give it
+`references/subagent-review.md` on the checker-clean text and finish it before
+delivery: if a completed report lacks `VERDICT`, ask once for `VERDICT`,
+`HARD ERRORS`, `HIGHEST-IMPACT FIXES`; still missing or host error → record
+`second reader skipped: <reason>`. A pending reader is not delivery. A reader
+returns line findings, never a rewrite.
+
+For a full audit or repeatable review, **optionally** use
+`references/audit-checklist.md` (114 diagnostic checks; PASS, FAIL with line, or
+N/A; findings, never a score). It is not required for a normal DEEP song. Keep
+performance claims separate from text-only analysis.
 
 **Tools and consent:** run `doctor.py` first; if Python < 3.12, report
-validation skipped and name the fix (`py -3.12` or install Python 3.12+); it
-reports the OS tier too. Optional tools need Windows and Python 3.13. Never
-install optional tools unprompted: if stress-bearing German IPA is needed and
-`phonemizer` is missing, ask once (tool, pinned lockfile, target venv,
-downloads including the portable eSpeak MSI when needed) and install only after
-explicit yes (`setup_tools.py --g2p phonemizer --yes`); otherwise stay
-orthographic and label stress unverified. Audio or transcription tools only for
-a user-supplied take after one explicit yes; model downloads need their own
-explicit approval.
+validation skipped and name the fix; it reports the OS tier too. Optional tools
+need Windows and Python 3.13 and are never installed unprompted: for
+stress-bearing German IPA ask once (tool, pinned lockfile, target venv,
+downloads incl. the portable eSpeak MSI), install only after explicit yes
+(`setup_tools.py --g2p phonemizer --yes`), else stay orthographic and label
+stress unverified. Audio/transcription only for a user-supplied take after one
+explicit yes; model downloads need their own approval.
 
-**Rendering guardrails:** after a draft or package, offer the next step (work
-on lyrics / style / render to Suno) and wait for an explicit go; a request to
-write is not a render go. Every generation — first render, v2, style idea, fix
-batch — needs a fresh go: state the cost and how many generations it covers,
-then report credits before → after and stop on a larger drop. Suno MCP renders
-use Custom mode and the exact-text delivery gate in
-`references/suno-workflows.md` §4, never description-only for a validated
-package: send the canonical fields unchanged (never retyped or reconstructed),
-then read back title, style, EXCLUDE and lyrics (plus model/controls where
-exposed) field by field before calling takes clean. A matching style alone
-verifies nothing; name any Unverified field, stop and report any deviation
-without delivering it as a clean master, and never start another paid
-generation without fresh explicit consent and a stated price. Never change the
-model silently: v6.1 is the Taktwerk default; another only on the user's
-explicit request and when the picker lists it.
+**Rendering guardrails:** after a draft/package, offer the next step and wait
+for an explicit go; a write request is not a render go. Every generation needs a
+fresh go: state the cost and generations covered, report credits before → after,
+stop on a larger drop. Suno MCP renders use Custom mode and the exact-text
+delivery gate in `references/suno-workflows.md` §4: send canonical fields
+unchanged, read back title, style, EXCLUDE and lyrics (plus model/controls where
+exposed) field by field before calling takes clean. A matching style verifies
+nothing; name any Unverified field, stop and report deviations without calling
+it a clean master, and never start another paid generation without fresh
+consent and a stated price. Never switch models silently: v6.1 is the Taktwerk
+default; another only on explicit request and when the picker lists it.
 ### Shared writing principles
 
-- **Brief** — the seven answers or the user's text; never re-ask answered ones.
-- **Frame and shape** — structure before lines (`craft.md`). `2 verses x 16 + 3
-  hooks x 8 = 56` ≈ 3,200 chars, where German rap renders rush; with no length
-  named, use 3 x 12-bar verses + 3 x 4 hooks = 48 lines ≈ 2,800 chars;
-  `[Intro]`/`[Outro]` only if they work; 4,000–5,000-char requests go larger
-  (~78–82 lines, ~4,500 chars) and say once it may compress.
-- **Chorus first for hook-led songs.** Find the hook before verses (test
-  singability and recall, `craft.md` Gate 3); narrative/rap may open on scene.
-  Repeat the chosen fragment without delay at least once.
-- **Draft and cut** — verses carry scenes, pre-chorus turns, bridge flips,
-  final chorus pays. Cut explaining lines, repeated hooks and rhyme-only lines;
-  keep deliberate repetition.
+- **Brief** — the seven answers or user text; never re-ask answered ones.
+- **Frame and shape** — structure before lines (`craft.md`); length math and bar
+  budgets: `craft-lookup.md` §3. No length named: 3 x 12-bar verses + 3 x 4
+  hooks = 48 lines; 4,000–5,000-char requests go larger and may compress.
+- **Chorus first for hook-led songs** — find the hook before verses (Gate 3);
+  narrative/rap may open on scene; repeat the chosen fragment without delay.
+- **Draft and cut** — scenes in verses, turns in pre-chorus, flips in bridge,
+  payoff in final chorus; cut explaining lines, repeated hooks, rhyme-only
+  lines; keep deliberate repetition.
 - **Delivery pass** — every song/package gets `delivery.md`: per-section
-  pocket, energy, emotion/focus, breath, contractions, one deliberate contrast,
-  reflected in headers and STYLE; state a deliberately uniform delivery.
+  pocket, energy, emotion/focus, breath, contractions, one deliberate contrast
+  or a stated uniform choice, reflected in headers and STYLE.
 - **Package** — `jobs.json` + runbook only when someone else renders; delivery
   pass first; validate once with `check_jobs.py --strict jobs.json`.
 
@@ -232,15 +229,12 @@ commentary inside; assumptions only where you decided for the user; and a
 shape/size line (mark as estimate when no checker ran; never invent a count);
 `jobs.json` only if someone else renders.
 
-**DEEP evidence — one line each; `skipped: <reason>` is acceptable,
-silence is not:**
-- references read (`rap.md` for rap, `delivery.md`, or "not readable here");
-- delivery map (section pocket/energy/emotion and contractions, or the
-  deliberate uniform choice);
-- checker run/result (errors fixed; every warning one per line with reason or
-  fix — "warnings only" is not enough) or skipped because …;
-- second-reader verdict and what was rejected, or
-  `second reader skipped: <reason>`; a pending reader is not delivery.
+**DEEP evidence — one line each; `skipped: <reason>` is acceptable, silence is
+not:**
+- references read (core set; lookup/reader actually loaded, or "not readable here");
+- delivery map (section pocket/energy/emotion and contractions, or the uniform choice);
+- checker run/result (errors fixed; every warning with reason or fix — "warnings only" is not enough) or skipped because …;
+- second reader if run (verdict and what was rejected), else `second reader skipped: <reason>`; a pending reader is not delivery.
 
 **A new version is a full package again:** re-fill every box
 (brief, TITLE/STYLE/EXCLUDE/lyrics, delivery map, generation settings), never
@@ -259,56 +253,61 @@ warning with a reason. Don't rewrite unless asked; offer your level in one line.
 
 ## The bar
 
-- **Prefer the cause to the label; two concrete details per verse** (a
-  diagnostic, not a gate): place, object, action, sensory detail, time or
-  humiliating truth, and the detail must do something. Abstract nouns
-  (`Freiheit`, `love`, `Schicksal`, `pain`) are stronger as what a camera films.
-- **Chorus is a claim, not a summary.** It must survive the tenth listen and
-  fifty drunk people on the second. Sung hooks are simpler than verses; spoken
-  hooks may match verse density. If the design calls for a turn, change one
-  final-chorus line; verbatim is valid when chosen.
+- **Cause over label; two concrete details per verse** (diagnostic, not gate):
+  place, object, action, sensory detail, time or humiliating truth, each doing
+  work. Film abstract nouns like `Freiheit`/`Schicksal`.
+- **Chorus is a claim, not a summary.** It survives the tenth listen and fifty
+  drunk people; sung hooks are simpler than verses; change one final-chorus
+  line if the design calls for a turn; verbatim is valid when chosen.
 - **Count in bars, not characters.** One bar ≈ one line; 16 bars ≈ 43 s at
-  90 BPM; punchlines usually land on the last bar of a 4- or 8-bar block.
-- **The rhyme must not pick the meaning.** Cover the rhyme word and reread; if
-  it dies, rewrite and accept a near rhyme.
-- **Kill filler.** `irgendwie`, `eigentlich`, `vielleicht`, `ganz`, `wirklich` /
+  90 BPM; punchlines usually land on a block end.
+- **The rhyme must not pick the meaning.** Cover the rhyme word; if the line
+  dies, rewrite and accept a near rhyme.
+- **Kill filler:** `irgendwie`, `eigentlich`, `vielleicht`, `ganz`, `wirklich` /
   `just`, `really`, `somehow`, `very` are almost always removable.
-- **No stat recitals; facts from a source.** One sourced number usually lands
-  best on the punchline; any number, kill or date must be in the user's source
-  file — never invent one. A timestamp or KDA is a match summary, not a lyric.
-- **End on the line with the most weight.** Often the bluntest; no moral,
+- **No stat recitals; facts from a source.** One sourced number lands best on
+  the punchline; never invent a number. A timestamp or KDA is a match summary,
+  not a lyric.
+- **End on the line with the most weight** — often the bluntest; no moral,
   summary or fade-out apology.
 - **A second reader is a witness, not a native ear.**
-- **Keep the chosen point of view** (first, second or third); no accidental
-  drift; quoted speech in a scene is fine.
+- **Keep the chosen point of view**; quoted speech in a scene is fine.
 - **Write the brief.** Preserve subject, tone and fictional perspective; don't
-  moralise or soften unnecessarily. Hard language and profanity belong to
-  voice when character and genre carry them; Q5 asks about explicit language;
-  in battle use the exact word the punchline needs. Follow applicable safety
-  requirements independently of Suno moderation.
+  moralise unnecessarily; hard language belongs to voice when character and
+  genre carry it; Q5 covers explicit language; in battle use the exact word the
+  punchline needs. Follow applicable safety requirements independently of Suno
+  moderation.
 
 ## References — load what the task needs (`references/`)
 
-- `known-issues.md` — picker, stacking, evidence gaps, limits, hosts, session reload after updates.
-- `craft.md` — voice, seven answers, gates, structure, rhyme, prosody, stress.
+**DEEP default (load these):**
+- `craft.md` — voice, seven answers, gates, structure, rhyme, German stress, facts, revision.
+- `delivery.md` — delivery map, emotion, breath, contractions, Suno cues, limits.
+- `rap.md` — five tests, the bar, rhyme ladder, flow, the 16, QA, anti-slop.
+
+**Lookup (load on demand):**
+- `craft-lookup.md` — idea starters, length math, prosody/melody, rhyme names, registers, anti-slop detail, diagnostics.
+- `rap-lookup.md` — rhyme tables, `-en`, diagnostics, Binnenreim, scene, regions, listening, checker limits, Suno.
+- `delivery-lookup.md` — pocket vocabulary, contraction forms, checklist.
+
+**Other on-demand references:**
+- `known-issues.md` — read before a paid render: limits, hosts, updates.
 - `anti-slop.md` — six tests, AI-sounding German, repairs.
-- `style-reference.md` — named artist/song/text to a technique profile, no copying.
-- `rap.md` — bars, rhyme ladder, phonetics, flow, QA, modes.
+- `style-reference.md` — artist/song to technique, no copying.
 - `wortschatz.md` — rare words, loanword rhymes.
 - `stimmen.md` — rap voice cues and references.
-- `delivery.md` — pocket/energy, emotion, breath, contractions, cues.
 - `german-rap-quality.md` — mouth test, review order, diagnostics.
-- `audit-checklist.md` — 114 DEEP checks; findings, no score.
-- `review.md` — diagnosis order, L0–L3 examples, diff.
-- `subagent-review.md` — second-reader protocol.
-- `genres.md` — style formula, vocabulary, 36 genre cards, stacking.
-- `suno.md` — models/limits/sliders/tags/Exclude; clean-lead checklist (§1).
-- `suno-workflows.md` — judge, take logs, repair, render gate, v2, rights, runbooks.
+- `audit-checklist.md` — optional 114-check diagnostic; findings, no score.
+- `review.md` — diagnosis order, L0–L3, diff.
+- `subagent-review.md` — optional reader protocol.
+- `genres.md` — style formula, 36 cards, stacking.
+- `suno.md` — models/limits/sliders/tags/Exclude; clean-lead §1.
+- `suno-workflows.md` — judge, take logs, repair, render gate, v2, rights.
 - `scripts.md` — contracts, flags, exit codes, installs.
 - `sources.md` — numbers, sources, confidence.
 
 Example lyrics and fixtures in `.github/eval/fixtures/` are evaluation material:
-not shipped, not teaching models, never normative; a DEEP audit uses
+not shipped, not teaching models, never normative; an optional DEEP audit uses
 `references/audit-checklist.md`, not example comparison.
 
 ## Scripts

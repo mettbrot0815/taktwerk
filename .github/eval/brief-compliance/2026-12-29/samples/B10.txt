@@ -1,0 +1,65 @@
+TITLE: Hund um drei
+STYLE: German vocals, dry storytelling Boom-Bap, 90 BPM, sparse drums, upright bass, muted guitar, calm close male rap vocal
+EXCLUDE: trap, autotune, sung chorus, ad-libs, pop
+
+[Verse 1]
+Der Hund vom Nachbarn bellt seit drei Uhr morgens,
+und ich lieg im Bett und zähl die Schatten an der Wand.
+Die Nachtschicht hängt mir noch in den Knochen,
+und draußen bellt es weiter, als gäbe es kein Ende.
+Ich klopf an die Wand, doch das klappt nicht,
+die Wand ist dicker als mein Schlaf.
+Ich stell mir vor, der Hund bewacht die Nacht,
+und ich bin der, der heimlich da vorbeigeht.
+Im Treppenhaus brennt noch das Licht vom Flur,
+und ich hör die Tür vom Nachbarn leise schlagen.
+Vielleicht ist der Hund gar nicht wach, sondern träumt,
+und bellt gegen etwas, das ich nicht seh.
+Ich steh auf und öffne das Fenster im Hof,
+und die kalte Luft macht meine Augen wieder wach.
+Unten steht ein Fahrrad, ein Mülleimer, ein Schatten,
+und ein Hund, der mich anschaut, als wär ich der Dieb.
+
+[Hook]
+Der Hund bellt die Nacht in Stücke,
+und ich lieg hier und zähl die Lücke.
+Zwischen Schlaf und dem Morgenlicht,
+bellt er weiter und vergisst mich nicht.
+Der Hund bellt die Nacht in Stücke,
+und ich hör ihn durch die dünne Wand.
+Vielleicht wacht er für uns beide,
+bis der Morgen wieder landet.
+
+[Verse 2]
+Ich zieh die Jacke an und geh die Treppe runter,
+und im Hof steht der Nachbar mit einer Tasse in der Hand.
+Er sagt, der Hund bellt seit heute besonders laut,
+und wir schauen beide auf das Fenster im ersten Stock.
+Dort ist Licht, obwohl es längst schon dunkel ist,
+und wir hören eine Stimme, die leise mit dem Hund spricht.
+Vielleicht ist jemand allein und der Hund ist sein Trost,
+und das Bellen ist kein Lärm, sondern ein Zeichen.
+Wir stehn im Hof und schweigen, bis der Hund still wird,
+und die Nacht wird größer, ohne dass wir es merken.
+Ich geh zurück in meine Wohnung, zieh die Schuhe aus,
+und leg mich hin, als wär ich noch nie wach gewesen.
+Morgen früh um sechs klingelt mein Wecker,
+und der Hund wird wieder bellen, als wär nichts gewesen.
+Ich schlaf ein mit dem Fenster einen Spalt offen,
+und hör ihn leise atmen durch die Nacht.
+
+[Hook]
+Der Hund bellt die Nacht in Stücke,
+und ich lieg hier und zähl die Lücke.
+Zwischen Schlaf und dem Morgenlicht,
+bellt er weiter und vergisst mich nicht.
+Der Hund bellt die Nacht in Stücke,
+und ich hör ihn durch die dünne Wand.
+Vielleicht wacht er für uns beide,
+bis der Morgen wieder landet.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: tired night-shift pocket; Hook slower and wider
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample

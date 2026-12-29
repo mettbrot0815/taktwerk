@@ -54,7 +54,7 @@ Ich kann dich nicht behalten.
 Hektor, ich kann dich nicht behalten.
 ```
 
-The full DEEP reply adds the remaining verses, a delivery map, checker results, references read and the second reader's verdict (or a stated reason it was skipped). `clean` means the mechanical checks passed — not that the lyric is good, native-perfect, or proven better. Audio was not rendered or heard for this example.
+The full DEEP reply adds the remaining verses, a delivery map, checker results, references read and — if the optional second reader was run — its verdict, otherwise a stated reason it was skipped. `clean` means the mechanical checks passed — not that the lyric is good, native-perfect, or proven better. Audio was not rendered or heard for this example.
 
 ## What you get
 
@@ -65,7 +65,7 @@ The full DEEP reply adds the remaining verses, a delivery map, checker results, 
 | **Steer Suno** | Concrete `STYLE` / `EXCLUDE` prompts with **v6.1 as the Taktwerk default**; Suno publishes no account default, so check the picker. Model changes only on your explicit request. |
 | **Check mechanics** | A local Python checker flags structure, length/density outliers, filler, prompt-syntax traps and more. It reports mechanics, not quality. |
 | **Protect the budget** | Policy: every generation needs a fresh explicit go after the price and count are stated. These are workflow rules, not technical enforcement; host approvals remain the enforcement layer. |
-| **Pick your pace** | **DEEP** (default): full package, checks, and a fresh-context second reader when the host supports subagents. **QUICK**: one fast draft and one focused self-check. |
+| **Pick your pace** | **DEEP** (default): full package, checks, and an optional fresh-context second reader (different model family when available). **QUICK**: one fast draft and one focused self-check. |
 
 **The loop:** brief → write → check → package → explicit go → human ears. Taktwerk handles the first four; the last two stay with you. Taktwerk cannot hear stress, pocket, rhyme in performance or whether a line sounds native.
 
@@ -85,7 +85,7 @@ The full DEEP reply adds the remaining verses, a delivery map, checker results, 
 
 | Need | Requirement |
 |---|---|
-| Agent | Any Agent Skills client that can run shell/file tools (DEEP uses subagents when available; it records skipped work otherwise). Manual/other clients can load `SKILL.md`, but tools and second readers vary. |
+| Agent | Any Agent Skills client that can run shell/file tools (DEEP may use an optional second reader; it records skipped work). Manual/other clients can load `SKILL.md`, but tools and second readers vary. |
 | Installer | **Node.js ≥22.20** for `npx skills` (Skills CLI 1.12.2) — or manual copy, which avoids Node. |
 | Checkers | **Python 3.12+**, stdlib only. If Python is blocked, validation is reported as skipped, not faked. |
 | OS | **Windows is official**; Linux core checks are best-effort/experimental; **macOS is unsupported**. |
@@ -98,15 +98,15 @@ For a non-coder: hand this README and a brief to someone with a coding agent, or
 **1. Install** the pinned release. In a normal terminal or an agent that supports prompts:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.28.4 --global
+npx skills add mettbrot0815/taktwerk@v5.29.0 --global
 ```
 
 Non-interactive installs (agents, CI, no TTY) must choose a client:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.28.4 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v5.29.0 --agent <client> --global -y
 # or every supported client:
-npx skills add mettbrot0815/taktwerk@v5.28.4 --agent '*' --global -y
+npx skills add mettbrot0815/taktwerk@v5.29.0 --agent '*' --global -y
 ```
 
 Without `--agent`, the installer asks a question and fails in a non-TTY shell. `<client>` is any client id the Skills CLI supports — for example `opencode`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `cline`, `windsurf` or `hermes-agent`. Python is not needed to install the skill text; it is needed only for the checkers. See [Install and updates](#install-and-updates) for manual installs, other clients and upgrade commands.
@@ -118,7 +118,7 @@ Write a German rap song about clearing out my father's flat and finding somethin
 16er, hook, 16er, hook, end, boom-bap at 90 BPM.
 ```
 
-The agent asks one line — `DEEP` or `QUICK` — then at most four short content questions and works autonomously. For DEEP it returns the finished package, delivery map, checker results, and the second-reader verdict when the host supports subagents (otherwise it records `second reader skipped: <reason>`). To review your own text instead:
+The agent asks one line — `DEEP` or `QUICK` — then at most four short content questions and works autonomously. For DEEP it returns the finished package, delivery map, checker results, and — when the optional second reader is run — its verdict (otherwise it records `second reader skipped: <reason>`). To review your own text instead:
 
 ```text
 Tighten these lyrics without changing the story:
@@ -136,11 +136,11 @@ Taktwerk follows the open Agent Skills format. **Any client that reads Agent Ski
 
 ```sh
 # pinned release, interactive (needs a TTY):
-npx skills add mettbrot0815/taktwerk@v5.28.4 --global
+npx skills add mettbrot0815/taktwerk@v5.29.0 --global
 
 # non-interactive: choose one client, or '*' for every supported client
-npx skills add mettbrot0815/taktwerk@v5.28.4 --agent <client> --global -y
-npx skills add mettbrot0815/taktwerk@v5.28.4 --agent '*' --global -y
+npx skills add mettbrot0815/taktwerk@v5.29.0 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v5.29.0 --agent '*' --global -y
 
 # optional: follow main instead of the pinned release
 npx skills add mettbrot0815/taktwerk --agent <client> --global
@@ -190,7 +190,7 @@ For a manual clone or symlink/junction, run `git -C ~/taktwerk pull` instead. `n
 <details>
 <summary><strong>DEEP, QUICK, L0–L3 and new versions</strong></summary>
 
-- **DEEP** is the default for a new full song: brief/hook work, full lyric and delivery map, checks, and — when your agent supports subagents — a fresh-context second reader who diagnoses but never rewrites. Evidence lines state what was read, checked, rejected or skipped.
+- **DEEP** is the default for a new full song: brief/hook work, full lyric and delivery map, checks, and an optional fresh-context second reader (different model family when available) who diagnoses but never rewrites. Evidence lines state what was read, checked, rejected or skipped.
 - **QUICK** runs on explicit request or for a direct fragment (a hook, verse, 16er or chorus returns that text without the wizard): one draft, one focused self-check, no checker-script sweep or second reader. It never quietly downgrades a DEEP request.
 - **Your own text** is handled at a stated edit level: **L0** formatting only; **L1** line polish keeping story and most lines; **L2** rewrite of specified sections; **L3** new lyric from the same brief. The agent states the level and shows replacements before applying them.
 - **A new version is a full delivery again:** it re-fills brief, package and generation settings rather than swapping only `STYLE`, marks unchanged values, reports what changed, and needs fresh review evidence.
@@ -274,11 +274,11 @@ The maintainer's historical Suno v6.1 research pack — including unofficial thi
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.28.4`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.28.4).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.29.0`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.29.0).**
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.28.4.zip --repo mettbrot0815/taktwerk
+gh attestation verify taktwerk-5.29.0.zip --repo mettbrot0815/taktwerk
 ```
 
 The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).
@@ -296,8 +296,8 @@ The manifest hash inside the zip catches stale shipped files; the release checks
 ```text
 skills/taktwerk/             # installable skill (this folder only goes into your agent)
 ├── SKILL.md                 # the method, loaded on use
-├── references/              # craft, delivery, anti-slop, rap, voices, vocabulary, review,
-│                            # second reader, genres, Suno, workflows, scripts, sources, known issues
+├── references/              # core craft/rap/delivery, on-demand lookup notes, anti-slop, voices,
+│                            # vocabulary, review, optional reader, genres, Suno, workflows, scripts, sources
 ├── scripts/                 # check_song, check_jobs, rhyme_lab, flow_check, pronunciation_sheet,
 │                            # setup_tools, doctor, check_update, validate_skill
 ├── tools/                   # optional G2P and audio checks
