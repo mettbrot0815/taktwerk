@@ -28,11 +28,14 @@
         ]
       ],
       "bpm": 90,
-      "required": [
+      "repeat_hook": true,
+      "required_words": [
         "Cassettenrecorder",
         "Küche"
       ],
-      "repeat_hook": true
+      "language": "de",
+      "metamorphic_of": "B14",
+      "relation": "required-detail-swap"
     },
     {
       "id": "B02",
@@ -56,11 +59,12 @@
         ]
       ],
       "bpm": 92,
-      "required": [
+      "repeat_hook": true,
+      "required_words": [
         "Versprechen",
         "Beton"
       ],
-      "repeat_hook": true
+      "language": "de"
     },
     {
       "id": "B03",
@@ -88,11 +92,12 @@
         ]
       ],
       "bpm": 140,
-      "required": [
+      "repeat_hook": true,
+      "required_words": [
         "Kiosk",
         "3 Uhr"
       ],
-      "repeat_hook": true
+      "language": "de"
     },
     {
       "id": "B04",
@@ -116,11 +121,12 @@
         ]
       ],
       "bpm": 84,
-      "required": [
+      "repeat_hook": true,
+      "required_words": [
         "Uhr",
         "Werkzeugkiste"
       ],
-      "repeat_hook": true
+      "language": "de"
     },
     {
       "id": "B05",
@@ -144,11 +150,12 @@
         ]
       ],
       "bpm": 96,
-      "required": [
+      "repeat_hook": true,
+      "required_words": [
         "Entschuldigung",
         "Lippen"
       ],
-      "repeat_hook": true
+      "language": "de"
     },
     {
       "id": "B06",
@@ -176,11 +183,12 @@
         ]
       ],
       "bpm": 88,
-      "required": [
+      "repeat_hook": true,
+      "required_words": [
         "Karton",
         "Fenster"
       ],
-      "repeat_hook": true
+      "language": "de"
     },
     {
       "id": "B07",
@@ -204,11 +212,12 @@
         ]
       ],
       "bpm": 94,
-      "required": [
+      "repeat_hook": true,
+      "required_words": [
         "Ruhrgebiet",
         "Sonntag"
       ],
-      "repeat_hook": true
+      "language": "de"
     },
     {
       "id": "B08",
@@ -232,11 +241,12 @@
         ]
       ],
       "bpm": 86,
-      "required": [
+      "repeat_hook": true,
+      "required_words": [
         "Schicht",
         "Kaffee"
       ],
-      "repeat_hook": true
+      "language": "de"
     },
     {
       "id": "B09",
@@ -260,11 +270,12 @@
         ]
       ],
       "bpm": 100,
-      "required": [
+      "repeat_hook": true,
+      "required_words": [
         "Ticket",
         "Stadion"
       ],
-      "repeat_hook": true
+      "language": "de"
     },
     {
       "id": "B10",
@@ -288,11 +299,165 @@
         ]
       ],
       "bpm": 90,
-      "required": [
+      "repeat_hook": true,
+      "required_words": [
         "Hund",
         "Nacht"
       ],
+      "language": "de"
+    },
+    {
+      "id": "B11",
+      "file": "samples/B11.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 88,
+      "required_words": [
+        "Balkon",
+        "Regen"
+      ],
+      "forbidden_words": [
+        "Herz"
+      ],
+      "char_range": [
+        450,
+        1600
+      ],
       "repeat_hook": true
+    },
+    {
+      "id": "B12",
+      "file": "samples/B12.txt",
+      "language": "en",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 96,
+      "required_words": [
+        "laundromat",
+        "quarter"
+      ],
+      "char_range": [
+        450,
+        1800
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B13",
+      "file": "samples/B13.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          8
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          8
+        ]
+      ],
+      "bpm": 84,
+      "required_words": [
+        "Fahrrad",
+        "Kette"
+      ],
+      "forbidden_words": [
+        "Digga",
+        "Bruder",
+        "Safe"
+      ],
+      "char_range": [
+        600,
+        2400
+      ],
+      "repeat_hook": true
+    },
+    {
+      "id": "B14",
+      "file": "samples/B14.txt",
+      "language": "de",
+      "sections": [
+        [
+          "Verse 1",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ],
+        [
+          "Verse 2",
+          8
+        ],
+        [
+          "Hook",
+          4
+        ]
+      ],
+      "bpm": 88,
+      "required_words": [
+        "Keller",
+        "Regen"
+      ],
+      "forbidden_words": [
+        "Herz"
+      ],
+      "char_range": [
+        450,
+        1600
+      ],
+      "repeat_hook": true,
+      "metamorphic_of": "B11",
+      "relation": "required-detail-swap"
     }
-  ]
+  ],
+  "provenance": {
+    "generated": "2026-12-29",
+    "skill_version": "5.29.0",
+    "model_or_author": "lead context (DeepSeek V4.1 Flash in DSH); not independent",
+    "authoring_note": "Seed 10 cases and B11-B14 are lead-authored structural fixtures. Parallel subagent generation hit provider HTTP 429; no independent model run is claimed. Do not treat as quality/native evidence.",
+    "revision": "2026-12-29-v1 (10 seed) + v2 additions B11-B14",
+    "planned_next": "Add ~16 more independently generated cases and metamorphic variants; target 24-30 base cases (see TAKTWERK-BREADTH-EVAL-RESEARCH-2026-12-29.md)."
+  }
 }

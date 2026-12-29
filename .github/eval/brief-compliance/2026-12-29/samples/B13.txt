@@ -1,0 +1,49 @@
+TITLE: Gerissene Kette
+STYLE: German vocals, dusty Boom-Bap, 84 BPM, dry drums, warm bass, sparse piano, close calm male rap vocal
+EXCLUDE: trap, autotune, sung chorus, digga, bruder, safe, pop
+
+[Verse 1]
+Die Kette meines Fahrrads hängt schlaff am Rahmen,
+und das Hinterrad dreht leer, als wär es ein Witz.
+Ich hab es auf dem Hof abgestellt und nicht angeschlossen,
+jetzt steht es zwischen Mülltonnen und Regen.
+Die Werkstatt ruft: Bring es morgen vorbei,
+und ich sag: Danke, ich komm, wenn ich Zeit hab.
+Auf dem Sattel liegt ein Blatt, das der Wind gebracht hat,
+und die Speiche ist verbogen, als hätte jemand getreten.
+
+[Hook]
+Die Kette ist gerissen, das Fahrrad steht im Hof,
+der Regen fällt aufs Sattelrohr und wäscht den Rost ab.
+Die Kette ist gerissen, ich schieb es nach Haus,
+und morgen bring ich es zur Werkstatt und hol es wieder ab.
+Die Kette ist gerissen, das Fahrrad steht im Hof,
+der Regen fällt aufs Sattelrohr und wäscht den Rost ab.
+Die Kette ist gerissen, ich schieb es nach Haus,
+und morgen bring ich es zur Werkstatt und hol es wieder ab.
+
+[Verse 2]
+Die Mechanikerin schaut sich das Rad kurz an,
+und sagt: Die Kette ist alt, die Speiche ist krumm.
+Sie schreibt mir einen Zettel mit dem Preis und der Uhrzeit,
+und ich zahl in Gedanken schon die Hälfte an.
+Ich hab das Fahrrad geschenkt bekommen, als ich zwölf war,
+und bin damit jeden Morgen zwei Straßen zur Schule gefahren.
+Jetzt steht es in der Ecke und wartet auf den Frühling,
+und die Kette ist gerissen, doch der Rahmen hält noch.
+
+[Hook]
+Die Kette ist gerissen, das Fahrrad steht im Hof,
+der Regen fällt aufs Sattelrohr und wäscht den Rost ab.
+Die Kette ist gerissen, ich schieb es nach Haus,
+und morgen bring ich es zur Werkstatt und hol es wieder ab.
+Die Kette ist gerissen, das Fahrrad steht im Hof,
+der Regen fällt aufs Sattelrohr und wäscht den Rost ab.
+Die Kette ist gerissen, ich schieb es nach Haus,
+und morgen bring ich es zur Werkstatt und hol es wieder ab.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: even repair-day pocket; Hook firm and repetitive
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample
