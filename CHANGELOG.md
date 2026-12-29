@@ -7,6 +7,13 @@
   refresh only an affected lock for a concrete bug, security or OS need via the
   documented `uv pip compile` flow, then rerun optional-tools CI/proof. Old
   research is archived off Pages. No skill-code change.
+- **Fresh-reader follow-up (2026-12-29, mixed/not met):** three fresh-context
+  reader runs on `Hektor` and two revised copies all returned `REVISE` with
+  `HARD ERRORS: NONE` and concrete line findings (tense, rhyme looseness,
+  regional/filler wording, second-Hook time frame); the literal A6 `SHIP`/`NONE`
+  criterion remains **not met**, while the reader did not invent padding to a
+  fixed count. Details: `.github/eval/reader-check-2026-12-29.md`. No skill-code
+  change; no quality/native claim.
 
 ## 5.29.0 - 2026-12-29
 

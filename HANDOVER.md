@@ -44,11 +44,12 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
   optional tools Windows + Python 3.13; Windows official, Linux experimental,
   macOS unsupported; no host certification.
 - **DEEP load (5.29.0):** default read set 18,038 cl100k tokens (33,700 before;
-  -46.5%); 23,309 (-30.8%) with optional reader + quality guide. The reader and
-  114-item checklist are optional. Reader rerun on Hektor returned REVISE
-  (`HARD ERRORS: NONE`, three line findings), not SHIP/NONE; the earlier audit
-  reader had returned SHIP/NONE. 10-case brief-compliance samples are
-  lead-authored structural fixtures, not independent quality/native evidence.
+  -46.5%); 23,309 (-30.8%) with optional reader + quality guide. Reader and
+  114-item checklist optional. Three fresh-reader runs on `Hektor`/two revised
+  copies returned REVISE (`HARD ERRORS: NONE`, specific line findings), not
+  SHIP/NONE; literal reader criterion remains unmet (earlier audit reader
+  SHIP/NONE). 10-case brief samples are lead-authored structural fixtures, not
+  independent quality/native evidence. Details: `.github/eval/reader-check-2026-12-29.md`.
 
 ## 4. Development freeze — reconciled 2026-12-29
 
@@ -70,11 +71,10 @@ relax silently.
   raw GPU logs: `.github/eval/evidence/gpu-proof-2026-12-29/` (redacted,
   own-run; faster-whisper CUDA unproven).
 - **Privacy (still open):** 54 commits reachable from `main` at `3968c2e`
-  (45 author, 9 committer; incl. release merge `41d81d2` and docs merges
-  `7ca12a1`, `a16bfa7`, `591a601`; later bot merges add none) carry a
-  personal-domain address. Local commits/tags use no-reply; bot merges add
-  none, manual merges until private email is on. Owner must enable private
-  email, rewrite/purge with support, then verify zero records.
+  (45 author, 9 committer; incl. `41d81d2`, `7ca12a1`, `a16bfa7`, `591a601`;
+  later bot merges add none) carry a personal-domain address. Local commits/tags
+  use no-reply; bot merges add none, manual merges until private email is on.
+  Owner must enable private email, rewrite/purge with support, then verify zero.
 - **Declined / not run:** R2 collection, native read-aloud/rap, human render
   study and the native-labelled checker study were declined by the owner
   (2026-12-29); optional `beat_this` not added. No better-songs, native or
