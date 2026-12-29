@@ -26,8 +26,9 @@ first; not part of any band, album, game or agency project.
   `fix/checker-audit-2026-12-29`. Audit-driven `check_song.py` correctness
   fixes (repeat-shorthand chorus headers, post-`[End]` text under a later
   header, one-line English detection, context-sensitive `Ihr`, NFC, year and
-  risk-word edges, honest repeated-line label); README/`scripts.md` and
-  self-tests updated. Not tagged or released; tag, release workflow and
+  risk-word edges, honest repeated-line label), Suno default/pricing/source
+  corrections and an audience-first README/install rewrite; README/`scripts.md`
+  and self-tests updated. Not tagged or released; tag, release workflow and
   evidence follow after merge.
 - **Previous version:** Version: 5.28.2, merged on `main` 2026-12-29 as
   `8cda3e2` (PR #301); annotated tag `v5.28.2` (tag object `44ff14f` →

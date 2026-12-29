@@ -48,6 +48,14 @@
   `PACKAGE-README.md` clarifies no API client/keys, the MCP render path and
   policy-only spend rules. SKILL is trimmed to 333 lines, body 4,674 cl100k
   and whole file about 4,990 cl100k.
+- **README and package install UX (docs).** README reordered around the reader:
+  what it is and who can use it today, a labelled before/after package excerpt,
+  honest limits, requirements (Node >=22.20 for the Skills CLI, Python 3.12+
+  for checkers, OS tiers), install (including the non-TTY `--agent ... -y`
+  form), modes, checker scope, optional stack, evidence, releases and security.
+  The package README now names the Node requirement, pins v5.28.3, documents
+  the non-interactive form and keeps the unpinned-main option. The old audit
+  status is restated accurately as skill 5.23.0 rather than "pre-5.25.8".
 
 ## 5.28.2 - 2026-12-29
 
