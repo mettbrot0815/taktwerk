@@ -330,6 +330,66 @@ characters, 6-12 descriptors). Suno-specific rules:
 - **Expect iteration:** avant-garde/noise, non-Western traditional forms, pure
   sound design. Training data skews Western; treat these as approximations.
 
+### Optional experiment: lean STYLE, detail in lyric cues, wide EXCLUDE (own-run practice 2026-12-24/25)
+
+Own-run practice on v6.1, one account, not a controlled test. In a series of
+about 20 pairs (variety 0, weirdness 0.66, no Exclude) STYLE ranged from 5 to
+105 characters down to an empty field, while the sound floor (genre, beat,
+instruments) sat as a bracketed cue on the first lyric line and section cues
+carried pocket, energy and entry. The listener's unblinded verdict (2026-12-25):
+the genre bracket in the lyrics made Suno render the intended result without a
+Style prompt, and fewer STYLE words rendered better. The wide-Exclude half has
+no matching series of its own yet and stands in tension with §8 and the
+2026-12-18 controlled crowd-voice run (`known-issues.md` §1); treat both halves
+as practice until a logged A/B exists.
+
+**This is an opt-in experiment, not the default.** The normal defaults in
+§8/§9 and the shipped checker stay in force for normal packages. The original
+series tested extreme forms (STYLE down to empty, sound floor as a standalone
+first lyric bracket); `check_song.py` rejects an empty STYLE, warns below 120
+characters, and flags standalone or inline genre brackets as suspected style
+tags. Treat those variants as test-only deviations: explain the warnings or
+stay checker-clean. Do not silently make this the default.
+
+How to test it (opt-in; keep the evidence label):
+
+- **STYLE stays lean — but non-empty.** For a normal opt-in test keep a concise
+  non-empty STYLE (genre + tempo, 2-4 instruments, one lead vocal character,
+  mood) and accept the documented short-STYLE warning as deliberate, or keep
+  the normal 120–300-character form. The extreme empty/5–105-character forms
+  belong to the own-run experiment only: an empty STYLE errors and a short one
+  warns. Do not use a standalone genre bracket as the first lyric line
+  (`check_song.py` flags it as a suspected style tag); fold extra sound floor
+  into an existing section header, e.g.
+  `[Verse 1: German boom-bap, 88 BPM, dusty drums, laid-back]`. All §4 slot
+  rules stay (no negations, no stacking words unless intended, tuning
+  keywords only on request). Short taste words in STYLE are an option, not a
+  requirement and not a tuning control.
+- **Detail moves into the bracket cues.** Per section: pocket, energy, vocal
+  mode, one entry lift - e.g. `[Verse 1: laid-back, sparse hats, dry
+  close-mic]`, `[Bridge: half-spoken, drums drop out]` (`delivery.md` §6).
+  Cues stay under ~12 words and consistent on repeated sections; a cue that
+  matters most may repeat in STYLE as one or two words.
+- **EXCLUDE is wide, concrete and consistent (test-only, not the §8 default).**
+  List every concrete
+  sound/style/vocal element the genre's usual drift adds (the genre card's
+  drift words in `genres.md`, common sub-genres, vocal techniques,
+  production and room words). Exclude only what is unwanted - never what
+  STYLE or a cue asks for - and grow the list from the drifts the take
+  actually showed. The 2026-12-24 series itself ran with an empty Exclude and
+  shows only the lean-STYLE half; the wide-Exclude half comes from a wider
+  own-run sitting and is not a controlled measurement.
+- **Tension to keep in view.** §8's field practice and the 2026-12-18
+  controlled run found that a long stacked-vocal exclusion list did not fix
+  crowd voices on v6.1, and community practice says a long list dilutes. The
+  own-run impression is that a wide Exclude may help when STYLE is lean at the
+  same time, but that half was not part of the matched 2026-12-24 series;
+  treat it as an untested hypothesis. Exclude never replaces removing the
+  attraction from STYLE.
+- **What would test it:** same lyrics and cues, lean STYLE with wide EXCLUDE
+  against detailed STYLE with a short list, same model, two takes each, blind
+  check on voice liveliness and drift.
+
 ## 5. Sliders and settings
 
 | Control | What it does | Use |

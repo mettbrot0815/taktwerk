@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experimental), macOS not supported. Optional tools: Windows only, Python 3.13, can download packages, the pinned eSpeak MSI and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.27.1"
-  manifest_sha256: "9a2bc44dea6c6ed1ccae758191ad4c2cc0c7bad9f2ae2dc9c79e4d3f66b6d8fe"
+  version: "5.28.0"
+  manifest_sha256: "9ab43d6982a5b0bf8517a896551f2c4ffe6c2626ea30032ae5bc6ee7b043a8d0"
 ---
 
 # Taktwerk
@@ -297,6 +297,8 @@ warning with a reason. Don't rewrite unless asked; offer your level in one line.
 - `anti-slop.md` — six tests, AI-sounding German, repairs.
 - `style-reference.md` — named artist/song/text to a technique profile, no copying.
 - `rap.md` — bars, rhyme ladder, phonetics, flow, QA, modes.
+- `wortschatz.md` — rare words, loanword rhymes.
+- `stimmen.md` — rap voice cues and references.
 - `delivery.md` — pocket/energy, emotion, breath, contractions, cues.
 - `german-rap-quality.md` — mouth test, review order, diagnostics.
 - `audit-checklist.md` — 114 DEEP checks; findings, no score.
