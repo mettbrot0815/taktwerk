@@ -181,11 +181,13 @@
 
   <section class="card" id="export-card">
     <h2>3 · Fertig? Antworten zurückgeben</h2>
-    <p class="muted">Am einfachsten: „Antworten als Text kopieren“ und den Text
-    zurückschicken – oder die JSON-Datei herunterladen. Eine Sprachnachricht mit
-    deinen Antworten geht auch.</p>
+    <p class="muted">Am einfachsten: „Antworten teilen / senden“ antippen und in
+    deinem Mail-, Chat- oder Discord-Programm auswählen. Du kannst den Text auch
+    kopieren oder die JSON-Datei herunterladen. Eine Sprachnachricht mit deinen
+    Antworten geht auch.</p>
     <div class="row">
-      <button type="button" id="copy-text" class="primary">Antworten als Text kopieren (am einfachsten)</button>
+      <button type="button" id="share-text" class="primary">Antworten teilen / senden</button>
+      <button type="button" id="copy-text">Antworten als Text kopieren</button>
       <button type="button" id="export-json">Antworten herunterladen (JSON)</button>
       <button type="button" id="reset-all">Alles zurücksetzen</button>
     </div>
@@ -695,7 +697,7 @@ async function copyText() {
   try {
     await navigator.clipboard.writeText(text);
     setStatus("Antworten als Text kopiert — jetzt in Chat/E-Mail einfügen.", true);
-    return;
+    return true;
   } catch (e) { /* Fallback unten */ }
   const fallback = document.getElementById("copy-fallback");
   if (fallback) {
@@ -709,6 +711,39 @@ async function copyText() {
   setStatus(ok
     ? "Antworten als Text kopiert — jetzt in Chat/E-Mail einfügen."
     : "Kopieren hat nicht geklappt; der Text steht im Feld unten und kann von Hand kopiert werden.", ok);
+  return ok;
+}
+
+async function shareText() {
+  const gaps = collectGaps();
+  if (gaps.length) {
+    const ok = confirm(
+      "Einige Angaben fehlen oder sind unvollständig:\n\n- " + gaps.join("\n- ") +
+      "\n\nTrotzdem teilen? Fehlende Angaben bleiben im Text leer bzw. unmarkiert."
+    );
+    if (!ok) return;
+  }
+  const text = readableText();
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: PACK.title || "Taktwerk · Muttersprachliche Textprüfung",
+        text,
+      });
+      setStatus("Antworten zum Senden übergeben — danke!", true);
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") {
+        setStatus("Teilen abgebrochen — du kannst die Antworten auch kopieren.", false);
+        return;
+      }
+      // Andere Teilen-Fehler fallen auf das Kopieren zurück.
+    }
+  }
+  const copied = await copyText();
+  if (copied) {
+    setStatus("Teilen geht auf diesem Gerät nicht — die Antworten sind jetzt kopiert. Bitte in Chat/E-Mail einfügen und schicken.", true);
+  }
 }
 
 function resetAll() {
@@ -741,6 +776,7 @@ function init() {
   document.getElementById("prev-btn").addEventListener("click", () => selectItem(S.current - 1));
   document.getElementById("next-btn").addEventListener("click", () => selectItem(S.current + 1));
   document.getElementById("export-json").addEventListener("click", exportJson);
+  document.getElementById("share-text").addEventListener("click", shareText);
   document.getElementById("copy-text").addEventListener("click", copyText);
   document.getElementById("reset-all").addEventListener("click", resetAll);
   renderAll();

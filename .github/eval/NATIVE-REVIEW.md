@@ -94,10 +94,16 @@ neutral instead of guessing. Passages show line numbers; "Reime &
 Annotationen" reads "Reimklang / -design (keine Annotation)" on items without
 formal rhyme annotations. The detailed questions and annotation checks sit in
 a collapsed help block; progress saving and JSON/text export stay local. The
-export JSON keeps the v2 schema and adds `pack` (`full` or `a`–`g`),
-`pageRevision` (`2026-12-29-r4` for the current revision; earlier revisions
-were `2026-12-23-r3` pack layout, `2026-12-23-r2` questionnaire and
-`2026-12-23` errata) and reviewer
+primary **"Antworten teilen / senden"** button opens the device share sheet
+(Web Share API) when available so the reviewer can hand the answer text to
+their mail, chat or Discord app; cancelling sends nothing, and if sharing is
+unavailable or fails the button falls back to copying the answer text (the
+separate copy and JSON download stay available). Answers leave the browser
+only when the reviewer chooses a destination. The export JSON keeps the v2
+schema and adds `pack` (`full` or `a`–`g`), `pageRevision` (`2026-12-29-r5` for
+the current revision; earlier revisions were `2026-12-29-r4` pack G/UX,
+`2026-12-23-r3` pack layout, `2026-12-23-r2` questionnaire and `2026-12-23`
+errata) and reviewer
 `writeUpHelp`; the
 export confirms missing metadata or a blank read mode before downloading and
 the filename includes the pack. CI checks the generated copy with `--check`
@@ -121,15 +127,15 @@ reviewer fields, read-mode choice, four verdicts and optional note:
 
 Hosted URLs use the same base:
 `https://mettbrot0815.github.io/taktwerk/native-review-quick-a.html` (etc.).
-**Current priority (2026-12-29, repo v5.27.1): send pack G to a new independent
+**Current priority (2026-12-29, repo v5.28.1): send pack G to a new independent
 native reviewer.** One reviewer completing G supplies a full current-text
 record for both Kaliber and Zeugenzeile from a single export, closing both
 remaining gaps without opening D and E separately. The texts and questions are
 unchanged from r3; this is a pack-layout + reviewer-UX revision only. Pack G
 also pre-suggests a reviewer code (e.g. `G1`), offers role/region suggestions,
 auto-marks an item done once "Wie gelesen?" plus all four verdicts are set, and
-makes "Antworten als Text kopieren" the primary return path; JSON stays
-available. Existing A–F links and old returns remain valid.
+now leads with "Antworten teilen / senden" (device share sheet) with copy/JSON
+fallback. Existing A–F links and old returns remain valid.
 Send one pack link per person; a pack export counts only for the items it
 contains. Every item still needs three independent reviewer records, and every
 return is labelled by read mode (`still` page / `laut` spoken / `gerappt`
@@ -354,6 +360,12 @@ a missing value: a blank stays "not answered".
   copy-text return made primary with JSON remaining available. Existing
   returns and A–F evidence are unchanged; this adds no reviewer record or
   coverage claim.
+- Reviewer-UX revision `2026-12-29-r5` (no lyric or question-text change;
+  page revision `2026-12-29-r5`): added primary "Antworten teilen / senden"
+  button using Web Share (`navigator.share`) where available; when sharing is
+  cancelled nothing is sent, when unavailable/failed it falls back to copying
+  the text; "Antworten als Text kopieren" and JSON download remain. Existing
+  returns and links unchanged; no server, upload or reviewer record added.
 - Coverage wording guardrail: whenever the six items' count is quoted, keep
   the qualifiers - three independent reviewer records, one metadata-incomplete
   free-text record with AI-assisted write-up, page/unspecified-read only,

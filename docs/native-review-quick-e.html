@@ -181,11 +181,13 @@
 
   <section class="card" id="export-card">
     <h2>3 · Fertig? Antworten zurückgeben</h2>
-    <p class="muted">Am einfachsten: „Antworten als Text kopieren“ und den Text
-    zurückschicken – oder die JSON-Datei herunterladen. Eine Sprachnachricht mit
-    deinen Antworten geht auch.</p>
+    <p class="muted">Am einfachsten: „Antworten teilen / senden“ antippen und in
+    deinem Mail-, Chat- oder Discord-Programm auswählen. Du kannst den Text auch
+    kopieren oder die JSON-Datei herunterladen. Eine Sprachnachricht mit deinen
+    Antworten geht auch.</p>
     <div class="row">
-      <button type="button" id="copy-text" class="primary">Antworten als Text kopieren (am einfachsten)</button>
+      <button type="button" id="share-text" class="primary">Antworten teilen / senden</button>
+      <button type="button" id="copy-text">Antworten als Text kopieren</button>
       <button type="button" id="export-json">Antworten herunterladen (JSON)</button>
       <button type="button" id="reset-all">Alles zurücksetzen</button>
     </div>
@@ -202,7 +204,7 @@
 </footer>
 
 <script type="application/json" id="native-review-data">[{"id": "zeugenzeile", "title": "Zeugenzeile", "subtitle": "16 Bars · 90 BPM", "text": "[Strophe 1]\nDer Meister zählt die Stunden, ich zähl die Sicherungen\nEin Kabel liegt frei, und das Prüfgerät ist stumm\nMein Name steht als Prüfer da, die Zeugenzeile ist leer\nScheiß auf die Zeugenzeile, ich geb sie nicht her\nIch hab geschwiegen, als die Maschine Funken schlug\nSie lief weiter, bis der Meister wiederkam\nJetzt hält er mir das Formular hin und tippt auf die Zeile\n„Das mit den Funken“, sagt er, „war doch gar nichts“\nIch sag: „Du warst der Erste, der es melden sollte“\nEr sagt: „Du warst dabei, und du hast nichts gesagt“\nIch sag: „Dann schreib es selbst, ich unterschreib es nicht“\nEr zuckt mit den Schultern und nimmt den Stift\nEr schreibt meinen Namen auch in die Zeugenzeile\nSeine Unterschrift darunter, klein und sauber\nIch lass die Weste hängen, sie riecht nach der Schicht\nIch geh raus und dreh mich nicht um\n\n[Ende]", "note": "Diese Zeile prüft Sprache und Endreim-Design, nicht das Renderverhalten.", "questions": ["Wer spricht – und worum geht es?", "Was verändert sich im Lauf des Textes?", "Welche Zeilenenden hörst du als Reim, als unreinen Reim oder als keinen Reim?", "Hilft die ungereimte Strecke oder wirkt sie holprig?", "Welche Zeilen würdest du zuerst streichen – und warum?"], "annotations": ["Keine formale Reim-Annotation; beschreibe in der Notiz unten, welche Endungen du hörst."]}]</script>
-<script type="application/json" id="native-review-pack">{"id": "e", "revision": "2026-12-29-r4", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen E", "lede": "Päckchen E: Zeugenzeile, ein 16-Bar-Text, etwa 3–4 Minuten. Lies den Text, tippe vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen E: Zeugenzeile"}</script>
+<script type="application/json" id="native-review-pack">{"id": "e", "revision": "2026-12-29-r5", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen E", "lede": "Päckchen E: Zeugenzeile, ein 16-Bar-Text, etwa 3–4 Minuten. Lies den Text, tippe vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen E: Zeugenzeile"}</script>
 <script>
 "use strict";
 const PACK = (() => {
@@ -695,7 +697,7 @@ async function copyText() {
   try {
     await navigator.clipboard.writeText(text);
     setStatus("Antworten als Text kopiert — jetzt in Chat/E-Mail einfügen.", true);
-    return;
+    return true;
   } catch (e) { /* Fallback unten */ }
   const fallback = document.getElementById("copy-fallback");
   if (fallback) {
@@ -709,6 +711,39 @@ async function copyText() {
   setStatus(ok
     ? "Antworten als Text kopiert — jetzt in Chat/E-Mail einfügen."
     : "Kopieren hat nicht geklappt; der Text steht im Feld unten und kann von Hand kopiert werden.", ok);
+  return ok;
+}
+
+async function shareText() {
+  const gaps = collectGaps();
+  if (gaps.length) {
+    const ok = confirm(
+      "Einige Angaben fehlen oder sind unvollständig:\n\n- " + gaps.join("\n- ") +
+      "\n\nTrotzdem teilen? Fehlende Angaben bleiben im Text leer bzw. unmarkiert."
+    );
+    if (!ok) return;
+  }
+  const text = readableText();
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: PACK.title || "Taktwerk · Muttersprachliche Textprüfung",
+        text,
+      });
+      setStatus("Antworten zum Senden übergeben — danke!", true);
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") {
+        setStatus("Teilen abgebrochen — du kannst die Antworten auch kopieren.", false);
+        return;
+      }
+      // Andere Teilen-Fehler fallen auf das Kopieren zurück.
+    }
+  }
+  const copied = await copyText();
+  if (copied) {
+    setStatus("Teilen geht auf diesem Gerät nicht — die Antworten sind jetzt kopiert. Bitte in Chat/E-Mail einfügen und schicken.", true);
+  }
 }
 
 function resetAll() {
@@ -741,6 +776,7 @@ function init() {
   document.getElementById("prev-btn").addEventListener("click", () => selectItem(S.current - 1));
   document.getElementById("next-btn").addEventListener("click", () => selectItem(S.current + 1));
   document.getElementById("export-json").addEventListener("click", exportJson);
+  document.getElementById("share-text").addEventListener("click", shareText);
   document.getElementById("copy-text").addEventListener("click", copyText);
   document.getElementById("reset-all").addEventListener("click", resetAll);
   renderAll();
