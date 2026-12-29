@@ -198,7 +198,7 @@ v6.1 field notes" (not "field-tested"). Full dated register:
 - **No unprompted downloads or spend.** Optional installs need an explicit yes
   after naming tool, lockfile, target venv and download. Every render needs a
   fresh explicit go after the price is stated; feedback is not consent; the
-  account default model never changes silently. Validated packages go through the
+model never changes silently (Taktwerk defaults to v6.1; Suno publishes no account default). Validated packages go through the
   exact-text delivery gate in `references/suno-workflows.md` §4.
 - **Layout and versioning.** Only `skills/taktwerk/` ships; `SKILL.md` stays under
   500 lines/~5k tokens; references stay one level deep. Bump `metadata.version`

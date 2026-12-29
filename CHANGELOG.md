@@ -36,6 +36,18 @@
   inside chorus/hook sections; otherwise it prints `most repeated line`.
   README/`scripts.md` warning lists align with the code; the self-test adds
   regressions for each fix and CLI exit codes.
+- **Suno claims and source corrections (docs only).** v6.1 is labelled the
+  Taktwerk default, not an official account default (Suno publishes none;
+  check the picker). Max Mode 2x/20 credits and Edit Lyrics 10 credits are
+  labelled reported/observed: official pages say only "more credits" and
+  publish no per-action price. Sources now cite the current plans article
+  (14617153), mark the older two-plan article stale (2417089), drop the dead
+  14878337 link, and record the public plan JSON `artist` key plus the
+  80/100/256 title-limit nuance. The SKILL tagline no longer promises
+  singability; `known-issues.md` default, spend and size facts are refreshed;
+  `PACKAGE-README.md` clarifies no API client/keys, the MCP render path and
+  policy-only spend rules. SKILL is trimmed to 333 lines, body 4,674 cl100k
+  and whole file about 4,990 cl100k.
 
 ## 5.28.2 - 2026-12-29
 

@@ -37,7 +37,7 @@ It is a method and a linter, not a hit generator. The core stays local and offli
 |---|---|
 | **Write / rework** | German rap lyrics from a short brief, or your own draft reviewed at a stated edit level. Changes are shown before words are replaced; replacements are never silent. |
 | **Direct the delivery** | Pocket, energy, emotion, focus, breath and contractions for every section, carried consistently into `STYLE` and the lyric cues. |
-| **Steer Suno** | Concrete `STYLE` and `EXCLUDE` prompts, with **v6.1 as the default** and model changes only on your explicit request. Includes hard German street / gangster-rap guidance and clean-lead cautions. |
+| **Steer Suno** | Concrete `STYLE` and `EXCLUDE` prompts, with **v6.1 as the Taktwerk default** and model changes only on your explicit request. Suno publishes no account default, so check the picker. Includes hard German street / gangster-rap guidance and clean-lead cautions. |
 | **Check the mechanics** | A local Python checker flags structure, length and density outliers, filler and stock phrasing, prompt-syntax traps and more. It reports mechanics, not quality. |
 | **Protect the budget** | Every generation needs a fresh explicit go. The agent names the price first, runs only the agreed count, and reports credits before → after. Feedback is never consent to render. |
 | **Pick your pace** | **DEEP** (default): full package, checks and a fresh-context second reader when your host supports subagents. **QUICK**: one fast draft, one focused self-check. |
@@ -87,7 +87,7 @@ Tighten these lyrics without changing the story:
 <paste your draft>
 ```
 
-**3. Listen before you spend.** Rendering is always a separate, explicit step. One generation is **2 takes = 10 credits**; Max Mode is **20 credits** (app label “Costs 2x credits per song”, observed 2026-12-22 — check the app's charge). A check request or feedback on an old take never counts as a render go.
+**3. Listen before you spend.** Rendering is always a separate, explicit step. One generation is **2 takes = 10 credits**; Max Mode is reported at **20 credits** (app label “Costs 2x credits per song”, observed 2026-12-22; official pages say only “more credits” — check the app's charge). A check request or feedback on an old take never counts as a render go.
 
 ## Honest limits
 
@@ -97,7 +97,7 @@ Tighten these lyrics without changing the story:
 - **A linter, not a judge.** `check_song.py` and `flow_check.py` flag mechanical issues and outliers. Syllable counts are approximate; warnings are judgement calls. It cannot hear stress, pocket, rhyme quality or whether a line sounds native — your ear decides.
 - **Not a proven win.** The only blind listener A/B (QUICK arm, pre-5.25.8, one model, page-only) finished 7/15, inside its pre-registered stop-claim band. Claims of superiority wait for a positive listener result.
 - **Examples are fixtures, not gold standards.** The original lyrics in `examples/` and the four annotated 8-bar drafts are editorial candidates and regression material. They are not shipped in the package and have no independent native-rapper or performance certification.
-- **Suno is probabilistic.** A tag is a request, not a guarantee. Version **v6.1 is the default; the model changes only on your explicit request.** v6.1 has documented clean-lead / vocal-stacking cautions and no prompt trick guarantees a clean take.
+- **Suno is probabilistic.** A tag is a request, not a guarantee. **Taktwerk defaults to v6.1; the model changes only on your explicit request.** Suno publishes no account default and selection can persist, so check the picker; v6.1 has documented clean-lead / vocal-stacking cautions and no prompt trick guarantees a clean take.
 - **No invented facts.** Number claims must trace to a source you supply. `--facts` checks whether detected number tokens appear there; it does not verify truth or attach a number to a claim.
 - **No lyrics from existing songs ship.** Repository fixtures are original. Quotations, where present, follow `AGENTS.md` and `THIRD-PARTY.md`.
 

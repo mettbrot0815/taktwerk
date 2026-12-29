@@ -6,25 +6,24 @@ compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experim
 metadata:
   author: mettbrot0815
   version: "5.28.3"
-  manifest_sha256: "a2b885bcf9f6da4e6bbc51f1b2e917ee23ca367fbf94c04ffa2afe2a544c316e"
+  manifest_sha256: "b8e3e4c098c7608e160432c9e79cec864083e4437a80d3044818020e2c9ebaed"
 ---
 
 # Taktwerk
 
-A careful, opinionated workflow for German rap lyrics Suno can actually sing.
+A careful workflow for German rap lyrics written for Suno.
 German rap is the home turf: compounds, umlauts and stress are where generic
 advice fails. Target: the Suno v6 family. Text first:
 `TITLE / STYLE / EXCLUDE / lyrics`; run the checker for mechanics. A method
-and spot-check tool, not proof of better songs.
+and spot-check, not proof of better songs.
 
-> **Known issues — checked 2026-12-28.** See `references/known-issues.md` before
-> a paid render or quality claim. **Default model: v6.1; change only on user
-> request.** v6.1 can stack a dry sung hook into choir/hall (checklist is
-> practice, not guarantee).
-> Nothing is native-certified; blind A/B was 7/15. The checker is a linter: no
-> rhyme analysis, approximate syllables, spot checks only. Spend: 1 generation
-> = 2 takes = 10 credits, Max Mode 20 — ask first.
-> Windows official; Linux experimental; macOS unsupported; any Agent Skills client.
+> **Known issues — checked 2026-12-29.** Read `references/known-issues.md` before
+> a paid render. **Default: v6.1; change only on request and check the picker
+> (Suno publishes no account default).** v6.1 can stack a dry hook into
+> choir/hall. Not native-certified; blind A/B 7/15. Linter only: no rhyme
+> analysis, approximate syllables, spot checks. Spend: 1 generation = 2 takes
+> = 10 credits; Max Mode reported 20 (official: "more credits") — verify, ask first.
+> Windows official; Linux experimental; macOS unsupported.
 
 ## Two ways in
 
@@ -199,10 +198,8 @@ exposed) field by field before calling takes clean. A matching style alone
 verifies nothing; name any Unverified field, stop and report any deviation
 without delivering it as a clean master, and never start another paid
 generation without fresh explicit consent and a stated price. Never change the
-account default model: v6.1 by default, another only on the user's explicit
-request.
-Never generate or upload unasked.
-
+model silently: v6.1 is the Taktwerk default; another only on the user's
+explicit request and when the picker lists it.
 ### Shared writing principles
 
 - **Brief** — the seven answers or the user's text; never re-ask answered ones.
