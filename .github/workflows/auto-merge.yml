@@ -1,0 +1,29 @@
+name: Auto-merge owner PRs
+
+# Merge only the repository owner's same-repository, non-draft PRs once all
+# required checks pass. The merge is performed by GITHUB_TOKEN, so GitHub
+# records github-actions[bot] / noreply as the merge identity rather than the
+# owner's personal email. Protected main still enforces all required checks.
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
+
+permissions: {}
+
+jobs:
+  enable-auto-merge:
+    if: >-
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Enable auto-merge for owner PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --merge "$PR_URL"
