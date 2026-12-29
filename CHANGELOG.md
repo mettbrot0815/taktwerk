@@ -46,13 +46,20 @@
   quoting an effect. `SKILL.md` only gains the two reference-index entries
   (no always-loaded craft rule); the plain-base rule lives in `wortschatz.md`.
   Version 5.28.0; manifest refreshed.
-- **Release verification:** contributor confirmed authorship and CC BY 4.0 /
-  MIT publication consent; privacy pass completed; independent adversarial and
-  dictionary/Fremdwort audits' blocking findings addressed before merge
-  (default held opt-in, cost and voice-tool claims corrected, four
-  pronunciation/trap errors fixed); contributor gave go-ahead; CI on final PR
-  head must pass before merge; release evidence follow-up records tag/assets.
-  No tag or release before merge.
+- Release verification (2026-12-29): contributor confirmed authorship and
+  CC BY 4.0 / MIT consent; privacy pass completed; independent adversarial and
+  dictionary/Fremdwort audits' findings addressed (default held opt-in,
+  cost/voice-tool claims corrected, pronunciation and native-word errors
+  fixed). PR #290 final head `56a3b40` passed all four required checks (run
+  `52433920262`), was approved after review and merged to `main` as `332502c`
+  (2026-12-29T02:34:41Z). Annotated tag `v5.28.0` (tag object `4a6ef2e` →
+  `332502c`); post-merge `validate` run `52434149555` passed all jobs; release
+  workflow `52434156400` passed; published 2026-12-29T02:35:00Z.
+  `taktwerk-5.28.0.zip`: 425,793 bytes, SHA-256
+  `321451a81a507797434e065b0e3578d9c67bad3484d5576e1f5fb0fbec7996f9`;
+  `SHA256SUMS` matched; attestation passed; 46 entries; extracted validator and
+  check_update self-tests passed. No render, credits, GPU compute or named
+  human native-listener certification.
 
 ## 5.27.1 - 2026-12-28
 
