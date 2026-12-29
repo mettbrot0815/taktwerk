@@ -68,7 +68,7 @@ One listener, one account, six paid v6.1 jobs (12 takes): low-confidence field e
 **1. Install the skill** with the [Skills CLI](https://github.com/vercel-labs/skills), pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.28.2 --global
+npx skills add mettbrot0815/taktwerk@v5.28.3 --global
 ```
 
 The installer detects supported clients and prompts for the target; add `--agent <client>` (or `--agent '*'` for every supported client) for a non-interactive install, or see [install paths and updates](#install-and-updates). OpenCode is one supported option among several, not a requirement. Python 3.12+ is needed only for the checkers; optional tools need Windows and Python 3.13.
@@ -110,11 +110,11 @@ Taktwerk follows the open Agent Skills format. **Any client that reads Agent Ski
 
 ```sh
 # pinned release (recommended): installer detects clients and prompts
-npx skills add mettbrot0815/taktwerk@v5.28.2 --global
+npx skills add mettbrot0815/taktwerk@v5.28.3 --global
 
 # non-interactive: choose one client, or '*' for every supported client
-npx skills add mettbrot0815/taktwerk@v5.28.2 --agent <client> --global -y
-npx skills add mettbrot0815/taktwerk@v5.28.2 --agent '*' --global -y
+npx skills add mettbrot0815/taktwerk@v5.28.3 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v5.28.3 --agent '*' --global -y
 
 # optional: follow main instead of the pinned release
 npx skills add mettbrot0815/taktwerk --agent <client> --global
@@ -182,13 +182,13 @@ python scripts/check_jobs.py --strict jobs.json
 
 The full checker reports the title, hook, chorus shape, section order, optional style/exclude and lyric sizes, approximate syllable average/max and number tokens. It warns on:
 
-- missing or odd structure, an unnumbered repeated verse, missing `[End]`, a chorus/hook that never repeats, or most repeated lines sitting outside the chorus;
+- missing or odd structure, a verse number used twice, missing `[End]`, text after `[End]`, a chorus/hook that never repeats, or most repeated lines sitting outside the chorus;
 - section headers with no delivery/arrangement cue, overlong cues, unknown tags, German section tags likely to be sung, breath-like tags such as `[breath]`;
 - suspected style tags or bracket directions inside the lyrics or `STYLE`, and `TITLE:` / `STYLE:` / `EXCLUDE:` lines leaking into the lyric body;
 - style negations, placeholder/template tokens, default tuning claims (`432 Hz`, `440 Hz`, `concert pitch` — style cues, not a tuning control), and suspected v6.1 clean-lead risk words or contextual phrases such as `big room` or `wide chorus`;
 - too-short or overlong `STYLE`, and `EXCLUDE` longer than some APIs' 200-character cap;
-- duplicate verses, strongly imbalanced verse line counts, a short or long line in the rap profile, filler, some clichés/stock phrases, abstract-noun stacking, number density and years written as digits;
-- short-list German-language spot checks: transliterated or dropped umlauts, `du` mixed with formal address, a few word-order calques, `weil` verb order, English-leaning lines, and a German lyric whose `STYLE` never names German vocals.
+- duplicate verses, strongly imbalanced verse line counts, a long line in the rap profile, filler, some clichés/stock phrases, abstract-noun stacking, number density and years written as digits;
+- short-list German-language spot checks: transliterated or dropped umlauts, `du` mixed with formal address, a few word-order calques, `weil` verb order, English-leaning lines or a full English line, and a German lyric whose `STYLE` never names German vocals (also the reverse mismatch: an English-leaning lyric under `German vocals`).
 
 **That is a spot-check list, not complete language detection.** It is not a grammar checker, cannot reliably detect word-level code-switching or stress, and never certifies rhyme or quality. `rhyme_lab.py` returns candidate rhyme groups and stem/suffix/element echo hints — not exact-rhyme verdicts. `flow_check.py` is a tempo-aware density profile: `flow_check.py --bpm 90 --profile boom-bap-relaxed verse.txt` warns only on lines more than ±1.5 syllables/second from the chosen target; profiles are editorial starting points, not genre laws. Pass `--rap` only to `check_song.py`.
 
@@ -258,7 +258,7 @@ Full method and evidence policy live in [`AGENTS.md`](AGENTS.md) and [`RELEASE.m
 **1. Update the skill** from a pinned, verified release (recommended):
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.28.2 --global
+npx skills add mettbrot0815/taktwerk@v5.28.3 --global
 ```
 
 Choose the client(s) to update and replace the old `taktwerk` folder when
@@ -267,7 +267,7 @@ prompted. For a non-interactive update: add `--agent <client> --global -y`
 zip/folder install, replace the **whole** old `taktwerk` folder with the new
 one — do not merge folders. Start a new agent session afterwards so the new
 skill text is loaded. Verify the installed `SKILL.md` says
-`version: "5.28.2"` and `python scripts/doctor.py` reports core files OK.
+`version: "5.28.3"` and `python scripts/doctor.py` reports core files OK.
 
 **2. Install the optional feature stack** (Windows + Python 3.13; core alone
 still runs on Python 3.12+). Run these from the installed skill folder
@@ -342,11 +342,11 @@ Nothing here renders to Suno or spends credits.
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.28.2`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.28.2).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, and publishes the GitHub Release. **Current release: [`v5.28.3`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.28.3).**
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.28.2.zip --repo mettbrot0815/taktwerk
+gh attestation verify taktwerk-5.28.3.zip --repo mettbrot0815/taktwerk
 ```
 
 The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).

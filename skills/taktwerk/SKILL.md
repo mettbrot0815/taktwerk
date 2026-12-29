@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experimental), macOS not supported. Optional tools: Windows only, Python 3.13, can download packages, the pinned eSpeak MSI and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.28.2"
-  manifest_sha256: "66e7937c1e5470891edff14a90120bf62bbcdb6cfda15d11300f10744f57d130"
+  version: "5.28.3"
+  manifest_sha256: "a2b885bcf9f6da4e6bbc51f1b2e917ee23ca367fbf94c04ffa2afe2a544c316e"
 ---
 
 # Taktwerk

@@ -22,7 +22,14 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-29)
 
-- **Current version:** Version: 5.28.2, merged on `main` 2026-12-29 as
+- **Current version (unreleased):** Version: 5.28.3, branch
+  `fix/checker-audit-2026-12-29`. Audit-driven `check_song.py` correctness
+  fixes (repeat-shorthand chorus headers, post-`[End]` text under a later
+  header, one-line English detection, context-sensitive `Ihr`, NFC, year and
+  risk-word edges, honest repeated-line label); README/`scripts.md` and
+  self-tests updated. Not tagged or released; tag, release workflow and
+  evidence follow after merge.
+- **Previous version:** Version: 5.28.2, merged on `main` 2026-12-29 as
   `8cda3e2` (PR #301); annotated tag `v5.28.2` (tag object `44ff14f` →
   `8cda3e2`); release workflow `52439993384` passed. Fixes faster-whisper
   `--device auto`: tries CUDA and retries CPU/int8 when CUDA load/decoding
@@ -31,7 +38,7 @@ first; not part of any band, album, game or agency project.
   proof 2026-12-29: CUDA Demucs verified on RTX 3060; CTranslate2 CUDA was
   unusable in this stack, so auto transcription/alignment ran on CPU fallback.
   Docs/§7 updated; no Suno render/credits.
-- **Previous version:** 5.28.1, merged on `main` 2026-12-29 as
+- **Earlier version:** 5.28.1, merged on `main` 2026-12-29 as
   `adc1f36` (PR #298); annotated tag `v5.28.1` (tag object `02497435` →
   `adc1f36`); release workflow `52435618196` passed. Adds a validator guard
   that every `references/*.md` is listed in the `SKILL.md` reference index,

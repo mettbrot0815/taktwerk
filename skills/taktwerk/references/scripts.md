@@ -46,9 +46,10 @@ clean-lead risk words (explicit terms plus contextual production phrases such
 as `big room` or `wide chorus`; bare `big`/`room` in ordinary prose is not
 flagged), full songs whose headers carry no delivery/arrangement cue,
 breath-like unknown tags, transliterated umlauts at common stems, dropped
-umlauts on a short common-word list, English-leaning lines, a Style that never
-says `German vocals`, German section tags, `du` plus formal address (`Ihnen`,
-`Ihr…`), a few word-order
+umlauts on a short common-word list, English-leaning lines or a full English
+line, a Style that never says `German vocals` (and an English-leaning lyric
+under `German vocals`), German section tags, `du` plus clear formal address
+(`Ihnen`; `Ihr` before a lowercase finite verb), a few word-order
 calques, `weil` verb order, clichés and stock phrases at word boundaries,
 tuning claims in STYLE (frequency/concert-pitch words; prompt text is not a
 tuning control - exact A=432 Hz needs about -31.8 cents pitch shift in post),

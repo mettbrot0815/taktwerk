@@ -17,6 +17,26 @@
   is added. Header/pack links, `NATIVE-REVIEW.md`, invitation and owner-side
   tracker updated; no reviewer evidence added.
 
+## 5.28.3 - 2026-12-29
+
+- **Audit-driven checker correctness fixes (`check_song.py`).**
+  `[Chorus x2]` and other repeat-shorthand chorus/hook headers now count as
+  that section: repeat shorthand warns once instead of a false
+  `no [Chorus] section` error. Text after the first `[End]` is reported even
+  when another section header follows. One full English line in a German lyric
+  now warns, and an English-leaning lyric under `German vocals` (or German
+  lyrics under `English vocals`) is flagged in both directions. `du` plus
+  formal address is flagged only for `Ihnen` or `Ihr` before a lowercase finite
+  verb, so possessive `Ihr Lachen` no longer false-alarms. Input is
+  NFC-normalised so a decomposed title still matches its lyric. Four-digit
+  years are checked in the 1900-2099 range only, `not only` is no longer a
+  style negation, German `kein`/`ohne` are recognised, and ordinary `big
+  drums`/`dry room sound` are no longer v6.1 stacking cues. The repeated-line
+  statistic is labelled `hook` only when a majority of its occurrences sit
+  inside chorus/hook sections; otherwise it prints `most repeated line`.
+  README/`scripts.md` warning lists align with the code; the self-test adds
+  regressions for each fix and CLI exit codes.
+
 ## 5.28.2 - 2026-12-29
 
 - **faster-whisper `--device auto` falls back safely (fix from GPU proof).**
