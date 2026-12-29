@@ -1,7 +1,7 @@
 # Handover
 
 Current state, decisions and next steps; read this first. Last rewritten
-2026-12-28. `CHANGELOG.md` is authoritative release history, `RELEASE.md` the
+2026-12-29. `CHANGELOG.md` is authoritative release history, `RELEASE.md` the
 checklist and `AGENTS.md` the maintenance rules. Prior handovers and closed
 backlogs are frozen in [`archive/`](archive/) (latest:
 [`HANDOVER-2026-12-25.md`](archive/HANDOVER-2026-12-25.md)).
@@ -23,15 +23,19 @@ first; not part of any band, album, game or agency project.
 ## 2. Version, release and branch (checked 2026-12-29)
 
 - **Current version:** Version: 5.28.0, PR branch
-  `feat/voices-vocabulary-lean-style` rebased onto current `main` 2026-12-29
+  `feat/voices-vocabulary-lean-style` updated on current `main` 2026-12-29
   (not merged, tagged or released yet). Adds `references/stimmen.md` (German
-  rap voice directions, text cues vs. `voice_id`) and
-  `references/wortschatz.md` (rare words, lifted diction, Fremdwort rhymes)
-  plus the lean-STYLE/wide-EXCLUDE practice block in `suno.md` §4/§8/§9 and
-  `known-issues.md`; own-run practice, not controlled tests. Contributor
-  authorship and CC BY 4.0/MIT publication consent confirmed owner-side;
-  privacy pass completed; native pronunciation review and CI pending. See
-  `CHANGELOG.md`.
+  rap voice directions, text cues vs. voice references) and
+  `references/wortschatz.md` (rare words, lifted diction, Fremdwort rhymes);
+  `SKILL.md` only adds the two reference-index entries. The own-run
+  lean-STYLE/wide-EXCLUDE practice is included only as an **opt-in experiment**
+  (`suno.md` §4, `known-issues.md`);
+  normal §8/§9 defaults and the checker stay unchanged. Own-run practice, not
+  controlled tests. Contributor authorship and CC BY 4.0/MIT consent confirmed
+  owner-side; privacy pass completed; independent adversarial and
+  dictionary/Fremdwort audits' blocking findings addressed (default held
+  opt-in, cost/voice-tool claims corrected, four anchor/trap errors fixed);
+  contributor gave go-ahead; CI on final head pending. See `CHANGELOG.md`.
 - **Previous version:** 5.27.1, merged on `main` 2026-12-28 as
   `a00c72d` (PR #294); annotated tag `v5.27.1` (tag object `338b47bd` →
   `a00c72d`); release workflow `52404688220` passed. Fixes issue #291 (CUDA

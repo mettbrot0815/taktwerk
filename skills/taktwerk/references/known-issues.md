@@ -156,20 +156,25 @@ spending, recheck it on your own account.
   with fewer STYLE words, and the genre bracket alone carried the intended
   result. The listener's verdict was unblinded and no score was recorded. The
   wide-Exclude half has no matching series of its own yet (later v6 runs carry
-  `negative_style` lists). It is the practice default in the lean-STYLE block
-  in `suno.md` §4 and stands in tension with the short-list/dilution field
-  reports in `suno.md` §8 and the 2026-12-18 controlled crowd-voice run above.
-  Treat as practice and log an A/B before quoting an effect.
+  `negative_style` lists). It is documented as an **opt-in experiment** in
+  `suno.md` §4, not the default: §8/§9 defaults and the checker stay in force,
+  and the extreme empty/short STYLE and standalone genre-bracket forms are
+  test-only deviations that trigger checker errors/warnings. It stands in
+  tension with the short-list/dilution field reports in `suno.md` §8 and the
+  2026-12-18 controlled crowd-voice run above. Treat as practice and log an
+  A/B before quoting an effect.
 - **Voice-direction text cues steer, they do not create a unique timbre
-  (own-run test, 2026-12-25).** Six text-only directions (R1-R6 in
+  (own-run test, 2026-12-25). Six text-only directions (numbered 1-6 in
   `references/stimmen.md`) on v6.1 with the same neutral test lyric, empty
   STYLE, genre bracket and wide Exclude all returned the same base voice family
-  (mid-register, dry close-mic, conversational; R2 was judged the "standard
-  voice" heard often); the listener called R1, R4, R5 and R6 good, R3 slightly
-  off the default, but no direction produced an extraordinary vocal colour. A
-  voice reference (`voice_id` from Voices) carried the individual timbre at
-  once (own-run report). Use text cues for register/delivery/energy and a
-  `voice_id` when the timbre identity matters; details in `stimmen.md` §6.
+  (mid-register, dry close-mic, conversational; direction 2 was judged the
+  "standard voice" heard often); the listener called directions 1, 4, 5 and 6
+  good and direction 3 slightly off the default, but no direction produced an
+  extraordinary vocal colour. A selected voice reference from the user's own
+  library carried the individual timbre at once (own-run report; the exact
+  tool/field names are client-dependent and were not recorded in that run).
+  Use text cues for register/delivery/energy and a voice reference when the
+  timbre identity matters; details in `stimmen.md` §6.
 - **Tuning/frequency words in STYLE are not a tuning control (reported; no
   official A4 setting).** Suno's help documents no A4-reference field in song
   creation; third-party spectral tests report `432 Hz` prompt text does not
