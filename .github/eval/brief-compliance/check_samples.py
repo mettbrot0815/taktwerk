@@ -71,9 +71,7 @@ def check_case(case: dict, text: str) -> list[str]:
         elif got[i][0] != expected[i][0]:
             errors.append(f"section order: expected {expected[i][0]}, got {got[i][0]}")
         elif got[i][1] != expected[i][1]:
-            errors.append(
-                f"{got[i][0]} line count: expected {expected[i][1]}, got {got[i][1]}"
-            )
+            errors.append(f"{got[i][0]} line count: expected {expected[i][1]}, got {got[i][1]}")
     if case.get("repeat_hook"):
         hooks = ["\n".join(s["lines"]) for s in parsed["sections"] if s["name"] == "hook"]
         if len(hooks) < 2 or any(h != hooks[0] for h in hooks[1:]):
@@ -113,10 +111,14 @@ def self_test() -> int:
         "repeat_hook": True,
     }
     assert check_case(case, good) == [], check_case(case, good)
-    assert any("hook" in e.lower() for e in check_case(case, good.replace("Hook zwei", "Hook drei", 1))), "hook mismatch missed"
-    assert any("BPM" in e for e in check_case(case, good.replace("90 BPM", "80 BPM"))), "bpm mismatch missed"
-    assert any("missing required" in e.lower() for e in check_case(case, good.replace("Test", "Probe"))), "required word missed"
-    assert any("line count" in e.lower() for e in check_case(case, good.replace("Zeile 4 im Test\n", ""))), "line count missed"
+    hook_errors = check_case(case, good.replace("Hook zwei", "Hook drei", 1))
+    assert any("hook" in e.lower() for e in hook_errors), "hook mismatch missed"
+    bpm_errors = check_case(case, good.replace("90 BPM", "80 BPM"))
+    assert any("BPM" in e for e in bpm_errors), "bpm mismatch missed"
+    required_errors = check_case(case, good.replace("Test", "Probe"))
+    assert any("missing required" in e.lower() for e in required_errors), "required word missed"
+    line_errors = check_case(case, good.replace("Zeile 4 im Test\n", ""))
+    assert any("line count" in e.lower() for e in line_errors), "line count missed"
     print("self-test ok")
     return 0
 
