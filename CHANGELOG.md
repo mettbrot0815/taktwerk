@@ -17,6 +17,32 @@
   is added. Header/pack links, `NATIVE-REVIEW.md`, invitation and owner-side
   tracker updated; no reviewer evidence added.
 
+## 5.28.2 - 2026-12-29
+
+- **faster-whisper `--device auto` falls back safely (fix from GPU proof).**
+  CTranslate2 can report a CUDA device while its CUDA runtime is unusable
+  (here: missing `cublas64_12.dll` under the CUDA 13 `torch 2.16.0+cu132`
+  setup). `take_check.py` now tries CUDA `float16` and, for `auto` only,
+  retries CPU `int8` if CUDA model load or decoding fails, printing a stderr
+  note when the fallback succeeds. `--device cuda` never silently falls back;
+  it surfaces the real library error. `--device cpu` is unchanged.
+  `_whisper_segments()`/`whisper_attempts()` are unit-tested (CUDA→CPU retry,
+  explicit CUDA error, CPU-only path) and full/align self-tests pass with the
+  optional stack.
+- **GPU proof run (2026-12-29, Windows 11, Python 3.13, RTX 3060, clean TESTENV
+  clone):** CUDA Demucs is verified — `torch 2.16.0+cu132`,
+  `torch.cuda.is_available() True`, `auto` selected `cuda`, vocals produced
+  (`vocal_active_share 1.0`; 5.72 s direct; full auto separate+transcribe
+  12.5 s). faster-whisper CUDA transcription is **not usable with the current
+  lock on this machine** (CTranslate2 reports 1 CUDA device, then CUDA load
+  fails for want of CUDA 12 `cublas64_12.dll`/cuDNN); auto transcription and
+  alignment succeeded on the CPU/int8 fallback (2 segments; alignment 19/19
+  matched, share 1.0; 7.6 s) with the stderr note, while explicit
+  `--device cuda` exited 1 with the library error. No Suno render, credits,
+  audio upload or transcription-quality claim; docs (`README`,
+  `tools/README`, audio README, `references/scripts.md`, `sources.md`) and
+  HANDOVER §7 state the split result.
+
 ## 5.28.1 - 2026-12-29
 
 - **Validator guard for the reference index (`scripts/validate_skill.py`).**

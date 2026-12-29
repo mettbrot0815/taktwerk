@@ -159,5 +159,7 @@ when the input has no lyric lines.
   non-UTF-8 Windows code page needs `PYTHONUTF8=1` for its panphon data load.
   `tools/audio/take_check.py` reads a rendered take against the written grid
   (`--transcribe` for a transcript, `--align` for word alignment, `--device
-  auto|cpu|cuda` with auto preferring GPU; `--separate` follows the same
-  policy) and is an estimate, not a native ear.
+  auto|cpu|cuda`; auto tries CUDA then falls back to CPU, with faster-whisper
+  retrying CPU int8 on CUDA load/run failure and Demucs choosing CUDA/cpu from
+  the separate venv's torch; explicit `cuda` never silently falls back;
+  `--separate` follows the same policy) and is an estimate, not a native ear.

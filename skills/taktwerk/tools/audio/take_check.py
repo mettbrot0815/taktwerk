@@ -14,9 +14,12 @@ Install the optional audio tools first:
   python scripts/setup_tools.py --audio
   python scripts/setup_tools.py --transcribe
 
-Device policy: `--device auto` (default) prefers a CUDA GPU when available and
-falls back to CPU; `--device cpu` or `--device cuda` forces one. No GPU work is
-started unless the selected backend can use it.
+Device policy: `--device auto` (default) tries CUDA first and falls back to CPU
+when the runtime does not provide a usable path. Demucs selects cuda/cpu from
+the separate venv's torch. faster-whisper tries CUDA/float16 when CTranslate2
+reports a CUDA device and retries CPU/int8 if CUDA load or decoding fails (for
+example missing cuBLAS/cuDNN libraries), printing a note on stderr. `--device
+cpu` or `--device cuda` forces one; explicit `cuda` never silently falls back.
 
 This is a measurement, not a verdict. Beat tracking is an estimate; the
 transcript is a model output, not a native ear. Use it to find a take worth
@@ -154,17 +157,82 @@ def whisper_device_settings(requested: str, cuda_count: int) -> tuple[str, str]:
     return ("cuda", "float16") if cuda_count > 0 else ("cpu", "int8")
 
 
-def _whisper_runtime(requested: str) -> tuple[str, str]:
-    if requested in ("cpu", "cuda"):
-        return whisper_device_settings(requested, 0)
-    cuda_count = 0
+def _whisper_cuda_count() -> int:
     try:
         import ctranslate2
 
-        cuda_count = int(ctranslate2.get_cuda_device_count())
+        return int(ctranslate2.get_cuda_device_count())
     except Exception:
-        cuda_count = 0
-    return whisper_device_settings("auto", cuda_count)
+        return 0
+
+
+def whisper_attempts(requested: str, cuda_count: int) -> list[tuple[str, str]]:
+    """Attempts in order; auto retries CPU int8 if a CUDA attempt fails."""
+    first = whisper_device_settings(requested, cuda_count)
+    attempts = [first]
+    if requested == "auto" and first[0] == "cuda":
+        attempts.append(("cpu", "int8"))
+    return attempts
+
+
+def _whisper_runtime(requested: str) -> tuple[str, str]:
+    if requested in ("cpu", "cuda"):
+        return whisper_device_settings(requested, 0)
+    return whisper_device_settings("auto", _whisper_cuda_count())
+
+
+def _whisper_segments(
+    path: Path,
+    model: str,
+    language: str,
+    allow_download: bool,
+    revision: str | None,
+    device: str,
+    word_timestamps: bool = False,
+    model_cls: object | None = None,
+):
+    """Run faster-whisper and materialize segments.
+
+    `auto` tries CUDA first and retries CPU/int8 if CUDA load or decoding fails
+    (for example a missing cublas/cuDNN library). Explicit `cuda` never falls
+    back; it surfaces the real error. A note goes to stderr only when the CPU
+    fallback succeeds.
+    """
+    if model_cls is None:
+        from faster_whisper import WhisperModel
+
+        model_cls = WhisperModel
+    attempts = whisper_attempts(device, _whisper_cuda_count())
+    first_exc: Exception | None = None
+    for index, (device_name, compute_type) in enumerate(attempts):
+        try:
+            engine = model_cls(
+                model,
+                device=device_name,
+                compute_type=compute_type,
+                local_files_only=not allow_download,
+                revision=revision,
+            )
+            segments, _info = engine.transcribe(
+                str(path),
+                language=language,
+                beam_size=5,
+                vad_filter=True,
+                word_timestamps=word_timestamps,
+            )
+            materialized = list(segments)
+        except Exception as exc:
+            if index + 1 < len(attempts):
+                first_exc = exc
+                continue
+            raise
+        if index > 0 and first_exc is not None:
+            print(
+                f"note: faster-whisper CUDA unavailable ({first_exc}); using CPU int8 fallback",
+                file=sys.stderr,
+            )
+        return materialized
+    raise AssertionError("no faster-whisper attempt ran")
 
 
 def select_demucs_device(requested: str, cuda_available: bool) -> str:
@@ -209,14 +277,15 @@ def transcribe(
         raise SystemExit(
             "transcription needs faster-whisper; run python scripts/setup_tools.py --transcribe"
         ) from exc
-    device_name, compute_type = _whisper_runtime(device)
     try:
-        engine = WhisperModel(
+        segments = _whisper_segments(
+            path,
             model,
-            device=device_name,
-            compute_type=compute_type,
-            local_files_only=not allow_download,
-            revision=revision,
+            language,
+            allow_download,
+            revision,
+            device,
+            model_cls=WhisperModel,
         )
     except Exception as exc:
         if not allow_download:
@@ -225,7 +294,6 @@ def transcribe(
                 "pass --allow-model-download to allow the first-use download"
             ) from exc
         raise
-    segments, _ = engine.transcribe(str(path), language=language, beam_size=5, vad_filter=True)
     return [
         {
             "start": round(segment.start, 2),
@@ -596,14 +664,16 @@ def transcribe_words(
         raise SystemExit(
             "alignment needs faster-whisper; run python scripts/setup_tools.py --transcribe"
         ) from exc
-    device_name, compute_type = _whisper_runtime(device)
     try:
-        engine = WhisperModel(
+        segments = _whisper_segments(
+            path,
             model,
-            device=device_name,
-            compute_type=compute_type,
-            local_files_only=not allow_download,
-            revision=revision,
+            language,
+            allow_download,
+            revision,
+            device,
+            word_timestamps=True,
+            model_cls=WhisperModel,
         )
     except Exception as exc:
         if not allow_download:
@@ -612,9 +682,6 @@ def transcribe_words(
                 "pass --allow-model-download to allow the first-use download"
             ) from exc
         raise
-    segments, _ = engine.transcribe(
-        str(path), language=language, beam_size=5, vad_filter=True, word_timestamps=True
-    )
     return [
         {
             "word": w.word.strip(),
@@ -786,6 +853,9 @@ def self_test(lite: bool = False) -> int:
     # Demucs sibling-venv derivation mirrors setup_tools.separate_venv_for
     # (venv directory resolved, Scripts/bin matched case-insensitively).
     import sys as _sys
+    from contextlib import redirect_stderr
+    from io import StringIO
+    from types import SimpleNamespace
     from unittest import mock
 
     for fn, label in ((transcribe, "transcription"), (transcribe_words, "alignment")):
@@ -984,6 +1054,63 @@ def self_test(lite: bool = False) -> int:
     assert select_demucs_device("auto", False) == "cpu"
     assert select_demucs_device("cpu", True) == "cpu"
     assert select_demucs_device("cuda", False) == "cuda"
+    # CTranslate2 may report a CUDA device while its CUDA runtime libraries are
+    # missing. `auto` must then retry CPU/int8; explicit `cuda` must surface the
+    # real error instead of silently falling back.
+    assert whisper_attempts("auto", 1) == [("cuda", "float16"), ("cpu", "int8")]
+    assert whisper_attempts("auto", 0) == [("cpu", "int8")]
+    assert whisper_attempts("cpu", 1) == [("cpu", "int8")]
+    assert whisper_attempts("cuda", 0) == [("cuda", "float16")]
+    calls = []
+
+    class _FakeWhisper:
+        def __init__(self, model, device, compute_type, local_files_only, revision):
+            calls.append((model, device, compute_type, local_files_only, revision))
+            if device == "cuda":
+                raise RuntimeError("Library cublas64_12.dll is not found or cannot be loaded")
+            self.device = device
+
+        def transcribe(self, path, language, beam_size, vad_filter, word_timestamps=False):
+            segment = SimpleNamespace(
+                start=0.0,
+                end=1.0,
+                text=" ok ",
+                words=[SimpleNamespace(word=" ok ", start=0.0, end=1.0, probability=0.9)],
+            )
+            return [segment], None
+
+    stderr_capture = StringIO()
+    with (
+        redirect_stderr(stderr_capture),
+        mock.patch.object(sys.modules[__name__], "_whisper_cuda_count", return_value=1),
+    ):
+        segments = _whisper_segments(
+            Path("fake.wav"), "base", "en", False, None, "auto", model_cls=_FakeWhisper
+        )
+    assert segments and segments[0].text == " ok "
+    assert "CUDA unavailable" in stderr_capture.getvalue(), stderr_capture.getvalue()
+    assert "using CPU int8 fallback" in stderr_capture.getvalue(), stderr_capture.getvalue()
+    assert [(call[1], call[2]) for call in calls] == [
+        ("cuda", "float16"),
+        ("cpu", "int8"),
+    ], calls
+    calls.clear()
+    try:
+        with mock.patch.object(sys.modules[__name__], "_whisper_cuda_count", return_value=1):
+            _whisper_segments(
+                Path("fake.wav"), "base", "en", False, None, "cuda", model_cls=_FakeWhisper
+            )
+    except RuntimeError as exc:
+        assert "cublas64_12" in str(exc), str(exc)
+    else:
+        raise AssertionError("explicit cuda must not silently fall back")
+    assert [(call[1], call[2]) for call in calls] == [("cuda", "float16")], calls
+    calls.clear()
+    with mock.patch.object(sys.modules[__name__], "_whisper_cuda_count", return_value=0):
+        _whisper_segments(
+            Path("fake.wav"), "base", "en", False, None, "auto", model_cls=_FakeWhisper
+        )
+    assert [(call[1], call[2]) for call in calls] == [("cpu", "int8")], calls
     if lite:
         print("alignment self-test ok (model-free; librosa/ASR skipped)")
         return 0
@@ -1085,7 +1212,8 @@ def main(argv: list[str]) -> int:
         "--device",
         choices=("auto", "cpu", "cuda"),
         default="auto",
-        help="compute device: auto prefers CUDA when available, CPU fallback (default: auto)",
+        help="compute device: auto tries CUDA then falls back to CPU; "
+        "explicit cpu/cuda forces one (default: auto)",
     )
     parser.add_argument("--language", default="de")
     parser.add_argument("--json", action="store_true")

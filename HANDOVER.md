@@ -22,7 +22,15 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-29)
 
-- **Current version:** Version: 5.28.1, merged on `main` 2026-12-29 as
+- **Current version:** Version: 5.28.2, prepared on branch
+  `fix/whisper-cuda-fallback-5282` 2026-12-29 (not merged, tagged or released
+  yet). Fixes faster-whisper `--device auto`: tries CUDA and retries CPU/int8
+  when CUDA load/decoding fails (e.g. missing `cublas64_12.dll`), with a stderr
+  note; explicit `--device cuda` surfaces the error; unit tests + full/align
+  self-tests. GPU proof 2026-12-29: CUDA Demucs verified on RTX 3060; CTranslate2
+  CUDA was unusable in this stack, so auto transcription/alignment ran on CPU
+  fallback. Docs/§7 updated; no Suno render/credits.
+- **Previous version:** 5.28.1, merged on `main` 2026-12-29 as
   `adc1f36` (PR #298); annotated tag `v5.28.1` (tag object `02497435` →
   `adc1f36`); release workflow `52435618196` passed. Adds a validator guard
   that every `references/*.md` is listed in the `SKILL.md` reference index,
@@ -30,7 +38,7 @@ first; not part of any band, album, game or agency project.
   `suno.md`, the v6-mini credit wording fix, and the §7 sync. No checker
   behavior change; lean-STYLE stays opt-in. No Suno render, credits or GPU
   compute.
-- **Previous version:** 5.28.0, merged on `main` 2026-12-29 as
+- **Earlier version:** 5.28.0, merged on `main` 2026-12-29 as
   `332502c` (PR #290); annotated tag `v5.28.0` (tag object `4a6ef2e` →
   `332502c`); release workflow `52434156400` passed. Adds
   `references/stimmen.md` (German rap voice directions, text cues vs. voice
@@ -307,15 +315,23 @@ spend or releases.
   Python 3.13.15. That 5.26.0 proof used CPU-only torch and `--device cpu`;
   since 5.27.0 the default is GPU-preferred (CUDA torch 2.16.0+cu132 lock when
   NVIDIA is detected, CPU fallback) and 5.27.1 fixed the missing PyTorch
-  extra-index in the install command. **GPU runtime execution remains
-  unproven:** no GPU compute was run; the proof is deferred until the owner
-  gives a GPU-free window. No Suno render or credits were used; model/MSI
-  downloads happen only in explicit proof runs/installs. Archived gruut was
-  removed; optional tools now require Windows and Python 3.13. Model
-  revisions/file hashes for `base`, `large-v3-turbo` and `HTDemucs` are recorded
-  (OT-10 closed 2026-12-29); remaining open runtime/evidence targets are the
-  GPU proof, independent repeat evidence, a native-review pack-G return and
-  the optional `beat_this` benchmark (not added).
+  extra-index in the install command. **GPU proof run 2026-12-29 (Windows 11,
+  Python 3.13.1, RTX 3060, driver 621.47, clean TESTENV on v5.28.1 plus the
+  5.28.2 `take_check.py` fix):** CUDA Demucs is verified — `torch
+  2.16.0+cu132`, `torch.cuda.is_available() True`, auto selected `cuda`,
+  `vocal_active_share 1.0`, 5.72 s direct and 12.5 s full separate+transcribe.
+  CTranslate2 reports 1 CUDA device but CUDA transcription is unusable in this
+  stack (missing CUDA 12 `cublas64_12.dll`/cuDNN); with the 5.28.2 fix auto
+  retried CPU/int8 (stderr note) and produced 2 segments; alignment auto
+  19/19 matched, share 1.0 (7.6 s); explicit `--device cuda` exited 1 with the
+  library error. No Suno render or credits; model/MSI downloads happen only in
+  explicit proof runs/installs. Archived gruut was removed; optional tools
+  require Windows and Python 3.13. Model revisions/file hashes for `base`,
+  `large-v3-turbo` and `HTDemucs` are recorded (OT-10 closed 2026-12-29).
+  Remaining open evidence targets: CUDA faster-whisper (needs CUDA 12
+  cuBLAS/cuDNN or a different CTranslate2/runtime pairing), independent repeat
+  evidence, a native-review pack-G return and the optional `beat_this`
+  benchmark (not added).
 - **Not run:** blind round 2; native read-aloud/rap review; human-listened render
   study; native-labelled checker study. No active blocker or hold remains
   (owner, 2026-12-26); these are open optional studies, not blocked. Each still
