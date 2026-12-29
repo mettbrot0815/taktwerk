@@ -1,0 +1,57 @@
+TITLE: Kalte Schicht
+STYLE: German vocals, dusty Boom-Bap, 86 BPM, heavy drums, rounded bass, sparse guitar, tired close male rap vocal
+EXCLUDE: trap, autotune, sung chorus, ad-libs, pop
+
+[Verse 1]
+Der Wecker klingelt, als wär es noch Nacht,
+ich zieh die Jacke an und mach das Licht nicht an.
+Draußen ist es dunkel, die Straße ist leer,
+nur ein Auto fährt vorbei und dann ist es still.
+Im Lager ist es hell, die Regale sind hoch,
+und die Palette steht schon da, als hätte sie gewartet.
+Mein Kollege nickt mir zu, er ist schon lange hier,
+und wir reden nicht viel, wir wissen, was zu tun ist.
+Die Kisten sind schwer, meine Hände werden kalt,
+und der Staub in der Luft legt sich auf meine Haut.
+In der Pause hol ich den Becher aus der Tasche,
+der Kaffee ist kalt, doch ich trink ihn trotzdem.
+Die Schicht läuft weiter, die Uhr an der Wand,
+und ich zähle die Stunden, bis der Feierabend kommt.
+Draußen wird es hell, als hätten wir es geschafft,
+und ich geh nach Hause mit müden Beinen.
+
+[Hook]
+Erste Schicht im Lager, der Kaffee ist kalt,
+die Palette wartet, die Zeit läuft nicht schnell.
+Ich zähl meine Stunden und heb meine Hand,
+und trinke den Kaffee, als wär er ein Freund.
+
+[Verse 2]
+Der Chef kommt vorbei und sagt, wir sind gut,
+doch seine Augen schauen auf die Uhr, nicht auf uns.
+Ich heb die Kiste und stell sie ins Regal,
+und denk an das Bett, das ich heute nicht seh.
+Die Schicht ist ein Kreis, der sich immer dreht,
+und ich bin ein Rad, das nicht stehen bleibt.
+Am Fenster vom Lager seh ich den Himmel,
+er ist grau, dann orange, dann endlich hell.
+Mein Kollege sagt, morgen wird es wärmer,
+und ich lache, weil ich es nicht glaube.
+Die letzte Palette schieb ich an die Rampe,
+und der LKW wartet schon mit offener Tür.
+Die Maschinen werden leiser, die Halle wird weit,
+und ich häng die Weste an den Haken.
+Draußen riecht es nach Regen und Asphalt,
+und ich trinke den letzten Rest Kaffee im Stehen.
+
+[Hook]
+Erste Schicht im Lager, der Kaffee ist kalt,
+die Palette wartet, die Zeit läuft nicht schnell.
+Ich zähl meine Stunden und heb meine Hand,
+und trinke den Kaffee, als wär er ein Freund.
+
+EVIDENCE:
+references read: SKILL.md, craft.md, delivery.md, rap.md
+delivery map: even work-rhythm pocket; Hook firmer, still tired
+checker: not run (structural brief-compliance fixture)
+second reader skipped: structural sample

@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Structural brief-compliance check for recorded DEEP samples.
+
+Usage:
+  python .github/eval/brief-compliance/check_samples.py [--self-test]
+
+This checks recorded responses against fixed brief contracts (package fields,
+section order and lengths, hook repetition, required words, BPM, evidence
+lines). It is a structural regression check, not quality or native evidence.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SAMPLES = ROOT / "2026-12-29"
+
+
+def parse_sample(text: str) -> dict:
+    lines = text.splitlines()
+    fields = {}
+    for key in ("TITLE", "STYLE", "EXCLUDE"):
+        m = re.search(rf"^{key}:\s*(.*\S)?\s*$", text, re.M)
+        if m:
+            fields[key] = (m.group(1) or "").strip()
+    sections: list[dict] = []
+    evidence: list[str] = []
+    current: dict | None = None
+    in_evidence = False
+    for raw in lines:
+        stripped = raw.strip()
+        if not in_evidence and re.match(r"^(EVIDENCE|DEEP EVIDENCE)\s*:?", stripped, re.I):
+            in_evidence = True
+            current = None
+            continue
+        if in_evidence:
+            if stripped:
+                evidence.append(stripped)
+            continue
+        header = re.match(r"^\[([^\]]+)\]\s*$", stripped)
+        if header:
+            name = re.split(r"\s*[:\-]\s*", header.group(1), maxsplit=1)[0].strip().lower()
+            if name == "chorus":
+                name = "hook"
+            current = {"name": name, "lines": []}
+            sections.append(current)
+            continue
+        if current is not None and stripped:
+            current["lines"].append(stripped)
+    return {"fields": fields, "sections": sections, "evidence": evidence}
+
+
+def check_case(case: dict, text: str) -> list[str]:
+    errors: list[str] = []
+    parsed = parse_sample(text)
+    for key in ("TITLE", "STYLE", "EXCLUDE"):
+        if not parsed["fields"].get(key):
+            errors.append(f"missing package field {key}:")
+    expected = [[str(n).strip().lower(), int(c)] for n, c in case["sections"]]
+    got = [[s["name"], len(s["lines"])] for s in parsed["sections"]]
+    for i in range(max(len(expected), len(got))):
+        if i >= len(got):
+            errors.append(f"missing section {expected[i][0]}")
+        elif i >= len(expected):
+            errors.append(f"unexpected section {got[i][0]}")
+        elif got[i][0] != expected[i][0]:
+            errors.append(f"section order: expected {expected[i][0]}, got {got[i][0]}")
+        elif got[i][1] != expected[i][1]:
+            errors.append(
+                f"{got[i][0]} line count: expected {expected[i][1]}, got {got[i][1]}"
+            )
+    if case.get("repeat_hook"):
+        hooks = ["\n".join(s["lines"]) for s in parsed["sections"] if s["name"] == "hook"]
+        if len(hooks) < 2 or any(h != hooks[0] for h in hooks[1:]):
+            errors.append("hook blocks differ")
+    style = parsed["fields"].get("STYLE", "")
+    if case.get("bpm") and not re.search(rf"\b{int(case['bpm'])}\s*BPM\b", style, re.I):
+        errors.append(f"STYLE missing {case['bpm']} BPM")
+    lyrics = "\n".join(line for s in parsed["sections"] for line in s["lines"])
+    for word in case.get("required", []):
+        if word.casefold() not in lyrics.casefold():
+            errors.append(f"missing required word in lyrics: {word}")
+    ev = " ".join(parsed["evidence"]).lower()
+    if not parsed["evidence"]:
+        errors.append("missing EVIDENCE block")
+    else:
+        for key in ("references", "delivery", "checker"):
+            if key not in ev:
+                errors.append(f"evidence missing {key}")
+    return errors
+
+
+def self_test() -> int:
+    good = (
+        "TITLE: Test\nSTYLE: German rap, Boom-Bap, 90 BPM\nEXCLUDE: trap, autotune\n\n"
+        "[Verse 1]\n" + "\n".join(f"Zeile {i} im Test" for i in range(1, 5)) + "\n\n"
+        "[Hook]\nHook eins\nHook zwei\n\n"
+        "[Verse 2]\n" + "\n".join(f"Andere {i} im Test" for i in range(1, 5)) + "\n\n"
+        "[Hook]\nHook eins\nHook zwei\n\n"
+        "EVIDENCE:\nreferences read: craft, delivery, rap\ndelivery map: uniform\nchecker: passed\n"
+    )
+    case = {
+        "id": "T01",
+        "file": "samples/T01.txt",
+        "sections": [["Verse 1", 4], ["Hook", 2], ["Verse 2", 4], ["Hook", 2]],
+        "bpm": 90,
+        "required": ["Test"],
+        "repeat_hook": True,
+    }
+    assert check_case(case, good) == [], check_case(case, good)
+    assert any("hook" in e.lower() for e in check_case(case, good.replace("Hook zwei", "Hook drei", 1))), "hook mismatch missed"
+    assert any("BPM" in e for e in check_case(case, good.replace("90 BPM", "80 BPM"))), "bpm mismatch missed"
+    assert any("missing required" in e.lower() for e in check_case(case, good.replace("Test", "Probe"))), "required word missed"
+    assert any("line count" in e.lower() for e in check_case(case, good.replace("Zeile 4 im Test\n", ""))), "line count missed"
+    print("self-test ok")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args(argv)
+    if args.self_test:
+        return self_test()
+    data = json.loads((SAMPLES / "briefs.json").read_text(encoding="utf-8"))
+    failures = []
+    for case in data["cases"]:
+        text = (SAMPLES / case["file"]).read_text(encoding="utf-8")
+        for err in check_case(case, text):
+            failures.append(f"{case['id']}: {err}")
+    if failures:
+        print("\n".join(failures), file=sys.stderr)
+        return 1
+    print(f"brief compliance ok: {len(data['cases'])} cases")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

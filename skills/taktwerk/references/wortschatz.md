@@ -57,7 +57,7 @@ slop (`anti-slop.md`).
 The occasional loanword rhyme is a highlight, not a habit. It lands when the
 loanword is the exact word and the partner is a plain German word.
 
-1. **The anchor is the stressed syllable** (`rap.md` §3-4). A loanword rhymes
+1. **The anchor is the stressed syllable** (`rap.md` §3, `rap-lookup.md` §4). A loanword rhymes
    from its stressed vowel on, like anything else: vowel quantity and the
    whole tail must match.
 2. **Fix the Germanized pronunciation first**, then rhyme. `Telefon / Lohn`
@@ -122,7 +122,7 @@ before relying on it)*:
 - `Balkon` is [balˈkɔŋ] or [balˈkɔ̃ː]; `Beton` is [beˈtɔŋ] or [beˈtɔ̃ː]. In
   southern German, Austrian and Swiss standard, [balˈkoːn]/[beˈtoːn] also
   occurs; only these [oːn] forms rhyme with `Lohn` or final-stressed `Telefon`
-  [teləˈfoːn]. Decide the pronunciation first (`rap.md` §4).
+  [teləˈfoːn]. Decide the pronunciation first (`rap-lookup.md` §4).
 - `Kaffee` is usually stressed on the first syllable - `Allee / Kaffee` is a
   loose rhyme under the common stress, clean only under the [kaˈfeː] variant.
 - `Revue` is [ʁeˈvyː] and `Menü` [meˈnyː] (ü), not [uː]; neither rhymes with
