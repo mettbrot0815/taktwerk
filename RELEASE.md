@@ -83,6 +83,7 @@ python .github/eval/human/make_session_page.py --check
 node .github/eval/human/smoke_session_page.mjs
 python .github/eval/human/make_native_review.py --self-test
 python .github/eval/human/make_native_review.py --check
+python docs/suno-v6-1-research/scripts/check_docs.py
 # Optional tools job (Windows; install from skills/taktwerk/tools/locks/*.lock):
 python skills/taktwerk/scripts/rhyme_lab.py --g2p phonemizer examples/example-de.txt
 python -c "import av, faster_whisper; print(av.__version__, faster_whisper.__version__)"

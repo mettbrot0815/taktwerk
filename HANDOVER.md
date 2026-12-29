@@ -28,8 +28,10 @@ first; not part of any band, album, game or agency project.
   header, one-line English detection, context-sensitive `Ihr`, NFC, year and
   risk-word edges, honest repeated-line label), Suno default/pricing/source
   corrections, an audience-first README/install rewrite and narrowed audio
-  CUDA fallback with chained errors and tests; README/`scripts.md` and
-  self-tests updated. Not tagged or released; tag, release workflow and
+  CUDA fallback with chained errors and tests, plus research-pack/Pages scope
+  banners, licensing closure and a shipped-file allowlist in `check_update`;
+  README/`scripts.md` and self-tests updated. Not tagged or released; tag,
+  release workflow and
   evidence follow after merge.
 - **Previous version:** Version: 5.28.2, merged on `main` 2026-12-29 as
   `8cda3e2` (PR #301); annotated tag `v5.28.2` (tag object `44ff14f` →

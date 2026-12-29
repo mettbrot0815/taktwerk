@@ -194,12 +194,6 @@ def cuda_fallback_allowed(exc: BaseException) -> bool:
     return bool(_CUDA_FAILURE_RE.search(str(exc)))
 
 
-def _whisper_runtime(requested: str) -> tuple[str, str]:
-    if requested in ("cpu", "cuda"):
-        return whisper_device_settings(requested, 0)
-    return whisper_device_settings("auto", _whisper_cuda_count())
-
-
 def _whisper_segments(
     path: Path,
     model: str,
@@ -1039,8 +1033,8 @@ def self_test(lite: bool = False) -> int:
                 assert _same_interpreter(shared_scripts / "python.exe")
         finally:
             sys.executable = original_exe
-    # Vocal separation must stay on CPU even when a CUDA GPU is present: this
-    # tool runs locally beside the user's own GPU work and must never claim it.
+    # Demucs device selection is explicit: auto picks cuda/cpu, and an explicit
+    # --device cuda must be passed through to the Demucs subprocess, not rewritten.
     import subprocess as _subprocess
 
     captured: list[list[str]] = []

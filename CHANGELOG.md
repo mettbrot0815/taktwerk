@@ -65,6 +65,16 @@
   archived raw log. Model-free self-test adds decode-time, missing-model,
   bad-audio and chained-cause cases; rhyme-gold's `G2P-BASELINE.md` and
   `TOOL-MAPPING.md` are marked frozen history (gruut removed, labels blank).
+- **Positioning, licensing and hygiene (A11).** The research pack and its
+  Pages site now carry a prominent historical-research/unofficial banner, the
+  README links the pack as non-product research, and `suno-workflows.md` adds
+  a no-API-client/no-keys scope paragraph. `check_docs.py` runs in CI and the
+  release checklist. LICENSE covers HTML, images, fixtures, lockfiles and
+  requirements; `.github/` is explicitly MIT-only and third-party research
+  quotations are noted. `check_update.py` hashes only a closed shipped-file
+  allowlist, so a user's own notes no longer trigger a false update (self-test
+  added). Dead `_whisper_runtime` and a stale CPU-only separation comment are
+  removed.
 
 ## 5.28.2 - 2026-12-29
 

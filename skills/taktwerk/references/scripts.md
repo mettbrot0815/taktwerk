@@ -130,9 +130,10 @@ when the input has no lyric lines.
   `check_song.py`. `--strict` makes warnings fail, for accepting a handoff.
 - `check_update.py [--ref TAG] [--json]` — the core's one opt-in network call:
   a single read-only GET comparing local `metadata.version`, `SKILL.md` and
-  `metadata.manifest_sha256` (SHA-256 over the other shipped files: paths plus
-  LF-normalised content; local venvs/caches and generated `INSTALL.txt`
-  ignored) with `main`, or with `--ref TAG` (a release tag). Exit 0 = current
+  `metadata.manifest_sha256` (SHA-256 over the other shipped files on a closed
+  allowlist: paths plus LF-normalised content; local venvs/caches, generated
+  `INSTALL.txt` and unknown user files ignored) with `main`, or with
+  `--ref TAG` (a release tag). Exit 0 = current
   (or ahead), 1 = update (including equal versions with different skill text
   or shipped files), 2 = could not check. Run only when the user asks whether
   the skill is current. The result is advisory: update from a pinned tag/zip

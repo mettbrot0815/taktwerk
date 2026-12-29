@@ -70,6 +70,45 @@ EXCLUDED_SUFFIXES = (".pyc", ".pyo")
 SKIPPED_FILES = frozenset({"SKILL.md", "INSTALL.txt", ".DS_Store", "Thumbs.db"})
 README_SOURCE = "PACKAGE-README.md"
 README_TARGET = "README.md"
+# Closed shipped-file allowlist: unknown user files (notes, scratch files,
+# editor extras) must not change the manifest and trigger a false update.
+SHIPPED_ROOT_FILES = frozenset(
+    {"TESTING.md", "PACKAGE-README.md", "README.md", "THIRD-PARTY.md", "LICENSE"}
+)
+SHIPPED_TOOL_FILES = frozenset(
+    {
+        "tools/README.md",
+        "tools/g2p/README.md",
+        "tools/audio/README.md",
+        "tools/audio/take_check.py",
+    }
+)
+
+
+def _is_shipped(rel: str) -> bool:
+    """Whether a relative path belongs to the shipped-file manifest.
+
+    Paths are canonical source/package paths (README.md, not
+    PACKAGE-README.md, is accepted here after the rename guard). Unknown files
+    anywhere else in an installed folder are treated as user-owned and ignored.
+    """
+    parts = rel.split("/")
+    if len(parts) == 1:
+        return rel in SHIPPED_ROOT_FILES
+    if parts[0] == "references" and len(parts) == 2 and rel.endswith(".md"):
+        return True
+    if parts[0] == "scripts" and len(parts) == 2 and rel.endswith(".py"):
+        return True
+    if rel in SHIPPED_TOOL_FILES:
+        return True
+    if parts[0] == "tools" and len(parts) == 2:
+        return rel.startswith("tools/requirements") and rel.endswith(".txt")
+    if parts[0] == "tools" and len(parts) == 3:
+        if parts[1] == "locks" and rel.endswith(".lock"):
+            return True
+        if parts[1] == "audio" and rel.startswith("tools/audio/requirements"):
+            return rel.endswith(".txt")
+    return False
 
 
 def frontmatter(text: str) -> str:
@@ -181,6 +220,8 @@ def _shipped_files(root: Path) -> list[tuple[str, Path]]:
             if has_package_readme and rel == README_TARGET:
                 continue
             canonical = README_TARGET if rel == README_SOURCE else rel
+            if not _is_shipped(canonical):
+                continue
             files.append((canonical, Path(dirpath) / filename))
     files.sort(key=lambda item: item[0])
     return files
@@ -191,7 +232,8 @@ def manifest_sha256(root: Path) -> str:
 
     Covers relative paths and LF-normalised bytes so Windows CRLF checkouts
     and the package-zip rename PACKAGE-README.md -> README.md match. Local-only
-    caches/venvs, tools/espeak and generated INSTALL.txt are ignored.
+    caches/venvs, tools/espeak, generated INSTALL.txt and unknown user files
+    outside the shipped allowlist are ignored.
     """
     digest = hashlib.sha256()
     for rel, path in _shipped_files(root):
@@ -393,6 +435,11 @@ def self_test() -> int:
         (root / ".DS_Store").write_text("x", encoding="utf-8")
         base = manifest_sha256(root)
         assert len(base) == 64 and base == manifest_sha256(root)
+        # User-owned files outside the shipped allowlist do not change it.
+        (root / "my-notes.txt").write_text("my notes\n", encoding="utf-8")
+        (root / "references" / "my-notes.txt").write_text("my notes\n", encoding="utf-8")
+        (root / "tools" / "notes.txt").write_text("my notes\n", encoding="utf-8")
+        assert manifest_sha256(root) == base
         # SKILL.md is compared as text; local-only files and INSTALL.txt are ignored.
         (root / "SKILL.md").write_text("changed\n", encoding="utf-8")
         (root / "INSTALL.txt").write_text("other\n", encoding="utf-8")

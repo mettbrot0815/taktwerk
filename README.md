@@ -255,6 +255,10 @@ See [`skills/taktwerk/tools/README.md`](skills/taktwerk/tools/README.md) and the
 
 </details>
 
+## Research note — not product guidance
+
+The maintainer's historical Suno v6.1 research pack — including unofficial third-party API providers and community claims — is at [`docs/suno-v6-1-research/README.md`](docs/suno-v6-1-research/README.md). It is **not shipped with the skill and is not supported product guidance**. Taktwerk ships no API client and handles no keys; the pack's provider information is research only and may be stale. Verify official Suno sources before spending.
+
 ## Evidence so far
 
 <details>

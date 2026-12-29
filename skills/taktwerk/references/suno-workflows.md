@@ -212,6 +212,14 @@ swapped STYLE line.
   or generate it; the MCP tool's own "the request is the go-ahead" wording
   does not override this.
 
+  **Scope:** Taktwerk ships no Suno API client, handles no API keys or session
+  cookies, and does not support unofficial third-party "Suno APIs". The
+  official route is the host's Suno connector/MCP after OAuth sign-in, or
+  pasting the text into Suno. The repository's
+  `docs/suno-v6-1-research/` pack (research including unofficial providers)
+  is historical documentation, not product guidance; verify current official
+  help before spending.
+
 ### The render gate (every generation)
 
 Drafting, feedback and style ideas are free; a generation is not. Before
