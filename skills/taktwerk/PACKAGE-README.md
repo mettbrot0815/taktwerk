@@ -14,16 +14,20 @@ Repository: <https://github.com/mettbrot0815/taktwerk>
 
 ## Install
 
-From the public repo, with the [Skills CLI](https://github.com/vercel-labs/skills):
+From the public repo, with the [Skills CLI](https://github.com/vercel-labs/skills)
+(needs Node.js >=22.20):
 
 ```sh
-npx skills add mettbrot0815/taktwerk --global
+npx skills add mettbrot0815/taktwerk@v5.28.3 --global
 ```
 
-The installer detects supported clients and prompts for the target; pass
-`--agent <client>` (or `--agent '*'` for every supported client) for a
-non-interactive install. OpenCode is one supported option among several, not a
-requirement.
+To follow `main` instead of the pinned release (not recommended for a stable setup): `npx skills add mettbrot0815/taktwerk --global`.
+
+The installer detects supported clients and prompts for the target. For a
+non-interactive install (agents, CI, no TTY), pass `--agent <client>` (or
+`--agent '*'` for every supported client) together with `-y`; without them the
+installer needs an interactive prompt. OpenCode is one supported option among
+several, not a requirement. Python 3.12+ is needed only for the checkers.
 
 Or unzip this package. You get one folder named `taktwerk`.
 
@@ -97,7 +101,7 @@ npx skills add mettbrot0815/taktwerk@v5.28.3 --global
 ```
 
 A release tag is reproducible; omit the tag only if you intend to track `main`.
-Add `--agent <client>` to choose a client without the interactive prompt.
+Add `--agent <client> -y` to choose a client without the interactive prompt.
 
 **From a git clone.** The repository keeps the skill in `skills/taktwerk/`;
 pull the repository, then refresh your copy or link to that folder:
