@@ -1,0 +1,57 @@
+TITLE: Licht und Schatten
+STYLE: German trap, 99 BPM, deep 808 bass, rolling hi-hats, airy dark pad, sparse bell pluck, close-mic male rap vocal, club-night atmosphere, no ad-libs
+EXCLUDE: ad-libs, autotune, sung chorus, EDM, drill
+
+[Verse 1]
+Der Club liegt im Dunkeln, die Tür geht auf,
+der Bass zieht mich rein, ich nehm' den Weg in Kauf.
+Über der Bar hängt ein einzelnes Licht,
+es teilt den Raum und es teilt mein Gesicht.
+Die Leute sind Schatten an der Wand,
+jeder bewegt sich wie ein Pendel im Takt.
+Ich steh in der Ecke, das Glas in der Hand,
+und der Schatten an der Wand hält mich fest im Stand.
+Das Licht schneidet Kreise durch den Nebel im Raum,
+und die Schatten tanzen weiter wie im Traum.
+Ich such einen Platz, wo ich atmen kann,
+doch das Licht wirft mich immer wieder an.
+
+[Hook]
+Licht und Schatten auf der Tanzfläche, ja,
+Licht und Schatten, sie sind beide da.
+Im grellen Licht seh ich dein Gesicht,
+im weichen Schatten verlier ich es nicht.
+Licht und Schatten, sie drehen sich im Kreis,
+der Bass hält den Takt, die Nacht ist heiß.
+Ich tanze im Licht und ich steh im Schatten,
+und beide gehören zu dieser Nacht.
+
+[Verse 2]
+Die Diskokugel dreht sich über dem Raum,
+und das Licht schickt Funken durch den schweren Traum.
+Die Schatten an der Wand werden groß und klein,
+und ich fühl mich zum ersten Mal nicht allein.
+Ein Mädchen lacht im Licht, ein Junge dreht sich weg,
+die Schatten kennen keinen Weg.
+Ich stell mein Glas ab, geh mitten in den Schein,
+und lass die Dunkelheit kurz hinter mir sein.
+Das Licht brennt warm auf meiner Haut,
+und der Schatten bleibt, wo er sich aufbaut.
+Ich bleibe bis zum Morgen, bis die Nacht verklingt,
+und nehme Licht und Schatten mit, wenn der Tag beginnt.
+
+[Hook]
+Licht und Schatten auf der Tanzfläche, ja,
+Licht und Schatten, sie sind beide da.
+Im grellen Licht seh ich dein Gesicht,
+im weichen Schatten verlier ich es nicht.
+Licht und Schatten, sie drehen sich im Kreis,
+der Bass hält den Takt, die Nacht ist heiß.
+Ich tanze im Licht und ich steh im Schatten,
+und beide gehören zu dieser Nacht.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (trap)
+- delivery: dark club verses; Hook chant-like and dry, repeated verbatim; forbidden words avoided; no ad-libs
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored structural fixture (not independent fresh-agent); second reader skipped

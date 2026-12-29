@@ -1,0 +1,41 @@
+TITLE: Die Brille im Werkstattlicht
+STYLE: German storytelling Boom-Bap, 82 BPM, dusty drums, warm upright bass, sampled piano, close-mic male rap vocal, gentle narrative delivery
+EXCLUDE: trap, autotune, ad-libs, EDM, sung chorus
+
+[Verse 1]
+In der Werkstatt riecht es nach Öl und Holz,
+hinterm Schraubstock liegt ein alter Schatz.
+Die Brille vom Großvater, Staub auf dem Glas,
+und daneben ein Schlüssel, der passt.
+Ich nehme sie hoch, die Bügel sind krumm,
+auf dem Tisch liegt ein Zettel, halb blind, halb stumm.
+Er schrieb: „Wenn du suchst, dann sieh genauer hin,“
+und ich putze das Glas mit dem Ärmel vom Hemd.
+
+[Hook]
+Die Brille liegt still in der Werkstatt im Licht,
+ein Erbstück aus Staub und aus altem Gericht.
+Ich setz sie mir auf und die Welt wird neu,
+ein Stück von ihm bleibt für immer dabei.
+
+[Verse 2]
+Durch die Gläser seh ich die Werkstatt neu,
+jede Schraube bekommt einen klaren Rahmen.
+Die Hobelbank atmet, der Ofen knistert leise,
+und die alte Uhr tickt in ihrem Kreise.
+Im Regal stehen Dosen, beschriftet mit Blei,
+und ich merke, wie nah er mir plötzlich ist.
+Ich nehm die Brille mit, die Werkstatt bleibt,
+und trage sein Bild durch die nächste Zeit.
+
+[Hook]
+Die Brille liegt still in der Werkstatt im Licht,
+ein Erbstück aus Staub und aus altem Gericht.
+Ich setz sie mir auf und die Welt wird neu,
+ein Stück von ihm bleibt für immer dabei.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (Boom-Bap)
+- delivery: gentle storytelling verses; Hook quiet and steady, repeated verbatim; no ad-libs
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored structural fixture (not independent fresh-agent); second reader skipped

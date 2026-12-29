@@ -6,7 +6,9 @@ Usage:
 
 This checks recorded responses against fixed brief contracts (package fields,
 section order and lengths, hook repetition, required words, BPM, evidence
-lines). It is a structural regression check, not quality or native evidence.
+lines) plus manifest integrity (sequential unique case ids, every case file
+present, no unreferenced sample). It is a structural regression check, not
+quality or native evidence.
 """
 
 from __future__ import annotations
@@ -100,6 +102,33 @@ def check_case(case: dict, text: str) -> list[str]:
     return errors
 
 
+def manifest_errors(data: dict, sample_files: set[str] | None = None) -> list[str]:
+    """Check that case ids, case files and on-disk samples agree."""
+    errors: list[str] = []
+    cases = data.get("cases")
+    if not isinstance(cases, list) or not cases:
+        return ["briefs.json: missing non-empty cases list"]
+    ids = [str(case.get("id", "")) for case in cases]
+    duplicates = sorted({case_id for case_id in ids if ids.count(case_id) > 1})
+    if duplicates:
+        errors.append(f"duplicate case ids: {', '.join(duplicates)}")
+    expected = [f"B{index:02d}" for index in range(1, len(cases) + 1)]
+    if ids != expected:
+        errors.append(f"case ids are not sequential B01..B{len(cases):02d}")
+    files = [str(case.get("file", "")) for case in cases]
+    duplicate_files = sorted({name for name in files if files.count(name) > 1})
+    if duplicate_files:
+        errors.append(f"duplicate sample files: {', '.join(duplicate_files)}")
+    if sample_files is not None:
+        missing = sorted(set(files) - sample_files)
+        if missing:
+            errors.append(f"missing sample files: {', '.join(missing)}")
+        unreferenced = sorted(sample_files - set(files))
+        if unreferenced:
+            errors.append(f"unreferenced sample files: {', '.join(unreferenced)}")
+    return errors
+
+
 def self_test() -> int:
     good = (
         "TITLE: Test\nSTYLE: German rap, Boom-Bap, 90 BPM\nEXCLUDE: trap, autotune\n\n"
@@ -135,6 +164,27 @@ def self_test() -> int:
     no_checker = good.replace("checker: passed\n", "")
     assert any("evidence missing checker" in e for e in check_case(case, no_checker))
     assert check_case({**case, "evidence": ["references", "delivery"]}, no_checker) == []
+
+    manifest = {
+        "cases": [
+            {"id": "B01", "file": "samples/B01.txt"},
+            {"id": "B02", "file": "samples/B02.txt"},
+        ]
+    }
+    two_files = {"samples/B01.txt", "samples/B02.txt"}
+    assert manifest_errors(manifest, two_files) == []
+    duplicate_id = {"cases": [manifest["cases"][0], {**manifest["cases"][1], "id": "B01"}]}
+    assert any("duplicate case ids" in e for e in manifest_errors(duplicate_id, two_files))
+    duplicate_file = {
+        "cases": [manifest["cases"][0], {**manifest["cases"][1], "file": "samples/B01.txt"}]
+    }
+    assert any("duplicate sample files" in e for e in manifest_errors(duplicate_file, two_files))
+    unordered = {"cases": [manifest["cases"][1], manifest["cases"][0]]}
+    assert any("sequential" in e for e in manifest_errors(unordered, two_files))
+    missing = manifest_errors(manifest, {"samples/B01.txt"})
+    assert any("missing sample files" in e for e in missing)
+    unreferenced = manifest_errors(manifest, two_files | {"samples/B03.txt"})
+    assert any("unreferenced sample files" in e for e in unreferenced)
     print("self-test ok")
     return 0
 
@@ -146,9 +196,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.self_test:
         return self_test()
     data = json.loads((SAMPLES / "briefs.json").read_text(encoding="utf-8"))
-    failures = []
+    sample_files = {
+        path.relative_to(SAMPLES).as_posix() for path in (SAMPLES / "samples").glob("*.txt")
+    }
+    failures = [f"manifest: {err}" for err in manifest_errors(data, sample_files)]
     for case in data["cases"]:
-        text = (SAMPLES / case["file"]).read_text(encoding="utf-8")
+        path = SAMPLES / case["file"]
+        if not path.is_file():
+            continue  # reported by manifest_errors
+        text = path.read_text(encoding="utf-8")
         for err in check_case(case, text):
             failures.append(f"{case['id']}: {err}")
     if failures:

@@ -1,0 +1,41 @@
+TITLE: Schicht 187
+STYLE: German Boom-Bap, 92 BPM, dusty drum break, upright bass, muted electric piano, close-mic male rap vocal, conversational night-shift delivery
+EXCLUDE: trap, autotune, ad-libs, sung chorus, EDM
+
+[Verse 1]
+Die Schicht beginnt um zehn, die Halle ist still,
+auf meinem Monitor läuft nur ein Laufbandfilm.
+Die Zahl 187 leuchtet an der Wand,
+ein Lieferschein, der nie den Weg zu mir fand.
+Ich zähle die Paletten, ich zähle die Zeit,
+die Nachtschicht hat Geduld, doch sie hat keinen Eil.
+Der Kaffee wird kalt, der Kaffee wird neu,
+und die Uhr an der Wand kennt den alten Reim.
+
+[Hook]
+187 auf der Liste, 187 im Kopf,
+ich zähl die Stunden, bis der Morgen klopft.
+Die Schicht zieht sich leise, die Halle bleibt wach,
+187 Gründe, warum ich noch nicht schlaf.
+
+[Verse 2]
+Um zwei kommt der Vorarbeiter, nickt und geht,
+und der Lieferschein hängt da, als wär nichts geschehn.
+Ich rechne die Summe, die Zahl bleibt stehen,
+187 Mal muss ich heute noch zusehn.
+Der Gabelstapler summt durch die leere Halle,
+die Schicht hat noch Stunden, ich hab noch keine.
+Der Morgen kriecht durch das Tor wie ein blasser Schein,
+187 Schritte, dann bin ich endlich daheim.
+
+[Hook]
+187 auf der Liste, 187 im Kopf,
+ich zähl die Stunden, bis der Morgen klopft.
+Die Schicht zieht sich leise, die Halle bleibt wach,
+187 Gründe, warum ich noch nicht schlaf.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (Boom-Bap)
+- delivery: conversational night-shift verses; Hook steady and dry, repeated verbatim; no ad-libs
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored structural fixture (not independent fresh-agent); second reader skipped

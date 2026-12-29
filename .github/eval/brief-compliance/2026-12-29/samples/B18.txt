@@ -1,0 +1,49 @@
+TITLE: Late Signal
+STYLE: English trap, 132 BPM, gliding 808 bass, rapid hi-hat rolls, cold bell melody, sparse dark pads, close-mic male rap vocal, dry hook, nocturnal mix
+EXCLUDE: ad-libs, autotune, sung chorus, drill, EDM
+
+[Verse 1]
+Eight floors up with the city at my feet,
+the rooftop hums and the cold air tastes sweet.
+I hold my phone with the screen turned low,
+one bar flickers, then it lets me go.
+I climb the ledge just to catch a line,
+but the signal drops every single time.
+The skyline blinks like a faulty light,
+and I'm talking to a dial tone in the night.
+
+[Hook]
+On the rooftop, waiting for a signal to land,
+a ghost in the speaker, a phone in my hand.
+The bars keep falling, the night won't call,
+I'm standing on the roof with nothing at all.
+On the rooftop, waiting for a signal to land,
+a ghost in the speaker, a phone in my hand.
+The city keeps breathing, the wind takes it all,
+I'm standing on the roof with nothing at all.
+
+[Verse 2]
+I tried the window, the stairwell, the hall,
+the signal is hiding behind every wall.
+My last text sits there, unread and blue,
+the rooftop knows that it's addressed to you.
+The air gets thinner, the streetlights blur,
+I hear your voicemail, not a single word.
+I let the phone ring out into the dark,
+and the cold night answers with a static spark.
+
+[Hook]
+On the rooftop, waiting for a signal to land,
+a ghost in the speaker, a phone in my hand.
+The bars keep falling, the night won't call,
+I'm standing on the roof with nothing at all.
+On the rooftop, waiting for a signal to land,
+a ghost in the speaker, a phone in my hand.
+The city keeps breathing, the wind takes it all,
+I'm standing on the roof with nothing at all.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (trap)
+- delivery: clipped English trap phrasing; Hook flat and melodic-free, repeated verbatim; no ad-libs
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored structural fixture (not independent fresh-agent); second reader skipped

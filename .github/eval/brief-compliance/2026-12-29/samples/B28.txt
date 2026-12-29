@@ -1,0 +1,49 @@
+TITLE: Puls im Reim
+STYLE: German technical rap, 104 BPM, crisp punchy drum machine, rolling closed hi-hats, dry snare, dark synth bass, close-mic male rap vocal, dense precise on-beat delivery, no ad-libs
+EXCLUDE: ad-libs, autotune, sung chorus, trap, pop
+
+[Verse 1]
+Mein Puls läuft im Takt von der Zeile, die ich baue,
+jeder Herzschlag ein Auftakt, jede Silbe eine Schraube.
+Ich schreib einen Reim, der den Rhythmus mitzieht,
+und der Schlag in meiner Brust wird zum zweiten Beat.
+Die Wörter sitzen dicht wie die Zähne im Getriebe,
+jeder Satz ein Kolben, jede Pause eine Schiene.
+Der Atem geht im Takt, die Stimme bleibt stabil,
+ein Kompass aus Beton in einem Meer aus Gefühl.
+Ich zähle die Sekunden, bis die Zeile sich schließt,
+und der Puls in meinem Ohr wird zum Bass, der sie gießt.
+Ein letzter Reim, ein letzter Schlag, ein letzter Halt,
+und der Puls schlägt weiter, bis der Takt verhallt.
+
+[Hook]
+Ein Reim für den Puls, ein Puls für den Takt,
+jeder Schlag eine Zeile, die den Rhythmus entfacht.
+Ein Reim für den Puls, ein Puls für das Herz,
+er schlägt im Metronom und er kennt keinen Schmerz.
+
+[Verse 2]
+Die Feder tanzt über das Papier im Sekundentakt,
+jede Kurve eine Wendung, die den Reim genau packt.
+Der Taktgeber im Kopf läuft wie ein Uhrwerk weiter,
+und die Zeile wird zur Treppe, jeder Schritt wird leichter.
+Ich drehe die Betonung, bis der Satz nach vorne kippt,
+und der Puls macht den Takt, der die Wörter mitnimmt.
+Kein Wort zu viel, kein Atemzug zu spät,
+weil der Reim den Puls führt, wie der Norden die Nadel dreht.
+Die Sekunden werden knapp, doch die Zeile steht,
+und der Herzschlag schreibt weiter, was der Takt versteht.
+Ein Reim, ein Schlag, ein Puls, ein Atemzug,
+und der Takt hält alles fest, als wär es nie genug.
+
+[Hook]
+Ein Reim für den Puls, ein Puls für den Takt,
+jeder Schlag eine Zeile, die den Rhythmus entfacht.
+Ein Reim für den Puls, ein Puls für das Herz,
+er schlägt im Metronom und er kennt keinen Schmerz.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (technical rap)
+- delivery: dense precise on-beat verses; Hook punchy and dry, repeated verbatim; forbidden words avoided; no ad-libs; metamorphic swap of the deadline detail from B17
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored metamorphic fixture (not independent fresh-agent); second reader skipped

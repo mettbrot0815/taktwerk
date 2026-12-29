@@ -1,0 +1,41 @@
+TITLE: Küche um halb zehn
+STYLE: German Boom-Bap, 90 BPM, dusty drum break, warm upright bass, muted guitar, close-mic male rap vocal, plain storytelling delivery
+EXCLUDE: trap, autotune, ad-libs, sung chorus, EDM
+
+[Verse 1]
+In der Küche um halb zehn steht das Öl in der Pfanne,
+der Herd summt leise, ich dreh mich weg zur Wand.
+Dann zischt es einmal scharf, und der Rauch steigt auf,
+das Feuer springt über den Rand und nimmt seinen Lauf.
+Es leckt an dem Tuch und es leckt an dem Regal,
+und die Küche wird hell wie ein kleines Signal.
+Ich greif nach dem Deckel, doch der Weg ist zu weit,
+und das Feuer tanzt weiter, als hätt es alle Zeit.
+
+[Hook]
+Feuer in der Küche, Feuer auf dem Herd,
+die Flamme nimmt den Raum, als wär er ihr gehört.
+Feuer in der Küche, Asche auf der Hand,
+was eben noch ein Abend war, ist jetzt verbrannt.
+
+[Verse 2]
+Als die Feuerwehr kommt, ist die Küche schon grau,
+die Nachbarn stehn im Flur und schaun durch den Rauch.
+Der Schlauch faucht, das Wasser spritzt gegen die Wand,
+und meine Hände zittern, als hätte ich sie nicht in der Hand.
+Der Schaden ist klein, nur ein Schrank und ein Tisch,
+und der Boden ist schwarz, und der Rauch riecht noch frisch.
+Ich fege die Asche zusammen, sie rieselt ganz sacht,
+und die Küche ist still, als hätte sie nie gekracht.
+
+[Hook]
+Feuer in der Küche, Feuer auf dem Herd,
+die Flamme nimmt den Raum, als wär er ihr gehört.
+Feuer in der Küche, Asche auf der Hand,
+was eben noch ein Abend war, ist jetzt verbrannt.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (Boom-Bap)
+- delivery: plain storytelling verses; Hook steady and dry, repeated verbatim; featured Feuer/Asche kept literal; forbidden word avoided; no ad-libs
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored structural fixture (not independent fresh-agent); second reader skipped

@@ -1,0 +1,49 @@
+TITLE: Letzte Silbe
+STYLE: German technical rap, 104 BPM, crisp punchy drum machine, rolling closed hi-hats, dry snare, dark synth bass, close-mic male rap vocal, dense precise on-beat delivery, no ad-libs
+EXCLUDE: ad-libs, autotune, sung chorus, trap, pop
+
+[Verse 1]
+Die Uhr an der Wand tickt im Viertelsekundenmaß,
+der Stift kratzt am Papier, als ob er Wasser frisst.
+Jede Silbe sitzt fest in dem engen Takt,
+ein Atemzug Pause, dann ist der nächste Satz gepackt.
+Die Reime stehen Schlange vor der Tür zum nächsten Takt,
+ich zähle die Betonungen, bis der Tisch vibriert.
+Kein Ausweichen, kein Umweg, kein verschluckter Laut,
+jede Zeile ist ein Ziegel, der aufs Fundament baut.
+Die Deadline atmet mir im Nacken, heiß und nah,
+doch ich dreh die letzte Schraube, bis der Reim ist da.
+Ein Wort noch, eine Silbe, dann fällt der letzte Takt,
+und der Stift legt sich hin, als hätte er's geschafft.
+
+[Hook]
+Eine Silbe, ein Takt, dann sitzt der Reim,
+keine Pause, kein Zögern, ich lass' ihn nicht allein.
+Die Uhr tickt weiter, doch die Zeile steht fest,
+eine Silbe, ein Takt, der den Raum nicht verlässt.
+
+[Verse 2]
+Der zweite Bogen füllt sich, die Hand wird langsam kalt,
+doch der Takt bleibt stabil, wie ein Fundament aus Stahl.
+Die Nachbarin klopft unten, ich hör' sie nicht mehr,
+weil die letzte Silbe lauter ist als jedes Wort.
+Die Reime sitzen enger als die Finger im Handschuh,
+jeder Konsonant ein Nagel, jede Vokabel ein Schuh.
+Ich streiche eine Zeile und sie passt auf Anhieb,
+weil der Puls im Metronom denselben Takt liebt.
+Die Uhr zeigt viertel vor, die Seite ist fast voll,
+nur der letzte Reim fehlt noch, doch ich weiß, was er soll.
+Ein Atemzug, ein Federstrich, ein letzter Takt,
+dann klappt das Notizbuch zu, die Frist ist vollbracht.
+
+[Hook]
+Eine Silbe, ein Takt, dann sitzt der Reim,
+keine Pause, kein Zögern, ich lass' ihn nicht allein.
+Die Uhr tickt weiter, doch die Zeile steht fest,
+eine Silbe, ein Takt, der den Raum nicht verlässt.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, rap.md, genres.md (technical rap)
+- delivery: precise dense on-beat verses; dry punchy hook, repeated verbatim; no ad-libs
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored structural fixture (not independent fresh-agent), after subagent cleanup; second reader skipped

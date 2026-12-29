@@ -1,0 +1,41 @@
+TITLE: Sommerfahrt
+STYLE: German pop (Deutschpop), 80 BPM, bright acoustic guitar, warm synth pads, soft live drums, glockenspiel accents, sunny male vocal, radio-friendly mix
+EXCLUDE: rap, trap, autotune, EDM, heavy distortion
+
+[Verse 1]
+Die Straßenbahn rollt durch den hellen Tag,
+die Fenster blitzen, die Stadt ist wach.
+Wir sitzen vorn mit dem Sommer im Blick,
+und die Gleise tragen uns ein Stück.
+Die Haltestellen ziehen vorbei,
+ein Luftzug riecht nach Linden und Mai.
+Ich wühl in der Tasche nach Kleingeld und Zeit,
+die Straßenbahn nimmt uns ein Stück Sommer weit.
+
+[Hook]
+Sommer, Sommer, die Straßenbahn fährt,
+und wir sitzen vorn, wo der Himmel sich klärt.
+Fahr mit mir raus, die Stadt bleibt zurück,
+Sommer in der Straßenbahn, Stück für Stück.
+
+[Verse 2]
+Auf der Bank aus Holz sitzt ein Mann mit Hut,
+der schaut aus dem Fenster, als wär alles gut.
+Ein Kind zählt die Schienen, die Sonne steht hoch,
+der Fahrer summt leise vor sich hin im Takt.
+Wir halten an der Brücke, der Fluss ist hell,
+ein Radfahrer winkt, und die Welt dreht sich schnell.
+Ich merk, wie der Sommer die Sorgen verschluckt,
+die Straßenbahn fährt und mein Herz fährt mit.
+
+[Hook]
+Sommer, Sommer, die Straßenbahn fährt,
+und wir sitzen vorn, wo der Himmel sich klärt.
+Fahr mit mir raus, die Stadt bleibt zurück,
+Sommer in der Straßenbahn, Stück für Stück.
+
+DEEP evidence:
+- references: SKILL.md, craft.md, delivery.md, genres.md (Deutschpop)
+- delivery: warm bright pop vocal, simple images, Hook lift repeated verbatim; no ad-libs
+- checker: structural contract checked with check_samples.py; check_song.py not run; no quality or native claim
+- provenance: lead-authored structural fixture (not independent fresh-agent); second reader skipped
