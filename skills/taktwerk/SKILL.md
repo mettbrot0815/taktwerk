@@ -6,7 +6,7 @@ compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experim
 metadata:
   author: mettbrot0815
   version: "5.28.3"
-  manifest_sha256: "57549ce4dc38f7cdacbd431a2c0d24fe9d41a13f6aca7badd381fad87c11f072"
+  manifest_sha256: "f862ae195ee180a1ffd620ebaf9d00494a025623887e54672de9640d970887d3"
 ---
 
 # Taktwerk
@@ -167,7 +167,7 @@ validation where relevant, line-level German/meaning/prosody/rhyme diagnosis,
 and — when the host exposes subagents — a fresh-context second reader with
 `references/subagent-review.md` on the checker-clean text. **Finish the reader
 before delivery:** if a completed report lacks `VERDICT`, ask that reader once
-for `VERDICT`, `HARD ERRORS`, `FIRST THREE FIXES`; still missing or host error:
+for `VERDICT`, `HARD ERRORS`, `HIGHEST-IMPACT FIXES`; still missing or host error:
 fall back with `second reader skipped: <reason>` in evidence. A pending reader
 is not delivery. For a full audit or repeatable review, use
 `references/audit-checklist.md` (114 checks; PASS, FAIL with line, or N/A;
