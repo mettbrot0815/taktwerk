@@ -39,6 +39,18 @@
   **not met** in this rerun; the earlier audit reader had returned `SHIP`/
   `NONE`. Parallel sample-generation subagents hit provider rate limits; this
   reader report was delivered on retry and is recorded as a mixed result.
+- Release verification (2026-12-29): PR #310 head `d4aee56` passed all four
+  required checks (run `52493940894`), merged as `66b45c3` by
+  `github-actions[bot]` at 09:45:46Z; PR #311 head `80c9cde` passed checks (run
+  `52494280831`), merged as `d8942e1` at 09:48:07Z. Annotated tag `v5.29.0`
+  (tag object `0727a69` -> `d8942e1`); release workflow `52494534307` passed,
+  including automatic release notes; published 09:48:39Z.
+  `taktwerk-5.29.0.zip`: 438,837 bytes, SHA-256
+  `929a7530993dd519b14d81034fb876bdc454475a418563e304c5db0a3a590ba6`; 49 entries;
+  `SHA256SUMS` matched; attestation passed; extracted validator, update and
+  `check_song` self-tests passed; clean throwaway install from tag: 48 files,
+  20 references, version `5.29.0`, lookup refs present. Pages `52494504256`
+  succeeded. No Suno render, credits, GPU compute or tag move.
 
 ## 5.28.4 - 2026-12-29
 
