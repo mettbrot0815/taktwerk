@@ -40,6 +40,20 @@
   back to copying the text. Copy and JSON download remain; no server or upload
   is added. Header/pack links, `NATIVE-REVIEW.md`, invitation and owner-side
   tracker updated; no reviewer evidence added.
+- Release verification (2026-12-29): PR #308 head `c825734` passed all four
+  required checks (run `52489418492`); merged as `3968c2e` by
+  `github-actions[bot]` at 09:18:05Z. Annotated tag `v5.28.4` (tag object
+  `f3fa033` -> `3968c2e`); release workflow `52489655841` passed all steps,
+  including automatic release notes extracted from this section; published
+  2026-12-29T09:18:45Z. `taktwerk-5.28.4.zip`: 435,349 bytes, SHA-256
+  `15a2c7b106f7e236b3214875cd13fda4d6ef3795930c9395e5d0ed0d5a65e8f6`; 46
+  entries; `SHA256SUMS` matched; attestation passed; extracted validator,
+  update and `check_song` self-tests passed; clean throwaway install from the
+  tag: 45 files, 17 references, version `5.28.4`. Pages `52489610778`
+  succeeded; old research URLs return 404 and native-review remains 200. Bot
+  merges do not trigger `push` validate runs; PR checks and the release
+  workflow's canonical validation cover the tree. No Suno render, credits or
+  GPU compute; no history rewrite or tag move.
 
 ## 5.28.3 - 2026-12-29
 
