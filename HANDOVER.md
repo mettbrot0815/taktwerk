@@ -44,9 +44,10 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
   macOS unsupported; no host certification.
 - **DEEP load (5.29.0):** default read set 18,038 cl100k tokens (33,700 before;
   -46.5%); 23,309 (-30.8%) with optional reader + quality guide. The reader and
-  114-item checklist are optional; 10-case brief-compliance samples are
-  structural regression fixtures authored in the lead context, not independent
-  quality or native evidence.
+  114-item checklist are optional. Reader rerun on Hektor returned REVISE
+  (`HARD ERRORS: NONE`, three line findings), not SHIP/NONE; the earlier audit
+  reader had returned SHIP/NONE. 10-case brief-compliance samples are
+  lead-authored structural fixtures, not independent quality/native evidence.
 
 ## 4. Development freeze — reconciled 2026-12-29
 
