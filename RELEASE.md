@@ -83,7 +83,7 @@ python .github/eval/human/make_session_page.py --check
 node .github/eval/human/smoke_session_page.mjs
 python .github/eval/human/make_native_review.py --self-test
 python .github/eval/human/make_native_review.py --check
-python docs/suno-v6-1-research/scripts/check_docs.py
+python archive/suno-v6-1-research/scripts/check_docs.py
 # Optional tools job (Windows; install from skills/taktwerk/tools/locks/*.lock):
 python skills/taktwerk/scripts/rhyme_lab.py --g2p phonemizer examples/example-de.txt
 python -c "import av, faster_whisper; print(av.__version__, faster_whisper.__version__)"
@@ -170,10 +170,12 @@ Blockers for option 3, until explicitly closed:
       and creates/updates the GitHub Release with the zip and `SHA256SUMS`.
       It also re-runs canonical core validation, the docs check and the token
       check before upload, and checks required package entries via the package
-      self-test instead of a hard-coded entry count.
+      self-test instead of a hard-coded entry count. Release notes are extracted
+      from the matching `CHANGELOG.md` section by `scripts/release_notes.py`;
+      the workflow creates/updates the release with those notes.
       Wait for that workflow to pass; do not create a competing un-attested
-      release asset by hand. Add the `CHANGELOG.md` entry as release notes if
-      the generated note is too short.
+      release asset by hand. If the notes need an edit, fix `CHANGELOG.md` and
+      re-run the workflow or edit the release with the corrected text.
 - [ ] Verify the release: download the zip and `SHA256SUMS` in a clean temp
       dir, run `sha256sum -c SHA256SUMS`, and run
       `gh attestation verify taktwerk-<version>.zip --repo mettbrot0815/taktwerk`.
