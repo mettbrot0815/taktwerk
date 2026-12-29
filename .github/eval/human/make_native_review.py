@@ -34,7 +34,7 @@ KALIBER = ROOT / "examples" / "example-de.txt"
 ZEUGENZEILE = ROOT / "examples" / "example-de-rap-16.txt"
 ITEMS_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_ITEMS__"
 PACK_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_PACK__"
-PAGE_REVISION = "2026-12-29-r4"
+PAGE_REVISION = "2026-12-29-r5"
 MAIN_PACK = {
     "id": "",
     "revision": PAGE_REVISION,
@@ -443,7 +443,7 @@ def extract_pack(page: str) -> dict:
 
 def self_test() -> int:
     items = build_items()
-    assert PAGE_REVISION == "2026-12-29-r4", PAGE_REVISION
+    assert PAGE_REVISION == "2026-12-29-r5", PAGE_REVISION
     assert len(items) == 8, len(items)
     assert [item["id"] for item in items] == [
         "laufzettel",
@@ -562,7 +562,12 @@ def self_test() -> int:
         'list="role-options"',
         'list="region-options"',
         "autoDone",
-        "Antworten als Text kopieren (am einfachsten)",
+        "Antworten als Text kopieren",
+        'id="share-text"',
+        "shareText",
+        "navigator.share",
+        "AbortError",
+        "Antworten teilen / senden",
     ):
         assert marker in template_text, marker
     assert len(QUICK_PACKS) == 7
