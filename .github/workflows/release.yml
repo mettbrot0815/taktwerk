@@ -37,6 +37,8 @@ jobs:
           python skills/taktwerk/scripts/setup_tools.py --self-test
           python scripts/package.py --self-test
           python scripts/release_notes.py --self-test
+          python scripts/release_prep.py --self-test
+          python scripts/release_prep.py --check
           python .github/eval/brief-compliance/check_samples.py --self-test
           python .github/eval/brief-compliance/check_samples.py
           python .github/eval/anti-slop-guard/check_anti_slop_guard.py --self-test

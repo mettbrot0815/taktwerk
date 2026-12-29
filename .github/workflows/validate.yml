@@ -77,6 +77,10 @@ jobs:
         run: python scripts/package.py --self-test
       - name: Release notes self-test
         run: python scripts/release_notes.py --self-test
+      - name: Release-prep self-test and pin check
+        run: |
+          python scripts/release_prep.py --self-test
+          python scripts/release_prep.py --check
       - name: Brief-compliance regression check
         run: |
           python .github/eval/brief-compliance/check_samples.py --self-test
@@ -142,6 +146,8 @@ jobs:
           python skills/taktwerk/scripts/setup_tools.py --self-test
           python scripts/package.py --self-test
           python scripts/release_notes.py --self-test
+          python scripts/release_prep.py --self-test
+          python scripts/release_prep.py --check
           python .github/eval/brief-compliance/check_samples.py --self-test
           python .github/eval/brief-compliance/check_samples.py
           python .github/eval/anti-slop-guard/check_anti_slop_guard.py --self-test
