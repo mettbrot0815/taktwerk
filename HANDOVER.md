@@ -60,17 +60,20 @@ or large audits. **Record gap:** the previous handover recorded only the
 a validator guard and the rest were bug fixes/docs. That is a record gap, not
 retroactive approval. The 5.28.3 branch is bug fixes
 and documentation only, under the allowed maintenance exception. **A6 DEEP
-simplification (removing the mandatory three fixes, optional reader/checklist,
-reference trimming) is not started and needs an explicit owner exception
-recorded here before work starts. Future exceptions must be recorded before
-work begins; the freeze does not relax silently.**
+simplification was narrowed by the owner's 2026-12-29 delegation: the
+contradictory mandatory three fixes and the three internal rule/arithmetic
+conflicts are fixed in 5.28.3; the broader rewrite (optional reader/checklist,
+reference trimming) is declined for now because the human evidence that could
+justify it was declined. The freeze otherwise stands; future exceptions must be
+recorded before work begins and do not relax silently.**
 
 ## 5. Open work and evidence gaps
 
 - **Backlog:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). Done: A0, A5, A7, A10, A11;
   PR #303 is open for review/merge. Open: A1 privacy (owner/Support); A2-A4
-  evidence/performance (listeners/credits); A6 DEEP simplification (owner
-  exception); A8 cold non-coder test; A9 tag/release; A12 re-audit/close.
+  evidence/performance is declined by the owner (no human studies); A6 is
+  closed as the narrow fix above; A8 cold non-coder test unavailable; A9
+  tag/release; A12 re-audit/close.
 - **Privacy:** 50 current commits (incl. HEAD/tag target) carry a personal-domain
   address. Owner must enable GitHub private email, rewrite/purge with Support,
   correct `SECURITY.md`/this file, and verify the count is zero. Remediation

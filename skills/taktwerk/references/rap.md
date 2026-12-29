@@ -328,8 +328,8 @@ A default exercise, not a scene law. *(Judgement)*
 - **Battle / punchline:** setup, escalation, payoff. Punchlines on block ends.
 - **Narrative / scene:** event, conflict, consequence. The payoff can wait; a
   punchline every four bars makes it sound like a battle verse.
-- **Technical / multis:** rhyme architecture first. The story can be thin, but
-  the meaning still has to survive the rhyme.
+- **Technical / multis:** rhyme architecture can lead the draft, but every
+  line still has to say something. A thin story is a weakness, not a licence.
 
 Identify the mode before applying the block rules.
 
@@ -347,8 +347,10 @@ several inside four. Both are valid.
 
 ### Draft 8 before 16
 
-Write eight bars first. Read them aloud in natural German. If the objective and
-the addressee are not clear by bar 4, rewrite before expanding. A 16 that has not
+Write eight bars first. Read them aloud in natural German. For battle and
+goal-driven verses, if the objective and the addressee are not clear by bar 4,
+rewrite before expanding; observational or scene-setting openings may delay
+that clarity until bar 8. A 16 that has not
 survived the read is not ready for a beat, and it is certainly not ready for
 credits. The 16 is the delivery format, not the first draft.
 

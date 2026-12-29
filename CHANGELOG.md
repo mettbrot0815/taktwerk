@@ -76,13 +76,23 @@
   added). Dead `_whisper_runtime` and a stale CPU-only separation comment are
   removed.
 - **Governance and release-process fixes (A9).** `HANDOVER.md` reduced to a
-  one-page current state (115 lines) with the full pre-remediation handover
-  frozen as `archive/HANDOVER-2026-12-29.md`; the freeze section records the
-  unrecorded 5.27.0/5.28.0/5.28.1 gap and requires an owner exception before
-  A6 DEEP simplification. `release.yml` now installs the tokenizer pin, runs
+  one-page current state (98 lines / 673 words) with the full pre-remediation
+  handover frozen as `archive/HANDOVER-2026-12-29.md`; the freeze section
+  records the post-freeze record gap (5.26.0–5.28.2 shipped without section-6
+  entries). `release.yml` now installs the tokenizer pin, runs
   canonical core validation + docs check + token check before building,
   verifies required package entries without a hard-coded entry count, and
   keeps package self-test coverage. `RELEASE.md` documents the batch cadence.
+- **DEEP reader contradiction fixed; broader simplification declined (A6,
+  owner delegation 2026-12-29).** `subagent-review.md` replaces mandatory
+  `FIRST THREE FIXES` with `HIGHEST-IMPACT FIXES` (up to three; `NONE` is
+  valid; never invent a defect), and the SKILL fallback asks for the same
+  field. `rap.md` now says technical rhyme can lead a draft without licensing
+  a thin story and limits the bar-4 objective rule to battle/goal-driven
+  verses; `craft.md`'s character estimate matches its own table (about 57,
+  not 53, characters per line). The broader DEEP rewrite (optional
+  reader/checklist, reference trimming) is declined for now because the human
+  evidence that could justify it was declined; the freeze otherwise stands.
 
 ## 5.28.2 - 2026-12-29
 
