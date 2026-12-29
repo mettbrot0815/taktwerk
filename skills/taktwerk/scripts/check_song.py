@@ -32,6 +32,7 @@ import codecs
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -207,7 +208,11 @@ DIRECTION = re.compile(
     r"x\s?\d+|\d+\s?x)\b",
     re.I,
 )
-NEGATION = re.compile(r"\b(?:no|without|avoid|don['’]?t|not)\s+[\w'’-]+", re.I)
+NEGATION = re.compile(
+    r"\b(?:no|without|avoid|ohne|kein(?:e|en|em|er|es)?|don['’]?t|"
+    r"not(?!\s+(?:only|just|merely)))\s+[\w'’-]+",
+    re.I,
+)
 SHORTHAND = re.compile(r"\b(?:x\s?\d+|\d+\s?x|twice|repeat)\b", re.I)
 # Tuning/frequency words in STYLE are style cues, not a tuning control: Suno
 # has no documented A4-reference field in song creation. Exact A=432 Hz needs
@@ -252,13 +257,12 @@ STYLE_RISK_RE = re.compile(
     r"gang\s+(?:shouts?|chants?)|call[- ]and[- ]response|singalong|chant|"
     r"harmon(?:y|ies)|layered|stacked|doubled|double[- ]track(?:ed|ing)?|"
     r"backing\s+vocals?|"
-    r"(?:big|huge|massive|epic)\s+(?:anthem|chorus|choir|choirs|crowd|crowds|"
-    r"drums?|bass|guitars?|sound|production|mix|hook|vocals?|voices?|wall|"
-    r"reverb|hall|room)|"
+    r"(?:big|huge|massive|epic)\s+(?:anthem|anthemic|chorus|choir|choirs|crowd|crowds|"
+    r"hook|vocals?|voices?|wall|reverb|hall|room)|"
     r"wall\s+of\s+(?:sound|vocals?|voices?|choir|harmon(?:y|ies)|guitars?|"
     r"reverb)|"
     r"wide\s+(?:reverb|hall|stereo|chorus|vocals?|voice|mix|sound|stage|room)|"
-    r"room\s+(?:mics?|microphones?|sound|tone|ambien[cs]e|reverb|noise)|"
+    r"room\s+(?:ambien[cs]e|reverb|noise)|"
     r"(?:big|huge|large|wide|empty|wet|live|echoing|cavernous)\s+room|"
     r"glossy\s+(?:production|mix|pop|polish|synth|sound|chorus|vocals?))\b",
     re.I,
@@ -650,10 +654,10 @@ def read_text(path: Path) -> tuple[str | None, str | None]:
     if b"\x00" in data:
         return None, "binary or UTF-16 file; save it as UTF-8"
     try:
-        return data.decode("utf-8-sig"), None
+        return unicodedata.normalize("NFC", data.decode("utf-8-sig")), None
     except UnicodeDecodeError:
         try:
-            return data.decode("cp1252"), "Windows-1252"
+            return unicodedata.normalize("NFC", data.decode("cp1252")), "Windows-1252"
         except UnicodeDecodeError as exc:
             return None, f"not UTF-8 or Windows-1252 ({exc}); save it as UTF-8"
 
@@ -764,7 +768,11 @@ def en_section(name: str) -> str:
 
 
 def section_kind(name: str) -> str:
-    return re.sub(r"\s+\d+$", "", en_section(name))
+    base = en_section(name)
+    # A repeated-section shorthand is still that section: [Chorus x2] must not
+    # become an unknown kind and trigger a false "no [Chorus] section" error.
+    base = re.sub(r"\s+(?:[x×]\s*\d+|\d+\s*[x×]|twice|repeat)$", "", base, flags=re.I)
+    return re.sub(r"\s+\d+$", "", base)
 
 
 def norm_line(line: str) -> str:
@@ -807,18 +815,52 @@ def title_hits(title: str, secs: list[tuple[str, list[str]]]) -> int:
     return sum(len(pattern.findall(norm_line(line))) for line in body_lines(secs))
 
 
+def line_stopword_hits(line: str) -> tuple[int, int]:
+    """Return (German, English) stopword hits for one line; a heuristic only."""
+    words = set(re.findall(r"[a-zäöüß]+", line.lower()))
+    return len(words & DE_STOP), len(words & EN_STOP)
+
+
 def language_mix(secs: list[tuple[str, list[str]]]) -> tuple[int, int]:
     """Roughly classify lines by relative stopword hits; not language ID."""
     de = en = 0
     for line in body_lines(secs):
-        words = set(re.findall(r"[a-zäöüß]+", line.lower()))
-        de_hits = len(words & DE_STOP)
-        en_hits = len(words & EN_STOP)
+        de_hits, en_hits = line_stopword_hits(line)
         if de_hits > en_hits:
             de += 1
         elif en_hits > de_hits:
             en += 1
     return de, en
+
+
+def english_line_hits(secs: list[tuple[str, list[str]]]) -> list[str]:
+    """Lines that read as English even inside an otherwise German lyric.
+
+    Deliberately conservative: at least four words and two English stopwords,
+    with more English than German hits. A short code-switch such as "I love
+    you" is not enough; the aim is to catch a full English sentence or line.
+    """
+    hits: list[str] = []
+    for line in body_lines(secs):
+        words = re.findall(r"[a-zäöüß]+", line.lower())
+        if len(words) < 4:
+            continue
+        de_hits, en_hits = line_stopword_hits(line)
+        if en_hits >= 2 and en_hits > de_hits:
+            hits.append(line)
+    return hits
+
+
+def formal_address_hit(text: str) -> re.Match[str] | None:
+    """Find clear formal address markers, avoiding possessive 'Ihr Lachen'.
+
+    'Ihnen' is unambiguous. A capital 'Ihr' used as a subject pronoun is
+    normally followed by a lowercase finite verb ('Ihr seid', 'Ihr kennt'),
+    whereas possessive 'Ihr' precedes a capitalised noun ('Ihr Lachen').
+    'Ihre/Ihren/...' are not treated as markers on their own because they are
+    equally ordinary possessive forms ('ihre Reise' = her journey).
+    """
+    return re.search(r"\bIhnen\b|\bIhr[ \t]+[a-zäöüß]", text)
 
 
 def syllable_nuclei(run: str) -> int:
@@ -1308,13 +1350,21 @@ def check(
         )
     if not any(n == "end" for n in names) and not bare_draft:
         warnings.append("no [End]; the model may add a fade or a bonus chorus")
-    after_end = [
-        line.strip()
-        for name, lines in secs
-        if section_kind(name) == "end"
-        for line in lines
-        if line.strip()
-    ]
+    # Scan every line after the first [End], even when a new section header
+    # follows it; previously `[End]\n[Chorus]\ntext` hid the text under Chorus.
+    after_end: list[str] = []
+    end_seen = False
+    for raw in lyrics.splitlines():
+        stripped = raw.strip()
+        if not stripped:
+            continue
+        header = SECTION_RE.match(stripped)
+        if header:
+            if not end_seen and section_kind(header.group(1)) == "end":
+                end_seen = True
+            continue
+        if end_seen and not stripped.startswith(("(", "[")):
+            after_end.append(stripped)
     if after_end:
         head = after_end[0]
         more = "" if len(after_end) == 1 else f" (+{len(after_end) - 1} more)"
@@ -1489,18 +1539,39 @@ def check(
 
     de_lines, en_lines = language_mix(secs)
     german_style = bool(style and re.search(r"\b(?:german|deutsch)\b", style, re.I))
-    if (de_lines >= 1 or german_style) and de_lines > en_lines:
-        text = "\n".join(body_lines(secs))
-        if style and re.search(r"\benglish vocals\b", style, re.I):
+    english_style = bool(style and re.search(r"\benglish\b", style, re.I))
+    text = "\n".join(body_lines(secs))
+    lang_marker = bool(re.search(r"\[[^\]]*\b(?:DE|EN)\b[^\]]*\]", lyrics))
+
+    if german_style and en_lines > de_lines:
+        warnings.append(
+            f"STYLE says German vocals but {en_lines} of {de_lines + en_lines} "
+            "classifiable lyric lines lean English; name the language once"
+        )
+
+    if de_lines >= 1 and de_lines > en_lines:
+        if style and english_style:
             warnings.append("German lyric but STYLE says English vocals; state the language once")
-        elif style and not re.search(r"\b(?:german|deutsch)\b", style, re.I):
+        elif style and not german_style:
             warnings.append("German lyric but STYLE never names the language; add 'German vocals'")
-        if en_lines >= 2 and en_lines * 5 >= de_lines + en_lines:
-            if not re.search(r"\[[^\]]*\b(?:DE|EN)\b[^\]]*\]", lyrics):
+        # A full English sentence can hide inside a long German lyric below the
+        # old 20% threshold; report one line explicitly (or the ratio warning).
+        ratio_trigger = en_lines >= 2 and en_lines * 5 >= de_lines + en_lines
+        if ratio_trigger:
+            if not lang_marker:
                 warnings.append(
                     f"{en_lines} lines lean English by stop-word count among "
                     f"{de_lines + en_lines} classifiable lines; review any intentional "
                     "code-switching manually (this is not language identification)"
+                )
+        elif not lang_marker:
+            full_english = english_line_hits(secs)
+            if full_english:
+                sample = full_english[0][:70]
+                warnings.append(
+                    f"{len(full_english)} line(s) read as English by stop-word count "
+                    f"(e.g. {sample!r}); review any intentional code-switching manually "
+                    "(this is not language identification)"
                 )
         swiss = bool(
             style and re.search(r"\b(?:swiss|schweiz|schwyz|schweizerdeutsch)\b", style, re.I)
@@ -1542,15 +1613,12 @@ def check(
                 f"dropped umlaut: {word!r}; keep the standard spelling {DROPPED_UMLAUT[word]!r}"
             )
         du_hit = re.search(r"\b(?:du|dich|dir|dein\w*)\b", text, re.I)
-        formal_hit = re.search(
-            r"\b(?:Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihrs|Ihres)\b",
-            text,
-        )
+        formal_hit = formal_address_hit(text)
         if du_hit and formal_hit:
             warnings.append(
                 f"mixes du and formal address (`{formal_hit.group(0)}`); pick one register"
             )
-        for m in re.finditer(r"\b(?:1[0-9]{3}|20[0-9]{2})\b", text):
+        for m in re.finditer(r"\b(?:19[0-9]{2}|20[0-9]{2})\b", text):
             warnings.append(f"year as digits: {m.group(0)}; write it out")
 
     if facts:
@@ -1589,7 +1657,17 @@ def analyze(
     secs = sections(lyrics)
     body = [line for _, lines in secs for line in lines if line and not line.startswith(("(", "["))]
     counts = [syllables(line) for line in body]
-    hook, hook_count, _ = hook_of(secs)
+    hook, hook_count, hook_norm = hook_of(secs)
+    hook_in_chorus = False
+    if hook_norm:
+        in_chorus = sum(
+            1
+            for name, lines in secs
+            if section_kind(name) in HOOK_KINDS
+            for line in lines
+            if line.strip() and not line.startswith(("(", "[")) and norm_line(line) == hook_norm
+        )
+        hook_in_chorus = in_chorus * 2 > hook_count
     hits = title_hits(song["title"], secs)
     choruses = [lines for n, lines in secs if section_kind(n) == "chorus"]
     finals = [lines for n, lines in secs if section_kind(n) == "final chorus"]
@@ -1624,6 +1702,7 @@ def analyze(
         "title_mentions": hits,
         "hook": hook,
         "hook_count": hook_count,
+        "hook_in_chorus": hook_in_chorus,
         "chorus_lines": chorus_lines,
         "chorus_repeats": len(choruses),
         "chorus_syllables_avg": round(chorus_avg, 1),
@@ -1677,13 +1756,14 @@ def report(
             f"  syllables approx avg {data['syllables_avg']:.1f} "
             f"max {data['syllables_max']} | number tokens {data['number_tokens']}"
         )
+    repeated_label = "hook" if data["hook_in_chorus"] else "most repeated line"
     if data["has_title"]:
         print(
             f"  title mentions {data['title_mentions']} | "
-            f"hook x{data['hook_count']}: {data['hook'][:60]}"
+            f"{repeated_label} x{data['hook_count']}: {data['hook'][:60]}"
         )
     elif data["hook"]:
-        print(f"  hook x{data['hook_count']}: {data['hook'][:60]}")
+        print(f"  {repeated_label} x{data['hook_count']}: {data['hook'][:60]}")
     if data["chorus_lines"]:
         print(
             f"  chorus {data['chorus_lines']} lines x{data['chorus_repeats']}, "
@@ -1718,6 +1798,8 @@ def self_test() -> int:
     bad = "\n".join(
         line for line in bad.splitlines() if "[Chorus]" not in line and "river" not in line
     )
+    import contextlib
+    import io
     import tempfile
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -2141,14 +2223,30 @@ def self_test() -> int:
         one_line.write_text("Ich hoer die Strasse nicht mehr", encoding="utf-8")
         one_warns = warns_for(one_line.read_text(encoding="utf-8"), lyrics_only=True)
         assert any("umlaut" in w for w in one_warns), one_warns
-        # du + unambiguous formal forms (Ihr/Ihnen/...) warns; plain sie does not.
+        # du + clear formal address warns; possessive 'Ihr Lachen' and plain
+        # 'sie' do not. Bare 'Ihre' is not a marker because 'ihre Reise' can
+        # simply mean 'her journey'.
         formal = Path(tmp) / "formal.txt"
         formal.write_text(
             "TITLE: Formal\nSTYLE: German vocals, pop\nEXCLUDE: \n\n"
-            "[Verse 1]\nKannst du mir sagen, wohin Ihre Reise geht\n\n[End]\n",
+            "[Verse 1]\nKannst du mir sagen, ob Ihnen die Reise gefällt\n\n[End]\n",
             encoding="utf-8",
         )
         assert any("mixes du and formal address" in w for w in check(formal)[1])
+        ihr_subject = Path(tmp) / "ihr-subject.txt"
+        ihr_subject.write_text(
+            "TITLE: Ihr Subject\nSTYLE: German vocals, pop\nEXCLUDE: \n\n"
+            "[Verse 1]\nKannst du mir sagen, ob Ihr kommen könnt\n\n[End]\n",
+            encoding="utf-8",
+        )
+        assert any("mixes du and formal address" in w for w in check(ihr_subject)[1])
+        ihr_lachen = Path(tmp) / "ihr-lachen.txt"
+        ihr_lachen.write_text(
+            "TITLE: Lachen\nSTYLE: German vocals, pop\nEXCLUDE: \n\n"
+            "[Verse 1]\nHast du mich vergessen? Ihr Lachen brennt in meinem Kopf\n\n[End]\n",
+            encoding="utf-8",
+        )
+        assert not any("mixes du and formal address" in w for w in check(ihr_lachen)[1])
         plain_sie = Path(tmp) / "plain-sie.txt"
         plain_sie.write_text(
             "TITLE: Plain\nSTYLE: German vocals, pop\nEXCLUDE: \n\n"
@@ -2505,6 +2603,128 @@ def self_test() -> int:
         assert any("title 81 chars" in e for e in errors_for(long_title))
         long_lyrics = good.replace("[End]", "x" * 5001 + "\n[End]")
         assert any("lyrics 5" in e for e in errors_for(long_lyrics))
+
+        # Audit 2026-12-29 regressions. [Chorus x2] is still a chorus: one
+        # repeat-shorthand warning, never a false "no [Chorus] section" error.
+        chorus_x2 = Path(tmp) / "chorus-x2.txt"
+        chorus_x2.write_text(
+            "TITLE: Chorus X2\nSTYLE: German vocals, boom-bap, 90 BPM, dry male rap\n"
+            "EXCLUDE: \n\n[Verse 1]\nDie Straße schläft, nur der Kiosk summt leise\n"
+            "[Chorus x2: rapped]\nDie Straße schläft, nur der Kiosk summt leise\n[End]\n",
+            encoding="utf-8",
+        )
+        cx_errors, cx_warnings = check(chorus_x2)
+        assert not cx_errors, cx_errors
+        assert any("repeat shorthand" in w for w in cx_warnings), cx_warnings
+        assert any("only one [Chorus]" in w for w in cx_warnings), cx_warnings
+        assert section_kind("Chorus x2") == "chorus"
+        assert section_kind("Strophe 2x") == "verse"
+
+        # Text after the first [End] is caught even under a later header.
+        end_header = Path(tmp) / "end-header.txt"
+        end_header.write_text(
+            "TITLE: End Header\nSTYLE: German vocals, 90 BPM boom-bap, dry male rap\n"
+            "EXCLUDE: \n\n[Verse 1]\nDie Straße schläft, nur der Kiosk summt leise\n"
+            "[Chorus]\nDie Straße schläft, nur der Kiosk summt leise\n"
+            "[End]\n[Chorus: full beat]\nNach dem Ende kommt noch Text\n",
+            encoding="utf-8",
+        )
+        eh_errors, _ = check(end_header)
+        assert any("lyric after [End]" in e for e in eh_errors), eh_errors
+
+        # One full English line inside a long German lyric is flagged; an
+        # all-English lyric under German vocals is flagged too.
+        one_english = Path(tmp) / "one-english.txt"
+        one_english.write_text(
+            "TITLE: Ein Satz\nSTYLE: German vocals, 90 BPM boom-bap, dusty drums, "
+            "upright bass, dry male rap\nEXCLUDE: \n\n[Verse 1]\n"
+            "Die Straße schläft, nur der Kiosk summt leise\n"
+            "I don't know what to do tonight, I'm standing in the rain\n"
+            "Der Schlüssel in der Hand ist schwer und kalt\n"
+            "Auf dem Hof steht ein Fahrrad ohne Licht im Regen\n"
+            "[Chorus]\nDie Straße schläft, nur der Kiosk summt leise\n"
+            "Die Straße schläft, nur der Kiosk summt leise\n[End]\n",
+            encoding="utf-8",
+        )
+        one_english_warns = check(one_english)[1]
+        assert any("read as English" in w for w in one_english_warns), one_english_warns
+        all_english = good.replace("English vocals,", "German vocals,", 1)
+        assert any("STYLE says German vocals" in w for w in warns_for(all_english)), warns_for(
+            all_english
+        )
+
+        # Only real years (1900-2099) are reported as years; 1000 Euro is not.
+        no_year = german.replace(
+            "Im Jahr 1989 war alles anders", "Ich zahl 1000 Euro für den Umzug"
+        )
+        assert not any("year as digits: 1000" in w for w in warns_for(no_year))
+        assert any("year as digits: 1989" in w for w in german_warnings)
+
+        # 'not only' is not a negation; German 'kein' is one.
+        assert not any(
+            "negation in STYLE" in w
+            for w in warns_for(good.replace("raw live mix", "raw live mix, not only dry", 1))
+        )
+        assert any(
+            "negation in STYLE" in w
+            for w in warns_for(good.replace("raw live mix", "raw live mix, kein autotune", 1))
+        )
+
+        # NFC normalisation: an NFD title and NFC lyric line still match.
+        nfd_text = unicodedata.normalize(
+            "NFD",
+            good.replace("TITLE: Test Song", "TITLE: Müde").replace(
+                "The door is open and the room is cold",
+                "Müde Augen schauen aus dem Fenster",
+            ),
+        )
+        nfd_path = Path(tmp) / "nfd.txt"
+        nfd_path.write_text(nfd_text, encoding="utf-8")
+        nfd_data, _, _ = analyze(nfd_path)
+        assert nfd_data is not None and nfd_data["title"] == "Müde"
+        assert nfd_data["title_mentions"] == 1, nfd_data["title_mentions"]
+
+        # Ordinary big drums and a dry room are not v6.1 stacking cues.
+        dry_room = good.replace(
+            "English vocals, indie rock at 120 BPM, clean guitars, live drums, "
+            "shouted male lead, gang vocals, raw live mix, bright room, 1990s",
+            "English vocals, indie rock at 120 BPM, big drums, dry room sound, "
+            "clean guitars, tight drums, shouted male lead, solo dry close-mic vocal, "
+            "punchy analog mix, 1990s",
+        )
+        assert not any("suspected v6.1 risk word" in w for w in warns_for(dry_room))
+
+        # A repeated chorus line is a hook; a tied/repeated verse line is only
+        # the most repeated line. The printed label must follow the evidence.
+        hook_out = io.StringIO()
+        with contextlib.redirect_stdout(hook_out):
+            hook_data, _, _ = analyze(p)
+            report(p)
+        assert hook_data is not None and hook_data["hook_in_chorus"] is True
+        assert "hook x4:" in hook_out.getvalue(), hook_out.getvalue()
+        tie = Path(tmp) / "tie-hook.txt"
+        tie.write_text(
+            "TITLE: Tie\nSTYLE: German vocals, boom-bap, 90 BPM, dry male rap\n"
+            "EXCLUDE: \n\n[Verse 1]\nRefrainzeile hier\nZweite Zeile hier\n\n"
+            "[Chorus]\nRefrainzeile hier\nAndere Zeile hier\n\n[End]\n",
+            encoding="utf-8",
+        )
+        tie_out = io.StringIO()
+        with contextlib.redirect_stdout(tie_out):
+            tie_data, tie_errors, _ = analyze(tie)
+            assert not tie_errors, tie_errors
+            report(tie)
+        assert tie_data is not None and tie_data["hook_in_chorus"] is False, tie_data
+        assert "most repeated line x2:" in tie_out.getvalue(), tie_out.getvalue()
+
+        # CLI exit codes, not just in-process rules.
+        cli_out = io.StringIO()
+        with contextlib.redirect_stdout(cli_out):
+            assert main([str(chorus_x2)]) == 0, cli_out.getvalue()
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert main([str(end_header)]) == 1
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert main(["--no-such-option"]) == 2
     assert suspected_style_tag("Style: dark pop")
     assert suspected_style_tag("120 BPM dark pop")
     assert suspected_style_tag("dark pop")
