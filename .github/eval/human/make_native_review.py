@@ -8,10 +8,11 @@ Usage:
 
 The template (.github/eval/human/native-review.html) carries the review items
 and pack metadata placeholders. This script fills the full eight-item page and
-five short quick-pack pages (2 short items or 1 long item, ca. 3-4 minutes)
-from the fixture and example files, so the hosted pages stay in sync with the
-texts and questions in NATIVE-REVIEW.md. The pages keep answers in the browser
-only; reviewers download/copy their answers and send them back.
+seven short quick-pack pages A-G (short items, single long items, or pack G
+combining the two remaining long texts, ca. 3-8 minutes) from the fixture and
+example files, so the hosted pages stay in sync with the texts and questions
+in NATIVE-REVIEW.md. The pages keep answers in the browser only; reviewers
+download/copy their answers and send them back.
 
 Maintainer tooling only; stdlib only; Python 3.12+.
 """
@@ -33,7 +34,7 @@ KALIBER = ROOT / "examples" / "example-de.txt"
 ZEUGENZEILE = ROOT / "examples" / "example-de-rap-16.txt"
 ITEMS_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_ITEMS__"
 PACK_PLACEHOLDER = "__EMBEDDED_NATIVE_REVIEW_PACK__"
-PAGE_REVISION = "2026-12-23-r3"
+PAGE_REVISION = "2026-12-29-r4"
 MAIN_PACK = {
     "id": "",
     "revision": PAGE_REVISION,
@@ -115,6 +116,18 @@ QUICK_PACKS = (
         ),
         "heading": "Päckchen F: Technik §6",
         "ids": ("technik-6",),
+    },
+    {
+        "id": "g",
+        "filename": "native-review-quick-g.html",
+        "lede": (
+            "Päckchen G: Kaliber + Zeugenzeile – die zwei Texte, für die uns noch "
+            "eine unabhängige Rückmeldung fehlt. Lies beide in Ruhe (gern laut), "
+            "tippe je Text vier kurze Einschätzungen und schick am Ende Text oder "
+            "Datei zurück. Etwa 7–8 Minuten; alles bleibt in deinem Browser."
+        ),
+        "heading": "Päckchen G: Kaliber + Zeugenzeile",
+        "ids": ("kaliber", "zeugenzeile"),
     },
 )
 
@@ -430,6 +443,7 @@ def extract_pack(page: str) -> dict:
 
 def self_test() -> int:
     items = build_items()
+    assert PAGE_REVISION == "2026-12-29-r4", PAGE_REVISION
     assert len(items) == 8, len(items)
     assert [item["id"] for item in items] == [
         "laufzettel",
@@ -544,12 +558,20 @@ def self_test() -> int:
         "collectGaps",
         'pack: PACK.id || "full"',
         '["uncertain", "weiß nicht"]',
-        "native-review-quick-f.html",
+        "native-review-quick-g.html",
+        'list="role-options"',
+        'list="region-options"',
+        "autoDone",
+        "Antworten als Text kopieren (am einfachsten)",
     ):
         assert marker in template_text, marker
-    assert len(QUICK_PACKS) == 6
-    assert len({spec["id"] for spec in QUICK_PACKS}) == 6
-    assert len({spec["filename"] for spec in QUICK_PACKS}) == 6
+    assert len(QUICK_PACKS) == 7
+    assert len({spec["id"] for spec in QUICK_PACKS}) == 7
+    assert len({spec["filename"] for spec in QUICK_PACKS}) == 7
+    packs = {spec["id"]: spec for spec in QUICK_PACKS}
+    assert packs["g"]["filename"] == "native-review-quick-g.html"
+    assert packs["g"]["ids"] == ("kaliber", "zeugenzeile")
+    assert "7" in packs["g"]["lede"] and "8" in packs["g"]["lede"]
     for old_english in (
         "Native German Review",
         "Taktwerk Native Review",
@@ -574,7 +596,16 @@ def self_test() -> int:
         assert quick_meta["revision"] == PAGE_REVISION
         assert spec["id"].upper() in quick_meta["title"]
         covered.extend(spec["ids"])
-    assert len(covered) == 8 and sorted(covered) == sorted(by_id)
+    assert set(covered) == set(by_id)
+    assert len(covered) == 10  # eight items; Kaliber + Zeugenzeile also appear in pack G
+    g_page = ROOT / "docs" / "native-review-quick-g.html"
+    assert [item["id"] for item in extract_items(outputs[g_page])] == ["kaliber", "zeugenzeile"]
+    g_pack = extract_pack(outputs[g_page])
+    assert (
+        g_pack["id"] == "g"
+        and "Kaliber" in g_pack["heading"]
+        and "Zeugenzeile" in g_pack["heading"]
+    )
     page = outputs[OUTPUT]
     assert ITEMS_PLACEHOLDER not in page and PACK_PLACEHOLDER not in page
     embedded = extract_items(page)
