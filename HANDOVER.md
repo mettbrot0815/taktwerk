@@ -22,14 +22,15 @@ first; not part of any band, album, game or agency project.
 
 ## 2. Version, release and branch (checked 2026-12-29)
 
-- **Current version:** Version: 5.28.2, prepared on branch
-  `fix/whisper-cuda-fallback-5282` 2026-12-29 (not merged, tagged or released
-  yet). Fixes faster-whisper `--device auto`: tries CUDA and retries CPU/int8
-  when CUDA load/decoding fails (e.g. missing `cublas64_12.dll`), with a stderr
-  note; explicit `--device cuda` surfaces the error; unit tests + full/align
-  self-tests. GPU proof 2026-12-29: CUDA Demucs verified on RTX 3060; CTranslate2
-  CUDA was unusable in this stack, so auto transcription/alignment ran on CPU
-  fallback. Docs/§7 updated; no Suno render/credits.
+- **Current version:** Version: 5.28.2, merged on `main` 2026-12-29 as
+  `8cda3e2` (PR #301); annotated tag `v5.28.2` (tag object `44ff14f` →
+  `8cda3e2`); release workflow `52439993384` passed. Fixes faster-whisper
+  `--device auto`: tries CUDA and retries CPU/int8 when CUDA load/decoding
+  fails (e.g. missing `cublas64_12.dll`), with a stderr note; explicit
+  `--device cuda` surfaces the error; unit tests + full/align self-tests. GPU
+  proof 2026-12-29: CUDA Demucs verified on RTX 3060; CTranslate2 CUDA was
+  unusable in this stack, so auto transcription/alignment ran on CPU fallback.
+  Docs/§7 updated; no Suno render/credits.
 - **Previous version:** 5.28.1, merged on `main` 2026-12-29 as
   `adc1f36` (PR #298); annotated tag `v5.28.1` (tag object `02497435` →
   `adc1f36`); release workflow `52435618196` passed. Adds a validator guard
@@ -53,17 +54,17 @@ first; not part of any band, album, game or agency project.
   corrected, four anchor/trap errors plus native-word, register and
   tail-rhyme fixes applied); approved after review. Dictionary-checked, not a
   named human native-listener certification. See `CHANGELOG.md`.
-- **Latest published release: `v5.28.1`** (published 2026-12-29T02:46:11Z).
-  Asset `taktwerk-5.28.1.zip` is 426,519 bytes, SHA-256
-  `0a0f32645f0bbe8fc1e2bdde08ed34bc974128b40cb92acfd11fd096f0b6e930`
+- **Latest published release: `v5.28.2`** (published 2026-12-29T03:19:27Z).
+  Asset `taktwerk-5.28.2.zip` is 428,547 bytes, SHA-256
+  `7f19f18ad8ca384d091c1729cdd6ce66cabcf68ad255a05700417c320b6afab5`
   (`SHA256SUMS` matched; `gh attestation verify` passed); 46 entries;
   extracted validator, validator self-test and check_update self-test passed;
-  manifest `be8aa232…5f05`. Release notes carry the changelog, asset hash and
+  manifest `66e7937c…d130`. Release notes carry the changelog, asset hash and
   limits.
-- **Release commit:** `adc1f36` on `main` (PR #298 merge; tag target). CI on
-  validated head `292a449` passed all four required checks (run
-  `52435388483`); post-merge `validate` run `52435611041` on `adc1f36` passed
-  all jobs; Pages deployment `52435608895` succeeded.
+- **Release commit:** `8cda3e2` on `main` (PR #301 merge; tag target). CI on
+  validated head `469126a` passed all four required checks (run
+  `52439778503`); post-merge `validate` run `52439986507` on `8cda3e2` passed
+  all jobs; Pages deployment `52439984688` succeeded.
 - **Earlier version:** 5.27.1, merged on `main` 2026-12-28 as
   `a00c72d` (PR #294); annotated tag `v5.27.1` (tag object `338b47bd` →
   `a00c72d`); release workflow `52404688220` passed. Fixes issue #291 (CUDA
