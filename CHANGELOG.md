@@ -7,19 +7,25 @@
   refresh only an affected lock for a concrete bug, security or OS need via the
   documented `uv pip compile` flow, then rerun optional-tools CI/proof. Old
   research is archived off Pages. No skill-code change.
-- **Fresh-reader follow-up (2026-12-29, mixed/not met):** three fresh-context
-  reader runs on `Hektor` and two revised copies all returned `REVISE` with
-  `HARD ERRORS: NONE` and concrete line findings (tense, rhyme looseness,
-  regional/filler wording, second-Hook time frame); the literal A6 `SHIP`/`NONE`
-  criterion remains **not met**, while the reader did not invent padding to a
-  fixed count. Details: `.github/eval/reader-check-2026-12-29.md`. No skill-code
-  change; no quality/native claim.
+- **Fresh-reader follow-up (2026-12-29, final SHIP/NONE on revised text):** five
+  fresh-context runs traced `Hektor` revisions. Original, v2 and v3 returned
+  `REVISE` with `HARD ERRORS: NONE` and specific line findings; v4 exposed one
+  real hard error in the rewritten second Hook (the relative clause `was er hier
+  gelassen hat` had no governing verb after `die Kisten sind raus`). Fixed in
+  v5 (`Ich räumte die Wohnung aus, packte in Kisten, / was er hier gelassen hat –
+  und du standst mittendrin.`); a fresh reader then returned **SHIP**, `HARD
+  ERRORS: NONE`, `HIGHEST-IMPACT FIXES: NONE`. The literal A6 reader criterion is
+  met on the final revised text; earlier results and the v5 text are recorded in
+  `.github/eval/reader-check-2026-12-29.md` and
+  `.github/eval/reader-check-2026-12-29-hektor-v5.txt`. Lead-guided iterative
+  editing, one fresh reader per run; no quality/native claim.
 - **Manual release-verification workflow (2026-12-29):** added
   `.github/workflows/verify-release.yml` (`workflow_dispatch` input `tag`). It
   downloads the published zip/SHA256SUMS, checks the checksum and build
   attestation, runs extracted validator/update/check_song self-tests and does a
   clean Skills CLI install from the tag in a throwaway profile, reporting to the
-  job summary. `RELEASE.md` §7 documents it. No skill-code change.
+  job summary. Tested on `v5.29.0`: run `52499903279` passed all steps.
+  `RELEASE.md` §7 documents it. No skill-code change.
 - **Breadth-eval and anti-slop guard (2026-12-29):** added
   `.github/eval/anti-slop-guard/` — 8 literal-use fixtures (Feuer, Herz, Nacht,
   Regen, Tränen, Zeit, Tod, Freiheit used concretely) that must produce no

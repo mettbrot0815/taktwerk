@@ -45,11 +45,12 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
   macOS unsupported; no host certification.
 - **DEEP load (5.29.0):** default read set 18,038 cl100k tokens (33,700 before;
   -46.5%); 23,309 (-30.8%) with optional reader + quality guide. Reader and
-  114-item checklist optional. Three fresh-reader runs on `Hektor`/two revised
-  copies returned REVISE (`HARD ERRORS: NONE`, specific line findings), not
-  SHIP/NONE; literal reader criterion remains unmet (earlier audit reader
-  SHIP/NONE). 10-case brief samples are lead-authored structural fixtures, not
-  independent quality/native evidence. Details: `.github/eval/reader-check-2026-12-29.md`.
+  114-item checklist optional. Five fresh-reader runs traced `Hektor`: original
+  and v2–v3 REVISE (no hard errors), v4 found one hard grammar error, v5 fixed
+  it and returned **SHIP / NONE**. Literal reader criterion met on the final
+  revised text; details in `.github/eval/reader-check-2026-12-29.md`. 14 brief
+  samples are lead-authored structural fixtures, not independent/native
+  evidence.
 
 ## 4. Development freeze — reconciled 2026-12-29
 
