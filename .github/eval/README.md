@@ -40,13 +40,29 @@ under `archive/eval-harness-2026-12/`.
 
 ## Brief-compliance regression (recorded 2026-12-29)
 
-`brief-compliance/2026-12-29/` stores 10 answered DEEP briefs and a structural
-checker (`brief-compliance/check_samples.py`): package fields, section order and
-line counts, verbatim hook repetition, required lyric words, BPM in STYLE and
-the evidence block. It is a regression check for instruction-following after
-the 5.29.0 DEEP rewrite, not a live model test, quality score or native
+`brief-compliance/2026-12-29/` stores 14 recorded DEEP briefs (10 seed cases plus
+B11–B14 covering explicit forbidden words, character ranges, English request and
+a metamorphic detail swap) and a structural checker
+(`brief-compliance/check_samples.py`): package fields, section order and line
+counts, verbatim hook repetition, required/forbidden lyric words, character
+ranges, BPM in STYLE and the evidence block. `briefs.json` also carries
+provenance; the samples are lead-authored structural fixtures (parallel
+subagent generation hit provider 429s), not independent, quality or native
 evidence. Run `python .github/eval/brief-compliance/check_samples.py` and
-`--self-test`; CI runs both.
+`--self-test`; CI runs both. Target: grow to 24–30 cases with independently
+generated samples and more metamorphic variants.
+
+## Anti-slop literal-use guard (recorded 2026-12-29)
+
+`anti-slop-guard/` protects against turning anti-slop examples into a word ban.
+Eight literal-use fixtures (Feuer, Herz, Nacht, Regen, Tränen, Zeit, Tod,
+Freiheit used concretely) must produce no checker errors and no stock-phrase,
+cliché or abstract-noun warnings; three positive controls must still warn for
+stock phrases, clichés and an abstraction stack. The self-test also asserts the
+docs retain “examples, not a ban” / “None of them is forbidden” and that those
+topic words are not in the checker's slop/abstract lists. Run
+`python .github/eval/anti-slop-guard/check_anti_slop_guard.py` and `--self-test`;
+CI runs both.
 
 ## Should load
 
