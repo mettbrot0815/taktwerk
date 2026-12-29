@@ -408,3 +408,11 @@ it as proof.
   or detected clients; install scope is project by default and `--global` is
   user-level — `npx skills@1.12.2 --help` and
   https://github.com/vercel-labs/skills, checked 2026-12-28
+- Fremdwort pronunciation/rhyme notes in `references/wortschatz.md` — Duden
+  online and German Wiktionary entries (which cite Duden *Aussprachewörterbuch*
+  and De Gruyter) spot-checked 2026-12-29: 18/22 anchors sound at family level,
+  corrected `-ɪst`, `-ɛːʁə`, `Känguru` (not `-uː`), `Chiffre/Ziffer/Schiffer`,
+  `Telefon`, `Balkon`, `Beton`; native-word rows `Nische`, `Aderlass`,
+  `Kleinod`, `Plunder`, `Gelüst` plus register/tail-rhyme notes corrected from
+  the same dictionary check; regular members not individually fetched;
+  craft/practice, not native-listener certification.

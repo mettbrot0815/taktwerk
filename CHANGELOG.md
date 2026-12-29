@@ -13,6 +13,47 @@
   return path (JSON still available). Header/pack links, `NATIVE-REVIEW.md`,
   invitation and owner-side tracker updated; no reviewer evidence added.
 
+## 5.28.0 - 2026-12-29
+
+- **Voices reference (`references/stimmen.md`).** Adds natural German rap voice
+  directions as technique cues (register, timbre, articulation, flow), a wide
+  cliché EXCLUDE, placement rules, and the own-run test finding (2026-12-25)
+  that six text-only directions on v6.1 all returned the same base voice
+  family while a selected voice reference from the user's own library carried
+  individual timbre (own-run report; exact client tool/field names not
+  recorded). Labelled practice, one account, unblinded; no controlled test.
+  A short v6-mini test is noted as still consuming credits, not as free.
+- **Vocabulary reference (`references/wortschatz.md`).** Adds the plain-base /
+  one-lift diction rule, a false-shine watchlist, Fremdwort rhyme families
+  with German pronunciation traps, native words and verbs with rhyme anchors,
+  and the pre-delivery pass. Labelled craft/practice. Pronunciation/rhyme
+  notes were corrected against Duden/Wiktionary: `-ɪst`, `-ɛːʁə`, removal of
+  `Känguru` from `-uː`, the `Chiffre/Ziffer/Schiffer` trap, and the
+  `Telefon`/`Balkon`/`Beton` stress and regional variants; native-word rows
+  corrected for `Nische`, `Aderlass`, `Kleinod`, `Plunder`, `Gelüst`,
+  `Dämmer`, `Kabuff`, `Zerwürfnis`; the false blanket "gehoben/literary"
+  register claim replaced by per-word notes, and tail rhymes labelled.
+  Not a native-listener certification; the user's veto list stays in their
+  project notes, not the shipped file.
+- **Opt-in lean-STYLE experiment (`suno.md` §4, `known-issues.md`).** Records
+  the own-run practice (2026-12-24/25, one account, unblinded) of a lean STYLE
+  with detail in lyric cues and a wide concrete EXCLUDE as an **opt-in
+  experiment, not the default**. Normal §8/§9 defaults and the shipped checker
+  stay unchanged; the extreme empty/short STYLE and standalone genre-bracket
+  forms are documented as test-only deviations that trigger checker
+  warnings/errors. Its tension to short-list/dilution reports and the
+  2026-12-18 controlled crowd-voice run stays visible; log an A/B before
+  quoting an effect. `SKILL.md` only gains the two reference-index entries
+  (no always-loaded craft rule); the plain-base rule lives in `wortschatz.md`.
+  Version 5.28.0; manifest refreshed.
+- **Release verification:** contributor confirmed authorship and CC BY 4.0 /
+  MIT publication consent; privacy pass completed; independent adversarial and
+  dictionary/Fremdwort audits' blocking findings addressed before merge
+  (default held opt-in, cost and voice-tool claims corrected, four
+  pronunciation/trap errors fixed); contributor gave go-ahead; CI on final PR
+  head must pass before merge; release evidence follow-up records tag/assets.
+  No tag or release before merge.
+
 ## 5.27.1 - 2026-12-28
 
 - **Fix NVIDIA `--separate` install (issue #291).** `pip_install_command()` now
@@ -28,9 +69,9 @@
   phonemizer remains the default). The wizard now prints this before install
   and adds a hint if pip fails; docs say so plainly. No hand-written
   editdistance shim is shipped and Epitran is not silently installed.
-- **Open items still under review:** PR #290 (voices/vocabulary/lean-STYLE)
-  awaits provenance/consent and doc/native review; PR #293 (research pack)
-  awaits its placeholder auth example fix and review. Neither is merged here.
+- **Open items at 5.27.1 (resolved later):** PR #290 (voices/vocabulary/
+  lean-STYLE) and PR #293 (research pack) were still open then; PR #293 merged
+  as `be07b1f`; PR #290 is recorded in 5.28.0.
 - Release verification (2026-12-28): PR #294 final head `54091d6` passed all
   four required checks (run `52404431140`); merged to `main` as `a00c72d`
   (2026-12-28T23:03:32Z); annotated tag `v5.27.1` (tag object `338b47bd` →

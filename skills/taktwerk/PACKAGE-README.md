@@ -93,7 +93,7 @@ then replace the whole `taktwerk` folder. Do not merge old and new files.
 **With the Skills CLI.**
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.27.1 --global
+npx skills add mettbrot0815/taktwerk@v5.28.0 --global
 ```
 
 A release tag is reproducible; omit the tag only if you intend to track `main`.
@@ -118,7 +118,7 @@ taktwerk/
 ├── INSTALL.txt
 ├── SKILL.md              # the method, loaded on use
 ├── TESTING.md               # first session and report form
-├── references/           # craft, delivery, rap, anti-slop, review, second reader, genres, Suno, workflows, scripts, sources, known issues
+├── references/           # craft, delivery, rap, anti-slop, voices, vocabulary, review, second reader, genres, Suno, workflows, scripts, sources, known issues
 ├── scripts/              # checkers, rhyme_lab, flow_check, pronunciation_sheet,
 │                         # setup_tools, doctor, check_update, validate_skill
 ├── tools/                # optional G2P and audio; install into tools/.venv
