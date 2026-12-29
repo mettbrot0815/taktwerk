@@ -45,19 +45,22 @@ affected version/tag, a minimal reproduction, and the impact you observed.
 - **Packaging allowlist.** The package zip contains only `skills/taktwerk/`
   content plus generated `INSTALL.txt`/packaged README; never `.git`, venvs,
   `out/`, `study/`, examples, handover or eval records.
-- **Privacy.** Tracked files are generic; private returns/corpus stay outside
-  git. History metadata was rewritten to GitHub no-reply addresses on
-  2026-12-22, but web/API merges after that again carry a personal-domain
-  address: **54 commits reachable from `main` at `3968c2e` on 2026-12-29**
-  (45 as author, 9 as committer), including release merge `41d81d2` for
-  v5.28.3 and docs merges `7ca12a1`, `a16bfa7` and `591a601`. Locally created
-  remediation commits and tags use the no-reply identity. Since PR #307, owner
-  PRs auto-merge with `GITHUB_TOKEN` as `github-actions[bot]` with a GitHub
-  noreply committer, so those merges do not add the personal address; a manual
-  web/API merge still does while the account's private-email setting is off.
-  Enabling private email, rewriting history and completing a GitHub Support
-  purge remain an owner action; old objects may stay cached until that purge
-  completes.
+- **Privacy (history rewritten 2026-12-29).** Tracked files are generic; private
+  returns/corpus stay outside git. On 2026-12-29 all 46 branches and 48 tags were
+  rewritten with `git-filter-repo` to replace two personal email addresses in
+  author/committer metadata with GitHub noreply identities; current `main`
+  (`c73d547`) and all branches/tags contain **zero** personal-domain records.
+  The rewrite also found an older webmail address in 190 historical PR refs;
+  **292 PRs are affected**, and their old PR refs and cached commit views remain
+  on GitHub until a GitHub Support sensitive-data purge completes. That ticket
+  must be filed by the owner; old SHAs (for example `54462c0`) may stay reachable
+  until then. Tags `v5.28.3`, `v5.28.4` and `v5.29.0` were moved under the
+  owner's explicit waiver; every commit from 2026-12-23 onward changed SHA, so
+  historical SHA references in older records are obsolete. Locally created
+  commits/tags use noreply; owner PRs auto-merge via `github-actions[bot]`/
+  noreply and add none, while manual web/API merges still can until the account's
+  private-email setting is on. Remaining owner actions: file the Support purge
+  ticket and enable private email; no further rewrite is required.
 
 ## Known residual risks and boundaries
 

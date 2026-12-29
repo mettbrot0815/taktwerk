@@ -1,7 +1,28 @@
 # Changelog
 
+> **Privacy rewrite 2026-12-29:** all branches and tags were rewritten with
+> `git-filter-repo` to replace personal email metadata with GitHub noreply
+> identities. `main` is now `c73d547ab014dc1402ed8741690995ac5a090343`; tags
+> v5.28.3/v5.28.4/v5.29.0 were moved under the owner's waiver. Every commit from
+> 2026-12-23 onward changed SHA; historical SHAs mentioned below are pre-rewrite
+> and no longer resolve. 292 PRs/old cached views await a GitHub Support purge;
+> see `SECURITY.md`.
+
 ## Unreleased
 
+- **Privacy history rewrite (2026-12-29, owner-authorized):** all 46 branches
+  and 48 tags rewritten with `git-filter-repo`, replacing two personal email
+  addresses in author/committer metadata with GitHub noreply identities;
+  branches/tags now contain **zero** personal-domain records. `main` is
+  `c73d547ab014dc1402ed8741690995ac5a090343`; moved tags include v5.28.3
+  (`d5187d80` -> `44cab406`), v5.28.4 (`17a50685` -> `cb7e75cc`) and v5.29.0
+  (`7d7dc247` -> `9ebbca52`) (tag object -> rewritten target). The rewrite found
+  an older webmail address in 190 historical PR refs: **292 PRs are affected**,
+  and old PR refs/cached views remain on GitHub until the owner files a GitHub
+  Support sensitive-data purge ticket. Release assets are byte-identical (tree
+  unchanged); the pre-rewrite release workflow/attestation references old
+  commit hashes. Local clones were replaced; all SHAs from 2026-12-23 onward
+  changed and historical SHA references in older records are obsolete.
 - **Optional-stack upkeep decision (2026-12-29):** keep the current opt-in
   G2P/audio stack frozen at its hash-locked pins; add no new optional tools;
   refresh only an affected lock for a concrete bug, security or OS need via the
