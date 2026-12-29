@@ -56,12 +56,11 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 dashboards or eval tooling beyond regression tests, pre-registration and
 minimal round-2 analysis; no new genre-rule collections or large audits.
 **Record gap:** 5.26.0-5.28.2 shipped without section-6 entries; 5.27.0 (GPU
-default) and 5.28.0 (references, lean STYLE) added scope, the rest were
-fixes/docs. That is a record gap, not retroactive approval; 5.28.4 was
-maintenance/evidence only. **A6** broad DEEP simplification is the
-owner-approved 5.29.0 work (reopened 2026-12-29): compact default read set,
-lookup references, optional reader/checklist. Future exceptions must be
-recorded before work begins and do not relax silently.
+default) and 5.28.0 (references, lean STYLE) added scope, the rest fixes/docs —
+a record gap, not retroactive approval. 5.28.4 was maintenance/evidence only;
+**A6** broad DEEP simplification is the owner-approved 5.29.0 work (reopened
+2026-12-29). Future exceptions must be recorded before work begins and do not
+relax silently.
 
 ## 5. Open work and evidence gaps
 
@@ -73,10 +72,9 @@ recorded before work begins and do not relax silently.
 - **Privacy (still open):** 54 commits reachable from `main` at `3968c2e`
   (45 author, 9 committer; incl. release merge `41d81d2` and docs merges
   `7ca12a1`, `a16bfa7`, `591a601`; later bot merges add none) carry a
-  personal-domain address. Local commits/tags use no-reply; owner PRs now
-  auto-merge as `github-actions[bot]`/noreply and add none, while manual
-  web/API merges still can until private email is on. Owner must enable
-  private email, rewrite/purge with support, then verify zero records.
+  personal-domain address. Local commits/tags use no-reply; bot merges add
+  none, manual merges until private email is on. Owner must enable private
+  email, rewrite/purge with support, then verify zero records.
 - **Declined / not run:** R2 collection, native read-aloud/rap, human render
   study and the native-labelled checker study were declined by the owner
   (2026-12-29); optional `beat_this` not added. No better-songs, native or
@@ -86,8 +84,11 @@ recorded before work begins and do not relax silently.
 
 1. **Privacy:** enable private email, rewrite/purge personal-domain history,
    verify zero records on all refs; see `SECURITY.md`.
-2. **Housekeeping:** optional audio/G2P upkeep remains; old research is now
-   archived and off Pages. Registry/branch-protection/purge unchanged.
+2. **Housekeeping (decided 2026-12-29):** keep the current opt-in G2P/audio
+   stack frozen at its hash-locked pins; add no new optional tools; refresh only
+   an affected lock for a concrete bug/security/OS need via the documented
+   `uv pip compile ...` flow, then rerun optional-tools CI/proof. Old research
+   is archived off Pages; registry/branch-protection/privacy unchanged.
 
 ## 7. Authoritative documents
 

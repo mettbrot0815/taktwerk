@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Optional-stack upkeep decision (2026-12-29):** keep the current opt-in
+  G2P/audio stack frozen at its hash-locked pins; add no new optional tools;
+  refresh only an affected lock for a concrete bug, security or OS need via the
+  documented `uv pip compile` flow, then rerun optional-tools CI/proof. Old
+  research is archived off Pages. No skill-code change.
+
 ## 5.29.0 - 2026-12-29
 
 - **DEEP simplification (A6 broad, owner-approved 2026-12-29).** DEEP now has
