@@ -10,6 +10,16 @@
 
 ## Unreleased
 
+- **Release-prep automation (2026-12-29):** added maintainer-only
+  `scripts/release_prep.py` (stdlib, Python 3.12+). `--version X.Y.Z` updates
+  every active version pin (`SKILL.md` `metadata.version`, `pyproject.toml`,
+  README install tag/release label/link/attestation asset, `PACKAGE-README.md`,
+  `TESTING.md`, `HANDOVER.md` `Version:`) and recomputes
+  `metadata.manifest_sha256`; the new `CHANGELOG.md` section must exist first
+  and any failed post-check rolls all files back. `--check` verifies pins and
+  manifest; `--self-test` covers stale pins, missing/equal/lower/invalid
+  versions, rollback and a successful bump. Wired into `validate.yml`,
+  `release.yml` and the `RELEASE.md` checklist. No shipped skill change.
 - **Privacy history rewrite (2026-12-29, owner-authorized):** all 46 branches
   and 48 tags rewritten with `git-filter-repo`, replacing two personal email
   addresses in author/committer metadata with GitHub noreply identities;

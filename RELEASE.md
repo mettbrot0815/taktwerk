@@ -37,11 +37,14 @@ that.
 
 - [ ] `git fetch origin --prune`; confirm the working tree holds only intended
       changes and no uncommitted user work.
-- [ ] Version is consistent in `SKILL.md` (`metadata.version`),
-      `pyproject.toml` and `CHANGELOG.md`.
-- [ ] `metadata.manifest_sha256` in `SKILL.md` matches the shipped files
-      (`check_update.py --self-test`; refresh with
-      `check_update.py --manifest` after shipped-file edits).
+- [ ] `CHANGELOG.md` has the new `## X.Y.Z - YYYY-MM-DD` section first, then
+      `python scripts/release_prep.py --version X.Y.Z` updates all active
+      version pins (`SKILL.md`, `pyproject.toml`, README/PACKAGE-README/
+      TESTING install and release pointers, `HANDOVER.md`) and recomputes
+      `metadata.manifest_sha256` in one pass; a failed post-check rolls the
+      files back. `python scripts/release_prep.py --check` verifies all pins
+      and the manifest; for a doc-only change without a bump use
+      `check_update.py --manifest` when a shipped file changed.
 - [ ] `CHANGELOG.md` describes what shipped, not what was attempted.
 - [ ] No new claim in a reference lacks a row in `references/sources.md`, or a
       fact/practice/judgement label.
@@ -70,6 +73,8 @@ python skills/taktwerk/scripts/pronunciation_sheet.py --self-test
 python skills/taktwerk/scripts/setup_tools.py --self-test
 python scripts/package.py --self-test
 python scripts/release_notes.py --self-test
+python scripts/release_prep.py --self-test
+python scripts/release_prep.py --check
 python .github/eval/brief-compliance/check_samples.py --self-test
 python .github/eval/brief-compliance/check_samples.py
 python .github/eval/anti-slop-guard/check_anti_slop_guard.py --self-test
