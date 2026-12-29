@@ -181,11 +181,13 @@
 
   <section class="card" id="export-card">
     <h2>3 · Fertig? Antworten zurückgeben</h2>
-    <p class="muted">Am einfachsten: „Antworten als Text kopieren“ und den Text
-    zurückschicken – oder die JSON-Datei herunterladen. Eine Sprachnachricht mit
-    deinen Antworten geht auch.</p>
+    <p class="muted">Am einfachsten: „Antworten teilen / senden“ antippen und in
+    deinem Mail-, Chat- oder Discord-Programm auswählen. Du kannst den Text auch
+    kopieren oder die JSON-Datei herunterladen. Eine Sprachnachricht mit deinen
+    Antworten geht auch.</p>
     <div class="row">
-      <button type="button" id="copy-text" class="primary">Antworten als Text kopieren (am einfachsten)</button>
+      <button type="button" id="share-text" class="primary">Antworten teilen / senden</button>
+      <button type="button" id="copy-text">Antworten als Text kopieren</button>
       <button type="button" id="export-json">Antworten herunterladen (JSON)</button>
       <button type="button" id="reset-all">Alles zurücksetzen</button>
     </div>
@@ -202,7 +204,7 @@
 </footer>
 
 <script type="application/json" id="native-review-data">[{"id": "technik-6", "title": "Technik §6", "subtitle": "Technischer Boom-Bap · 8 Bars · 90 BPM", "text": "Du zählst die Kunden, ich die Stunden, die du mir nicht zahlst\nDu hast die Pause rausgerechnet, ich hab sie angerechnet\nDu blätterst durch die Liste, doch die Nachtschicht fehlt im Bericht\nIch zeig dir jede Stunde, du siehst mir nicht ins Gesicht\nDie Zahlen sind nicht kompliziert, nur deine Rechnung ist es\nDu nennst es einen kleinen Strich — für mich ist's halber Lohn\nIch schieb die Kopie übers Holz, du liest sie ein zweites Mal\nDann änderst du die Zahl ganz still und sagst: „Der Druck war falsch“", "questions": ["Passen die ersten vier Zeilen bei 90 BPM jeweils in einen Takt, ohne gehetzt zu klingen?", "Ist „für mich ist’s halber Lohn“ für diese Sprecherfigur glaubwürdige gesprochene Verdichtung?", "Stimmen die Reimannotationen: „Kunden / Stunden“ = zweisilbiger Binnenreim, „Bericht / Gesicht“ = einsilbiger Endreim?", "Stimmt die Einordnung, dass „rausgerechnet / angerechnet“ nicht reimen (die Betonung liegt auf RAUS- bzw. AN-, nur gleich gebaut) und „Lohn / falsch“ kein Reim ist?", "Decken sich die Betonungsskizzen (KUN-den, STUN-den, RAUS/AN, beRICHT, GeSICHT) mit deiner natürlichen Betonung?", "Ist „Der Druck war falsch“ als Auflösung zu bequem – oder eine funktionierende Ausrede?"], "annotations": ["Kunden / Stunden: zweisilbiger Binnenreim auf /ʊndən/ (KUN-den / STUN-den) in Takt 1.", "Bericht / Gesicht: einsilbiger Endreim auf /ɪçt/ über die Takte 3–4.", "rausgerechnet / angerechnet: teilen die nicht hauptbetonte, aber vollvokalische und nebentonige Folge „-gerechnet“ (Nebenton auf „rech-“), aber die Hauptakzente liegen auf verschiedenen Präfixen (RAUS- / AN-); morphologischer Parallelismus, kein primärbetonter Reim und kein Multi.", "Lohn / falsch: kein Reim; zählt nicht, nur weil die Zeilen ein semantisches Paar bilden.", "Die letzten zwei Takte führen von der Anklage zu einer sichtbaren Korrektur; das leise Eingeständnis ist eine vorbereitete Auflösung, keine garantierte Pointe.", "Betonungsskizze (nur Wortbetonung, kein Beat-Raster):", "Du zählst die KUN-den, ich die STUN-den, die du mir nicht zahlst", "Du hast die Pause RAUSgerechnet, ich hab sie ANgerechnet", "Du blätterst durch die Liste, doch die Nachtschicht fehlt im beRICHT", "Ich zeig dir jede Stunde, du siehst mir nicht ins GeSICHT", "Die Großschreibung ist kein Beat-Raster."]}]</script>
-<script type="application/json" id="native-review-pack">{"id": "f", "revision": "2026-12-29-r4", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen F", "lede": "Päckchen F: Technik §6, ein kurzes Beispiel, etwa 3 Minuten. Lies den Text, tippe vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen F: Technik §6"}</script>
+<script type="application/json" id="native-review-pack">{"id": "f", "revision": "2026-12-29-r5", "title": "Taktwerk · Muttersprachliche Textprüfung · Päckchen F", "lede": "Päckchen F: Technik §6, ein kurzes Beispiel, etwa 3 Minuten. Lies den Text, tippe vier kurze Einschätzungen (optional eine Notiz) und schick Datei oder Text zurück. Alles bleibt in deinem Browser.", "heading": "Päckchen F: Technik §6"}</script>
 <script>
 "use strict";
 const PACK = (() => {
@@ -695,7 +697,7 @@ async function copyText() {
   try {
     await navigator.clipboard.writeText(text);
     setStatus("Antworten als Text kopiert — jetzt in Chat/E-Mail einfügen.", true);
-    return;
+    return true;
   } catch (e) { /* Fallback unten */ }
   const fallback = document.getElementById("copy-fallback");
   if (fallback) {
@@ -709,6 +711,39 @@ async function copyText() {
   setStatus(ok
     ? "Antworten als Text kopiert — jetzt in Chat/E-Mail einfügen."
     : "Kopieren hat nicht geklappt; der Text steht im Feld unten und kann von Hand kopiert werden.", ok);
+  return ok;
+}
+
+async function shareText() {
+  const gaps = collectGaps();
+  if (gaps.length) {
+    const ok = confirm(
+      "Einige Angaben fehlen oder sind unvollständig:\n\n- " + gaps.join("\n- ") +
+      "\n\nTrotzdem teilen? Fehlende Angaben bleiben im Text leer bzw. unmarkiert."
+    );
+    if (!ok) return;
+  }
+  const text = readableText();
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: PACK.title || "Taktwerk · Muttersprachliche Textprüfung",
+        text,
+      });
+      setStatus("Antworten zum Senden übergeben — danke!", true);
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") {
+        setStatus("Teilen abgebrochen — du kannst die Antworten auch kopieren.", false);
+        return;
+      }
+      // Andere Teilen-Fehler fallen auf das Kopieren zurück.
+    }
+  }
+  const copied = await copyText();
+  if (copied) {
+    setStatus("Teilen geht auf diesem Gerät nicht — die Antworten sind jetzt kopiert. Bitte in Chat/E-Mail einfügen und schicken.", true);
+  }
 }
 
 function resetAll() {
@@ -741,6 +776,7 @@ function init() {
   document.getElementById("prev-btn").addEventListener("click", () => selectItem(S.current - 1));
   document.getElementById("next-btn").addEventListener("click", () => selectItem(S.current + 1));
   document.getElementById("export-json").addEventListener("click", exportJson);
+  document.getElementById("share-text").addEventListener("click", shareText);
   document.getElementById("copy-text").addEventListener("click", copyText);
   document.getElementById("reset-all").addEventListener("click", resetAll);
   renderAll();
