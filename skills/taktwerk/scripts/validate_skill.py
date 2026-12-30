@@ -11,6 +11,8 @@ CHANGELOG, AGENTS, HANDOVER, pyproject, version consistency and the genre count.
 A present metadata.manifest_sha256 in SKILL.md must match the shipped files.
 --tokens additionally counts the real body tokens with tiktoken (cl100k_base
 and o200k_base, CI installs it) and fails above 5,000 cl100k_base tokens.
+With --project --tokens it also enforces the 6.0 whole-file budgets for
+SKILL.md, every budgeted reference and the two default writing packs.
 
 Stdlib only except the optional --tokens flag; Python 3.12+.
 Exit 0 = valid, 1 = problem, 2 = nothing to validate or missing tiktoken.
@@ -29,6 +31,23 @@ REF_RE = re.compile(
 )
 COUNT_RE = re.compile(r"\b(\d+)\s+(?:genre\s+cards|experimental\s+recipes|recipes)\b")
 TOKEN_LIMIT = 5000
+PROJECT_SKILL_BUDGET = 3000
+REFERENCE_BUDGETS = {
+    "core-craft.md": 2800,
+    "rap.md": 1500,
+    "song.md": 1200,
+    "review.md": 3000,
+    "suno.md": 6500,
+    "anti-slop.md": 2500,
+    "genres.md": 4000,
+    "lookups.md": 12000,
+    "limits.md": 1800,
+    "sources.md": 16500,
+}
+PACK_BUDGETS = {
+    "default rap pack": (("core-craft.md", "rap.md"), 7500),
+    "default song pack": (("core-craft.md", "song.md"), 7500),
+}
 
 
 def token_counts(body: str, encoder_factory=None) -> dict[str, int]:
@@ -38,6 +57,44 @@ def token_counts(body: str, encoder_factory=None) -> dict[str, int]:
 
         encoder_factory = tiktoken.get_encoding
     return {name: len(encoder_factory(name).encode(body)) for name in ("cl100k_base", "o200k_base")}
+
+
+def file_token_counts(skill: Path, encoder_factory=None) -> dict[str, int]:
+    """Whole-file cl100k_base counts for SKILL.md and every references/*.md."""
+    files = [("SKILL.md", skill / "SKILL.md")]
+    ref_dir = skill / "references"
+    if ref_dir.is_dir():
+        files.extend((path.name, path) for path in sorted(ref_dir.glob("*.md")))
+    return {
+        name: token_counts(path.read_text(encoding="utf-8"), encoder_factory)["cl100k_base"]
+        for name, path in files
+        if path.is_file()
+    }
+
+
+def project_budget_errors(
+    counts: dict[str, int],
+    skill_budget: int = PROJECT_SKILL_BUDGET,
+    reference_budgets: dict[str, int] = REFERENCE_BUDGETS,
+    pack_budgets: dict[str, tuple[tuple[str, ...], int]] = PACK_BUDGETS,
+) -> list[str]:
+    """Return whole-file budget violations for project mode."""
+    errors: list[str] = []
+    skill_tokens = counts.get("SKILL.md", 0)
+    if "SKILL.md" not in counts or skill_tokens > skill_budget:
+        errors.append(f"SKILL.md is {skill_tokens} cl100k_base tokens; budget is {skill_budget}")
+    for name, limit in reference_budgets.items():
+        if name not in counts:
+            errors.append(f"budgeted reference missing: references/{name}")
+        elif counts[name] > limit:
+            errors.append(
+                f"references/{name} is {counts[name]} cl100k_base tokens; budget is {limit}"
+            )
+    for name, (parts, limit) in pack_budgets.items():
+        total = skill_tokens + sum(counts.get(part, 0) for part in parts)
+        if total > limit:
+            errors.append(f"default pack {name} is {total} cl100k_base tokens; budget is {limit}")
+    return errors
 
 
 def metadata_version(text: str) -> str | None:
@@ -471,6 +528,45 @@ def self_test() -> int:
         assert TOKEN_LIMIT == 5000
         # Rough estimate differs from a real BPE count; --tokens reports both.
         assert callable(token_counts)
+        # Project token budgets (6.0 speed restructure).
+        assert PROJECT_SKILL_BUDGET == 3000
+        assert sum(REFERENCE_BUDGETS.values()) + PROJECT_SKILL_BUDGET == 54800
+        assert PACK_BUDGETS["default rap pack"] == (("core-craft.md", "rap.md"), 7500)
+        at_budget = {"SKILL.md": PROJECT_SKILL_BUDGET, **REFERENCE_BUDGETS}
+        assert project_budget_errors(at_budget) == []
+        over_skill = dict(at_budget, **{"SKILL.md": 3001})
+        assert any(
+            "SKILL.md is 3001 cl100k_base tokens; budget is 3000" in e
+            for e in project_budget_errors(over_skill)
+        )
+        over_ref = dict(at_budget, **{"rap.md": 1501})
+        assert any(
+            "references/rap.md is 1501 cl100k_base tokens; budget is 1500" in e
+            for e in project_budget_errors(over_ref)
+        )
+        missing = dict(at_budget)
+        missing.pop("song.md")
+        assert any(
+            "budgeted reference missing: references/song.md" in e
+            for e in project_budget_errors(missing)
+        )
+        pack_over = project_budget_errors(
+            {"SKILL.md": 10, "core-craft.md": 5, "rap.md": 5},
+            skill_budget=10,
+            reference_budgets={"core-craft.md": 5, "rap.md": 5},
+            pack_budgets={"default rap pack": (("core-craft.md", "rap.md"), 19)},
+        )
+        assert any(
+            "default pack default rap pack is 20 cl100k_base tokens; budget is 19" in e
+            for e in pack_over
+        ), pack_over
+        budget_skill = make("budgetskill", "abcd")
+        (budget_skill / "references").mkdir()
+        (budget_skill / "references" / "core-craft.md").write_text("abc", encoding="utf-8")
+        assert file_token_counts(budget_skill, lambda name: _FakeEncoder()) == {
+            "SKILL.md": 4,
+            "core-craft.md": 3,
+        }
         big_skill = make("bigskill", _skill_text(name="bigskill", extra="word " * 8000))
         big_errors, big_stats = check_skill(big_skill)
         assert big_stats["tokens_est"] > 8000, big_stats
@@ -597,6 +693,8 @@ def main(argv: list[str]) -> int:
         f"{skill.name}: valid ({stats['lines']} lines, {stats['description']} char description, "
         f"~{stats.get('tokens_est', 0)} tokens est)"
     )
+    if project and not check_tokens:
+        print("budgets: skipped (pass --tokens)")
     if check_tokens:
         _, body = frontmatter((skill / "SKILL.md").read_text(encoding="utf-8"))
         try:
@@ -622,6 +720,21 @@ def main(argv: list[str]) -> int:
                 f"limit is {TOKEN_LIMIT}"
             )
             return 1
+        if project:
+            whole = file_token_counts(skill)
+            budget_errors = project_budget_errors(whole)
+            skill_tokens = whole.get("SKILL.md", 0)
+            rap_pack = skill_tokens + whole.get("core-craft.md", 0) + whole.get("rap.md", 0)
+            song_pack = skill_tokens + whole.get("core-craft.md", 0) + whole.get("song.md", 0)
+            print(
+                f"budgets: SKILL.md {skill_tokens}/{PROJECT_SKILL_BUDGET} cl100k_base; "
+                f"default rap pack {rap_pack}/{PACK_BUDGETS['default rap pack'][1]}; "
+                f"default song pack {song_pack}/{PACK_BUDGETS['default song pack'][1]}"
+            )
+            for error in budget_errors:
+                print(f"ERROR {error}")
+            if budget_errors:
+                return 1
     return 0
 
 
