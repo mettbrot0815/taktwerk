@@ -110,6 +110,12 @@ new scope.
   Outro; no second model family available for an independent reader run; 7-day
   batching follow-up measurement; docs-only `optional-tools` skip not enabled
   (required check).
+- **Lyric-quality evidence (2026-12-30):** draft text-only
+  [pre-registration](.github/eval/LYRIC-QUALITY-PREREG-2026-12.md) and
+  [rubric](.github/eval/LYRIC-QUALITY-RUBRIC-2026-12.md) for a blind native-reader
+  DEEP-vs-baseline pilot on 6.0.2 (10 briefs, 60 text samples, 3 readers, 30
+  choices). Not frozen, generated or run; unfunded. Suno render/audio outcomes
+  are downstream and excluded; no better-songs claim.
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
   A10, A11 completed; A6 broad in 5.29.0; A8 closed on lead self-check only;
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10

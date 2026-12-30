@@ -10,6 +10,11 @@
 
 ## Unreleased
 
+- **Lyric-quality pilot draft (2026-12-30, not run):** added a text-only
+  pre-registration and reader rubric in `.github/eval/` for a blind
+  native-reader DEEP-vs-baseline preference study of written lyrics (10 briefs,
+  60 text samples, 3 readers, 30 choices). Suno renders/audio are explicitly
+  out of scope. No generation, readers or spend.
 - **Maintainer loop batching (2026-12-30, maintainer-only, no shipped change):**
   one PR per coherent change/work session with docs/evidence alongside; tags
   and releases batched (target <= 1/week, hotfixes exempt) while version bumps
