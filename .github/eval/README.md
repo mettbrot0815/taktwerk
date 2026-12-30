@@ -79,16 +79,18 @@ and [reader rubric](LYRIC-QUALITY-RUBRIC-2026-12.md) for a blind native-reader
 study of written lyrics (Taktwerk 6.0.2 DEEP vs neutral baseline; 10 frozen
 briefs, 60 text samples, 3 independent readers, 30 forced choices). Target pinned
 to Taktwerk 6.0.2 (`dd65506`, manifest `e6f957e1…`); generation runs through the
-OpenCode CLI, not DSH subagents: primary route `opencode-go/deepseek-v4.1-flash`
-with required verified free OpenCode fallback
-`opencode/deepseek-v4.1-flash-free`; $0 budget with unpaid independent German-native
-volunteers only. If fewer than three eligible readers are available, the study
+OpenCode CLI, not DSH subagents. The route selected before generation for all 60
+samples is the free `opencode/deepseek-v4.1-flash-free` (amendment
+2026-12-30T15:34Z); the protocol retains owner-accessible
+`opencode-go/deepseek-v4.1-flash` as primary with the free OpenCode route as required
+fallback. $0 budget with unpaid independent German-native volunteers only. If fewer
+than three eligible readers are available, the study
 stays not run. Not generated, no readers recruited, no spend. Suno renders/audio
 are explicitly out of scope: Taktwerk prepares the written package; Suno's
 downstream behaviour is not lyric quality.
 
 Frozen file hashes (SHA-256):
-- `LYRIC-QUALITY-PREREG-2026-12.md`: `552585fc44ded30eb5d93464c3bb5905ee79ccf542c44628eec54c5e798d380f` (amended 2026-12-30 before generation for the OpenCode CLI/free-fallback model route)
+- `LYRIC-QUALITY-PREREG-2026-12.md`: `b78041fe20d5559c0f183db67e74fa293df5a7a6381b9a07423395078a53ea86` (amended 2026-12-30 before generation: OpenCode CLI harness and free OpenCode route selection)
 - `LYRIC-QUALITY-RUBRIC-2026-12.md`: `33a76965fde0482c9de93b89320d4e90f3fed67594f4b0df6379bf4cdcf77054`
 
 ## Should load

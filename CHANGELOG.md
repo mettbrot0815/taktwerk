@@ -13,12 +13,12 @@
 - **Lyric-quality pilot frozen (2026-12-30, not run):** text-only pre-registration
   and reader rubric in `.github/eval/` are frozen for a blind native-reader
   DEEP-vs-baseline preference study of written lyrics on 6.0.2 (10 frozen briefs,
-  60 text samples, 3 readers, 30 choices; generation via OpenCode CLI, primary
-  `opencode-go/deepseek-v4.1-flash` with required free fallback
-  `opencode/deepseek-v4.1-flash-free`; DSH subagents excluded; $0 budget, unpaid
-  independent volunteers only; amended 2026-12-30 before generation for the model
-  route). Not generated, not run; Suno renders/audio are excluded. Recorded hashes
-  and status: `.github/eval/README.md`.
+  60 text samples, 3 readers, 30 choices; generation via OpenCode CLI, free route
+  `opencode/deepseek-v4.1-flash-free` selected for all samples (owner-only
+  `opencode-go/deepseek-v4.1-flash` retained as primary with free fallback); DSH
+  subagents excluded; $0 budget, unpaid independent volunteers only; amended
+  2026-12-30 before generation). Not generated, not run; Suno renders/audio are
+  excluded. Recorded hashes and status: `.github/eval/README.md`.
 - **Maintainer loop batching (2026-12-30, maintainer-only, no shipped change):**
   one PR per coherent change/work session with docs/evidence alongside; tags
   and releases batched (target <= 1/week, hotfixes exempt) while version bumps
