@@ -1,6 +1,7 @@
 # Taktwerk 6.0 — Skill speed restructure
 
-Status: design approved in chat on 2026-12-30; this written spec awaits owner review.
+Status: design approved in chat on 2026-12-30; the owner delegated written-spec
+review to the lead, and the self-review was completed on 2026-12-30 (see section 9).
 Date: 2026-12-30. Owner-approved scope: Option 2 (task playbooks + progressive
 disclosure) with Option 1 token budgets and the low-risk half of Option 3
 (workflow and maintainer batching). This is a methodology/reference change and
@@ -25,7 +26,7 @@ Measured on 2026-12-30 (cl100k_base, tiktoken):
 | `doctor.py` | ~121 ms |
 | `validate_skill.py --project --tokens` | ~0.6 s |
 | Recent maintainer activity | 87 PRs merged in 7 days; 123 commits since 2026-12-24 (26 shipped skill, 46 docs/CI-only, 51 other); 67 commits on 2026-12-29 |
-| CI / merge | `checks` job 35 steps, validate workflow ~70–80 s; owner PRs auto-merge ~1.5 min after creation when checks pass |
+| CI / merge | `checks` job 33 steps, validate workflow ~70–80 s; owner PRs auto-merge ~1.5 min after creation when checks pass |
 | Release history noted by audit | 42 tags in 8 days; heavy release/ledger ritual; `release_prep.py`, `release_notes.py`, `release_evidence.py` now automate parts |
 
 Runner commands are not the bottleneck. The costs are read load, serial
@@ -107,13 +108,13 @@ entry points. It is the only file loaded for every request.
 | `core-craft.md` | shared craft core: voice, seven answers, three gates, structure, rhyme, German stress/compounds, delivery map, facts/numbers, revision; from `craft.md`, essential `delivery.md`, shared hook/anti-slop quick checks | <= 2,800 | every writing route |
 | `rap.md` | rap overlay: five tests, bar, rhyme ladder, flow/stress, the 16, verse QA; trimmed `rap.md` | <= 1,500 | rap route only |
 | `song.md` | hook-led/non-rap overlay: hook candidates/repeat, sung vs spoken, shape, delivery; new compact route from hook material in `craft.md`, `delivery.md` and SKILL | <= 1,200 | song route only |
-| `review.md` | edit levels, diagnosis order, diff, check-is-not-a-rewrite, humanize; compact second-reader protocol; optional 25-item audit checklist; from `review.md`, `german-rap-quality.md`, `subagent-review.md`, `audit-checklist.md` | <= 2,200 | review/edit route; `second reader` section only when a reader is run |
-| `suno.md` | package fields, STYLE/EXCLUDE, metatags/cues, models/limits, render workflow/logs/repair; merged and trimmed `suno.md` + `suno-workflows.md` | <= 5,000 | targeted sections at packaging/rendering |
+| `review.md` | edit levels, diagnosis order, diff, check-is-not-a-rewrite, humanize; compact second-reader protocol; optional 25-item audit checklist; from `review.md`, `german-rap-quality.md`, `subagent-review.md`, `audit-checklist.md` | <= 3,000 | review/edit route; `second reader` section only when a reader is run |
+| `suno.md` | package fields, STYLE/EXCLUDE, metatags/cues, models/limits, render workflow/logs/repair; merged and trimmed `suno.md` + `suno-workflows.md` | <= 6,500 | targeted sections at packaging/rendering |
 | `anti-slop.md` | six tests, mechanisms, repair ladder, what is not slop, Suno tells, handoff check; trimmed `anti-slop.md` | <= 2,500 | self-check / revision trigger |
 | `genres.md` | style formula, descriptor vocabulary, 36 cards, BPM, exclude, adapting; trimmed `genres.md` | <= 4,000 | only when genre is open/needed; read one card |
-| `lookups.md` | merged deep lookup: `craft-lookup.md`, `rap-lookup.md`, `delivery-lookup.md`, `wortschatz.md`, `stimmen.md`, `style-reference.md`; section reads only | <= 10,000 | only on a concrete trigger |
+| `lookups.md` | merged deep lookup: `craft-lookup.md`, `rap-lookup.md`, `delivery-lookup.md`, `wortschatz.md`, `stimmen.md`, `style-reference.md`; section reads only | <= 12,000 | only on a concrete trigger |
 | `limits.md` | model limits, evidence limits, checker limits, spending; trimmed `known-issues.md` | <= 1,800 | before paid render or claims |
-| `sources.md` | evidence appendix; kept as the source-of-truth table for claims | <= 16,500 | fact checks only |
+| `sources.md` | evidence appendix; content kept as the source-of-truth table for claims | <= 16,500 | fact checks only |
 
 Retired files in the same change: `craft.md`, `delivery.md`, `rap-lookup.md`,
 `craft-lookup.md`, `delivery-lookup.md`, `subagent-review.md`,
@@ -125,20 +126,25 @@ short entry-point table and a concise scripts section. Any contract currently
 only in `scripts.md` that is missing from `--help` is moved into the script
 docstring in the same PR.
 
-Target shipped reference footprint: ~50,500 cl100k tokens across SKILL + 10
-references (from 109,605 = 4,926 + 104,679), about -54%.
+Target shipped reference footprint: <= 54,800 cl100k tokens across SKILL + 10
+references (from 109,605 = 4,926 + 104,679), about -50%. The earlier draft's
+50,500 ceiling was relaxed during self-review to leave realistic room for the
+merged review, Suno and lookup material; the default writing pack budget is
+unchanged.
 
 ### 4.2 Routing
 
 The routing table in `SKILL.md` names the task, the exact files or sections to
-load, the token budget and the trigger for later loads. Every reference filename
-appears in backticks on a bullet line so the validator's index rule passes.
+load, the token budget and the trigger for later loads. It is backed by a
+complete bullet index (every reference filename in backticks on a line starting
+with `- `), because the validator's index rule only reads bullet lines; a
+Markdown table row alone does not satisfy it.
 
 | Task | Read first | Triggered later |
 |---|---|---|
 | New rap song (DEEP) | SKILL + `core-craft.md` + `rap.md` (~7,300) | anti-slop section on slop suspicion/revision; `suno.md` package sections at packaging; `genres.md` one card only if genre is open; one `lookups.md` section only for a named problem; `review.md` second-reader section only if a reader runs |
 | New hook-led / non-rap song | SKILL + `core-craft.md` + `song.md` (~7,000) | same triggers as rap |
-| Review / check / edit L0–L1 | SKILL + `review.md` (~5,200) | anti-slop if slop is suspected; for L2/L3 or new lines add `core-craft.md` + the matching overlay |
+| Review / check / edit L0–L1 | SKILL + `review.md` (~6,000) | anti-slop if slop is suspected; for L2/L3 or new lines add `core-craft.md` + the matching overlay |
 | Suno style/package only | SKILL + the needed `suno.md` sections | `limits.md` if spending/claims; `sources.md` for facts |
 | Render job / log / repair | SKILL + `suno.md` render sections | `limits.md` before spend; `sources.md` for facts |
 | Full audit / benchmark | SKILL + `review.md` (25-item checklist) + `core-craft.md` + matching overlay | anti-slop, lookup sections as triggered |
@@ -147,7 +153,7 @@ appears in backticks on a bullet line so the validator's index rule passes.
 Rules:
 
 - Default writing pack is <= 7,500 tokens; post-draft triggered loads for a DEEP
-  run are budgeted at <= 4,000 and total reference load target <= 12,000.
+  run are budgeted at <= 4,500 and total reference load target <= 12,000.
 - Never preload `sources.md`, `limits.md`, `suno.md`, `genres.md`, `lookups.md`,
   `anti-slop.md` or `review.md` "just in case".
 - On-demand files are read by section (a genre card, one lookup section, the
@@ -207,9 +213,10 @@ Workflow after intake:
    output. It returns `VERDICT`, `HARD ERRORS`, `HIGHEST-IMPACT FIXES` (max 3;
    `NONE` valid) as line findings, never a rewrite. When a reader is started,
    assemble the delivery map/STYLE/EXCLUDE/package while it runs. At most one
-   field re-ask; at most one revision pass focused on hard errors/highest-impact
-   fixes. Missing, failed or pending reader is not delivery: record
-   `second reader skipped: <reason>`.
+   field re-ask; at most one revision pass that fixes hard errors and applies
+   only the highest-impact fixes that improve the text, records rejected items,
+   and treats `NONE` as valid (no forced fixes). Missing, failed or pending
+   reader is not delivery: record `second reader skipped: <reason>`.
 6. Deliver the package in the existing format. Evidence uses a compact block
    with one line per field: `refs` (loaded files/sections, or skipped reasons),
    `delivery` (section pocket/energy/emotion and contractions, or the uniform
@@ -313,7 +320,8 @@ reference rewrite + workflow change ship as one coherent batch; no release is cu
 in the middle of it. This is a major bump because the reference layout and DEEP
 interaction change for hosts and installed copies.
 
-Phase 2 — maintainer loop (docs/CI-only PR, no shipped change, no version bump):
+Phase 2 — maintainer loop (maintainer/CI-only PR, no `skills/taktwerk/` change,
+no version bump):
 batching rule in CONTRIBUTING.md/AGENTS.md, release cadence wording in
 RELEASE.md/HANDOVER.md, `scripts/check_all.py` + self-test + CI wiring if it
 needs testing, optional docs-only `optional-tools` experiment only after a safe
@@ -388,3 +396,23 @@ reverted without touching the skill.
   the required check still reports green.
 - Budgets are project targets enforced in CI; changes require owner approval and
   recorded evidence, not silent raising.
+
+## 9. Spec review record (2026-12-30, owner-delegated self-review)
+
+Reviewed against the measured baseline, the validator/CI source, the `gh`
+ruleset and the repo's AGENTS/RELEASE rules. Findings fixed in this revision:
+
+- Budget realism: `review.md`, `suno.md` and `lookups.md` ceilings raised from
+  2,200/5,000/10,000 to 3,000/6,500/12,000 because each merges 13-22k tokens of
+  existing material. Default writing pack and total DEEP target unchanged; total
+  reference ceiling now ~54,800 (-50%, not -54%).
+- Routing/index consistency: made explicit that the routing table needs a
+  separate bullet index because `validate_skill.py` only checks bullet lines.
+- Triggered-load arithmetic: post-draft triggered loads raised to <= 4,500 so
+  7,300 + anti-slop + Suno package sections stay within the 12,000 target.
+- Reader rule sharpened: apply hard errors and accepted highest-impact fixes;
+  record rejected items; `NONE` is valid; no forced repairs.
+- Phase 2 classification: it adds a maintainer script, so it is no longer called
+  "docs/CI-only"; it is maintainer/CI-only with no shipped `skills/taktwerk/`
+  change and no version bump.
+- Checked for placeholders, stale counts and contradictions; pre-commit passes.
