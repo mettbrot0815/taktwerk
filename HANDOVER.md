@@ -19,11 +19,15 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
 ## 2. Version and release (2026-12-30)
 
-- **Current:** Version: 6.0.2, prepared 2026-12-30 on branch
-  `fix/6-0-2-shape-guards` (not yet merged, tagged or published). Patch:
-  SKILL shape contract, empty-section and retired-filename validator guards
-  with self-tests; SKILL 2,976/3,000, default packs 7,275/6,935; validator,
-  release_prep and check_all pass.
+- **Current:** Version: 6.0.2, published 2026-12-30T14:16:19Z via release
+  workflow `52767934925` (28s, success); tag `v6.0.2` on merge commit `dd65506`
+  (PR #327). Asset 350,865 B, SHA-256
+  `cbde7b8517c1817e85f043d07badb4ae080676741ccf055c80782ed622270de5`; 39 entries;
+  SHA256SUMS, attestation, extracted self-tests and clean install verified
+  (claude-code via skills@1.12.2: 38 files, 10 references; other clients not
+  tested). `release_prep.py --check` and `check_all.py` passed on `dd65506`.
+  Patch: SKILL shape contract, empty-section and retired-filename validator
+  guards with self-tests; SKILL 2,976/3,000, default packs 7,275/6,935.
 - **Previous:** `v6.0.1` (published 2026-12-30T12:50:22Z, workflow
   `52753494295`, 31s; tag on `8062153`, PR #325; asset 349,992 B, SHA-256
   `aa3762aa694f53b7785e53bc4c14cf162eae58e6842e2e7525043c9db2ec316f`; 39 entries;
@@ -100,11 +104,12 @@ new scope.
   budgeted references, DEEP workflow changes, batched PR/release rules,
   `scripts/check_all.py`. 6.0.1 (PR #325, tag `v6.0.1` published 2026-12-30)
   restored `lookups.md` §1 and tightened routing; final runs are under 12,000
-  (see measurement.md). 6.0.2 prepared: shape contract + validator guards;
-  repeated runs 5/6 omitted added Outro, reference reads median 10,914. Open:
-  one (b) repeat still added an Outro; no second model family available for an
-  independent reader run; 7-day batching follow-up measurement; docs-only
-  `optional-tools` skip not enabled (required check).
+  (see measurement.md). 6.0.2 (PR #327, tag `v6.0.2` published 2026-12-30) added
+  the shape contract and validator guards; repeated runs 5/6 omitted added
+  Outro, reference reads median 10,914. Open: one (b) repeat still added an
+  Outro; no second model family available for an independent reader run; 7-day
+  batching follow-up measurement; docs-only `optional-tools` skip not enabled
+  (required check).
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
   A10, A11 completed; A6 broad in 5.29.0; A8 closed on lead self-check only;
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10
