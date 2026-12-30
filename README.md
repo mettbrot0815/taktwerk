@@ -72,7 +72,7 @@ The full DEEP reply adds the remaining verses, a delivery map, checker results, 
 ## Honest limits
 
 > [!IMPORTANT]
-> **Taktwerk is an early-stage workflow and does not claim better songs.** Read the dated [known issues and evidence limits](skills/taktwerk/references/known-issues.md) before a paid render.
+> **Taktwerk is an early-stage workflow and does not claim better songs.** Read the dated [known issues and evidence limits](skills/taktwerk/references/limits.md) before a paid render.
 
 - **A linter, not a judge.** `check_song.py` and `flow_check.py` flag mechanics and outliers. Syllable counts are approximate; warnings are judgement calls. No rhyme analysis, no audio, no proofreading guarantee.
 - **Not a proven win.** The only blind listener A/B was on skill **5.23.0**, QUICK arm, one model, page-only, three listeners: **7/15**, inside its pre-registered stop-claim band. The current DEEP default has never been compared with a baseline; round 2 was generated but never collected. Claims of superiority wait for a positive listener result.

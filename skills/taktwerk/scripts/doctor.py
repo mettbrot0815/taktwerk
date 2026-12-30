@@ -7,7 +7,7 @@ Usage:
   python doctor.py --self-test
 
 Checks Python 3.12+, the OS support tier, the core files, the shipped
-known-issues register, optional packages in the host, tools/.venv and
+limits register, optional packages in the host, tools/.venv and
 tools/.venv-separate, and the system binaries ffmpeg and eSpeak NG. It installs
 nothing and uses no network. The host decides whether the agent may run shell
 commands at all; this script only reports what is present.
@@ -35,7 +35,7 @@ from setup_tools import espeak_portable_present, optional_python_supported, venv
 
 CORE = (
     "SKILL.md",
-    "references/known-issues.md",
+    "references/limits.md",
     "scripts/check_song.py",
     "scripts/check_jobs.py",
     "scripts/check_update.py",
@@ -52,7 +52,7 @@ OPTIONAL = {
 }
 SYSTEM = ("ffmpeg", "espeak-ng", "espeak-portable")
 OPTIONAL_NAMES = tuple(name for group in OPTIONAL.values() for name in group)
-KNOWN_ISSUES = "references/known-issues.md"
+KNOWN_ISSUES = "references/limits.md"
 CHECKED_RE = re.compile(r"Last checked:\s*(\d{4}-\d{2}-\d{2})")
 
 
@@ -310,7 +310,7 @@ def self_test() -> int:
         assert not any("setup_tools" in command for command in data["commands"])
     assert all(command for command in data["commands"])
     assert set(data["known_issues"]) == {"path", "present", "checked"}
-    assert data["known_issues"]["path"] == "references/known-issues.md"
+    assert data["known_issues"]["path"] == "references/limits.md"
     assert data["known_issues"]["present"] is True
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", data["known_issues"]["checked"]), data
     assert set(data["optional"]) == set(OPTIONAL)

@@ -46,7 +46,7 @@ INSTALL = """TAKTWERK - INSTALL
    [features] in ~/.codex/config.toml if it does not auto-trigger.
    Taktwerk requires no particular host; OpenCode is one supported install
    option among several. No host certification is claimed (see
-   references/known-issues.md).
+   references/limits.md).
 4. Read README.md, then TESTING.md for the 15-minute session and the report form.
 5. To update: replace the whole folder with a newer package. Check first with
    python scripts/check_update.py.

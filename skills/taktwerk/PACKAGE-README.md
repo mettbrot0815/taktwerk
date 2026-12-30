@@ -6,7 +6,7 @@ mechanical pass; it is not run automatically and it does not certify quality.
 This is the tester package. It contains the skill, its references, the checkers
 and the optional tools; the maintainer handover and CI are not included.
 
-Read `references/known-issues.md` before a paid render or any quality claim. It
+Read `references/limits.md` before a paid render or any quality claim. It
 is the dated register of model-picker changes, v6.1 vocal stacking, open
 evidence gaps, checker limits and credit costs.
 
@@ -58,7 +58,7 @@ like that one are optional hints. Taktwerk requires no particular host: any
 client that reads Agent Skills can load it, and OpenCode is one supported
 option. Load and behaviour vary by client and model; no host certification or
 two-host claim is made, and earlier loading records were gathered on OpenCode
-only (see `references/known-issues.md`).
+only (see `references/limits.md`).
 
 Platform support: Windows is official; Linux is best effort (experimental)
 for the core checkers; macOS is not supported. Optional tools are supported
@@ -153,10 +153,10 @@ taktwerk/
   the target; it cannot hear pocket, syncopation or breath.
 - Annotated rap examples are teaching drafts, not native-perfect reference
   lyrics. The package ships no example lyrics; the audit checklist in
-  `references/audit-checklist.md` is the review instrument. Repository fixtures
+  `references/review.md` §4 (Full audit checklist) is the review instrument. Repository fixtures
   are evaluation material and are not shipped.
 - No lyric is native-speaker certified and no superiority or performance
-  verdict is claimed; see `references/known-issues.md` for the dated list.
+  verdict is claimed; see `references/limits.md` for the dated list.
 - Bar adherence in a German rap render is take-dependent; one of two baseline
   takes dropped lines.
 

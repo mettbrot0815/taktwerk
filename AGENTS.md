@@ -8,7 +8,7 @@ project: bands and projects consume it, they do not own it.
 - `skills/taktwerk/` — the installable skill folder. Skills CLI installs only
   this folder; keep maintainer and eval files out of it.
   - `SKILL.md` — the entry point an agent loads; keep it short.
-  - `references/` — loaded on demand; one question per file.
+  - `references/` — ten task-routed references with hard token budgets; load by route/section as indexed in `SKILL.md`.
   - `scripts/` — shipped core tools; stdlib only, so the skill installs with
     zero setup. Commands inside the skill run from this folder.
   - `tools/` — optional extras (G2P, audio); may need packages, never required.
@@ -100,11 +100,12 @@ is issue-only: never push work to its `main`.
 
 ## Layout rules
 
-- `skills/taktwerk/SKILL.md` stays under 500 lines and ~5k tokens (Agent
-  Skills recommendation; `validate_skill.py` warns past ~5,000 chars/4 est.
-  and errors past ~8,000). Detail goes into `references/` and is loaded on
-  demand. Keep always-needed instructions early: Claude Code re-attaches only
-  the first 5,000 tokens of a skill body after compaction.
+- `skills/taktwerk/SKILL.md` stays under 500 lines and <= 3,000 whole-file
+  cl100k_base tokens (`validate_skill.py --project --tokens`); the default
+  writing pack (SKILL + `core-craft.md` + route overlay) is <= 7,500. Detail
+  goes into `references/` and is loaded on demand. Keep always-needed
+  instructions early: Claude Code re-attaches only the first 5,000 tokens of a
+  skill body after compaction.
 - References stay one level deep, focused, and named for the question they
   answer.
 - Shipped skill files live under `skills/taktwerk/`. Maintainer-only files
@@ -210,6 +211,6 @@ is issue-only: never push work to its `main`.
       style change?
 - [ ] If the description changed, did every should-load trigger case load and
       every should-not-load case stay out?
-- [ ] Is `SKILL.md` still under 500 lines (and, if over ~5,000 tokens est.,
-      is the validator warning accepted deliberately)?
+- [ ] Does `validate_skill.py --project --tokens` pass (500 lines, SKILL
+      <= 3,000, references and default packs within budget)?
 - [ ] Was the tree staged by path, not with `git add -A`?

@@ -7,21 +7,21 @@ review artifact and is not shipped in the skill package.
 
 | Source | Heading | Destination | Handling | Notes |
 |---|---|---|---|---|
-| `SKILL.md` | Taktwerk | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | Two ways in | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | Edit levels — state which one before starting | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | Before you write | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | Rap minimum | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | Workflow | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | QUICK — one fast draft | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | DEEP — default for new full songs; also review and evaluation | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | Shared writing principles | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | What you hand back | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | Reviewing someone's text | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | The bar | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | References — load what the task needs (`references/`) | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | Scripts | SKILL.md + core-craft.md | pending | |
-| `SKILL.md` | Working inside someone else's project | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | Taktwerk | SKILL.md | condensed | intro/scope kept |
+| `SKILL.md` | Two ways in | SKILL.md §Two ways in | condensed | mode intake rules changed: complete brief defaults DEEP; compact brief card |
+| `SKILL.md` | Edit levels — state which one before starting | SKILL.md §Edit levels | condensed | L0–L3 table and rules kept |
+| `SKILL.md` | Before you write | core-craft.md §1–§2 + SKILL.md | condensed | scope/fresh material/wizard/six answers moved or compacted |
+| `SKILL.md` | Rap minimum | SKILL.md rap floor + core-craft.md | condensed | fallback kept if rap.md unreadable |
+| `SKILL.md` | Workflow | SKILL.md QUICK/DEEP workflow | condensed | workflow split into QUICK and DEEP; reader/evidence compacted |
+| `SKILL.md` | QUICK — one fast draft | SKILL.md QUICK | condensed | QUICK unchanged in behaviour, compacted |
+| `SKILL.md` | DEEP — default for new full songs; also review and evaluation | SKILL.md §DEEP workflow + review.md §3 | condensed | DEEP default read set, reader, evidence updated per spec |
+| `SKILL.md` | Shared writing principles | SKILL.md + core-craft.md | condensed | principles moved into core-craft and SKILL evidence/package rules |
+| `SKILL.md` | What you hand back | SKILL.md §What you hand back | condensed | format/package rules kept |
+| `SKILL.md` | Reviewing someone's text | review.md §1–§2 + SKILL.md | condensed | moved to review.md |
+| `SKILL.md` | The bar | core-craft.md §1–§7 | condensed | craft bar folded into core-craft |
+| `SKILL.md` | References — load what the task needs (`references/`) | SKILL.md Reference index + ten refs | moved | old 20-file topic index replaced by task-routed pack index |
+| `SKILL.md` | Scripts | SKILL.md §Scripts + script --help/docstrings | condensed | entry points kept; contracts in --help/docstrings |
+| `SKILL.md` | Working inside someone else's project | SKILL.md | condensed | priority rules kept |
 | `anti-slop.md` | Anti-slop | anti-slop.md | condensed | principle and examples-not-material kept |
 | `anti-slop.md` | Contents | anti-slop.md | removed | navigation |
 | `anti-slop.md` | 1. The six tests | anti-slop.md §1 | condensed | six tests kept; wording tightened |
@@ -206,11 +206,11 @@ review artifact and is not shipped in the skill package.
 | `review.md` | 7. English review traps | core-craft.md §1/§6 + anti-slop.md §5 | condensed | covered by native-writing, filler, contraction and slop rules; no separate English section |
 | `review.md` | 8. Translation and machine-written text | review.md §1 + §5 | condensed | translation rule in §1; humanize in §5 |
 | `review.md` | 9. Hand back | review.md §2 | condensed | hand-back rules kept |
-| `scripts.md` | Script contracts | SKILL.md Scripts + script --help/docstrings | pending | |
-| `scripts.md` | check_song.py | SKILL.md Scripts + script --help/docstrings | pending | |
-| `scripts.md` | rhyme_lab.py | SKILL.md Scripts + script --help/docstrings | pending | |
-| `scripts.md` | flow_check.py | SKILL.md Scripts + script --help/docstrings | pending | |
-| `scripts.md` | Other scripts | SKILL.md Scripts + script --help/docstrings | pending | |
+| `scripts.md` | Script contracts | SKILL.md §Scripts + script --help/docstrings | moved | contracts moved to --help/docstrings; SKILL keeps entry points |
+| `scripts.md` | check_song.py | SKILL.md §Scripts + script --help/docstrings | moved | contracts moved to --help/docstrings; SKILL keeps entry points |
+| `scripts.md` | rhyme_lab.py | SKILL.md §Scripts + script --help/docstrings | moved | contracts moved to --help/docstrings; SKILL keeps entry points |
+| `scripts.md` | flow_check.py | SKILL.md §Scripts + script --help/docstrings | moved | contracts moved to --help/docstrings; SKILL keeps entry points |
+| `scripts.md` | Other scripts | SKILL.md §Scripts + script --help/docstrings | moved | contracts moved to --help/docstrings; SKILL keeps entry points |
 | `sources.md` | Sources and confidence | sources.md | moved | evidence appendix kept unchanged; no row deletions |
 | `sources.md` | Contents | sources.md | moved | evidence appendix kept unchanged; no row deletions |
 | `sources.md` | Verified — Suno's own documentation | sources.md | moved | evidence appendix kept unchanged; no row deletions |
