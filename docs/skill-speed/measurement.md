@@ -66,17 +66,103 @@ Final review removed three stale in-text file names from `lookups.md` and refres
 the manifest; counts above are the final tree.
 The project validator enforces all of these in `--project --tokens` mode.
 
-## Scenario measurements
+## Fresh-context validation after 6.0.0
 
-Not run in this session: the provider returned HTTP 429 rate limits for the
-fresh-context helper calls (two audit helpers and the attempted benchmark
-contexts), so no fresh-context turns/tool-call/wall-clock figures exist yet.
-Do not infer them from the deterministic token facts above. The pre-change
-baseline remains the audit's fresh DEEP run; re-run the fixed scenarios
-(a)–(e) in fresh contexts when quota is available and append results here.
+Run 2026-12-30 after publication, against merged `main` `b545775` (shipped
+files identical to release `5a35c99`): one fresh-context subagent run per fixed
+scenario plus two clean reader runs, same model/harness, no Suno, credits, GPU,
+network or optional tools. Loaded token sums are cl100k_base over the skill text
+returned by read/grep calls; tool/JSON overhead and script help/output are not
+counted. These are single-run operational observations, not native, independent
+or better-songs evidence. **Turns** counts user-visible replies; **questions**
+counts question items in the assistant reply; **nudge** is an extra user message
+beyond answering asked questions. Wall clock runs from launch to final reply
+and includes subagent startup (and one user pause for (a)); the earlier fresh
+DEEP baseline has no recorded wall clock, so no speedup claim follows.
 
-Reader regression on Hektor v5 + one broken sample: not run (same provider
-rate-limit condition); recorded as a gap, not as a pass.
+| Run | Turns | Questions | Nudge | Loaded references (cl100k) | Wall clock | Checker | Reader |
+|---|---|---|---|---|---|---|---|
+| (a) vague new DEEP song | 2 | 4 (one card) | no | 29,896 (+680 heading greps) | 12m 11s (incl. 2m 52s user pause) | clean, 0 warnings | skipped: clear text |
+| (b) fully specified DEEP 16er/Hook (Hektor brief) | 1 | 0 | no | 18,655 (+975 heading greps) | 9m 12s | clean, 0 warnings | skipped: clear, checker-clean |
+| (c) bare four-line hook fragment | 1 | 0 | no | 7,361 | 2m 10s | clean, 0 warnings | skipped |
+| (d) L1 review of `Zeugenzeile` fixture | 1 | 0 | no | 12,782 | 4m 19s | clean, 0 warnings; 2 structural notes reported | not used |
+| (e) style-only change on `Kaliber` fixture | 1 | 0 | no | 17,502 | 4m 20s | clean, 0 warnings | not re-run: text unchanged |
+
+Scenario notes:
+
+- **(a) vague new DEEP** (`Ich habe noch keine Idee, würde aber gern einen
+  neuen Deutschrap-Song schreiben. Überrasch mich!`): turn 1 was one compact
+  brief card (mode line plus Q2–Q5 = 4 questions, no draft); the user answered
+  all four in one message; turn 2 delivered the full package `Letzte Runde`.
+  Because `lookups.md` §1 was empty (see defect below), the agent reported it,
+  improvised a fallback idea, and read the whole lookups file plus nearly all of
+  `genres.md` looking for starters. Structure: Verse 1 16, Hook 5 (4 lines +
+  bracketed echo ad-lib), Verse 2 16, Hook 5, Outro 5, `[End]` — an extra
+  5-line Outro beyond the named `16er, Hook, 16er, Hook, Ende` shape. Required
+  detail `leeres Busticket`, topic, Härte, rapped hook, few ad-libs and no
+  explicit language were present.
+- **(b) fully specified DEEP** (the Hektor brief): 1 turn, no questions, no
+  nudge. Fresh output titled `Nicht meins` (a new story: father's flat, tin
+  box, half-sister), not the earlier `Hektor`; 16/4/16/4 plus an added 3-line
+  Outro and `[End]` (again an extra Outro beyond the named shape); checker
+  clean. The run invoked `check_song.py` six times (help, JSON and revision
+  reruns) and read checker source snippets to interpret warning logic.
+- **(c) bare four-line hook** (`Heimkommen nach der Nachtschicht, gerappt,
+  Boom-Bap 90 BPM, düster`): 1 turn, only the four lines returned (no mode
+  line, title or package); checker clean on lyrics only (`--lyrics-only --rap`).
+  It ran `doctor.py`, `check_song.py --help` and one checker pass; QUICK says
+  no script runs by default for an ordinary 16er, but this was a 4-line
+  fragment. Reference load stayed at 7,361.
+- **(d) L1 review** of `examples/example-de-rap-16.txt` (`Zeugenzeile`): 1 turn,
+  no questions, no nudge; named strengths, stated L1, showed a diff and changed
+  2 of 16 lyric lines (14 untouched) while preserving story and images.
+  Checker clean on `--verse-only --rap`; reported the two structural notes
+  (no Chorus, no repeated line) and correctly left a hook addition to L2. It
+  loaded `review.md` plus `core-craft.md`, `rap.md` and `anti-slop.md` (12,782)
+  instead of the review route only.
+- **(e) style-only v2** on `examples/example-de.txt` (`Kaliber`): 1 turn, no
+  questions, no nudge; full package with `changed from v1` and repeated
+  evidence; only STYLE and EXCLUDE differ — TITLE, lyric body, cues and
+  structure are byte-identical; reader recorded `not re-run (text unchanged)`;
+  checker clean. It loaded whole `suno.md`, `genres.md` and `limits.md` plus
+  `core-craft.md` and `review.md` slices (17,502) instead of needed Suno
+  sections only.
+
+**Routing overshoot.** SKILL sets post-draft loads <=4,500 and total DEEP
+target <=12,000, but loaded reference text was 29,896 (a), 18,655 (b), 12,782
+(d) and 17,502 (e); only the 4-line fragment (c) stayed at 7,361. Every run's
+default pack (SKILL + `core-craft.md` + `rap.md`) is 7,294 when used. Fresh
+agents read whole `suno.md`/`genres.md`/`lookups.md` or broad line ranges rather
+than the single card/section, added core/rap/anti-slop to a review route, and
+inspected checker source/JSON to interpret warnings. The hard file budgets are
+met; the behavioural read targets were not met in these runs.
+
+**6.0.0 `lookups.md` §1 defect.** `## 1. Idea starters and length math` is an
+empty heading (line 5 followed directly by `## 2.`). The ~1,631-token preamble
+from retired `craft-lookup.md` (idea starters, bar/length math, German rhyme
+names) was dropped when references were merged, while
+`rule-coverage.md` recorded those rows as mapped to `lookups.md`. Scenario (a)
+hit the empty section directly, used a fallback idea, then scanned the whole
+file and more genre content. Restoring or deliberately condensing that material
+within budget is a 6.0.1 fix candidate.
+
+### Reader regression
+
+Clean reruns used the compact prompt verbatim from `review.md` §3 (filled with
+brief, mode/genre, must-survive, checker output and text), with tools/skills
+forbidden and no access to the writer's reasoning. Both returns had the three
+required fields.
+
+| Sample | Result | Wall clock |
+|---|---|---|
+| `Hektor` v5 fixture (`.github/eval/reader-check-2026-12-29-hektor-v5.txt`; checker output had 3 warnings: long Hook-2 cue, Hook 2 differs, filler `ganz`) | `VERDICT: SHIP`, `HARD ERRORS: NONE`, `HIGHEST-IMPACT FIXES: NONE` | 3m 58s |
+| Deliberately broken variant (Hektor v5 with 3 injected errors: line 4 `die Schlüssel bin bei mir`, line 11 `gehört jetzt wohl mich`, line 27 `wir hat noch Platz`) | `VERDICT: REVISE`; HARD ERRORS lists all three with line numbers; 3 fixes (`sind`/`mir`/`haben`) | 1m 14s |
+
+The clean Hektor v5 result matches the earlier 5.29 SHIP/NONE outcome. An
+initial pair of reader attempts called the `skill` tool and loaded the stale
+installed 5.29 copy; those were discarded as contaminated and the clean runs
+above (no tool calls) are the evidence. The readers ran in the same model
+family/harness as the writers, not an independent model or native ear.
 
 ## Maintainer loop after batching
 
