@@ -9,7 +9,7 @@ the layout rules and the full verification list.
 
 ## Before a pull request
 
-Run the canonical verification list in `RELEASE.md` section 3 (Required
+Run `python scripts/check_all.py` (the checks-job commands plus pre-commit) or the canonical verification list in `RELEASE.md` section 3 (Required
 automated checks), starting with `pre-commit run --all-files`. That list is
 the single source - do not copy it here, where it would drift.
 

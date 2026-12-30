@@ -53,7 +53,7 @@ that.
 
 ## 3. Required automated checks
 
-Run all of them; a partial run is reported as partial.
+Run all of them; a partial run is reported as partial. Shortcut: `python scripts/check_all.py` runs the checks-job commands plus pre-commit and reports the first failing command. This list stays the single source of truth.
 
 ```sh
 pre-commit run --all-files

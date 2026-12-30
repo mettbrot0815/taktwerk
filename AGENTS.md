@@ -123,7 +123,7 @@ is issue-only: never push work to its `main`.
 
 ## Tooling
 
-- `pre-commit install` once per clone. Hooks: trailing whitespace, EOF, YAML,
+- `pre-commit install` once per clone. `python scripts/check_all.py` runs the checks-job commands plus pre-commit; `--list` shows them. Hooks: trailing whitespace, EOF, YAML,
   large files, merge markers, line endings, ruff, ruff-format, gitleaks.
 - Python lint/format config lives in `pyproject.toml` (py312, 100 cols).
 - Secret scanning: `.gitleaks.toml` extends the default rules. Never add an
