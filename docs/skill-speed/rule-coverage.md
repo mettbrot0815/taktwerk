@@ -70,35 +70,35 @@ review artifact and is not shipped in the skill package.
 | `craft-lookup.md` | Registers | lookups.md | pending | |
 | `craft-lookup.md` | 7. Anti-slop | lookups.md | pending | |
 | `craft-lookup.md` | 10. Diagnostics | lookups.md | pending | |
-| `craft.md` | Craft | core-craft.md + lookups.md | pending | |
-| `craft.md` | Contents | core-craft.md + lookups.md | pending | |
-| `craft.md` | 1. Voice | core-craft.md + lookups.md | pending | |
-| `craft.md` | The seven craft answers | core-craft.md + lookups.md | pending | |
-| `craft.md` | 2. The three gates | core-craft.md + lookups.md | pending | |
-| `craft.md` | Gate 1 — Concrete Detail | core-craft.md + lookups.md | pending | |
-| `craft.md` | Gate 2 — Spoken Language | core-craft.md + lookups.md | pending | |
-| `craft.md` | Gate 3 — Hook | core-craft.md + lookups.md | pending | |
-| `craft.md` | 3. Structure and the arc | core-craft.md + lookups.md | pending | |
-| `craft.md` | 4. Rhyme | core-craft.md + lookups.md | pending | |
-| `craft.md` | 6. German: stress, compounds, cadence | core-craft.md + lookups.md | pending | |
-| `craft.md` | 8. Facts and numbers | core-craft.md + lookups.md | pending | |
-| `craft.md` | 9. Revision protocol | core-craft.md + lookups.md | pending | |
+| `craft.md` | Craft | core-craft.md | condensed | title/intro; old file navigation dropped |
+| `craft.md` | Contents | core-craft.md | removed | navigation; routing lives in SKILL.md |
+| `craft.md` | 1. Voice | core-craft.md §1 | condensed | voice, POV, native-German rules kept; examples trimmed |
+| `craft.md` | The seven craft answers | core-craft.md §1 | condensed | all seven answers and length numbers kept |
+| `craft.md` | 2. The three gates | core-craft.md §2 | condensed | rules kept |
+| `craft.md` | Gate 1 — Concrete Detail | core-craft.md §2 | condensed | two-detail diagnostic, sourcing order, stock-specific test kept |
+| `craft.md` | Gate 2 — Spoken Language | core-craft.md §2 | condensed | spoken-language and profanity-as-register rules kept |
+| `craft.md` | Gate 3 — Hook | core-craft.md §2 + song.md §1 | condensed | carrying line kept; candidates/repeat/sung-hook detail in song.md §1 |
+| `craft.md` | 3. Structure and the arc | core-craft.md §3 | condensed | section jobs, German word check, energy, reveal kept |
+| `craft.md` | 4. Rhyme | core-craft.md §4 + lookups.md §2 | condensed | rules in core; rhyme tables/examples in lookups §2 |
+| `craft.md` | 6. German: stress, compounds, cadence | core-craft.md §5 + lookups.md §3 | condensed | stress/compound/endings rules in core; dialect, phonetics, loanwords, inclusive forms, calques detail in lookups §3 |
+| `craft.md` | 8. Facts and numbers | core-craft.md §7 | condensed | all number rules and examples kept |
+| `craft.md` | 9. Revision protocol | core-craft.md §8 + review.md §5 | condensed | protocol kept; humanize mode in review.md §5 |
 | `delivery-lookup.md` | Delivery — lookup details | lookups.md | pending | |
 | `delivery-lookup.md` | 2. Pocket vocabulary | lookups.md | pending | |
 | `delivery-lookup.md` | Forms that usually belong to a casual or lyric voice | lookups.md | pending | |
 | `delivery-lookup.md` | Forms that are strongly colloquial or region-marked | lookups.md | pending | |
 | `delivery-lookup.md` | 7. Checklist and anti-patterns | lookups.md | pending | |
-| `delivery.md` | Delivery, flow and natural speech | core-craft.md + song.md + suno.md + lookups.md | pending | |
-| `delivery.md` | Contents | core-craft.md + song.md + suno.md + lookups.md | pending | |
-| `delivery.md` | 1. The rule: a delivery map for every song | core-craft.md + song.md + suno.md + lookups.md | pending | |
-| `delivery.md` | 3. Emotion and emphasis in the text | core-craft.md + song.md + suno.md + lookups.md | pending | |
-| `delivery.md` | From feeling to a concrete direction | core-craft.md + song.md + suno.md + lookups.md | pending | |
-| `delivery.md` | Emphasis on the page | core-craft.md + song.md + suno.md + lookups.md | pending | |
-| `delivery.md` | 4. Breath, rests and pauses | core-craft.md + song.md + suno.md + lookups.md | pending | |
-| `delivery.md` | 5. Natural German speech contractions | core-craft.md + song.md + suno.md + lookups.md | pending | |
-| `delivery.md` | Rules | core-craft.md + song.md + suno.md + lookups.md | pending | |
-| `delivery.md` | 6. Suno cues and formatting | core-craft.md + song.md + suno.md + lookups.md | pending | |
-| `delivery.md` | 8. Limits | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | Delivery, flow and natural speech | core-craft.md §6 + song.md §4 | condensed | title/intro; label note folded into core intro |
+| `delivery.md` | Contents | core-craft.md | removed | navigation; routing lives in SKILL.md |
+| `delivery.md` | 1. The rule: a delivery map for every song | core-craft.md §6 + lookups.md §5 | condensed | map fields, energy, contrast rules in core; energy definitions and feeling directions in lookups §5 |
+| `delivery.md` | 3. Emotion and emphasis in the text | core-craft.md §6 | condensed | concrete direction, one emphasis, CAPS, emotion change, no stage directions kept |
+| `delivery.md` | From feeling to a concrete direction | core-craft.md §6 | condensed | rule and four exemplar directions kept; full nine-row table dropped as examples |
+| `delivery.md` | Emphasis on the page | core-craft.md §6 | condensed | all rules kept |
+| `delivery.md` | 4. Breath, rests and pauses | core-craft.md §6 + suno.md §6 | condensed | breath/rest rules kept; notation and breath-tag detail scheduled for suno.md §6 |
+| `delivery.md` | 5. Natural German speech contractions | core-craft.md §6 + lookups.md §5 | condensed | who-speaks, one-convention, clarity, apostrophe-request rules in core; forms in lookups §5 |
+| `delivery.md` | Rules | core-craft.md §6 + lookups.md §5 | condensed | rule list condensed into core; contraction forms in lookups §5 |
+| `delivery.md` | 6. Suno cues and formatting | suno.md §6 | moved | cue/header/clean-lead rules implemented in Task 5 |
+| `delivery.md` | 8. Limits | limits.md | condensed | writing-pass limits, Suno ignore, checker cannot hear, listener claim, brief override; implemented in Task 4 |
 | `genres.md` | Genres and style prompts | genres.md | pending | |
 | `genres.md` | Contents | genres.md | pending | |
 | `genres.md` | 1. The style prompt formula | genres.md | pending | |
@@ -178,19 +178,19 @@ review artifact and is not shipped in the skill package.
 | `rap-lookup.md` | What "high skill" means | lookups.md | pending | |
 | `rap-lookup.md` | 15. What the checker can and cannot hear | lookups.md | pending | |
 | `rap-lookup.md` | 16. Suno | lookups.md | pending | |
-| `rap.md` | Rap | rap.md + lookups.md | pending | |
-| `rap.md` | How to read the labels | rap.md + lookups.md | pending | |
-| `rap.md` | Contents | rap.md + lookups.md | pending | |
-| `rap.md` | 1. The five tests | rap.md + lookups.md | pending | |
-| `rap.md` | The first four bars | rap.md + lookups.md | pending | |
-| `rap.md` | Choose the mode first | rap.md + lookups.md | pending | |
-| `rap.md` | 2. The bar | rap.md + lookups.md | pending | |
-| `rap.md` | 3. The rhyme ladder | rap.md + lookups.md | pending | |
-| `rap.md` | 8. Flow and stress | rap.md + lookups.md | pending | |
-| `rap.md` | 9. The 16 | rap.md + lookups.md | pending | |
-| `rap.md` | Three modes | rap.md + lookups.md | pending | |
-| `rap.md` | 10. Verse QA: five passes before a verse ships | rap.md + lookups.md | pending | |
-| `rap.md` | 12. German rap anti-slop | rap.md + lookups.md | pending | |
+| `rap.md` | Rap | rap.md | condensed | title/intro |
+| `rap.md` | How to read the labels | rap.md | condensed | labels and no-rulebook note kept |
+| `rap.md` | Contents | rap.md | removed | navigation; routing lives in SKILL.md |
+| `rap.md` | 1. The five tests | rap.md §1 | condensed | five tests and revision-not-ban rule kept |
+| `rap.md` | The first four bars | rap.md §2 + lookups.md §11 | condensed | bar-4 objective/counterpart/addressee rules in rap; full mode table and bar-8 exception in lookups §11 |
+| `rap.md` | Choose the mode first | rap.md §2 + lookups.md §11 | condensed | mode names in rap; listen-for/avoid tables and judging dimensions in lookups §11 |
+| `rap.md` | 2. The bar | rap.md §3 + lookups.md §11 | condensed | 16er/bar conventions in rap; syllable table and dense-line test in lookups §11 |
+| `rap.md` | 3. The rhyme ladder | rap.md §4 + lookups.md §2 | condensed | rungs and imperfect categories in rap; tables and examples in lookups §2 |
+| `rap.md` | 8. Flow and stress | rap.md §5 | condensed | flow, stress, enjambment, breath, doubletime rules kept; examples dropped |
+| `rap.md` | 9. The 16 | rap.md §6 + lookups.md §11 | condensed | modes in rap; bar-job table and delay rules in lookups §11 |
+| `rap.md` | Three modes | rap.md §6 | condensed | three modes and bar-job pointer kept |
+| `rap.md` | 10. Verse QA: five passes before a verse ships | rap.md §7 | condensed | five passes and delivery-pass rule kept; examples/fixtures note condensed |
+| `rap.md` | 12. German rap anti-slop | rap.md §8 + lookups.md §11 | condensed | costumes and AI tells in rap; tired-list detail and examples in lookups §11; exact no-ban sentence kept |
 | `review.md` | Reviewing and reworking text | review.md | pending | |
 | `review.md` | Contents | review.md | pending | |
 | `review.md` | 1. Read once without editing | review.md | pending | |
