@@ -370,13 +370,13 @@ Rejected words return only when no other word carries the rhyme.
 that one rare word improves listener response; the listener's ear decides. If the brief asks for plain street speech, the plain base wins and the pass is skipped.
 
 ### Fremdwort rhymes (short)
-Loanword rhymes work when the stress and ending match German habit; check the spoken ending, not spelling. Prefer one lifted word per stanza in a plain German base; avoid stacked Anglicisms and fake-shine vocabulary (`Schicksal`, `Ewigkeit`, `Seele`). Fremdwort rhyme families and full word lists: original `wortschatz.md` §3–4 are retired in 6.0; use the rhyme tables in §2 and verify stress with `rhyme_lab.py --g2p phonemizer` (optional) or your ear.
+Loanword rhymes work when the stress and ending match German habit; check the spoken ending, not spelling. Prefer one lifted word per stanza in a plain German base; avoid stacked Anglicisms and fake-shine vocabulary (`Schicksal`, `Ewigkeit`, `Seele`). For rhyme families, use the tables in §2 and verify stress with `rhyme_lab.py --g2p phonemizer` (optional) or your ear.
 
 ## 7. Voice cues
 
 ### 1. Why the default voice drifts
 
-Leaving STYLE free does not mean no voice. `German rap` alone reaches for the genre prior: deep booming bass/baritone, gravelly growl, heavy vibrato, autotune/melodic rap, posturing. *(Practice; writer's impression from other runs, 2026-12-25 - not a measured default. The six-direction test in §6 started from an empty STYLE and its base was mid-register, dry and conversational; do not read the list above as that test's result.)* Steer with positive mid-register/tenor words and put the clichés in EXCLUDE if you hear the drift. Never name an artist in STYLE, lyrics or the song title (Suno moderation may block or replace artist names; see `style-reference.md`). Text cues steer register, delivery and rough timbre inside one voice family; they do not create an individual vocal colour - for that see §6 (voice references).
+Leaving STYLE free does not mean no voice. `German rap` alone reaches for the genre prior: deep booming bass/baritone, gravelly growl, heavy vibrato, autotune/melodic rap, posturing. *(Practice; writer's impression from other runs, 2026-12-25 - not a measured default. The six-direction test in §6 started from an empty STYLE and its base was mid-register, dry and conversational; do not read the list above as that test's result.)* Steer with positive mid-register/tenor words and put the clichés in EXCLUDE if you hear the drift. Never name an artist in STYLE, lyrics or the song title (Suno moderation may block or replace artist names; see §8). Text cues steer register, delivery and rough timbre inside one voice family; they do not create an individual vocal colour - for that see §6 (voice references).
 
 ### 2. The axes
 
@@ -391,7 +391,7 @@ Leaving STYLE free does not mean no voice. `German rap` alone reaches for the ge
 
 Put the voice core into the section header cue or the genre line; STYLE follows the normal rules (`suno.md` §4/§9) and can carry a short voice phrase. Do not leave STYLE empty in a normal package; for the opt-in lean-STYLE experiment see `suno.md` §4.
 
-All six directions are **writer-side mnemonics and judgement, not verified artist profiles**; only the general finding in §6 was tested. If the user names an artist or asks to sound like one, route through `style-reference.md` first; never paste the name into a prompt.
+All six directions are **writer-side mnemonics and judgement, not verified artist profiles**; only the general finding in §6 was tested. If the user names an artist or asks to sound like one, route through §8 first; never paste the name into a prompt.
 
 1. **Bright nasal tenor, battle** *(direction: Savas)* - bright, nasal, biting,
    forward. `dry close-mic, bright nasal tenor, crisp biting consonants, punchy forward battle-rap delivery` `[Verse: dry close-mic, bright nasal tenor, punchy, high energy]`
@@ -424,7 +424,7 @@ Use as the wide EXCLUDE for a voice test; drop terms the brief actually wants (a
   `ad-libs` in STYLE or header (`suno.md` §4).
 - A crew: give each section its own voice words, keep them identical on
   repeats.
-- **Header caveat:** `known-issues.md` records an unexpected duet when a
+- **Header caveat:** `limits.md` records an unexpected duet when a
   persona/direction section header was used on v6.1; if a render adds unasked voices, test plain section headers before attributing it to the voice cue. Header voice cues are practice, not a guarantee.
 
 ## 8. Artist and song techniques

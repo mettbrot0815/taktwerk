@@ -47,7 +47,7 @@ normalization commit (fixture EOF + sources line endings).
 
 | File | cl100k_base tokens | Budget |
 |---|---|---|
-| `SKILL.md` (whole file) | 2,994 | 3,000 |
+| `SKILL.md` (whole file) | 2,995 | 3,000 |
 | `core-craft.md` | 2,799 | 2,800 |
 | `rap.md` | 1,500 | 1,500 |
 | `song.md` | 1,160 | 1,200 |
@@ -55,13 +55,15 @@ normalization commit (fixture EOF + sources line endings).
 | `suno.md` | 6,477 | 6,500 |
 | `anti-slop.md` | 2,490 | 2,500 |
 | `genres.md` | 3,993 | 4,000 |
-| `lookups.md` | 11,998 | 12,000 |
+| `lookups.md` | 11,964 | 12,000 |
 | `limits.md` | 1,796 | 1,800 |
-| `sources.md` | 16,317 | 16,500 |
+| `sources.md` | 16,316 | 16,500 |
 
-Default rap pack = SKILL + `core-craft.md` + `rap.md` = **7,293** (limit 7,500).
-Default song pack = SKILL + `core-craft.md` + `song.md` = **6,953** (limit 7,500).
-Shipped total = SKILL + 10 references = **54,522** (ceiling 54,800; from 109,605).
+Default rap pack = SKILL + `core-craft.md` + `rap.md` = **7,294** (limit 7,500).
+Default song pack = SKILL + `core-craft.md` + `song.md` = **6,954** (limit 7,500).
+Shipped total = SKILL + 10 references = **54,488** (ceiling 54,800; from 109,605).
+Final review removed three stale in-text file names from `lookups.md` and refreshed
+the manifest; counts above are the final tree.
 The project validator enforces all of these in `--project --tokens` mode.
 
 ## Scenario measurements

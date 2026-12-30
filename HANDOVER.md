@@ -44,9 +44,9 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
   short-list spot checks; `clean` is not quality. Core stdlib Python 3.12+;
   optional tools Windows + Python 3.13; Windows official, Linux experimental,
   macOS unsupported; no host certification.
-- **DEEP load (6.0.0):** SKILL.md 2,994 whole-file; default writing pack
-  (`SKILL.md` + `core-craft.md` + `rap.md`) **7,293** cl100k tokens (18,038 in
-  5.29.0; -59.6%); total shipped (SKILL + ten refs) **54,522** (from 109,605;
+- **DEEP load (6.0.0):** SKILL.md 2,995 whole-file; default writing pack
+  (`SKILL.md` + `core-craft.md` + `rap.md`) **7,294** cl100k tokens (18,038 in
+  5.29.0; -59.6%); total shipped (SKILL + ten refs) **54,488** (from 109,605;
   -50.3%). Task-routed packs replace the four-file default; reader and 25-item
   checklist optional. Five fresh-reader runs traced `Hektor`: original/v2–v3
   REVISE without hard errors, v4 found one hard grammar error, v5 fixed it and
