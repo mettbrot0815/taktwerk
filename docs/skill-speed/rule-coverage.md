@@ -62,9 +62,9 @@ review artifact and is not shipped in the skill package.
 | `audit-checklist.md` | How to report | review.md §4 | condensed | PASS/FAIL/N/A, one line per FAIL, no score kept |
 | `audit-checklist.md` | Calibration — 2026-12-13 | review.md §4 | removed | historical calibration of retired 114-item list |
 | `craft-lookup.md` | Craft — lookup details | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
-| `craft-lookup.md` | No idea yet | — | dropped in 6.0.0 | missing from lookups.md; found empty during 2026-12-30 fresh-context validation; restore/condense in 6.0.1 |
-| `craft-lookup.md` | Bars, not just characters | — | dropped in 6.0.0 | missing from lookups.md; found empty during 2026-12-30 fresh-context validation; restore/condense in 6.0.1 |
-| `craft-lookup.md` | The German names | — | dropped in 6.0.0 | missing from lookups.md; found empty during 2026-12-30 fresh-context validation; restore/condense in 6.0.1 |
+| `craft-lookup.md` | No idea yet | lookups.md §1 | restored | condensed into 6.0.1 §1 (three moves; rejected-start question kept) |
+| `craft-lookup.md` | Bars, not just characters | lookups.md §1 | restored | condensed into 6.0.1 §1 (bar/character math, ceiling, punchline default) |
+| `craft-lookup.md` | The German names | lookups.md §1 | restored | condensed into 6.0.1 §1 (German terms in prose) |
 | `craft-lookup.md` | 5. Prosody (does it sing?) | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
 | `craft-lookup.md` | Melody first (Topline) | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
 | `craft-lookup.md` | Registers | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |

@@ -18,7 +18,7 @@ From the public repo, with the [Skills CLI](https://github.com/vercel-labs/skill
 (needs Node.js >=22.20):
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v6.0.0 --global
+npx skills add mettbrot0815/taktwerk@v6.0.1 --global
 ```
 
 To follow `main` instead of the pinned release (not recommended for a stable setup): `npx skills add mettbrot0815/taktwerk --global`.
@@ -97,7 +97,7 @@ then replace the whole `taktwerk` folder. Do not merge old and new files.
 **With the Skills CLI.**
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v6.0.0 --global
+npx skills add mettbrot0815/taktwerk@v6.0.1 --global
 ```
 
 A release tag is reproducible; omit the tag only if you intend to track `main`.
