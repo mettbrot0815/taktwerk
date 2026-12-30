@@ -177,7 +177,11 @@ is issue-only: never push work to its `main`.
    the tree holds unrelated work.
 9. Push the feature branch and open a pull request. Merge only after CI and
    review pass; keep `main` as the tested release line. The repo is public;
-   testers install from the link after merge.
+   testers install from the link after merge. Batch by default: one PR per
+   coherent change or work session (docs, CHANGELOG/HANDOVER, evidence
+   together); no record-only PRs. Version bumps land per shipped change; tags
+   and releases are cut at batch boundaries (target at most one per week;
+   hotfixes exempt).
 10. If the skill is installed elsewhere as a **copy** (not a junction), refresh
     that copy. A junction/symlink needs nothing.
 

@@ -156,8 +156,15 @@ Choose one, and write down why:
 
 **Cadence:** batch fixes into a release when a user-visible set is complete.
 Do not cut a tag for every wording change; keep the release PR, tag and
-evidence update together. Keep `HANDOVER.md` to one page and move history to
-`CHANGELOG.md` or `archive/`.
+evidence update together. Version bumps still land per shipped change; tags
+and releases target at most one per week (hotfixes exempt). `check_update.py`
+compares against `main` and is advisory. Keep `HANDOVER.md` to one page and
+move history to `CHANGELOG.md` or `archive/`.
+
+**CI:** required checks remain `checks (windows-latest)`, `optional-tools`,
+`portability (ubuntu-latest)` and `secret-scan`. The optional docs-only skip of
+`optional-tools` is **not enabled**: it is a required status check, and any
+path filter needs a test PR proving the check still reports green first.
 
 1. Continue public work-in-progress, no tag.
 2. Verified maintenance release: tag and GitHub Release as an ordinary release;

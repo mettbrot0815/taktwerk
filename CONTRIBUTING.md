@@ -1,8 +1,11 @@
 # Contributing
 
 Taktwerk is an unfinished public project. For a bug, a wrong claim or a genre correction, open
-an issue first. For a code or reference change, keep it small and one concern
-per commit.
+an issue first. For a code or reference change, one PR per coherent change or work
+session; commits stay one concern each. Bundle docs, CHANGELOG/HANDOVER and
+evidence updates in the same PR - no record-only PRs. Releases are batched:
+version bumps land per shipped change, tags/releases at batch boundaries
+(target at most one per week; hotfixes exempt).
 
 Read `AGENTS.md` for the repository map, the fact / practice / judgement rule,
 the layout rules and the full verification list.

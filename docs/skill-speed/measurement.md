@@ -78,4 +78,19 @@ rate-limit condition); recorded as a gap, not as a pass.
 
 ## Maintainer loop after batching
 
-To be recorded in Task 11.
+Baseline (2026-12-30): 87 PRs merged in 7 days; 123 commits since 2026-12-24;
+67 commits on 2026-12-29; 42 tags in 8 days; validate workflow ~68-79 s. Rules
+landed 2026-12-30 (maintainer-only, no shipped change): one PR per coherent
+change/work session, docs/CHANGELOG/HANDOVER/evidence bundled; batched release
+tags (target <= 1/week, hotfixes exempt); version bumps still land per shipped
+change; `scripts/check_all.py` plus its CI self-test; HANDOVER updated once per
+batch. Required checks/ruleset unchanged; optional docs-only `optional-tools`
+skip not enabled.
+
+7-day follow-up commands (record observations to date only; do not claim targets
+until the window has elapsed): `gh pr list --repo mettbrot0815/taktwerk --state
+merged -L 200 --json mergedAt`, `git log --since=<date> --oneline`,
+`gh release list --repo mettbrot0815/taktwerk -L 20`,
+`gh run list --repo mettbrot0815/taktwerk --workflow validate.yml -L 10`.
+Status on 2026-12-30: 7-day target window not yet elapsed; baseline recorded,
+targets pending measurement.

@@ -10,6 +10,12 @@
 
 ## Unreleased
 
+- **Maintainer loop batching (2026-12-30, maintainer-only, no shipped change):**
+  one PR per coherent change/work session with docs/evidence alongside; tags
+  and releases batched (target <= 1/week, hotfixes exempt) while version bumps
+  still land per shipped change; `scripts/check_all.py` runs checks-job commands
+  plus pre-commit and is self-tested in CI. No change to required checks or
+  ruleset; optional docs-only `optional-tools` skip not enabled.
 - **Owner-approved 6.0 speed-restructure exception (2026-12-30):** the owner
   approved the task-routed reference restructure, token budgets, DEEP
   brief/reader/evidence changes and maintainer batching toward the 6.0 targets.
@@ -118,10 +124,9 @@
   four-field evidence block; single checker pass after draft; one revision pass.
   QUICK, L0–L3, check-is-not-a-rewrite, consent/spend, render read-back and
   honesty/support limits unchanged. No native, performance or better-songs claim.
-- **Maintainer loop (separate 6.0 batch):** one PR per coherent change; batched
-  release tags (target <= 1/week, hotfixes exempt); `scripts/check_all.py`
-  local check runner; Ledger discipline HANDOVER once per batch. No change to
-  required checks/ruleset; optional docs-only skip not enabled.
+- **Maintainer loop:** batched PRs/releases and `scripts/check_all.py` landed as
+  a maintainer-only change (see Unreleased); no change to required checks or
+  ruleset.
 - **Evidence:** baseline in `docs/skill-speed/measurement.md`; coverage map
   `docs/skill-speed/rule-coverage.md`; spec/plan under `docs/superpowers/`.
   Fresh-context post-change scenarios and reader regression were not run due

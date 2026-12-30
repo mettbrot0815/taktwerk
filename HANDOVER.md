@@ -80,8 +80,10 @@ optional tools or evaluators are covered.
 
 - **Speed restructure (2026-12-30):** reference/workflow/maintainer work under
   `docs/superpowers/` and `docs/skill-speed/` (spec, plan, coverage map,
-  measurement). Open: merge/release 6.0.0, fresh-context post-change benchmark
-  and reader regression when quota allows, Phase 2 maintainer PR.
+  measurement). Implemented on `skill-speed-6-0`: 6.0.0 restructure, batched
+  PR/release rules, `scripts/check_all.py`; docs-only `optional-tools` skip not
+  enabled (required check). Open: merge/release 6.0.0, fresh-context post-change
+  benchmark and reader regression when quota allows.
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
   A10, A11 completed; A6 broad in 5.29.0; A8 closed on lead self-check only;
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10
