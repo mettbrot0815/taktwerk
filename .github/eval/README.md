@@ -72,6 +72,15 @@ topic words are not in the checker's slop/abstract lists. Run
 `python .github/eval/anti-slop-guard/check_anti_slop_guard.py` and `--self-test`;
 CI runs both.
 
+## Lyric-quality pilot — draft (2026-12-30)
+
+Draft only: [text-only pre-registration](LYRIC-QUALITY-PREREG-2026-12.md) and
+[reader rubric](LYRIC-QUALITY-RUBRIC-2026-12.md) for a blind native-reader study
+of written lyrics (Taktwerk DEEP vs neutral baseline; 10 briefs, 60 text samples,
+3 readers, 30 forced choices). Not frozen, no samples generated, no readers
+recruited, no spend. Suno renders/audio are explicitly out of scope: Taktwerk
+prepares the written package; Suno's downstream behaviour is not lyric quality.
+
 ## Should load
 
 The mode follows `SKILL.md`: **DEEP** is the default for new full songs
