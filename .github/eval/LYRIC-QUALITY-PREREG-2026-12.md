@@ -75,7 +75,11 @@ DSH subagents must not generate study samples; DSH may be used only for local
 orchestration outside the generation process.
 
 Model route: both arms and all 60 samples use one route, chosen before generation and
-recorded in `run-meta.json`. Primary route (OpenCode CLI, owner-accessible):
+recorded in `run-meta.json`. **Route selected for this run before generation (amended
+2026-12-30T15:34Z): the free OpenCode route `opencode/deepseek-v4.1-flash-free` for
+both arms and all 60 samples**, to keep $0 spend and avoid owner-plan token use; the
+`opencode-go` primary route is not used in this run. Primary route (OpenCode CLI,
+owner-accessible):
 `opencode-go/deepseek-v4.1-flash`. Required free fallback (OpenCode CLI):
 `opencode/deepseek-v4.1-flash-free` — verified in `opencode models` (OpenCode 2.7.0)
 and by a minimal cost-0 call on 2026-12-30. If the primary route is unavailable or
@@ -291,11 +295,13 @@ timestamp and reason. Once generation starts, briefs, sample count, metrics and 
 do not change; any protocol deviation is reported and restarts the affected part.
 
 - **2026-12-30T15:26Z — model route and harness corrected before generation (no samples generated).** The original freeze pinned DSH's owner-only `opencode-go/deepseek-v4.1-flash`, which is not portable and cannot reach the free OpenCode model inside DSH. Study generation therefore runs through the OpenCode CLI: primary route `opencode-go/deepseek-v4.1-flash` via OpenCode, with required free fallback `opencode/deepseek-v4.1-flash-free` via OpenCode. DSH subagents are excluded from study generation. The free fallback was verified with OpenCode 2.7.0 model listing and a cost-0 minimal call on 2026-12-30. No samples exist, so no restart is needed; target, briefs, rubric, design, bands and budget are unchanged.
+- **2026-12-30T15:34Z — free OpenCode route selected before generation (no samples generated).** All 60 samples use `opencode/deepseek-v4.1-flash-free` via OpenCode CLI for both arms, keeping the study at $0 and avoiding owner-plan token use. The OpenCode global skill copy was updated to pinned Taktwerk 6.0.2 (39 files, validator valid) and a preflight confirmed the `skill` tool loaded 6.0.2; `opencode models` lists the free route and a cost-0 call succeeded. DSH remains excluded; briefs, rubric, target, bands and budget unchanged.
 
 ## 11. Run checklist
 
 - [x] Owner delegated decisions/preparation; $0 budget and unpaid-independent-reader route decided and frozen 2026-12-30.
-- [x] Target tag/commit/manifest frozen; OpenCode CLI harness selected; free OpenCode fallback verified; DSH excluded from study generation; exact prompts frozen.
+- [x] Target tag/commit/manifest frozen; OpenCode CLI harness selected; free OpenCode route selected for all 60 samples (2026-12-30T15:34Z); DSH excluded from study generation; exact prompts frozen.
+- [x] OpenCode global skill copy updated to pinned 6.0.2 and preflight verified (`skill` tool loaded version 6.0.2).
 - [x] Briefs Q01–Q10 frozen; this file and rubric committed with recorded hashes.
 - [ ] Pinned 6.0.2 skill installed in OpenCode skill discovery and verified; one route/model chosen for all 60 samples and recorded.
 - [ ] 60 samples generated (3 takes × 2 arms × 10 briefs); all kept; 429/retries logged.
