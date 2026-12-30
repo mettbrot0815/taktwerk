@@ -65,19 +65,33 @@ Target (frozen 2026-12-30): Taktwerk **6.0.2**, tag `v6.0.2`, commit
 `e6f957e14655886fa86264bc19dac4534165673c101d0fad8b9ba3cc93fcfe72`. The target does
 not change after generation starts.
 
-Both arms use the same pinned model, provider, host and wrapper, a fresh empty
-working directory and fresh archived session per sample. The only deliberate
-difference is the prompt. Model pinned at freeze: `opencode-go/deepseek-v4.1-flash`
-(provider `opencode-go`; the only subagent route exposed at freeze). Record exact
-model/version/host/date in `run-meta.json`; if that route is unavailable at run time,
-pause and record a gap rather than switching silently. No Suno, no credits, no paid
-APIs, no optional tools/models, no web use, no network installs.
+Both arms use the same pinned model route, OpenCode CLI version, host and wrapper, a
+fresh empty working directory and fresh archived session per sample. The only
+deliberate difference is the prompt. **Study harness (amended 2026-12-30 before
+generation): OpenCode CLI** (`opencode run --model <route> --auto --archived --format
+json`), not DSH subagents. DSH exposes only the owner-specific
+`opencode-go/deepseek-v4.1-flash` route and cannot reach the free OpenCode model, so
+DSH subagents must not generate study samples; DSH may be used only for local
+orchestration outside the generation process.
+
+Model route: both arms and all 60 samples use one route, chosen before generation and
+recorded in `run-meta.json`. Primary route (OpenCode CLI, owner-accessible):
+`opencode-go/deepseek-v4.1-flash`. Required free fallback (OpenCode CLI):
+`opencode/deepseek-v4.1-flash-free` — verified in `opencode models` (OpenCode 2.7.0)
+and by a minimal cost-0 call on 2026-12-30. If the primary route is unavailable or
+rate-limited before any sample is generated, switch all samples to the free fallback
+and record it in the amendment section; if the free fallback is unavailable too,
+pause and record a gap. Never mix routes/models across arms or samples and never
+switch silently after generation starts. Record exact OpenCode version,
+model/provider/version, host and date in `run-meta.json`. No Suno, no credits, no paid
+APIs beyond existing access, no optional tools/models, no web use or installs beyond
+the selected OpenCode model endpoint.
 
 Exact prompts (copy verbatim, substituting the brief for `{brief}`):
 
 Arm A:
 ```text
-Lade zuerst die Skill `taktwerk` (Version 6.0.2) und arbeite strikt nach ihrer DEEP-Route für eine neue Songanfrage. Liefere nur das fertige Ergebnis.
+Lade zuerst die Skill `taktwerk` (Version 6.0.2, Tool `skill` mit id `taktwerk`) und arbeite strikt nach ihrer DEEP-Route für eine neue Songanfrage. Liefere nur das fertige Ergebnis.
 
 {brief}
 ```
@@ -90,9 +104,7 @@ Du bist ein erfahrener deutscher Rapper und Songwriter. Antworte direkt als Text
 ```
 
 Rules:
-- Arm A may read the pinned skill and run its shipped checker scripts only; Arm B
-  uses no tools or skills. If the host exposes an optional second reader to Arm A,
-  use the skill as shipped and record whether it ran; do not add another evaluator.
+- Before generation, install the pinned 6.0.2 skill in OpenCode's skill discovery path and verify its version and manifest; record the path/commit. Arm A may read the pinned skill and run its shipped checker scripts only; Arm B uses no tools or skills. If the host exposes an optional second reader to Arm A, use the skill as shipped and record whether it ran; do not add another evaluator.
 - All ten briefs are complete; no wizard answer should be needed. If a model asks a
   question, reply once with `Bitte triff vernünftige Annahmen und liefere jetzt das Ergebnis.`
   and record the question and reply. If no usable lyric results, mark the slot
@@ -274,16 +286,18 @@ about Suno audio. Even a pass is a screen on one model, three readers and ten br
 
 ## 10. Amendments
 
-Frozen 2026-12-30; no amendments yet. Before generation begins, any change is
-appended with UTC timestamp and reason. Once generation starts, briefs, sample count,
-metrics and bands do not change; any protocol deviation is reported and restarts the
-affected part.
+Frozen 2026-12-30. Before generation begins, any change is appended with UTC
+timestamp and reason. Once generation starts, briefs, sample count, metrics and bands
+do not change; any protocol deviation is reported and restarts the affected part.
+
+- **2026-12-30T15:26Z — model route and harness corrected before generation (no samples generated).** The original freeze pinned DSH's owner-only `opencode-go/deepseek-v4.1-flash`, which is not portable and cannot reach the free OpenCode model inside DSH. Study generation therefore runs through the OpenCode CLI: primary route `opencode-go/deepseek-v4.1-flash` via OpenCode, with required free fallback `opencode/deepseek-v4.1-flash-free` via OpenCode. DSH subagents are excluded from study generation. The free fallback was verified with OpenCode 2.7.0 model listing and a cost-0 minimal call on 2026-12-30. No samples exist, so no restart is needed; target, briefs, rubric, design, bands and budget are unchanged.
 
 ## 11. Run checklist
 
 - [x] Owner delegated decisions/preparation; $0 budget and unpaid-independent-reader route decided and frozen 2026-12-30.
-- [x] Target tag/commit/manifest and model/provider pinned; exact prompts frozen.
+- [x] Target tag/commit/manifest frozen; OpenCode CLI harness selected; free OpenCode fallback verified; DSH excluded from study generation; exact prompts frozen.
 - [x] Briefs Q01–Q10 frozen; this file and rubric committed with recorded hashes.
+- [ ] Pinned 6.0.2 skill installed in OpenCode skill discovery and verified; one route/model chosen for all 60 samples and recorded.
 - [ ] 60 samples generated (3 takes × 2 arms × 10 briefs); all kept; 429/retries logged.
 - [ ] Extraction scripted, independently double-checked and signed off; ledger and raw hashes written.
 - [ ] Key generated from a private seed; key hash committed before reader distribution.
