@@ -124,8 +124,16 @@ new scope.
   (51/60 clean, 9 shape deviations flagged, all Arm B). Open: independent
   second-person extraction sign-off, manual flagged-sample cleanup, evidence
   archival, key, packs and reader recruitment; no readers yet; study not run. If
-  <3 eligible readers, stays not run. Suno render/audio outcomes are downstream and
-  excluded; no better-songs claim.
+  <3 eligible readers, stays not run. **Recommended next:** independently re-check
+  extraction first, resolving the 9 flagged Arm B shape deviations conservatively
+  (delete only non-lyric labels/cues/annotations with every deletion recorded;
+  never drop actual lyric words just to fit counts), then archive the signed
+  ledger/evidence. Only then build key/packs and confirm three eligible unpaid
+  independent German-native readers; treat that as the go/no-go gate (if <3,
+  leave not run; no LLM/TTS/paid substitutes). Decode only after all return; do
+  not mix models/routes or rerun generation (extra model inputs are a separate
+  study). Suno render/audio outcomes are downstream and excluded; no better-songs
+  claim.
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
   A10, A11 completed; A6 broad in 5.29.0; A8 closed on lead self-check only;
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10
