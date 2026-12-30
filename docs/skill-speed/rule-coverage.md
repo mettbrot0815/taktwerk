@@ -99,50 +99,50 @@ review artifact and is not shipped in the skill package.
 | `delivery.md` | Rules | core-craft.md §6 + lookups.md §5 | condensed | rule list condensed into core; contraction forms in lookups §5 |
 | `delivery.md` | 6. Suno cues and formatting | suno.md §6 | moved | cue/header/clean-lead rules implemented in Task 5 |
 | `delivery.md` | 8. Limits | limits.md | condensed | writing-pass limits, Suno ignore, checker cannot hear, listener claim, brief override; implemented in Task 4 |
-| `genres.md` | Genres and style prompts | genres.md | pending | |
-| `genres.md` | Contents | genres.md | pending | |
-| `genres.md` | 1. The style prompt formula | genres.md | pending | |
-| `genres.md` | 2. Descriptor vocabulary | genres.md | pending | |
-| `genres.md` | 3. Genre cards | genres.md | pending | |
-| `genres.md` | Oi! / street punk | genres.md | pending | |
-| `genres.md` | Hardcore punk / D-beat | genres.md | pending | |
-| `genres.md` | Pop-punk / emo | genres.md | pending | |
-| `genres.md` | Arena rock / stadium anthem | genres.md | pending | |
-| `genres.md` | Thrash / speed metal | genres.md | pending | |
-| `genres.md` | Nu-metal | genres.md | pending | |
-| `genres.md` | Doom / funeral doom | genres.md | pending | |
-| `genres.md` | Post-rock | genres.md | pending | |
-| `genres.md` | Industrial / NDH | genres.md | pending | |
-| `genres.md` | Synth-pop / new wave | genres.md | pending | |
-| `genres.md` | Deutschpop | genres.md | pending | |
-| `genres.md` | Deutschrock | genres.md | pending | |
-| `genres.md` | Hamburger Schule | genres.md | pending | |
-| `genres.md` | Neue Deutsche Welle | genres.md | pending | |
-| `genres.md` | Eurodance / rave | genres.md | pending | |
-| `genres.md` | Schlager | genres.md | pending | |
-| `genres.md` | Partyschlager / Ballermann | genres.md | pending | |
-| `genres.md` | Karneval / Kölsche Musik | genres.md | pending | |
-| `genres.md` | Deutschrap | genres.md | pending | |
-| `genres.md` | Piano ballad | genres.md | pending | |
-| `genres.md` | Boom-bap | genres.md | pending | |
-| `genres.md` | Trap | genres.md | pending | |
-| `genres.md` | G-funk | genres.md | pending | |
-| `genres.md` | Horrorcore | genres.md | pending | |
-| `genres.md` | Drum'n'bass | genres.md | pending | |
-| `genres.md` | House / techno | genres.md | pending | |
-| `genres.md` | Gabber / hardstyle | genres.md | pending | |
-| `genres.md` | Synthwave | genres.md | pending | |
-| `genres.md` | Lo-fi / bedroom pop | genres.md | pending | |
-| `genres.md` | Outlaw country | genres.md | pending | |
-| `genres.md` | Folk / singer-songwriter | genres.md | pending | |
-| `genres.md` | Blues / swing | genres.md | pending | |
-| `genres.md` | Ska / reggae | genres.md | pending | |
-| `genres.md` | Dark cabaret / waltz | genres.md | pending | |
-| `genres.md` | Cinematic / orchestral | genres.md | pending | |
-| `genres.md` | Mittelalter-Rock | genres.md | pending | |
-| `genres.md` | 4. Choosing a BPM | genres.md | pending | |
-| `genres.md` | 5. Exclude field | genres.md | pending | |
-| `genres.md` | 6. Adapting an existing song to another genre | genres.md | pending | |
+| `genres.md` | Genres and style prompts | genres.md §1-§6 | condensed | formula/vocab/cards/BPM/Exclude/adapting kept |
+| `genres.md` | Contents | x | removed | navigation |
+| `genres.md` | 1. The style prompt formula | genres.md §1 | condensed | six-slot formula, scene menu and Suno rules kept |
+| `genres.md` | 2. Descriptor vocabulary | genres.md §2 | condensed | representative vocabulary kept |
+| `genres.md` | 3. Genre cards | genres.md §3 | condensed | 36 cards kept with proof strings, one rule line and Exclude |
+| `genres.md` | Oi! / street punk | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Hardcore punk / D-beat | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Pop-punk / emo | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Arena rock / stadium anthem | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Thrash / speed metal | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Nu-metal | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Doom / funeral doom | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Post-rock | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Industrial / NDH | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Synth-pop / new wave | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Deutschpop | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Deutschrock | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Hamburger Schule | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Neue Deutsche Welle | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Eurodance / rave | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Schlager | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Partyschlager / Ballermann | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Karneval / Kölsche Musik | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Deutschrap | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Piano ballad | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Boom-bap | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Trap | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | G-funk | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Horrorcore | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Drum'n'bass | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | House / techno | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Gabber / hardstyle | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Synthwave | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Lo-fi / bedroom pop | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Outlaw country | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Folk / singer-songwriter | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Blues / swing | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Ska / reggae | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Dark cabaret / waltz | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Cinematic / orchestral | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | Mittelalter-Rock | genres.md §3 | condensed | card kept; proof string, one rule line, Exclude |
+| `genres.md` | 4. Choosing a BPM | genres.md §4 | condensed | table kept |
+| `genres.md` | 5. Exclude field | genres.md §5 | condensed | examples and negation note kept |
+| `genres.md` | 6. Adapting an existing song to another genre | genres.md §6 | condensed | five steps compacted |
 | `german-rap-quality.md` | German rap quality | review.md §2 | condensed | title/intro |
 | `german-rap-quality.md` | Contents | review.md §2 | removed | navigation |
 | `german-rap-quality.md` | 1. The quality order | review.md §2 | condensed | quality order kept; intro compressed |
@@ -246,45 +246,45 @@ review artifact and is not shipped in the skill package.
 | `subagent-review.md` | How to use the answer | review.md §3 | condensed | partial-reply, pending-delivery and re-run rules kept |
 | `subagent-review.md` | Hosts | review.md §3 | condensed | no-subagent/host-failure fallback kept |
 | `subagent-review.md` | Limits | review.md §3 | condensed | witness-not-native-ear limits kept |
-| `suno-workflows.md` | Suno workflows: generate, fix, hand over | suno.md | pending | |
-| `suno-workflows.md` | Contents | suno.md | pending | |
-| `suno-workflows.md` | 1. Pick the path before generating | suno.md | pending | |
-| `suno-workflows.md` | 2. Generate and judge | suno.md | pending | |
-| `suno-workflows.md` | Listen in this order | suno.md | pending | |
-| `suno-workflows.md` | A/B without fooling yourself | suno.md | pending | |
-| `suno-workflows.md` | Take log | suno.md | pending | |
-| `suno-workflows.md` | 3. Fix without rerolling | suno.md | pending | |
-| `suno-workflows.md` | Feedback after a render: version 2 | suno.md | pending | |
-| `suno-workflows.md` | 4. Voices, Personas, Studio, MCP | suno.md | pending | |
-| `suno-workflows.md` | The render gate (every generation) | suno.md | pending | |
-| `suno-workflows.md` | The exact-text delivery gate | suno.md | pending | |
-| `suno-workflows.md` | 5. Pronunciation and performance copy | suno.md | pending | |
-| `suno-workflows.md` | 6. Troubleshooting | suno.md | pending | |
-| `suno-workflows.md` | 7. Render packages for someone else's account | suno.md | pending | |
-| `suno-workflows.md` | `jobs.json` | suno.md | pending | |
-| `suno-workflows.md` | Runbook rules | suno.md | pending | |
-| `suno-workflows.md` | 8. Plans, downloads, rights | suno.md | pending | |
-| `suno-workflows.md` | 9. Free-plan realities | suno.md | pending | |
-| `suno.md` | Suno: models, fields, tags, settings | suno.md | pending | |
-| `suno.md` | Contents | suno.md | pending | |
-| `suno.md` | 1. Models and plans | suno.md | pending | |
-| `suno.md` | v6.1 notes (reported, checked 2026-12-14) | suno.md | pending | |
-| `suno.md` | Clean single-lead checklist on v6.1 (default; practice; unvalidated) | suno.md | pending | |
-| `suno.md` | 2. Simple mode vs Custom (Advanced) mode | suno.md | pending | |
-| `suno.md` | Writing a Simple-mode request | suno.md | pending | |
-| `suno.md` | 3. Fields and limits | suno.md | pending | |
-| `suno.md` | 4. Style prompt | suno.md | pending | |
-| `suno.md` | What v6 renders reliably **(reported)** | suno.md | pending | |
-| `suno.md` | Optional experiment: lean STYLE, detail in lyric cues, wide EXCLUDE (own-run practice 2026-12-24/25) | suno.md | pending | |
-| `suno.md` | 5. Sliders and settings | suno.md | pending | |
-| `suno.md` | 6. Lyrics field and section tags | suno.md | pending | |
-| `suno.md` | Tag vocabulary that survives reports | suno.md | pending | |
-| `suno.md` | Directed headers | suno.md | pending | |
-| `suno.md` | Hardness meter (wizard Q3, rap and rock only): translating the number | suno.md | pending | |
-| `suno.md` | Repeat shorthand does not work | suno.md | pending | |
-| `suno.md` | 7. Parentheses and typography | suno.md | pending | |
-| `suno.md` | 8. Exclude | suno.md | pending | |
-| `suno.md` | 9. Pre-flight checklist | suno.md | pending | |
+| `suno-workflows.md` | Suno workflows: generate, fix, hand over | suno.md §10 | condensed | merged into §10 |
+| `suno-workflows.md` | Contents | x | removed | navigation |
+| `suno-workflows.md` | 1. Pick the path before generating | suno.md §10 | condensed | path list kept |
+| `suno-workflows.md` | 2. Generate and judge | suno.md §10 | condensed | judging/listen/A-B/take-log rules kept in compact form |
+| `suno-workflows.md` | Listen in this order | suno.md §10 | condensed | order kept |
+| `suno-workflows.md` | A/B without fooling yourself | suno.md §10 | condensed | rules kept |
+| `suno-workflows.md` | Take log | suno.md §10 | condensed | columns kept; examples dropped |
+| `suno-workflows.md` | 3. Fix without rerolling | suno.md §10 | condensed | paths kept compactly |
+| `suno-workflows.md` | Feedback after a render: version 2 | suno.md §10 | condensed | v2 full-package rule kept |
+| `suno-workflows.md` | 4. Voices, Personas, Studio, MCP | suno.md §10 + limits.md §4 | condensed | paths/feature limits kept; MCP mapping kept in §10 |
+| `suno-workflows.md` | The render gate (every generation) | suno.md §10 | condensed | six gate rules kept |
+| `suno-workflows.md` | The exact-text delivery gate | suno.md §10 | condensed | mapping, hash, read-back, deviation rules kept |
+| `suno-workflows.md` | 5. Pronunciation and performance copy | suno.md §11 | condensed | core pronunciation rules kept |
+| `suno-workflows.md` | 6. Troubleshooting | suno.md §10 | condensed | first-fix list kept compactly |
+| `suno-workflows.md` | 7. Render packages for someone else's account | suno.md §10 | condensed | jobs.json/runbook kept compactly |
+| `suno-workflows.md` | `jobs.json` | suno.md §10 | condensed | jobs/runbook rules kept compactly |
+| `suno-workflows.md` | Runbook rules | suno.md §10 | condensed | jobs/runbook rules kept compactly |
+| `suno-workflows.md` | 8. Plans, downloads, rights | limits.md §4 | condensed | rights/plan facts in limits.md §4; suno.md links |
+| `suno-workflows.md` | 9. Free-plan realities | limits.md §4 | condensed | Free facts in limits.md §4 |
+| `suno.md` | Suno: models, fields, tags, settings | suno.md §1-§11 | condensed | merged with suno-workflows; mechanics kept, examples trimmed |
+| `suno.md` | Contents | x | removed | navigation |
+| `suno.md` | 1. Models and plans | suno.md §1 | condensed | model table, default/picker/credits policy, v6.1 notes and clean-lead checklist kept |
+| `suno.md` | v6.1 notes (reported, checked 2026-12-14) | suno.md §1 | condensed | notes and stacking evidence summary kept |
+| `suno.md` | Clean single-lead checklist on v6.1 (default; practice; unvalidated) | suno.md §1 | condensed | checklist kept; examples trimmed |
+| `suno.md` | 2. Simple mode vs Custom (Advanced) mode | suno.md §2 | condensed | mode rules kept; example shortened |
+| `suno.md` | Writing a Simple-mode request | suno.md §2 | condensed | one-paragraph recipe kept; example dropped |
+| `suno.md` | 3. Fields and limits | suno.md §3 | condensed | limits table and length/title rules kept |
+| `suno.md` | 4. Style prompt | suno.md §4 | condensed | rules kept; long examples and optional lean-STYLE detail trimmed (practice in limits.md §2) |
+| `suno.md` | What v6 renders reliably **(reported)** | suno.md §4 | condensed | reliability tiers kept |
+| `suno.md` | Optional experiment: lean STYLE, detail in lyric cues, wide EXCLUDE (own-run practice 2026-12-24/25) | suno.md §4 | condensed | opt-in constraints kept; evidence detail in limits.md §2 |
+| `suno.md` | 5. Sliders and settings | suno.md §5 | condensed | slider table kept; starting points summarised |
+| `suno.md` | 6. Lyrics field and section tags | suno.md §6 | condensed | tag rules/vocab/cues/hardness kept; examples trimmed |
+| `suno.md` | Tag vocabulary that survives reports | suno.md §6 | condensed | vocabulary kept |
+| `suno.md` | Directed headers | suno.md §6 | condensed | cue examples/rules kept |
+| `suno.md` | Hardness meter (wizard Q3, rap and rock only): translating the number | suno.md §6 | condensed | full table/feeling mapping kept |
+| `suno.md` | Repeat shorthand does not work | suno.md §6 | condensed | rule kept |
+| `suno.md` | 7. Parentheses and typography | suno.md §7 | condensed | rules kept |
+| `suno.md` | 8. Exclude | suno.md §8 | condensed | rules and practice kept |
+| `suno.md` | 9. Pre-flight checklist | suno.md §9 | condensed | pre-flight rules kept |
 | `wortschatz.md` | Wortschatz: rare words, lifted diction, Fremdwort rhymes | lookups.md | pending | |
 | `wortschatz.md` | 1. The rule: plain base, one lift | lookups.md | pending | |
 | `wortschatz.md` | 2. False shine | lookups.md | pending | |
