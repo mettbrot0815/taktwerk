@@ -61,15 +61,15 @@ review artifact and is not shipped in the skill package.
 | `audit-checklist.md` | I. Claims and rights | review.md §4 | condensed | represented in 25-item checklist; remaining 114-item detail retired per 6.0 spec |
 | `audit-checklist.md` | How to report | review.md §4 | condensed | PASS/FAIL/N/A, one line per FAIL, no score kept |
 | `audit-checklist.md` | Calibration — 2026-12-13 | review.md §4 | removed | historical calibration of retired 114-item list |
-| `craft-lookup.md` | Craft — lookup details | lookups.md | pending | |
-| `craft-lookup.md` | No idea yet | lookups.md | pending | |
-| `craft-lookup.md` | Bars, not just characters | lookups.md | pending | |
-| `craft-lookup.md` | The German names | lookups.md | pending | |
-| `craft-lookup.md` | 5. Prosody (does it sing?) | lookups.md | pending | |
-| `craft-lookup.md` | Melody first (Topline) | lookups.md | pending | |
-| `craft-lookup.md` | Registers | lookups.md | pending | |
-| `craft-lookup.md` | 7. Anti-slop | lookups.md | pending | |
-| `craft-lookup.md` | 10. Diagnostics | lookups.md | pending | |
+| `craft-lookup.md` | Craft — lookup details | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
+| `craft-lookup.md` | No idea yet | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
+| `craft-lookup.md` | Bars, not just characters | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
+| `craft-lookup.md` | The German names | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
+| `craft-lookup.md` | 5. Prosody (does it sing?) | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
+| `craft-lookup.md` | Melody first (Topline) | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
+| `craft-lookup.md` | Registers | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
+| `craft-lookup.md` | 7. Anti-slop | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
+| `craft-lookup.md` | 10. Diagnostics | lookups.md §1-§4/§10 | condensed | selected into lookups; tables/examples kept selectively |
 | `craft.md` | Craft | core-craft.md | condensed | title/intro; old file navigation dropped |
 | `craft.md` | Contents | core-craft.md | removed | navigation; routing lives in SKILL.md |
 | `craft.md` | 1. Voice | core-craft.md §1 | condensed | voice, POV, native-German rules kept; examples trimmed |
@@ -83,11 +83,11 @@ review artifact and is not shipped in the skill package.
 | `craft.md` | 6. German: stress, compounds, cadence | core-craft.md §5 + lookups.md §3 | condensed | stress/compound/endings rules in core; dialect, phonetics, loanwords, inclusive forms, calques detail in lookups §3 |
 | `craft.md` | 8. Facts and numbers | core-craft.md §7 | condensed | all number rules and examples kept |
 | `craft.md` | 9. Revision protocol | core-craft.md §8 + review.md §5 | condensed | protocol kept; humanize mode in review.md §5 |
-| `delivery-lookup.md` | Delivery — lookup details | lookups.md | pending | |
-| `delivery-lookup.md` | 2. Pocket vocabulary | lookups.md | pending | |
-| `delivery-lookup.md` | Forms that usually belong to a casual or lyric voice | lookups.md | pending | |
-| `delivery-lookup.md` | Forms that are strongly colloquial or region-marked | lookups.md | pending | |
-| `delivery-lookup.md` | 7. Checklist and anti-patterns | lookups.md | pending | |
+| `delivery-lookup.md` | Delivery — lookup details | lookups.md §5 | condensed | pocket vocabulary/contraction forms/checklist kept |
+| `delivery-lookup.md` | 2. Pocket vocabulary | lookups.md §5 | condensed | pocket vocabulary/contraction forms/checklist kept |
+| `delivery-lookup.md` | Forms that usually belong to a casual or lyric voice | lookups.md §5 | condensed | pocket vocabulary/contraction forms/checklist kept |
+| `delivery-lookup.md` | Forms that are strongly colloquial or region-marked | lookups.md §5 | condensed | pocket vocabulary/contraction forms/checklist kept |
+| `delivery-lookup.md` | 7. Checklist and anti-patterns | lookups.md §5 | condensed | pocket vocabulary/contraction forms/checklist kept |
 | `delivery.md` | Delivery, flow and natural speech | core-craft.md §6 + song.md §4 | condensed | title/intro; label note folded into core intro |
 | `delivery.md` | Contents | core-craft.md | removed | navigation; routing lives in SKILL.md |
 | `delivery.md` | 1. The rule: a delivery map for every song | core-craft.md §6 + lookups.md §5 | condensed | map fields, energy, contrast rules in core; energy definitions and feeling directions in lookups §5 |
@@ -159,25 +159,25 @@ review artifact and is not shipped in the skill package.
 | `known-issues.md` | 2. What the evidence does not show | limits.md §2 | condensed | no-better-songs, no-native, no-performance, LLM-judge and unverified-lever limits kept |
 | `known-issues.md` | 3. Checker limits | limits.md §3 | condensed | checker/tool limits kept |
 | `known-issues.md` | 4. Spending and platform | limits.md §4 | condensed | credits, retries, platforms, clients, update and budget facts kept |
-| `rap-lookup.md` | Rap — lookup details | lookups.md | pending | |
-| `rap-lookup.md` | 4. What actually rhymes | lookups.md | pending | |
-| `rap-lookup.md` | Safe, perfect pairs | lookups.md | pending | |
-| `rap-lookup.md` | Performance-dependent near rhymes | lookups.md | pending | |
-| `rap-lookup.md` | Not rhymes | lookups.md | pending | |
-| `rap-lookup.md` | Homophones and wordplay | lookups.md | pending | |
-| `rap-lookup.md` | Vowel quantity traps | lookups.md | pending | |
-| `rap-lookup.md` | One line that looks right | lookups.md | pending | |
-| `rap-lookup.md` | Rules | lookups.md | pending | |
-| `rap-lookup.md` | 5. The `-en` question | lookups.md | pending | |
-| `rap-lookup.md` | 6. Cheap-rhyme diagnostics | lookups.md | pending | |
-| `rap-lookup.md` | 7. Binnenreim | lookups.md | pending | |
-| `rap-lookup.md` | Draft 8 before 16 | lookups.md | pending | |
-| `rap-lookup.md` | 11. Scene | lookups.md | pending | |
-| `rap-lookup.md` | 13. Regional markers | lookups.md | pending | |
-| `rap-lookup.md` | 14. Listening across the scene | lookups.md | pending | |
-| `rap-lookup.md` | What "high skill" means | lookups.md | pending | |
-| `rap-lookup.md` | 15. What the checker can and cannot hear | lookups.md | pending | |
-| `rap-lookup.md` | 16. Suno | lookups.md | pending | |
+| `rap-lookup.md` | Rap — lookup details | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | 4. What actually rhymes | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | Safe, perfect pairs | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | Performance-dependent near rhymes | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | Not rhymes | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | Homophones and wordplay | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | Vowel quantity traps | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | One line that looks right | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | Rules | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | 5. The `-en` question | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | 6. Cheap-rhyme diagnostics | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | 7. Binnenreim | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | Draft 8 before 16 | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | 11. Scene | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | 13. Regional markers | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | 14. Listening across the scene | limits.md §3 | removed | listening notes retired; listen order in suno.md §10 |
+| `rap-lookup.md` | What "high skill" means | lookups.md §2/§4 | condensed | rhyme/scene/region detail kept |
+| `rap-lookup.md` | 15. What the checker can and cannot hear | limits.md §3 | condensed | checker limits in limits.md §3 |
+| `rap-lookup.md` | 16. Suno | suno.md §4/§6 | condensed | Suno mechanics unified in suno.md |
 | `rap.md` | Rap | rap.md | condensed | title/intro |
 | `rap.md` | How to read the labels | rap.md | condensed | labels and no-rulebook note kept |
 | `rap.md` | Contents | rap.md | removed | navigation; routing lives in SKILL.md |
@@ -211,32 +211,32 @@ review artifact and is not shipped in the skill package.
 | `scripts.md` | rhyme_lab.py | SKILL.md Scripts + script --help/docstrings | pending | |
 | `scripts.md` | flow_check.py | SKILL.md Scripts + script --help/docstrings | pending | |
 | `scripts.md` | Other scripts | SKILL.md Scripts + script --help/docstrings | pending | |
-| `sources.md` | Sources and confidence | sources.md | pending | |
-| `sources.md` | Contents | sources.md | pending | |
-| `sources.md` | Verified — Suno's own documentation | sources.md | pending | |
-| `sources.md` | Reported — independent tests, guides and pricing pages | sources.md | pending | |
-| `sources.md` | Context — German market | sources.md | pending | |
-| `sources.md` | Context — German rap history | sources.md | pending | |
-| `sources.md` | Data — public catalog analysis | sources.md | pending | |
-| `sources.md` | Tooling — optional | sources.md | pending | |
-| `sources.md` | Craft — songwriting and language | sources.md | pending | |
-| `sources.md` | Research — German word stress and rap flow | sources.md | pending | |
-| `sources.md` | Research — lyrics and popularity | sources.md | pending | |
-| `sources.md` | Research — creativity evaluation | sources.md | pending | |
-| `sources.md` | Format — Agent Skills | sources.md | pending | |
-| `stimmen.md` | Stimmen: natural German rap voices | lookups.md | pending | |
-| `stimmen.md` | 1. Why the default voice drifts | lookups.md | pending | |
-| `stimmen.md` | 2. The axes | lookups.md | pending | |
-| `stimmen.md` | 3. Directions (paste-ready English cues) | lookups.md | pending | |
-| `stimmen.md` | 4. Cliché EXCLUDE (wide, concrete) | lookups.md | pending | |
-| `stimmen.md` | 5. Placement rules | lookups.md | pending | |
-| `stimmen.md` | 6. Field check and limits (own-run test, 2026-12-25) | lookups.md | pending | |
-| `style-reference.md` | Style reference | lookups.md | pending | |
-| `style-reference.md` | Rights and boundaries | lookups.md | pending | |
-| `style-reference.md` | How to read the reference | lookups.md | pending | |
-| `style-reference.md` | Output: the technique profile | lookups.md | pending | |
-| `style-reference.md` | Apply it to a draft | lookups.md | pending | |
-| `style-reference.md` | No-copy gate (transient audit) | lookups.md | pending | |
+| `sources.md` | Sources and confidence | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Contents | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Verified — Suno's own documentation | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Reported — independent tests, guides and pricing pages | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Context — German market | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Context — German rap history | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Data — public catalog analysis | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Tooling — optional | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Craft — songwriting and language | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Research — German word stress and rap flow | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Research — lyrics and popularity | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Research — creativity evaluation | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `sources.md` | Format — Agent Skills | sources.md | moved | evidence appendix kept unchanged; no row deletions |
+| `stimmen.md` | Stimmen: natural German rap voices | lookups.md §7 | condensed | voice cues, directions, exclusions, placement kept |
+| `stimmen.md` | 1. Why the default voice drifts | lookups.md §7 | condensed | voice cues, directions, exclusions, placement kept |
+| `stimmen.md` | 2. The axes | lookups.md §7 | condensed | voice cues, directions, exclusions, placement kept |
+| `stimmen.md` | 3. Directions (paste-ready English cues) | lookups.md §7 | condensed | voice cues, directions, exclusions, placement kept |
+| `stimmen.md` | 4. Cliché EXCLUDE (wide, concrete) | lookups.md §7 | condensed | voice cues, directions, exclusions, placement kept |
+| `stimmen.md` | 5. Placement rules | lookups.md §7 | condensed | voice cues, directions, exclusions, placement kept |
+| `stimmen.md` | 6. Field check and limits (own-run test, 2026-12-25) | limits.md §1 | condensed | field-check evidence in limits.md §1; voice cues in lookups §7 |
+| `style-reference.md` | Style reference | lookups.md §8 | condensed | rights, axes, profile, apply and no-copy gate compressed |
+| `style-reference.md` | Rights and boundaries | lookups.md §8 | condensed | rights, axes, profile, apply and no-copy gate compressed |
+| `style-reference.md` | How to read the reference | lookups.md §8 | condensed | rights, axes, profile, apply and no-copy gate compressed |
+| `style-reference.md` | Output: the technique profile | lookups.md §8 | condensed | rights, axes, profile, apply and no-copy gate compressed |
+| `style-reference.md` | Apply it to a draft | lookups.md §8 | condensed | rights, axes, profile, apply and no-copy gate compressed |
+| `style-reference.md` | No-copy gate (transient audit) | lookups.md §8 | condensed | rights, axes, profile, apply and no-copy gate compressed |
 | `subagent-review.md` | Second reader | review.md §3 | condensed | section renamed Second reader |
 | `subagent-review.md` | Contents | review.md §3 | removed | navigation |
 | `subagent-review.md` | Why a fresh context | review.md §3 | condensed | fresh-eyes rationale compressed |
@@ -285,11 +285,11 @@ review artifact and is not shipped in the skill package.
 | `suno.md` | 7. Parentheses and typography | suno.md §7 | condensed | rules kept |
 | `suno.md` | 8. Exclude | suno.md §8 | condensed | rules and practice kept |
 | `suno.md` | 9. Pre-flight checklist | suno.md §9 | condensed | pre-flight rules kept |
-| `wortschatz.md` | Wortschatz: rare words, lifted diction, Fremdwort rhymes | lookups.md | pending | |
-| `wortschatz.md` | 1. The rule: plain base, one lift | lookups.md | pending | |
-| `wortschatz.md` | 2. False shine | lookups.md | pending | |
-| `wortschatz.md` | 3. Fremdwort rhymes | lookups.md | pending | |
-| `wortschatz.md` | Rhyme families (anchor from the stressed vowel) | lookups.md | pending | |
-| `wortschatz.md` | 4. German words that earn their keep | lookups.md | pending | |
-| `wortschatz.md` | 5. The pass before delivery | lookups.md | pending | |
-| `wortschatz.md` | Veto list (listener's ear) | lookups.md | pending | |
+| `wortschatz.md` | Wortschatz: rare words, lifted diction, Fremdwort rhymes | lookups.md §6 | condensed | plain-base rule, false shine, pass and veto kept; long Fremdwort/word lists retired to a short note |
+| `wortschatz.md` | 1. The rule: plain base, one lift | lookups.md §6 | condensed | plain-base rule, false shine, pass and veto kept; long Fremdwort/word lists retired to a short note |
+| `wortschatz.md` | 2. False shine | lookups.md §6 | condensed | plain-base rule, false shine, pass and veto kept; long Fremdwort/word lists retired to a short note |
+| `wortschatz.md` | 3. Fremdwort rhymes | lookups.md §6 | condensed | plain-base rule, false shine, pass and veto kept; long Fremdwort/word lists retired to a short note |
+| `wortschatz.md` | Rhyme families (anchor from the stressed vowel) | lookups.md §6 | condensed | plain-base rule, false shine, pass and veto kept; long Fremdwort/word lists retired to a short note |
+| `wortschatz.md` | 4. German words that earn their keep | lookups.md §6 | condensed | plain-base rule, false shine, pass and veto kept; long Fremdwort/word lists retired to a short note |
+| `wortschatz.md` | 5. The pass before delivery | lookups.md §6 | condensed | plain-base rule, false shine, pass and veto kept; long Fremdwort/word lists retired to a short note |
+| `wortschatz.md` | Veto list (listener's ear) | lookups.md §6 | condensed | plain-base rule, false shine, pass and veto kept; long Fremdwort/word lists retired to a short note |
