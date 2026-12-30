@@ -104,15 +104,15 @@ For a non-coder: hand this README and a brief to someone with a coding agent, or
 **1. Install** the pinned release. In a normal terminal or an agent that supports prompts:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.29.0 --global
+npx skills add mettbrot0815/taktwerk@v6.0.0 --global
 ```
 
 Non-interactive installs (agents, CI, no TTY) must choose a client:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v5.29.0 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v6.0.0 --agent <client> --global -y
 # or every supported client:
-npx skills add mettbrot0815/taktwerk@v5.29.0 --agent '*' --global -y
+npx skills add mettbrot0815/taktwerk@v6.0.0 --agent '*' --global -y
 ```
 
 Without `--agent`, the installer asks a question and fails in a non-TTY shell. `<client>` is any client id the Skills CLI supports — for example `opencode`, `claude-code`, `codex`, `cursor`, `gemini-cli`, `github-copilot`, `cline`, `windsurf` or `hermes-agent`. Python is not needed to install the skill text; it is needed only for the checkers. See [Install and updates](#install-and-updates) for manual installs, other clients and upgrade commands.
@@ -142,11 +142,11 @@ Taktwerk follows the open Agent Skills format. **Any client that reads Agent Ski
 
 ```sh
 # pinned release, interactive (needs a TTY):
-npx skills add mettbrot0815/taktwerk@v5.29.0 --global
+npx skills add mettbrot0815/taktwerk@v6.0.0 --global
 
 # non-interactive: choose one client, or '*' for every supported client
-npx skills add mettbrot0815/taktwerk@v5.29.0 --agent <client> --global -y
-npx skills add mettbrot0815/taktwerk@v5.29.0 --agent '*' --global -y
+npx skills add mettbrot0815/taktwerk@v6.0.0 --agent <client> --global -y
+npx skills add mettbrot0815/taktwerk@v6.0.0 --agent '*' --global -y
 
 # optional: follow main instead of the pinned release
 npx skills add mettbrot0815/taktwerk --agent <client> --global
@@ -280,11 +280,11 @@ The maintainer's historical Suno v6.1 research pack — including unofficial thi
 
 ## Releases and verification
 
-Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, publishes the GitHub Release, then re-downloads the published assets to verify checksum/attestation/self-tests/clean install and attaches `release-evidence.json` with a verification block in the release notes. **Current release: [`v5.29.0`](https://github.com/mettbrot0815/taktwerk/releases/tag/v5.29.0).**
+Releases are cut from `main` through PRs and CI. Each annotated `v*` tag triggers a release workflow that checks the tag against `metadata.version`, builds the allowlist zip from `skills/taktwerk/`, writes `SHA256SUMS`, attests provenance, publishes the GitHub Release, then re-downloads the published assets to verify checksum/attestation/self-tests/clean install and attaches `release-evidence.json` with a verification block in the release notes. **Current release: [`v6.0.0`](https://github.com/mettbrot0815/taktwerk/releases/tag/v6.0.0).**
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify taktwerk-5.29.0.zip --repo mettbrot0815/taktwerk
+gh attestation verify taktwerk-6.0.0.zip --repo mettbrot0815/taktwerk
 ```
 
 The manifest hash inside the zip catches stale shipped files; the release checksum and attestation are the provenance record. Prefer a pinned tag or verified release zip over an unpinned branch install. The latest release notes and full history are in [`CHANGELOG.md`](CHANGELOG.md) and [`HANDOVER.md`](HANDOVER.md).

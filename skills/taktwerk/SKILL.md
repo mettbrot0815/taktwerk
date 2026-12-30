@@ -5,8 +5,8 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experimental), macOS not supported. Optional tools: Windows only, Python 3.13, can download packages, the pinned eSpeak MSI and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "5.29.0"
-  manifest_sha256: "ae06bf9899452e401fa417268aab791ae046bf49c2df38e01576b38a1e16282e"
+  version: "6.0.0"
+  manifest_sha256: "bc208cea66deceaa9e604bc0e49c31266e2a2159e12e4bfdc9c1c1a82e7ff210"
 ---
 
 # Taktwerk
@@ -73,7 +73,7 @@ Load only the read pack for the task (files in parallel when the host allows); l
 
 ## What you hand back
 
-Match format: draft/verse → text; full package → song for Suno (don't wrap an 8-bar draft in a render package). Suno: `TITLE:` one line; `STYLE:` one sound-only paragraph; `EXCLUDE:` short comma list; lyrics with headers, cues and `[End]`, no commentary; assumptions only where you decided for the user; shape/size line (mark estimate if no checker; never invent counts); `jobs.json` only if someone else renders (`suno.md` §10). Delivery map in handoff/evidence, never in the lyric.
+Match format: draft/verse → text; full package → Suno song (don't wrap an 8-bar draft in a render package). Suno: `TITLE:` one line; `STYLE:` one sound-only paragraph; `EXCLUDE:` short comma list; lyrics with headers, cues and `[End]`, no commentary; assumptions only where you decided for the user; shape/size line (mark estimate if no checker; never invent counts); `jobs.json` only if someone else renders (`suno.md` §10). Delivery map in handoff/evidence, never in the lyric.
 
 ## Guardrails (do not break)
 

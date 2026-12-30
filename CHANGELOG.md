@@ -98,6 +98,35 @@
   and are documented in `.github/eval/README.md` and `RELEASE.md` §3. Samples
   remain lead-authored structural fixtures, not independent/native evidence.
 
+## 6.0.0 - 2026-12-30
+
+- **Speed restructure — task-routed references (2026-12-30):** replaced the
+  20 topic references with ten task-routed references under hard cl100k_base
+  budgets: `core-craft.md` (2,800), `rap.md` (1,500), `song.md` (1,200),
+  `review.md` (3,000), `suno.md` (6,500), `anti-slop.md` (2,500), `genres.md`
+  (4,000), `lookups.md` (12,000), `limits.md` (1,800), `sources.md` (16,500);
+  `SKILL.md` <= 3,000 all-in; default writing pack <= 7,500; shipped total
+  ~54,800 (from 109,605). `validate_skill.py --project --tokens` now enforces
+  the budgets and default packs. Task routing replaces the default four-file
+  read pack; deep detail moved to `lookups.md` and `server`-less detail was
+  condensed under the 6.0 spec. All 36 genre cards, model table, anti-slop
+  guard phrases, `Last checked` date and evidence appendix kept.
+- **DEEP workflow changes (2026-12-30):** complete brief defaults to DEEP
+  (stated once, no mode-only turn); missing answers use one compact brief card
+  answerable in one reply; compact second-reader protocol with three required
+  fields and `NONE` valid; reader runs while package is assembled; compact
+  four-field evidence block; single checker pass after draft; one revision pass.
+  QUICK, L0–L3, check-is-not-a-rewrite, consent/spend, render read-back and
+  honesty/support limits unchanged. No native, performance or better-songs claim.
+- **Maintainer loop (separate 6.0 batch):** one PR per coherent change; batched
+  release tags (target <= 1/week, hotfixes exempt); `scripts/check_all.py`
+  local check runner; Ledger discipline HANDOVER once per batch. No change to
+  required checks/ruleset; optional docs-only skip not enabled.
+- **Evidence:** baseline in `docs/skill-speed/measurement.md`; coverage map
+  `docs/skill-speed/rule-coverage.md`; spec/plan under `docs/superpowers/`.
+  Fresh-context post-change scenarios and reader regression were not run due
+  to provider 429 rate limits (recorded gap).
+
 ## 5.29.0 - 2026-12-29
 
 - **DEEP simplification (A6 broad, owner-approved 2026-12-29).** DEEP now has
