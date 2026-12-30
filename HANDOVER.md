@@ -1,7 +1,7 @@
 # Handover
 
 Current state, decisions and next steps; read this first. Last rewritten
-2026-12-29. Full pre-remediation history is frozen in
+2026-12-30. Full pre-remediation history is frozen in
 [`archive/HANDOVER-2026-12-29.md`](archive/HANDOVER-2026-12-29.md);
 [`CHANGELOG.md`](CHANGELOG.md) is release history, [`RELEASE.md`](RELEASE.md)
 the checklist, [`AGENTS.md`](AGENTS.md) the maintenance rules. Keep this file
@@ -17,17 +17,17 @@ field notes. **Is not:** a hit generator, better-songs claim, native
 certification, proofreader, audio judge, Suno API client or cross-engine tool.
 The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
-## 2. Version and release (2026-12-29)
+## 2. Version and release (2026-12-30)
 
-- **Current:** Version: 5.29.0, post-rewrite `main` `c73d547`; moved tag
-  `v5.29.0` (`7d7dc247` -> `9ebbca52`); release workflow `52494534307` ran
-  pre-rewrite on the identical tree (asset digest unchanged); published
-  2026-12-29T09:48:39Z. Asset 438,837 B, SHA-256 `929a7530…a590ba6`; 49 entries;
-  SHA256SUMS, attestation, extracted self-tests and clean install verified.
-  Tags v5.28.3/v5.28.4/v5.29.0 moved; SHAs from 2026-12-23 changed. No Suno/
-  credits/GPU. Full record: `CHANGELOG.md`.
-- **Previous:** `v5.28.4` (re-tagged -> `cb7e75cc`; workflow `52489655841`);
-  verified; archived GPU proof, Pages cleanup, release checks, bot merge.
+- **Current:** Version: 6.0.0, prepared 2026-12-30 on branch `skill-speed-6-0`
+  (not yet merged, tagged or published; release is a separate owner step).
+  Major bump: reference layout and DEEP interaction changed. `release_prep.py`
+  pins, CHANGELOG section and manifest verified; all required checks pass.
+- **Previous:** `v5.29.0` (published 2026-12-29T09:48:39Z, asset 438,837 B,
+  SHA-256 `929a7530…a590ba6`, 49 entries; SHA256SUMS/attestation/self-tests/
+  clean install verified). `v5.28.4` re-tagged `cb7e75cc`. Tags v5.28.3–v5.29.0
+  were moved by the privacy rewrite; SHAs from 2026-12-23 changed. No Suno,
+  credits or GPU.
 
 ## 3. Evidence status and limits
 
@@ -44,14 +44,16 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
   short-list spot checks; `clean` is not quality. Core stdlib Python 3.12+;
   optional tools Windows + Python 3.13; Windows official, Linux experimental,
   macOS unsupported; no host certification.
-- **DEEP load (5.29.0):** default read set 18,038 cl100k tokens (33,700 before;
-  -46.5%); 23,309 (-30.8%) with optional reader + quality guide. Reader and
-  114-item checklist optional. Five fresh-reader runs traced `Hektor`: original
-  and v2–v3 REVISE (no hard errors), v4 found one hard grammar error, v5 fixed
-  it and returned **SHIP / NONE**. Literal reader criterion met on the final
-  revised text; details in `.github/eval/reader-check-2026-12-29.md`. 14 brief
-  samples are lead-authored structural fixtures, not independent/native
-  evidence.
+- **DEEP load (6.0.0):** SKILL.md 2,995 whole-file; default writing pack
+  (`SKILL.md` + `core-craft.md` + `rap.md`) **7,294** cl100k tokens (18,038 in
+  5.29.0; -59.6%); total shipped (SKILL + ten refs) **54,488** (from 109,605;
+  -50.3%). Task-routed packs replace the four-file default; reader and 25-item
+  checklist optional. Five fresh-reader runs traced `Hektor`: original/v2–v3
+  REVISE without hard errors, v4 found one hard grammar error, v5 fixed it and
+  returned **SHIP / NONE** (`.github/eval/reader-check-2026-12-29.md`).
+  Post-change fresh-context scenarios and reader regression were not run
+  (provider 429): recorded gap in `docs/skill-speed/measurement.md`; 14 brief
+  samples are lead-authored structural fixtures, not native evidence.
 
 ## 4. Development freeze — reconciled 2026-12-29
 
@@ -65,8 +67,23 @@ a record gap, not retroactive approval. 5.28.4 was maintenance/evidence only;
 2026-12-29). Future exceptions must be recorded before work begins and do not
 relax silently.
 
+**6.0 speed restructure — owner-approved exception (2026-12-30):** the owner
+approved the speed-focused restructure toward the 6.0 targets: task-routed
+references with enforced token budgets, the DEEP brief/reader/evidence changes,
+and maintainer batching. Spec:
+[`docs/superpowers/specs/2026-12-30-skill-speed-design.md`](docs/superpowers/specs/2026-12-30-skill-speed-design.md).
+Shipped as version 6.0.0; the maintainer-loop batching part lands in a
+separate PR. All other freeze terms stand; no new genres, methodology claims,
+optional tools or evaluators are covered.
+
 ## 5. Open work and evidence gaps
 
+- **Speed restructure (2026-12-30):** reference/workflow/maintainer work under
+  `docs/superpowers/` and `docs/skill-speed/` (spec, plan, coverage map,
+  measurement). Implemented on `skill-speed-6-0`: 6.0.0 restructure, batched
+  PR/release rules, `scripts/check_all.py`; docs-only `optional-tools` skip not
+  enabled (required check). Open: merge/release 6.0.0, fresh-context post-change
+  benchmark and reader regression when quota allows.
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
   A10, A11 completed; A6 broad in 5.29.0; A8 closed on lead self-check only;
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10
@@ -102,6 +119,10 @@ relax silently.
 [`TAKTWERK-AUDIT-2026-12-29.md`](TAKTWERK-AUDIT-2026-12-29.md). Shipped/evidence: [`SKILL.md`](skills/taktwerk/SKILL.md),
 [`TESTING.md`](skills/taktwerk/TESTING.md), [`THIRD-PARTY.md`](skills/taktwerk/THIRD-PARTY.md), [`docs/field-notes-v6.1.md`](docs/field-notes-v6.1.md),
 [`.github/eval/RESULTS.md`](.github/eval/RESULTS.md), [`.github/eval/NATIVE-REVIEW.md`](.github/eval/NATIVE-REVIEW.md).
+Speed restructure: [`docs/superpowers/specs/2026-12-30-skill-speed-design.md`](docs/superpowers/specs/2026-12-30-skill-speed-design.md),
+[`docs/superpowers/plans/2026-12-30-skill-speed-restructure.md`](docs/superpowers/plans/2026-12-30-skill-speed-restructure.md),
+[`docs/skill-speed/rule-coverage.md`](docs/skill-speed/rule-coverage.md),
+[`docs/skill-speed/measurement.md`](docs/skill-speed/measurement.md).
 
 Live status is this file. `archive/` is frozen history and must not be edited;
 add a new dated archive file instead.

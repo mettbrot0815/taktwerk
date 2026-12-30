@@ -78,7 +78,7 @@ The zero-deviation read-back applies to this clean final pair, not to the
 earlier defective batch. It verifies what Suno stored as metadata and text, not
 the sung audio or vocal pronunciation; `audio-listen` and `audio-analysis` are
 not exact-text proofreaders. The delivery procedure is in
-[`suno-workflows.md`](../skills/taktwerk/references/suno-workflows.md) §4.
+[`suno.md`](../skills/taktwerk/references/suno.md) §10.
 
 ## What follows for prompts
 
@@ -128,4 +128,4 @@ not exact-text proofreaders. The delivery procedure is in
   universal ban on trap or organ.
 - Taktwerk remains a method and a mechanical linter. Every render needs a fresh
   explicit budget go; every take still needs ears. The full dated evidence
-  register is in [`known-issues.md`](../skills/taktwerk/references/known-issues.md).
+  register is in [`limits.md`](../skills/taktwerk/references/limits.md).

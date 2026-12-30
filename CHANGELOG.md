@@ -10,6 +10,18 @@
 
 ## Unreleased
 
+- **Maintainer loop batching (2026-12-30, maintainer-only, no shipped change):**
+  one PR per coherent change/work session with docs/evidence alongside; tags
+  and releases batched (target <= 1/week, hotfixes exempt) while version bumps
+  still land per shipped change; `scripts/check_all.py` runs checks-job commands
+  plus pre-commit and is self-tested in CI. No change to required checks or
+  ruleset; optional docs-only `optional-tools` skip not enabled.
+- **Owner-approved 6.0 speed-restructure exception (2026-12-30):** the owner
+  approved the task-routed reference restructure, token budgets, DEEP
+  brief/reader/evidence changes and maintainer batching toward the 6.0 targets.
+  Spec:
+  [`docs/superpowers/specs/2026-12-30-skill-speed-design.md`](docs/superpowers/specs/2026-12-30-skill-speed-design.md).
+  No shipped skill change yet; other freeze terms stand.
 - **Automated release verification and evidence (2026-12-29):** `release.yml`
   now re-downloads the published assets after upload, verifies `SHA256SUMS`
   and the build attestation, runs extracted validator/update/check_song
@@ -91,6 +103,34 @@
   self-tests; provenance recorded in `briefs.json`. Both run in CI and release
   and are documented in `.github/eval/README.md` and `RELEASE.md` §3. Samples
   remain lead-authored structural fixtures, not independent/native evidence.
+
+## 6.0.0 - 2026-12-30
+
+- **Speed restructure — task-routed references (2026-12-30):** replaced the
+  20 topic references with ten task-routed references under hard cl100k_base
+  budgets: `core-craft.md` (2,800), `rap.md` (1,500), `song.md` (1,200),
+  `review.md` (3,000), `suno.md` (6,500), `anti-slop.md` (2,500), `genres.md`
+  (4,000), `lookups.md` (12,000), `limits.md` (1,800), `sources.md` (16,500);
+  `SKILL.md` <= 3,000 all-in; default writing pack <= 7,500; shipped total
+  ~54,800 (from 109,605). `validate_skill.py --project --tokens` now enforces
+  the budgets and default packs. Task routing replaces the default four-file
+  read pack; deep detail moved to `lookups.md` and `server`-less detail was
+  condensed under the 6.0 spec. All 36 genre cards, model table, anti-slop
+  guard phrases, `Last checked` date and evidence appendix kept.
+- **DEEP workflow changes (2026-12-30):** complete brief defaults to DEEP
+  (stated once, no mode-only turn); missing answers use one compact brief card
+  answerable in one reply; compact second-reader protocol with three required
+  fields and `NONE` valid; reader runs while package is assembled; compact
+  four-field evidence block; single checker pass after draft; one revision pass.
+  QUICK, L0–L3, check-is-not-a-rewrite, consent/spend, render read-back and
+  honesty/support limits unchanged. No native, performance or better-songs claim.
+- **Maintainer loop:** batched PRs/releases and `scripts/check_all.py` landed as
+  a maintainer-only change (see Unreleased); no change to required checks or
+  ruleset.
+- **Evidence:** baseline in `docs/skill-speed/measurement.md`; coverage map
+  `docs/skill-speed/rule-coverage.md`; spec/plan under `docs/superpowers/`.
+  Fresh-context post-change scenarios and reader regression were not run due
+  to provider 429 rate limits (recorded gap).
 
 ## 5.29.0 - 2026-12-29
 

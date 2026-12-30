@@ -309,7 +309,7 @@ it as proof.
   repair ladder) is our synthesis of the rows above. No study tests it; the
   evidence is that it names what the sources describe and produces a rewrite a
   German reader can check.
-- The hook rule in `craft.md` §2 and `rap.md` §9 (not a plot summary; end on an
+- The hook rule in `core-craft.md` §2 and `rap.md` §9 (not a plot summary; end on an
   image or a cost; spoken hooks are valid) is our practice. It comes from the
   Kaliber render on 2026-12-10: a four-line summary hook was sung, and a spoken
   cue plus the oil image read better to Suno's listening agent. No controlled
@@ -331,11 +331,11 @@ it as proof.
   https://soundslankamusic.com/2026/11/suno-lyrics-writing-guide.html
   Practitioner guide for Suno specifically; ranges are genre-relative
   starting points, not measurements. Checked 2026-12-14.
-- The fresh-context second reader in `references/subagent-review.md` is our
+- The fresh-context second reader in `references/review.md` is our
   practice, not a measured quality gain. It catches anchoring, over-explanation
   and stock detail better than stress or pronunciation; two model passes can
   share blind spots. No controlled study.
-- The delivery/flow pass in `references/delivery.md` (per-section pocket map,
+- The delivery/flow pass in `references/core-craft.md` (per-section pocket map,
   named low/medium/high energy levels relative to the track, a deliberate
   contrast, emotion-to-direction rows, emphasis, breath and natural speech
   contractions) is our synthesis of practice and judgement. It is grounded in
@@ -367,10 +367,10 @@ it as proof.
 | Concreteness of popular lyrics fell from the mid-1960s to the 1990s and rose afterwards | Choi & Downie (2019), DLfM, https://doi.org/10.1145/3358664.3358673 | Peer-reviewed; English, trend not monotonic |
 | Songkorpus: more than 15,000 contemporary German pop lyrics, POS/lemma/NER annotated, public research portal and KorAP instance; copyright-protected, not redistributable | Schneider (2020), LREC, https://aclanthology.org/2020.lrec-1.105 ; https://songkorpus.de/ | Academic corpus; available for future calibration, not used in the skill |
 
-- Rap bar/flow/syllable ranges, the `-en` threshold (`rap-lookup.md` §5),
+- Rap bar/flow/syllable ranges, the `-en` threshold (`lookups.md` §5),
   punchline distribution and the slang ranking in `rap.md` are **editorial judgement**, not measured scene
   standards. The file labels them; do not promote them to facts in `sources.md`.
-- The listening shelf in `rap-lookup.md` §14 spans 1980–2025 and several lineages; it
+- The listening shelf in `lookups.md` §14 spans 1980–2025 and several lineages; it
   is an orientation, not a canon. A track's existence is not evidence that a
   named technique occurs in it, and no timestamps are invented. Individual dates
   follow the named artist's Wikipedia entry or the release listing; the overview
@@ -410,7 +410,7 @@ it as proof.
   or detected clients; install scope is project by default and `--global` is
   user-level — `npx skills@1.12.2 --help` and
   https://github.com/vercel-labs/skills, checked 2026-12-28
-- Fremdwort pronunciation/rhyme notes in `references/wortschatz.md` — Duden
+- Fremdwort pronunciation/rhyme notes in `references/lookups.md` — Duden
   online and German Wiktionary entries (which cite Duden *Aussprachewörterbuch*
   and De Gruyter) spot-checked 2026-12-29: 18/22 anchors sound at family level,
   corrected `-ɪst`, `-ɛːʁə`, `Känguru` (not `-uː`), `Chiffre/Ziffer/Schiffer`,
