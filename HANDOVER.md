@@ -19,11 +19,15 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
 ## 2. Version and release (2026-12-30)
 
-- **Current:** Version: 6.0.1, prepared 2026-12-30 on branch
-  `fix/6-0-1-lookups-routing` (not yet merged, tagged or published). Patch:
-  restores condensed `lookups.md` §1, fixes stale inline references, and
-  tightens SKILL routing; SKILL 2,987/3,000, lookups 11,995/12,000, default
-  packs 7,286/6,946; validator, release_prep and check_all pass.
+- **Current:** Version: 6.0.1, published 2026-12-30T12:50:22Z via release
+  workflow `52753494295` (31s, success); tag `v6.0.1` on merge commit
+  `8062153` (PR #325). Asset 349,992 B, SHA-256
+  `aa3762aa694f53b7785e53bc4c14cf162eae58e6842e2e7525043c9db2ec316f`;
+  39 entries; SHA256SUMS, attestation, extracted self-tests and clean install
+  verified (claude-code via skills@1.12.2: 38 files, 10 references; other
+  clients not tested). `release_prep.py --check` and `check_all.py` passed on
+  `8062153`. Patch: restored `lookups.md` §1, stale inline references fixed,
+  SKILL routing tightened; SKILL 2,987/3,000, lookups 11,995/12,000.
 - **Previous:** `v6.0.0` (published 2026-12-30T10:20:18Z, workflow
   `52729593937`, 29s; tag on `5a35c99`, PR #322; asset 350,087 B, SHA-256
   `b4978ca6411489b5098572394cd2e3765b1fd3a169452b3be8000e176993f334`; 39 entries;
@@ -95,11 +99,11 @@ dropped `lookups.md` §1 and tighten routing; no new scope.
   `docs/superpowers/` and `docs/skill-speed/` (spec, plan, coverage map,
   measurement). Implemented and merged in PR #322, released as v6.0.0: ten
   budgeted references, DEEP workflow changes, batched PR/release rules,
-  `scripts/check_all.py`. 6.0.1 patch prepares the restored `lookups.md` §1 and
-  tightened routing; final runs are under 12,000 (see measurement.md). Open:
-  both fresh reruns still added an Outro beyond the named shape; 7-day
-  batching follow-up measurement; docs-only `optional-tools` skip not enabled
-  (required check).
+  `scripts/check_all.py`. 6.0.1 (PR #325, tag `v6.0.1` published 2026-12-30)
+  restored `lookups.md` §1 and tightened routing; final runs are under 12,000
+  (see measurement.md). Open: both fresh reruns still added an Outro beyond the
+  named shape; 7-day batching follow-up measurement; docs-only `optional-tools`
+  skip not enabled (required check).
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
   A10, A11 completed; A6 broad in 5.29.0; A8 closed on lead self-check only;
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10
