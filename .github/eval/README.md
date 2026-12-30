@@ -72,14 +72,22 @@ topic words are not in the checker's slop/abstract lists. Run
 `python .github/eval/anti-slop-guard/check_anti_slop_guard.py` and `--self-test`;
 CI runs both.
 
-## Lyric-quality pilot — draft (2026-12-30)
+## Lyric-quality pilot — frozen (2026-12-30, not run)
 
-Draft only: [text-only pre-registration](LYRIC-QUALITY-PREREG-2026-12.md) and
-[reader rubric](LYRIC-QUALITY-RUBRIC-2026-12.md) for a blind native-reader study
-of written lyrics (Taktwerk DEEP vs neutral baseline; 10 briefs, 60 text samples,
-3 readers, 30 forced choices). Not frozen, no samples generated, no readers
-recruited, no spend. Suno renders/audio are explicitly out of scope: Taktwerk
-prepares the written package; Suno's downstream behaviour is not lyric quality.
+Frozen 2026-12-30 and not yet run: [text-only pre-registration](LYRIC-QUALITY-PREREG-2026-12.md)
+and [reader rubric](LYRIC-QUALITY-RUBRIC-2026-12.md) for a blind native-reader
+study of written lyrics (Taktwerk 6.0.2 DEEP vs neutral baseline; 10 frozen
+briefs, 60 text samples, 3 independent readers, 30 forced choices). Target pinned
+to Taktwerk 6.0.2 (`dd65506`, manifest `e6f957e1…`); model pinned to
+`opencode-go/deepseek-v4.1-flash`; $0 budget with unpaid independent German-native
+volunteers only. If fewer than three eligible readers are available, the study
+stays not run. Not generated, no readers recruited, no spend. Suno renders/audio
+are explicitly out of scope: Taktwerk prepares the written package; Suno's
+downstream behaviour is not lyric quality.
+
+Frozen file hashes (SHA-256):
+- `LYRIC-QUALITY-PREREG-2026-12.md`: `6b61223e3da388b32fadb026a5e17d862a321f9043e7d632d731992fbf605504`
+- `LYRIC-QUALITY-RUBRIC-2026-12.md`: `33a76965fde0482c9de93b89320d4e90f3fed67594f4b0df6379bf4cdcf77054`
 
 ## Should load
 

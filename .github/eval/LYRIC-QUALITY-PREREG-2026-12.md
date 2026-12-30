@@ -1,9 +1,9 @@
 # Lyric quality pre-registration — text-only DEEP vs neutral baseline (December 2026)
 
-**Status:** DRAFT for owner review — not frozen, not registered, no samples generated,
-no readers recruited, no spend committed. Do not start generation or share packs
-until the owner approves scope, target build, readers and any budget, and this file
-is frozen with a recorded hash.
+**Status:** FROZEN / REGISTERED on 2026-12-30 (file hashes recorded in
+`.github/eval/README.md`). Not generated, not run, no readers recruited, no spend
+committed. Target build, model, briefs, rubric, design and budget are frozen; any
+change is recorded in the amendments section and restarts the affected part.
 
 **Question:** does Taktwerk 6.0.2 DEEP produce written German rap lyrics that
 independent German-native readers prefer over a neutral baseline, for the same
@@ -25,6 +25,14 @@ Not judged here: STYLE/EXCLUDE prompt quality or render adherence; performance,
 read-aloud, beat fit, flow on a recorded beat, vocal or mix quality; listener
 enjoyment of an audio take or Suno-specific failures; general songwriting beyond
 German rap in the ten fixed briefs.
+
+Design rationale: separate criteria plus blind pairwise preference follow the human-
+evaluation guidance of van der Lee et al. (2019, ACL Anthology W19-8643); there is no
+holistic score. No LLM judge serves as a reader because strong judges show position,
+verbosity and self-enhancement biases (Zheng et al. 2023, arXiv:2306.05685); human
+readers and randomised A/B sides are used instead. Song quality is multi-dimensional
+and audio/performance is separate (SongEval, arXiv:2505.10793), so this text-only
+pilot makes no audio, performance or singability claim.
 
 ## 2. Design
 
@@ -52,16 +60,17 @@ general lyric superiority.
 
 ## 3. Pinned target, arms, and generation
 
-Planned target: Taktwerk **6.0.2**, tag `v6.0.2`, commit
+Target (frozen 2026-12-30): Taktwerk **6.0.2**, tag `v6.0.2`, commit
 `dd655066f2318f5760b2d29974fe127c3e9ba157`, manifest
-`e6f957e14655886fa86264bc19dac4534165673c101d0fad8b9ba3cc93fcfe72`. If a newer
-release is chosen before freezing, record it in the amendment section and update
-this pin before any generation; after generation starts the target does not change.
+`e6f957e14655886fa86264bc19dac4534165673c101d0fad8b9ba3cc93fcfe72`. The target does
+not change after generation starts.
 
-Both arms use the same model, provider, host and wrapper, a fresh empty working
-directory and fresh archived session per sample. The only deliberate difference is
-the prompt. Expected current route: `opencode-go/deepseek-v4.1-flash`; record the
-exact provider/model/version and date in `run-meta.json`. No Suno, no credits, no paid
+Both arms use the same pinned model, provider, host and wrapper, a fresh empty
+working directory and fresh archived session per sample. The only deliberate
+difference is the prompt. Model pinned at freeze: `opencode-go/deepseek-v4.1-flash`
+(provider `opencode-go`; the only subagent route exposed at freeze). Record exact
+model/version/host/date in `run-meta.json`; if that route is unavailable at run time,
+pause and record a gap rather than switching silently. No Suno, no credits, no paid
 APIs, no optional tools/models, no web use, no network installs.
 
 Exact prompts (copy verbatim, substituting the brief for `{brief}`):
@@ -97,9 +106,10 @@ Rules:
 
 ## 4. Briefs (fixed; Q01–Q10)
 
-These ten briefs are new for this study and are not reused from the earlier round-1/
-round-2 blind tests. Before freezing they may be edited in the open; once generation
-starts the briefs are frozen.
+These ten briefs were reviewed and **frozen** on 2026-12-30 with this registration;
+they are new for this study and are not reused from the earlier round-1/round-2
+blind tests. Any edit requires an amendment and a restart before generation; once
+generation starts the briefs do not change.
 
 ```text
 Q01 — Storytelling, 16er full song
@@ -148,6 +158,9 @@ the **lyric text**:
 - record raw SHA-256, clean SHA-256, line count, character count, extraction method,
   every deleted line, detected shape deviations and whether the lyric was usable in
   `extraction-ledger.json`; keep raw samples untouched.
+- A second person independently checks every extraction (deleted lines, kept lines,
+  line/character counts, stress-capital normalisation) against this protocol before
+  unblinding; any disagreement is resolved conservatively and recorded in the ledger.
 
 Packs:
 - one file per reader containing instructions, rubric, ten briefs and for each brief
@@ -166,10 +179,20 @@ Packs:
 ## 6. Readers, task and rubric
 
 Three independent readers (codes R01–R03; names/contact stay outside the repository):
-native or near-native German, familiar with German rap, not the author/owner/study
+native or near-native German, familiar with German rap, **no prior use of Taktwerk**,
+no involvement in creating, testing or evaluating it, not the author/owner/study
 designer, no AI/tool use while judging, no discussion of packs until all three have
-returned, and no access to the key or model outputs before judging. Record relevant
-background and conflicts in a private log; report only anonymised eligibility.
+returned, and no access to the key, prompts, briefs or model outputs before judging.
+Record relevant background, prior familiarity and conflicts in a private log; report
+only anonymised eligibility. Relationship to the project (if any) must be reported;
+anyone who has seen the samples, briefs or key is excluded.
+
+Recruitment decision (frozen 2026-12-30): **$0 route only**. The owner/lead may share
+a short recruitment notice with German-native community contacts; readers volunteer
+without payment. Project authors, the owner, the study designer and anyone who has
+seen the samples or key are excluded. If fewer than three eligible independent
+readers are available, the study remains **not run** and the gap is recorded; no paid
+substitute and no LLM/TTS replacement.
 
 For each brief each reader reads both sets, chooses the overall stronger set, then
 answers the five comparative rubric criteria in `.github/eval/LYRIC-QUALITY-RUBRIC-2026-12.md`.
@@ -178,7 +201,9 @@ not be averaged into a composite score. A reader may choose `tie` or `too close`
 only when genuinely undecided; optional confidence is 1–3 and optional `decisive
 line` is at most one quoted line. Missing fields stay missing; never fill them in
 for the reader. Each reader returns the same pack file with only the answer block
-edited; no retyping or renaming.
+edited; no retyping or renaming. Readers work at their own pace, may take breaks, and
+are asked not to exceed about 90 minutes at a stretch; record total completion time.
+There is no deadline pressure.
 
 ## 7. Analysis and decision rules
 
@@ -191,6 +216,9 @@ Primary:
 - Apply the pre-registered band in section 2 only if all three readers complete all
   ten judgments. With any incomplete reader, report completeness and raw counts only;
   no pass/inconclusive/stop claim and no replacement after seeing responses.
+- The exact binomial calculation is reported descriptively: because reader × brief
+  judgments are crossed, it can overstate precision. The screen requires both the
+  20/30 total and the ≥6/10 brief-level criterion and is not a confirmatory test.
 
 Secondary (exploratory, no significance claims):
 - report per-criterion A/B/tie/too-close counts for the five rubric criteria and raw
@@ -215,14 +243,14 @@ about Suno audio. Even a pass is a screen on one model, three readers and ten br
 
 ## 8. Budget, operations and data
 
-- This draft commits no money and no Suno credits. Generation of 60 text samples uses
-  existing model access only; record any paid API/model use and stop if none is
-  available. Order at most two concurrent generation sessions (provider 429 risk).
+- Frozen budget decision (2026-12-30): **$0 spend**; no paid APIs, no paid recruitment,
+  no Suno credits. Generation of 60 text samples uses existing model access only;
+  stop if model access is unavailable. Order at most two concurrent generation
+  sessions (provider 429 risk).
 - Human time estimate from the 2026-12-29 internal research: about 8–9 person-hours
-  for 3 readers across 30 choices. Unpaid volunteers are allowed if independent; paid
-  recruitment was estimated at roughly $128–$160 including fees, unfunded unless the
-  owner approves a new explicit budget. Do not spend or promise payment without the
-  owner's approval.
+  for 3 readers across 30 choices. Readers are unpaid independent volunteers only;
+  the earlier paid estimate of roughly $128–$160 including fees is unfunded and not
+  authorized. Do not spend or promise payment.
 - Commit the frozen pre-registration, rubric, extraction ledger, anonymised raw
   samples, pack hashes and key hash before or at generation/reader distribution as
   specified above; publish anonymised choices and the key after all readers return.
@@ -246,19 +274,20 @@ about Suno audio. Even a pass is a screen on one model, three readers and ten br
 
 ## 10. Amendments
 
-None yet. Before generation begins, any change is appended with UTC timestamp and
-reason. Once generation starts, briefs, sample count, metrics and bands do not change;
-any protocol deviation is reported and restarts the affected part.
+Frozen 2026-12-30; no amendments yet. Before generation begins, any change is
+appended with UTC timestamp and reason. Once generation starts, briefs, sample count,
+metrics and bands do not change; any protocol deviation is reported and restarts the
+affected part.
 
 ## 11. Run checklist
 
-- [ ] Owner approves scope, target build, readers/recruitment and any budget.
-- [ ] Target tag/commit/manifest and model/provider pinned; exact prompts frozen.
-- [ ] Briefs Q01–Q10 frozen; this file and rubric committed with a recorded hash.
+- [x] Owner delegated decisions/preparation; $0 budget and unpaid-independent-reader route decided and frozen 2026-12-30.
+- [x] Target tag/commit/manifest and model/provider pinned; exact prompts frozen.
+- [x] Briefs Q01–Q10 frozen; this file and rubric committed with recorded hashes.
 - [ ] 60 samples generated (3 takes × 2 arms × 10 briefs); all kept; 429/retries logged.
-- [ ] Extraction scripted and signed off; ledger and raw hashes written.
+- [ ] Extraction scripted, independently double-checked and signed off; ledger and raw hashes written.
 - [ ] Key generated from a private seed; key hash committed before reader distribution.
-- [ ] R01–R03 eligibility/blinding confirmed; packs contain no arm/model/checker info.
+- [ ] R01–R03 eligibility (no prior Taktwerk use, no conflicts) and blinding confirmed; packs contain no arm/model/checker info.
 - [ ] All three readers return completed pack files.
 - [ ] Key hash verified; decode; primary/secondary analysis and bands applied exactly.
 - [ ] Anonymised choices, ledger and results recorded; no Suno/audio/performance claim.

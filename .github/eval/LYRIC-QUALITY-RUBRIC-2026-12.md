@@ -1,8 +1,8 @@
 # Lyric quality rubric — written German rap (text-only pilot, December 2026)
 
-**Status:** DRAFT companion to [`LYRIC-QUALITY-PREREG-2026-12.md`](LYRIC-QUALITY-PREREG-2026-12.md).
-Not validated, not frozen, not run. For the three independent readers of the
-text-only pilot only; do not use as a general quality score.
+**Status:** FROZEN 2026-12-30 companion to [`LYRIC-QUALITY-PREREG-2026-12.md`](LYRIC-QUALITY-PREREG-2026-12.md)
+(hash recorded in `README.md`). Not validated, not run. For the three independent
+readers of the text-only pilot only; do not use as a general quality score.
 
 ## Scope — judge the written lyric, not Suno
 
@@ -11,7 +11,8 @@ written package; Suno is a separate downstream service and cannot be controlled 
 the writer or the skill. Do not imagine or judge a Suno render, a beat, a voice, a mix,
 a sung performance or an audio take. A weak Suno render is not a lyric failure; a
 good render is not lyric evidence. Read the text on the page, in your head, as a
-native German speaker familiar with rap.
+native German speaker familiar with rap. Work at your own pace; take breaks when you
+need them, and do not rush.
 
 Do not judge STYLE or EXCLUDE fields, checker output, package formatting, title
 format or evidence lines; those are outside this rubric. Do not reward length or
@@ -28,7 +29,8 @@ three takes written for the same brief. Read all six takes, then:
    cannot separate them; otherwise choose one.
 2. Answer the five comparative criteria below separately, each with
    `A / B / tie / too close`. Do not average them into a total score. A set can win
-   the overall choice while losing an individual criterion.
+   the overall choice while losing an individual criterion. Do not go back and change
+   your overall choice to make it match the criteria; criteria may legitimately disagree.
 3. Optionally give a confidence 1–3 on the overall choice and quote at most one
    decisive lyric line (no title, no model/arm name).
 
