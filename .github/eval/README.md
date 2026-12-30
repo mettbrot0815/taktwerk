@@ -96,6 +96,15 @@ open. Not run; no readers recruited; no spend. Suno renders/audio are explicitly
 out of scope: Taktwerk prepares the written package; Suno's downstream behaviour
 is not lyric quality.
 
+**Recommended next steps:** independent second-person extraction check first,
+resolving the 9 flagged Arm B shape deviations conservatively (delete only
+non-lyric labels/cues/annotations with every deletion recorded; never drop
+actual lyric words just to fit expected counts), then archive the signed
+ledger/evidence. Only then build key/packs and confirm three eligible unpaid
+independent German-native readers — the go/no-go gate (<3 means stay not run; no
+LLM/TTS/paid substitutes). Decode only after all return. Do not mix models/routes
+or rerun generation; extra model inputs are a separate study.
+
 Frozen file hashes (SHA-256):
 - `LYRIC-QUALITY-PREREG-2026-12.md`: `b78041fe20d5559c0f183db67e74fa293df5a7a6381b9a07423395078a53ea86` (amended 2026-12-30 before generation: OpenCode CLI harness and free OpenCode route selection)
 - `LYRIC-QUALITY-RUBRIC-2026-12.md`: `33a76965fde0482c9de93b89320d4e90f3fed67594f4b0df6379bf4cdcf77054`
