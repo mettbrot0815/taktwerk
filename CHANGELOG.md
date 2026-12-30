@@ -10,6 +10,12 @@
 
 ## Unreleased
 
+- **Owner-approved 6.0 speed-restructure exception (2026-12-30):** the owner
+  approved the task-routed reference restructure, token budgets, DEEP
+  brief/reader/evidence changes and maintainer batching toward the 6.0 targets.
+  Spec:
+  [`docs/superpowers/specs/2026-12-30-skill-speed-design.md`](docs/superpowers/specs/2026-12-30-skill-speed-design.md).
+  No shipped skill change yet; other freeze terms stand.
 - **Automated release verification and evidence (2026-12-29):** `release.yml`
   now re-downloads the published assets after upload, verifies `SHA256SUMS`
   and the build attestation, runs extracted validator/update/check_song

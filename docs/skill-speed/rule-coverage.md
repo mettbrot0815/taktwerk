@@ -1,0 +1,295 @@
+# Rule coverage map — Taktwerk 6.0 speed restructure
+
+Every heading of the old `SKILL.md` and the 20 old references is listed once.
+`Handling` starts as `pending` and is replaced by Tasks 3-7 with `moved`,
+`condensed`, `changed` or `removed` plus a reason. This is a maintainer
+review artifact and is not shipped in the skill package.
+
+| Source | Heading | Destination | Handling | Notes |
+|---|---|---|---|---|
+| `SKILL.md` | Taktwerk | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | Two ways in | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | Edit levels — state which one before starting | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | Before you write | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | Rap minimum | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | Workflow | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | QUICK — one fast draft | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | DEEP — default for new full songs; also review and evaluation | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | Shared writing principles | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | What you hand back | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | Reviewing someone's text | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | The bar | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | References — load what the task needs (`references/`) | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | Scripts | SKILL.md + core-craft.md | pending | |
+| `SKILL.md` | Working inside someone else's project | SKILL.md + core-craft.md | pending | |
+| `anti-slop.md` | Anti-slop | anti-slop.md | pending | |
+| `anti-slop.md` | Contents | anti-slop.md | pending | |
+| `anti-slop.md` | 1. The six tests | anti-slop.md | pending | |
+| `anti-slop.md` | 2. The mechanisms | anti-slop.md | pending | |
+| `anti-slop.md` | Abstraction stacking | anti-slop.md | pending | |
+| `anti-slop.md` | The genitive metaphor | anti-slop.md | pending | |
+| `anti-slop.md` | The `in mir` reflex | anti-slop.md | pending | |
+| `anti-slop.md` | Personified abstraction | anti-slop.md | pending | |
+| `anti-slop.md` | Machine symmetry | anti-slop.md | pending | |
+| `anti-slop.md` | The explaining line | anti-slop.md | pending | |
+| `anti-slop.md` | The rhyme-driven metaphor | anti-slop.md | pending | |
+| `anti-slop.md` | Pathos inflation | anti-slop.md | pending | |
+| `anti-slop.md` | The universal address | anti-slop.md | pending | |
+| `anti-slop.md` | Adjective as payload | anti-slop.md | pending | |
+| `anti-slop.md` | Register collision | anti-slop.md | pending | |
+| `anti-slop.md` | Stock specifics | anti-slop.md | pending | |
+| `anti-slop.md` | 3. The repair ladder | anti-slop.md | pending | |
+| `anti-slop.md` | Worked example | anti-slop.md | pending | |
+| `anti-slop.md` | 4. What is not slop | anti-slop.md | pending | |
+| `anti-slop.md` | The average is not the target | anti-slop.md | pending | |
+| `anti-slop.md` | 5. The usual suspects — examples, not a ban | anti-slop.md | pending | |
+| `anti-slop.md` | 6. Suno-specific tells | anti-slop.md | pending | |
+| `anti-slop.md` | 7. The check before handoff | anti-slop.md | pending | |
+| `anti-slop.md` | 8. Where this comes from | anti-slop.md | pending | |
+| `audit-checklist.md` | Lyric audit checklist | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | Contents | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | Context the audit needs | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | Common misreadings | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | A. Package and length | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | B. Structure | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | C. German naturalness | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | D. Prosody, stress and flow | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | E. Rhyme | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | F. Image, meaning and voice | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | G. Hook | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | H. Slop and cliché | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | I. Claims and rights | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | How to report | review.md §4 (25-item) | pending | |
+| `audit-checklist.md` | Calibration — 2026-12-13 | review.md §4 (25-item) | pending | |
+| `craft-lookup.md` | Craft — lookup details | lookups.md | pending | |
+| `craft-lookup.md` | No idea yet | lookups.md | pending | |
+| `craft-lookup.md` | Bars, not just characters | lookups.md | pending | |
+| `craft-lookup.md` | The German names | lookups.md | pending | |
+| `craft-lookup.md` | 5. Prosody (does it sing?) | lookups.md | pending | |
+| `craft-lookup.md` | Melody first (Topline) | lookups.md | pending | |
+| `craft-lookup.md` | Registers | lookups.md | pending | |
+| `craft-lookup.md` | 7. Anti-slop | lookups.md | pending | |
+| `craft-lookup.md` | 10. Diagnostics | lookups.md | pending | |
+| `craft.md` | Craft | core-craft.md + lookups.md | pending | |
+| `craft.md` | Contents | core-craft.md + lookups.md | pending | |
+| `craft.md` | 1. Voice | core-craft.md + lookups.md | pending | |
+| `craft.md` | The seven craft answers | core-craft.md + lookups.md | pending | |
+| `craft.md` | 2. The three gates | core-craft.md + lookups.md | pending | |
+| `craft.md` | Gate 1 — Concrete Detail | core-craft.md + lookups.md | pending | |
+| `craft.md` | Gate 2 — Spoken Language | core-craft.md + lookups.md | pending | |
+| `craft.md` | Gate 3 — Hook | core-craft.md + lookups.md | pending | |
+| `craft.md` | 3. Structure and the arc | core-craft.md + lookups.md | pending | |
+| `craft.md` | 4. Rhyme | core-craft.md + lookups.md | pending | |
+| `craft.md` | 6. German: stress, compounds, cadence | core-craft.md + lookups.md | pending | |
+| `craft.md` | 8. Facts and numbers | core-craft.md + lookups.md | pending | |
+| `craft.md` | 9. Revision protocol | core-craft.md + lookups.md | pending | |
+| `delivery-lookup.md` | Delivery — lookup details | lookups.md | pending | |
+| `delivery-lookup.md` | 2. Pocket vocabulary | lookups.md | pending | |
+| `delivery-lookup.md` | Forms that usually belong to a casual or lyric voice | lookups.md | pending | |
+| `delivery-lookup.md` | Forms that are strongly colloquial or region-marked | lookups.md | pending | |
+| `delivery-lookup.md` | 7. Checklist and anti-patterns | lookups.md | pending | |
+| `delivery.md` | Delivery, flow and natural speech | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | Contents | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | 1. The rule: a delivery map for every song | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | 3. Emotion and emphasis in the text | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | From feeling to a concrete direction | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | Emphasis on the page | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | 4. Breath, rests and pauses | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | 5. Natural German speech contractions | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | Rules | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | 6. Suno cues and formatting | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `delivery.md` | 8. Limits | core-craft.md + song.md + suno.md + lookups.md | pending | |
+| `genres.md` | Genres and style prompts | genres.md | pending | |
+| `genres.md` | Contents | genres.md | pending | |
+| `genres.md` | 1. The style prompt formula | genres.md | pending | |
+| `genres.md` | 2. Descriptor vocabulary | genres.md | pending | |
+| `genres.md` | 3. Genre cards | genres.md | pending | |
+| `genres.md` | Oi! / street punk | genres.md | pending | |
+| `genres.md` | Hardcore punk / D-beat | genres.md | pending | |
+| `genres.md` | Pop-punk / emo | genres.md | pending | |
+| `genres.md` | Arena rock / stadium anthem | genres.md | pending | |
+| `genres.md` | Thrash / speed metal | genres.md | pending | |
+| `genres.md` | Nu-metal | genres.md | pending | |
+| `genres.md` | Doom / funeral doom | genres.md | pending | |
+| `genres.md` | Post-rock | genres.md | pending | |
+| `genres.md` | Industrial / NDH | genres.md | pending | |
+| `genres.md` | Synth-pop / new wave | genres.md | pending | |
+| `genres.md` | Deutschpop | genres.md | pending | |
+| `genres.md` | Deutschrock | genres.md | pending | |
+| `genres.md` | Hamburger Schule | genres.md | pending | |
+| `genres.md` | Neue Deutsche Welle | genres.md | pending | |
+| `genres.md` | Eurodance / rave | genres.md | pending | |
+| `genres.md` | Schlager | genres.md | pending | |
+| `genres.md` | Partyschlager / Ballermann | genres.md | pending | |
+| `genres.md` | Karneval / Kölsche Musik | genres.md | pending | |
+| `genres.md` | Deutschrap | genres.md | pending | |
+| `genres.md` | Piano ballad | genres.md | pending | |
+| `genres.md` | Boom-bap | genres.md | pending | |
+| `genres.md` | Trap | genres.md | pending | |
+| `genres.md` | G-funk | genres.md | pending | |
+| `genres.md` | Horrorcore | genres.md | pending | |
+| `genres.md` | Drum'n'bass | genres.md | pending | |
+| `genres.md` | House / techno | genres.md | pending | |
+| `genres.md` | Gabber / hardstyle | genres.md | pending | |
+| `genres.md` | Synthwave | genres.md | pending | |
+| `genres.md` | Lo-fi / bedroom pop | genres.md | pending | |
+| `genres.md` | Outlaw country | genres.md | pending | |
+| `genres.md` | Folk / singer-songwriter | genres.md | pending | |
+| `genres.md` | Blues / swing | genres.md | pending | |
+| `genres.md` | Ska / reggae | genres.md | pending | |
+| `genres.md` | Dark cabaret / waltz | genres.md | pending | |
+| `genres.md` | Cinematic / orchestral | genres.md | pending | |
+| `genres.md` | Mittelalter-Rock | genres.md | pending | |
+| `genres.md` | 4. Choosing a BPM | genres.md | pending | |
+| `genres.md` | 5. Exclude field | genres.md | pending | |
+| `genres.md` | 6. Adapting an existing song to another genre | genres.md | pending | |
+| `german-rap-quality.md` | German rap quality | review.md + lookups.md | pending | |
+| `german-rap-quality.md` | Contents | review.md + lookups.md | pending | |
+| `german-rap-quality.md` | 1. The quality order | review.md + lookups.md | pending | |
+| `german-rap-quality.md` | 2. The German mouth test | review.md + lookups.md | pending | |
+| `german-rap-quality.md` | Three different verdicts | review.md + lookups.md | pending | |
+| `german-rap-quality.md` | 3. Rhyme that survives the ear | review.md + lookups.md | pending | |
+| `german-rap-quality.md` | 4. Flow on the page | review.md + lookups.md | pending | |
+| `german-rap-quality.md` | Rhythm notation for drafts | review.md + lookups.md | pending | |
+| `german-rap-quality.md` | 5. Mode-specific quality questions | review.md + lookups.md | pending | |
+| `german-rap-quality.md` | 6. Anti-slop without flattening the art | review.md + lookups.md | pending | |
+| `german-rap-quality.md` | 7. Review hand-back | review.md + lookups.md | pending | |
+| `known-issues.md` | Known issues and evidence limits | limits.md | pending | |
+| `known-issues.md` | 1. Model default, picker and v6.1 vocal stacking | limits.md | pending | |
+| `known-issues.md` | 2. What the evidence does not show | limits.md | pending | |
+| `known-issues.md` | 3. Checker limits | limits.md | pending | |
+| `known-issues.md` | 4. Spending and platform | limits.md | pending | |
+| `rap-lookup.md` | Rap — lookup details | lookups.md | pending | |
+| `rap-lookup.md` | 4. What actually rhymes | lookups.md | pending | |
+| `rap-lookup.md` | Safe, perfect pairs | lookups.md | pending | |
+| `rap-lookup.md` | Performance-dependent near rhymes | lookups.md | pending | |
+| `rap-lookup.md` | Not rhymes | lookups.md | pending | |
+| `rap-lookup.md` | Homophones and wordplay | lookups.md | pending | |
+| `rap-lookup.md` | Vowel quantity traps | lookups.md | pending | |
+| `rap-lookup.md` | One line that looks right | lookups.md | pending | |
+| `rap-lookup.md` | Rules | lookups.md | pending | |
+| `rap-lookup.md` | 5. The `-en` question | lookups.md | pending | |
+| `rap-lookup.md` | 6. Cheap-rhyme diagnostics | lookups.md | pending | |
+| `rap-lookup.md` | 7. Binnenreim | lookups.md | pending | |
+| `rap-lookup.md` | Draft 8 before 16 | lookups.md | pending | |
+| `rap-lookup.md` | 11. Scene | lookups.md | pending | |
+| `rap-lookup.md` | 13. Regional markers | lookups.md | pending | |
+| `rap-lookup.md` | 14. Listening across the scene | lookups.md | pending | |
+| `rap-lookup.md` | What "high skill" means | lookups.md | pending | |
+| `rap-lookup.md` | 15. What the checker can and cannot hear | lookups.md | pending | |
+| `rap-lookup.md` | 16. Suno | lookups.md | pending | |
+| `rap.md` | Rap | rap.md + lookups.md | pending | |
+| `rap.md` | How to read the labels | rap.md + lookups.md | pending | |
+| `rap.md` | Contents | rap.md + lookups.md | pending | |
+| `rap.md` | 1. The five tests | rap.md + lookups.md | pending | |
+| `rap.md` | The first four bars | rap.md + lookups.md | pending | |
+| `rap.md` | Choose the mode first | rap.md + lookups.md | pending | |
+| `rap.md` | 2. The bar | rap.md + lookups.md | pending | |
+| `rap.md` | 3. The rhyme ladder | rap.md + lookups.md | pending | |
+| `rap.md` | 8. Flow and stress | rap.md + lookups.md | pending | |
+| `rap.md` | 9. The 16 | rap.md + lookups.md | pending | |
+| `rap.md` | Three modes | rap.md + lookups.md | pending | |
+| `rap.md` | 10. Verse QA: five passes before a verse ships | rap.md + lookups.md | pending | |
+| `rap.md` | 12. German rap anti-slop | rap.md + lookups.md | pending | |
+| `review.md` | Reviewing and reworking text | review.md | pending | |
+| `review.md` | Contents | review.md | pending | |
+| `review.md` | 1. Read once without editing | review.md | pending | |
+| `review.md` | 2. Diagnose in this order | review.md | pending | |
+| `review.md` | 3. Levels in practice | review.md | pending | |
+| `review.md` | L0 — formatting only | review.md | pending | |
+| `review.md` | L1 — line polish, story intact | review.md | pending | |
+| `review.md` | L2 — rewrite a named section | review.md | pending | |
+| `review.md` | L3 — new lyric from the same brief | review.md | pending | |
+| `review.md` | 4. Show the diff | review.md | pending | |
+| `review.md` | 5. Keep-list | review.md | pending | |
+| `review.md` | 6. German review traps | review.md | pending | |
+| `review.md` | 7. English review traps | review.md | pending | |
+| `review.md` | 8. Translation and machine-written text | review.md | pending | |
+| `review.md` | 9. Hand back | review.md | pending | |
+| `scripts.md` | Script contracts | SKILL.md Scripts + script --help/docstrings | pending | |
+| `scripts.md` | check_song.py | SKILL.md Scripts + script --help/docstrings | pending | |
+| `scripts.md` | rhyme_lab.py | SKILL.md Scripts + script --help/docstrings | pending | |
+| `scripts.md` | flow_check.py | SKILL.md Scripts + script --help/docstrings | pending | |
+| `scripts.md` | Other scripts | SKILL.md Scripts + script --help/docstrings | pending | |
+| `sources.md` | Sources and confidence | sources.md | pending | |
+| `sources.md` | Contents | sources.md | pending | |
+| `sources.md` | Verified — Suno's own documentation | sources.md | pending | |
+| `sources.md` | Reported — independent tests, guides and pricing pages | sources.md | pending | |
+| `sources.md` | Context — German market | sources.md | pending | |
+| `sources.md` | Context — German rap history | sources.md | pending | |
+| `sources.md` | Data — public catalog analysis | sources.md | pending | |
+| `sources.md` | Tooling — optional | sources.md | pending | |
+| `sources.md` | Craft — songwriting and language | sources.md | pending | |
+| `sources.md` | Research — German word stress and rap flow | sources.md | pending | |
+| `sources.md` | Research — lyrics and popularity | sources.md | pending | |
+| `sources.md` | Research — creativity evaluation | sources.md | pending | |
+| `sources.md` | Format — Agent Skills | sources.md | pending | |
+| `stimmen.md` | Stimmen: natural German rap voices | lookups.md | pending | |
+| `stimmen.md` | 1. Why the default voice drifts | lookups.md | pending | |
+| `stimmen.md` | 2. The axes | lookups.md | pending | |
+| `stimmen.md` | 3. Directions (paste-ready English cues) | lookups.md | pending | |
+| `stimmen.md` | 4. Cliché EXCLUDE (wide, concrete) | lookups.md | pending | |
+| `stimmen.md` | 5. Placement rules | lookups.md | pending | |
+| `stimmen.md` | 6. Field check and limits (own-run test, 2026-12-25) | lookups.md | pending | |
+| `style-reference.md` | Style reference | lookups.md | pending | |
+| `style-reference.md` | Rights and boundaries | lookups.md | pending | |
+| `style-reference.md` | How to read the reference | lookups.md | pending | |
+| `style-reference.md` | Output: the technique profile | lookups.md | pending | |
+| `style-reference.md` | Apply it to a draft | lookups.md | pending | |
+| `style-reference.md` | No-copy gate (transient audit) | lookups.md | pending | |
+| `subagent-review.md` | Second reader | review.md §3 | pending | |
+| `subagent-review.md` | Contents | review.md §3 | pending | |
+| `subagent-review.md` | Why a fresh context | review.md §3 | pending | |
+| `subagent-review.md` | When to run it | review.md §3 | pending | |
+| `subagent-review.md` | What to pass | review.md §3 | pending | |
+| `subagent-review.md` | The prompt | review.md §3 | pending | |
+| `subagent-review.md` | How to use the answer | review.md §3 | pending | |
+| `subagent-review.md` | Hosts | review.md §3 | pending | |
+| `subagent-review.md` | Limits | review.md §3 | pending | |
+| `suno-workflows.md` | Suno workflows: generate, fix, hand over | suno.md | pending | |
+| `suno-workflows.md` | Contents | suno.md | pending | |
+| `suno-workflows.md` | 1. Pick the path before generating | suno.md | pending | |
+| `suno-workflows.md` | 2. Generate and judge | suno.md | pending | |
+| `suno-workflows.md` | Listen in this order | suno.md | pending | |
+| `suno-workflows.md` | A/B without fooling yourself | suno.md | pending | |
+| `suno-workflows.md` | Take log | suno.md | pending | |
+| `suno-workflows.md` | 3. Fix without rerolling | suno.md | pending | |
+| `suno-workflows.md` | Feedback after a render: version 2 | suno.md | pending | |
+| `suno-workflows.md` | 4. Voices, Personas, Studio, MCP | suno.md | pending | |
+| `suno-workflows.md` | The render gate (every generation) | suno.md | pending | |
+| `suno-workflows.md` | The exact-text delivery gate | suno.md | pending | |
+| `suno-workflows.md` | 5. Pronunciation and performance copy | suno.md | pending | |
+| `suno-workflows.md` | 6. Troubleshooting | suno.md | pending | |
+| `suno-workflows.md` | 7. Render packages for someone else's account | suno.md | pending | |
+| `suno-workflows.md` | `jobs.json` | suno.md | pending | |
+| `suno-workflows.md` | Runbook rules | suno.md | pending | |
+| `suno-workflows.md` | 8. Plans, downloads, rights | suno.md | pending | |
+| `suno-workflows.md` | 9. Free-plan realities | suno.md | pending | |
+| `suno.md` | Suno: models, fields, tags, settings | suno.md | pending | |
+| `suno.md` | Contents | suno.md | pending | |
+| `suno.md` | 1. Models and plans | suno.md | pending | |
+| `suno.md` | v6.1 notes (reported, checked 2026-12-14) | suno.md | pending | |
+| `suno.md` | Clean single-lead checklist on v6.1 (default; practice; unvalidated) | suno.md | pending | |
+| `suno.md` | 2. Simple mode vs Custom (Advanced) mode | suno.md | pending | |
+| `suno.md` | Writing a Simple-mode request | suno.md | pending | |
+| `suno.md` | 3. Fields and limits | suno.md | pending | |
+| `suno.md` | 4. Style prompt | suno.md | pending | |
+| `suno.md` | What v6 renders reliably **(reported)** | suno.md | pending | |
+| `suno.md` | Optional experiment: lean STYLE, detail in lyric cues, wide EXCLUDE (own-run practice 2026-12-24/25) | suno.md | pending | |
+| `suno.md` | 5. Sliders and settings | suno.md | pending | |
+| `suno.md` | 6. Lyrics field and section tags | suno.md | pending | |
+| `suno.md` | Tag vocabulary that survives reports | suno.md | pending | |
+| `suno.md` | Directed headers | suno.md | pending | |
+| `suno.md` | Hardness meter (wizard Q3, rap and rock only): translating the number | suno.md | pending | |
+| `suno.md` | Repeat shorthand does not work | suno.md | pending | |
+| `suno.md` | 7. Parentheses and typography | suno.md | pending | |
+| `suno.md` | 8. Exclude | suno.md | pending | |
+| `suno.md` | 9. Pre-flight checklist | suno.md | pending | |
+| `wortschatz.md` | Wortschatz: rare words, lifted diction, Fremdwort rhymes | lookups.md | pending | |
+| `wortschatz.md` | 1. The rule: plain base, one lift | lookups.md | pending | |
+| `wortschatz.md` | 2. False shine | lookups.md | pending | |
+| `wortschatz.md` | 3. Fremdwort rhymes | lookups.md | pending | |
+| `wortschatz.md` | Rhyme families (anchor from the stressed vowel) | lookups.md | pending | |
+| `wortschatz.md` | 4. German words that earn their keep | lookups.md | pending | |
+| `wortschatz.md` | 5. The pass before delivery | lookups.md | pending | |
+| `wortschatz.md` | Veto list (listener's ear) | lookups.md | pending | |

@@ -65,6 +65,14 @@ a record gap, not retroactive approval. 5.28.4 was maintenance/evidence only;
 2026-12-29). Future exceptions must be recorded before work begins and do not
 relax silently.
 
+**6.0 speed restructure — owner-approved exception (2026-12-30):** the owner
+approved the speed-focused restructure toward the 6.0 targets: task-routed
+references with enforced token budgets, the DEEP brief/reader/evidence changes,
+and maintainer batching. Spec:
+[`docs/superpowers/specs/2026-12-30-skill-speed-design.md`](docs/superpowers/specs/2026-12-30-skill-speed-design.md).
+All other freeze terms stand; no new genres, methodology claims, optional
+tools or evaluators are covered.
+
 ## 5. Open work and evidence gaps
 
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
