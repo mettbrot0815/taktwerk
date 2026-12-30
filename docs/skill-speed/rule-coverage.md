@@ -22,45 +22,45 @@ review artifact and is not shipped in the skill package.
 | `SKILL.md` | References — load what the task needs (`references/`) | SKILL.md + core-craft.md | pending | |
 | `SKILL.md` | Scripts | SKILL.md + core-craft.md | pending | |
 | `SKILL.md` | Working inside someone else's project | SKILL.md + core-craft.md | pending | |
-| `anti-slop.md` | Anti-slop | anti-slop.md | pending | |
-| `anti-slop.md` | Contents | anti-slop.md | pending | |
-| `anti-slop.md` | 1. The six tests | anti-slop.md | pending | |
-| `anti-slop.md` | 2. The mechanisms | anti-slop.md | pending | |
-| `anti-slop.md` | Abstraction stacking | anti-slop.md | pending | |
-| `anti-slop.md` | The genitive metaphor | anti-slop.md | pending | |
-| `anti-slop.md` | The `in mir` reflex | anti-slop.md | pending | |
-| `anti-slop.md` | Personified abstraction | anti-slop.md | pending | |
-| `anti-slop.md` | Machine symmetry | anti-slop.md | pending | |
-| `anti-slop.md` | The explaining line | anti-slop.md | pending | |
-| `anti-slop.md` | The rhyme-driven metaphor | anti-slop.md | pending | |
-| `anti-slop.md` | Pathos inflation | anti-slop.md | pending | |
-| `anti-slop.md` | The universal address | anti-slop.md | pending | |
-| `anti-slop.md` | Adjective as payload | anti-slop.md | pending | |
-| `anti-slop.md` | Register collision | anti-slop.md | pending | |
-| `anti-slop.md` | Stock specifics | anti-slop.md | pending | |
-| `anti-slop.md` | 3. The repair ladder | anti-slop.md | pending | |
-| `anti-slop.md` | Worked example | anti-slop.md | pending | |
-| `anti-slop.md` | 4. What is not slop | anti-slop.md | pending | |
-| `anti-slop.md` | The average is not the target | anti-slop.md | pending | |
-| `anti-slop.md` | 5. The usual suspects — examples, not a ban | anti-slop.md | pending | |
-| `anti-slop.md` | 6. Suno-specific tells | anti-slop.md | pending | |
-| `anti-slop.md` | 7. The check before handoff | anti-slop.md | pending | |
-| `anti-slop.md` | 8. Where this comes from | anti-slop.md | pending | |
-| `audit-checklist.md` | Lyric audit checklist | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | Contents | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | Context the audit needs | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | Common misreadings | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | A. Package and length | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | B. Structure | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | C. German naturalness | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | D. Prosody, stress and flow | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | E. Rhyme | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | F. Image, meaning and voice | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | G. Hook | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | H. Slop and cliché | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | I. Claims and rights | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | How to report | review.md §4 (25-item) | pending | |
-| `audit-checklist.md` | Calibration — 2026-12-13 | review.md §4 (25-item) | pending | |
+| `anti-slop.md` | Anti-slop | anti-slop.md | condensed | principle and examples-not-material kept |
+| `anti-slop.md` | Contents | anti-slop.md | removed | navigation |
+| `anti-slop.md` | 1. The six tests | anti-slop.md §1 | condensed | six tests kept; wording tightened |
+| `anti-slop.md` | 2. The mechanisms | anti-slop.md §2 | condensed | all 12 mechanisms kept with test/repair; examples trimmed |
+| `anti-slop.md` | Abstraction stacking | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | The genitive metaphor | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | The `in mir` reflex | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | Personified abstraction | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | Machine symmetry | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | The explaining line | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | The rhyme-driven metaphor | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | Pathos inflation | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | The universal address | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | Adjective as payload | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | Register collision | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | Stock specifics | anti-slop.md §2 | condensed | test and repair kept; wording tightened |
+| `anti-slop.md` | 3. The repair ladder | anti-slop.md §3 | condensed | full ladder kept |
+| `anti-slop.md` | Worked example | anti-slop.md §3 | condensed | diagnosis and ladder kept; skeleton example dropped |
+| `anti-slop.md` | 4. What is not slop | anti-slop.md §4 | condensed | all points kept; wording tightened |
+| `anti-slop.md` | The average is not the target | anti-slop.md §4 | condensed | study figures and Songkorpus note kept; links in sources.md |
+| `anti-slop.md` | 5. The usual suspects — examples, not a ban | anti-slop.md §5 | condensed | exact examples-not-a-ban and none-forbidden phrases kept; lists trimmed |
+| `anti-slop.md` | 6. Suno-specific tells | anti-slop.md §6 | condensed | all tells kept |
+| `anti-slop.md` | 7. The check before handoff | anti-slop.md §7 | condensed | check kept |
+| `anti-slop.md` | 8. Where this comes from | anti-slop.md §8 | condensed | full citations moved to sources.md; synthesis/confidence kept |
+| `audit-checklist.md` | Lyric audit checklist | review.md §4 | condensed | renamed Full audit checklist; 25 items |
+| `audit-checklist.md` | Contents | review.md §4 | removed | navigation |
+| `audit-checklist.md` | Context the audit needs | review.md §4 | condensed | brief-overrides/defaults and N/A rule kept |
+| `audit-checklist.md` | Common misreadings | review.md §4 | condensed | single-bracket tag rule kept; detailed misreadings dropped |
+| `audit-checklist.md` | A. Package and length | review.md §4 | condensed | represented in 25-item checklist; remaining 114-item detail retired per 6.0 spec |
+| `audit-checklist.md` | B. Structure | review.md §4 | condensed | represented in 25-item checklist; remaining 114-item detail retired per 6.0 spec |
+| `audit-checklist.md` | C. German naturalness | review.md §4 | condensed | represented in 25-item checklist; remaining 114-item detail retired per 6.0 spec |
+| `audit-checklist.md` | D. Prosody, stress and flow | review.md §4 | condensed | represented in 25-item checklist; remaining 114-item detail retired per 6.0 spec |
+| `audit-checklist.md` | E. Rhyme | review.md §4 | condensed | represented in 25-item checklist; remaining 114-item detail retired per 6.0 spec |
+| `audit-checklist.md` | F. Image, meaning and voice | review.md §4 | condensed | represented in 25-item checklist; remaining 114-item detail retired per 6.0 spec |
+| `audit-checklist.md` | G. Hook | review.md §4 | condensed | represented in 25-item checklist; remaining 114-item detail retired per 6.0 spec |
+| `audit-checklist.md` | H. Slop and cliché | review.md §4 | condensed | represented in 25-item checklist; remaining 114-item detail retired per 6.0 spec |
+| `audit-checklist.md` | I. Claims and rights | review.md §4 | condensed | represented in 25-item checklist; remaining 114-item detail retired per 6.0 spec |
+| `audit-checklist.md` | How to report | review.md §4 | condensed | PASS/FAIL/N/A, one line per FAIL, no score kept |
+| `audit-checklist.md` | Calibration — 2026-12-13 | review.md §4 | removed | historical calibration of retired 114-item list |
 | `craft-lookup.md` | Craft — lookup details | lookups.md | pending | |
 | `craft-lookup.md` | No idea yet | lookups.md | pending | |
 | `craft-lookup.md` | Bars, not just characters | lookups.md | pending | |
@@ -143,22 +143,22 @@ review artifact and is not shipped in the skill package.
 | `genres.md` | 4. Choosing a BPM | genres.md | pending | |
 | `genres.md` | 5. Exclude field | genres.md | pending | |
 | `genres.md` | 6. Adapting an existing song to another genre | genres.md | pending | |
-| `german-rap-quality.md` | German rap quality | review.md + lookups.md | pending | |
-| `german-rap-quality.md` | Contents | review.md + lookups.md | pending | |
-| `german-rap-quality.md` | 1. The quality order | review.md + lookups.md | pending | |
-| `german-rap-quality.md` | 2. The German mouth test | review.md + lookups.md | pending | |
-| `german-rap-quality.md` | Three different verdicts | review.md + lookups.md | pending | |
-| `german-rap-quality.md` | 3. Rhyme that survives the ear | review.md + lookups.md | pending | |
-| `german-rap-quality.md` | 4. Flow on the page | review.md + lookups.md | pending | |
-| `german-rap-quality.md` | Rhythm notation for drafts | review.md + lookups.md | pending | |
-| `german-rap-quality.md` | 5. Mode-specific quality questions | review.md + lookups.md | pending | |
-| `german-rap-quality.md` | 6. Anti-slop without flattening the art | review.md + lookups.md | pending | |
-| `german-rap-quality.md` | 7. Review hand-back | review.md + lookups.md | pending | |
-| `known-issues.md` | Known issues and evidence limits | limits.md | pending | |
-| `known-issues.md` | 1. Model default, picker and v6.1 vocal stacking | limits.md | pending | |
-| `known-issues.md` | 2. What the evidence does not show | limits.md | pending | |
-| `known-issues.md` | 3. Checker limits | limits.md | pending | |
-| `known-issues.md` | 4. Spending and platform | limits.md | pending | |
+| `german-rap-quality.md` | German rap quality | review.md §2 | condensed | title/intro |
+| `german-rap-quality.md` | Contents | review.md §2 | removed | navigation |
+| `german-rap-quality.md` | 1. The quality order | review.md §2 | condensed | quality order kept; intro compressed |
+| `german-rap-quality.md` | 2. The German mouth test | review.md §2 | condensed | mouth check kept |
+| `german-rap-quality.md` | Three different verdicts | review.md §2 | moved | language error / unnatural phrasing / artistic departure kept |
+| `german-rap-quality.md` | 3. Rhyme that survives the ear | review.md §2 | condensed | rhyme ear-check kept |
+| `german-rap-quality.md` | 4. Flow on the page | review.md §2 | condensed | flow paper-check kept |
+| `german-rap-quality.md` | Rhythm notation for drafts | lookups.md §11 | removed | optional working notation; cue formats live in suno.md §6 |
+| `german-rap-quality.md` | 5. Mode-specific quality questions | lookups.md §11 | moved | mode table and false positives implemented in Task 6; compact priorities in review.md §2 |
+| `german-rap-quality.md` | 6. Anti-slop without flattening the art | anti-slop.md §4 + review.md §2 | condensed | non-flattening rules in anti-slop.md §4; review points to them |
+| `german-rap-quality.md` | 7. Review hand-back | review.md §2 | condensed | hand-back kept |
+| `known-issues.md` | Known issues and evidence limits | limits.md | condensed | register condensed; detail cited to sources.md and docs |
+| `known-issues.md` | 1. Model default, picker and v6.1 vocal stacking | limits.md §1 | condensed | model/picker/stacking/field-note facts kept; long narrative trimmed |
+| `known-issues.md` | 2. What the evidence does not show | limits.md §2 | condensed | no-better-songs, no-native, no-performance, LLM-judge and unverified-lever limits kept |
+| `known-issues.md` | 3. Checker limits | limits.md §3 | condensed | checker/tool limits kept |
+| `known-issues.md` | 4. Spending and platform | limits.md §4 | condensed | credits, retries, platforms, clients, update and budget facts kept |
 | `rap-lookup.md` | Rap — lookup details | lookups.md | pending | |
 | `rap-lookup.md` | 4. What actually rhymes | lookups.md | pending | |
 | `rap-lookup.md` | Safe, perfect pairs | lookups.md | pending | |
@@ -191,21 +191,21 @@ review artifact and is not shipped in the skill package.
 | `rap.md` | Three modes | rap.md §6 | condensed | three modes and bar-job pointer kept |
 | `rap.md` | 10. Verse QA: five passes before a verse ships | rap.md §7 | condensed | five passes and delivery-pass rule kept; examples/fixtures note condensed |
 | `rap.md` | 12. German rap anti-slop | rap.md §8 + lookups.md §11 | condensed | costumes and AI tells in rap; tired-list detail and examples in lookups §11; exact no-ban sentence kept |
-| `review.md` | Reviewing and reworking text | review.md | pending | |
-| `review.md` | Contents | review.md | pending | |
-| `review.md` | 1. Read once without editing | review.md | pending | |
-| `review.md` | 2. Diagnose in this order | review.md | pending | |
-| `review.md` | 3. Levels in practice | review.md | pending | |
-| `review.md` | L0 — formatting only | review.md | pending | |
-| `review.md` | L1 — line polish, story intact | review.md | pending | |
-| `review.md` | L2 — rewrite a named section | review.md | pending | |
-| `review.md` | L3 — new lyric from the same brief | review.md | pending | |
-| `review.md` | 4. Show the diff | review.md | pending | |
-| `review.md` | 5. Keep-list | review.md | pending | |
-| `review.md` | 6. German review traps | review.md | pending | |
-| `review.md` | 7. English review traps | review.md | pending | |
-| `review.md` | 8. Translation and machine-written text | review.md | pending | |
-| `review.md` | 9. Hand back | review.md | pending | |
+| `review.md` | Reviewing and reworking text | review.md | condensed | title/intro |
+| `review.md` | Contents | review.md | removed | navigation |
+| `review.md` | 1. Read once without editing | review.md §2 | condensed | merged into §2 opening; questions kept |
+| `review.md` | 2. Diagnose in this order | review.md §2 | condensed | diagnosis order kept |
+| `review.md` | 3. Levels in practice | review.md §1 | condensed | table and level rules moved to §1 |
+| `review.md` | L0 — formatting only | review.md §1 | condensed | L0 rule kept |
+| `review.md` | L1 — line polish, story intact | review.md §1 | condensed | L1 rule and count-changed-lines kept |
+| `review.md` | L2 — rewrite a named section | review.md §1 | condensed | L2 rule kept |
+| `review.md` | L3 — new lyric from the same brief | review.md §1 | condensed | L3 rule kept |
+| `review.md` | 4. Show the diff | review.md §1 | condensed | diff shape folded into Hand-back; rules kept |
+| `review.md` | 5. Keep-list | review.md §1 | condensed | keep-list kept |
+| `review.md` | 6. German review traps | core-craft.md §1/§5 + lookups.md §11 | condensed | calques/false friends/stress/compounds in core; umlaut house style and Sinn machen detail scheduled for lookups §11 |
+| `review.md` | 7. English review traps | core-craft.md §1/§6 + anti-slop.md §5 | condensed | covered by native-writing, filler, contraction and slop rules; no separate English section |
+| `review.md` | 8. Translation and machine-written text | review.md §1 + §5 | condensed | translation rule in §1; humanize in §5 |
+| `review.md` | 9. Hand back | review.md §2 | condensed | hand-back rules kept |
 | `scripts.md` | Script contracts | SKILL.md Scripts + script --help/docstrings | pending | |
 | `scripts.md` | check_song.py | SKILL.md Scripts + script --help/docstrings | pending | |
 | `scripts.md` | rhyme_lab.py | SKILL.md Scripts + script --help/docstrings | pending | |
@@ -237,15 +237,15 @@ review artifact and is not shipped in the skill package.
 | `style-reference.md` | Output: the technique profile | lookups.md | pending | |
 | `style-reference.md` | Apply it to a draft | lookups.md | pending | |
 | `style-reference.md` | No-copy gate (transient audit) | lookups.md | pending | |
-| `subagent-review.md` | Second reader | review.md §3 | pending | |
-| `subagent-review.md` | Contents | review.md §3 | pending | |
-| `subagent-review.md` | Why a fresh context | review.md §3 | pending | |
-| `subagent-review.md` | When to run it | review.md §3 | pending | |
-| `subagent-review.md` | What to pass | review.md §3 | pending | |
-| `subagent-review.md` | The prompt | review.md §3 | pending | |
-| `subagent-review.md` | How to use the answer | review.md §3 | pending | |
-| `subagent-review.md` | Hosts | review.md §3 | pending | |
-| `subagent-review.md` | Limits | review.md §3 | pending | |
+| `subagent-review.md` | Second reader | review.md §3 | condensed | section renamed Second reader |
+| `subagent-review.md` | Contents | review.md §3 | removed | navigation |
+| `subagent-review.md` | Why a fresh context | review.md §3 | condensed | fresh-eyes rationale compressed |
+| `subagent-review.md` | When to run it | review.md §3 | condensed | triggers and skip rules kept |
+| `subagent-review.md` | What to pass | review.md §3 | condensed | what-to-pass rules kept |
+| `subagent-review.md` | The prompt | review.md §3 | condensed | compact prompt kept with three required fields |
+| `subagent-review.md` | How to use the answer | review.md §3 | condensed | partial-reply, pending-delivery and re-run rules kept |
+| `subagent-review.md` | Hosts | review.md §3 | condensed | no-subagent/host-failure fallback kept |
+| `subagent-review.md` | Limits | review.md §3 | condensed | witness-not-native-ear limits kept |
 | `suno-workflows.md` | Suno workflows: generate, fix, hand over | suno.md | pending | |
 | `suno-workflows.md` | Contents | suno.md | pending | |
 | `suno-workflows.md` | 1. Pick the path before generating | suno.md | pending | |
