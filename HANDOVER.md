@@ -19,10 +19,14 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
 ## 2. Version and release (2026-12-30)
 
-- **Current:** Version: 6.0.0, prepared 2026-12-30 on branch `skill-speed-6-0`
-  (not yet merged, tagged or published; release is a separate owner step).
-  Major bump: reference layout and DEEP interaction changed. `release_prep.py`
-  pins, CHANGELOG section and manifest verified; all required checks pass.
+- **Current:** Version: 6.0.0, published 2026-12-30T10:20:18Z via release
+  workflow `52729593937` (29s, success); tag `v6.0.0` on merge commit
+  `5a35c99` (PR #322). Asset 350,087 B, SHA-256
+  `b4978ca6411489b5098572394cd2e3765b1fd3a169452b3be8000e176993f334`;
+  39 entries; SHA256SUMS, attestation, extracted self-tests and clean install
+  verified (claude-code via skills@1.12.2: 38 files, 10 references; other
+  clients not tested). `release_prep.py --check` and `check_all.py` passed on
+  `5a35c99`. Major bump: reference layout and DEEP interaction changed.
 - **Previous:** `v5.29.0` (published 2026-12-29T09:48:39Z, asset 438,837 B,
   SHA-256 `929a7530…a590ba6`, 49 entries; SHA256SUMS/attestation/self-tests/
   clean install verified). `v5.28.4` re-tagged `cb7e75cc`. Tags v5.28.3–v5.29.0
@@ -72,18 +76,20 @@ approved the speed-focused restructure toward the 6.0 targets: task-routed
 references with enforced token budgets, the DEEP brief/reader/evidence changes,
 and maintainer batching. Spec:
 [`docs/superpowers/specs/2026-12-30-skill-speed-design.md`](docs/superpowers/specs/2026-12-30-skill-speed-design.md).
-Shipped as version 6.0.0; the maintainer-loop batching part lands in a
-separate PR. All other freeze terms stand; no new genres, methodology claims,
-optional tools or evaluators are covered.
+Shipped as version 6.0.0 (PR #322; tag `v6.0.0` published 2026-12-30); the
+maintainer-loop batching part landed in the same PR. All other freeze terms
+stand; no new genres, methodology claims, optional tools or evaluators are
+covered.
 
 ## 5. Open work and evidence gaps
 
 - **Speed restructure (2026-12-30):** reference/workflow/maintainer work under
   `docs/superpowers/` and `docs/skill-speed/` (spec, plan, coverage map,
-  measurement). Implemented on `skill-speed-6-0`: 6.0.0 restructure, batched
-  PR/release rules, `scripts/check_all.py`; docs-only `optional-tools` skip not
-  enabled (required check). Open: merge/release 6.0.0, fresh-context post-change
-  benchmark and reader regression when quota allows.
+  measurement). Implemented and merged in PR #322, released as v6.0.0: ten
+  budgeted references, DEEP workflow changes, batched PR/release rules,
+  `scripts/check_all.py`. Open: fresh-context post-change benchmark and reader
+  regression when quota allows; 7-day batching follow-up measurement;
+  docs-only `optional-tools` skip not enabled (required check).
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
   A10, A11 completed; A6 broad in 5.29.0; A8 closed on lead self-check only;
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10
