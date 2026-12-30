@@ -33,15 +33,48 @@ Measurement commands:
 
 ## After Phase 1 — automated checks
 
-To be recorded in Task 8.
+The full `validate.yml` checks-job list was run locally on the final tree:
+pre-commit, skill validator (`--project --tokens`), doctor, check_song,
+check_jobs, check_update, ranking_form, rhyme_lab, flow_check,
+pronunciation_sheet, setup_tools, strict jobs example, examples,
+annotated rap examples, package, release notes/prep/evidence, brief-compliance
+30 cases, anti-slop guard, eval/ranking/human self-tests, session/native page
+checks, research-pack docs check and take-check alignment self-test.
+Result: all passed; pre-commit `--all-files` is clean after a line-ending/EOF
+normalization commit (fixture EOF + sources line endings).
 
 ## After Phase 1 — token facts
 
-To be recorded in Task 8.
+| File | cl100k_base tokens | Budget |
+|---|---|---|
+| `SKILL.md` (whole file) | 2,994 | 3,000 |
+| `core-craft.md` | 2,799 | 2,800 |
+| `rap.md` | 1,500 | 1,500 |
+| `song.md` | 1,160 | 1,200 |
+| `review.md` | 2,998 | 3,000 |
+| `suno.md` | 6,477 | 6,500 |
+| `anti-slop.md` | 2,490 | 2,500 |
+| `genres.md` | 3,993 | 4,000 |
+| `lookups.md` | 11,998 | 12,000 |
+| `limits.md` | 1,796 | 1,800 |
+| `sources.md` | 16,317 | 16,500 |
+
+Default rap pack = SKILL + `core-craft.md` + `rap.md` = **7,293** (limit 7,500).
+Default song pack = SKILL + `core-craft.md` + `song.md` = **6,953** (limit 7,500).
+Shipped total = SKILL + 10 references = **54,522** (ceiling 54,800; from 109,605).
+The project validator enforces all of these in `--project --tokens` mode.
 
 ## Scenario measurements
 
-To be recorded in Task 8.
+Not run in this session: the provider returned HTTP 429 rate limits for the
+fresh-context helper calls (two audit helpers and the attempted benchmark
+contexts), so no fresh-context turns/tool-call/wall-clock figures exist yet.
+Do not infer them from the deterministic token facts above. The pre-change
+baseline remains the audit's fresh DEEP run; re-run the fixed scenarios
+(a)–(e) in fresh contexts when quota is available and append results here.
+
+Reader regression on Hektor v5 + one broken sample: not run (same provider
+rate-limit condition); recorded as a gap, not as a pass.
 
 ## Maintainer loop after batching
 
