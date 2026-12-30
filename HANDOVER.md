@@ -118,8 +118,14 @@ new scope.
   `opencode/deepseek-v4.1-flash-free` selected for all samples (owner-only primary
   `opencode-go/deepseek-v4.1-flash` with free fallback in protocol); $0 budget with
   unpaid independent German-native volunteers only; file hashes in
-  `.github/eval/README.md`. Not generated or run; if <3 eligible readers, stays not
-  run. Suno render/audio outcomes are downstream and excluded; no better-songs claim.
+  `.github/eval/README.md`. **Generation complete 2026-12-30: 60/60 usable
+  (30 per arm), 0 failed, $0**; retries and two free-quota pauses logged; no
+  paid/Go or alternate model used. Scripted extraction is an unsigned draft
+  (51/60 clean, 9 shape deviations flagged, all Arm B). Open: independent
+  second-person extraction sign-off, manual flagged-sample cleanup, evidence
+  archival, key, packs and reader recruitment; no readers yet; study not run. If
+  <3 eligible readers, stays not run. Suno render/audio outcomes are downstream and
+  excluded; no better-songs claim.
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
   A10, A11 completed; A6 broad in 5.29.0; A8 closed on lead self-check only;
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10

@@ -72,22 +72,29 @@ topic words are not in the checker's slop/abstract lists. Run
 `python .github/eval/anti-slop-guard/check_anti_slop_guard.py` and `--self-test`;
 CI runs both.
 
-## Lyric-quality pilot — frozen (2026-12-30, not run)
+## Lyric-quality pilot — generated (2026-12-30, not run)
 
-Frozen 2026-12-30 and not yet run: [text-only pre-registration](LYRIC-QUALITY-PREREG-2026-12.md)
-and [reader rubric](LYRIC-QUALITY-RUBRIC-2026-12.md) for a blind native-reader
+Frozen 2026-12-30; generation completed 2026-12-30 (last sample 19:02:48Z):
+**60/60 text samples usable (30 Arm A + 30 Arm B), 0 failed, $0 total** via
+OpenCode CLI v2.7.0 and the free route `opencode/deepseek-v4.1-flash-free`.
+[Text-only pre-registration](LYRIC-QUALITY-PREREG-2026-12.md) and
+[reader rubric](LYRIC-QUALITY-RUBRIC-2026-12.md) define a blind native-reader
 study of written lyrics (Taktwerk 6.0.2 DEEP vs neutral baseline; 10 frozen
 briefs, 60 text samples, 3 independent readers, 30 forced choices). Target pinned
-to Taktwerk 6.0.2 (`dd65506`, manifest `e6f957e1…`); generation runs through the
+to Taktwerk 6.0.2 (`dd65506`, manifest `e6f957e1…`); generation ran through the
 OpenCode CLI, not DSH subagents. The route selected before generation for all 60
 samples is the free `opencode/deepseek-v4.1-flash-free` (amendment
 2026-12-30T15:34Z); the protocol retains owner-accessible
 `opencode-go/deepseek-v4.1-flash` as primary with the free OpenCode route as required
 fallback. $0 budget with unpaid independent German-native volunteers only. If fewer
-than three eligible readers are available, the study
-stays not run. Not generated, no readers recruited, no spend. Suno renders/audio
-are explicitly out of scope: Taktwerk prepares the written package; Suno's
-downstream behaviour is not lyric quality.
+than three eligible readers are available, the study stays not run.
+Retries and two free-quota pauses were logged; no paid/Go or alternate model was
+used. The scripted extraction is an unsigned draft (51/60 clean, 9 genuine shape
+deviations flagged, all Arm B); independent second-person sign-off, manual
+resolution of flagged samples, evidence archival, key, packs and readers are still
+open. Not run; no readers recruited; no spend. Suno renders/audio are explicitly
+out of scope: Taktwerk prepares the written package; Suno's downstream behaviour
+is not lyric quality.
 
 Frozen file hashes (SHA-256):
 - `LYRIC-QUALITY-PREREG-2026-12.md`: `b78041fe20d5559c0f183db67e74fa293df5a7a6381b9a07423395078a53ea86` (amended 2026-12-30 before generation: OpenCode CLI harness and free OpenCode route selection)
