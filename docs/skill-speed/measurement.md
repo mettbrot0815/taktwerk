@@ -135,7 +135,8 @@ default pack (SKILL + `core-craft.md` + `rap.md`) is 7,294 when used. Fresh
 agents read whole `suno.md`/`genres.md`/`lookups.md` or broad line ranges rather
 than the single card/section, added core/rap/anti-slop to a review route, and
 inspected checker source/JSON to interpret warnings. The hard file budgets are
-met; the behavioural read targets were not met in these runs.
+met; the behavioural read targets were not met in these runs. Tightened
+routing in 6.0.1 brought the final verification runs under target (see below).
 
 **6.0.0 `lookups.md` §1 defect.** `## 1. Idea starters and length math` is an
 empty heading (line 5 followed directly by `## 2.`). The ~1,631-token preamble
@@ -143,8 +144,8 @@ from retired `craft-lookup.md` (idea starters, bar/length math, German rhyme
 names) was dropped when references were merged, while
 `rule-coverage.md` recorded those rows as mapped to `lookups.md`. Scenario (a)
 hit the empty section directly, used a fallback idea, then scanned the whole
-file and more genre content. Restoring or deliberately condensing that material
-within budget is a 6.0.1 fix candidate.
+file and more genre content. Fixed in 6.0.1 (see the verification section
+below).
 
 ### Reader regression
 
@@ -164,6 +165,33 @@ installed 5.29 copy; those were discarded as contaminated and the clean runs
 above (no tool calls) are the evidence. The readers ran in the same model
 family/harness as the writers, not an independent model or native ear.
 
+## 6.0.1 fix verification (2026-12-30)
+
+Final 6.0.1 tree (`SKILL.md` 2,987/3,000; `lookups.md` 11,995/12,000; default
+rap pack 7,286; default song pack 6,946): scenarios (a) and (b) were rerun in
+fresh contexts on the same harness, concurrently, after routing was tightened
+to named sections/cards. Same counting rules as above; concurrent wall clocks
+are not used as speed evidence. Earlier 6.0.1 routing iterations (not the final
+tree) measured (a) 12,837/13,849 and 16,769/17,722, and (b) 12,287/12,857 and
+12,078/12,615 (reference reads / including heading greps).
+
+| Run | Turns | Questions | Nudge | Loaded references (cl100k) | Wall clock | Checker | Brief compliance | Reader |
+|---|---|---|---|---|---|---|---|---|
+| (a) vague new DEEP | 2 | 4 (one card) | no | **10,603** (+865 heading greps = **11,468**) | 11m 47s | 0 errors, 4 warnings (number words) | Full package; used `lookups.md` §1 starter; extra 4-line Outro beyond named shape; 2,883 lyric chars | skipped: clear |
+| (b) fully specified DEEP | 1 | 0 | no | **10,658** (+522 heading greps = **11,180**) | 9m 37s | 0 errors, 5 warnings (long lyric 3,160 chars + number words) | Full package `Mücke`; 16/8/16/8 + added 6-line Outro; no ad-libs; 3,160 lyric chars | skipped: clear, checker-clean |
+
+Both final runs stayed below the ≤12,000 total DEEP target including heading
+greps and read only routed sections: (a) SKILL, core-craft, rap, `lookups.md`
+lines 1–18, `genres.md` §1 + one card, `suno.md` §4/§6/§8–§9; (b) the same plus
+`anti-slop.md` §1+§3 (no `lookups.md` needed; no `review.md` or `limits.md`
+beyond heading lookup). Compared with 6.0.0, reference reads fell from 29,896
+to 10,603 for (a) (-65%) and from 18,655 to 10,658 for (b) (-43%); no whole-file
+on-demand reads occurred. `lookups.md` §1 is now substantive and was used for
+(a). Both runs still added an Outro beyond the named `16er, Hook, 16er, Hook,
+Ende` shape; (b) also triggered the long-lyric warning at 3,160 chars (under
+the 5,000 ceiling, warning explained). The reader regression was not rerun
+because 6.0.1 did not touch `review.md`; the clean 6.0.0 reader results above
+still apply.
 ## Maintainer loop after batching
 
 Baseline (2026-12-30): 87 PRs merged in 7 days; 123 commits since 2026-12-24;

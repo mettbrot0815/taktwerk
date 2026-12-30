@@ -104,6 +104,23 @@
   and are documented in `.github/eval/README.md` and `RELEASE.md` §3. Samples
   remain lead-authored structural fixtures, not independent/native evidence.
 
+## 6.0.1 - 2026-12-30
+
+- **Restore `lookups.md` §1 and tighten routing (2026-12-30):** fresh-context
+  validation found `## 1. Idea starters and length math` empty and the
+  retired `craft-lookup.md` preamble missing (idea starters, bar/length math,
+  German rhyme names, ~1,631 tokens). A condensed §1 is restored within the
+  12,000-token budget by trimming redundant/verbose wording elsewhere (11,995
+  tokens). Fixed two stale in-text references in `lookups.md` (`craft.md`
+  Gate 3 → `song.md` §1; old `craft §6, §13 of rap.md` → `lookups.md` §4).
+  `SKILL.md` now routes to named sections/cards only (packaging `suno.md` §4,
+  §6, §8–§9; `genres.md` §1 + one card; `anti-slop.md` §1+§3; `review.md` §3
+  only if a reader runs; one `lookups.md` section) and forbids whole-file reads
+  of on-demand references (2,987/3,000 tokens). Fresh-context reruns: (a)
+  10,603 and (b) 10,658 reference tokens, both below the 12,000 target; both
+  still added an Outro beyond the named shape (recorded in measurement.md).
+  No budget change; no quality, native or performance claim.
+
 ## 6.0.0 - 2026-12-30
 
 - **Speed restructure — task-routed references (2026-12-30):** replaced the

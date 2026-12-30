@@ -19,19 +19,19 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
 ## 2. Version and release (2026-12-30)
 
-- **Current:** Version: 6.0.0, published 2026-12-30T10:20:18Z via release
-  workflow `52729593937` (29s, success); tag `v6.0.0` on merge commit
-  `5a35c99` (PR #322). Asset 350,087 B, SHA-256
-  `b4978ca6411489b5098572394cd2e3765b1fd3a169452b3be8000e176993f334`;
-  39 entries; SHA256SUMS, attestation, extracted self-tests and clean install
-  verified (claude-code via skills@1.12.2: 38 files, 10 references; other
-  clients not tested). `release_prep.py --check` and `check_all.py` passed on
-  `5a35c99`. Major bump: reference layout and DEEP interaction changed.
-- **Previous:** `v5.29.0` (published 2026-12-29T09:48:39Z, asset 438,837 B,
-  SHA-256 `929a7530…a590ba6`, 49 entries; SHA256SUMS/attestation/self-tests/
-  clean install verified). `v5.28.4` re-tagged `cb7e75cc`. Tags v5.28.3–v5.29.0
-  were moved by the privacy rewrite; SHAs from 2026-12-23 changed. No Suno,
-  credits or GPU.
+- **Current:** Version: 6.0.1, prepared 2026-12-30 on branch
+  `fix/6-0-1-lookups-routing` (not yet merged, tagged or published). Patch:
+  restores condensed `lookups.md` §1, fixes stale inline references, and
+  tightens SKILL routing; SKILL 2,987/3,000, lookups 11,995/12,000, default
+  packs 7,286/6,946; validator, release_prep and check_all pass.
+- **Previous:** `v6.0.0` (published 2026-12-30T10:20:18Z, workflow
+  `52729593937`, 29s; tag on `5a35c99`, PR #322; asset 350,087 B, SHA-256
+  `b4978ca6411489b5098572394cd2e3765b1fd3a169452b3be8000e176993f334`; 39 entries;
+  SHA256SUMS/attestation/self-tests/clean install verified: claude-code via
+  skills@1.12.2, 38 files, 10 references; other clients not tested). `v5.29.0`
+  published 2026-12-29 (438,837 B, `929a7530…a590ba6`); tags v5.28.3–v5.29.0
+  moved by the privacy rewrite; SHAs from 2026-12-23 changed. No Suno, credits
+  or GPU.
 
 ## 3. Evidence status and limits
 
@@ -48,20 +48,23 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
   short-list spot checks; `clean` is not quality. Core stdlib Python 3.12+;
   optional tools Windows + Python 3.13; Windows official, Linux experimental,
   macOS unsupported; no host certification.
-- **DEEP load (6.0.0):** SKILL.md 2,995 whole-file; default writing pack
-  (`SKILL.md` + `core-craft.md` + `rap.md`) **7,294** cl100k tokens (18,038 in
-  5.29.0; -59.6%); total shipped (SKILL + ten refs) **54,488** (from 109,605;
+- **DEEP load (6.0.1):** SKILL.md 2,987 whole-file; default writing pack
+  (`SKILL.md` + `core-craft.md` + `rap.md`) **7,286** cl100k tokens (18,038 in
+  5.29.0; -59.6%); total shipped (SKILL + ten refs) **54,511** (from 109,605;
   -50.3%). Task-routed packs replace the four-file default; reader and 25-item
   checklist optional. Five fresh-reader runs traced `Hektor`: original/v2–v3
   REVISE without hard errors, v4 found one hard grammar error, v5 fixed it and
   returned **SHIP / NONE** (`.github/eval/reader-check-2026-12-29.md`).
   Post-release fresh-context validation (2026-12-30: five scenarios + clean
-  reader regression) is recorded in `docs/skill-speed/measurement.md`: clean
-  reader runs returned SHIP/NONE (Hektor v5) and REVISE with all three injected
-  errors (broken); 6.0.0 exposed an empty `lookups.md` §1 (craft-lookup preamble
-  dropped) and DEEP runs loaded 18,655-29,896 reference tokens vs the 12,000
-  target. 14 brief samples are lead-authored structural fixtures, not native
-  evidence.
+  reader regression) is in `docs/skill-speed/measurement.md`: clean reader runs
+  returned SHIP/NONE (Hektor v5) and REVISE with all three injected errors
+  (broken); 6.0.0 exposed an empty `lookups.md` §1 (craft-lookup preamble
+  dropped) and DEEP runs loaded 18,655-29,896 reference tokens. 6.0.1 restores
+  §1 and tightens routing; final fresh runs loaded 10,603 (a) and 10,658 (b)
+  reference tokens under the 12,000 target (11,468/11,180 incl. heading greps),
+  with no whole-file reads. Both still added an Outro beyond the named shape;
+  (b) triggered a 3,160-char long-lyric warning. 14 brief samples are
+  lead-authored structural fixtures, not native evidence.
 
 ## 4. Development freeze — reconciled 2026-12-29
 
@@ -83,7 +86,8 @@ and maintainer batching. Spec:
 Shipped as version 6.0.0 (PR #322; tag `v6.0.0` published 2026-12-30); the
 maintainer-loop batching part landed in the same PR. All other freeze terms
 stand; no new genres, methodology claims, optional tools or evaluators are
-covered.
+covered. 6.0.1 (2026-12-30) is a patch under the same exception: restore the
+dropped `lookups.md` §1 and tighten routing; no new scope.
 
 ## 5. Open work and evidence gaps
 
@@ -91,8 +95,9 @@ covered.
   `docs/superpowers/` and `docs/skill-speed/` (spec, plan, coverage map,
   measurement). Implemented and merged in PR #322, released as v6.0.0: ten
   budgeted references, DEEP workflow changes, batched PR/release rules,
-  `scripts/check_all.py`. Open: 6.0.1 fix for the dropped `lookups.md` §1
-  material and fresh-run routing overshoot (see measurement.md); 7-day
+  `scripts/check_all.py`. 6.0.1 patch prepares the restored `lookups.md` §1 and
+  tightened routing; final runs are under 12,000 (see measurement.md). Open:
+  both fresh reruns still added an Outro beyond the named shape; 7-day
   batching follow-up measurement; docs-only `optional-tools` skip not enabled
   (required check).
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
