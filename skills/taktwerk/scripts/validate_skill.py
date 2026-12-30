@@ -5,7 +5,10 @@ Usage:
   python validate_skill.py [skill_dir] [--project] [--tokens]
 
 Without --project, only the format is checked: SKILL.md, frontmatter, name and
-folder agreement, description, referenced files and the line limit. With
+folder agreement, description, referenced files and the line limit. Shipped
+markdown must avoid empty level-2 sections and must not name retired reference
+files; shipped Python (except this validator) is checked for retired names too.
+With
 --project, Taktwerk's own release hygiene is checked too: README, LICENSE,
 CHANGELOG, AGENTS, HANDOVER, pyproject, version consistency and the genre count.
 A present metadata.manifest_sha256 in SKILL.md must match the shipped files.
@@ -48,6 +51,25 @@ PACK_BUDGETS = {
     "default rap pack": (("core-craft.md", "rap.md"), 7500),
     "default song pack": (("core-craft.md", "song.md"), 7500),
 }
+RETIRED_REFERENCES = (
+    "craft.md",
+    "delivery.md",
+    "rap-lookup.md",
+    "craft-lookup.md",
+    "delivery-lookup.md",
+    "subagent-review.md",
+    "german-rap-quality.md",
+    "audit-checklist.md",
+    "wortschatz.md",
+    "stimmen.md",
+    "style-reference.md",
+    "suno-workflows.md",
+    "known-issues.md",
+    "scripts.md",
+)
+RETIRED_REF_RE = re.compile(
+    r"(?<![\w-])(?:" + "|".join(re.escape(name) for name in RETIRED_REFERENCES) + r")(?![\w-])"
+)
 
 
 def token_counts(body: str, encoder_factory=None) -> dict[str, int]:
@@ -200,6 +222,40 @@ def project_root(skill: Path) -> Path:
     return skill.parent.parent
 
 
+def empty_section_errors(text: str, label: str) -> list[str]:
+    """Return errors for level-2 markdown sections with no body text."""
+    lines = text.replace("\r\n", "\n").splitlines()
+    headings: list[tuple[int, int]] = []
+    for index, line in enumerate(lines):
+        match = re.match(r"^(#{1,6})\s", line)
+        if match:
+            headings.append((index, len(match.group(1))))
+    errors: list[str] = []
+    for pos, (index, level) in enumerate(headings):
+        if level != 2:
+            continue
+        end = len(lines)
+        for next_index, next_level in headings[pos + 1 :]:
+            if next_level <= 2:
+                end = next_index
+                break
+        if not any(
+            line.strip() and not re.match(r"^#{1,6}\s", line) for line in lines[index + 1 : end]
+        ):
+            errors.append(f"{label}: empty section: {lines[index].strip()}")
+    return errors
+
+
+def retired_reference_errors(text: str, label: str) -> list[str]:
+    """Return deduplicated errors for retired reference filenames in text."""
+    seen: list[str] = []
+    for match in RETIRED_REF_RE.finditer(text):
+        name = match.group(0)
+        if name not in seen:
+            seen.append(name)
+    return [f"{label}: retired reference mentioned: {name}" for name in seen]
+
+
 def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
     """Return (errors, stats) for one skill folder."""
     path = skill / "SKILL.md"
@@ -286,6 +342,16 @@ def check_skill(skill: Path, project: bool = False) -> tuple[list[str], dict]:
             marker = f"`{ref_file.name}`"
             if not any(marker in line for line in index_lines):
                 errors.append(f"reference not listed in SKILL.md index: references/{ref_file.name}")
+
+    for doc in sorted({skill / "SKILL.md", *skill.rglob("*.md")}):
+        if doc.is_file():
+            label = doc.relative_to(skill).as_posix()
+            errors.extend(empty_section_errors(doc.read_text(encoding="utf-8"), label))
+    validator = skill / "scripts" / "validate_skill.py"
+    for doc in sorted({skill / "SKILL.md", *skill.rglob("*.md"), *skill.rglob("*.py")}):
+        if doc.is_file() and doc != validator:
+            label = doc.relative_to(skill).as_posix()
+            errors.extend(retired_reference_errors(doc.read_text(encoding="utf-8"), label))
 
     version = metadata_version(text) or ""
     if not version:
@@ -628,6 +694,29 @@ def self_test() -> int:
             encoding="utf-8",
         )
         assert not check_skill(index_skill)[0], check_skill(index_skill)[0]
+        # Guards: empty level-2 sections and retired reference filenames.
+        guard = make(
+            "guardskill",
+            _skill_text(name="guardskill", extra="\n- `alpha.md` — indexed."),
+        )
+        guard_refs = guard / "references"
+        guard_refs.mkdir()
+        guard_ref = guard_refs / "alpha.md"
+        guard_ref.write_text("# Alpha\n\n## One\n\nbody\n", encoding="utf-8")
+        assert not check_skill(guard)[0], check_skill(guard)[0]
+        guard_ref.write_text("# Alpha\n\n## One\n\n## Two\n\nbody\n", encoding="utf-8")
+        guard_errors = check_skill(guard)[0]
+        assert any("alpha.md: empty section: ## One" in e for e in guard_errors), guard_errors
+        guard_ref.write_text(
+            "# Alpha\n\n## One\n\nbody mentions old craft.md and core-craft.md.\n",
+            encoding="utf-8",
+        )
+        guard_errors = check_skill(guard)[0]
+        assert any("retired reference mentioned: craft.md" in e for e in guard_errors), guard_errors
+        assert not any("core-craft.md" in e for e in guard_errors), guard_errors
+        assert retired_reference_errors("See references/known-issues.md", "x") == [
+            "x: retired reference mentioned: known-issues.md"
+        ]
         # Project mode: active install pins and README release refs must match
         # the canonical SKILL.md version, so a stale release pin fails CI.
         stale = make("staleskill", _skill_text(name="staleskill"))

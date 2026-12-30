@@ -40,7 +40,7 @@ Use the public repo: <https://github.com/mettbrot0815/taktwerk>
 With the Skills CLI, pinned to a verified release:
 
 ```sh
-npx skills add mettbrot0815/taktwerk@v6.0.1 --global
+npx skills add mettbrot0815/taktwerk@v6.0.2 --global
 ```
 
 The installer detects supported clients and prompts for the target; pass
