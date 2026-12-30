@@ -192,6 +192,50 @@ Ende` shape; (b) also triggered the long-lyric warning at 3,160 chars (under
 the 5,000 ceiling, warning explained). The reader regression was not rerun
 because 6.0.1 did not touch `review.md`; the clean 6.0.0 reader results above
 still apply.
+## 6.0.2 repeated verification (2026-12-30)
+
+Final 6.0.2 tree (`SKILL.md` 2,976/3,000; `lookups.md` 11,995/12,000;
+default rap pack 7,275; default song pack 6,935; shipped total 54,500): three
+successful fresh-context runs per scenario `(a)` and `(b)` on the same harness
+and model, at most two-at-a-time concurrency. Earlier six-way and three-way
+concurrent launches hit provider HTTP 429 on five runs; those failed attempts
+are excluded and not counted. Only `opencode-go/deepseek-v4.1-flash` is
+exposed by the subagent model list, so the reader regression was not rerun with
+an independent model family; `review.md` is unchanged from the clean 6.0.0
+reader runs recorded above. Each final package was independently rechecked
+with `check_song.py`.
+
+| Run | Title | Turns | Questions | Nudge | Sections / shape | Lyrics chars | Checker | Reference reads | Grep output | Total |
+|---|---|---|---|---|---|---|---|---|---|---|
+| (a) 1 | Nur der Bote | 2 | 4 in one card | no | 16/8/16/8 + End | 2,634 | clean | 10,742 | 779 | 11,521 |
+| (a) 2 | Unterschrift | 2 | 4 in one card | no | 16/8/16/8 + End | 2,931 | clean | 10,907 | 2,236* | 13,143 |
+| (a) 3 | Nur ein Paket | 2 | 4 in one card | no | 16/8/16/8 + 2 requested Ad-lib blocks + End | 2,549 | clean | 10,921 | 964 | 11,885 |
+| (b) 1 | Ich kann dich nicht behalten | 1 | 0 | no | 16/8/16/8 + End | 2,862 | clean | 10,647 | 0 | 10,647 |
+| (b) 2 | Signalton | 1 | 0 | no | 16/8/16/8 + **extra Outro 4 lines** + End | 2,994 | clean | 12,466 | 522 | 12,988 |
+| (b) 3 | Was ich nicht behalten kann | 1 | 0 | no | 16/4/16/4 + End | 2,553 | clean | 12,709 | 1,039 | 13,748 |
+
+\* Includes 905 tokens of heading greps plus 1,331 tokens of reference matches
+from one skill-wide grep (`[End|Ende]`), partly duplicated from already-read
+SKILL and suno text.
+
+- **Turns/intake:** all (a) runs asked 4 questions in one card on turn 1 and
+  delivered on turn 2 with no nudge; all (b) runs delivered in 1 turn, 0
+  questions, no nudge.
+- **Shape:** 5 of 6 final packages omitted a section not named in the brief;
+  (b) 2 still added a 4-line Outro before `[End]` despite the new SKILL rule.
+  All 6 outputs were clean with no long-lyric warning; (b) 2 trimmed its own
+  3,030-char draft to 2,994 before finishing. (a) 3's two short Ad-lib blocks
+  answer the user's "Ad-libs wenig".
+- **Reference load:** reference reads median **10,914**, range **10,647-12,709**
+  (4/6 <= 12,000). Including heading/search grep output, median **12,437**,
+  range **10,647-13,748** (3/6 <= 12,000). Overruns came from (b) 2 reading
+  whole `anti-slop.md` (2,490), (b) 3 reading `lookups.md` §5 (2,336) plus six
+  heading scans, and (a) 2's skill-wide grep. Compared with 6.0.0 single runs
+  (18,655 and 29,896 reads) the reduction is preserved; the target is typical,
+  not a guarantee.
+- **Validator guards:** `validate_skill.py --self-test` verifies empty level-2
+  sections and retired filenames fail validation, while `core-craft.md` is not
+  false-flagged; full `check_all.py` passes 40/40 on the final tree.
 ## Maintainer loop after batching
 
 Baseline (2026-12-30): 87 PRs merged in 7 days; 123 commits since 2026-12-24;

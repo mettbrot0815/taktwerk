@@ -104,6 +104,21 @@
   and are documented in `.github/eval/README.md` and `RELEASE.md` §3. Samples
   remain lead-authored structural fixtures, not independent/native evidence.
 
+## 6.0.2 - 2026-12-30
+
+- **Shape contract and validator guards (2026-12-30):** `SKILL.md` now names the
+  requested shape as a contract: use only sections named in the brief, add no
+  Outro/Bridge unless asked, and end `Ende` with `[End]` after the last named
+  section (SKILL stays within 3,000 tokens). `validate_skill.py` rejects empty
+  level-2 sections in shipped markdown and mentions of retired reference
+  filenames in shipped markdown or Python (the validator itself is excluded);
+  both guards carry self-tests. Repeated fresh-context verification (2026-12-30):
+  six final outputs all checker-clean; 5/6 omitted an added Outro (1/3
+  standard-brief repeats still added one); reference reads median 10,914 tokens
+  (4/6 <= 12,000; median 12,437 incl. heading/search greps). Details in
+  `docs/skill-speed/measurement.md`. No budget change; no quality, native or
+  performance claim.
+
 ## 6.0.1 - 2026-12-30
 
 - **Restore `lookups.md` §1 and tighten routing (2026-12-30):** fresh-context

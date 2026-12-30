@@ -19,23 +19,21 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
 
 ## 2. Version and release (2026-12-30)
 
-- **Current:** Version: 6.0.1, published 2026-12-30T12:50:22Z via release
-  workflow `52753494295` (31s, success); tag `v6.0.1` on merge commit
-  `8062153` (PR #325). Asset 349,992 B, SHA-256
-  `aa3762aa694f53b7785e53bc4c14cf162eae58e6842e2e7525043c9db2ec316f`;
-  39 entries; SHA256SUMS, attestation, extracted self-tests and clean install
-  verified (claude-code via skills@1.12.2: 38 files, 10 references; other
-  clients not tested). `release_prep.py --check` and `check_all.py` passed on
-  `8062153`. Patch: restored `lookups.md` §1, stale inline references fixed,
-  SKILL routing tightened; SKILL 2,987/3,000, lookups 11,995/12,000.
-- **Previous:** `v6.0.0` (published 2026-12-30T10:20:18Z, workflow
-  `52729593937`, 29s; tag on `5a35c99`, PR #322; asset 350,087 B, SHA-256
+- **Current:** Version: 6.0.2, prepared 2026-12-30 on branch
+  `fix/6-0-2-shape-guards` (not yet merged, tagged or published). Patch:
+  SKILL shape contract, empty-section and retired-filename validator guards
+  with self-tests; SKILL 2,976/3,000, default packs 7,275/6,935; validator,
+  release_prep and check_all pass.
+- **Previous:** `v6.0.1` (published 2026-12-30T12:50:22Z, workflow
+  `52753494295`, 31s; tag on `8062153`, PR #325; asset 349,992 B, SHA-256
+  `aa3762aa694f53b7785e53bc4c14cf162eae58e6842e2e7525043c9db2ec316f`; 39 entries;
+  verified). `v6.0.0` (published 2026-12-30T10:20:18Z, workflow `52729593937`,
+  29s; tag on `5a35c99`, PR #322; asset 350,087 B,
   `b4978ca6411489b5098572394cd2e3765b1fd3a169452b3be8000e176993f334`; 39 entries;
-  SHA256SUMS/attestation/self-tests/clean install verified: claude-code via
-  skills@1.12.2, 38 files, 10 references; other clients not tested). `v5.29.0`
-  published 2026-12-29 (438,837 B, `929a7530…a590ba6`); tags v5.28.3–v5.29.0
-  moved by the privacy rewrite; SHAs from 2026-12-23 changed. No Suno, credits
-  or GPU.
+  verified). Both clean-installed claude-code via skills@1.12.2 (38 files, 10
+  references; other clients not tested). `v5.29.0` published 2026-12-29
+  (438,837 B, `929a7530…a590ba6`); tags v5.28.3–v5.29.0 moved by the privacy
+  rewrite; SHAs from 2026-12-23 changed. No Suno, credits or GPU.
 
 ## 3. Evidence status and limits
 
@@ -52,23 +50,22 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
   short-list spot checks; `clean` is not quality. Core stdlib Python 3.12+;
   optional tools Windows + Python 3.13; Windows official, Linux experimental,
   macOS unsupported; no host certification.
-- **DEEP load (6.0.1):** SKILL.md 2,987 whole-file; default writing pack
-  (`SKILL.md` + `core-craft.md` + `rap.md`) **7,286** cl100k tokens (18,038 in
-  5.29.0; -59.6%); total shipped (SKILL + ten refs) **54,511** (from 109,605;
+- **DEEP load (6.0.2):** SKILL.md 2,976 whole-file; default writing pack
+  (`SKILL.md` + `core-craft.md` + `rap.md`) **7,275** cl100k tokens (18,038 in
+  5.29.0; -59.7%); total shipped (SKILL + ten refs) **54,500** (from 109,605;
   -50.3%). Task-routed packs replace the four-file default; reader and 25-item
   checklist optional. Five fresh-reader runs traced `Hektor`: original/v2–v3
   REVISE without hard errors, v4 found one hard grammar error, v5 fixed it and
   returned **SHIP / NONE** (`.github/eval/reader-check-2026-12-29.md`).
-  Post-release fresh-context validation (2026-12-30: five scenarios + clean
-  reader regression) is in `docs/skill-speed/measurement.md`: clean reader runs
-  returned SHIP/NONE (Hektor v5) and REVISE with all three injected errors
-  (broken); 6.0.0 exposed an empty `lookups.md` §1 (craft-lookup preamble
-  dropped) and DEEP runs loaded 18,655-29,896 reference tokens. 6.0.1 restores
-  §1 and tightens routing; final fresh runs loaded 10,603 (a) and 10,658 (b)
-  reference tokens under the 12,000 target (11,468/11,180 incl. heading greps),
-  with no whole-file reads. Both still added an Outro beyond the named shape;
-  (b) triggered a 3,160-char long-lyric warning. 14 brief samples are
-  lead-authored structural fixtures, not native evidence.
+  Post-release fresh-context validation (2026-12-30) is in
+  `docs/skill-speed/measurement.md`: clean reader runs returned SHIP/NONE
+  (Hektor v5) and REVISE with all three injected errors (broken); 6.0.0 exposed
+  an empty `lookups.md` §1 and 18,655-29,896-token DEEP loads. 6.0.1 restored
+  §1 and tightened routing. 6.0.2 added the shape contract and validator guards;
+  six repeated runs were all checker-clean, 5/6 omitted a non-requested Outro
+  (1 still added one), and reference reads had median 10,914 (4/6 <= 12,000;
+  median 12,437 incl. heading/search greps). 14 brief samples are lead-authored
+  structural fixtures, not native evidence.
 
 ## 4. Development freeze — reconciled 2026-12-29
 
@@ -91,7 +88,9 @@ Shipped as version 6.0.0 (PR #322; tag `v6.0.0` published 2026-12-30); the
 maintainer-loop batching part landed in the same PR. All other freeze terms
 stand; no new genres, methodology claims, optional tools or evaluators are
 covered. 6.0.1 (2026-12-30) is a patch under the same exception: restore the
-dropped `lookups.md` §1 and tighten routing; no new scope.
+dropped `lookups.md` §1 and tighten routing; no new scope. 6.0.2 (2026-12-30)
+is a patch under the same exception: shape contract and validator guards; no
+new scope.
 
 ## 5. Open work and evidence gaps
 
@@ -101,9 +100,11 @@ dropped `lookups.md` §1 and tighten routing; no new scope.
   budgeted references, DEEP workflow changes, batched PR/release rules,
   `scripts/check_all.py`. 6.0.1 (PR #325, tag `v6.0.1` published 2026-12-30)
   restored `lookups.md` §1 and tightened routing; final runs are under 12,000
-  (see measurement.md). Open: both fresh reruns still added an Outro beyond the
-  named shape; 7-day batching follow-up measurement; docs-only `optional-tools`
-  skip not enabled (required check).
+  (see measurement.md). 6.0.2 prepared: shape contract + validator guards;
+  repeated runs 5/6 omitted added Outro, reference reads median 10,914. Open:
+  one (b) repeat still added an Outro; no second model family available for an
+  independent reader run; 7-day batching follow-up measurement; docs-only
+  `optional-tools` skip not enabled (required check).
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
   A10, A11 completed; A6 broad in 5.29.0; A8 closed on lead self-check only;
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10

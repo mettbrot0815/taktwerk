@@ -5,13 +5,13 @@ license: CC-BY-4.0 for text, MIT for code
 compatibility: "Core: Python 3.12+; Windows official, Linux best effort (experimental), macOS not supported. Optional tools: Windows only, Python 3.13, can download packages, the pinned eSpeak MSI and models, but only after an explicit yes. The core is offline except for the opt-in update check."
 metadata:
   author: mettbrot0815
-  version: "6.0.1"
-  manifest_sha256: "f7b3f9c4f5eaf1d27f8617e2c2a7ad9172735b911a90e8a4d8aaa8fc98896590"
+  version: "6.0.2"
+  manifest_sha256: "e6f957e14655886fa86264bc19dac4534165673c101d0fad8b9ba3cc93fcfe72"
 ---
 
 # Taktwerk
 
-A careful Suno workflow for German rap. Home turf: compounds, umlauts, stress. Target: Suno v6. Text first: `TITLE / STYLE / EXCLUDE / lyrics`; checks are spot checks, not quality proof. **Limits:** read `references/limits.md` before paid render/quality claim.
+A careful Suno workflow for German rap. Home turf: compounds, umlauts, stress. Text first: `TITLE / STYLE / EXCLUDE / lyrics`; checks are spot checks, not quality proof. **Limits:** read `references/limits.md` before paid render/quality claim.
 
 ## Two ways in
 
@@ -53,14 +53,14 @@ Load only the routed pack; read on-demand files by section as below. Budgets are
 **Reference index (one level deep):**
 - `core-craft.md` [≤2,800] — voice, gates, structure, rhyme, German, delivery.
 - `rap.md` [≤1,500] — rap overlay: tests, bars, rhyme, flow, 16, QA, slop.
-- `song.md` [≤1,200] — hook-led/non-rap overlay: hook, shape, delivery.
+- `song.md` [≤1,200] — hook-led/non-rap: hook, shape, delivery.
 - `review.md` [≤3,000] — edit levels, diagnosis, audit, reader.
 - `suno.md` [≤6,500] — models, fields, STYLE/tags/Exclude, package, render.
 - `anti-slop.md` [≤2,500] — tests, mechanisms, repair ladder, examples.
 - `genres.md` [≤4,000] — formula, vocabulary, 36 cards, BPM.
 - `lookups.md` [≤12,000] — lookup: starters, length, rhyme, German, scene, pockets, words, voice, techniques.
 - `limits.md` [≤1,800] — model/picker, stacking, evidence gaps, checker, spend.
-- `sources.md` [≤16,500] — evidence appendix: sources, confidence, dates.
+- `sources.md` [≤16,500] — evidence: sources, confidence, dates.
 
 **Read rules:** never preload or read whole `sources`, `limits`, `suno`, `genres`, `lookups`, `anti-slop`, `review`; grep headings then read only the cited section/card. Default pack ≤7,500; post-draft ≤4,500; total DEEP ≤12,000. Unclear: `core-craft.md` + closest overlay, name loaded files; unreadable file: say so, use core fallback.
 
@@ -69,15 +69,15 @@ Load only the routed pack; read on-demand files by section as below. Budgets are
 1. **Read** routed pack only. **Draft** complete text. **Self-check** natural German, meaning, forced rhyme/filler, breath, delivery map; quick anti-slop pass (`core-craft.md` §9); load `anti-slop.md` only if flagged, revising, or asked.
 2. **Checker once after the draft:** `check_song.py` (`--rap`, `--verse-only`, `--lyrics-only`). Fix errors; explain every warning with reason/fix; rerun only after material changes. `flow_check.py` only when flow is in question; Python unavailable → report validation skipped.
 3. **Second reader optional** (DEEP only): run on uncertain/risky text, reviews/audits, user request or before credits; a clear text may skip (`reader: skipped: <reason>`). If run: give a fresh context the brief, checker-clean text and checker output via `review.md` §3; it returns `VERDICT`/`HARD ERRORS`/`HIGHEST-IMPACT FIXES` (max 3, `NONE` valid), never a rewrite. Assemble the package while it runs. One field re-ask; one revision pass on hard errors/accepted fixes; pending/failed is not delivery.
-4. **Deliver** in requested shape. **DEEP evidence — one line each; `skipped: <reason>` acceptable, silence not:** `refs:` loaded files/sections · `delivery:` section pocket/energy/emotion/contractions or uniform choice · `checker:` errors fixed, every warning with reason/fix | skipped: reason · `reader:` verdict + rejected items | skipped: reason. A new version is a full package again (brief, TITLE/STYLE/EXCLUDE/lyrics, delivery map, settings) with `changed from v1: …` + evidence; never swap only STYLE. Repeat evidence even if only STYLE changed (`second reader: not re-run (text unchanged)`).
+4. **Deliver** in requested shape. **DEEP evidence — one line each; `skipped: <reason>` acceptable, silence not:** `refs:` loaded files/sections · `delivery:` section pocket/energy/emotion/contractions or uniform choice · `checker:` errors fixed, every warning with reason/fix | skipped: reason · `reader:` verdict + rejected items | skipped: reason. A new version is a full package again (brief, delivery map, settings) with `changed from v1: …` + evidence; never swap only STYLE. Repeat evidence even if only STYLE changed (`second reader: not re-run (text unchanged)`).
 
 ## What you hand back
 
-Match format: draft/verse → text; full package → Suno song (no render wrapper for an 8-bar draft). Suno: `TITLE:` one line; `STYLE:` sound-only paragraph; `EXCLUDE:` short comma list; lyrics with headers, cues and `[End]`, no commentary; assumptions where you decided; shape/size line (mark estimate; never invent counts); `jobs.json` only if another renders (`suno.md` §10). Delivery map in handoff/evidence, never in the lyric.
+Format: draft/verse → text; full package → Suno song (no render wrapper for an 8-bar draft). Use only sections named in the brief; add no Outro/Bridge unless asked; `Ende` ends with `[End]` after the last named section. Suno: `TITLE:` one line; `STYLE:` sound-only paragraph; `EXCLUDE:` short comma list; lyrics with headers, cues and `[End]`, no commentary; assumptions where you decided; shape/size line (mark estimate; never invent counts); `jobs.json` only if another renders (`suno.md` §10). Delivery map in handoff, never in the lyric.
 
 ## Guardrails (do not break)
 
-- **German rap first.** English words inside German lyrics are fine; write an English song only when explicitly asked. Never silently replace a lyric; check ≠ rewrite.
+- **German rap first.** English words inside German lyrics are fine; write an English song only if explicitly asked. Never silently replace a lyric; check ≠ rewrite.
 - **Honesty:** no native certification, better-songs or performance verdict; label fact/practice/judgement; checker is mechanics only.
 - **Consent/spend:** optional tools/downloads need an explicit yes after naming tool, pinned lockfile, target venv and network. No paid generation without fresh explicit user go for that render and a stated price; report credit balance before → after; stop on a larger drop. A write request, feedback or a new style prompt is not a render go. v6.1 default; another model only on explicit request and when listed in the picker; never switch silently.
 - **Exact text:** render the validated package unchanged; read back title/style/negative_style/lyrics (+ model/controls where exposed) field by field before calling a clean master. Any deviation stops delivery; another generation needs fresh consent (`suno.md` §10).
@@ -85,11 +85,11 @@ Match format: draft/verse → text; full package → Suno song (no render wrappe
 
 ## Scripts
 
-Core scripts are stdlib-only (Python 3.12+); resolve `scripts/` under this skill folder (absolute path or the skill-base directory your host provides), never a workspace copy. Run `doctor.py` first (Python/OS tier). If Python is blocked/unavailable, report validation skipped with the reason; never fake a check.
+Core scripts are stdlib-only (Python 3.12+); resolve `scripts/` under this skill folder (absolute path or host skill-base path), never a workspace copy. Run `doctor.py` first (Python/OS tier). If Python is blocked/unavailable, report validation skipped with reason; never fake a check.
 
 Entry points (`--help` is the contract): `check_song.py song.txt` (`--rap`, `--verse-only`, `--lyrics-only`), `rhyme_lab.py`, `flow_check.py`, `pronunciation_sheet.py`, `check_jobs.py [--strict] jobs.json`, `check_update.py` (opt-in, read-only, only when asked), `setup_tools.py` (optional, Windows-only, explicit yes; preview `--dry-run`).
 
-**Rap floor if `rap.md` cannot be read** (craft floor, not measurements): count bars not lines (16er = 16 bars); rhyme runs from the stressed vowel — a shared stem or productive suffix is a stem echo/Suffixreim, not a multi; give each section a pocket and energy (low/medium/high), vary at least one of pocket/density/emphasis/space, mark breath and natural contractions; label rhyme type or drop the claim; state that the rap reference was unreadable.
+**Rap floor if `rap.md` cannot be read**: count bars not lines (16er = 16 bars); rhyme runs from the stressed vowel — a shared stem or productive suffix is a stem echo/Suffixreim, not a multi; give each section a pocket and energy (low/medium/high), vary at least one of pocket/density/emphasis/space, mark breath and natural contractions; label rhyme type or drop the claim; state that the rap reference was unreadable.
 
 ## Working inside someone else's project
 
