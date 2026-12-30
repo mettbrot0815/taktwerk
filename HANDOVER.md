@@ -55,9 +55,13 @@ The ear decides; a check is not a rewrite. Text CC BY 4.0, code MIT (`LICENSE`).
   checklist optional. Five fresh-reader runs traced `Hektor`: original/v2–v3
   REVISE without hard errors, v4 found one hard grammar error, v5 fixed it and
   returned **SHIP / NONE** (`.github/eval/reader-check-2026-12-29.md`).
-  Post-change fresh-context scenarios and reader regression were not run
-  (provider 429): recorded gap in `docs/skill-speed/measurement.md`; 14 brief
-  samples are lead-authored structural fixtures, not native evidence.
+  Post-release fresh-context validation (2026-12-30: five scenarios + clean
+  reader regression) is recorded in `docs/skill-speed/measurement.md`: clean
+  reader runs returned SHIP/NONE (Hektor v5) and REVISE with all three injected
+  errors (broken); 6.0.0 exposed an empty `lookups.md` §1 (craft-lookup preamble
+  dropped) and DEEP runs loaded 18,655-29,896 reference tokens vs the 12,000
+  target. 14 brief samples are lead-authored structural fixtures, not native
+  evidence.
 
 ## 4. Development freeze — reconciled 2026-12-29
 
@@ -87,9 +91,10 @@ covered.
   `docs/superpowers/` and `docs/skill-speed/` (spec, plan, coverage map,
   measurement). Implemented and merged in PR #322, released as v6.0.0: ten
   budgeted references, DEEP workflow changes, batched PR/release rules,
-  `scripts/check_all.py`. Open: fresh-context post-change benchmark and reader
-  regression when quota allows; 7-day batching follow-up measurement;
-  docs-only `optional-tools` skip not enabled (required check).
+  `scripts/check_all.py`. Open: 6.0.1 fix for the dropped `lookups.md` §1
+  material and fresh-run routing overshoot (see measurement.md); 7-day
+  batching follow-up measurement; docs-only `optional-tools` skip not enabled
+  (required check).
 - **Audit remediation:** `TAKTWERK-AUDIT-TODO.md` (A0-A12). A0, A5, A7, A9,
   A10, A11 completed; A6 broad in 5.29.0; A8 closed on lead self-check only;
   A2-A4 human studies declined; A12 closed by the release/evidence pass. A10
